@@ -70,6 +70,10 @@ const WALL_SWEEP_EXTRA: float = 1.0
 const JUNCTION_EPS: float = 0.05
 ## How far (m) past wall_at the frozen stop (_frozen_stop) is searched for.
 const CLOSURE_REACH: float = 40.0
+## Smallest step (m) of the frozen-stop clamp march, and how far (m) before a fence crossing the kart's
+## zone is tested (_frozen_stop); tool constants.
+const MIN_MARCH: float = 0.0005
+const FENCE_SIDE: float = 0.01
 ## Piece length (m) of the frozen-stop rows' piecewise sweep (_piecewise_sweep).
 const SWEEP_PIECE: float = 1.0
 ## TOLERANCES (story 008 sets them; rationale in the report):
@@ -651,16 +655,25 @@ func _frozen_barrier(road: TrackModel.Path, c: Vector2, dir: Vector2, seg: int, 
 ## NEGATIVE: the hazard takes the kart, no wall is expected before it) or the put-back point (a ground zone
 ## exists at the level). INF when nothing stops the ray within [param far].
 func _frozen_stop(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> float:
-	var fence: float = _fence_crossing(c, dir, far, yc, _model.data.level_separation)
+	var fences: Array = _fence_crossings(c, dir, far)
+	var fi: int = 0
 	var hint: int = seg
 	var prev: float = 0.0
 	var prev_hint: int = seg
 	var s: float = WALL_MARCH
 	while s <= far:
-		if fence > prev and fence <= s:
-			var qf: TrackModel.Query = _model.query(c + dir * fence, hint, yc)
-			if qf.in_opening and not qf.on_deck:
-				return fence
+		while fi < fences.size() and (fences[fi] as Vector2).x <= s:
+			var fc: Vector2 = fences[fi]
+			fi += 1
+			if fc.x <= prev:
+				continue
+			var qf: TrackModel.Query = _model.query(c + dir * fc.x, hint, yc)
+			# zone_escape pushes the kart off the fence edges of the zone it is IN (its zi >= 0 branch): the
+			# kart's zone is tested FENCE_SIDE before the edge, at its support there.
+			var before: Vector2 = c + dir * maxf(fc.x - FENCE_SIDE, 0.0)
+			var qb: TrackModel.Query = _model.query(before, hint, yc)
+			if qf.in_opening and not qf.on_deck and _model.surface_zone_at(before, qb.support) == int(fc.y):
+				return fc.x
 		var q: TrackModel.Query = _model.query(c + dir * s, hint, yc)
 		if absf(q.lateral) <= q.wall_offset and q.in_opening and not q.on_deck and _model.surface_zone_at(c + dir * s, q.support) < 0:
 			# zone_escape off every zone: over a hazard the hazard takes the kart (no wall expected before
@@ -682,7 +695,9 @@ func _frozen_stop(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> 
 		prev = s
 		prev_hint = hint
 		hint = q.segment
-		s += WALL_MARCH
+		# Never farther than half the remaining room to the wall offset, so a clamp region narrower than
+		# WALL_MARCH (a notch tip: 1 cm at main 167.75, round 13) is not stepped over.
+		s += clampf((q.wall_offset - absf(q.lateral)) * 0.5, MIN_MARCH, WALL_MARCH)
 	return INF
 
 
@@ -710,22 +725,21 @@ func _piecewise_sweep(c: Vector2, dir: Vector2, seg: int, yc: float, far: float)
 	return INF
 
 
-## Distance (m) along the ray from [param c] (unit [param dir], up to [param far]) to the first frozen
-## zone fence edge (TrackModel.zone_fence_edges, what zone_escape pushes a kart off) at the level
-## (the zone's height there within half the level separation of [param yc]); INF when none.
-func _fence_crossing(c: Vector2, dir: Vector2, far: float, yc: float, sep: float) -> float:
-	var best: float = INF
+## Every frozen zone fence edge (TrackModel.zone_fence_edges, what zone_escape pushes a kart off) the ray
+## from [param c] (unit [param dir], up to [param far]) crosses, nearest first: Vector2(distance, zone index).
+## Round 13: all of them (the first can be one the kart never meets off the deck), and no height filter
+## (zone_escape uses the edges of the zone the kart is in; _frozen_stop tests that).
+func _fence_crossings(c: Vector2, dir: Vector2, far: float) -> Array:
+	var out: Array = []
 	var b: Vector2 = c + dir * far
 	for zi in _model.zone_fence_edges.size():
 		var edges: PackedVector2Array = _model.zone_fence_edges[zi]
 		for k in range(0, edges.size() - 1, 2):
 			var x: Variant = Geometry2D.segment_intersects_segment(c, b, edges[k], edges[k + 1])
-			if x == null:
-				continue
-			if absf(_model.zone_height_at(zi, x) - yc) > sep * 0.5:
-				continue
-			best = minf(best, (x as Vector2).distance_to(c))
-	return best
+			if x != null:
+				out.append(Vector2((x as Vector2).distance_to(c), zi))
+	out.sort_custom(func(u: Vector2, v: Vector2) -> bool: return u.x < v.x)
+	return out
 
 
 func _junction(road: TrackModel.Path, wp: Vector2, y: float, sep: float) -> bool:

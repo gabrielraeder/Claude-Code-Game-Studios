@@ -447,6 +447,7 @@ class Acc:
 	var fallback: int = 0
 	var walls_dropped_junction: int = 0
 	var fences_dropped: int = 0
+	var fences_clipped: int = 0
 	var walls_clipped: int = 0
 	var walls_clipped_junction: int = 0
 	var edges_outer: int = 0
@@ -748,7 +749,7 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 		"wall_shapes": wall_ids.size(), "wall_attr_ids": Array(wall_ids),
 		"wall_triangles": wall_faces.map(func(f: PackedVector3Array) -> int: return int(f.size() / 3.0)),
 "wall_chords_clipped": acc.walls_clipped, "walls_clipped_junction": acc.walls_clipped_junction, "walls_dropped_junction": acc.walls_dropped_junction,
-		"fence_pieces_dropped": acc.fences_dropped, "wall_pieces_refined": acc.wall_refined, "deck_edge_fans": acc.edge_fans, "deck_edge_fan_triangles": acc.edge_fan_triangles, "deck_edge_fans_failed": acc.edge_fans_failed,
+		"fence_pieces_dropped": acc.fences_dropped, "fence_pieces_clipped_at_deck": acc.fences_clipped, "wall_pieces_refined": acc.wall_refined, "deck_edge_fans": acc.edge_fans, "deck_edge_fan_triangles": acc.edge_fan_triangles, "deck_edge_fans_failed": acc.edge_fans_failed,
 		"wall_pieces_at_opening_offset": acc.walls_in_opening,
 		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "smooth_splits_past_refine_depth": acc.smooth_splits, "centroid_splits": acc.centroid_splits,
 		"ownership_cut_cells": acc.cut_cells, "ownership_cut_points": acc.cut_points, "fold_points": acc.fold_points, "three_owner_cells_uncut": acc.three_owner_cells,
@@ -2351,17 +2352,42 @@ static func _bake_fence(z: Dictionary, r: Region, paths: Array[BakePath], sep: f
 			var h0: float = _zone_height(r, p0)
 			var h1: float = _zone_height(r, p1)
 			var hm: float = (h0 + h1) * 0.5
-			var drop: bool = false
-			for bp in paths:
-				if bp.deck_excess(mid, hm - sep, hm + sep) <= 0.0 or (bp.index >= 0 and bp.excess(mid, hm - sep, hm + sep) < -JUNCTION_EPS):
-					drop = true
-					break
-			if drop:
-				acc.fences_dropped += 1
-				continue
+			if _fence_drop(paths, mid, hm, sep):
+				# Round 13: a piece straddling a deck edge keeps its off-deck part (the frozen fence edge
+				# holds a kart in the zone right up to the deck); dropped whole only when both ends are dropped.
+				var d0: bool = _fence_drop(paths, p0, hm, sep)
+				var d1: bool = _fence_drop(paths, p1, hm, sep)
+				if d0 == d1:
+					acc.fences_dropped += 1
+					continue
+				var lo: float = 0.0
+				var hi: float = 1.0
+				for it in ROOT_BISECT:
+					var u: float = (lo + hi) * 0.5
+					if _fence_drop(paths, p0.lerp(p1, u), hm, sep) == d0:
+						lo = u
+					else:
+						hi = u
+				var q0: Vector2 = p0
+				if d0:
+					p0 = q0.lerp(p1, hi)
+				else:
+					p1 = q0.lerp(p1, lo)
+				h0 = _zone_height(r, p0)
+				h1 = _zone_height(r, p1)
+				acc.fences_clipped += 1
 			_wall_quad(faces, Vector3(p0.x, h0 - WALL_BELOW, p0.y), Vector3(p1.x, h1 - WALL_BELOW, p1.y),
 					Vector3(p0.x, h0 + WALL_HEIGHT, p0.y), Vector3(p1.x, h1 + WALL_HEIGHT, p1.y), Vector3(n2.x, 0.0, n2.y))
 	acc.walls[attr_id] = faces
+
+
+## True when a fence point at [param p] (zone height [param hm]) is dropped: on a road deck at the
+## level, or inside a branch corridor (_bake_fence).
+static func _fence_drop(paths: Array[BakePath], p: Vector2, hm: float, sep: float) -> bool:
+	for bp in paths:
+		if bp.deck_excess(p, hm - sep, hm + sep) <= 0.0 or (bp.index >= 0 and bp.excess(p, hm - sep, hm + sep) < -JUNCTION_EPS):
+			return true
+	return false
 
 
 ## The MoverDef of mover doc [param m] with id [param id], or null for an unknown kind.
