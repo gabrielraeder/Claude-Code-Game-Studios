@@ -473,3 +473,8 @@ The worst entries (+0.06 to +0.13 m, lateral 8.85-8.99, just inside reach) hit t
 1. Flares (10): owner decision, options (a) / (b) / (c) above.
 2. Main 167.75 -1: tool march fix (above).
 3. B2 zone ground over the deck (open-edge band 97-104): diagnosis only, not applied.
+
+## Round 14 (2026-11-24 08:24; last short task, report by 08:50)
+- [x] Tool: `_clamp_near`: when the mesh stops before the frozen truth (frozen-stop rows), the clamp is re-checked at 1 cm steps (RECHECK_STEP) within 1 m (RECHECK_SPAN) of the mesh hit; a clamp found there becomes the truth (main 167.75: the 1 cm clamp at the drawbridge notch tip).
+- [x] Equivalence 08:24-08:26 (`equivalence_report.md`, `equivalence_run.txt`), exit 1: main 167.75 FIXED (the junction row is now 0 of 1,181, max 0.0172). Allow-list 4 entries, 4 reproduced, 0 stale. Held rows: height 1 (listed), surface 0, wall 0. **10 unlisted = exactly the 10 flare samples** (main +1 at 25.25, 25.50, 25.75, 26.00, 26.50, 106.25, 106.50, 106.75, 107.00, 107.25): owner decision.
+- [x] Bake, second run with B1, 08:27-08:30 (`bake_run.txt`) **exit 0**: MESH HASH Castle 8ba73271... and Dungeon cc634a84..., IDENTICAL to the 08:06 run (B1 is deterministic). 87,461 / 83,080 triangles, every check 0.

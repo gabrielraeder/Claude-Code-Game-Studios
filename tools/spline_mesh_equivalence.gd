@@ -73,6 +73,10 @@ const CLOSURE_REACH: float = 40.0
 ## Smallest step (m) of the frozen-stop clamp march, and how far (m) before a fence crossing the kart's
 ## zone is tested (_frozen_stop); tool constants.
 const MIN_MARCH: float = 0.0005
+## Local re-check of the frozen clamp around a mesh hit that the truth puts too early: span (m) each side
+## and step (m); tool constants.
+const RECHECK_SPAN: float = 1.0
+const RECHECK_STEP: float = 0.01
 const FENCE_SIDE: float = 0.01
 ## Piece length (m) of the frozen-stop rows' piecewise sweep (_piecewise_sweep).
 const SWEEP_PIECE: float = 1.0
@@ -575,6 +579,13 @@ func _wall_samples(rows: Dictionary) -> int:
 				if row != ROW_W:
 					# Frozen-stop rows: the probe follows the queried road's height (round 12).
 					hit_off = _piecewise_sweep(c, dir, seg, float(wt["yc"]), far)
+					if is_finite(hit_off) and (not is_finite(truth) or truth < 0.0 or hit_off < truth - WALL_TOL):
+						# The mesh stops before the frozen truth: re-check the clamp at RECHECK_STEP within
+						# RECHECK_SPAN of the mesh hit (a clamp region narrower than the march step, round 13).
+						var near: float = _clamp_near(c, dir, seg, float(wt["yc"]), hit_off)
+						if is_finite(near):
+							truth = near
+							where += ", frozen clamp found at %.3f by the 1 cm re-check" % near
 					if is_finite(hit_off):
 						hitp = _whit.point
 						if is_finite(truth):
@@ -698,6 +709,27 @@ func _frozen_stop(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> 
 		# Never farther than half the remaining room to the wall offset, so a clamp region narrower than
 		# WALL_MARCH (a notch tip: 1 cm at main 167.75, round 13) is not stepped over.
 		s += clampf((q.wall_offset - absf(q.lateral)) * 0.5, MIN_MARCH, WALL_MARCH)
+	return INF
+
+
+## The first frozen clamp (|lateral| > wall_offset on the hinted query, as _frozen_stop) within
+## RECHECK_SPAN m of [param s_hit], marched at RECHECK_STEP m (the hint carried from the ray's start, in
+## _frozen_stop's steps up to there); INF when there is none.
+func _clamp_near(c: Vector2, dir: Vector2, seg: int, yc: float, s_hit: float) -> float:
+	var hint: int = seg
+	var s: float = 0.0
+	var lo: float = maxf(s_hit - RECHECK_SPAN, 0.0)
+	while s < lo:
+		var q: TrackModel.Query = _model.query(c + dir * s, hint, yc)
+		hint = q.segment
+		s = minf(s + clampf((q.wall_offset - absf(q.lateral)) * 0.5, MIN_MARCH, WALL_MARCH), lo)
+	s = lo
+	while s <= s_hit + RECHECK_SPAN:
+		var q: TrackModel.Query = _model.query(c + dir * s, hint, yc)
+		hint = q.segment
+		if absf(q.lateral) > q.wall_offset:
+			return s
+		s += RECHECK_STEP
 	return INF
 
 
