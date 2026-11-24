@@ -1,7 +1,8 @@
 extends GdUnitTestSuite
 ## Core-rebuild story 008: tools/legacy_test_bake.gd turns the extractor's neutral JSON into
-## TrackCollisionData. Runs the bake on a tiny hand-made JSON fixture (a 48-sided closed loop with
-## one boost pad, one slick zone, one ramp and one barrel mover), built by a factory and
+## TrackCollisionData. Runs the bake on tiny hand-made JSON fixtures (a 48-sided closed loop with
+## one boost pad, one slick zone, one ramp and one barrel mover; a two-road seam; four other mover
+## kinds; a wall opening; two levels over a banked loop; planted deck and wall holes), built by factories and
 ## round-tripped through JSON text, so no file I/O and no frozen game. The query is built only
 ## through CollisionBootCheck.checked_query. Retired with the bake at A3 (story 065).
 
@@ -336,9 +337,297 @@ func test_wrong_format_version_is_refused() -> void:
 	assert_object(baked.data).is_null()
 
 
-func test_bake_is_deterministic() -> void:
-	var a: Bake.BakeResult = _bake()
-	var b: Bake.BakeResult = _bake()
-	assert_bool(a.data.ground_faces == b.data.ground_faces).is_true()
-	assert_bool(a.data.surface_of_face == b.data.surface_of_face).is_true()
-	assert_bool(a.data.wall_faces == b.data.wall_faces).is_true()
+func test_bake_is_deterministic_on_every_fixture_movers_included() -> void:
+	# Arrange: the base fixture (barrel), the two-road seam fixture and the four-mover fixture.
+	for make in [_fixture_doc, _seam_fixture_doc, _movers_fixture_doc, _levels_fixture_doc]:
+		# Act: two bakes of the same document.
+		var a: Bake.BakeResult = Bake.bake_doc(make.call(), _surfaces, _walls)
+		var b: Bake.BakeResult = Bake.bake_doc(make.call(), _surfaces, _walls)
+		# Assert: the same bytes (faces, ids, walls, every mover's definition and keys).
+		assert_str(a.problem).is_empty()
+		assert_bool(a.data.ground_faces == b.data.ground_faces).is_true()
+		assert_bool(a.data.surface_of_face == b.data.surface_of_face).is_true()
+		assert_bool(a.data.wall_faces == b.data.wall_faces).is_true()
+		assert_str(Bake.mesh_hash(a)).is_equal(Bake.mesh_hash(b))
+		assert_int(a.data.movers.size()).is_equal(b.data.movers.size())
+
+
+## Mover fixture (round 10): portcullis (gate, stop), drawbridge (gate, lowers), cart and burst on the
+## base loop, two keys each (progress 0 then 1). Sizes in m, the drawbridge angle in degrees.
+const GATE_SPAN: Vector2 = Vector2(10.0, 12.0)
+const DRAWBRIDGE_SPAN: Vector2 = Vector2(40.0, 46.0)
+const GRILLE_HEIGHT: float = 3.0
+const LIFT_HEIGHT: float = 2.5
+const RAISED_ANGLE: float = 60.0
+const DECK_HALF_WIDTH: float = 3.5
+const CART_SIZE: Vector3 = Vector3(1.6, 1.2, 2.4)
+const BURST_RADIUS: float = 0.8
+const BURST_HEIGHT: float = 2.0
+const VENT_HEIGHT: float = -0.5
+
+
+## The base fixture with the four movers in place of the barrel, round-tripped through JSON text.
+static func _movers_fixture_doc() -> Dictionary:
+	var doc: Dictionary = _fixture_doc()
+	var p0: Vector2 = _vertex(4)
+	var t0: Vector2 = (_vertex(5) - _vertex(3)).normalized()
+	var common: Dictionary = {"path": -1, "lane_offset": 0.0, "phase": 0.0, "traveler": false, "shuttle": false,
+			"key_t": [0.0, 1.0], "key_pos": [p0.x, 0.0, p0.y, p0.x, 0.0, p0.y], "key_progress": [0.0, 1.0],
+			"key_tangent": [t0.x, t0.y, t0.x, t0.y], "key_slope": [0.0, 0.0], "key_distance": [0.0, 0.0],
+			"schedule_period": 2.0, "period": 2.0, "solid_body": true}
+	var gate: Dictionary = common.duplicate(true)
+	gate.merge({"id": "portcullis_0", "kind": "gate", "visual": "portcullis", "hit_effect": "stop",
+			"path_from": GATE_SPAN.x, "path_to": GATE_SPAN.y, "line_tangent": [t0.x, t0.y], "line_point": [p0.x, 0.0, p0.y],
+			"line_wall_offset": WALL_OFFSET, "grille_height": GRILLE_HEIGHT, "lift_height": LIFT_HEIGHT}, true)
+	var bridge: Dictionary = common.duplicate(true)
+	bridge.merge({"id": "drawbridge_0", "kind": "gate", "visual": "drawbridge", "hit_effect": "fall",
+			"path_from": DRAWBRIDGE_SPAN.x, "path_to": DRAWBRIDGE_SPAN.y, "hinge_tangent": [t0.x, t0.y],
+			"raised_angle_deg": RAISED_ANGLE, "deck_half_width": DECK_HALF_WIDTH}, true)
+	var cart: Dictionary = common.duplicate(true)
+	cart.merge({"id": "cart_0", "kind": "cart", "visual": "cart", "hit_effect": "spin", "path_from": 0.0, "path_to": 0.0,
+			"cart_width": CART_SIZE.x, "cart_height": CART_SIZE.y, "cart_length": CART_SIZE.z}, true)
+	var burst: Dictionary = common.duplicate(true)
+	burst.merge({"id": "burst_0", "kind": "burst", "visual": "burst", "hit_effect": "launch", "path_from": 0.0, "path_to": 0.0,
+			"solid_body": false, "column_radius": BURST_RADIUS, "column_height": BURST_HEIGHT, "vent_height": VENT_HEIGHT}, true)
+	doc["movers"] = [gate, bridge, cart, burst]
+	return JSON.parse_string(JSON.stringify(doc, "", true, true)) as Dictionary
+
+
+func test_portcullis_becomes_a_solid_box_lifted_by_lift_height_when_open() -> void:
+	# Arrange / act
+	var baked: Bake.BakeResult = Bake.bake_doc(_movers_fixture_doc(), _surfaces, _walls)
+	assert_str(baked.problem).is_empty()
+	var m: MoverDef = baked.data.movers[0]
+	# Assert: a solid box, the grille's half height, raised LIFT_HEIGHT at progress 0 over progress 1.
+	assert_int(m.shape).is_equal(MoverDef.Shape.BOX)
+	assert_bool(m.solid).is_true()
+	assert_float(m.half_extents.y).is_equal_approx(GRILLE_HEIGHT * 0.5, 0.0001)
+	assert_float(m.key_pos[0].y - m.key_pos[1].y).is_equal_approx(LIFT_HEIGHT, 0.0001)
+	assert_str(m.layout_error()).is_empty()
+
+
+func test_drawbridge_becomes_a_solid_deck_box_turned_by_the_raised_angle() -> void:
+	# Arrange / act
+	var baked: Bake.BakeResult = Bake.bake_doc(_movers_fixture_doc(), _surfaces, _walls)
+	var m: MoverDef = baked.data.movers[1]
+	var q0: Quaternion = Quaternion(m.key_rot[0].x, m.key_rot[0].y, m.key_rot[0].z, m.key_rot[0].w)
+	var q1: Quaternion = Quaternion(m.key_rot[1].x, m.key_rot[1].y, m.key_rot[1].z, m.key_rot[1].w)
+	# Assert: a solid box as wide as the deck, as long as its span, turned by the raised angle at progress 1.
+	assert_int(m.shape).is_equal(MoverDef.Shape.BOX)
+	assert_bool(m.solid).is_true()
+	assert_float(m.half_extents.x).is_equal_approx(DECK_HALF_WIDTH, 0.0001)
+	assert_float(m.half_extents.z).is_equal_approx((DRAWBRIDGE_SPAN.y - DRAWBRIDGE_SPAN.x) * 0.5, 0.0001)
+	assert_float(rad_to_deg(q0.angle_to(q1))).is_equal_approx(RAISED_ANGLE, 0.01)
+	# The deck under the drawbridge span is the mover's: the bake leaves it out (a path-end row each side).
+	assert_int(int(baked.stats["deck_open_edges"]["path_end_or_gate"])).is_greater(0)
+
+
+func test_cart_and_burst_become_their_shapes_with_their_solid_flags() -> void:
+	# Arrange / act
+	var baked: Bake.BakeResult = Bake.bake_doc(_movers_fixture_doc(), _surfaces, _walls)
+	var cart: MoverDef = baked.data.movers[2]
+	var burst: MoverDef = baked.data.movers[3]
+	# Assert
+	assert_int(cart.shape).is_equal(MoverDef.Shape.BOX)
+	assert_bool(cart.solid).is_true()
+	assert_vector(cart.half_extents).is_equal_approx(CART_SIZE * 0.5, Vector3.ONE * 0.0001)
+	assert_int(burst.shape).is_equal(MoverDef.Shape.CYLINDER)
+	assert_bool(burst.solid).is_false()
+	assert_float(burst.radius).is_equal_approx(BURST_RADIUS, 0.0001)
+	assert_float(burst.key_pos[1].y - burst.key_pos[0].y).is_equal_approx(BURST_HEIGHT, 0.0001)
+	for m in baked.data.movers:
+		assert_str(m.layout_error()).is_empty()
+
+
+## Opening fixture: the +1 side (the loop's inside) has no wall on samples OPEN_FROM..OPEN_TO.
+const OPEN_FROM: int = 30
+const OPEN_TO: int = 33
+
+
+func test_wall_opening_has_no_wall_and_the_other_side_keeps_its_wall() -> void:
+	# Arrange: open the +1 side over a few samples.
+	var doc: Dictionary = _fixture_doc()
+	var opening: Array = doc["paths"][0]["opening"]
+	for i in range(OPEN_FROM, OPEN_TO + 1):
+		opening[i] = 1
+	var baked: Bake.BakeResult = Bake.bake_doc(doc, _surfaces, _walls)
+	assert_str(baked.problem).is_empty()
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_query = checked.query
+	var hit: WallHit = WallHit.new()
+	var c: Vector2 = _vertex(OPEN_FROM).lerp(_vertex(OPEN_FROM + 1), 0.5)
+	var inward: Vector2 = -c.normalized()
+	# Act: sweep both sides from the centre line in the opening.
+	var to_in: Vector2 = c + inward * (WALL_OFFSET + SWEEP_EXTRA)
+	var blocked_in: bool = _query.sweep_walls(QueryCursor.new(), Vector3(c.x, SWEEP_LIFT, c.y), Vector3(to_in.x, SWEEP_LIFT, to_in.y), SWEEP_RADIUS, 0.0, hit)
+	var to_out: Vector2 = c - inward * (WALL_OFFSET + SWEEP_EXTRA)
+	var blocked_out: bool = _query.sweep_walls(QueryCursor.new(), Vector3(c.x, SWEEP_LIFT, c.y), Vector3(to_out.x, SWEEP_LIFT, to_out.y), SWEEP_RADIUS, 0.0, hit)
+	# Assert
+	assert_int(int(baked.stats["walls_dropped_opening"])).is_greater(0)
+	assert_bool(blocked_in).override_failure_message("a wall stands in the opening").is_false()
+	assert_bool(blocked_out).is_true()
+
+
+## Summed XZ area (m^2) and area-weighted XZ centroid of the ground triangles with surface [param sid].
+static func _surface_area(data: TrackCollisionData, sid: int) -> Vector3:
+	var area: float = 0.0
+	var cen: Vector2 = Vector2.ZERO
+	for t in data.surface_of_face.size():
+		if data.surface_of_face[t] != sid:
+			continue
+		var a: Vector2 = Vector2(data.ground_faces[t * 3].x, data.ground_faces[t * 3].z)
+		var b: Vector2 = Vector2(data.ground_faces[t * 3 + 1].x, data.ground_faces[t * 3 + 1].z)
+		var c: Vector2 = Vector2(data.ground_faces[t * 3 + 2].x, data.ground_faces[t * 3 + 2].z)
+		var ar: float = absf((b - a).cross(c - a)) * 0.5
+		area += ar
+		cen += (a + b + c) / 3.0 * ar
+	return Vector3(area, cen.x / area, cen.y / area) if area > 0.0 else Vector3.ZERO
+
+
+func test_pad_and_slick_surfaces_cover_their_outlines_where_they_are() -> void:
+	# Arrange / act
+	var baked: Bake.BakeResult = _bake()
+	var pad: Vector3 = _surface_area(baked.data, _surfaces.type_of(&"boost_pad").id)
+	var slick: Vector3 = _surface_area(baked.data, _surfaces.type_of(&"slick").id)
+	# Assert: the clipped areas match the outlines within 1 %, centred on them within 5 cm.
+	var pad_area: float = 4.0 * PAD_HALF.x * PAD_HALF.y
+	assert_float(pad.x).is_equal_approx(pad_area, pad_area * 0.01)
+	assert_vector(Vector2(pad.y, pad.z)).is_equal_approx(_vertex(PAD_SAMPLE), Vector2.ONE * 0.05)
+	var slick_area: float = 4.0 * SLICK_HALF * SLICK_HALF
+	assert_float(slick.x).is_equal_approx(slick_area, slick_area * 0.01)
+	assert_vector(Vector2(slick.y, slick.z)).is_equal_approx(_vertex(SLICK_SAMPLE), Vector2.ONE * 0.05)
+
+
+## Levels fixture: a straight branch crossing over the loop at sample 0, LEVEL_UP above it (more than
+## the level separation, so the two are separate levels), and the loop banked BANK_DEG.
+const LEVEL_UP: float = 3.4
+const BANK_DEG: float = 8.0
+## Lateral (m) of the ramp-on-bank probe, on the +1 side.
+const RAMP_PROBE_LAT: float = 2.0
+
+
+static func _levels_fixture_doc() -> Dictionary:
+	var doc: Dictionary = _seam_fixture_doc()
+	var branch: Dictionary = (doc["paths"] as Array)[1]
+	var pts: Array = branch["points"]
+	for i in range(0, pts.size(), 2):
+		pts[i] = LOOP_RADIUS
+	var ys: Array = branch["y"]
+	for i in ys.size():
+		ys[i] = LEVEL_UP
+	branch["id"] = "over_branch"
+	var banks: Array = doc["paths"][0]["bank"]
+	for i in banks.size():
+		banks[i] = deg_to_rad(BANK_DEG)
+	return JSON.parse_string(JSON.stringify(doc, "", true, true)) as Dictionary
+
+
+func test_two_levels_each_hold_a_cast_from_just_above_them() -> void:
+	# Arrange: the crossing (the upper branch over the loop's deck at sample 0).
+	var baked: Bake.BakeResult = Bake.bake_doc(_levels_fixture_doc(), _surfaces, _walls)
+	assert_str(baked.problem).is_empty()
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_query = checked.query
+	var hit: GroundHit = GroundHit.new()
+	var p: Vector2 = Vector2(LOOP_RADIUS, 0.0) + PROBE_NUDGE
+	var lower: float = PROBE_NUDGE.x * -tan(deg_to_rad(BANK_DEG))
+	# Act / assert: from over the top level the branch; from between the levels the banked loop deck.
+	assert_bool(_query.cast_ground(QueryCursor.new(), Vector3(p.x, LEVEL_UP + CAST_START, p.y), Vector3.DOWN, CAST_LENGTH, 0.0, hit)).is_true()
+	assert_float(hit.point.y).is_equal_approx(LEVEL_UP, HEIGHT_TOL)
+	assert_bool(_query.cast_ground(QueryCursor.new(), Vector3(p.x, LEVEL_UP - 1.0, p.y), Vector3.DOWN, CAST_LENGTH, 0.0, hit)).is_true()
+	assert_float(hit.point.y).is_equal_approx(lower, HEIGHT_TOL)
+
+
+func test_ramp_on_a_banked_deck_rises_over_the_banked_surface() -> void:
+	# Arrange
+	var baked: Bake.BakeResult = Bake.bake_doc(_levels_fixture_doc(), _surfaces, _walls)
+	assert_str(baked.problem).is_empty()
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_query = checked.query
+	var a: Vector2 = _vertex(RAMP_SAMPLE)
+	var ab: Vector2 = _vertex(RAMP_SAMPLE + 1) - a
+	var n: Vector2 = Vector2(-ab.y, ab.x).normalized()
+	var p: Vector2 = a + ab.normalized() * (RAMP_LENGTH * 0.5) + n * RAMP_PROBE_LAT
+	var hit: GroundHit = GroundHit.new()
+	# Act
+	var found: bool = _query.cast_ground(QueryCursor.new(), Vector3(p.x, CAST_START + RAMP_LIP, p.y), Vector3.DOWN, CAST_LENGTH + RAMP_LIP, 0.0, hit)
+	# Assert: the banked deck height there plus half the lip, on trick_ramp.
+	assert_bool(found).is_true()
+	assert_int(hit.surface_id).is_equal(_surfaces.type_of(&"trick_ramp").id)
+	assert_float(hit.point.y).is_equal_approx(RAMP_PROBE_LAT * tan(deg_to_rad(BANK_DEG)) + RAMP_LIP * 0.5, HEIGHT_TOL)
+
+
+func test_footprint_sweep_and_wall_closure_pass_on_every_fixture() -> void:
+	for make in [_fixture_doc, _seam_fixture_doc, _levels_fixture_doc]:
+		# Arrange
+		var baked: Bake.BakeResult = Bake.bake_doc(make.call(), _surfaces, _walls)
+		var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+		assert_str(checked.problem).is_empty()
+		# Act
+		var foot: Dictionary = Bake.footprint_report(checked.query, baked)
+		var wc: Dictionary = Bake.wall_closure_report(checked.query, baked)
+		checked.query.dispose()
+		# Assert
+		assert_int(int(foot["casts"])).is_greater(1000)
+		assert_int(int(foot["fell"])).override_failure_message(str(foot["listed"])).is_equal(0)
+		assert_int(int(wc["probes"])).is_greater(100)
+		assert_int(int(wc["open"])).override_failure_message(str(wc["listed"])).is_equal(0)
+
+
+## Planted holes: the deck (wall) triangles whose XZ centroid is within DECK_HOLE_RADIUS (WALL_HOLE_RADIUS) m of the
+## hole centre are removed (the flat fixture's deck cells are up to 1.5 x 2.5 m; wall chords 0.25 m).
+const DECK_HOLE_RADIUS: float = 1.5
+const WALL_HOLE_RADIUS: float = 0.6
+
+
+func test_footprint_sweep_finds_a_removed_deck_patch() -> void:
+	# Arrange: remove the deck triangles around a plain road point (the floor is under it).
+	var baked: Bake.BakeResult = _bake()
+	var hole: Vector2 = _vertex(PAD_SAMPLE + 6)
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	for t in baked.data.surface_of_face.size():
+		var cen: Vector3 = (baked.data.ground_faces[t * 3] + baked.data.ground_faces[t * 3 + 1] + baked.data.ground_faces[t * 3 + 2]) / 3.0
+		if Vector2(cen.x, cen.z).distance_to(hole) < DECK_HOLE_RADIUS:
+			continue
+		faces.append_array(baked.data.ground_faces.slice(t * 3, t * 3 + 3))
+		ids.append(baked.data.surface_of_face[t])
+	assert_int(ids.size()).is_less(baked.data.surface_of_face.size())
+	baked.data.ground_faces = faces
+	baked.data.surface_of_face = ids
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_query = checked.query
+	# Act
+	var foot: Dictionary = Bake.footprint_report(_query, baked)
+	# Assert
+	assert_int(int(foot["fell"])).is_greater(0)
+
+
+func test_wall_closure_finds_a_removed_wall_piece() -> void:
+	# Arrange: remove the wall triangles around the outer wall at one sample.
+	var baked: Bake.BakeResult = _bake()
+	var hole: Vector2 = _vertex(PAD_SAMPLE + 6) * ((LOOP_RADIUS + WALL_OFFSET) / LOOP_RADIUS)
+	var kept: Array[PackedVector3Array] = []
+	var removed: int = 0
+	for faces in baked.data.wall_faces:
+		var out: PackedVector3Array = PackedVector3Array()
+		for t in range(0, faces.size(), 3):
+			var cen: Vector3 = (faces[t] + faces[t + 1] + faces[t + 2]) / 3.0
+			if Vector2(cen.x, cen.z).distance_to(hole) < WALL_HOLE_RADIUS:
+				removed += 1
+				continue
+			out.append_array(faces.slice(t, t + 3))
+		kept.append(out)
+	assert_int(removed).is_greater(0)
+	baked.data.wall_faces = kept
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_query = checked.query
+	# Act
+	var wc: Dictionary = Bake.wall_closure_report(_query, baked)
+	# Assert
+	assert_int(int(wc["open"])).is_greater(0)

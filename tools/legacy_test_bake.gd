@@ -160,6 +160,32 @@ const AREA_EPS: float = 0.0001
 ## Relative area mismatch of a clip (Clipper rounds coordinates) above which the clip is taken to
 ## have made a hole; geometry, not tuning.
 const CLIP_AREA_REL: float = 0.01
+## Footprint sweep (footprint_report, story 008 round 10): an independent dense lattice over every
+## deck's frozen footprint, FOOT_ALONG m between cross-sections and at most FOOT_LAT m across,
+## FOOT_EDGE_IN m inside the frozen deck edges (found by marching FOOT_EDGE_MARCH m out from the
+## centre line, then FOOT_EDGE_BISECT bisections). Each point is cast down from FOOT_CAST_START m over
+## its own road's height there (per level: a deck above it is never seen); a hit more than
+## FOOT_FALL_TOL m under the lowest frozen candidate height (or on the floor) is a fall-through.
+const FOOT_ALONG: float = 0.5
+const FOOT_LAT: float = 0.25
+const FOOT_EDGE_IN: float = 0.01
+const FOOT_EDGE_MARCH: float = 0.25
+const FOOT_EDGE_BISECT: int = 14
+const FOOT_CAST_START: float = 0.5
+const FOOT_FALL_TOL: float = 0.25
+## A ground hit within this (m) of ground_y is the floor; geometry, not tuning.
+const FLOOR_HIT_EPS: float = 0.0001
+## Wall-chord closure probe (wall_closure_report): at every unclipped wall chord's middle and at
+## every joint with the previous chord, a WALL_CLOSURE_RADIUS sphere swept along the chord normal from
+## WALL_CLOSURE_IN m inside to WALL_CLOSURE_OUT m outside, WALL_CLOSURE_LIFT m over the road there.
+## It must stop no more than WALL_CLOSURE_TOL m past the chord line.
+const WALL_CLOSURE_IN: float = 0.1
+const WALL_CLOSURE_OUT: float = 0.1
+const WALL_CLOSURE_LIFT: float = 0.5
+const WALL_CLOSURE_RADIUS: float = 0.001
+const WALL_CLOSURE_TOL: float = 0.001
+## R2 sequence constant (1/plastic number): the lateral phase of each footprint cross-section; math.
+const R2_A1: float = 0.7548776662466927
 ## Core surface kinds of the pads, ramps and the plain deck, and core wall attribute of fences.
 const KIND_ROAD: StringName = &"road"
 const KIND_PAD: StringName = &"boost_pad"
@@ -181,6 +207,17 @@ class BakeResult:
 	## height, z; and per probe the other side's frozen height (seam_alt).
 	var seam_points: PackedVector3Array = PackedVector3Array()
 	var seam_alt: PackedFloat32Array = PackedFloat32Array()
+	## The paths, gate-deck spans (path index -> PackedVector2Array), level separation and floor
+	## height of the bake, for footprint_report().
+	var paths: Array[BakePath] = []
+	var gate_spans: Dictionary = {}
+	var sep: float = 0.0
+	var ground_y: float = 0.0
+	## Unclipped wall chords as (x, road height, z) pairs, their outward XZ direction, and per chord 1
+	## when it starts exactly where the previous chord on its side ends (a joint), for wall_closure_report().
+	var wall_chords: PackedVector3Array = PackedVector3Array()
+	var wall_chord_out: PackedVector2Array = PackedVector2Array()
+	var wall_chord_joint: PackedByteArray = PackedByteArray()
 
 
 ## One path (centre line) of the JSON, with the frozen per-sample arrays and the frozen
@@ -418,6 +455,10 @@ class Acc:
 	## Seam probes at the ownership cut points: x, one side's frozen height, z; and the other side's.
 	var seam_points: PackedVector3Array = PackedVector3Array()
 	var seam_alt: PackedFloat32Array = PackedFloat32Array()
+	## Unclipped wall chords (see BakeResult.wall_chords).
+	var wall_chords: PackedVector3Array = PackedVector3Array()
+	var wall_chord_out: PackedVector2Array = PackedVector2Array()
+	var wall_chord_joint: PackedByteArray = PackedByteArray()
 	var edge_splits: int = 0
 	var smooth_splits: int = 0
 	var centroid_splits: int = 0
@@ -487,7 +528,9 @@ func _initialize() -> void:
 			print("FAIL %s bake: %s" % [id, baked.problem])
 			failures += 1
 			continue
-		print("BAKED %s in %.1f s: %s" % [id, float(Time.get_ticks_msec() - t0) / 1000.0, JSON.stringify(baked.stats)])
+		var bake_s: float = float(Time.get_ticks_msec() - t0) / 1000.0
+		print("BAKED %s: %s" % [id, JSON.stringify(baked.stats)])
+		print("MESH HASH %s: %s" % [id, mesh_hash(baked)])
 		for note in baked.notes:
 			print("  note: %s" % note)
 		var budget: String = budget_problem(baked)
@@ -518,6 +561,21 @@ func _initialize() -> void:
 					else:
 						print("FAIL %s: %s" % [id, step])
 						failures += 1
+					var t1: int = Time.get_ticks_msec()
+					var foot: Dictionary = footprint_report(checked.query, baked)
+					if int(foot["fell"]) == 0:
+						print("PASS %s: footprint sweep, none of the %d casts falls through (%d needed the candidate recast)" % [id, int(foot["casts"]), int(foot["recast"])])
+					else:
+						print("FAIL %s: footprint sweep, %d of %d casts fell through: %s" % [id, int(foot["fell"]), int(foot["casts"]), foot["listed"]])
+						failures += 1
+					var t2: int = Time.get_ticks_msec()
+					var wc: Dictionary = wall_closure_report(checked.query, baked)
+					if int(wc["open"]) == 0:
+						print("PASS %s: wall-chord closure, none of the %d probes passes a chord by more than %.3f m (%d stopped in front, max past %.5f m)" % [id, int(wc["probes"]), WALL_CLOSURE_TOL, int(wc["in_front"]), float(wc["max_past"])])
+					else:
+						print("FAIL %s: wall-chord closure, %d of %d probes pass a chord by more than %.3f m: %s" % [id, int(wc["open"]), int(wc["probes"]), WALL_CLOSURE_TOL, wc["listed"]])
+						failures += 1
+					print("TIME %s: bake %.1f s, footprint sweep %.1f s, wall closure %.1f s" % [id, bake_s, float(t2 - t1) / 1000.0, float(Time.get_ticks_msec() - t2) / 1000.0])
 				checked.query.dispose()
 			else:
 				print("FAIL %s %s: %s" % [id, variant, checked.problem])
@@ -691,6 +749,13 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 	result.step_points = acc.step_points
 	result.seam_points = acc.seam_points
 	result.seam_alt = acc.seam_alt
+	result.paths = paths
+	result.gate_spans = removed
+	result.sep = sep
+	result.ground_y = ground_y
+	result.wall_chords = acc.wall_chords
+	result.wall_chord_out = acc.wall_chord_out
+	result.wall_chord_joint = acc.wall_chord_joint
 	result.data = data
 	return result
 
@@ -754,6 +819,182 @@ static func step_cast_problem(query: CollisionQuery, baked: BakeResult) -> Strin
 	if n_bad == 0:
 		return ""
 	return "%d of %d step-vertex casts fell through the deck: %s" % [n_bad, pts.size() / 2, ", ".join(bad)]
+
+
+## SHA-256 (hex) over the baked data: ground faces, surface ids, wall faces and attribute ids, and every
+## mover's definition and keys. Two bakes of one document must print the same hash (determinism).
+static func mesh_hash(baked: BakeResult) -> String:
+	var ctx: HashingContext = HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(baked.data.ground_faces.to_byte_array())
+	ctx.update(baked.data.surface_of_face.to_byte_array())
+	for faces in baked.data.wall_faces:
+		ctx.update(faces.to_byte_array())
+	ctx.update(baked.data.wall_attr_ids.to_byte_array())
+	for m in baked.data.movers:
+		ctx.update(var_to_bytes([m.id, m.shape, m.solid, m.period, m.half_extents, m.radius, m.half_height, m.surface_id, m.wall_attr_id]))
+		ctx.update(m.key_t.to_byte_array())
+		ctx.update(m.key_pos.to_byte_array())
+		ctx.update(m.key_rot.to_byte_array())
+	return ctx.finish().hex_encode()
+
+
+## Footprint sweep: casts down on a dense lattice over every deck's frozen footprint (see FOOT_*),
+## independent of the bake's cells, cut points and seam probes. Per point the cast starts
+## FOOT_CAST_START over the own road's frozen height h0 there, so only this level is seen; a miss, a
+## hit more than FOOT_FALL_TOL under h0 or a floor hit goes to the recast: from over the highest
+## frozen candidate (h0, the own road's other leg and every other road whose deck holds the point at
+## the level) down to FOOT_FALL_TOL under the lowest. A recast that still misses, lands lower or on
+## the floor is a fall-through. Gate-deck spans (movers) are skipped. Returns {"casts", "recast",
+## "fell", "listed"}. Tool time only.
+## [codeblock]
+## var foot: Dictionary = Bake.footprint_report(checked.query, baked)
+## assert(int(foot["fell"]) == 0, foot["listed"])
+## [/codeblock]
+static func footprint_report(query: CollisionQuery, baked: BakeResult) -> Dictionary:
+	var cursor: QueryCursor = QueryCursor.new()
+	var hit: GroundHit = GroundHit.new()
+	var dist: PackedFloat32Array = PackedFloat32Array([0.0])
+	var n: int = 0
+	var recast: int = 0
+	var fell: int = 0
+	var listed: PackedStringArray = PackedStringArray()
+	for bp in baked.paths:
+		var skip: PackedVector2Array = baked.gate_spans.get(bp.index, PackedVector2Array())
+		var n_x: int = int(floor(bp.length / FOOT_ALONG))
+		for k in n_x:
+			var st: Vector2 = bp.seg_t_at((float(k) + 0.5) * FOOT_ALONG)
+			var seg: int = int(st.x)
+			if _in_spans((bp.cumulative[seg] + bp.cumulative[seg + 1]) * 0.5, skip):
+				continue
+			var left: Vector2 = _foot_edge(bp, seg, st.y, -1)
+			var right: Vector2 = _foot_edge(bp, seg, st.y, 1)
+			var width: float = left.distance_to(right)
+			if width <= 2.0 * FOOT_EDGE_IN:
+				continue
+			var n_lat: int = maxi(1, ceili((width - 2.0 * FOOT_EDGE_IN) / FOOT_LAT))
+			var phase: float = fposmod(0.5 + float(k) * R2_A1, 1.0)
+			for j in n_lat:
+				var p: Vector2 = left.lerp(right, (FOOT_EDGE_IN + (width - 2.0 * FOOT_EDGE_IN) * (float(j) + phase) / float(n_lat)) / width)
+				var h0: float = _deck_height(bp, p, seg, st.y, dist)
+				n += 1
+				var got: bool = query.cast_ground(cursor, Vector3(p.x, h0 + FOOT_CAST_START, p.y), Vector3.DOWN, FOOT_CAST_START + FOOT_FALL_TOL, 0.0, hit)
+				if got and _foot_ok(baked, hit.point.y, h0):
+					continue
+				recast += 1
+				var hs: Vector2 = _foot_candidates(baked, bp, p, seg, h0)
+				got = query.cast_ground(cursor, Vector3(p.x, hs.y + FOOT_CAST_START, p.y), Vector3.DOWN, FOOT_CAST_START + (hs.y - hs.x) + FOOT_FALL_TOL, 0.0, hit)
+				if got and _foot_ok(baked, hit.point.y, hs.x):
+					continue
+				fell += 1
+				if listed.size() < EDGES_LISTED:
+					listed.append("path %s (%.3f, %.3f) frozen %.4f..%.4f, %s" % [bp.id, p.x, p.y, hs.x, hs.y, "hit %.4f" % hit.point.y if got else "no hit"])
+	return {"casts": n, "recast": recast, "fell": fell, "listed": ", ".join(listed)}
+
+
+## A footprint hit at [param y] holds a deck whose lowest frozen height is [param low]: not more than
+## FOOT_FALL_TOL under it, and not the floor unless the deck itself is at the floor.
+static func _foot_ok(baked: BakeResult, y: float, low: float) -> bool:
+	if y < low - FOOT_FALL_TOL:
+		return false
+	return not (absf(y - baked.ground_y) <= FLOOR_HIT_EPS and low > baked.ground_y + FLOOR_HIT_EPS * 10.0)
+
+
+## The frozen deck edge of cross-section (seg, f) on [param side]: the first point out along the
+## lerped mitre direction where the road's own frozen excess over its reach turns positive (marched
+## FOOT_EDGE_MARCH, bisected FOOT_EDGE_BISECT times; the inner end is kept); the nominal mitre point
+## when none is found.
+static func _foot_edge(bp: BakePath, seg: int, f: float, side: int) -> Vector2:
+	var c: Vector2 = bp.center(seg, f)
+	var dir: Vector2 = bp.normal(seg, f)
+	var u: Vector2 = dir.normalized() * float(side)
+	var s_max: float = bp.reach(seg, f) * dir.length() + ROOT_SPAN
+	var prev: float = 0.0
+	var s: float = FOOT_EDGE_MARCH
+	while s <= s_max:
+		if _excess_at(bp, c + u * s, seg, false) > 0.0:
+			var lo: float = prev
+			var hi: float = s
+			for it in FOOT_EDGE_BISECT:
+				var mid: float = (lo + hi) * 0.5
+				if _excess_at(bp, c + u * mid, seg, false) > 0.0:
+					hi = mid
+				else:
+					lo = mid
+			return c + u * lo
+		prev = s
+		s += FOOT_EDGE_MARCH
+	return c + dir * (bp.reach(seg, f) * float(side))
+
+
+## Lowest (x) and highest (y) frozen deck height at [param p]: [param h0] (the own road from its
+## segment), the own road's other leg at the level, and every other road whose deck holds p there.
+static func _foot_candidates(baked: BakeResult, bp: BakePath, p: Vector2, seg: int, h0: float) -> Vector2:
+	var lo: float = h0
+	var hi: float = h0
+	for other in baked.paths:
+		if other != bp and not other.bounds.has_point(p):
+			continue
+		var h: PackedFloat32Array = other.nearest(p, -1, -1, h0 - baked.sep, h0 + baked.sep, seg if other == bp else -1)
+		if h[0] < 0.0 or h[2] > other.reach(int(h[0]), h[1]):
+			continue
+		var y: float = other.height(int(h[0]), h[1], h[2] * h[3])
+		lo = minf(lo, y)
+		hi = maxf(hi, y)
+	return Vector2(lo, hi)
+
+
+## Wall-chord closure probe over every unclipped wall chord of [param baked] (see WALL_CLOSURE_*): at
+## the chord middle, and at its start when it is a joint with the previous chord. A probe is open when
+## the sweep misses or stops more than WALL_CLOSURE_TOL past the chord line (a gap between chords, or
+## a chord absent from the query); a stop more than that in front of it (another wall or a mover there,
+## or a start inside one) is counted in "in_front". Returns {"probes", "open", "in_front", "max_past",
+## "listed"}.
+## [codeblock]
+## var wc: Dictionary = Bake.wall_closure_report(checked.query, baked)
+## assert(int(wc["open"]) == 0, wc["listed"])
+## [/codeblock]
+static func wall_closure_report(query: CollisionQuery, baked: BakeResult) -> Dictionary:
+	var cursor: QueryCursor = QueryCursor.new()
+	var hit: WallHit = WallHit.new()
+	var n: int = 0
+	var open: int = 0
+	var front: int = 0
+	var max_past: float = -INF
+	var listed: PackedStringArray = PackedStringArray()
+	for i in baked.wall_chord_out.size():
+		var a3: Vector3 = baked.wall_chords[i * 2]
+		var b3: Vector3 = baked.wall_chords[i * 2 + 1]
+		var a: Vector2 = Vector2(a3.x, a3.z)
+		var b: Vector2 = Vector2(b3.x, b3.z)
+		if a.distance_to(b) <= CLIP_SNAP:
+			continue
+		var cn: Vector2 = Vector2(a.y - b.y, b.x - a.x).normalized()
+		if cn.dot(baked.wall_chord_out[i]) < 0.0:
+			cn = -cn
+		for u in ([0.0, 0.5] if baked.wall_chord_joint[i] == 1 else [0.5]):
+			var q: Vector2 = a.lerp(b, u)
+			var y: float = lerpf(a3.y, b3.y, u) + WALL_CLOSURE_LIFT
+			var from: Vector2 = q - cn * WALL_CLOSURE_IN
+			var to: Vector2 = q + cn * WALL_CLOSURE_OUT
+			n += 1
+			var got: bool = query.sweep_walls(cursor, Vector3(from.x, y, from.y), Vector3(to.x, y, to.y), WALL_CLOSURE_RADIUS, 0.0, hit)
+			if got and hit.started_inside:
+				front += 1
+				continue
+			# Measured from the safe fraction (the sphere centre just short of contact, plus the radius): the
+			# reported contact point comes from a rest query at the unsafe position, up to a radius past the surface.
+			var stop: Vector2 = from.lerp(to, hit.fraction)
+			var past: float = (stop - q).dot(cn) + WALL_CLOSURE_RADIUS if got else INF
+			if got:
+				max_past = maxf(max_past, past)
+			if past > WALL_CLOSURE_TOL:
+				open += 1
+				if listed.size() < EDGES_LISTED:
+					listed.append("(%.4f, %.4f) u %.1f %s" % [q.x, q.y, u, "past %.4f" % past if got else "no hit"])
+			elif past < -WALL_CLOSURE_TOL:
+				front += 1
+	return {"probes": n, "open": open, "in_front": front, "max_past": max_past, "listed": ", ".join(listed)}
 
 
 static func _surface_id(surfaces: SurfaceSet, kind: StringName) -> int:
@@ -1820,11 +2061,13 @@ static func _wall_faces(acc: Acc, attr_id: int) -> PackedVector3Array:
 static func _bake_walls(bp: BakePath, paths: Array[BakePath], sep: float, ground_y: float, attr_id: int, acc: Acc) -> void:
 	var faces: PackedVector3Array = _wall_faces(acc, attr_id)
 	var shared: Dictionary = {}  # "vi:side" -> barrier point, shared by the two segments of a sample
+	var last_end: Dictionary = {}  # side -> end point of the last unclipped chord on that side
 	for seg in bp.seg_count():
 		var k_n: int = maxi(1, ceili((bp.cumulative[seg + 1] - bp.cumulative[seg]) / WALL_STEP))
 		for side in [1, -1]:
 			if not bp.opening.is_empty() and (bp.opening[seg] & (1 if side > 0 else 2)) != 0:
 				acc.walls_dropped_opening += k_n
+				last_end.erase(side)
 				continue
 			var p_prev: Vector2 = _wall_point(bp, seg, 0.0, side, shared, seg)
 			for a in k_n:
@@ -1836,7 +2079,11 @@ static func _bake_walls(bp: BakePath, paths: Array[BakePath], sep: float, ground
 				var leaves: Array = []
 				_wall_refine(bp, seg, side, f0, p0, f1, p1, 0, leaves, acc)
 				for lf in leaves:
-					_wall_piece(bp, paths, sep, ground_y, seg, side, lf[0], lf[2], lf[1], lf[3], faces, acc)
+					if _wall_piece(bp, paths, sep, ground_y, seg, side, lf[0], lf[2], lf[1], lf[3], faces, acc):
+						acc.wall_chord_joint.append(1 if last_end.has(side) and last_end[side] == lf[1] else 0)
+						last_end[side] = lf[3]
+					else:
+						last_end.erase(side)
 	acc.walls[attr_id] = faces
 
 
@@ -1896,8 +2143,9 @@ static func _wall_refine(bp: BakePath, seg: int, side: int, fa: float, pa: Vecto
 
 ## Emits one wall piece p0 (cross-section f0) - p1 (f1) of segment [param seg] on [param side]:
 ## clipped at a junction with another road's corridor and where its chord cuts back into the road.
+## Returns true when the whole chord was emitted (then recorded in acc.wall_chords).
 static func _wall_piece(bp: BakePath, paths: Array[BakePath], sep: float, ground_y: float, seg: int, side: int,
-		f0: float, f1: float, p0: Vector2, p1: Vector2, faces: PackedVector3Array, acc: Acc) -> void:
+		f0: float, f1: float, p0: Vector2, p1: Vector2, faces: PackedVector3Array, acc: Acc) -> bool:
 	var w0: float = bp.wall(seg, f0, side)
 	var w1: float = bp.wall(seg, f1, side)
 	var h0: float = bp.height(seg, f0, w0 * side)
@@ -1909,7 +2157,7 @@ static func _wall_piece(bp: BakePath, paths: Array[BakePath], sep: float, ground
 	var in_m: bool = _inside_other(bp, paths, mid, hm, sep)
 	if in0 and in1 and in_m:
 		acc.walls_dropped_junction += 1
-		return
+		return false
 	if in0 or in1 or in_m:
 		# Partly inside another road's corridor: keep the parts outside it, so the wall
 		# runs exactly up to the junction (clipped, not dropped).
@@ -1925,7 +2173,7 @@ static func _wall_piece(bp: BakePath, paths: Array[BakePath], sep: float, ground
 			_wall_quad(faces, jb0, jb0.lerp(jb1, cw0), jt0, jt0.lerp(jt1, cw0), Vector3(nn.x, 0.0, nn.y))
 		if cw1 > 0.0:
 			_wall_quad(faces, jb1.lerp(jb0, cw1), jb1, jt1.lerp(jt0, cw1), jt1, Vector3(nn.x, 0.0, nn.y))
-		return
+		return false
 	var open: bool = w0 > bp.reach(seg, f0) + OPEN_EPS or w1 > bp.reach(seg, f1) + OPEN_EPS
 	var bot0: float = minf(h0, ground_y) - WALL_BELOW if open else h0 - WALL_BELOW
 	var bot1: float = minf(h1, ground_y) - WALL_BELOW if open else h1 - WALL_BELOW
@@ -1944,8 +2192,12 @@ static func _wall_piece(bp: BakePath, paths: Array[BakePath], sep: float, ground
 			_wall_quad(faces, b0, b0.lerp(b1, u0), t0, t0.lerp(t1, u0), Vector3(n2.x, 0.0, n2.y))
 		if u1 > 0.0:
 			_wall_quad(faces, b1.lerp(b0, u1), b1, t1.lerp(t0, u1), t1, Vector3(n2.x, 0.0, n2.y))
-		return
+		return false
 	_wall_quad(faces, b0, b1, t0, t1, Vector3(n2.x, 0.0, n2.y))
+	acc.wall_chords.append(Vector3(p0.x, h0, p0.y))
+	acc.wall_chords.append(Vector3(p1.x, h1, p1.y))
+	acc.wall_chord_out.append(-n2)
+	return true
 
 
 ## The wall point (frozen barrier, _barrier) of cross-section (seg, f) on [param side]; at a sample

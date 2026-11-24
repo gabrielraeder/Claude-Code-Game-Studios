@@ -12,16 +12,23 @@ extends SceneTree
 ##     a kart up there) and the frozen surface (ramp rise > 0 -> trick_ramp, pad_at -> boost_pad,
 ##     surface_type_at -> its kind, else road). Mesh: cast_ground straight down from RAY_START over
 ##     the true height.
-##   - wall offset: every WALL_SAMPLE_STEP m along every path, both sides. Truth: the frozen
+##   - wall offset: every WALL_SAMPLE_STEP m along every path, both sides. Truth per row: the frozen
 ##     barrier along the sweep ray (_frozen_barrier: where the frozen road's own excess turns
-##     positive, which is where its lateral clamp stops a kart). Mesh: sweep_walls from the centre
-##     line out along the segment normal.
-## Samples in a named band (see the constants) are reported in their own rows and are not held to
-## the tolerances; every other sample is. Writes the report to REPORT_PATH and prints it.
+##     positive, where its lateral clamp stops a kart); in a wall opening the nearer of that and the
+##     first zone fence (zone_escape); at a junction or with no own barrier, the closure exit (where
+##     the ray leaves every corridor at the level). Mesh: sweep_walls from the centre line out along
+##     the segment normal with a WALL_PROBE_RADIUS sphere.
+## Gated rows: the held height / surface / wall rows and the three closure wall rows. A gated
+## failure passes only when ALLOW_PATH lists it (sample id, jump, step-line offset, reason) and it is
+## a step-position residue that still reproduces; a listed entry that no longer reproduces FAILS.
+## Band rows and the diagnostic rows are reported, not gated. Writes the report to REPORT_PATH.
 ##
 ## Run (after the extractor):
-##   godot --headless --path . -s res://tools/spline_mesh_equivalence.gd
-## Exit 0 when every held sample is within tolerance, 1 otherwise (2 when an input is missing).
+##   godot --headless --path . -s res://tools/spline_mesh_equivalence.gd [-- --plant=no-walls]
+## Exit 0 when every gated failure is allow-listed and every allow-list entry reproduces, 1
+## otherwise, 2 when an input (track, JSON, registries, allow-list) is missing or malformed.
+## --plant=no-walls replaces every baked wall with one far-away triangle, samples only the walls and
+## writes no report: the planted-fail check (it must exit 1 with wall misses).
 ## [codeblock]
 ## # build/legacy_tracks/castle_circuit.json must exist (tools/legacy_track_export.gd).
 ## # Output: production/qa/evidence/core-rebuild-story-008/equivalence_report.md
@@ -32,6 +39,13 @@ const Bake = preload("res://tools/legacy_test_bake.gd")
 const TRACK_ID: String = "castle_circuit"
 const JSON_PATH: String = "res://build/legacy_tracks/castle_circuit.json"
 const REPORT_PATH: String = "res://production/qa/evidence/core-rebuild-story-008/equivalence_report.md"
+## The allow-list of held residues (committed data next to this tool).
+const ALLOW_PATH: String = "res://tools/spline_mesh_equivalence_allow.json"
+## A listed entry reproduces when its measured jump and step-line offset are each within this (m) of
+## the listed values; tool constant, not tuning.
+const ALLOW_MATCH: float = 0.001
+## Kart used for the non-gated kart-radius wall row (VehicleStats.radius; the largest core kart).
+const KART_STATS_PATH: String = "res://assets/data/core/vehicles/armored_cart.tres"
 ## Sample counts (about 100k height / surface samples in total, architecture.md Test Harness).
 const DECK_SAMPLES: int = 90000
 const ZONE_SAMPLES: int = 10000
@@ -53,6 +67,8 @@ const WALL_SWEEP_EXTRA: float = 1.0
 ## A frozen wall point this far (m) inside another road's corridor at its level is a junction
 ## (the frozen query lets the kart change road there; the bake drops that wall).
 const JUNCTION_EPS: float = 0.05
+## How far (m) past its start the closure exit (_closure) is searched for.
+const CLOSURE_REACH: float = 40.0
 ## TOLERANCES (story 008 sets them; rationale in the report):
 ## height |mesh - spline| (m), wall offset |mesh - spline| (m), and the surface-boundary band (m)
 ## inside which a surface id may differ.
@@ -74,33 +90,54 @@ const BASELINE: Array = [
 ## Gate-time search: ticks scanned for a time when every gate is down and idle.
 const SIM_DT: float = 1.0 / 60.0
 const GATE_SCAN_TICKS: int = 3600
-## Case-by-case proof of a held failure: the frozen value is probed CASE_PROBE m each side of the
-## sample (4 directions for a height, along the road for a wall); a jump above the row's tolerance
-## inside that distance is a frozen discontinuity there, otherwise the failure is a bake error.
+## Case-by-case analysis of a failure: the frozen value is probed CASE_PROBE m each side of the
+## sample (4 directions for a height, along the road for a wall). A jump above the row's tolerance
+## inside that distance makes the failure a step-position residue (the sample sits within
+## CASE_PROBE of a frozen step line; the step line is then bisected STEP_BISECT times for its
+## offset). Otherwise the frozen value is smooth there and the failure is a bake error.
 const CASE_PROBE: float = 0.01
-## Worst samples listed per row.
+const STEP_BISECT: int = 20
+## A mesh triangle is the leaf under a hit when the hit lies within this (m) of it; tool constant.
+const LEAF_MATCH: float = 0.001
+## Worst samples listed per row, and unlisted gated failures listed in the gate section.
 const WORST_LISTED: int = 10
+## Row names (the gated closure rows and the diagnostic rows are story 008 round 10).
+const ROW_H: String = "height: held"
+const ROW_S: String = "surface: held"
+const ROW_W: String = "wall: held"
+const ROW_OPEN: String = "wall: wall opening (truth: own barrier or zone fence)"
+const ROW_JUNCTION: String = "wall: junction closure (truth: ray leaves every corridor)"
+const ROW_NO_BARRIER: String = "wall: no own barrier, closure (truth: ray leaves every corridor)"
+const ROW_KART: String = "wall: kart-radius sweep (diagnostic)"
+const ROW_WALL_AT: String = "wall: mesh vs wall_at at the sample (diagnostic)"
 
 
 ## Error statistics of one report row.
 class Row:
 	extends RefCounted
 	var name: String = ""
-	var held: bool = true
+	## Gated: its failures count against the exit code unless allow-listed.
+	var gated: bool = true
 	var tol: float = 0.0
 	var errors: PackedFloat32Array = PackedFloat32Array()
 	var fails: int = 0
 	var misses: int = 0
 	var worst: Array = []  # [error, text], largest finite errors (or mismatches)
 	var missed: PackedStringArray = PackedStringArray()  # first misses
-
-	## Per worst entry, the probe data for the case-by-case proof: [kind, p (Vector2), y_ref, extra].
+	## Every failure: [sample id, text, signed error].
+	var fail_list: Array = []
+	## Probe data of the case analysis, by text: ["height", p, y_ref, hit] or ["wall", road, along, side, hit].
 	var cases: Dictionary = {}
+	## Closure rows: samples whose mesh has no wall within the tolerance of the road's own frozen barrier.
+	var own_absent: int = 0
+	var own_checked: int = 0
 
-	func add_case(where: String, data: Array) -> void:
-		cases[where] = data
-
-	func add(err: float, where: String) -> void:
+	func add(err: float, where: String, id: String = "", case_data: Array = []) -> void:
+		var failed: bool = not is_finite(err) or absf(err) > tol
+		if failed:
+			fail_list.append([id, where, err])
+			if not case_data.is_empty():
+				cases[where] = case_data
 		if not is_finite(err):
 			misses += 1
 			fails += 1
@@ -111,12 +148,13 @@ class Row:
 		errors.append(e)
 		if e > tol:
 			fails += 1
-		_keep(e, "%s (signed %+.4f)" % [where, err])
+		_keep(e, where)
 
-	func add_match(ok: bool, where: String) -> void:
+	func add_match(ok: bool, where: String, id: String = "") -> void:
 		errors.append(0.0 if ok else 1.0)
 		if not ok:
 			fails += 1
+			fail_list.append([id, where, 1.0])
 			if worst.size() < WORST_LISTED:
 				worst.append([1.0, where])
 
@@ -149,6 +187,9 @@ class Row:
 var _model: TrackModel
 var _surfaces: SurfaceSet
 var _query: CollisionQuery
+var _baked: Bake.BakeResult
+var _roads: Array[TrackModel.Path] = []
+var _kart_radius: float = 0.0
 var _cursor: QueryCursor = QueryCursor.new()
 var _ghit: GroundHit = GroundHit.new()
 var _whit: WallHit = WallHit.new()
@@ -156,6 +197,7 @@ var _t_eval: float = 0.0
 var _boundary_polys: Array[PackedVector2Array] = []
 var _boundary_rects: Array[Rect2] = []
 var _gate_spans: Array[Vector3] = []  # (path, from, to) of the drawbridge-style gate decks
+var _case_memo: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -163,23 +205,43 @@ func _initialize() -> void:
 
 
 func _run() -> int:
+	var plant: String = ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--plant="):
+			plant = arg.substr(8)
 	var data: TrackData = TrackLibrary.load_track(TRACK_ID)
 	var doc: Dictionary = Bake.load_doc(JSON_PATH)
 	_surfaces = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
 	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
-	if data == null or doc.is_empty() or _surfaces == null or walls == null:
-		print("MISSING input: track %s, JSON %s (run tools/legacy_track_export.gd), core registries" % [TRACK_ID, JSON_PATH])
+	var allow: Dictionary = _load_allow()
+	var kart: VehicleStats = load(KART_STATS_PATH) as VehicleStats
+	if data == null or doc.is_empty() or _surfaces == null or walls == null or allow.has("_error") or kart == null:
+		print("MISSING input: track %s, JSON %s (run tools/legacy_track_export.gd), core registries, %s (%s), %s" % [
+				TRACK_ID, JSON_PATH, ALLOW_PATH, allow.get("_error", "ok"), KART_STATS_PATH])
 		return 2
+	_kart_radius = kart.radius
 	_model = TrackModel.new(data)
+	_roads = [_model.main]
+	_roads.append_array(_model.branches)
 	var hazards: HazardManager = HazardManager.new()
 	hazards.setup(_model)
 	_t_eval = _gate_time(hazards)
 	hazards.free()
-	var baked: Bake.BakeResult = Bake.bake_doc(doc, _surfaces, walls)
-	if not baked.problem.is_empty():
-		print("FAIL bake: %s" % baked.problem)
+	_baked = Bake.bake_doc(doc, _surfaces, walls)
+	if not _baked.problem.is_empty():
+		print("FAIL bake: %s" % _baked.problem)
 		return 1
-	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, walls, Bake.PROBE_MAX_DROP)
+	if plant == "no-walls":
+		# Planted fail: every wall shape keeps one triangle far outside the track (the layout stays valid).
+		var far: Vector3 = Vector3(1.0e4, -100.0, 1.0e4)
+		var planted: Array[PackedVector3Array] = []
+		for f in _baked.data.wall_faces:
+			planted.append(PackedVector3Array([far, far + Vector3.RIGHT, far + Vector3.BACK]))
+		_baked.data.wall_faces = planted
+	elif not plant.is_empty():
+		print("unknown --plant=%s (only no-walls)" % plant)
+		return 2
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(_baked.data, _surfaces, walls, Bake.PROBE_MAX_DROP)
 	if not checked.problem.is_empty():
 		print("FAIL checked_query: %s" % checked.problem)
 		return 1
@@ -187,27 +249,35 @@ func _run() -> int:
 	_build_boundaries()
 	var rows: Dictionary = {}
 	for spec in [
-		["height: held", true, HEIGHT_TOL], ["height: ramp-edge band", false, HEIGHT_TOL],
+		[ROW_H, true, HEIGHT_TOL], ["height: ramp-edge band", false, HEIGHT_TOL],
 		["height: deck-edge band (open edge)", false, HEIGHT_TOL], ["height: drawbridge deck (mover)", false, HEIGHT_TOL],
-		["surface: held", true, 0.0], ["surface: boundary band", false, 0.0], ["surface: drawbridge deck (mover)", false, 0.0],
-		["wall: held", true, WALL_TOL], ["wall: wall opening or its transition segment", false, WALL_TOL],
-		["wall: junction (inside another corridor)", false, WALL_TOL], ["wall: no frozen barrier on the ray", false, WALL_TOL],
+		[ROW_S, true, 0.0], ["surface: boundary band", false, 0.0], ["surface: drawbridge deck (mover)", false, 0.0],
+		[ROW_W, true, WALL_TOL], [ROW_OPEN, true, WALL_TOL], [ROW_JUNCTION, true, WALL_TOL], [ROW_NO_BARRIER, true, WALL_TOL],
+		[ROW_KART, false, WALL_TOL], [ROW_WALL_AT, false, WALL_TOL],
 	]:
 		var r: Row = Row.new()
 		r.name = spec[0]
-		r.held = spec[1]
+		r.gated = spec[1]
 		r.tol = spec[2]
 		rows[r.name] = r
 	var by_source: Dictionary = {}
-	var n_deck: int = _deck_samples(rows, by_source)
-	var n_zone: int = _zone_samples(rows, by_source)
+	var n_deck: int = 0
+	var n_zone: int = 0
+	if plant.is_empty():
+		n_deck = _deck_samples(rows, by_source)
+		n_zone = _zone_samples(rows, by_source)
 	var n_wall: int = _wall_samples(rows)
+	var gate: Dictionary = _gate(rows, allow)
+	var text: String = _report(rows, by_source, n_deck, n_zone, n_wall, gate, allow)
 	_query.dispose()
-	var held_fail: int = 0
-	for r: Row in rows.values():
-		if r.held:
-			held_fail += r.fails
-	var text: String = _report(rows, by_source, baked, n_deck, n_zone, n_wall, held_fail)
+	if not plant.is_empty():
+		print("PLANTED %s: wall rows only, no report written" % plant)
+		for name in [ROW_W, ROW_OPEN, ROW_JUNCTION, ROW_NO_BARRIER]:
+			var r: Row = rows[name]
+			print("  %s: %d samples, %d out of tolerance, %d misses" % [name, r.count(), r.fails, r.misses])
+		print("GATE: %d unlisted gated failures, %d stale allow-list entries -> exit %d" % [
+				(gate["unlisted"] as Array).size(), (gate["stale"] as Array).size(), int(gate["exit"])])
+		return int(gate["exit"])
 	print(text)
 	var f: FileAccess = FileAccess.open(ProjectSettings.globalize_path(REPORT_PATH), FileAccess.WRITE)
 	if f == null:
@@ -215,7 +285,29 @@ func _run() -> int:
 		return 1
 	f.store_string(text)
 	f.close()
-	return 0 if held_fail == 0 else 1
+	return int(gate["exit"])
+
+
+## The allow-list: sample id -> entry {id, row, jump, step_offset, reason}. {"_error": text} when the
+## file is missing or malformed (an entry without every field is malformed).
+static func _load_allow() -> Dictionary:
+	var path: String = ProjectSettings.globalize_path(ALLOW_PATH)
+	if not FileAccess.file_exists(path):
+		return {"_error": "missing"}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not (parsed is Dictionary) or not (parsed as Dictionary).has("entries") or not (parsed["entries"] is Array):
+		return {"_error": "not an object with an 'entries' array"}
+	var out: Dictionary = {}
+	for e in parsed["entries"]:
+		if not (e is Dictionary):
+			return {"_error": "an entry is not an object"}
+		for key in ["id", "row", "jump", "step_offset", "reason"]:
+			if not (e as Dictionary).has(key):
+				return {"_error": "entry %s has no '%s'" % [e.get("id", "?"), key]}
+		if str(e["reason"]).strip_edges().is_empty():
+			return {"_error": "entry %s has an empty reason" % e["id"]}
+		out[str(e["id"])] = e
+	return out
 
 
 ## First tick time at which every gate is idle and fully down (progress 0).
@@ -304,51 +396,47 @@ func _frozen_surface(p: Vector2, h: float, q: TrackModel.Query) -> int:
 	return _surfaces.type_of(Bake.KIND_ROAD).id
 
 
-## Compares one height / surface sample at [param p] (a kart at about [param y_ref]).
-func _sample(p: Vector2, y_ref: float, source: String, rows: Dictionary, by_source: Dictionary) -> void:
+## Compares one height / surface sample [param id] at [param p] (a kart at about [param y_ref]).
+func _sample(p: Vector2, y_ref: float, source: String, id: String, rows: Dictionary, by_source: Dictionary) -> void:
 	var q: TrackModel.Query = _model.query(p, -1, y_ref)
 	var h_true: float = q.support
 	var s_true: int = _frozen_surface(p, h_true, q)
 	var hit: bool = _query.cast_ground(_cursor, Vector3(p.x, h_true + RAY_START, p.y), Vector3.DOWN, RAY_START + RAY_DROP, _t_eval, _ghit)
 	var err: float = _ghit.point.y - h_true if hit else INF
-	var where: String = "%s at (%.2f, %.2f), path %d along %.2f lateral %.2f, spline %.3f" % [source, p.x, p.y, q.path, q.along, q.lateral, h_true]
+	var where: String = "[%s] %s at (%.2f, %.2f), path %d along %.2f lateral %.2f, spline %.3f" % [id, source, p.x, p.y, q.path, q.along, q.lateral, h_true]
 	var reach: float = q.half_width + _model.path_of(q.path).curb
 	var gate: bool = _in_gate_span(q)
 	var ramp_d: float = _ramp_edge_distance(q)
 	var open_edge: bool = q.wall_offset > reach + JUNCTION_EPS and absf(q.distance - reach) < HEIGHT_BAND
-	var deck_edge: bool = open_edge
-	var hrow: String = "height: held"
+	var hrow: String = ROW_H
 	if gate:
 		hrow = "height: drawbridge deck (mover)"
 	elif ramp_d < HEIGHT_BAND:
 		hrow = "height: ramp-edge band"
 	elif open_edge:
 		hrow = "height: deck-edge band (open edge)"
-	(rows[hrow] as Row).add(err, where)
-	if hrow == "height: held" and is_finite(err) and absf(err) > HEIGHT_TOL:
-		(rows[hrow] as Row).add_case("%s (signed %+.4f)" % [where, err], ["height", p, y_ref])
-	if hrow == "height: held":
+	var shown: String = "%s (signed %+.4f)" % [where, err] if is_finite(err) else where
+	(rows[hrow] as Row).add(err, shown, "height|%s" % id, ["height", p, y_ref, _ghit.point if hit else Vector3.INF])
+	if hrow == ROW_H:
 		if not by_source.has(source):
 			var r: Row = Row.new()
 			r.name = source
 			r.tol = HEIGHT_TOL
 			by_source[source] = r
-		(by_source[source] as Row).add(err, where)
-	var srow: String = "surface: held"
+		(by_source[source] as Row).add(err, shown)
+	var srow: String = ROW_S
 	if gate:
 		srow = "surface: drawbridge deck (mover)"
-	elif minf(_region_edge_distance(p), ramp_d) < SURFACE_BAND or deck_edge:
+	elif minf(_region_edge_distance(p), ramp_d) < SURFACE_BAND or open_edge:
 		srow = "surface: boundary band"
 	var s_mesh: int = _ghit.surface_id if hit else -1
-	(rows[srow] as Row).add_match(s_mesh == s_true, "%s: spline id %d, mesh id %d" % [where, s_true, s_mesh])
+	(rows[srow] as Row).add_match(s_mesh == s_true, "%s: spline id %d, mesh id %d" % [where, s_true, s_mesh], "surface|%s" % id)
 
 
 func _deck_samples(rows: Dictionary, by_source: Dictionary) -> int:
-	var roads: Array[TrackModel.Path] = [_model.main]
-	roads.append_array(_model.branches)
 	var areas: PackedFloat64Array = PackedFloat64Array()
 	var total: float = 0.0
-	for road in roads:
+	for road in _roads:
 		var w: float = 0.0
 		for i in road.half.size():
 			w += 2.0 * (road.half[i] + road.curb)
@@ -356,8 +444,8 @@ func _deck_samples(rows: Dictionary, by_source: Dictionary) -> int:
 		areas.append(a)
 		total += a
 	var n_all: int = 0
-	for ri in roads.size():
-		var road: TrackModel.Path = roads[ri]
+	for ri in _roads.size():
+		var road: TrackModel.Path = _roads[ri]
 		var n: int = int(round(float(DECK_SAMPLES) * areas[ri] / total))
 		var source: String = "deck %s" % ("main" if road.index < 0 else String(road.id))
 		for k in n:
@@ -371,7 +459,7 @@ func _deck_samples(rows: Dictionary, by_source: Dictionary) -> int:
 			var reach: float = road.half_at(seg, st.y) + road.curb
 			var lat: float = (2.0 * v - 1.0) * reach
 			var p: Vector2 = road.point_at(along) + nrm * lat
-			_sample(p, road.surface_y(seg, st.y, lat), source, rows, by_source)
+			_sample(p, road.surface_y(seg, st.y, lat), source, "%s#%d" % [source, k], rows, by_source)
 			n_all += 1
 	return n_all
 
@@ -396,57 +484,110 @@ func _zone_samples(rows: Dictionary, by_source: Dictionary) -> int:
 			k += 1
 			if not Geometry2D.is_point_in_polygon(p, poly):
 				continue
-			_sample(p, _model.zone_height_at(zi, p), "zone %s" % _model.zone_ids[zi], rows, by_source)
+			var source: String = "zone %s" % _model.zone_ids[zi]
+			_sample(p, _model.zone_height_at(zi, p), source, "%s#%d" % [source, k - 1], rows, by_source)
 			got += 1
 			n_all += 1
 	return n_all
 
 
-func _wall_samples(rows: Dictionary) -> int:
-	var roads: Array[TrackModel.Path] = [_model.main]
-	roads.append_array(_model.branches)
+## The frozen wall truth of [param road] at [param along] on [param side]:
+## {row, truth, w (own barrier), w_sample (wall_at), c, dir, seg, t, yc}. The row decides the truth:
+##   - held: the own frozen barrier along the ray (_frozen_barrier);
+##   - opening (the segment or a neighbour has the side's opening bit): the own barrier (the widened
+##     opening offset, the tapered offset on a transition segment), and where the sample's own segment
+##     is in the opening also the first zone fence on the ray at the level (zone_escape holds an
+##     off-deck kart in an opening); the nearer one; the closure exit when neither exists;
+##   - no barrier (the own excess never turns positive within wall_at + WALL_SWEEP_EXTRA): the
+##     closure exit from there;
+##   - junction (the own barrier lies inside another corridor at the level): the closure exit.
+func _wall_truth(road: TrackModel.Path, along: float, side: int) -> Dictionary:
 	var sep: float = _model.data.level_separation
+	var st: Vector2 = road.seg_t_at(along)
+	var seg: int = int(st.x)
+	var np: int = road.points.size()
+	var ab: Vector2 = road.points[(seg + 1) % np] - road.points[seg]
+	var nrm: Vector2 = Vector2(-ab.y, ab.x).normalized()
+	var c: Vector2 = road.point_at(along)
+	var yc: float = road.height_at(seg, st.y)
+	var dir: Vector2 = nrm * float(side)
+	var w_sample: float = road.wall_at(seg, st.y, side)
+	var w: float = _frozen_barrier(road, c, dir, seg, w_sample + WALL_SWEEP_EXTRA)
+	var bit: int = 1 if side > 0 else 2
+	var in_open: bool = not road.opening.is_empty() and (road.opening[seg] & bit) != 0
+	var near_open: bool = not road.opening.is_empty() and (in_open or (road.opening[(seg + 1) % np] & bit) != 0
+			or (road.opening[(seg - 1 + np) % np] & bit) != 0)
+	var row: String = ROW_W
+	var truth: float = w
+	if near_open:
+		row = ROW_OPEN
+		if in_open:
+			truth = minf(w, _fence_crossing(c, dir, (w if is_finite(w) else w_sample) + WALL_SWEEP_EXTRA, yc, sep))
+		if not is_finite(truth):
+			truth = _closure(road, c, dir, seg, w_sample + WALL_SWEEP_EXTRA, yc, sep)
+	elif not is_finite(w):
+		row = ROW_NO_BARRIER
+		truth = _closure(road, c, dir, seg, w_sample + WALL_SWEEP_EXTRA, yc, sep)
+	elif _junction(road, c + dir * w, yc, sep):
+		row = ROW_JUNCTION
+		truth = _closure(road, c, dir, seg, w, yc, sep)
+	return {"row": row, "truth": truth, "w": w, "w_sample": w_sample, "c": c, "dir": dir, "seg": seg, "t": st.y, "yc": yc}
+
+
+func _wall_samples(rows: Dictionary) -> int:
 	var n_all: int = 0
-	for road in roads:
+	for road in _roads:
 		var steps: int = int(floor(road.length / WALL_SAMPLE_STEP))
 		for k in steps:
 			var along: float = float(k) * WALL_SAMPLE_STEP
 			var st: Vector2 = road.seg_t_at(along)
 			var seg: int = int(st.x)
-			var ab: Vector2 = road.points[(seg + 1) % road.points.size()] - road.points[seg]
-			if ab.length_squared() <= 0.0:
+			if (road.points[(seg + 1) % road.points.size()] - road.points[seg]).length_squared() <= 0.0:
 				continue
-			var nrm: Vector2 = Vector2(-ab.y, ab.x).normalized()
-			var c: Vector2 = road.point_at(along)
-			var yc: float = road.height_at(seg, st.y)
 			for side in [1, -1]:
-				var w_sample: float = road.wall_at(seg, st.y, side)
-				var w: float = _frozen_barrier(road, c, nrm * float(side), seg, w_sample + WALL_SWEEP_EXTRA)
-				var dir: Vector2 = nrm * float(side)
-				var where: String = "path %d along %.2f side %+d, frozen barrier %.3f (wall_at %.3f)" % [road.index, along, side, w, w_sample]
-				var row: String = "wall: held"
-				var bit: int = 1 if side > 0 else 2
-				var np: int = road.points.size()
-				if not road.opening.is_empty() and ((road.opening[seg] & bit) != 0 or (road.opening[(seg + 1) % np] & bit) != 0
-						or (road.opening[(seg - 1 + np) % np] & bit) != 0):
-					row = "wall: wall opening or its transition segment"
-				elif not is_finite(w):
-					row = "wall: no frozen barrier on the ray"
-				elif _junction(road, roads, c + dir * w, yc, sep):
-					row = "wall: junction (inside another corridor)"
+				var wt: Dictionary = _wall_truth(road, along, side)
+				var c: Vector2 = wt["c"]
+				var dir: Vector2 = wt["dir"]
+				var truth: float = wt["truth"]
+				var w: float = wt["w"]
+				var row: String = wt["row"]
+				var id: String = "wall|%d|%.2f|%+d" % [road.index, along, side]
+				var where: String = "[%s] path %d along %.2f side %+d, truth %.3f, own frozen barrier %.3f (wall_at %.3f)" % [
+						id, road.index, along, side, truth, w, wt["w_sample"]]
 				var from: Vector3 = Vector3(c.x, road.surface_y(seg, st.y, 0.0) + WALL_PROBE_LIFT, c.y)
-				var far: float = (w if is_finite(w) else w_sample) + WALL_SWEEP_EXTRA
+				var far: float = (truth if is_finite(truth) else float(wt["w_sample"]) + CLOSURE_REACH) + WALL_SWEEP_EXTRA
 				var to_xz: Vector2 = c + dir * far
 				var to: Vector3 = Vector3(to_xz.x, road.surface_y(seg, st.y, far * float(side)) + WALL_PROBE_LIFT, to_xz.y)
 				var err: float = INF
+				var hit_off: float = INF
+				var hitp: Vector3 = Vector3.INF
 				if _query.sweep_walls(_cursor, from, to, WALL_PROBE_RADIUS, _t_eval, _whit) and not _whit.started_inside:
-					err = (Vector2(_whit.point.x, _whit.point.z) - c).dot(dir) - w
+					hit_off = (Vector2(_whit.point.x, _whit.point.z) - c).dot(dir)
+					hitp = _whit.point
+					if is_finite(truth):
+						err = hit_off - truth
 					where += ", mesh hit %s attr %d mover %d" % [_whit.point, _whit.wall_attr, _whit.collider_id]
 				elif _whit.started_inside:
 					where += ", started inside (attr %d mover %d)" % [_whit.wall_attr, _whit.collider_id]
-				(rows[row] as Row).add(err, where)
-				if row == "wall: held" and is_finite(err) and absf(err) > WALL_TOL:
-					(rows[row] as Row).add_case("%s (signed %+.4f)" % [where, err], ["wall", road.index, along, side])
+				if not is_finite(truth):
+					where += ", no frozen closure within %.0f m" % CLOSURE_REACH
+				var r: Row = rows[row]
+				r.add(err, "%s (signed %+.4f)" % [where, err] if is_finite(err) else where, id, ["wall", road.index, along, side, hitp])
+				if row != ROW_W and is_finite(w):
+					r.own_checked += 1
+					if not is_finite(hit_off) or absf(hit_off - w) > WALL_TOL:
+						r.own_absent += 1
+				if row == ROW_W:
+					var wa: float = hit_off - float(wt["w_sample"]) if is_finite(hit_off) else INF
+					(rows[ROW_WALL_AT] as Row).add(wa, "%s (signed %+.4f)" % [where, wa] if is_finite(wa) else where)
+					var ke: float = INF
+					var kwhere: String = "[%s] path %d along %.2f side %+d, own frozen barrier %.3f, r %.2f" % [id, road.index, along, side, w, _kart_radius]
+					if _query.sweep_walls(_cursor, from, to, _kart_radius, _t_eval, _whit) and not _whit.started_inside:
+						ke = (Vector2(_whit.point.x, _whit.point.z) - c).dot(dir) - w
+						kwhere += ", contact %s" % _whit.point
+					elif _whit.started_inside:
+						kwhere += ", started inside"
+					(rows[ROW_KART] as Row).add(ke, "%s (signed %+.4f)" % [kwhere, ke] if is_finite(ke) else kwhere)
 				n_all += 1
 	return n_all
 
@@ -475,8 +616,64 @@ func _frozen_barrier(road: TrackModel.Path, c: Vector2, dir: Vector2, seg: int, 
 	return INF
 
 
-func _junction(road: TrackModel.Path, roads: Array[TrackModel.Path], wp: Vector2, y: float, sep: float) -> bool:
-	for other in roads:
+## The closure exit: distance (m) along the ray from [param c] (unit [param dir]) where it leaves
+## every corridor at the level, searched from [param start] (where the own road still holds the ray)
+## up to CLOSURE_REACH farther. A road's corridor holds a point while its frozen excess (the own
+## road: query window around [param seg]; another road: nearest_filtered at the level) is <= 0. INF
+## when the ray is still inside some corridor at the end.
+func _closure(road: TrackModel.Path, c: Vector2, dir: Vector2, seg: int, start: float, yc: float, sep: float) -> float:
+	var prev: float = start
+	var s: float = start
+	while s <= start + CLOSURE_REACH:
+		if _union_excess(road, c + dir * s, seg, yc, sep) > 0.0:
+			if s <= start:
+				return s
+			var lo: float = prev
+			var hi: float = s
+			for it in WALL_BISECT:
+				var mid: float = (lo + hi) * 0.5
+				if _union_excess(road, c + dir * mid, seg, yc, sep) > 0.0:
+					hi = mid
+				else:
+					lo = mid
+			return (lo + hi) * 0.5
+		prev = s
+		s += WALL_MARCH
+	return INF
+
+
+## The smallest frozen excess of [param p] over every road at the level (negative = some corridor holds it).
+func _union_excess(road: TrackModel.Path, p: Vector2, seg: int, yc: float, sep: float) -> float:
+	var e: float = road.nearest(p, seg, _model.data.query_window).excess
+	for other in _roads:
+		if other == road or not other.bounds.has_point(p):
+			continue
+		var h: TrackModel.Hit = other.nearest_filtered(p, yc - sep, yc + sep)
+		if h != null:
+			e = minf(e, h.excess)
+	return e
+
+
+## Distance (m) along the ray from [param c] (unit [param dir], up to [param far]) to the first frozen
+## zone fence edge (TrackModel.zone_fence_edges, what zone_escape pushes a kart off) at the level
+## (the zone's height there within half the level separation of [param yc]); INF when none.
+func _fence_crossing(c: Vector2, dir: Vector2, far: float, yc: float, sep: float) -> float:
+	var best: float = INF
+	var b: Vector2 = c + dir * far
+	for zi in _model.zone_fence_edges.size():
+		var edges: PackedVector2Array = _model.zone_fence_edges[zi]
+		for k in range(0, edges.size() - 1, 2):
+			var x: Variant = Geometry2D.segment_intersects_segment(c, b, edges[k], edges[k + 1])
+			if x == null:
+				continue
+			if absf(_model.zone_height_at(zi, x) - yc) > sep * 0.5:
+				continue
+			best = minf(best, (x as Vector2).distance_to(c))
+	return best
+
+
+func _junction(road: TrackModel.Path, wp: Vector2, y: float, sep: float) -> bool:
+	for other in _roads:
 		if other == road or not other.bounds.has_point(wp):
 			continue
 		var h: TrackModel.Hit = other.nearest_filtered(wp, y - sep, y + sep)
@@ -485,35 +682,165 @@ func _junction(road: TrackModel.Path, roads: Array[TrackModel.Path], wp: Vector2
 	return false
 
 
-## The case-by-case verdict of worst entry [param where] of row [param r] (held rows only): the
-## largest frozen jump within CASE_PROBE m, and whether it exceeds the row's tolerance.
-func _case_text(r: Row, where: String) -> String:
+## Case analysis of failure [param where] of row [param r]: {jump, offset, leaf, step, text}. jump =
+## the largest frozen change within CASE_PROBE m; step = jump > the row tolerance (a step-position
+## residue: the sample is offset m from a frozen step line, found by bisection); leaf = the size (m)
+## of the mesh triangle the probe hit (longest XZ edge of the ground triangle; the XZ chord of the
+## wall triangle), -1 when unknown. Memoised.
+func _case(r: Row, where: String) -> Dictionary:
+	var key: String = r.name + "|" + where
+	if _case_memo.has(key):
+		return _case_memo[key]
+	var out: Dictionary = {"jump": 0.0, "offset": -1.0, "leaf": -1.0, "step": false, "text": ""}
 	if not r.cases.has(where):
-		return ""
+		return out
 	var c: Array = r.cases[where]
-	var jump: float = 0.0
 	if c[0] == "height":
 		var p: Vector2 = c[1]
 		var base: float = _model.query(p, -1, c[2]).support
+		var dbest: Vector2 = Vector2.ZERO
 		for d in [Vector2(CASE_PROBE, 0.0), Vector2(-CASE_PROBE, 0.0), Vector2(0.0, CASE_PROBE), Vector2(0.0, -CASE_PROBE)]:
-			jump = maxf(jump, absf(_model.query(p + d, -1, c[2]).support - base))
+			var j: float = absf(_model.query(p + d, -1, c[2]).support - base)
+			if j > out["jump"]:
+				out["jump"] = j
+				dbest = d
+		if out["jump"] > 0.0:
+			var lo: float = 0.0
+			var hi: float = 1.0
+			for it in STEP_BISECT:
+				var mid: float = (lo + hi) * 0.5
+				if absf(_model.query(p + dbest * mid, -1, c[2]).support - base) > float(out["jump"]) * 0.5:
+					hi = mid
+				else:
+					lo = mid
+			out["offset"] = CASE_PROBE * (lo + hi) * 0.5
+		var hit: Vector3 = c[3]
+		if hit.is_finite():
+			out["leaf"] = _ground_leaf(hit)
 	else:
 		var road: TrackModel.Path = _model.path_of(c[1])
-		var vals: PackedFloat32Array = PackedFloat32Array()
-		for da in [-CASE_PROBE, 0.0, CASE_PROBE]:
-			var along: float = float(c[2]) + da
-			var st: Vector2 = road.seg_t_at(along)
-			var seg: int = int(st.x)
-			var ab: Vector2 = road.points[(seg + 1) % road.points.size()] - road.points[seg]
-			var nrm: Vector2 = Vector2(-ab.y, ab.x).normalized()
-			vals.append(_frozen_barrier(road, road.point_at(along), nrm * float(c[3]), seg, road.wall_at(seg, st.y, c[3]) + WALL_SWEEP_EXTRA))
-		jump = maxf(absf(vals[0] - vals[1]), absf(vals[2] - vals[1]))
-	var verdict: String = "FROZEN DISCONTINUITY" if jump > r.tol else "bake error (frozen smooth here)"
-	return " -> frozen jump within %.2f m: %.4f -> %s" % [CASE_PROBE, jump, verdict]
+		var along: float = c[2]
+		var side: int = c[3]
+		var base: float = _wall_truth(road, along, side)["truth"]
+		var dbest: float = 0.0
+		for da in [-CASE_PROBE, CASE_PROBE]:
+			var v: float = _wall_truth(road, along + da, side)["truth"]
+			var j: float = absf(v - base) if is_finite(v) and is_finite(base) else (0.0 if is_finite(v) == is_finite(base) else INF)
+			if j > out["jump"]:
+				out["jump"] = j
+				dbest = da
+		if out["jump"] > 0.0:
+			var lo: float = 0.0
+			var hi: float = 1.0
+			for it in STEP_BISECT:
+				var mid: float = (lo + hi) * 0.5
+				var v: float = _wall_truth(road, along + dbest * mid, side)["truth"]
+				var moved: bool = is_finite(v) != is_finite(base) or (is_finite(v) and absf(v - base) > float(out["jump"]) * 0.5)
+				if moved:
+					hi = mid
+				else:
+					lo = mid
+			out["offset"] = CASE_PROBE * (lo + hi) * 0.5
+		var hit: Vector3 = c[4]
+		if hit.is_finite():
+			out["leaf"] = _wall_leaf(hit)
+	out["step"] = float(out["jump"]) > r.tol
+	out["text"] = " -> frozen jump within %.2f m: %.4f, step-line offset %s, leaf %s -> %s" % [CASE_PROBE, out["jump"],
+			("%.4f m" % out["offset"]) if out["offset"] >= 0.0 else "none", ("%.3f m" % out["leaf"]) if out["leaf"] >= 0.0 else "unknown",
+			"step-position residue" if out["step"] else "bake error (frozen smooth here)"]
+	_case_memo[key] = out
+	return out
 
 
-func _report(rows: Dictionary, by_source: Dictionary, baked: Bake.BakeResult, n_deck: int, n_zone: int,
-		n_wall: int, held_fail: int) -> String:
+## Longest XZ edge (m) of the ground triangle holding [param hit] (within LEAF_MATCH in height); -1 if none.
+func _ground_leaf(hit: Vector3) -> float:
+	var f: PackedVector3Array = _baked.data.ground_faces
+	var p: Vector2 = Vector2(hit.x, hit.z)
+	var best: float = -1.0
+	for i in range(0, f.size() - 2, 3):
+		var a: Vector2 = Vector2(f[i].x, f[i].z)
+		var b: Vector2 = Vector2(f[i + 1].x, f[i + 1].z)
+		var cc: Vector2 = Vector2(f[i + 2].x, f[i + 2].z)
+		if p.x < minf(a.x, minf(b.x, cc.x)) - LEAF_MATCH or p.x > maxf(a.x, maxf(b.x, cc.x)) + LEAF_MATCH:
+			continue
+		if p.y < minf(a.y, minf(b.y, cc.y)) - LEAF_MATCH or p.y > maxf(a.y, maxf(b.y, cc.y)) + LEAF_MATCH:
+			continue
+		var den: float = (b - a).cross(cc - a)
+		if absf(den) <= 0.0:
+			continue
+		var u: float = (p - a).cross(cc - a) / den
+		var v: float = (b - a).cross(p - a) / den
+		if u < -LEAF_MATCH or v < -LEAF_MATCH or u + v > 1.0 + LEAF_MATCH:
+			continue
+		var h: float = f[i].y + (f[i + 1].y - f[i].y) * u + (f[i + 2].y - f[i].y) * v
+		if absf(h - hit.y) > LEAF_MATCH:
+			continue
+		best = maxf(best, maxf(a.distance_to(b), maxf(b.distance_to(cc), cc.distance_to(a))))
+	return best
+
+
+## XZ chord length (m) of the wall triangle under [param hit] (its XZ footprint within LEAF_MATCH of
+## the hit, the hit inside its height range); the smallest such, -1 if none.
+func _wall_leaf(hit: Vector3) -> float:
+	var p: Vector2 = Vector2(hit.x, hit.z)
+	var best: float = INF
+	for faces in _baked.data.wall_faces:
+		for i in range(0, faces.size() - 2, 3):
+			var v: Array[Vector2] = [Vector2(faces[i].x, faces[i].z), Vector2(faces[i + 1].x, faces[i + 1].z), Vector2(faces[i + 2].x, faces[i + 2].z)]
+			var lo_y: float = minf(faces[i].y, minf(faces[i + 1].y, faces[i + 2].y))
+			var hi_y: float = maxf(faces[i].y, maxf(faces[i + 1].y, faces[i + 2].y))
+			if hit.y < lo_y - LEAF_MATCH or hit.y > hi_y + LEAF_MATCH:
+				continue
+			var a: Vector2 = v[0]
+			var b: Vector2 = v[1]
+			for e in [[v[0], v[1]], [v[1], v[2]], [v[0], v[2]]]:
+				if (e[0] as Vector2).distance_squared_to(e[1]) > a.distance_squared_to(b):
+					a = e[0]
+					b = e[1]
+			if p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)) > LEAF_MATCH:
+				continue
+			best = minf(best, a.distance_to(b))
+	return best if is_finite(best) else -1.0
+
+
+## The gate over every gated row: {"unlisted": [[row, id, text, case]], "listed": [[id, row, case]],
+## "stale": [[id, why]], "exit": 0 or 1}. A gated failure passes only when the allow-list holds its id
+## for its row and it is a step-position residue whose jump and step-line offset match within
+## ALLOW_MATCH; any listed entry that does not reproduce that way is stale.
+func _gate(rows: Dictionary, allow: Dictionary) -> Dictionary:
+	var unlisted: Array = []
+	var seen: Dictionary = {}
+	for r: Row in rows.values():
+		if not r.gated:
+			continue
+		for f in r.fail_list:
+			if allow.has(f[0]):
+				seen[f[0]] = [r, f[1]]
+			else:
+				unlisted.append([r, f[0], f[1]])
+	var listed: Array = []
+	var stale: Array = []
+	var ids: Array = allow.keys()
+	ids.sort()
+	for id in ids:
+		var e: Dictionary = allow[id]
+		if not seen.has(id):
+			stale.append([id, "listed but no longer fails"])
+			continue
+		var r: Row = seen[id][0]
+		var cs: Dictionary = _case(r, seen[id][1])
+		if str(e["row"]) != r.name:
+			stale.append([id, "listed for row '%s', fails in '%s'" % [e["row"], r.name]])
+		elif not cs["step"]:
+			stale.append([id, "not a step-position residue now (frozen jump %.4f <= tolerance)%s" % [cs["jump"], cs["text"]]])
+		elif absf(float(cs["jump"]) - float(e["jump"])) > ALLOW_MATCH or absf(float(cs["offset"]) - float(e["step_offset"])) > ALLOW_MATCH:
+			stale.append([id, "jump %.4f / offset %.4f now, listed %.4f / %.4f" % [cs["jump"], cs["offset"], float(e["jump"]), float(e["step_offset"])]])
+		else:
+			listed.append([id, r.name, cs, seen[id][1]])
+	return {"unlisted": unlisted, "listed": listed, "stale": stale, "exit": 0 if unlisted.is_empty() and stale.is_empty() else 1}
+
+
+func _report(rows: Dictionary, by_source: Dictionary, n_deck: int, n_zone: int, n_wall: int, gate: Dictionary, allow: Dictionary) -> String:
 	var lines: PackedStringArray = PackedStringArray()
 	lines.append("# Spline-vs-mesh equivalence: %s (core-rebuild story 008)" % TRACK_ID)
 	lines.append("")
@@ -522,24 +849,38 @@ func _report(rows: Dictionary, by_source: Dictionary, baked: Bake.BakeResult, n_
 	lines.append("`CollisionBootCheck.checked_query` and the public `cast_ground` / `sweep_walls` API at t = %.4f s (every gate down)." % _t_eval)
 	lines.append("")
 	lines.append("Samples: %d deck + %d zone = %d height / surface samples; %d wall samples (every %.2f m, both sides, every path)." % [n_deck, n_zone, n_deck + n_zone, n_wall, WALL_SAMPLE_STEP])
-	lines.append("Bake: %s" % JSON.stringify(baked.stats))
-	for note in baked.notes:
+	lines.append("Bake: %s" % JSON.stringify(_baked.stats))
+	for note in _baked.notes:
 		lines.append("Bake note: %s" % note)
 	lines.append("")
 	lines.append("## Tolerances (set by this story)")
 	lines.append("")
 	lines.append("- Height: |mesh - spline| <= %.3f m on every held sample. The bake puts every deck vertex exactly on the frozen surface, so the only error is the planar triangle between vertices <= %.1f m apart against the frozen bank and corner fans; %.0f cm is under a tenth of the kart's suspension travel and far under the 3 m level separation." % [HEIGHT_TOL, Bake.ALONG_STEP, HEIGHT_TOL * 100.0])
 	lines.append("- Surface id: must match on every held sample, i.e. every sample farther than %.2f m from a zone, pad or ramp outline. The bake clips deck triangles exactly to zone and pad outlines, so only the cross-section interpolation (lerped mitred normals vs the frozen perpendicular projection) and the ramp wedge cells can move an outline; %.2f m is a quarter of a kart width." % [SURFACE_BAND, SURFACE_BAND])
-	lines.append("- Wall offset: |mesh - spline| <= %.3f m on every held sample. The mesh wall vertices sit on the frozen offset; the chord between mitred vertices <= %.1f m apart deviates by w(1 - cos) of the half turn per sample." % [WALL_TOL, Bake.WALL_STEP])
-	lines.append("- Wall probe: a %.3f m sphere. It measures the wall offset along the sweep ray, not kart contact: a sphere touches a wall that runs nearly along the ray (a steep taper, or the side of a frozen notch) with its side, up to r / sin(angle) early (a 0.1 m sphere: about 0.32 m at 17 degrees on the drawbridge; a 0.01 m sphere: 0.254 m at main 763.25, where a notch wall runs 8 mm from the ray), which is the probe, not the mesh." % WALL_PROBE_RADIUS)
-	lines.append("- Not held (own rows): samples within %.2f m of a frozen height step (ramp edges; a deck edge over an open drop), the drawbridge deck (a rigid mover box in the mesh by design, a road-following deck in the frozen game), wall openings (ADR-0002: an opening is the absence of wall) and walls inside another road's corridor (the frozen query lets the kart change road there, so that wall is not a barrier)." % HEIGHT_BAND)
+	lines.append("- Wall offset: |mesh - truth| <= %.3f m on every sample of the four gated wall rows. The mesh wall vertices sit on the frozen offset; the chord between mitred vertices <= %.2f m apart deviates by w(1 - cos) of the half turn per sample." % [WALL_TOL, Bake.WALL_STEP])
+	lines.append("- Wall probe: a %.3f m sphere for the gated rows. It measures the wall offset along the sweep ray, not kart contact: a sphere touches a wall that runs nearly along the ray (a steep taper, or the side of a frozen notch) with its side, up to r / sin(angle) early (0.1 m: about 0.32 m at 17 degrees on the drawbridge; 0.01 m: 0.254 m at main 763.25, where a notch wall runs 8 mm from the ray), which is the probe, not the mesh. Kart contact is the non-gated kart-radius row (r = %.2f m, `%s`)." % [WALL_PROBE_RADIUS, _kart_radius, KART_STATS_PATH.trim_prefix("res://")])
+	lines.append("- Not held (band rows, reported only): samples within %.2f m of a frozen height step (ramp edges; a deck edge over an open drop), and the drawbridge deck (a rigid mover box in the mesh by design, a road-following deck in the frozen game)." % HEIGHT_BAND)
+	lines.append("")
+	lines.append("### Wall rows: the frozen truth of each row and why")
+	lines.append("")
+	lines.append("- **%s**: the own frozen barrier along the ray (where the frozen lateral clamp stops the kart)." % ROW_W)
+	lines.append("- **%s** (gated): the segment or a neighbour has the side's opening bit. The frozen clamp sits at the opening's widened offset (tapered on a transition segment); where the sample's own segment is in the opening (TrackModel.query sets in_opening from its segment), zone_escape also holds an off-deck kart at the zone fence edges. Truth = the nearer of the own barrier and the first fence edge on the ray at the level; the closure exit when neither exists. The bake has no road wall on an opening segment (ADR-0002: an opening is the absence of wall) and bakes the fences as walls." % ROW_OPEN)
+	lines.append("- **%s** (gated): the own barrier lies more than %.2f m inside another road's corridor at the level. The frozen hint-free query hands the kart to that road there, so the own wall stops nothing; the kart is stopped where the ray leaves every corridor at the level (closure). Truth = that exit (union of the frozen excesses, bisected); a miss is a kart escaping the mesh." % [ROW_JUNCTION, JUNCTION_EPS])
+	lines.append("- **%s** (gated): the own frozen excess never turns positive within wall_at + %.1f m along the ray (the ray runs along the road); truth = the closure exit from there." % [ROW_NO_BARRIER, WALL_SWEEP_EXTRA])
+	lines.append("- **%s** (diagnostic): held-row samples swept with the kart radius; contact point against the own frozen barrier. Shows the side-contact effect, not gated." % ROW_KART)
+	lines.append("- **%s** (diagnostic): the held-row mesh hit against wall_at at the sample (the nominal offset), which differs from the barrier along the ray on turn insides and tapers; not gated." % ROW_WALL_AT)
 	lines.append("")
 	lines.append("## Results")
 	lines.append("")
-	lines.append("| Row | Held | Samples | Out of tolerance | Misses | Max | p99 | p99.9 | Mean |")
+	lines.append("| Row | Gated | Samples | Out of tolerance | Misses | Max | p99 | p99.9 | Mean |")
 	lines.append("|---|---|---|---|---|---|---|---|---|")
 	for r: Row in rows.values():
-		lines.append("| %s | %s | %d | %d | %d | %.4f | %.4f | %.4f | %.5f |" % [r.name, "yes" if r.held else "no", r.count(), r.fails, r.misses, r.pct(1.0), r.pct(0.99), r.pct(0.999), r.mean()])
+		lines.append("| %s | %s | %d | %d | %d | %.4f | %.4f | %.4f | %.5f |" % [r.name, "yes" if r.gated else "no", r.count(), r.fails, r.misses, r.pct(1.0), r.pct(0.99), r.pct(0.999), r.mean()])
+	lines.append("")
+	lines.append("Closure rows against the own frozen barrier (no mesh wall within %.2f m of it; the old 'misses'):" % WALL_TOL)
+	for name in [ROW_OPEN, ROW_JUNCTION, ROW_NO_BARRIER]:
+		var r: Row = rows[name]
+		lines.append("- %s: %d of %d samples with a finite own barrier have no mesh wall there." % [name, r.own_absent, r.own_checked])
 	lines.append("")
 	lines.append("### Before / after the bake fixes (held rows)")
 	lines.append("")
@@ -551,7 +892,24 @@ func _report(rows: Dictionary, by_source: Dictionary, baked: Bake.BakeResult, n_
 		var r: Row = rows[b[0]]
 		lines.append("| %s | %d | %d | %d | %.4f | %d | %d | %d | %.4f |" % [b[0], b[1], b[2], b[3], b[4], r.count(), r.fails, r.misses, r.pct(1.0)])
 	lines.append("")
-	lines.append("Held worst entries carry a case-by-case verdict: the frozen value probed %.2f m each side; a jump above the row tolerance there is the frozen game's own discontinuity, otherwise a bake error." % CASE_PROBE)
+	lines.append("## Gate (allow-list `%s`)" % ALLOW_PATH.trim_prefix("res://"))
+	lines.append("")
+	lines.append("A gated failure passes only when it is listed (sample id, row, jump, step-line offset, reason) and is a step-position residue whose jump and offset match within %.3f m. Case analysis: the frozen value probed %.2f m each side; a jump above the row tolerance is a step-position residue (the sample sits within that distance of a frozen step line, so a planar mesh leaf straddling the line takes one side's value), otherwise a bake error." % [ALLOW_MATCH, CASE_PROBE])
+	lines.append("")
+	var unlisted: Array = gate["unlisted"]
+	lines.append("- Allow-list entries: %d; reproduced: %d; stale: %d. Unlisted gated failures: %d." % [allow.size(), (gate["listed"] as Array).size(), (gate["stale"] as Array).size(), unlisted.size()])
+	for l in gate["listed"]:
+		lines.append("  - listed, reproduced: `%s` (%s): %s%s" % [l[0], l[1], l[3], l[2]["text"]])
+	for s in gate["stale"]:
+		lines.append("  - STALE: `%s`: %s" % [s[0], s[1]])
+	for k in mini(unlisted.size(), WORST_LISTED * 3):
+		var u: Array = unlisted[k]
+		var cs: Dictionary = _case(u[0], u[2])
+		lines.append("  - UNLISTED (%s): %s%s" % [(u[0] as Row).name, u[2], cs["text"]])
+		if cs["step"]:
+			lines.append("    - entry: `{\"id\": \"%s\", \"row\": \"%s\", \"jump\": %.4f, \"step_offset\": %.4f, \"reason\": \"...\"}`" % [u[1], (u[0] as Row).name, cs["jump"], cs["offset"]])
+	if unlisted.size() > WORST_LISTED * 3:
+		lines.append("  - ... %d more unlisted" % (unlisted.size() - WORST_LISTED * 3))
 	lines.append("")
 	lines.append("Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Mean is the mismatch rate.")
 	lines.append("")
@@ -567,16 +925,21 @@ func _report(rows: Dictionary, by_source: Dictionary, baked: Bake.BakeResult, n_
 	lines.append("")
 	lines.append("### Worst samples per row")
 	lines.append("")
+	lines.append("Out-of-tolerance entries of the height and gated wall rows carry the case analysis (frozen jump, step-line offset, leaf size).")
+	lines.append("")
 	for r: Row in rows.values():
 		if r.worst.is_empty() and r.missed.is_empty():
 			continue
 		lines.append("- **%s**" % r.name)
 		for w in r.worst:
-			lines.append("  - %.4f: %s%s" % [w[0], w[1], _case_text(r, w[1])])
+			var text: String = ""
+			if w[0] > r.tol and r.cases.has(w[1]):
+				text = _case(r, w[1])["text"]
+			lines.append("  - %.4f: %s%s" % [w[0], w[1], text])
 		for m in r.missed:
 			lines.append("  - miss: %s" % m)
 	lines.append("")
 	lines.append("## Observation")
 	lines.append("")
-	lines.append("Held samples out of tolerance: %d." % held_fail)
+	lines.append("Gate: %d unlisted gated failures, %d stale allow-list entries, %d allow-listed residues reproduced -> exit %d." % [unlisted.size(), (gate["stale"] as Array).size(), (gate["listed"] as Array).size(), int(gate["exit"])])
 	return "\n".join(lines) + "\n"
