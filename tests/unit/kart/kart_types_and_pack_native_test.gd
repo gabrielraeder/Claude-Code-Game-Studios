@@ -31,13 +31,63 @@ func test_kart_intent_is_a_native_struct_with_the_adr_fields() -> void:
 	assert_bool(FileAccess.file_exists("res://native/src/kart/kart_intent.h")).is_true()
 
 
-func test_snapshot_row_carries_pose_speed_and_flag_bits() -> void:
+func test_snapshot_layout_constants_unchanged_from_story_068() -> void:
 	# Assert: the snapshot is the RaceLayout row of story 068 (pose, velocity, speed, flags); this story adds nothing to it.
+	# It carries no surface_id and no event bits: see deviation.md.
 	assert_int(RaceLayout.SNAP_STRIDE).is_equal(20)
 	assert_int(RaceLayout.SNAP_POS).is_equal(0)
 	assert_int(RaceLayout.SNAP_BASIS).is_equal(3)
 	assert_int(RaceLayout.SNAP_SPEED).is_equal(15)
 	assert_int(RaceLayout.SNAP_FLAGS).is_equal(16)
+
+
+func test_kart_intent_header_documents_every_field_and_holds_no_engine_type() -> void:
+	# Arrange
+	var lines: PackedStringArray = FileAccess.get_file_as_string("res://native/src/kart/kart_intent.h").split("\n")
+	var code: String = ""
+	for line in lines:
+		if not line.strip_edges().begins_with("//"):
+			code += line + "\n"
+	# Assert: no Dictionary, Variant, String or Array outside comments (a plain-data struct).
+	for forbidden in ["Dictionary", "Variant", "String", "Array", "std::vector", "memnew"]:
+		assert_bool(code.contains(forbidden)).override_failure_message("kart_intent.h code names %s" % forbidden).is_false()
+	# Every field declaration has a /// line directly above it.
+	for field in KartDataCheck.intent_field_names():
+		var declaration: RegEx = RegEx.new()
+		declaration.compile("^\\t(double|bool) %s = " % field)
+		var hits: int = 0
+		for i in lines.size():
+			if declaration.search(lines[i]) != null:
+				hits += 1
+				assert_bool(lines[i - 1].strip_edges().begins_with("/// ")).override_failure_message("field %s has no /// comment above it" % field).is_true()
+		assert_int(hits).override_failure_message("field %s: expected one declaration" % field).is_equal(1)
+
+
+func test_null_hit_profile_packs_to_nan_and_native_names_the_key() -> void:
+	# Arrange
+	var stats: VehicleStats = _cart().duplicate(true)
+	var profiles: Array[HitSlowdownProfile] = []
+	for profile: HitSlowdownProfile in stats.hit_slowdown_profiles:
+		profiles.append(profile.duplicate())
+	profiles[1] = null
+	stats.hit_slowdown_profiles = profiles
+	# Act
+	var packed: Dictionary = stats.pack_native()
+	# Assert
+	var rows: PackedFloat32Array = packed["hit_slowdown_profiles"]
+	assert_int(rows.size()).is_equal(VehicleStats.HIT_PROFILE_STRIDE * 3)
+	assert_bool(is_nan(rows[3])).is_true()
+	assert_str(KartDataCheck.validate_vehicle(packed)).contains("hit_slowdown_profiles")
+
+
+func test_native_refuses_a_string_name_key() -> void:
+	# Arrange: only String keys are accepted; a StringName key is a foreign key.
+	var packed: Dictionary = _cart().pack_native()
+	var value: Variant = packed["max_speed"]
+	packed.erase("max_speed")
+	packed[&"max_speed"] = value
+	# Act / Assert
+	assert_str(KartDataCheck.validate_vehicle(packed)).is_not_empty()
 
 
 func test_vehicle_pack_native_pins_keys_order_and_types() -> void:

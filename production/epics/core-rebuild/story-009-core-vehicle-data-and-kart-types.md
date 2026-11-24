@@ -53,12 +53,14 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Files changed (the criteria text above is unchanged; the "Types" mapping to ADR-0007 is in `production/qa/evidence/core-rebuild-story-009/deviation.md`, for the owner's decision).*
 
-- `src/data/vehicle_stats.gd` (additive fields)
-- `src/core/kart/kart_intent.gd`, `src/core/kart/kart_snapshot.gd`, `src/core/kart/kart_physics_tuning.gd` (new)
+- `src/data/vehicle_stats.gd` (additive fields, `pack_native()`, `layout_error()`)
+- `src/core/kart/kart_physics_config.gd`, `src/core/kart/kart_data_loader.gd` (new)
+- `native/src/kart/kart_intent.h`, `native/src/kart/vehicle_params.h`, `native/src/kart/vehicle_params.cpp`, `native/src/kart/kart_data_check.h`, `native/src/kart/kart_data_check.cpp` (new); `native/src/register_types.cpp`
 - `assets/data/core/vehicles/armored_cart.tres`, `assets/data/core/vehicles/war_bike.tres`, `assets/data/core/kart_physics.tres` (new)
-- `tests/unit/kart/vehicle_data_fork_test.gd` (new)
+- `tests/unit/kart/vehicle_data_fork_test.gd`, `tests/unit/kart/kart_types_and_pack_native_test.gd` (new)
+- `tools/core_greps.sh`, `tools/native_negative_checks.sh` (autoload rule and its plants)
 
 ---
 
@@ -72,7 +74,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/kart/vehicle_data_fork_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created. Evidence: `production/qa/evidence/core-rebuild-story-009/` (suites `tests/unit/kart/vehicle_data_fork_test.gd` and `tests/unit/kart/kart_types_and_pack_native_test.gd`)
 
 ---
 

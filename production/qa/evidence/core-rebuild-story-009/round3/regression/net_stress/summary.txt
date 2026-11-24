@@ -1,0 +1,25 @@
+== [net-summary] lines ==
+role=client peer=490236851 place=3 finish=45.55 karts=4 | rtt_avg=9ms rtt_max=13ms view_delay=50ms | snaps/s=91.5 | extrap=0.0% | pred_err avg=0.027m max=0.688m | lag=0 jitter=0 loss=0% | lead_changes=2 lead_seq=0>1>0 | kb_out/s=11.2 kb_in/s=11.4
+role=client peer=259340381 place=4 finish=45.76 karts=4 | rtt_avg=9ms rtt_max=12ms view_delay=50ms | snaps/s=91.5 | extrap=0.0% | pred_err avg=0.029m max=12.952m | lag=0 jitter=0 loss=0% | lead_changes=2 lead_seq=0>1>0 | kb_out/s=11.6 kb_in/s=11.3
+role=client peer=2012672203 place=2 finish=45.17 karts=4 | rtt_avg=9ms rtt_max=12ms view_delay=50ms | snaps/s=91.4 | extrap=0.3% | pred_err avg=0.032m max=12.952m | lag=0 jitter=0 loss=0% | lead_changes=2 lead_seq=0>1>0 | kb_out/s=11.3 kb_in/s=11.4
+role=host peer=1 place=1 finish=41.00 karts=4 | rtt_avg=0ms rtt_max=0ms view_delay=50ms | snaps/s=91.4 | extrap=0.0% | pred_err avg=0.031m max=12.952m | lag=0 jitter=0 loss=0% | lead_changes=2 lead_seq=0>1>0 | kb_out/s=34.1 kb_in/s=34.1
+
+processes with a summary: 4
+extrap %      avg 0.075   max 0.300
+pred_err avg  avg 0.030 m   max-of-avgs 0.032 m
+pred_err max  worst 12.952 m
+rtt avg (ms)  avg 6.750   rtt max worst 13.000
+view delay ms avg 50.000   max 50.000
+snaps/s       avg 91.450
+kb_out/s      host 34.1   client avg 11.367
+kb_in/s       host 34.1   client avg 11.367
+
+== lead-change agreement ==
+      4 2 0>1>0
+(distinct 'lead_changes lead_seq' values above; one line = all processes agree)
+
+== finished places ==
+1 41.00;2 45.17;3 45.55;4 45.76;
+
+== errors / warnings in logs ==
+(count: 0)

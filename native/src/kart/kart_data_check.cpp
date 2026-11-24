@@ -18,6 +18,8 @@ void KartDataCheck::_bind_methods() {
 	ClassDB::bind_integer_constant(get_class_static(), "", "MAX_PROBE_POINTS", dogworks::kart::MAX_PROBE_POINTS);
 	ClassDB::bind_integer_constant(get_class_static(), "", "MAX_SLIDE_SWEEPS", dogworks::kart::MAX_SLIDE_SWEEPS);
 	ClassDB::bind_integer_constant(get_class_static(), "", "HIT_PROFILE_STRIDE", dogworks::kart::HIT_PROFILE_STRIDE);
+	ClassDB::bind_integer_constant(get_class_static(), "", "HIT_PROFILE_COUNT", dogworks::kart::HIT_PROFILE_COUNT);
+	ClassDB::bind_integer_constant(get_class_static(), "", "START_BOOST_COUNT", dogworks::kart::START_BOOST_COUNT);
 }
 
 String KartDataCheck::validate_vehicle(const Dictionary &p_packed) {
@@ -39,7 +41,7 @@ PackedStringArray KartDataCheck::vehicle_float_keys() {
 PackedStringArray KartDataCheck::intent_field_names() {
 	PackedStringArray names;
 	for (int i = 0; i < dogworks::kart::KART_INTENT_FIELD_COUNT; i++) {
-		names.push_back(dogworks::kart::KART_INTENT_FIELDS[i]);
+		names.push_back(dogworks::kart::KART_INTENT_FIELDS[i].name);
 	}
 	return names;
 }

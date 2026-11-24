@@ -25,6 +25,10 @@ constexpr int64_t MIN_PROBE_POINTS = 2;
 constexpr int64_t MAX_PROBE_POINTS = 4;
 /// Floats per hit slowdown profile row: duration, min_speed_frac, decel_frac.
 constexpr int HIT_PROFILE_STRIDE = 3;
+/// Exactly this many hit slowdown profiles (light, medium, heavy).
+constexpr int64_t HIT_PROFILE_COUNT = 3;
+/// Exactly this many start boost entries (no boost, then levels 1 to 3).
+constexpr int64_t START_BOOST_COUNT = 4;
 /// Most wall slide sweeps per tick (ADR-0002 budget, asserted at load).
 constexpr int64_t MAX_SLIDE_SWEEPS = 3;
 

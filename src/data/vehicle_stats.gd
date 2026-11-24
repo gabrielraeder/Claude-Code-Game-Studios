@@ -182,26 +182,27 @@ extends Resource
 @export_group("Body and ground (story 009)")
 ## Kart-local points (x right, y 0 = the ride point, z back) the ground rays are cast from: 2 to 4
 ## of them (ADR-0002 ray budget). The default is the four wheel points of the armored cart, taken from
-## the wheel placement of VehicleVisualStats (0.75 m either side, 0.7 m front, 0.75 m rear); a bike
-## with one wheel per axle uses 2 points on the centre line. design/gdd/kart-physics.md section 3.2.
+## the wheel placement of its own VehicleVisualStats (0.75 m either side, 0.7 m front, 0.75 m rear);
+## a vehicle with one wheel per axle (wheel_offset_x 0, the bike) uses 2 points on the centre line,
+## taken from its own wheel_front_z and wheel_rear_z. design/gdd/kart-physics.md section 3.2.
 @export var ground_probe_points: PackedVector3Array = PackedVector3Array([
 	Vector3(-0.75, 0.0, -0.7), Vector3(0.75, 0.0, -0.7), Vector3(-0.75, 0.0, 0.75), Vector3(0.75, 0.0, 0.75)])
 ## How far above a probe point (meters) its ray starts. Also the largest step-up the kart climbs;
 ## it must equal the value track_check enforces (ADR-0003 section 5, step-up contract).
-@export var probe_lift: float = 0.5
+@export_range(0.0, 5.0, 0.01, "or_greater") var probe_lift: float = 0.5
 ## Extra ray reach (meters) below the ride height, so the kart stays glued over small dips. >= 0.
-@export var ride_snap_margin: float = 0.3
+@export_range(0.0, 5.0, 0.01, "or_greater") var ride_snap_margin: float = 0.3
 ## Height (meters) above the ride point of the wall sweep sphere's centre. The GDD default is the
 ## vehicle's own radius, so a vehicle sets it equal to its radius (this default is the cart's).
-@export var sweep_center_height: float = 1.0
+@export_range(0.01, 5.0, 0.01, "or_greater") var sweep_center_height: float = 1.0
 ## How fast the up direction follows the ground normal while grounded (1/s; the per-tick fraction is
 ## about this times the tick length, so above 60 it is almost 1).
-@export var up_smoothing: float = 14.0
+@export_range(0.01, 60.0, 0.01, "or_greater") var up_smoothing: float = 14.0
 ## The same in the air (1/s): how fast the up direction relaxes toward the world up.
-@export var air_up_smoothing: float = 5.0
+@export_range(0.01, 60.0, 0.01, "or_greater") var air_up_smoothing: float = 5.0
 ## Upward speed (m/s) of the physical hop. 0.0 = the hop is a visual animation only, which is the
 ## setting through parity (design/gdd/driving-and-drift.md D2; a physical hop is the owner's call).
-@export var hop_speed: float = 0.0
+@export_range(0.0, 20.0, 0.01, "or_greater") var hop_speed: float = 0.0
 
 @export_group("Look")
 ## Body paint color.
@@ -223,6 +224,12 @@ const MIN_PROBE_POINTS: int = 2
 const MAX_PROBE_POINTS: int = 4
 ## Floats per hit slowdown profile row in pack_native(): duration, min_speed_frac, decel_frac.
 const HIT_PROFILE_STRIDE: int = 3
+## Exactly this many hit slowdown profiles (light, medium, heavy: index 0, 1, 2; Driving and Drift GDD 3.2).
+## Mirrored as KartDataCheck.HIT_PROFILE_COUNT. A format number, not tuning.
+const HIT_PROFILE_COUNT: int = 3
+## Exactly this many start boost entries: index 0 is "no boost", then levels 1, 2, 3 (Driving and Drift GDD
+## 3.2 and 3.1.9). Mirrored as KartDataCheck.START_BOOST_COUNT. A format number, not tuning.
+const START_BOOST_COUNT: int = 4
 ## Every scalar float @export, in pack_native() key order (the packed schema, ADR-0007 section 2).
 ## tests/unit/data/vehicle_pack_native_test.gd pins this list to the script's float properties, so a
 ## new float field cannot be forgotten.
@@ -264,6 +271,11 @@ func pack_native() -> Dictionary:
 	packed["start_boost_times"] = start_boost_times
 	var rows: PackedFloat32Array = PackedFloat32Array()
 	for profile: HitSlowdownProfile in hit_slowdown_profiles:
+		if profile == null:
+			# A null profile must not crash the packing: NaN makes the native finite check name the key.
+			for _i in HIT_PROFILE_STRIDE:
+				rows.append(NAN)
+			continue
 		rows.append(profile.duration)
 		rows.append(profile.min_speed_frac)
 		rows.append(profile.decel_frac)
@@ -278,9 +290,10 @@ func pack_native() -> Dictionary:
 ## - every float is finite;
 ## - drift_tier_times has at least one entry, the first is > 0, and each entry is after the one before;
 ## - drift_boost_times has exactly one more entry than drift_tier_times (index 0 is "no tier");
-## - start_boost_times entries are finite;
+## - start_boost_times has exactly START_BOOST_COUNT finite entries (index 0 is "no boost");
 ## - ground_probe_points has MIN_PROBE_POINTS to MAX_PROBE_POINTS finite points;
-## - no hit slowdown profile is null.
+## - hit_slowdown_profiles has exactly HIT_PROFILE_COUNT entries, none null, every value finite, duration >= 0,
+##   min_speed_frac in [0, 1] and decel_frac >= 0 (Driving and Drift GDD section 7).
 func layout_error() -> String:
 	for key: String in NATIVE_FLOAT_KEYS:
 		if not is_finite(float(get(key))):
@@ -300,6 +313,8 @@ func layout_error() -> String:
 	for i in drift_boost_times.size():
 		if not is_finite(drift_boost_times[i]):
 			return "drift_boost_times[%d] is not finite" % i
+	if start_boost_times.size() != START_BOOST_COUNT:
+		return "start_boost_times has %d entries, expected %d (no boost, then levels 1 to 3)" % [start_boost_times.size(), START_BOOST_COUNT]
 	for i in start_boost_times.size():
 		if not is_finite(start_boost_times[i]):
 			return "start_boost_times[%d] is not finite" % i
@@ -308,7 +323,18 @@ func layout_error() -> String:
 	for i in ground_probe_points.size():
 		if not ground_probe_points[i].is_finite():
 			return "ground_probe_points[%d] is not finite" % i
+	if hit_slowdown_profiles.size() != HIT_PROFILE_COUNT:
+		return "hit_slowdown_profiles has %d profiles, expected %d (light, medium, heavy)" % [hit_slowdown_profiles.size(), HIT_PROFILE_COUNT]
 	for i in hit_slowdown_profiles.size():
-		if hit_slowdown_profiles[i] == null:
+		var profile: HitSlowdownProfile = hit_slowdown_profiles[i]
+		if profile == null:
 			return "hit_slowdown_profiles[%d] is null" % i
+		if not (is_finite(profile.duration) and is_finite(profile.min_speed_frac) and is_finite(profile.decel_frac)):
+			return "hit_slowdown_profiles[%d] has a value that is not finite" % i
+		if profile.duration < 0.0:
+			return "hit_slowdown_profiles[%d].duration is %s (>= 0)" % [i, profile.duration]
+		if profile.min_speed_frac < 0.0 or profile.min_speed_frac > 1.0:
+			return "hit_slowdown_profiles[%d].min_speed_frac is %s (in [0, 1])" % [i, profile.min_speed_frac]
+		if profile.decel_frac < 0.0:
+			return "hit_slowdown_profiles[%d].decel_frac is %s (>= 0)" % [i, profile.decel_frac]
 	return ""

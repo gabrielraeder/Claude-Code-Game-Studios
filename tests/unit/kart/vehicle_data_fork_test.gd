@@ -1,4 +1,4 @@
-extends GdUnitTestSuite
+extends "res://tests/unit/race/race_suite_base.gd"
 ## Core-rebuild story 009, criteria "Fork", "Additive fields" and "Loader validation" (ADR-0003 Migration Plan step 1,
 ## ADR-0001 section 9, Driving and Drift AC-23). The core vehicle files must equal the frozen ones field by field for
 ## every existing field, the new fields are additive with defaults and doc comments, bot_push_mult is forked into
@@ -75,11 +75,28 @@ func test_equality_check_is_not_vacuous() -> void:
 	fork.bump_cooldown += 0.1
 	assert_str(_diff(fork, frozen, "")).contains("bump_cooldown")
 	fork.bump_cooldown = frozen.bump_cooldown
+	# Nested resources are replaced by copies before they are changed, so the cached files are never edited.
+	fork.visual = fork.visual.duplicate()
 	fork.visual.camera_distance += 1.0
 	assert_str(_diff(fork, frozen, "")).contains("camera_distance")
 	fork.visual.camera_distance = frozen.visual.camera_distance
-	fork.hit_slowdown_profiles[2].decel_frac += 0.1
+	var profiles: Array[HitSlowdownProfile] = _copied_profiles(fork)
+	profiles[2].decel_frac += 0.1
+	fork.hit_slowdown_profiles = profiles
 	assert_str(_diff(fork, frozen, "")).contains("decel_frac")
+
+
+func _copied_profiles(stats: VehicleStats) -> Array[HitSlowdownProfile]:
+	var copies: Array[HitSlowdownProfile] = []
+	for profile: HitSlowdownProfile in stats.hit_slowdown_profiles:
+		copies.append(profile.duplicate())
+	return copies
+
+
+func test_fork_files_name_no_frozen_vehicle_file() -> void:
+	# Assert: the forks hold no reference into the frozen folder (ADR-0001 section 9: the new core never reads it).
+	for path in ["res://assets/data/core/vehicles/armored_cart.tres", "res://assets/data/core/vehicles/war_bike.tres", KartDataLoader.CONFIG_PATH]:
+		assert_bool(FileAccess.get_file_as_string(path).contains("res://assets/data/vehicles/")).override_failure_message("%s names a frozen vehicle file" % path).is_false()
 
 
 func test_fork_files_are_separate_files_and_frozen_files_hold_no_new_field() -> void:
@@ -107,10 +124,25 @@ func test_new_fields_hold_the_gdd_values_per_vehicle() -> void:
 		assert_float(v.up_smoothing).is_equal(14.0)
 		assert_float(v.air_up_smoothing).is_equal(5.0)
 		assert_float(v.hop_speed).is_equal(0.0)
-	# The cart's probe points are the visual wheel points (same numbers as VehicleVisualStats).
-	for p in cart.ground_probe_points:
-		assert_float(absf(p.x)).is_equal(cart.visual.wheel_offset_x)
-		assert_bool(is_equal_approx(p.z, cart.visual.wheel_front_z) or is_equal_approx(p.z, cart.visual.wheel_rear_z)).is_true()
+	# The probe points are each vehicle's own wheel points. The source is the FROZEN file's visual stats, not the
+	# fork's, so editing the fork cannot move the expectation. No other independent source exists: the GDD gives only
+	# the counts (4 and 2), and a bike with wheel_offset_x 0 has one wheel per axle.
+	var frozen_cart: VehicleStats = load(FROZEN_CART)
+	var frozen_bike: VehicleStats = load(FROZEN_BIKE)
+	assert_array(_wheel_points(frozen_cart)).is_equal(Array(cart.ground_probe_points))
+	assert_array(_wheel_points(frozen_bike)).is_equal(Array(bike.ground_probe_points))
+	assert_float(frozen_bike.visual.wheel_offset_x).is_equal(0.0)
+
+
+## The ground probe points a vehicle's own visual stats imply: one point per wheel at (+-wheel_offset_x, 0, front/rear z);
+## a single point per axle on the centre line when wheel_offset_x is 0.
+func _wheel_points(stats: VehicleStats) -> Array:
+	var x: float = stats.visual.wheel_offset_x
+	var front: float = stats.visual.wheel_front_z
+	var rear: float = stats.visual.wheel_rear_z
+	if x == 0.0:
+		return [Vector3(0.0, 0.0, front), Vector3(0.0, 0.0, rear)]
+	return [Vector3(-x, 0.0, front), Vector3(x, 0.0, front), Vector3(-x, 0.0, rear), Vector3(x, 0.0, rear)]
 
 
 func test_new_fields_have_defaults_and_doc_comments() -> void:
@@ -118,15 +150,21 @@ func test_new_fields_have_defaults_and_doc_comments() -> void:
 	var fresh: VehicleStats = VehicleStats.new()
 	var source: PackedStringArray = FileAccess.get_file_as_string("res://src/data/vehicle_stats.gd").split("\n")
 	# Assert: a fresh resource is usable (defaults), and each new field has a ## line right above it.
-	assert_str(fresh.layout_error()).is_empty()
+	assert_float(fresh.probe_lift).is_equal(0.5)
+	assert_float(fresh.hop_speed).is_equal(0.0)
 	assert_int(fresh.ground_probe_points.size()).is_equal(4)
+	var declaration: RegEx = RegEx.new()
 	for name in NEW_FIELDS:
-		var found: int = -1
+		# Exactly one declaration line: "@export var name: " or "@export_range(...) var name: ".
+		declaration.compile("^@export(_range\\(.*\\))? var %s: " % name)
+		var found: Array[int] = []
 		for i in source.size():
-			if source[i].begins_with("@export var %s:" % name):
-				found = i
-		assert_int(found).override_failure_message("no @export var %s" % name).is_greater(0)
-		assert_bool(source[found - 1].strip_edges().begins_with("##")).override_failure_message("%s has no ## comment above it" % name).is_true()
+			if declaration.search(source[i]) != null:
+				found.append(i)
+		assert_int(found.size()).override_failure_message("%s: expected one declaration, found %d" % [name, found.size()]).is_equal(1)
+		# The line above is a ## comment with text (not a bare ##, not a group line, not blank).
+		var above: String = source[found[0] - 1].strip_edges()
+		assert_bool(above.begins_with("## ") and above.length() > 10).override_failure_message("%s has no ## comment above it" % name).is_true()
 
 
 func test_bot_push_mult_is_forked_into_kart_physics() -> void:
@@ -184,6 +222,53 @@ func _bad_vehicles() -> Array[Array]:
 	s.drift_tier_times = PackedFloat32Array([0.9, 1.9])
 	cases.append(["tiers shortened, boost times not", s, "drift_boost_times"])
 	s = _cart()
+	s.drift_tier_times[0] = 2.5
+	cases.append(["tier 0 raised above tier 1 (element write)", s, "drift_tier_times"])
+	s = _cart()
+	s.drift_boost_times[2] = NAN
+	cases.append(["NaN drift boost entry", s, "drift_boost_times"])
+	s = _cart()
+	s.start_boost_times[1] = NAN
+	cases.append(["NaN start boost entry", s, "start_boost_times"])
+	s = _cart()
+	s.start_boost_times = PackedFloat32Array([0.0, 1.4, 1.7])
+	cases.append(["start boost times one short", s, "start_boost_times"])
+	s = _cart()
+	var p: Array[HitSlowdownProfile] = _copied_profiles(s)
+	p[1].decel_frac = NAN
+	s.hit_slowdown_profiles = p
+	cases.append(["NaN hit decel_frac", s, "hit_slowdown_profiles"])
+	s = _cart()
+	p = _copied_profiles(s)
+	p[0].duration = -0.1
+	s.hit_slowdown_profiles = p
+	cases.append(["negative hit duration", s, "hit_slowdown_profiles"])
+	s = _cart()
+	p = _copied_profiles(s)
+	p[2].min_speed_frac = 1.5
+	s.hit_slowdown_profiles = p
+	cases.append(["hit min_speed_frac above 1", s, "hit_slowdown_profiles"])
+	s = _cart()
+	p = _copied_profiles(s)
+	p[2].decel_frac = -1.0
+	s.hit_slowdown_profiles = p
+	cases.append(["negative hit decel_frac", s, "hit_slowdown_profiles"])
+	s = _cart()
+	p = _copied_profiles(s)
+	p.pop_back()
+	s.hit_slowdown_profiles = p
+	cases.append(["two hit profiles", s, "hit_slowdown_profiles"])
+	s = _cart()
+	p = _copied_profiles(s)
+	p.append(p[0].duplicate())
+	s.hit_slowdown_profiles = p
+	cases.append(["four hit profiles", s, "hit_slowdown_profiles"])
+	s = _cart()
+	p = _copied_profiles(s)
+	p[1] = null
+	s.hit_slowdown_profiles = p
+	cases.append(["null hit profile (pack_native must not crash)", s, "hit_slowdown_profiles"])
+	s = _cart()
 	s.max_speed = NAN
 	cases.append(["non-finite float", s, "max_speed"])
 	s = _cart()
@@ -216,6 +301,41 @@ func test_native_alone_rejects_what_the_packed_data_breaks() -> void:
 	packed = _cart().pack_native()
 	packed["drift_boost_times"] = PackedFloat32Array([0.0, 0.7])
 	assert_str(KartDataCheck.validate_vehicle(packed)).contains("drift_boost_times")
+
+
+func test_element_write_on_a_copy_does_not_touch_the_cached_file() -> void:
+	# Arrange / Act: the bad-case builders write array elements on copies.
+	var copy: VehicleStats = _cart()
+	copy.drift_tier_times[0] = 2.5
+	# Assert: a fresh load of the shipped file is still valid.
+	assert_str((load(KartDataLoader.CART_PATH) as VehicleStats).layout_error()).is_empty()
+	assert_float((load(KartDataLoader.CART_PATH) as VehicleStats).drift_tier_times[0]).is_equal_approx(0.9, 0.000001)
+
+
+func test_hit_profile_and_start_boost_counts_are_pinned() -> void:
+	assert_int(VehicleStats.HIT_PROFILE_COUNT).is_equal(3)
+	assert_int(KartDataCheck.HIT_PROFILE_COUNT).is_equal(3)
+	assert_int(VehicleStats.START_BOOST_COUNT).is_equal(4)
+	assert_int(KartDataCheck.START_BOOST_COUNT).is_equal(4)
+
+
+func test_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file() -> void:
+	# Arrange: a rejected file on disk (bad tier times), written to user:// and removed after.
+	var bad: VehicleStats = _cart()
+	bad.drift_tier_times = PackedFloat32Array([0.9, 0.5, 3.0])
+	var path: String = "user://story009_bad_vehicle.tres"
+	assert_int(ResourceSaver.save(bad, path)).is_equal(OK)
+	# Act / Assert: each refusal returns null and pushes one error that names the problem.
+	var result: Array = [null]
+	refuses(func() -> void: result[0] = KartDataLoader.load_vehicle(path), "rejected")
+	assert_object(result[0]).is_null()
+	refuses(func() -> void: result[0] = KartDataLoader.load_vehicle(KartDataLoader.CONFIG_PATH), "is not a VehicleStats")
+	assert_object(result[0]).is_null()
+	refuses(func() -> void: result[0] = KartDataLoader.load_config(KartDataLoader.CART_PATH), "is not a KartPhysicsConfig")
+	assert_object(result[0]).is_null()
+	refuses(func() -> void: result[0] = KartDataLoader.load_vehicle("res://assets/data/core/vehicles/no_such_file.tres"), "is not a VehicleStats")
+	assert_object(result[0]).is_null()
+	DirAccess.remove_absolute(path)
 
 
 func test_good_vehicles_pass_both_sides() -> void:

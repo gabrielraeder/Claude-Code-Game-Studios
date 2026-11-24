@@ -40,7 +40,8 @@ String check_no_unknown_keys(const Dictionary &p_d, const String &p_where, bool 
 	const Array keys = p_d.keys();
 	for (int64_t i = 0; i < keys.size(); i++) {
 		const Variant key = keys[i];
-		const bool is_name = key.get_type() == Variant::STRING || key.get_type() == Variant::STRING_NAME;
+		// Only String keys: pack_native() builds its dictionaries with String keys, so a StringName key is a foreign key.
+		const bool is_name = key.get_type() == Variant::STRING;
 		if (!is_name || !p_is_known(String(key))) {
 			return p_where + String(": unknown key ") + String(key);
 		}
@@ -149,9 +150,12 @@ String parse_vehicle(const Dictionary &p_packed, VehicleParams *r_out) {
 	if (out.drift_boost_times.size() != tiers.size() + 1) {
 		return where + String(" key 'drift_boost_times' has ") + inum((int64_t)out.drift_boost_times.size()) + " entries, expected " + inum((int64_t)tiers.size() + 1) + " (tiers + 1)";
 	}
+	if (out.start_boost_times.size() != (size_t)START_BOOST_COUNT) {
+		return where + String(" key 'start_boost_times' has ") + inum((int64_t)out.start_boost_times.size()) + " entries, expected " + inum(START_BOOST_COUNT) + " (no boost, then levels 1 to 3)";
+	}
 	const PackedFloat32Array rows = p_packed["hit_slowdown_profiles"];
-	if (rows.size() % HIT_PROFILE_STRIDE != 0) {
-		return where + String(" key 'hit_slowdown_profiles' has ") + inum(rows.size()) + " floats, not a multiple of " + inum(HIT_PROFILE_STRIDE);
+	if (rows.size() != HIT_PROFILE_STRIDE * HIT_PROFILE_COUNT) {
+		return where + String(" key 'hit_slowdown_profiles' has ") + inum(rows.size()) + " floats, expected " + inum(HIT_PROFILE_STRIDE * HIT_PROFILE_COUNT) + " (" + inum(HIT_PROFILE_COUNT) + " profiles of " + inum(HIT_PROFILE_STRIDE) + ")";
 	}
 	out.hit_slowdown_profiles.clear();
 	for (int64_t i = 0; i < rows.size(); i += HIT_PROFILE_STRIDE) {
@@ -161,6 +165,15 @@ String parse_vehicle(const Dictionary &p_packed, VehicleParams *r_out) {
 		row.decel_frac = rows[i + 2];
 		if (!std::isfinite(row.duration) || !std::isfinite(row.min_speed_frac) || !std::isfinite(row.decel_frac)) {
 			return where + String(" key 'hit_slowdown_profiles' profile ") + inum(i / HIT_PROFILE_STRIDE) + " is not finite";
+		}
+		if (row.duration < 0.0) {
+			return where + String(" key 'hit_slowdown_profiles' profile ") + inum(i / HIT_PROFILE_STRIDE) + " has duration " + num(row.duration) + " (>= 0)";
+		}
+		if (row.min_speed_frac < 0.0 || row.min_speed_frac > 1.0) {
+			return where + String(" key 'hit_slowdown_profiles' profile ") + inum(i / HIT_PROFILE_STRIDE) + " has min_speed_frac " + num(row.min_speed_frac) + " (in [0, 1])";
+		}
+		if (row.decel_frac < 0.0) {
+			return where + String(" key 'hit_slowdown_profiles' profile ") + inum(i / HIT_PROFILE_STRIDE) + " has decel_frac " + num(row.decel_frac) + " (>= 0)";
 		}
 		out.hit_slowdown_profiles.push_back(row);
 	}

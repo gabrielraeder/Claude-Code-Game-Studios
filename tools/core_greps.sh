@@ -269,5 +269,37 @@ else
 	fi
 fi
 
+# Story 009 review (LP F3, ADR-0007 section 4: "no autoload names a native type"): a script that names a native class
+# must load after the boot check, and KartDataLoader names one. So no autoload script listed in the [autoload] section
+# of project.godot may name a native class (the GDREGISTER_*CLASS list), KartDataLoader or kart_data_loader.gd (a
+# preload included). Checks the autoload script itself, one level; comment lines are skipped. An unreadable
+# project.godot or class list FAILS (it checked nothing).
+al_rule="no autoload script names a native class or preloads kart_data_loader.gd (story 009)"
+if [ ! -f project.godot ]; then
+	echo "FAIL $al_rule (project.godot is missing, so the autoload list cannot be read)"; fails=$((fails + 1))
+elif [ ! -f native/src/register_types.cpp ]; then
+	echo "FAIL $al_rule (native/src/register_types.cpp is missing, so the class list cannot be read)"; fails=$((fails + 1))
+else
+	al_classes=$(grep -ohE 'GDREGISTER[A-Z_]*CLASS\([A-Za-z0-9_]+\)' native/src/register_types.cpp | sed -E 's/.*\(([A-Za-z0-9_]+)\)/\1/' | paste -sd'|' -)
+	if [ -z "$al_classes" ]; then
+		echo "FAIL $al_rule (no GDREGISTER_*CLASS in native/src/register_types.cpp: the class list is empty)"; fails=$((fails + 1))
+	else
+		al_scripts=$(awk '/^\[autoload\]/ { s = 1; next } /^\[/ { s = 0 } s && /=/ { print }' project.godot | grep -oE 'res://[^"]+\.gd')
+		al_bad=""
+		al_count=0
+		for u in $al_scripts; do
+			al_count=$((al_count + 1))
+			f="${u#res://}"
+			if [ ! -f "$f" ]; then al_bad="$al_bad $f(missing)"; continue; fi
+			if grep -vE '^[[:space:]]*#' "$f" | grep -qE "\b($al_classes|KartDataLoader)\b|kart_data_loader"; then al_bad="$al_bad $f"; fi
+		done
+		if [ -z "$al_bad" ]; then
+			echo "PASS $al_rule ($al_count autoload script(s); classes: $al_classes)"
+		else
+			echo "FAIL $al_rule (autoload script(s):$al_bad)"; fails=$((fails + 1))
+		fi
+	fi
+fi
+
 if [ $fails != 0 ]; then exit 1; fi
 exit 0

@@ -1,0 +1,7 @@
+SH 6c6fc52a16bfcdeb9bc076acec4db0fb66840bb1b2502d1ad1d78183a8f1bc5c
+PASS no bench.lock
+FAIL .godot/ exists without extension_list.cfg: the first --import of that tree exits with a segfault (139) on 4.8-beta3; run tools/build_native.sh
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK FAIL (1)

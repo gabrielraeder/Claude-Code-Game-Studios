@@ -1,0 +1,6 @@
+HIT seq=1 item=spill victim=2 blocked=0 t=3.25
+HIT seq=100002 item=falcon victim=0 blocked=0 t=6.03
+HIT seq=100004 item=falcon victim=2 blocked=0 t=12.09
+HIT seq=2 item=spill victim=1 blocked=0 t=6.06
+HIT seq=200002 item=stone victim=0 blocked=0 t=7.78
+HIT seq=200006 item=stone victim=0 blocked=0 t=22.02

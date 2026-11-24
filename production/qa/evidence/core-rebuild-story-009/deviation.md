@@ -10,3 +10,11 @@ The story text (not edited) was drafted before ADR-0007 was accepted. Mapping us
 | Resources read by native code | `VehicleStats.pack_native()` and `KartPhysicsConfig.pack_native()` return plain Dictionaries; `KartDataCheck.validate_vehicle / validate_config` (native `parse_vehicle` / `parse_config`) check every key and type | ADR-0007 section 2 |
 | Loader validation (AC-23) | Enforced on both sides: GDScript `layout_error()` and native parse; `KartDataLoader` runs both | Story criterion "on both sides" per the brief |
 | Files list (`kart_physics_tuning.gd`) | Named `kart_physics_config.gd` / `KartPhysicsConfig` | ADR-0003 section 10 names the class `KartPhysicsConfig` |
+
+## Review round (LP concerns and engine advisories)
+
+- Probe points: cart 4 and bike 2 are each derived from that vehicle's own wheel placement (`wheel_offset_x`, `wheel_front_z`, `wheel_rear_z`). The test reads those from the FROZEN `assets/data/vehicles/` files, so the expectation does not move when a fork is edited. No other independent source exists: the GDD states only the counts (4 and 2). The bike's visual z values happen to equal the cart's (-0.7 and 0.75).
+- `start_boost_times` must have exactly 4 entries (GDD Driving and Drift 3.2 and 3.1.9: no boost, then levels 1 to 3). `hit_slowdown_profiles` must have exactly 3 (light, medium, heavy), with duration >= 0, min_speed_frac in [0, 1] and decel_frac >= 0 (GDD section 7 Tuning Knobs); all values finite. Pinned as `HIT_PROFILE_COUNT` (3) and `START_BOOST_COUNT` (4) on both sides.
+- Unknown-key check accepts only String keys.
+- New core_greps rule: no autoload script names a native class, `KartDataLoader` or `kart_data_loader.gd` (the project has no `[autoload]` section today, so it passes with 0 scripts); negative plants in `tools/native_negative_checks.sh`.
+- Still open for the owner: the snapshot row has no `surface_id` and no event bits.

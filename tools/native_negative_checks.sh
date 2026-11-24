@@ -153,6 +153,8 @@ mk_tree() {  # name registered(1/0) suite_text
 	# Story 068: the race-stage rule FAILS on a tree without race_sim.cpp, so every scratch tree carries one with all eight stages in a region.
 	mkdir -p "$d/native/src/race"
 	{ printf '// PER_TICK_BEGIN\n'; for st in begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick write_snapshots write_snapshot_row project_progress; do printf 'void RaceSim::%s() {}\n' "$st"; done; printf '// PER_TICK_END\n'; printf '// PER_TICK_BEGIN\ndouble now_usec() {}\nbool all_finite() {}\nBasis basis_from() {}\n// PER_TICK_END\n'; printf 'ClassDB::bind_method(D_METHOD("debug_emit_event", "slot"), &RaceSim::x);\n'; } > "$d/native/src/race/race_sim.cpp"
+	# Story 009: the autoload rule FAILS without a project.godot, so every scratch tree carries one with no autoload.
+	printf '[application]\nconfig/name="scratch"\n' > "$d/project.godot"
 	if [ "$2" = 1 ]; then printf 'GDREGISTER_CLASS(DogworksCore);\n' > "$d/native/src/register_types.cpp"; fi
 	if [ "$2" = 0 ]; then printf '// nothing registered\n' > "$d/native/src/register_types.cpp"; fi
 	if [ -n "$3" ]; then printf '%b' "$3" > "$d/tests/unit/native/x_test.gd"; fi
@@ -287,6 +289,22 @@ mk_plant clash src/planted.gd "class_name CollisionQuery\nextends RefCounted\n"
 case_run plant_class_name_clash_register_list 1 "FAIL no class_name under src" bash tools/core_greps.sh "$P/clash"
 mk_plant gdcreate src/planted.gd "func f():\n\tCollisionQuery.create({})\n"
 case_run plant_gdscript_collision_query_create 1 "FAIL CollisionQuery.new\( / .create\(" bash tools/core_greps.sh "$P/gdcreate"
+echo "-- story 009: no autoload names a native class or preloads the kart data loader"
+mk_plant al_native src/boot.gd "extends Node\nfunc f():\n\tKartDataCheck.validate_vehicle({})\n"
+printf '[autoload]\nBoot="*res://src/boot.gd"\n' > "$P/al_native/project.godot"
+sed -i 's/GDREGISTER_CLASS(CollisionQuery);/GDREGISTER_CLASS(CollisionQuery);\nGDREGISTER_CLASS(KartDataCheck);/' "$P/al_native/native/src/register_types.cpp"
+case_run plant_autoload_names_native_class 1 "FAIL no autoload script names a native class or preloads kart_data_loader.gd" bash tools/core_greps.sh "$P/al_native"
+mk_plant al_loader src/boot.gd "extends Node\nconst L = preload(\"res://src/core/kart/kart_data_loader.gd\")\n"
+printf '[autoload]\nBoot="*res://src/boot.gd"\n' > "$P/al_loader/project.godot"
+case_run plant_autoload_preloads_kart_data_loader 1 "FAIL no autoload script names a native class or preloads kart_data_loader.gd" bash tools/core_greps.sh "$P/al_loader"
+mk_plant al_direct src/core/kart/kart_data_loader.gd "class_name KartDataLoader\nextends RefCounted\n"
+printf '[autoload]\nLoader="*res://src/core/kart/kart_data_loader.gd"\n' > "$P/al_direct/project.godot"
+case_run plant_autoload_is_the_kart_data_loader 1 "FAIL no autoload script names a native class or preloads kart_data_loader.gd" bash tools/core_greps.sh "$P/al_direct"
+mk_plant al_clean src/boot.gd "extends Node\nfunc f():\n\tpass\n"
+printf '[autoload]\nBoot="*res://src/boot.gd"\n' > "$P/al_clean/project.godot"
+case_run plant_autoload_clean_passes 1 "PASS no autoload script names a native class or preloads kart_data_loader.gd" bash tools/core_greps.sh "$P/al_clean"
+mk_plant al_none "" ""
+case_run plant_autoload_no_project_godot_fails 1 "FAIL no autoload script names a native class or preloads kart_data_loader.gd \(story 009\) \(project.godot is missing" bash tools/core_greps.sh "$P/al_none"
 "$GODOT" --headless --path . -s res://tools/native_class_list.gd > "$OUT/native_classes_from_classdb.txt" 2>&1
 case_run classdb_list_lists_the_native_classes 0 "NATIVE_CLASS CollisionQuery" cat "$OUT/native_classes_from_classdb.txt"
 case_run classdb_fed_greps_on_the_real_tree_pass 0 "PASS no class_name under src/ or tests/ matches a native class name .*ClassDB" env NATIVE_CLASSES_FILE="$OUT/native_classes_from_classdb.txt" bash tools/core_greps.sh

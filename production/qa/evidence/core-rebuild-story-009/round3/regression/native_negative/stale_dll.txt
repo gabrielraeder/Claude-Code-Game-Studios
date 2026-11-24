@@ -1,0 +1,6 @@
+SH a2861c35651bd3e85636840cb9c7d62a428c9f7e3be54307c4b87df2df13c1e6
+PASS no bench.lock
+FAIL debug: stale DLL, source hash differs (DLL 6c6fc52a16bfcdeb9bc076acec4db0fb66840bb1b2502d1ad1d78183a8f1bc5c, sources a2861c35651bd3e85636840cb9c7d62a428c9f7e3be54307c4b87df2df13c1e6); run tools/build_native.sh
+FAIL release: stale DLL, source hash differs (DLL 6c6fc52a16bfcdeb9bc076acec4db0fb66840bb1b2502d1ad1d78183a8f1bc5c, sources a2861c35651bd3e85636840cb9c7d62a428c9f7e3be54307c4b87df2df13c1e6); run tools/build_native.sh
+FAIL bench: stale DLL, source hash differs (DLL 6c6fc52a16bfcdeb9bc076acec4db0fb66840bb1b2502d1ad1d78183a8f1bc5c, sources a2861c35651bd3e85636840cb9c7d62a428c9f7e3be54307c4b87df2df13c1e6); run tools/build_native.sh
+CHECK FAIL (3)
