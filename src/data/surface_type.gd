@@ -104,5 +104,11 @@ const NATIVE_ROW_KEYS: Array[String] = [
 func pack_native() -> PackedFloat64Array:
 	var row: PackedFloat64Array = PackedFloat64Array()
 	for key: String in NATIVE_ROW_KEYS:
-		row.append(float(get(key)))
+		var value: Variant = get(key)
+		if value == null:
+			# A key the type does not have: NaN makes the native check name the column.
+			push_error("SurfaceType.pack_native: no property '%s' (NATIVE_ROW_KEYS is out of step with the exports)" % key)
+			row.append(NAN)
+			continue
+		row.append(float(value))
 	return row

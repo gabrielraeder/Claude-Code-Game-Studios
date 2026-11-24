@@ -55,7 +55,7 @@ public:
 	/// GDScript: `DriveState.create(packed: Dictionary) -> DriveState`. Null (with an error) when validation fails. Load time only.
 	static Ref<DriveState> create(const Dictionary &p_packed);
 	/// GDScript: `DriveState.surface_row_keys() -> PackedStringArray`. The packed surface row columns, in order; a test
-	/// pins it against SurfaceType.NATIVE_ROW_KEYS.
+	/// pin it against SurfaceType.NATIVE_ROW_KEYS. Allocates: load time and tests only.
 	static PackedStringArray surface_row_keys();
 
 	/// GDScript: `set_snapshot(speed: float, grounded: bool, up: Vector3) -> void`. The per-object stand-in for the body
@@ -66,13 +66,18 @@ public:
 	/// length. Writes the KartIntent read by the accessors below. Refuses (state untouched) on an unbuilt object, a wrong
 	/// row size, a non-finite row value or dt, or a negative dt. dt = 0 changes no timer and no speed (GDD E-1).
 	void drive(const PackedFloat32Array &p_input_row, int64_t p_surface_id, double p_dt);
-	/// Native entry used by RaceSim (story 012): the same step on a checked row of DRIVER_STRIDE floats. Not bound.
+	/// Native entry used by RaceSim (story 012): the same step on a row of DRIVER_STRIDE floats. Not bound. The caller
+	/// guarantees the row holds DRIVER_STRIDE floats; a NaN row value reads as 0 and a non-finite or negative dt as 0 (no
+	/// time passes). On an unbuilt or disposed object it does nothing. It never prints and never allocates.
 	void drive_native(const float *p_row, int64_t p_surface_id, double p_dt);
 	/// GDScript: `grant_boost(seconds: float) -> void`. boost_time = max(boost_time, seconds) (GDD 3.1.6, every source
 	/// merges by max). Drift, start, trick and pad sources call it in stories 016 to 019.
 	void grant_boost(double p_seconds);
-	/// GDScript: `reset() -> void`. Clears boost, the snapshot and the intent (race start and respawn, GDD 3.2).
+	/// GDScript: `reset() -> void`. Clears boost, the snapshot and the intent (race start and respawn, GDD 3.2). The unknown
+	/// surface counter is a debug count over the whole race: it survives a reset.
 	void reset();
+	/// GDScript: `clear_unknown_surface_count() -> void`. Sets the unknown surface counter to 0 (tests and debug tools).
+	void clear_unknown_surface_count();
 
 	/// The intent written by the last `drive`. Not bound.
 	const dogworks::kart::KartIntent &get_intent() const { return intent; }

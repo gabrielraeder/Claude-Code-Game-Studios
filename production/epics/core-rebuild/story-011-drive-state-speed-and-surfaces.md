@@ -39,6 +39,9 @@
 
 - `DriveState.drive()` re-implements the frozen control law in `src/gameplay/driving/`, re-typed against `KartSnapshot` / `KartIntent`; nothing is imported from `src/legacy/` (read `kart_sim.gd` as reference only).
 - No numeric tuning literal other than 0/1/-1 in `drive()` (Driving & Drift AC-21).
+- **Deviation (review):** ADR-0003 and this story say the surface is looked up by `snapshot.surface_id`; as built (ADR-0003 amended, ADR-0007) the surface id is an argument of `drive(input_row, surface_id, dt)` and the speed, grounded flag and up are DriveState snapshot fields. Story 012 owns the copy from the body (its acceptance criterion "Drive wiring").
+- **Divergence from the frozen law, GDD Open decision D6:** `floor_drag_mult` (`base_cap = max_speed / max(floor_drag_mult, 1)`) is not implemented; the base cap is `max_speed`. Its frozen source was never traced (INTENT UNKNOWN), so no shipped value is known to lower the cap. Open until the owner decides D6 (drop it, or map it to a surface field).
+- The GDD AC-3 example (0.506 s) assumes throttle held (with throttle 0 coast drag adds 5 m/s2 and the time is about 0.396 s). The test holds throttle; the AC text is the owner's to clarify.
 
 ---
 
@@ -59,7 +62,7 @@
 - `native/src/drive/surface_params.h`, `native/src/drive/surface_params.cpp` (new: packed `SurfaceSet` -> native table, validated)
 - `native/src/register_types.cpp` (`DriveState` registered)
 - `src/data/surface_type.gd`, `src/data/surface_set.gd` (additive: `pack_native()`, `NATIVE_ROW_KEYS`, `NATIVE_SCHEMA_VERSION`)
-- `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` (new, 27 cases)
+- `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` (new, 42 cases)
 - `tools/core_greps.sh` (two rules: no numeric literal in the drive PER_TICK region; drive names no CollisionQuery/KartBody/src/legacy)
 
 ---
@@ -74,7 +77,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [x] Created; 27 cases pass (`production/qa/evidence/core-rebuild-story-011/drive_test_run5.txt`); measured numbers in `measured_numbers.txt`. Story left In Progress: close-out (own-calls question) is the owner's.
+**Status**: [x] Created; 42 cases pass (`production/qa/evidence/core-rebuild-story-011/drive_test_r2_1.txt`); measured numbers in `measured_numbers.txt`. Story left In Progress: close-out (own-calls question) is the owner's.
 
 ---
 

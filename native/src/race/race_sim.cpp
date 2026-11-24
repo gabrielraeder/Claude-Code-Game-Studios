@@ -587,7 +587,7 @@ void RaceSim::hook_apply_event(int64_t, int64_t, const float *) {}
 void RaceSim::hook_drive(int64_t p_slot, const float *) {
 	slots[(size_t)p_slot].drive_rows += 1;
 }
-/// Hook, stage 3: DriveState start logic for a held slot (start boost, Driving & Drift 3.1.9). Filled by story 011.
+/// Hook, stage 3: DriveState start logic for a held slot (start boost, Driving & Drift 3.1.9). Filled by stories 016 to 020; story 011 is the speed law only.
 void RaceSim::hook_start_logic(int64_t p_slot, const float *) {
 	slots[(size_t)p_slot].start_rows += 1;
 }

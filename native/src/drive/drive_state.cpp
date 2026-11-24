@@ -4,6 +4,8 @@
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
+#include <godot_cpp/variant/array.hpp>
+#include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/variant.hpp>
 
 #include <cmath>
@@ -34,8 +36,11 @@ String dictionary_key_problem(const Dictionary &p_packed, const char *p_key) {
 // and 1, Driving and Drift AC-21). Every tuning value comes from the vehicle or the surface table.
 // PER_TICK_BEGIN
 namespace {
-/// `p_v` limited to [p_lo, p_hi].
+/// `p_v` limited to [p_lo, p_hi]; NaN reads as 0 (no input), so a bad value never reaches the speed law.
 double clamp_d(double p_v, double p_lo, double p_hi) {
+	if (p_v != p_v) {
+		return 0.0;
+	}
 	return p_v < p_lo ? p_lo : (p_v > p_hi ? p_hi : p_v);
 }
 
@@ -49,6 +54,12 @@ double move_toward_d(double p_from, double p_to, double p_delta) {
 } // namespace
 
 void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p_dt) {
+	// An unbuilt or disposed object has empty tables: do nothing (no print, no allocation).
+	if (!built) {
+		return;
+	}
+	// A non-finite or negative dt counts as no time passing (GDD E-1: dt = 0 changes nothing).
+	const double dt = (std::isfinite(p_dt) && p_dt > 0.0) ? p_dt : 0.0;
 	// The surface in force: looked up by the snapshot's id. An id the table does not hold reads as road (GDD E-16).
 	int16_t row_index = dd::NO_SURFACE_ROW;
 	if (p_surface_id >= 0 && p_surface_id <= dd::MAX_SURFACE_ID) {
@@ -78,20 +89,20 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 		// Push only raises speed toward the cap and never past it; a boost pushes regardless of throttle.
 		const double push = boosting ? vehicle.accel * vehicle.boost_accel_mult : vehicle.accel * throttle;
 		if (push > 0.0 && speed < cap) {
-			const double pushed = speed + push * p_dt;
+			const double pushed = speed + push * dt;
 			speed = pushed < cap ? pushed : cap;
 		}
 		if (brake > 0.0) {
-			speed -= (speed > 0.0 ? vehicle.brake * brake : vehicle.accel * vehicle.reverse_accel_frac * brake) * p_dt;
+			speed -= (speed > 0.0 ? vehicle.brake * brake : vehicle.accel * vehicle.reverse_accel_frac * brake) * dt;
 		}
 		if (throttle <= 0.0 && brake <= 0.0 && !boosting) {
-			speed = move_toward_d(speed, 0.0, vehicle.coast_drag * p_dt);
+			speed = move_toward_d(speed, 0.0, vehicle.coast_drag * dt);
 		}
 		if (speed > cap) {
-			speed = move_toward_d(speed, cap, (cap_is_surface ? surface.surface_decel : vehicle.overspeed_decel) * p_dt);
+			speed = move_toward_d(speed, cap, (cap_is_surface ? surface.surface_decel : vehicle.overspeed_decel) * dt);
 		}
 		if (surface.drag > 0.0 && !(boosting && surface.boost_ignores)) {
-			speed *= std::exp(-surface.drag * p_dt);
+			speed *= std::exp(-surface.drag * dt);
 		}
 		speed = speed > -vehicle.reverse_max ? speed : -vehicle.reverse_max;
 	}
@@ -105,7 +116,7 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 	intent.throttle = throttle - brake;
 
 	// One timer, counted down once per tick (GDD 3.1.6).
-	const double left = boost_time - p_dt;
+	const double left = boost_time - dt;
 	boost_time = left > 0.0 ? left : 0.0;
 }
 // PER_TICK_END
@@ -114,7 +125,10 @@ String DriveState::validate_packed(const Dictionary &p_packed) {
 	const Array keys = p_packed.keys();
 	for (int64_t i = 0; i < keys.size(); i++) {
 		const Variant key = keys[i];
-		if (key.get_type() != Variant::STRING || (String(key) != "vehicle" && String(key) != "surfaces")) {
+		if (key.get_type() != Variant::STRING) {
+			return String("DriveState packed: unknown key ") + String(key) + " (keys must be String, not StringName)";
+		}
+		if (String(key) != "vehicle" && String(key) != "surfaces") {
 			return String("DriveState packed: unknown key ") + String(key);
 		}
 	}
@@ -169,10 +183,11 @@ void DriveState::drive(const PackedFloat32Array &p_input_row, int64_t p_surface_
 	ERR_FAIL_COND_MSG(!built, "DriveState.drive: the object is not built (use DriveState.create)");
 	ERR_FAIL_COND_MSG(p_input_row.size() != rl::DRIVER_STRIDE, "DriveState.drive: the driver row must hold DRIVER_STRIDE floats");
 	ERR_FAIL_COND_MSG(!std::isfinite(p_dt) || p_dt < 0.0, "DriveState.drive: dt must be finite and >= 0");
+	const float *row = p_input_row.ptr();
 	for (int i = 0; i < rl::DRIVER_STRIDE; i++) {
-		ERR_FAIL_COND_MSG(!std::isfinite(p_input_row[i]), "DriveState.drive: the driver row is not finite");
+		ERR_FAIL_COND_MSG(!std::isfinite(row[i]), "DriveState.drive: the driver row is not finite");
 	}
-	drive_native(p_input_row.ptr(), p_surface_id, p_dt);
+	drive_native(row, p_surface_id, p_dt);
 }
 
 void DriveState::grant_boost(double p_seconds) {
@@ -184,9 +199,13 @@ void DriveState::grant_boost(double p_seconds) {
 void DriveState::reset() {
 	ERR_FAIL_COND_MSG(!built, "DriveState.reset: the object is not built (use DriveState.create)");
 	boost_time = 0.0;
-	unknown_surface_count = 0;
 	snapshot = dd::DriveSnapshot();
 	intent.reset();
+}
+
+void DriveState::clear_unknown_surface_count() {
+	ERR_FAIL_COND_MSG(!built, "DriveState.clear_unknown_surface_count: the object is not built (use DriveState.create)");
+	unknown_surface_count = 0;
 }
 
 void DriveState::dispose() {
@@ -231,6 +250,7 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("drive", "input_row", "surface_id", "dt"), &DriveState::drive);
 	ClassDB::bind_method(D_METHOD("grant_boost", "seconds"), &DriveState::grant_boost);
 	ClassDB::bind_method(D_METHOD("reset"), &DriveState::reset);
+	ClassDB::bind_method(D_METHOD("clear_unknown_surface_count"), &DriveState::clear_unknown_surface_count);
 	ClassDB::bind_method(D_METHOD("dispose"), &DriveState::dispose);
 	ClassDB::bind_method(D_METHOD("is_built"), &DriveState::is_built);
 	ClassDB::bind_method(D_METHOD("get_target_speed"), &DriveState::get_target_speed);
@@ -243,6 +263,7 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_unknown_surface_count"), &DriveState::get_unknown_surface_count);
 	ClassDB::bind_method(D_METHOD("get_intent_row"), &DriveState::get_intent_row);
 	ClassDB::bind_integer_constant(get_class_static(), "", "INTENT_ROW_STRIDE", dd::INTENT_ROW_STRIDE);
+	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVER_STRIDE", rl::DRIVER_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "SURFACE_ROW_STRIDE", dd::SURFACE_ROW_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "SURFACE_SCHEMA_VERSION", dd::SURFACE_SCHEMA_VERSION);
 	ClassDB::bind_integer_constant(get_class_static(), "", "MAX_SURFACE_ID", dd::MAX_SURFACE_ID);

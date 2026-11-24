@@ -29,6 +29,7 @@
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
 - [ ] **Measured.** 12 `KartBody` + `DriveState.drive()` in a running tree on the test mesh (story 007's mesh), scripted inputs, 1 lap: p95 per tick <= 0.3 ms on the owner's PC, debug editor build accepted as an upper bound until 4.8 export templates exist (ADR-0003 Migration Plan; Kart Physics AC-28).
+- [ ] **Drive wiring (story 011 review).** `RaceSim` feeds `DriveState` from the body, not from test seams: before each `drive_native` call it copies the body's speed, grounded flag and up into the `DriveState` snapshot (`DriveState::set_snapshot` fields) and passes the body's surface id as the `surface_id` argument, on the same tick; a test shows a kart on grass settling at 14.158 +/- 0.01 m/s through `RaceSim`, not through the per-object API. The drive stage is built once per slot with `DriveState.create` and `reset()` at the start and at a respawn.
 - [ ] **Separated.** Collision time inside the same run is reported as its own stage and stays inside its 0.3 ms (ADR-0002).
 - [ ] **Decision on a miss.** The report (`production/qa/evidence/core-rebuild-story-012/first-slice-bench.md`) records median, p95, machine, build and command; if p95 > 0.3 ms it names the three hottest functions (profiler shares) and a technical-director decision is logged before story 013 starts.
 
@@ -38,6 +39,7 @@
 
 - This is the early warning on the kart budget: run it before walls, air and contact are added.
 - Use `tools/profile_tick.gd`-style stage stamps; profiler numbers are used as shares only (the profiler inflates time).
+- **DriveState wiring contract (story 011 review):** (1) `DriveState` reads the snapshot fields it needs (speed, grounded, up) from the body and takes the surface id as an argument, so the copy happens in `RaceSim`; (2) `drive_native` takes a row of `DRIVER_STRIDE` floats and a finite dt, does nothing on an unbuilt object, and reads a NaN as 0; the bound `drive` checks these, `drive_native` does not; (3) `reset()` keeps the unknown-surface debug count, `clear_unknown_surface_count()` clears it; (4) yaw is 0 and `hop` is false until story 016, grip is the grounded vehicle grip times the surface multiplier, 0 in the air.
 - **KartBody wiring contract (story 010 review):** `KartBody` is not wired into `RaceSim.step_bodies` yet. When it is: (1) a body that takes off stays airborne until story 015 adds landing, so the slice must keep karts grounded (no takeoff geometry) until then; (2) `RaceSim` calls `KartBody::clear_events()` once per tick, before `step_intent` (events accumulate and are never auto-cleared); (3) `RaceSim` validates the query, the cursor and the finite intent once at setup, so the guards in `step_intent` never fire in a correct run; (4) `write_row` writes the 20 approved snapshot fields only: `surface_id` and event bits wait for the owner's decision in `production/qa/evidence/core-rebuild-story-010/proposed-layout-amendment.md`.
 
 ---

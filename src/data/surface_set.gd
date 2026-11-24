@@ -141,7 +141,8 @@ static func load_checked(path: String) -> SurfaceSet:
 ## The set as plain data for the native drive stage (core-rebuild story 011; ADR-0007 section 2): schema_version,
 ## `ids` (PackedInt32Array, one per type in array order) and `rows` (PackedFloat64Array, SurfaceType.NATIVE_ROW_KEYS
 ## doubles per type). A null type packs id -1 and NaN values, so the native check names it. Native
-## DriveState.validate_packed() checks ids (0..MAX_ID, unique, road present) and every value.
+## DriveState.validate_packed() checks ids (0..MAX_ID, unique, road present) and every value. Pack a set that
+## load_checked() returned: the native check does not repeat the neutral-field check (NEUTRAL_FIELDS).
 ## [codeblock]
 ## var packed: Dictionary = surfaces.pack_native()
 ## [/codeblock]

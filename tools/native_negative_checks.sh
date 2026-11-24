@@ -153,6 +153,7 @@ mk_tree() {  # name registered(1/0) suite_text
 	# Story 011: the drive rules FAIL on a tree with no drive region, so every scratch tree carries an empty one.
 	mkdir -p "$d/native/src/drive"
 	printf '// PER_TICK_BEGIN
+void DriveState::drive_native(const float *p_row) {}
 // PER_TICK_END
 ' > "$d/native/src/drive/stub.cpp"
 	# Story 068: the race-stage rule FAILS on a tree without race_sim.cpp, so every scratch tree carries one with all eight stages in a region.
@@ -180,12 +181,29 @@ case_run greps_real_call_passes 0 "PASS native suites call the shared hash helpe
 mkdir -p "$G/drive_literal" "$G/drive_name"
 cp -R "$G/real_call/." "$G/drive_literal/" && cp -R "$G/real_call/." "$G/drive_name/"
 printf '// PER_TICK_BEGIN
-void f() { double x = 0.5; }
+void DriveState::drive_native(const float *p_row) { double x = 0.5; }
 // PER_TICK_END
 ' > "$G/drive_literal/native/src/drive/stub.cpp"
+mkdir -p "$G/drive_dot" "$G/drive_hex" "$G/drive_outside"
+cp -R "$G/real_call/." "$G/drive_dot/" && cp -R "$G/real_call/." "$G/drive_hex/" && cp -R "$G/real_call/." "$G/drive_outside/"
+printf '// PER_TICK_BEGIN
+void DriveState::drive_native(const float *p_row) { double x = .5; }
+// PER_TICK_END
+' > "$G/drive_dot/native/src/drive/stub.cpp"
+printf '// PER_TICK_BEGIN
+void DriveState::drive_native(const float *p_row) { int x = 0x10; }
+// PER_TICK_END
+' > "$G/drive_hex/native/src/drive/stub.cpp"
+printf '// PER_TICK_BEGIN
+// PER_TICK_END
+void DriveState::drive_native(const float *p_row) {}
+' > "$G/drive_outside/native/src/drive/stub.cpp"
 printf 'KartBody *b;
 ' > "$G/drive_name/native/src/drive/stub.h"
 case_run greps_drive_literal 1 "FAIL no numeric tuning literal in the native drive per-tick region" bash tools/core_greps.sh "$G/drive_literal"
+case_run greps_drive_leading_dot_literal 1 "FAIL no numeric tuning literal in the native drive per-tick region" bash tools/core_greps.sh "$G/drive_dot"
+case_run greps_drive_hex_literal 1 "FAIL no numeric tuning literal in the native drive per-tick region" bash tools/core_greps.sh "$G/drive_hex"
+case_run greps_drive_native_outside_region 1 "drive_native is not defined inside a PER_TICK region" bash tools/core_greps.sh "$G/drive_outside"
 case_run greps_drive_names_kart_body 1 "FAIL native/src/drive names no CollisionQuery, KartBody" bash tools/core_greps.sh "$G/drive_name"
 
 echo "== story 067: the native core_greps rules fail on planted violations, and a clean tree passes"

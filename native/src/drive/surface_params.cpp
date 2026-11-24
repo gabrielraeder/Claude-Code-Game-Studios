@@ -1,5 +1,6 @@
 #include "drive/surface_params.h"
 
+#include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/packed_float64_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
 #include <godot_cpp/variant/variant.hpp>
@@ -50,7 +51,10 @@ String parse_surfaces(const Dictionary &p_packed, SurfaceTable *r_out) {
 	for (int64_t i = 0; i < keys.size(); i++) {
 		const Variant key = keys[i];
 		const bool is_text = key.get_type() == Variant::STRING;
-		if (!is_text || (String(key) != "schema_version" && String(key) != "ids" && String(key) != "rows")) {
+		if (!is_text) {
+			return String("surfaces: unknown key ") + String(key) + " (keys must be String, not StringName)";
+		}
+		if (String(key) != "schema_version" && String(key) != "ids" && String(key) != "rows") {
 			return String("surfaces: unknown key ") + String(key);
 		}
 	}

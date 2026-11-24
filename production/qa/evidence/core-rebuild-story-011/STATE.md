@@ -30,3 +30,13 @@ bot_race, item_net, bump, net_stress (passed first time, no rerun needed), trace
 commands.test rerun (commands_test2.txt): still aborts on the tools/legacy_test_bake.gd parse error (story 008's file, unchanged since 04:47).
 
 011 machine free
+
+Review pass (LP + engine, applied in one pass)
+- native: drive_native `if (!built) return;`, NaN-safe clamp_d and dt, reset() keeps the unknown count + clear_unknown_surface_count(),
+  DRIVER_STRIDE bound, StringName key message, explicit includes, race_sim.cpp stale comment; GDScript: SurfaceType.pack_native missing-key NaN,
+  load_checked note on SurfaceSet.pack_native; core_greps: leading-dot and hex literals, drive_native-in-region check; native_negative: 3 new cases
+- tests: 42 cases pass (drive_test_r2_1.txt); tests/unit 0 failures (unit_all2.txt); core_greps 0 FAIL (core_greps2.txt);
+  full regression all PASS rc 0 (regression2.txt); commands.test (commands_test3.txt) still aborts on 008's legacy_test_bake.gd parse error
+- stories 011 and 012 notes updated (deviation, D6 floor_drag_mult, story-012 "Drive wiring" criterion)
+
+011 machine free

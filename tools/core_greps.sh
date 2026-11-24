@@ -319,21 +319,28 @@ drive_files=$(find native/src/drive -name '*.cpp' 2>/dev/null | sort)
 if [ -z "$drive_files" ] || ! grep -qE '^// PER_TICK_BEGIN' $drive_files 2>/dev/null; then
 	echo "FAIL $lit_rule (NOT RUN: no .cpp with a PER_TICK region under native/src/drive)"; fails=$((fails + 1))
 else
+	# Numbers: decimal (also a leading-dot form such as .5), exponent and hex forms, with an optional f/u/l suffix.
 	hits=$(awk '
 		/^\/\/ PER_TICK_BEGIN/ { inr = 1; next }
 		/^\/\/ PER_TICK_END/ { inr = 0; next }
 		inr && $0 !~ /^[[:space:]]*(\/\/|\/\*|\*)/ {
 			line = $0; sub(/\/\/.*$/, "", line); gsub(/"[^"]*"/, "\"\"", line)
-			while (match(line, /(^|[^A-Za-z0-9_.])[0-9][0-9.]*([eE][-+]?[0-9]+)?f?/)) {
-				tok = substr(line, RSTART, RLENGTH); sub(/^[^0-9]/, "", tok); line = substr(line, RSTART + RLENGTH)
+			while (match(line, /(^|[^A-Za-z0-9_.])(0[xX][0-9a-fA-F]+|[0-9][0-9.]*([eE][-+]?[0-9]+)?|\.[0-9]+([eE][-+]?[0-9]+)?)[fFuUlL]*/)) {
+				tok = substr(line, RSTART, RLENGTH); sub(/^[^0-9.]/, "", tok); sub(/[fFuUlL]+$/, "", tok); line = substr(line, RSTART + RLENGTH)
 				if (tok != "0" && tok != "1" && tok != "0.0" && tok != "1.0") print FILENAME ":" FNR ": literal " tok " in: " $0
 			}
 		}' $drive_files 2>&1); lit_rc=$?
 	if [ $lit_rc != 0 ]; then hits="awk failed (exit $lit_rc): $hits"; fi
-	if [ -z "$hits" ]; then echo "PASS $lit_rule ($(printf '%s\n' "$drive_files" | grep -c .) file(s))"; else
-		echo "FAIL $lit_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
+	# The speed law itself must sit inside a region, or the scan above would pass an empty region.
+	inside=$(awk '/^\/\/ PER_TICK_BEGIN/ { inr = 1; next } /^\/\/ PER_TICK_END/ { inr = 0; next } inr && /^void DriveState::drive_native\(/ { n++ } END { print n + 0 }' $drive_files)
+	if [ "$inside" != 1 ]; then hits="${hits:+$hits
+}DriveState::drive_native is not defined inside a PER_TICK region (found $inside)"; fi
+	if [ -z "$hits" ]; then echo "PASS $lit_rule ($(printf '%s
+' "$drive_files" | grep -c .) file(s); drive_native inside the region)"; else
+		echo "FAIL $lit_rule ($(printf '%s
+' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s
+' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 fi
-# Story 011 (AC-21): the drive stage never names CollisionQuery or KartBody (only the body mutates body state) and never reads src/legacy.
 ref_rule="native/src/drive names no CollisionQuery, KartBody or src/legacy (AC-21, story 011)"
 if [ ! -d native/src/drive ]; then echo "FAIL $ref_rule (native/src/drive is missing)"; fails=$((fails + 1)); else
 	hits=$(grep -rnE --include='*.cpp' --include='*.h' 'CollisionQuery|KartBody|src/legacy' native/src/drive 2>&1 | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|\*|/\*)')
