@@ -1,0 +1,54 @@
+class_name KartPhysicsConfig
+extends Resource
+## Global kart physics values (ADR-0003 section 10; core-rebuild story 009). One instance:
+## assets/data/core/kart_physics.tres. It holds no per-vehicle feel values: anything that could differ
+## between the cart and the bike belongs in VehicleStats. Defaults equal the shipped values
+## (design/gdd/kart-physics.md section 3.2). Plain data: read-only after load.
+
+## Schema version of pack_native(); the native KartDataCheck asserts the same number
+## (KartDataCheck.CONFIG_SCHEMA_VERSION). A format number, not tuning.
+const NATIVE_SCHEMA_VERSION: int = 1
+## Most wall slide sweeps per tick the ADR-0002 query budget allows; asserted at load. A format limit.
+const MAX_SLIDE_SWEEPS: int = 3
+
+## Wall slide sweeps per tick, 1 to 3 (asserted at most 3 at load: ADR-0002 budget).
+@export var slide_max_sweeps: int = 3
+## Gap (meters) kept between the kart sphere and a wall after a slide. > 0, well under the vehicle radius.
+@export var wall_skin: float = 0.02
+## Most a kart is pushed out of an overlap in one tick (meters). > 0; at least the fastest mover speed times the tick.
+@export var max_depenetration_per_tick: float = 0.25
+## Extra course distance (meters) added to the kart-vs-kart broadphase window. >= 0.
+@export var broadphase_margin: float = 2.0
+## Push multiplier when the kart is a bot and the other is not: bots push humans less. In [0, 1].
+## Forked from the frozen NetConfig (assets/data/net/net_config.tres).
+@export var bot_push_mult: float = 0.35
+
+
+## Plain data for the native core (ADR-0007 section 2): schema_version, slide_max_sweeps (int), then
+## wall_skin, max_depenetration_per_tick, broadphase_margin, bot_push_mult (float), in that order.
+## The native KartDataCheck.validate_config checks every key and type.
+func pack_native() -> Dictionary:
+	return {
+		"schema_version": NATIVE_SCHEMA_VERSION,
+		"slide_max_sweeps": slide_max_sweeps,
+		"wall_skin": wall_skin,
+		"max_depenetration_per_tick": max_depenetration_per_tick,
+		"broadphase_margin": broadphase_margin,
+		"bot_push_mult": bot_push_mult,
+	}
+
+
+## The load check: "" when the data is usable, otherwise the first problem. The native
+## KartDataCheck.validate_config(pack_native()) applies the same rules.
+func layout_error() -> String:
+	if slide_max_sweeps < 1 or slide_max_sweeps > MAX_SLIDE_SWEEPS:
+		return "slide_max_sweeps is %d, expected 1 to %d" % [slide_max_sweeps, MAX_SLIDE_SWEEPS]
+	if not (is_finite(wall_skin) and wall_skin > 0.0):
+		return "wall_skin is %s (must be finite and > 0)" % wall_skin
+	if not (is_finite(max_depenetration_per_tick) and max_depenetration_per_tick > 0.0):
+		return "max_depenetration_per_tick is %s (must be finite and > 0)" % max_depenetration_per_tick
+	if not (is_finite(broadphase_margin) and broadphase_margin >= 0.0):
+		return "broadphase_margin is %s (must be finite and >= 0)" % broadphase_margin
+	if not (bot_push_mult >= 0.0 and bot_push_mult <= 1.0):
+		return "bot_push_mult is %s (must be in [0, 1])" % bot_push_mult
+	return ""

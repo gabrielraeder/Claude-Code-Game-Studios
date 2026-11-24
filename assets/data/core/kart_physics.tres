@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KartPhysicsConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/kart/kart_physics_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+slide_max_sweeps = 3
+wall_skin = 0.02
+max_depenetration_per_tick = 0.25
+broadphase_margin = 2.0
+bot_push_mult = 0.35

@@ -6,6 +6,7 @@
 #include "collision/wall_hit.h"
 #include "core/dogworks_core.h"
 #include "core/toolchain_probe.h"
+#include "kart/kart_data_check.h"
 #include "race/race_sim.h"
 
 #include <godot_cpp/core/class_db.hpp>
@@ -30,6 +31,7 @@ static void initialize_dogworks_core(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(WallHit);
 	GDREGISTER_CLASS(QueryCursor);
 	GDREGISTER_CLASS(CollisionQuery);
+	GDREGISTER_CLASS(KartDataCheck);
 	GDREGISTER_CLASS(RaceSim);
 	dogworks::g_servers_alive = true;
 }
