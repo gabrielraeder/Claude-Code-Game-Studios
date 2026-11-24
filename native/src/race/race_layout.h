@@ -94,6 +94,14 @@ constexpr int EVENT_PAYLOAD_PICKUP = 1;
 constexpr int EVENT_PAYLOAD_ITEM_HIT = 2;
 /// Largest payload of any kind: the payload buffer holds capacity x this many floats.
 constexpr int EVENT_PAYLOAD_MAX = 4;
+/// Field offsets inside one event's payload, per kind (the meaning of each float).
+constexpr int EVENT_KNOCK_X = 0;           ///< KNOCK: knock x
+constexpr int EVENT_KNOCK_Y = 1;           ///< KNOCK: knock y
+constexpr int EVENT_KNOCK_Z = 2;           ///< KNOCK: knock z
+constexpr int EVENT_KNOCK_SPEED_LOSS = 3;  ///< KNOCK: speed loss
+constexpr int EVENT_PICKUP_ITEM = 0;       ///< PICKUP: item id
+constexpr int EVENT_ITEM_HIT_ITEM = 0;     ///< ITEM_HIT: item id
+constexpr int EVENT_ITEM_HIT_SOURCE = 1;   ///< ITEM_HIT: source slot
 
 /// Payload float count of an event kind, or -1 for an unknown kind.
 constexpr int payload_floats(int64_t p_kind) {
@@ -107,6 +115,14 @@ static_assert(SNAP_STRIDE == 20 && SNAP_BASIS == 3 && SNAP_VEL == 12 && SNAP_SPE
 static_assert(REMOTE_STRIDE == SNAP_SPEED + 1 && PLACE_STRIDE == 12, "remote and place layout");
 static_assert(PROG_STRIDE == 4 && PROG_FLAGS == 3, "progress layout");
 static_assert(EVENT_HEADER_STRIDE == 3 && EVENT_PAYLOAD_MAX == 4 && payload_floats(EVENT_KIND_ITEM_HIT) == 2, "event layout");
+static_assert(EVENT_PAYLOAD_MAX >= EVENT_PAYLOAD_KNOCK && EVENT_PAYLOAD_MAX >= EVENT_PAYLOAD_PICKUP && EVENT_PAYLOAD_MAX >= EVENT_PAYLOAD_ITEM_HIT, "payload buffer is wide enough for every kind");
+static_assert(EVENT_KNOCK_SPEED_LOSS + 1 == EVENT_PAYLOAD_KNOCK && EVENT_PICKUP_ITEM + 1 == EVENT_PAYLOAD_PICKUP && EVENT_ITEM_HIT_SOURCE + 1 == EVENT_PAYLOAD_ITEM_HIT, "payload fields fill their kind");
+static_assert(MAX_SLOTS <= 62, "slot masks are non-negative 64-bit ints: slot bits stay below the sign bit");
+static_assert(SNAP_TICK + 1 == SNAP_STRIDE && SNAP_VEL == SNAP_BASIS + 9 && SNAP_BASIS == SNAP_POS + 3 && SNAP_SPEED == SNAP_VEL + 3, "snapshot fields are contiguous");
+static_assert(SNAP_FLAGS == SNAP_SPEED + 1 && SNAP_KNOCK == SNAP_FLAGS + 1 && SNAP_STATE == SNAP_KNOCK + 1 && SNAP_TICK == SNAP_STATE + 1, "snapshot tail is contiguous");
+static_assert(PLACE_STRIDE == 3 + 9, "place pose is position then basis");
+static_assert((SNAP_FLAG_TELEPORTED | SNAP_FLAG_BUMPED | SNAP_FLAG_HELD | SNAP_FLAG_CONTACT_ELIGIBLE) < (1 << 24), "flags stay exact in a float");
+static_assert((PROG_FLAG_MOVED | PROG_FLAG_SAFE | PROG_FLAG_FINISHED) < (1 << 24), "progress flags stay exact in a float");
 
 } // namespace race
 } // namespace dogworks

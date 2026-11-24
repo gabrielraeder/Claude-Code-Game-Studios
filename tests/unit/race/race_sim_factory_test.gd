@@ -123,34 +123,108 @@ func test_dispose_twice_is_silent_and_later_calls_refuse() -> void:
 	assert_int(RaceSim.live_count()).is_equal(live_before)
 	await assert_error(func() -> void: sim.dispose()).is_success()
 	assert_bool(sim.is_built()).is_false()
-	await refuses(func() -> void: sim.begin_tick(0), "not built")
+	refuses(func() -> void: sim.begin_tick(0), "not built")
 
 
-## One case per bound method (the exempt ones, is_built and dispose, have their own tests above).
-func test_unbuilt_method_refuses(method: String, args: Array, test_parameters := [
-	["begin_tick", [0]], ["apply_events", [PackedInt32Array(), PackedFloat32Array()]], ["step_drive", [PackedFloat32Array()]],
-	["step_bodies", []], ["set_remote", [PackedFloat32Array(), 0]], ["step_contact", []], ["step_progress_items_hazards", []],
-	["end_tick", []], ["place", [0, PackedFloat32Array()]], ["hold", [0]], ["snapshots", []], ["progress", []], ["stage_usec", []],
+## One case per bound method (the exempt ones, is_built and dispose, have their own tests above). The one const is
+## the source of both the cases and the meta-test below. The debug_* seams are bound only on the debug DLL: their cases
+## run when the method exists.
+## Argument placeholders ("i32" is an empty PackedInt32Array, "f32" an empty PackedFloat32Array): a const cannot hold constructors.
+const UNBUILT_CASES: Array = [
+	["begin_tick", [0]], ["apply_events", ["i32", "f32"]], ["step_drive", ["f32"]],
+	["step_bodies", []], ["set_remote", ["f32", 0]], ["step_contact", []], ["step_progress_items_hazards", []],
+	["end_tick", []], ["place", [0, "f32"]], ["hold", [0]], ["snapshots", []], ["progress", []], ["stage_usec", []],
 	["event_headers", []], ["event_payload", []], ["event_count", []], ["events_overflowed", []], ["snapshot_position", [0]],
 	["snapshot_basis", [0]], ["snapshot_velocity", [0]], ["snapshot_speed", [0]], ["snapshot_flags", [0]], ["progress_distance", [0]],
 	["progress_lap", [0]], ["progress_rank", [0]], ["slot_count", []], ["slot_roles", []], ["local_slot_count", []],
 	["event_capacity", []], ["consumer_count", []], ["consumer_seed", [0]], ["tick", []], ["tick_time", []],
-	["debug_emit_event", [0, 1, PackedFloat32Array([1.0])]], ["debug_write_progress", [0, 0, 1.0]], ["debug_drive_rows", [0]],
-	["debug_start_rows", [0]], ["debug_integrated", [0]], ["debug_bot_decisions", [0]]]) -> void:
+	["debug_emit_event", [0, 1, "f32"]], ["debug_write_progress", [0, 0, 1.0]], ["debug_drive_rows", [0]],
+	["debug_start_rows", [0]], ["debug_integrated", [0]], ["debug_bot_decisions", [0]], ["debug_progress_double", [0, 0]],
+	["debug_published_index", []],
+]
+## Bound methods that do not refuse on an unbuilt object.
+const UNBUILT_EXEMPT: PackedStringArray = ["is_built", "dispose"]
+
+
+func test_unbuilt_method_refuses(method: String, args: Array, test_parameters := UNBUILT_CASES) -> void:
 	var sim: RaceSim = RaceSim.new()
-	await refuses(Callable(sim, method).bindv(args), "not built")
+	if not ClassDB.class_has_method(&"RaceSim", StringName(method)):
+		# A debug_* seam on a DLL that does not bind it (the release DLL).
+		assert_bool(method.begins_with("debug_")).override_failure_message("%s is not bound on this DLL" % method).is_true()
+		return
+	var real_args: Array = []
+	for arg: Variant in args:
+		real_args.append(PackedInt32Array() if is_same(arg, "i32") else PackedFloat32Array() if is_same(arg, "f32") else arg)
+	refuses(Callable(sim, method).bindv(real_args), "not built")
 
 
 func test_every_bound_method_has_an_unbuilt_refusal_case() -> void:
-	var exempt: PackedStringArray = ["is_built", "dispose"]
-	var covered: PackedStringArray = PackedStringArray(["begin_tick", "apply_events", "step_drive", "step_bodies", "set_remote", "step_contact",
-		"step_progress_items_hazards", "end_tick", "place", "hold", "snapshots", "progress", "stage_usec", "event_headers", "event_payload",
-		"event_count", "events_overflowed", "snapshot_position", "snapshot_basis", "snapshot_velocity", "snapshot_speed", "snapshot_flags",
-		"progress_distance", "progress_lap", "progress_rank", "slot_count", "slot_roles", "local_slot_count", "event_capacity",
-		"consumer_count", "consumer_seed", "tick", "tick_time", "debug_emit_event", "debug_write_progress", "debug_drive_rows",
-		"debug_start_rows", "debug_integrated", "debug_bot_decisions"])
+	var covered: PackedStringArray = PackedStringArray()
+	for entry: Array in UNBUILT_CASES:
+		covered.append(entry[0])
+	assert_int(covered.size()).override_failure_message("the case list is empty: the meta-test checked nothing").is_greater(0)
+	var checked: int = 0
 	for entry: Dictionary in ClassDB.class_get_method_list(&"RaceSim", true):
 		var name: String = entry["name"]
 		if (entry["flags"] as int) & METHOD_FLAG_STATIC:
 			continue
-		assert_bool(exempt.has(name) or covered.has(name)).override_failure_message("bound method %s has no unbuilt refusal case" % name).is_true()
+		checked += 1
+		assert_bool(UNBUILT_EXEMPT.has(name) or covered.has(name)).override_failure_message("bound method %s has no unbuilt refusal case" % name).is_true()
+	assert_int(checked).override_failure_message("no bound instance method was listed").is_greater(0)
+
+
+## QL 4: the bound signatures are exactly the ADR-0007 section 3 ones (names, argument types, return type).
+const SIGNATURES: Dictionary = {
+	"begin_tick": [[["tick", TYPE_INT]], TYPE_NIL],
+	"apply_events": [[["headers", TYPE_PACKED_INT32_ARRAY], ["payload", TYPE_PACKED_FLOAT32_ARRAY]], TYPE_NIL],
+	"step_drive": [[["driver_input_packed", TYPE_PACKED_FLOAT32_ARRAY]], TYPE_NIL],
+	"step_bodies": [[], TYPE_NIL],
+	"set_remote": [[["remote_snaps_packed", TYPE_PACKED_FLOAT32_ARRAY], ["contact_eligible_mask", TYPE_INT]], TYPE_NIL],
+	"step_contact": [[], TYPE_NIL],
+	"step_progress_items_hazards": [[], TYPE_NIL],
+	"end_tick": [[], TYPE_NIL],
+	"place": [[["slot", TYPE_INT], ["pose_packed", TYPE_PACKED_FLOAT32_ARRAY]], TYPE_NIL],
+	"hold": [[["slot_mask", TYPE_INT]], TYPE_NIL],
+	"snapshots": [[], TYPE_PACKED_FLOAT32_ARRAY],
+	"progress": [[], TYPE_PACKED_FLOAT32_ARRAY],
+	"stage_usec": [[], TYPE_PACKED_FLOAT64_ARRAY],
+	"event_headers": [[], TYPE_PACKED_INT32_ARRAY],
+	"event_payload": [[], TYPE_PACKED_FLOAT32_ARRAY],
+	"event_count": [[], TYPE_INT],
+	"events_overflowed": [[], TYPE_BOOL],
+	"snapshot_position": [[["slot", TYPE_INT]], TYPE_VECTOR3],
+	"snapshot_basis": [[["slot", TYPE_INT]], TYPE_BASIS],
+	"snapshot_velocity": [[["slot", TYPE_INT]], TYPE_VECTOR3],
+	"snapshot_speed": [[["slot", TYPE_INT]], TYPE_FLOAT],
+	"snapshot_flags": [[["slot", TYPE_INT]], TYPE_INT],
+	"progress_distance": [[["slot", TYPE_INT]], TYPE_FLOAT],
+	"progress_lap": [[["slot", TYPE_INT]], TYPE_INT],
+	"progress_rank": [[["slot", TYPE_INT]], TYPE_INT],
+	"slot_count": [[], TYPE_INT],
+	"slot_roles": [[], TYPE_PACKED_INT32_ARRAY],
+	"local_slot_count": [[], TYPE_INT],
+	"event_capacity": [[], TYPE_INT],
+	"consumer_count": [[], TYPE_INT],
+	"consumer_seed": [[["consumer", TYPE_INT]], TYPE_INT],
+	"tick": [[], TYPE_INT],
+	"tick_time": [[], TYPE_FLOAT],
+	"validate_packed": [[["setup", TYPE_DICTIONARY]], TYPE_STRING],
+	"create": [[["setup", TYPE_DICTIONARY]], TYPE_OBJECT],
+}
+
+
+func test_bound_signatures_match_the_adr_section_3_signatures() -> void:
+	var listed: Dictionary = {}
+	for entry: Dictionary in ClassDB.class_get_method_list(&"RaceSim", true):
+		listed[entry["name"]] = entry
+	assert_int(SIGNATURES.size()).is_greater(0)
+	for method: String in SIGNATURES:
+		assert_bool(listed.has(method)).override_failure_message("RaceSim does not bind %s" % method).is_true()
+		var entry: Dictionary = listed[method]
+		var want: Array = SIGNATURES[method]
+		var args: Array = entry["args"]
+		assert_int(args.size()).override_failure_message("%s: argument count" % method).is_equal((want[0] as Array).size())
+		for i in mini(args.size(), (want[0] as Array).size()):
+			assert_str(args[i]["name"]).override_failure_message("%s: argument %d name" % [method, i]).is_equal(want[0][i][0])
+			assert_int(args[i]["type"]).override_failure_message("%s: argument %d (%s) type" % [method, i, want[0][i][0]]).is_equal(want[0][i][1])
+		assert_int((entry["return"] as Dictionary)["type"]).override_failure_message("%s: return type" % method).is_equal(want[1])

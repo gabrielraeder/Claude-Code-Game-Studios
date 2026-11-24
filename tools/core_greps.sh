@@ -240,14 +240,33 @@ fi
 native_scan "no <random>, std::random_device or std engine in native/src (story 068)" 	'#include[[:space:]]*<random>|std::(random_device|mt19937|mt19937_64|default_random_engine|minstd_rand)' ""
 # (2) native/src/race/race_sim.cpp carries a PER_TICK region and every one of the eight stage methods is inside it,
 #     so the per-tick rule above cannot pass by checking an empty region. A missing file or a missing stage FAILS.
-race_rule="every RaceSim stage method sits inside a PER_TICK region of native/src/race/race_sim.cpp (story 068)"
+race_rule="every RaceSim stage method and per-tick helper sits inside a PER_TICK region of native/src/race/race_sim.cpp (story 068)"
 if [ ! -f native/src/race/race_sim.cpp ]; then
 	echo "FAIL $race_rule (native/src/race/race_sim.cpp is missing)"; fails=$((fails + 1))
 else
-	inside=$(awk '/^\/\/ PER_TICK_BEGIN/ { inr = 1; next } /^\/\/ PER_TICK_END/ { inr = 0; next } inr && /^void RaceSim::(begin_tick|apply_events|step_drive|step_bodies|set_remote|step_contact|step_progress_items_hazards|end_tick)\(/ { sub(/^void RaceSim::/, ""); sub(/\(.*$/, ""); print }' native/src/race/race_sim.cpp | sort -u | paste -sd' ' -)
-	want="apply_events begin_tick end_tick set_remote step_bodies step_contact step_drive step_progress_items_hazards"
-	if [ "$inside" = "$want" ]; then echo "PASS $race_rule"; else
+	inside=$(awk '/^\/\/ PER_TICK_BEGIN/ { inr = 1; next } /^\/\/ PER_TICK_END/ { inr = 0; next } inr && /^(void RaceSim::|double |bool |Basis )(begin_tick|apply_events|step_drive|step_bodies|set_remote|step_contact|step_progress_items_hazards|end_tick|write_snapshots|write_snapshot_row|project_progress|now_usec|all_finite|basis_from)\(/ { sub(/^(void RaceSim::|double |bool |Basis )/, ""); sub(/\(.*$/, ""); print }' native/src/race/race_sim.cpp | sort -u | paste -sd' ' -)
+		want=$(printf '%s
+' begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick write_snapshots write_snapshot_row project_progress now_usec all_finite basis_from | sort -u | paste -sd' ' -)
+		if [ "$inside" = "$want" ]; then echo "PASS $race_rule"; else
 		echo "FAIL $race_rule (inside the region: [$inside]; wanted: [$want])"; fails=$((fails + 1)); fi
+fi
+
+# Story 068 review (QL 2): unordered containers are forbidden in native headers too, not only inside a .cpp per-tick region
+# (iteration never depends on a hash container, ADR-0007 section 4). Scans every .h and .cpp under native/src.
+native_scan "no unordered container anywhere in native/src, headers included (story 068)" 'unordered_(map|set|multimap|multiset)' ""
+
+# Story 068 review (LP 5, engine A6): the RaceSim debug_* test seams are named only under tests/ and native/. The names
+# come from the D_METHOD("debug_...") binds of native/src/race/race_sim.cpp; no names found means NOT RUN (FAIL).
+dbg_rule="RaceSim debug_ test seams are named only under tests/ and native/, never src/ or tools/ (story 068)"
+if [ ! -f native/src/race/race_sim.cpp ]; then
+	echo "FAIL $dbg_rule (native/src/race/race_sim.cpp is missing, so the seam names cannot be read)"; fails=$((fails + 1))
+else
+	dbg_names=$(grep -ohE 'D_METHOD\("debug_[a-z_]+"' native/src/race/race_sim.cpp | sed -E 's/D_METHOD\("//; s/"//' | sort -u | paste -sd'|' -)
+	if [ -z "$dbg_names" ]; then
+		echo "FAIL $dbg_rule (NOT RUN: no D_METHOD(\"debug_...\") bind found in race_sim.cpp)"; fails=$((fails + 1))
+	else
+		rule_absent "$dbg_rule" "\b($dbg_names)\b" "" src tools
+	fi
 fi
 
 if [ $fails != 0 ]; then exit 1; fi

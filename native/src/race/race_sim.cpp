@@ -21,6 +21,11 @@ std::vector<RaceSim *> &owners() {
 	return list;
 }
 
+} // namespace
+
+// The small per-tick helpers (A4): tools/core_greps.sh scans this region like the stage region below.
+// PER_TICK_BEGIN
+namespace {
 /// Microseconds on a monotonic clock. Allocation-free; the stage timers use it.
 double now_usec() {
 	return std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -40,7 +45,10 @@ bool all_finite(const float *p_values, int64_t p_count) {
 Basis basis_from(const float *p_columns) {
 	return Basis(Vector3(p_columns[0], p_columns[1], p_columns[2]), Vector3(p_columns[3], p_columns[4], p_columns[5]), Vector3(p_columns[6], p_columns[7], p_columns[8]));
 }
+} // namespace
+// PER_TICK_END
 
+namespace {
 /// Checks one setup key: present and of the Variant type `p_type`. Appends nothing and returns "" when fine.
 String check_key(const Dictionary &p_dict, const String &p_key, Variant::Type p_type) {
 	if (!p_dict.has(p_key)) {
@@ -117,6 +125,13 @@ void RaceSim::_bind_methods() {
 	RS_CONST(EVENT_PAYLOAD_PICKUP);
 	RS_CONST(EVENT_PAYLOAD_ITEM_HIT);
 	RS_CONST(EVENT_PAYLOAD_MAX);
+	RS_CONST(EVENT_KNOCK_X);
+	RS_CONST(EVENT_KNOCK_Y);
+	RS_CONST(EVENT_KNOCK_Z);
+	RS_CONST(EVENT_KNOCK_SPEED_LOSS);
+	RS_CONST(EVENT_PICKUP_ITEM);
+	RS_CONST(EVENT_ITEM_HIT_ITEM);
+	RS_CONST(EVENT_ITEM_HIT_SOURCE);
 #undef RS_CONST
 
 	ClassDB::bind_static_method(get_class_static(), D_METHOD("validate_packed", "setup"), &RaceSim::validate_packed);
@@ -161,12 +176,17 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("tick"), &RaceSim::tick);
 	ClassDB::bind_method(D_METHOD("tick_time"), &RaceSim::tick_time);
 
+#ifdef DEBUG_ENABLED
+	// Test seams: bound only in the debug DLL (LP 5, engine A6). The release DLL does not expose them.
 	ClassDB::bind_method(D_METHOD("debug_emit_event", "slot", "kind", "payload"), &RaceSim::debug_emit_event);
 	ClassDB::bind_method(D_METHOD("debug_write_progress", "slot", "field", "value"), &RaceSim::debug_write_progress);
 	ClassDB::bind_method(D_METHOD("debug_drive_rows", "slot"), &RaceSim::debug_drive_rows);
 	ClassDB::bind_method(D_METHOD("debug_start_rows", "slot"), &RaceSim::debug_start_rows);
 	ClassDB::bind_method(D_METHOD("debug_integrated", "slot"), &RaceSim::debug_integrated);
 	ClassDB::bind_method(D_METHOD("debug_bot_decisions", "slot"), &RaceSim::debug_bot_decisions);
+	ClassDB::bind_method(D_METHOD("debug_progress_double", "slot", "field"), &RaceSim::debug_progress_double);
+	ClassDB::bind_method(D_METHOD("debug_published_index"), &RaceSim::debug_published_index);
+#endif
 }
 
 String RaceSim::validate_packed(const Dictionary &p_packed) {
@@ -316,33 +336,46 @@ RaceSim::~RaceSim() {
 	release_buffers();
 }
 
+// PER_TICK_BEGIN
+void RaceSim::write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) const {
+	const SlotState &st = slots[(size_t)p_slot];
+	p_row[rl::SNAP_POS + 0] = st.position.x;
+	p_row[rl::SNAP_POS + 1] = st.position.y;
+	p_row[rl::SNAP_POS + 2] = st.position.z;
+	for (int c = 0; c < 3; c++) {
+		const Vector3 col = st.basis.get_column(c);
+		p_row[rl::SNAP_BASIS + c * 3 + 0] = col.x;
+		p_row[rl::SNAP_BASIS + c * 3 + 1] = col.y;
+		p_row[rl::SNAP_BASIS + c * 3 + 2] = col.z;
+	}
+	p_row[rl::SNAP_VEL + 0] = st.velocity.x;
+	p_row[rl::SNAP_VEL + 1] = st.velocity.y;
+	p_row[rl::SNAP_VEL + 2] = st.velocity.z;
+	p_row[rl::SNAP_SPEED] = st.speed;
+	int flags = 0;
+	flags |= st.teleported_pending ? rl::SNAP_FLAG_TELEPORTED : 0;
+	flags |= st.held ? rl::SNAP_FLAG_HELD : 0;
+	flags |= st.contact_eligible ? rl::SNAP_FLAG_CONTACT_ELIGIBLE : 0;
+	p_row[rl::SNAP_FLAGS] = (float)flags;
+	p_row[rl::SNAP_KNOCK] = 0.0f;
+	p_row[rl::SNAP_STATE] = 0.0f;
+	p_row[rl::SNAP_TICK] = (float)p_tick;
+}
+
 void RaceSim::write_snapshots(float *p_out, int64_t p_tick) const {
 	for (int64_t s = 0; s < slot_count_; s++) {
-		const SlotState &st = slots[(size_t)s];
-		float *row = p_out + s * rl::SNAP_STRIDE;
-		row[rl::SNAP_POS + 0] = st.position.x;
-		row[rl::SNAP_POS + 1] = st.position.y;
-		row[rl::SNAP_POS + 2] = st.position.z;
-		for (int c = 0; c < 3; c++) {
-			const Vector3 col = st.basis.get_column(c);
-			row[rl::SNAP_BASIS + c * 3 + 0] = col.x;
-			row[rl::SNAP_BASIS + c * 3 + 1] = col.y;
-			row[rl::SNAP_BASIS + c * 3 + 2] = col.z;
-		}
-		row[rl::SNAP_VEL + 0] = st.velocity.x;
-		row[rl::SNAP_VEL + 1] = st.velocity.y;
-		row[rl::SNAP_VEL + 2] = st.velocity.z;
-		row[rl::SNAP_SPEED] = st.speed;
-		int flags = 0;
-		flags |= st.teleported_pending ? rl::SNAP_FLAG_TELEPORTED : 0;
-		flags |= st.held ? rl::SNAP_FLAG_HELD : 0;
-		flags |= st.contact_eligible ? rl::SNAP_FLAG_CONTACT_ELIGIBLE : 0;
-		row[rl::SNAP_FLAGS] = (float)flags;
-		row[rl::SNAP_KNOCK] = 0.0f;
-		row[rl::SNAP_STATE] = 0.0f;
-		row[rl::SNAP_TICK] = (float)p_tick;
+		write_snapshot_row(p_out + s * rl::SNAP_STRIDE, s, p_tick);
 	}
 }
+
+void RaceSim::project_progress(float *p_out) const {
+	for (int64_t s = 0; s < slot_count_; s++) {
+		for (int f = 0; f < rl::PROG_STRIDE; f++) {
+			p_out[s * rl::PROG_STRIDE + f] = (float)slots[(size_t)s].prog[f];
+		}
+	}
+}
+// PER_TICK_END
 
 // ---------------------------------------------------------------------------------------------------------------
 // The per-tick code. tools/core_greps.sh scans the region below: no allocation, no String/Variant/Dictionary
@@ -352,6 +385,7 @@ void RaceSim::begin_tick(int64_t p_tick) {
 	RS_GUARD_BUILT("begin_tick");
 	RS_GUARD_PHASE("begin_tick", 0);
 	ERR_FAIL_COND_MSG(p_tick < 0, "RaceSim.begin_tick: the tick number must not be negative");
+	ERR_FAIL_COND_MSG(p_tick <= current_tick, "RaceSim.begin_tick: the tick number must be greater than the last tick");
 	const double start = now_usec();
 	for (int i = 0; i < rl::STAGE_COUNT; i++) {
 		usec_scratch[i] = 0.0;
@@ -364,9 +398,15 @@ void RaceSim::begin_tick(int64_t p_tick) {
 		slots[(size_t)s].held = ((hold_active >> s) & 1) != 0;
 		slots[(size_t)s].contact_eligible = false;
 	}
-	// Progress state carries over from the last published tick; the stages that own it rewrite their part.
+	// Clear the working event buffer: the one tick N-2 published, which no refreshing consumer holds any more. Only the rows
+	// it used are zeroed, and nothing is written when it is empty (no ptrw, so no detach).
 	const int work = published ^ 1;
-	std::memcpy(prog_buf[work].ptrw(), prog_buf[published].ptr(), (size_t)(slot_count_ * rl::PROG_STRIDE) * sizeof(float));
+	if (event_rows[work] > 0) {
+		std::memset(head_buf[work].ptrw(), 0, (size_t)(event_rows[work] * rl::EVENT_HEADER_STRIDE) * sizeof(int32_t));
+		std::memset(payload_buf[work].ptrw(), 0, (size_t)payload_used[work] * sizeof(float));
+	}
+	event_rows[work] = 0;
+	payload_used[work] = 0;
 	phase = 1;
 	record_stage(rl::STAGE_BEGIN_TICK, start);
 }
@@ -403,8 +443,9 @@ void RaceSim::step_drive(const PackedFloat32Array &p_driver_input_packed) {
 	const int64_t value_count = p_driver_input_packed.size();
 	ERR_FAIL_COND_MSG(value_count % rl::DRIVER_STRIDE != 0, "RaceSim.step_drive: wrong row width (a driver row is DRIVER_STRIDE floats)");
 	ERR_FAIL_COND_MSG(value_count / rl::DRIVER_STRIDE != local_count, "RaceSim.step_drive: wrong row count (one row per local slot)");
-	const double start = now_usec();
 	const float *rows = value_count > 0 ? p_driver_input_packed.ptr() : nullptr;
+	ERR_FAIL_COND_MSG(value_count > 0 && !all_finite(rows, value_count), "RaceSim.step_drive: a driver row holds a non-finite value");
+	const double start = now_usec();
 	int64_t next_row = 0;
 	for (int64_t s = 0; s < slot_count_; s++) {
 		const int32_t role = roles[(size_t)s];
@@ -496,32 +537,30 @@ void RaceSim::end_tick() {
 	const double start = now_usec();
 	const int work = published ^ 1;
 	write_snapshots(snap_buf[work].ptrw(), current_tick);
+	project_progress(prog_buf[work].ptrw());
 	for (int64_t s = 0; s < slot_count_; s++) {
 		slots[(size_t)s].teleported_pending = false;
 	}
+	// The stage-8 timer covers the snapshot and progress writes. The timer copy and the swap below are not in it.
 	record_stage(rl::STAGE_END_TICK, start);
 	double *usec = usec_buf[work].ptrw();
 	for (int i = 0; i < rl::STAGE_COUNT; i++) {
 		usec[i] = usec_scratch[i];
 	}
-	// Swap: the buffers just written become the published ones; the overflow flag follows the same swap.
+	// Swap: the buffers just written become the published ones; the overflow flag follows the same swap. The event pair is
+	// not touched here: it is cleared at begin_tick, on the buffer tick N-2 published (a consumer may still hold this one).
 	overflow_published = overflow_now;
 	overflow_now = false;
 	published = work;
-	// Clear the working event buffer (the one published two ticks ago): zero only the rows it used.
-	const int next_work = published ^ 1;
-	if (event_rows[next_work] > 0) {
-		std::memset(head_buf[next_work].ptrw(), 0, (size_t)(event_rows[next_work] * rl::EVENT_HEADER_STRIDE) * sizeof(int32_t));
-		std::memset(payload_buf[next_work].ptrw(), 0, (size_t)payload_used[next_work] * sizeof(float));
-	}
-	event_rows[next_work] = 0;
-	payload_used[next_work] = 0;
 	phase = 0;
 }
 
 bool RaceSim::emit_event(int64_t p_slot, int64_t p_kind, const float *p_payload, int p_count) {
 	const int work = published ^ 1;
-	if (event_rows[work] >= capacity) {
+	if (p_count < 0 || p_count > rl::EVENT_PAYLOAD_MAX) {
+		return false;
+	}
+	if (event_rows[work] >= capacity || payload_used[work] + p_count > capacity * rl::EVENT_PAYLOAD_MAX) {
 		overflow_now = true;
 		return false;
 	}
@@ -583,6 +622,11 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 	st.velocity = Vector3();
 	st.speed = 0.0f;
 	st.teleported_pending = true;
+	// Write the slot's row into the published snapshot now (between ticks only), so snapshots() shows the pose and the
+	// teleported flag before the next tick. A consumer holding the array keeps the old row (one copy is paid; the start grid
+	// is not a per-tick path). The row's tick field keeps the published tick.
+	const int64_t row_tick = (int64_t)snap_buf[published].ptr()[p_slot * rl::SNAP_STRIDE + rl::SNAP_TICK];
+	write_snapshot_row(snap_buf[published].ptrw() + p_slot * rl::SNAP_STRIDE, p_slot, row_tick);
 }
 
 void RaceSim::hold(int64_t p_slot_mask) {
@@ -741,7 +785,7 @@ void RaceSim::debug_write_progress(int64_t p_slot, int64_t p_field, double p_val
 	ERR_FAIL_COND_MSG(phase == 0, "RaceSim.debug_write_progress: allowed only inside a tick");
 	ERR_FAIL_INDEX_MSG(p_slot, slot_count_, "RaceSim.debug_write_progress: slot out of range");
 	ERR_FAIL_INDEX_MSG(p_field, rl::PROG_STRIDE, "RaceSim.debug_write_progress: field out of range");
-	prog_buf[published ^ 1].ptrw()[p_slot * rl::PROG_STRIDE + p_field] = (float)p_value;
+	slots[(size_t)p_slot].prog[p_field] = p_value;
 }
 
 int64_t RaceSim::debug_drive_rows(int64_t p_slot) const {
@@ -766,4 +810,16 @@ int64_t RaceSim::debug_bot_decisions(int64_t p_slot) const {
 	ERR_FAIL_COND_V_MSG(!built, 0, "RaceSim.debug_bot_decisions: the object is not built");
 	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, 0, "RaceSim.debug_bot_decisions: slot out of range");
 	return slots[(size_t)p_slot].bot_decisions;
+}
+
+double RaceSim::debug_progress_double(int64_t p_slot, int64_t p_field) const {
+	ERR_FAIL_COND_V_MSG(!built, 0.0, "RaceSim.debug_progress_double: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, 0.0, "RaceSim.debug_progress_double: slot out of range");
+	ERR_FAIL_INDEX_V_MSG(p_field, rl::PROG_STRIDE, 0.0, "RaceSim.debug_progress_double: field out of range");
+	return slots[(size_t)p_slot].prog[p_field];
+}
+
+int64_t RaceSim::debug_published_index() const {
+	ERR_FAIL_COND_V_MSG(!built, 0, "RaceSim.debug_published_index: the object is not built");
+	return published;
 }

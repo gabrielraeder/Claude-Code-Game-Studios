@@ -83,6 +83,14 @@ const EVENT_PAYLOAD_KNOCK: int = 4
 const EVENT_PAYLOAD_PICKUP: int = 1
 const EVENT_PAYLOAD_ITEM_HIT: int = 2
 const EVENT_PAYLOAD_MAX: int = 4
+## Field offsets inside one event's payload, per kind.
+const EVENT_KNOCK_X: int = 0
+const EVENT_KNOCK_Y: int = 1
+const EVENT_KNOCK_Z: int = 2
+const EVENT_KNOCK_SPEED_LOSS: int = 3
+const EVENT_PICKUP_ITEM: int = 0
+const EVENT_ITEM_HIT_ITEM: int = 0
+const EVENT_ITEM_HIT_SOURCE: int = 1
 
 
 ## Payload float count of an event kind, or -1 for an unknown kind.

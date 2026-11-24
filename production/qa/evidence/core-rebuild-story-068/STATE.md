@@ -13,3 +13,18 @@
 - [x] ALL DONE: --check PASS, commands.test 426/0, regression-final 10/10, parse ok, core_greps 12 PASS. Machine free.
 
 - 2026-11-22 ~20:50: owner APPROVED the ADR-0003 buffer-layout amendment (asked in session). Reviews saved: review-lp.md (CONCERNS), review-engine.md (1 defect D1 event-clear detach), review-ql.md (GAPS). NEXT SESSION: apply D1 first, then LP/QL/engine items, own calls, close.
+- [x] D1 heap test written, FAILED on old code (peak 7232 B; log fix/d1-heap-test-before-fix.log). NEXT: batch C++ edits
+- [x] C++ edits applied (race_layout.h, race_sim.h/.cpp: D1 clear at begin_tick, LP1 prog doubles, LP2 place row, A2, LP4, A3, A4 regions, A5, DEBUG_ENABLED binds). NEXT: build, tests, greps, ADR/docs
+- [x] step: suite base + stages test rewritten (refuses once, state_of, seams gating). build running -> fix/build-fix1.log. NEXT: buffers test, factory test, greps, docs
+- [x] buffers + factory tests rewritten; build-fix1 CHECK PASS. NEXT: run tests/unit/race, greps, docs
+- [x] core_greps rules added (helpers in region, unordered all native, debug_ seams); tests mostly pass; fixing last 2 test bugs. NEXT: negative plants, docs, reruns
+- [x] negative plants added (random split, helper outside region, unordered header, debug seams). NEXT: docs (ADR-0007/0003, native-code.md, story), rerun race suites
+- [x] docs done (ADR-0007, ADR-0003, native-code.md, story). NEXT: rerun race suites, finish runs
+- [x] docs done (ADR-0007, ADR-0003, native-code.md, story). NEXT: rerun race suites, finish runs
+- [x] race suites run2: 143 cases 0 failures (log fix/race-suites-run2.log). NEXT: release-DLL run (bench), commands.test, regression, parse, greps
+- [x] release probe script written in evidence folder (not gdUnit: guard refuses under bench.lock). NEXT: bench swap run, restore, commands.test, regression, parse, greps
+- [x] release probe run: failures=0 (fix/release-race-probe.log); restored, --check PASS. NEXT: commands.test, regression, parse, greps
+- [x] commands.test 454/0 (fix/commands-test.log). NEXT: regression, parse, greps
+- regression-review 1st: native_negative 3 FAIL (scratch-tree stub lacked D_METHOD debug name; two plant patterns used old rule name). Fixed; rerunning regression -> fix/regression-final2
+- [x] regression-final2 10/10 PASS. NEXT: parse check, core_greps, report
+- [x] ALL REVIEW FIXES DONE 2026-11-24: --check PASS, commands.test 454/0, regression-final2 10/10, parse ok (7 files), core_greps 14 PASS 0 FAIL, release probe 0 failures. Machine free. Nothing staged.

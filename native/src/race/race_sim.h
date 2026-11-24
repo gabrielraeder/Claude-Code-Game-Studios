@@ -33,8 +33,15 @@ namespace godot {
 ///  - No bound method writes through a packed argument, and none keeps a reference to one: inputs are read through
 ///    `ptr()` and copied into native structs.
 ///
-/// Output buffers are pairs (A, B). A tick writes the buffer that the previous `end_tick()` did not publish, so for
-/// ticks 0, 1, 2 ... that is A, B, A ... A consumer may hold the published arrays across the next tick.
+/// Output buffers are pairs (A, B). A tick writes the buffer that the previous `end_tick()` did not publish: the published
+/// buffer alternates at each `end_tick()`. Consumers must not infer the buffer from the tick number (ticks need only
+/// increase, and `place` writes the published buffer between ticks). A consumer may hold the published arrays across the
+/// next tick. The event pair is cleared at `begin_tick` (the buffer of tick N-2), never in `end_tick`, because a consumer
+/// that refreshes after `end_tick` still holds tick N-1's arrays when `end_tick` runs.
+///
+/// A refused stage call changes no state and leaves the tick open at the same stage. The caller finishes the tick (retries
+/// the stage with valid arguments, then calls the rest) or keeps calling; there is no `abandon_tick()` here. Whether the
+/// composition root needs one for a restart is story 050's decision.
 ///
 /// Hot reload: when the extension is unloaded every live RaceSim has its `built` flag cleared (`release_all`); call
 /// `create()` again afterwards. RaceSim owns no server objects, so there is no RID to free.
@@ -62,16 +69,18 @@ public:
 
 	// ---- The eight stages (ADR-0007 section 3). Each is refused (ERR_FAIL, debug and release) when called out of order. ----
 
-	/// GDScript: `begin_tick(tick: int) -> void`. Stage 1. `tick >= 0`; native computes t = tick * SIM_DT. Applies the pending
-	/// `hold` mask and resets per-tick scratch. Later stories add their per-tick resets here.
+	/// GDScript: `begin_tick(tick: int) -> void`. Stage 1. `tick >= 0` and greater than the last tick (a repeated or lower tick is
+	/// refused before any state changes); native computes t = tick * SIM_DT. Applies the pending `hold` mask, clears the working
+	/// event buffer (the one tick N-2 published) and resets per-tick scratch. Later stories add their per-tick resets here.
 	void begin_tick(int64_t p_tick);
 	/// GDScript: `apply_events(headers: PackedInt32Array, payload: PackedFloat32Array) -> void`. Stage 2. Received events
 	/// (rows of slot, kind, payload offset; layout in race_layout.h). A malformed row refuses the whole call. The arrays are
-	/// read through `ptr()` and not kept; do not write through them or pass an output array back in. Hook filled by
-	/// stories 022 and 031 (max-merge knock, item hits).
+	/// read through `ptr()` and not kept; do not write through them or pass an output array back in. Slice an output pair to
+	/// `event_count()` rows before passing it back in (a full-capacity pass-back is refused: its zero rows have an unknown kind).
+	/// Hook filled by stories 022 and 031 (max-merge knock, item hits).
 	void apply_events(const PackedInt32Array &p_headers, const PackedFloat32Array &p_payload);
 	/// GDScript: `step_drive(driver_input_packed: PackedFloat32Array) -> void`. Stage 3. Exactly one row of DRIVER_STRIDE
-	/// floats per LOCAL slot in slot order; a wrong row count or width refuses the call. Rows of held slots still reach the
+	/// floats per LOCAL slot in slot order; a wrong row count or width, or a non-finite value, refuses the call. Rows of held slots still reach the
 	/// start-logic hook. Hooks filled by stories 009, 011, 016-020 (drive) and 054 (bot decisions, item use).
 	void step_drive(const PackedFloat32Array &p_driver_input_packed);
 	/// GDScript: `step_bodies() -> void`. Stage 4. Integrates every local and bot body that is not held, then updates its
@@ -85,14 +94,17 @@ public:
 	void step_contact();
 	/// GDScript: `step_progress_items_hazards() -> void`. Stage 7. Hook filled by stories 031-032 and 051-053.
 	void step_progress_items_hazards();
-	/// GDScript: `end_tick() -> void`. Stage 8. Writes the end-of-tick snapshot, closes the stage timers, swaps the output
-	/// buffers and clears the working event buffer.
+	/// GDScript: `end_tick() -> void`. Stage 8. Writes the end-of-tick snapshot, projects the progress state (native doubles)
+	/// into the progress buffer, closes the stage timers and swaps the output buffers. The stage-8 timer covers the snapshot and
+	/// progress writes; the copy of the timers into their buffer and the swap are not in it. Does not touch the event pair.
 	void end_tick();
 
 	// ---- Race flow, between ticks only (after end_tick, before the next begin_tick) ----
 
 	/// GDScript: `place(slot: int, pose_packed: PackedFloat32Array) -> void`. Start grid and debug only. `pose_packed` is
-	/// PLACE_STRIDE floats (position, basis columns). Local and bot slots only. Marks that slot's next snapshot `teleported`.
+	/// PLACE_STRIDE floats (position, basis columns). Local and bot slots only. Writes that slot's row (new pose, `teleported`) into the
+	/// published snapshot buffer at once, so `snapshots()` shows it before the next tick (a held copy keeps the old row: one copy is
+	/// paid, which is fine for the start grid), and the next tick's snapshot carries `teleported` again.
 	void place(int64_t p_slot, const PackedFloat32Array &p_pose_packed);
 	/// GDScript: `hold(slot_mask: int) -> void`. Bit i holds slot i from the next `begin_tick`: it does not integrate, but
 	/// its driver row still reaches the start-logic hook. Persists until the next `hold`. Not the FROZEN state. Local and bot slots only.
@@ -153,6 +165,9 @@ public:
 
 	// ---- Test seams (debug accessors; the production tick never calls them) ----
 
+	/// All `debug_*` methods are bound only when the DLL is built with DEBUG_ENABLED (template_debug); the release DLL has none.
+	/// Tests that use them skip themselves when `ClassDB.class_has_method` says they are absent. They are named only under tests/ and
+	/// native/ (core_greps rule). Remove each counter with the story that fills its hook.
 	/// GDScript: `debug_emit_event(slot: int, kind: int, payload: PackedFloat32Array) -> bool`. Inside a tick only: appends one event to
 	/// the working event buffer through the same path the stages use. Returns false (event dropped, overflow flag set) at capacity.
 	bool debug_emit_event(int64_t p_slot, int64_t p_kind, const PackedFloat32Array &p_payload);
@@ -166,6 +181,10 @@ public:
 	int64_t debug_integrated(int64_t p_slot) const;
 	/// GDScript: `debug_bot_decisions(slot: int) -> int`. Ticks the bot decision hook ran for this slot since create.
 	int64_t debug_bot_decisions(int64_t p_slot) const;
+	/// GDScript: `debug_progress_double(slot: int, field: int) -> float`. The progress state of record (a double) for one field.
+	double debug_progress_double(int64_t p_slot, int64_t p_field) const;
+	/// GDScript: `debug_published_index() -> int`. 0 or 1: which buffer of each output pair `snapshots()` etc. serve now.
+	int64_t debug_published_index() const;
 
 	RaceSim() = default;
 	~RaceSim();
@@ -184,14 +203,20 @@ private:
 		bool teleported_pending = false;
 		bool held = false;
 		bool contact_eligible = false;
+		/// Progress state of record (distance, lap, rank, flags), in doubles. `end_tick` projects it into the float progress buffer.
+		double prog[dogworks::race::PROG_STRIDE] = {};
 		int64_t drive_rows = 0;
 		int64_t start_rows = 0;
 		int64_t integrated = 0;
 		int64_t bot_decisions = 0;
 	};
 
-	/// Writes one snapshot row per slot into `p_out` (SNAP_STRIDE floats each). Tick field = `p_tick`.
+	/// Writes one slot's snapshot row (SNAP_STRIDE floats). Tick field = `p_tick`. Per tick.
+	void write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) const;
+	/// Writes one snapshot row per slot into `p_out` (SNAP_STRIDE floats each). Tick field = `p_tick`. Per tick.
 	void write_snapshots(float *p_out, int64_t p_tick) const;
+	/// Projects the progress state of record (doubles) into `p_out` (PROG_STRIDE floats per slot). Per tick.
+	void project_progress(float *p_out) const;
 	/// Appends one event to the working buffer; false (and the overflow flag) when full. Per tick.
 	bool emit_event(int64_t p_slot, int64_t p_kind, const float *p_payload, int p_count);
 	/// Records the microseconds since `p_start_usec` of a stage into the scratch timers. Per tick.
@@ -221,7 +246,7 @@ private:
 	int64_t hold_pending = 0;
 	int64_t hold_active = 0;
 	int64_t contact_mask = 0;
-	/// Index of the buffer the last end_tick published; the working buffer is the other.
+	/// Index of the buffer the last end_tick published; the working buffer is the other. Flips at each end_tick.
 	int published = 1;
 
 	std::vector<int32_t> roles;

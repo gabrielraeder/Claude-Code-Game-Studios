@@ -15,21 +15,54 @@ class ErrorCapture extends Logger:
 		messages.append(rationale)
 
 
-## Runs [param call] once with the logger attached, asserts that the engine reported an error whose text contains
-## [param fragment], then runs it again under assert_error so gdUnit4 accepts the error. Refusals must leave the
-## state unchanged, so the second run refuses the same way.
+## Runs [param call] once with the logger attached and asserts that the engine reported an error whose text contains
+## [param fragment]. The call runs ONCE: gdUnit4's own error monitor sees the same engine error and would fail the test,
+## so the entries this call added to the monitor are erased after the capture proved the refusal (the monitor is the one
+## gdUnit4 itself uses in assert_error). Refusals must leave the state unchanged: see refuses_unchanged().
 func refuses(call: Callable, fragment: String) -> void:
+	var monitor: Object = GdUnitThreadManager.get_current_context().get_execution_context().error_monitor
+	var known: int = monitor.log_entries().size()
 	var capture: ErrorCapture = ErrorCapture.new()
 	OS.add_logger(capture)
 	call.call()
 	OS.remove_logger(capture)
-	assert_bool(capture.messages.is_empty()).is_false()
+	var fresh: Array = monitor.log_entries().slice(known)
+	for entry in fresh:
+		monitor.erase_log_entry(entry)
+	assert_bool(capture.messages.is_empty()).override_failure_message("the call was not refused: no engine error").is_false()
 	var found: bool = false
 	for text: String in capture.messages:
 		if text.contains(fragment):
 			found = true
 	assert_bool(found).override_failure_message("no engine error contains '%s'; got %s" % [fragment, capture.messages]).is_true()
-	await assert_error(call).is_push_error(capture.messages[0])
+
+
+## Everything a caller can read from [param sim] (the sim under test, typed Object so this base names no native class), as copies: the full before/after comparison key set.
+func state_of(sim: Object) -> Dictionary:
+	return {
+		"tick": sim.call(&"tick"),
+		"tick_time": sim.call(&"tick_time"),
+		"snapshots": sim.call(&"snapshots").duplicate(),
+		"progress": sim.call(&"progress").duplicate(),
+		"stage_usec": sim.call(&"stage_usec").duplicate(),
+		"event_count": sim.call(&"event_count"),
+		"event_headers": sim.call(&"event_headers").duplicate(),
+		"event_payload": sim.call(&"event_payload").duplicate(),
+		"overflowed": sim.call(&"events_overflowed"),
+	}
+
+
+## Asserts that two state_of() results are equal key by key (values compared by content).
+func assert_state_equal(before_state: Dictionary, after_state: Dictionary) -> void:
+	for key: String in before_state:
+		assert_bool(before_state[key] == after_state[key]).override_failure_message("a refused call changed %s: %s -> %s" % [key, before_state[key], after_state[key]]).is_true()
+
+
+## refuses() plus a full before/after comparison of snapshots(), progress(), event_count() and the rest of state_of().
+func refuses_unchanged(sim: Object, call: Callable, fragment: String) -> void:
+	var before_state: Dictionary = state_of(sim)
+	refuses(call, fragment)
+	assert_state_equal(before_state, state_of(sim))
 
 
 ## Zero rows for [param local] driver rows.

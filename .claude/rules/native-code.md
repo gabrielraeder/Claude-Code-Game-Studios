@@ -18,7 +18,7 @@ Source of truth: `docs/architecture/adr-0007-native-simulation-core.md` (section
 - Never read a Resource property or a GDScript script property from C++. Read the caller's packed input arrays through `ptr()` (after checking `size() == 0` and returning early: `ptr()` on an empty array is not guaranteed usable), never store them as members, and never write through a packed argument (`ptrw()` on it detaches, so the caller never sees the writes).
 - Per-tick paths never print. `ERR_FAIL_*` and `push_error` belong at load-time boundaries; the stage-order assert is not debug-only.
 - Step in slot order; iteration never depends on a hash container. Randomness: one `RandomNumberGenerator` per consumer, created at setup and seeded from the GDScript-computed seed. Forbidden in per-tick code: `rand()`, `<random>`, `std::random_device`, the global `randf`, unordered containers.
-- Outputs are double-buffered packed arrays (buffer `tick & 1`); a consumer never writes through a returned array.
+- Outputs are double-buffered packed arrays. The published buffer alternates at each `end_tick()`; consumers must not infer the buffer from the tick number. The event pair is cleared at `begin_tick` (the buffer tick N-2 published), never in `end_tick`. A consumer never writes through a returned array.
 
 ## Registration and construction
 - `GDREGISTER_CLASS` at `MODULE_INITIALIZATION_LEVEL_SCENE`. Not `GDREGISTER_RUNTIME_CLASS` (editor-time `@tool` code must reach the classes). `GDREGISTER_ABSTRACT_CLASS` for non-instantiable bases. `DogworksCore` first; bases and result types before the classes whose APIs use them.

@@ -152,7 +152,7 @@ mk_tree() {  # name registered(1/0) suite_text
 ' > "$d/native/src/collision/stub.cpp"
 	# Story 068: the race-stage rule FAILS on a tree without race_sim.cpp, so every scratch tree carries one with all eight stages in a region.
 	mkdir -p "$d/native/src/race"
-	{ printf '// PER_TICK_BEGIN\n'; for st in begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick; do printf 'void RaceSim::%s() {}\n' "$st"; done; printf '// PER_TICK_END\n'; } > "$d/native/src/race/race_sim.cpp"
+	{ printf '// PER_TICK_BEGIN\n'; for st in begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick write_snapshots write_snapshot_row project_progress; do printf 'void RaceSim::%s() {}\n' "$st"; done; printf '// PER_TICK_END\n'; printf '// PER_TICK_BEGIN\ndouble now_usec() {}\nbool all_finite() {}\nBasis basis_from() {}\n// PER_TICK_END\n'; printf 'ClassDB::bind_method(D_METHOD("debug_emit_event", "slot"), &RaceSim::x);\n'; } > "$d/native/src/race/race_sim.cpp"
 	if [ "$2" = 1 ]; then printf 'GDREGISTER_CLASS(DogworksCore);\n' > "$d/native/src/register_types.cpp"; fi
 	if [ "$2" = 0 ]; then printf '// nothing registered\n' > "$d/native/src/register_types.cpp"; fi
 	if [ -n "$3" ]; then printf '%b' "$3" > "$d/tests/unit/native/x_test.gd"; fi
@@ -215,25 +215,68 @@ float f = randf();
 int r = randi_range(0, 3);
 std::mt19937 g;
 auto d = std::make_shared<int>();
+std::random_device rd;
+std::unordered_set<int> u;
 SNIPPETS
 echo "== story 068: the native/src/race rules fail on planted violations"
 mk_plant race_no_file "" ""
-case_run plant_race_sim_missing 1 "FAIL every RaceSim stage method sits inside a PER_TICK region .*race_sim.cpp is missing" bash tools/core_greps.sh "$P/race_no_file"
+case_run plant_race_sim_missing 1 "FAIL every RaceSim stage method and per-tick helper sits inside a PER_TICK region .*race_sim.cpp is missing" bash tools/core_greps.sh "$P/race_no_file"
 mk_plant race_outside native/src/race/race_sim.cpp "// PER_TICK_BEGIN
 void RaceSim::begin_tick(int64_t t) {}
 // PER_TICK_END
 void RaceSim::end_tick() { String s; }
 "
-case_run plant_race_stage_outside_region 1 "FAIL every RaceSim stage method sits inside a PER_TICK region" bash tools/core_greps.sh "$P/race_outside"
+case_run plant_race_stage_outside_region 1 "FAIL every RaceSim stage method and per-tick helper sits inside a PER_TICK region" bash tools/core_greps.sh "$P/race_outside"
 mk_plant race_alloc native/src/race/race_sim.cpp "// PER_TICK_BEGIN
 void RaceSim::begin_tick(int64_t t) { Dictionary d; }
 // PER_TICK_END
 "
 case_run plant_race_stage_allocates 1 "FAIL no allocation, .*per-tick regions" bash tools/core_greps.sh "$P/race_alloc"
-mk_plant race_random native/src/race/race_sim.cpp "#include <random>
-std::random_device rd;
+mk_plant race_random_include native/src/race/race_sim.cpp "#include <random>
 "
-case_run plant_race_random_include 1 "FAIL no <random>, std::random_device or std engine in native/src" bash tools/core_greps.sh "$P/race_random"
+case_run plant_race_random_include_alone 1 "FAIL no <random>, std::random_device or std engine in native/src" bash tools/core_greps.sh "$P/race_random_include"
+mk_plant race_random_device native/src/race/race_sim.cpp "std::random_device rd;
+"
+case_run plant_race_random_device_alone 1 "FAIL no <random>, std::random_device or std engine in native/src" bash tools/core_greps.sh "$P/race_random_device"
+# Story 068 review: a per-tick helper outside the region, an unordered container in a header, a debug_ seam named in src/ or tools/.
+mk_plant race_helper_outside native/src/race/race_sim.cpp "// PER_TICK_BEGIN
+void RaceSim::begin_tick(int64_t t) {}
+void RaceSim::apply_events() {}
+void RaceSim::step_drive() {}
+void RaceSim::step_bodies() {}
+void RaceSim::set_remote() {}
+void RaceSim::step_contact() {}
+void RaceSim::step_progress_items_hazards() {}
+void RaceSim::end_tick() {}
+// PER_TICK_END
+void RaceSim::write_snapshots(float *p, int64_t t) const { String s; }
+"
+case_run plant_race_helper_outside_region 1 "FAIL every RaceSim stage method and per-tick helper sits inside a PER_TICK region" bash tools/core_greps.sh "$P/race_helper_outside"
+mk_plant unordered_header native/src/race/planted.h "#pragma once
+struct S { std::unordered_map<int, int> m; };
+"
+case_run plant_unordered_container_in_header 1 "FAIL no unordered container anywhere in native/src, headers included" bash tools/core_greps.sh "$P/unordered_header"
+mk_plant debug_seam_src src/planted.gd "func f(sim):
+	sim.debug_emit_event(0, 1, PackedFloat32Array())
+"
+mkdir -p "$P/debug_seam_src/native/src/race"
+printf 'ClassDB::bind_method(D_METHOD("debug_emit_event", "slot"), &RaceSim::x);
+' > "$P/debug_seam_src/native/src/race/race_sim.cpp"
+case_run plant_debug_seam_named_in_src 1 "FAIL RaceSim debug_ test seams are named only under tests/ and native/" bash tools/core_greps.sh "$P/debug_seam_src"
+mk_plant debug_seam_tools tools/planted.gd "func f(sim):
+	sim.debug_emit_event(0, 1, PackedFloat32Array())
+"
+mkdir -p "$P/debug_seam_tools/native/src/race"
+printf 'ClassDB::bind_method(D_METHOD("debug_emit_event", "slot"), &RaceSim::x);
+' > "$P/debug_seam_tools/native/src/race/race_sim.cpp"
+case_run plant_debug_seam_named_in_tools 1 "FAIL RaceSim debug_ test seams are named only under tests/ and native/" bash tools/core_greps.sh "$P/debug_seam_tools"
+mk_plant debug_seam_tests tests/unit/race/x.gd "func f(sim):
+	sim.debug_emit_event(0, 1, PackedFloat32Array())
+"
+mkdir -p "$P/debug_seam_tests/native/src/race" "$P/debug_seam_tests/src"
+printf 'ClassDB::bind_method(D_METHOD("debug_emit_event", "slot"), &RaceSim::x);
+' > "$P/debug_seam_tests/native/src/race/race_sim.cpp"
+case_run plant_debug_seam_in_tests_is_allowed 1 "PASS RaceSim debug_ test seams are named only under tests/ and native/" bash tools/core_greps.sh "$P/debug_seam_tests"
 mk_plant dict native/src/collision/planted.cpp "void g() { state->intersect_ray(params); }\n"
 case_run plant_dictionary_query_form 1 "FAIL no Dictionary query forms in native" bash tools/core_greps.sh "$P/dict"
 mk_plant ctor native/src/collision/planted.cpp "void g() { Ref<CollisionQuery> q = memnew(CollisionQuery); }\n"

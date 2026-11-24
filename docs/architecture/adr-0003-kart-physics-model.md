@@ -618,12 +618,14 @@ RaceSim.hold(slot_mask: int)                   # countdown and resync hold
 | `snapshots()`, one row per slot in slot order | 20 floats | 0-2 position, 3-11 basis (columns x, y, z), 12-14 velocity, 15 speed, 16 flags (1 teleported, 2 bumped, 4 held, 8 contact-eligible), 17 knock (zero until story 022), 18 drive state id (zero until story 011), 19 tick (-1 before the first tick). Velocity and speed are zero until story 010. |
 | `set_remote` row, one per **remote** slot in slot order | 16 floats | the first 16 fields of a snapshot row: position, basis, velocity, speed |
 | `place` pose | 12 floats | 0-2 position, 3-11 basis columns |
-| `progress()`, one row per slot | 4 floats | 0 distance, 1 lap, 2 rank, 3 flags (1 moved, 2 safe, 4 finished). Carried over from the last published tick at `begin_tick`. |
+| `progress()`, one row per slot | 4 floats | 0 distance, 1 lap, 2 rank, 3 flags (1 moved, 2 safe, 4 finished). The state of record is native per-slot doubles, projected into this float row at `end_tick` (amended 2026-11-24). |
 | `event_headers()` | 3 ints per event, `event_capacity` rows | 0 slot, 1 kind, 2 payload offset (a float index into `event_payload()`) |
-| `event_payload()` | `event_capacity` x 4 floats | per kind: 1 KNOCK = knock x, y, z, speed loss (4 floats); 2 PICKUP = item id (1 float); 3 ITEM_HIT = item id, source slot (2 floats) |
+| `event_payload()` | `event_capacity` x 4 floats | per kind (field offsets are named constants `EVENT_KNOCK_X/Y/Z/SPEED_LOSS` 0-3, `EVENT_PICKUP_ITEM` 0, `EVENT_ITEM_HIT_ITEM` 0 and `EVENT_ITEM_HIT_SOURCE` 1): 1 KNOCK = knock x, y, z, speed loss (4 floats); 2 PICKUP = item id (1 float); 3 ITEM_HIT = item id, source slot (2 floats) |
 | `stage_usec()` | 8 doubles | index = stage: 0 begin_tick, 1 apply_events, 2 step_drive, 3 step_bodies, 4 set_remote, 5 step_contact, 6 step_progress_items_hazards, 7 end_tick |
 
 Event arrays are always full capacity; only the first `event_count()` rows are valid and the rest are zero. The mask in `set_remote` and `hold` is bit `i` for slot `i`, not for the remote or local ordinal.
+
+**Amended 2026-11-24 (story 068 review).** No layout number changed; the owner-approved 2026-11-22 block above is otherwise as approved. Clarifications and additions: (1) the payload field offsets above are now named constants in both layout files and are pinned by tests; (2) `progress()` is a projection of native doubles, not carried float state; (3) `place` writes the slot's row into the published `snapshots()` buffer at once (position, basis, `teleported`; the row keeps the published tick), and the next tick's snapshot carries `teleported` again; (4) event rows carry no tick or sequence field, so ordering and de-duplication come from the ADR-0006 codec, not from `RaceSim`; (5) slot roles are fixed at `create()`, so a bot cannot take over a disconnected remote slot without rebuilding (confirm before story 050); (6) a refused stage call changes no state and leaves the tick at that stage: the caller retries the stage or finishes the tick. There is no `abandon_tick()`; story 050 decides whether it needs one.
 
 ### Implementation Guidelines
 - `KartBody` **must** be `RefCounted`, own no nodes, and run headless with no SceneTree physics frame.
