@@ -233,3 +233,60 @@ Other results:
 - **Open items carried:**
   - The shared-vertex surface id is a logged open item; the coordinator will write the rule into the collision GDD.
   - Dungeon's `mine_rail` `floor_drag_mult` 1.25 is baked as plain road (story 026).
+
+## Round 7 (2026-11-24, new agent; takes over from the handoff)
+
+Design chosen: **A, built as "cover, never cut away"** (A's goal of one surface with shared vertices, reached without a 2D union or a constrained triangulation, neither of which exists in Geometry2D):
+1. No deck cell is ever dropped. Each road's deck covers its whole footprint, so the union of the decks covers every point by construction. Holes come only from removed area, and none is removed.
+2. Every deck vertex gets the frozen support height at its XZ: the owning road's height under `_frozen_prefers` (`_sample_at`), else its own. In an overlap the two decks describe the same function, so a ray hitting either deck gets the frozen height.
+3. Refinement is conforming: the split decision and midpoint vertex of each edge, and its ownership cut point, are cached per edge (`DeckCtx.split` / `cuts`). Two cells sharing an edge always get bit-identical vertices, so there are no T-junctions by construction and `_fix_t_junctions` is gone.
+4. A leaf with two owners is split on the bisected ownership chord into two polygons. Both keep the same chord XZ, each with its own owner's height. Nothing is removed, so an ownership step is a fold, never a gap.
+5. Checks: the base-grid check is kept. A new final-mesh check confirms every emitted deck edge has its expected partner count in XZ (0 unexpected = watertight). The seam probes are now 3 per cut chord (at the chord and 2 mm each side; a hit on either side's height counts), and the step casts are kept.
+6. Why not C: it needs extractor and JSON changes (MB per track), and a grid smears the frozen steps that the held rows include (truth is `query(p, -1, y_ref)`; ownership and mitre steps are NOT banded).
+7. Triangle budget: the deck height is affine across a cross-section inside a segment, so the base cells go to ALONG_STEP 1.5 / LAT_STEP 2.5, and the conforming refinement (REFINE_DEPTH 4) adds cells only where the frozen surface bends or steps. I12 counts ground + walls against 120k WARN / 160k FAIL; the runner prints it and FAILs over 160k.
+8. Reverted: `_seam_tri`, `_seam_margin`, `_owned_at`, `_seam_probe`, `_cut_tri`, `_owner_of`, `_fix_t_junctions`, TJ_*, SEAM_OVERLAP, SEAM_DEPTH, SEAM_PROBE_IN, SEAM_CAST_TOL; `RAMP_LIFT` back to 0.005. Kept: walls, `_wall_refine`, shared boundary rows, STEP_OVERLAP, the step casts, `_frozen_prefers`.
+9. Main 763.25 wall (Python replica of `_barrier` / `_wall_refine` from the JSON): the bake's main side +1 wall crosses the probe ray at 10.0316, matching the frozen 10.032. The 9.78 face is not main's wall there; to be re-measured after the rebuild.
+10. Exact whole-path nearest search sped up by 16-segment chunk boxes (branch and bound; same result, same tie order).
+
+- [x] Step 1: code written (no Godot needed).
+  - `tools/legacy_test_bake.gd`: round 4-6 seam code removed; new `DeckCtx`, `_sample_at`, `_owner_height`, `_row_samples`, `_bake_deck`, `_boundary_row` (owners), `_deck_tri` (conforming), `_deck_leaf`, `_cut_point`, `_deck_poly`, `_check_final`; chunked exact `BakePath.nearest`; `_lift_snap` (clip pieces keep exact corners); I12 budget line (`budget_problem`, TRI_WARN 120000 / TRI_FAIL 160000); new stats.
+  - `tests/integration/collision/generator_bake_test.gd`: two-road seam fixture (`_seam_fixture_doc`), `test_two_road_seam_has_no_hole_and_each_side_has_its_owner_height` (7k casts over 5 lines across the seam; owner heights), `test_two_road_seam_bake_checks_pass`.
+- [x] Step 2: bake run 01:59-02:03 (`bake_run.txt`, exit 1 on the seam probes only). Parse clean.
+  - Castle: 109.5 s; ground 47,889 (decks 47,143, ramps 402, zones 342, floor 2) + walls 24,990 = 72,879 (I12 PASS). Base grid 0 unexpected; emitted deck edges 73,794, 0 unexpected. Step casts 0 of 2,023 fall through. Seam probes 4 of 6,726 fail: 2 hit 2.5 cm ABOVE both sides at (83.04, 143.27) (the drawbridge gate span end, where the mover box is at t = 0); 2 get no hit: (24.165, 112.799), which is 0.68 m inside main's deck and 0.61 m inside the drawbridge's, and (23.874, 114.171), exactly on the corner where both open deck edges meet.
+  - Dungeon: 120.1 s; ground 51,699 + walls 21,942 = 73,641 (I12 PASS). Watertight 0 / 0 unexpected. Step casts 0 of 1,989. Seam probes 4 of 12,081 with no hit: 3 at (12.60, 187.56), 1 at (-70.22, 346.14).
+  - Was (round 6): Castle 391,334 / Dungeon 883,840 ground; about 650 s; step 9 / 3; seam 9,803 / 18,080.
+- [x] Step 3: scratch diagnostic `diag.gd` (scratchpad, 02:04-02:06). For every ground triangle within 1 mm of each no-hit probe it lists the height there, then casts at the probe and 1 mm around it.
+  - Castle (24.165, 112.799), Dungeon (12.599, 187.559) and (-70.224, 346.141): exactly a FOLD vertex (a cut point where the two owners' heights differ: 0 / 0.128, 1.0007 / 1.1136, 1.0243 / 1.0371). The exact cast falls to the floor; casts 1 mm away in all 4 directions hit a deck. The low and high polygons meet there at 2 vertices of one XZ, so neither is a full fan: the same pinhole round 3 fixed at mitre steps with STEP_OVERLAP.
+  - Castle (23.874, 114.171): under 1 mm outside the drawbridge's open outer edge (frozen distance 2.4999 against reach 2.5); the probe sat on the deck's outer boundary, which is the deck-edge band.
+  - Castle (83.04, 143.27): the hit is 2.5 cm ABOVE both sides, at the drawbridge gate span end (the mover box at t = 0). Not a fall-through.
+- [x] Fixes:
+  - at a fold, the cut point of the side with the higher owner code moves STEP_OVERLAP (at most half the way) into the other side, so the two polygons overlap by a 2 mm sliver (the kept STEP_OVERLAP mechanism). Fold chords carry FOLD_TAG (seen once each in the final check);
+  - seam probes move inside the leaf (the chord middle, and each cut point 2 mm toward the leaf centroid);
+  - the seam check uses the step check's rule: a fall-through is a miss or a hit under the lower side. Hits above are counted and printed (`seam_cast_report`), not hidden.
+- [x] Step 4: bake 02:21-02:24 + equivalence 02:24-02:26 (fold overlap in).
+  - Seam probes got worse: Castle 12 of 6,633, Dungeon 30 of 11,949. One emitted edge was seen 3 times (an edge under 0.1 mm long).
+  - Equivalence held rows: height 9 out (max 0.1256), surface 0, wall 20 out (max 0.2544, unchanged: the walls are untouched).
+  - The probe expected heights mixed the two sides at the chord middle (my bug): fixed, side picked per owner and heights computed at the probe XZ.
+- [x] Step 5: combined diagnostic (02:29-02:33).
+  - Main 763.25 wall: the bake's main wall crosses the probe ray at 10.0286 (frozen 10.032). The 0.254 error is from something within the 0.01 m probe sphere near s 9.78 that does not cross the ray. OPEN.
+  - Castle (23.67, 112.02) and the Dungeon seam points: the hit is an UNCUT leaf spanning an ownership step (tri 3372: 0.0 / 0.1285 / 0.1285 over 0.85 m). Causes: (a) a wedge of one owner inside a leaf whose 3 corners have another owner (refinement split on height only); (b) `_sample_at` took the first other road that beat this one pairwise, not the frozen single best (Dungeon has 2 halls overlapping main).
+  - Fixes: `_sample_at` replicates TrackModel.query exactly (best by `_better` over all roads at the level, then main's keep rules through `_frozen_prefers`, then the winner's deck test, else the highest deck holding p); edges and centroids are also split when the sampled owner is none of their corners' owners. Edges under 0.1 mm are counted on their own (`degenerate_under_0.1mm`).
+  - Main 1071-1076 (held 0.051-0.06, frozen smooth): main next to its own other leg (a 1.94 m frozen jump within 1 cm). Not yet diagnosed.
+- [x] Step 6: bake 02:32-02:35, equivalence 02:35-02:37, gdUnit 02:37.
+  - Seam probes 0 fall-throughs on both tracks (Castle 6,750, 1 hits a mover above; Dungeon 12,483). Step casts 0 / 0. Dungeon watertight. Castle: 1 emitted edge seen 4 times (want 2) on the drawbridge at (83.52, 143.81), the gate span end; 1 degenerate edge (0.02 mm).
+  - Equivalence unchanged (height 9 out, max 0.1256; wall 20).
+  - gdUnit: `test_two_road_seam_has_no_hole_and_each_side_has_its_owner_height` FAILED, with casts at (33.45-33.465, -3.1) returning 0.053-0.078. This is the new regression test failing against the bug (seen failing before the fix). 9 test cases reported.
+- [x] Step 7: fixture triangle dump (`diag_fx.gd`): tri 1947 of main's deck had a cut vertex at x 33.49999 with the BRANCH height 0.13. BUG in `_cut_point`: `at_q` was a copy of `at_p`, so when the p side was the shifted one, the q side kept the p side's height. Fixed (`at_q` = (cp, hq) at a fold). Fixture dump after the fix: 0.0000 at both failing points.
+- [x] Step 8 (final evidence, all from the current code): bake 02:40-02:44 (`bake_run.txt`, exit 1), equivalence 02:54-02:56 (`equivalence_report.md`, `equivalence_run.txt`, exit 1), `build_native.sh --check` CHECK PASS, gdUnit 02:57 (`gdunit_generator_bake_test.txt`) **12/12 PASS, exit 0**.
+  - Castle: 109.9 s; ground 48,040 + walls 24,990 = 73,030 (I12 PASS). Dungeon: 124.5 s; ground 52,391 + walls 21,942 = 74,333 (I12 PASS).
+  - Seam probes: 0 of 6,750 / 0 of 12,483 fall through (1 Castle probe hits a mover above). Step casts: 0 of 2,023 / 0 of 1,989. Base grid: 0 / 0 unexpected.
+  - Emitted-deck check: Dungeon 0 of 86,245. Castle 1 edge seen 4x (want 2) on the drawbridge at (83.52, 143.81)-(83.63, 143.69), the gate span end, plus 1 degenerate edge (0.02 mm, counted on its own). This one edge is why the bake exits 1. OPEN.
+  - Equivalence held rows: height 5 out / 0 misses / max 0.1256 (main 1074.83 and 1075.12 FROZEN DISCONTINUITY; main 1075.09, 1076.42 and 1071.66 bake errors of 0.060, 0.052 and 0.051 beside a 1.94 m frozen jump where main overlaps its own other leg: OPEN); surface 0; wall 20 / 0 / 0.2544 (unchanged, walls untouched; 763.25 OPEN, see step 5).
+  - The round 6 main/drawbridge seam errors (0.115 at main 170.93) and the drawbridge 86.63 hole are gone.
+
+### Round 7 remaining items
+1. Castle drawbridge emitted edge seen 4x at the gate span end (83.5, 143.8): not diagnosed.
+2. Main 1071-1076: 3 held heights 1-1.2 cm over tolerance; the bake gives no ownership between legs of the same road (main against main).
+3. Wall main 763.25 (0.254): the bake wall is at 10.0286. The probe sphere touches something near s 9.78 that does not cross the ray; next, list the wall triangles within 0.02 m of that ray.
+4. Kart contact on the doubled layers in deck overlaps (same heights within REFINE_TOL): ray casts are covered; sphere and shape contact are not tested (story 026).
+5. Carried: E-25 shared-vertex surface id; mine_rail floor_drag_mult (story 026); 3 deck triangles classified by centroid on each track.

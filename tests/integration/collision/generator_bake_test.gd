@@ -236,6 +236,98 @@ func test_deck_grid_is_watertight() -> void:
 	assert_int(int(edges["outer"])).is_greater(0)
 
 
+## Two-road seam fixture: an open branch running straight past the loop's start (sample 0 at
+## (LOOP_RADIUS, 0)), its centre BRANCH_X out, BRANCH_Y above the loop's deck, so the two decks
+## overlap in a lens and the frozen ownership steps between them (main keeps the point while it
+## is keep_band inside its wall, then the branch's deck takes it: x = 33.5 on the z = 0 line).
+const BRANCH_X: float = 36.0
+const BRANCH_HALF_LENGTH: float = 12.0
+const BRANCH_SAMPLES: int = 25
+const BRANCH_HALF: float = 2.5
+const BRANCH_Y: float = 0.13
+## Floor of the seam fixture (m), far enough under both decks that a fall-through is unmistakable.
+const SEAM_GROUND_Y: float = -1.0
+## Seam casts: lines of constant z (m) across the lens, x from / to (m) in steps (m).
+const SEAM_LINES_Z: Array[float] = [-3.1, -1.13, 0.0, 0.71, 2.37]
+const SEAM_X_FROM: float = 31.0
+const SEAM_X_TO: float = 38.0
+const SEAM_X_STEP: float = 0.005
+## Owner checks on z = 0 (nudged): main's deck, the branch inside main's deck, the branch alone.
+const MAIN_OWNED_X: float = 32.6
+const BRANCH_OWNED_XS: Array[float] = [34.4, 36.0]
+
+
+## The base fixture plus the overlapping branch (and no mover), round-tripped through JSON text.
+static func _seam_fixture_doc() -> Dictionary:
+	var doc: Dictionary = _fixture_doc()
+	doc["ground_y"] = SEAM_GROUND_Y
+	doc["movers"] = []
+	var points: Array = []
+	var cumulative: Array = []
+	var flat: Array = []
+	var ys: Array = []
+	var halves: Array = []
+	var opening: Array = []
+	var step: float = 2.0 * BRANCH_HALF_LENGTH / float(BRANCH_SAMPLES - 1)
+	for i in BRANCH_SAMPLES:
+		points.append_array([BRANCH_X, -BRANCH_HALF_LENGTH + step * float(i)])
+		cumulative.append(step * float(i))
+		flat.append(0.0)
+		ys.append(BRANCH_Y)
+		halves.append(BRANCH_HALF)
+		opening.append(0)
+	(doc["paths"] as Array).append({
+		"index": 0, "id": "seam_branch", "closed": false, "curb": 0.0, "length": 2.0 * BRANCH_HALF_LENGTH,
+		"s_in": 0.0, "s_out": 0.0, "wall_drag_mult": 1.0, "floor_drag_mult": 1.0, "points": points, "y": ys,
+		"bank": flat, "half": halves, "wall_pos": halves, "wall_neg": halves, "opening": opening,
+		"cumulative": cumulative,
+	})
+	return JSON.parse_string(JSON.stringify(doc, "", true, true)) as Dictionary
+
+
+func test_two_road_seam_has_no_hole_and_each_side_has_its_owner_height() -> void:
+	# Arrange: the two-road fixture, through the only construction path.
+	var baked: Bake.BakeResult = Bake.bake_doc(_seam_fixture_doc(), _surfaces, _walls)
+	assert_str(baked.problem).is_empty()
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_query = checked.query
+	var hit: GroundHit = GroundHit.new()
+	var cursor: QueryCursor = QueryCursor.new()
+	# Act / assert 1: dense casts across the seam all land on a deck side (0 or BRANCH_Y), never the floor.
+	var holes: PackedStringArray = PackedStringArray()
+	for z in SEAM_LINES_Z:
+		var x: float = SEAM_X_FROM
+		while x <= SEAM_X_TO:
+			var found: bool = _query.cast_ground(cursor, Vector3(x, CAST_START, z), Vector3.DOWN, CAST_LENGTH, 0.0, hit)
+			var on_deck: bool = found and (absf(hit.point.y) <= HEIGHT_TOL or absf(hit.point.y - BRANCH_Y) <= HEIGHT_TOL)
+			if not on_deck and holes.size() < 5:
+				holes.append("(%.3f, %.3f) -> %s" % [x, z, str(hit.point.y) if found else "no hit"])
+			x += SEAM_X_STEP
+	assert_array(Array(holes)).override_failure_message("seam casts off both decks: %s" % ", ".join(holes)).is_empty()
+	# Act / assert 2: away from the seam, each side has its frozen owner's height.
+	assert_bool(_cast(_query, Vector2(MAIN_OWNED_X, 0.0), hit)).is_true()
+	assert_float(hit.point.y).is_equal_approx(0.0, HEIGHT_TOL)
+	for bx in BRANCH_OWNED_XS:
+		assert_bool(_cast(_query, Vector2(bx, 0.0), hit)).is_true()
+		assert_float(hit.point.y).is_equal_approx(BRANCH_Y, HEIGHT_TOL)
+
+
+func test_two_road_seam_bake_checks_pass() -> void:
+	# Arrange / act: bake the two-road fixture and run the bake's own checks.
+	var baked: Bake.BakeResult = Bake.bake_doc(_seam_fixture_doc(), _surfaces, _walls)
+	assert_str(baked.problem).is_empty()
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_query = checked.query
+	# Assert: the seam was cut (it is a frozen step), every emitted deck edge has its partner, and no
+	# seam probe or step cast falls through.
+	assert_int(int(baked.stats["ownership_cut_points"])).is_greater(0)
+	assert_int(int(baked.stats["deck_final_edges"]["unexpected"])).override_failure_message(str(baked.notes)).is_equal(0)
+	assert_str(Bake.seam_cast_problem(_query, baked)).is_empty()
+	assert_str(Bake.step_cast_problem(_query, baked)).is_empty()
+
+
 func test_wrong_format_version_is_refused() -> void:
 	var doc: Dictionary = _fixture_doc()
 	doc["version"] = Bake.FORMAT_VERSION + 1

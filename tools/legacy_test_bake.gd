@@ -28,13 +28,16 @@ extends SceneTree
 ##
 ## Model (how the frozen 2.5D track becomes triangles):
 ##   - Road decks: every path's samples become cross-sections (mitre vectors, lerped between), edges
-##     fitted to the frozen reach, EDGE_SKIRT more under a wall; heights from each cell's own
-##     segment (so the inside-of-turn step at a mitre line is kept); where two decks overlap, each is
-##     cut on the frozen road-ownership line;
-##     cut into cells of at most ALONG_STEP x LAT_STEP m from -(half + curb) to +(half + curb). Each
-##     vertex height is the frozen formula at the vertex's own nearest centre-line point
-##     (y + clamp(lateral) x tan(bank)). The deck under a drawbridge gate is left out: the gate's
-##     deck is a mover.
+##     fitted to the frozen reach, EDGE_SKIRT more under a wall, cut into base cells of at most
+##     ALONG_STEP x LAT_STEP m. Each vertex sits at the frozen support height there: the height of
+##     the road the frozen hint-free query gives the point to when that road's deck holds it
+##     (_frozen_prefers), else the road's own height from the cell's own segment (so the
+##     inside-of-turn step at a mitre line is kept). No cell is ever removed: where decks overlap,
+##     both cover the overlap with the same frozen heights, so their union has no hole by
+##     construction. Cells are refined conformingly (per-edge caches: neighbours share every edge
+##     vertex) and a leaf with two owners is split on the bisected ownership chord into two polygons
+##     that share the chord, each at its owner's height (a frozen step is a fold, not a gap). The
+##     deck under a drawbridge gate is left out: the gate's deck is a mover.
 ##   - Surface ids on the deck: each deck triangle is clipped exactly (Geometry2D) against the boost
 ##     pads (boost_pad) and then the surface zones in data order (the zone's kind), at the
 ##     triangle's level; the rest is road.
@@ -59,13 +62,16 @@ const FORMAT_NAME: String = "dogworks-legacy-track"
 const FORMAT_VERSION: int = 1
 const DEFAULT_IN: String = "res://build/legacy_tracks"
 const DEFAULT_TRACKS: PackedStringArray = ["castle_circuit", "dungeon_depths"]
-## Largest deck cell along and across the road (m).
-const ALONG_STEP: float = 1.0
-const LAT_STEP: float = 1.0
+## Largest base deck cell along and across the road (m). The frozen deck height inside one segment
+## is y(t) + clamp(lateral) x tan(bank(t)) on a straight centre-line segment: affine across a
+## cross-section, so wide base cells are exact there; the conforming refinement (_deck_tri) splits
+## them only where the surface bends (corner fans, bank twist) or steps (mitre lines, ownership).
+const ALONG_STEP: float = 1.5
+const LAT_STEP: float = 2.5
 ## Largest ramp-wedge cell along the ramp (m).
 const RAMP_STEP: float = 0.5
 ## Height of a ramp wedge's foot over the deck (m), so the wedge never sits coplanar with it.
-const RAMP_LIFT: float = 0.01
+const RAMP_LIFT: float = 0.005
 ## Wall extent over and under the road edge (m). Below the 3 m level separation of the generator
 ## tracks, so the walls of a lower road never reach a deck above it.
 const WALL_HEIGHT: float = 2.0
@@ -81,6 +87,8 @@ const OPEN_EPS: float = 0.01
 const FLOOR_MARGIN: float = 20.0
 ## Segments searched each side of the hint for a deck vertex's nearest centre-line point.
 const NEAREST_WINDOW: int = 6
+## Segments per bounding box of the exact whole-path nearest search (BakePath.nearest); speed only.
+const NEAREST_CHUNK: int = 16
 ## Smallest cos(half turn) a mitre is scaled by (caps the mitre at 2x on a turn past 120 degrees);
 ## geometry, not tuning.
 const MIN_MITRE_COS: float = 0.5
@@ -91,8 +99,8 @@ const PROBE_LIFT: float = 2.0
 ## into the ground there, so the skirt is closed off). Not at open edges, where the drop is exact.
 const EDGE_SKIRT: float = 0.03
 ## Bisection steps that find where a deck triangle edge crosses the frozen road-ownership line
-## (about 1 mm on a 1 m edge).
-const CUT_ITERATIONS: int = 10
+## (about 0.1 mm on a 16 cm leaf edge).
+const CUT_ITERATIONS: int = 12
 ## Barrier search (_barrier) along a cross-section: march step (m), bisection steps, and how far (m)
 ## past the nominal offset it looks.
 const ROOT_MARCH: float = 0.1
@@ -109,36 +117,32 @@ const EDGES_LISTED: int = 10
 ## Step-vertex cast check: start height over the upper side (m) and the height tolerance (m).
 const STEP_CAST_START: float = 0.5
 const STEP_CAST_EPS: float = 0.001
-## Adaptive deck cells (_refine_tri): a cell is split in four while the frozen height at an edge
-## midpoint or the centroid is more than REFINE_TOL (m) off the cell's plane, up to REFINE_DEPTH
-## levels (1 m -> 12.5 cm). The cell size then follows the frozen curvature, bank and taper.
+## Conforming deck refinement (_deck_tri): an edge is split at its midpoint while the frozen support
+## height there is more than REFINE_TOL (m) off the edge's chord, and a cell gets a centroid vertex
+## while its centroid is that far off its plane, up to REFINE_DEPTH levels (2.5 m -> 16 cm). The
+## decision and the midpoint vertex are cached per edge, so both cells of an edge agree.
 const REFINE_TOL: float = 0.005
-const REFINE_DEPTH: int = 3
+const REFINE_DEPTH: int = 4
 ## Adaptive wall pieces (_wall_refine): a piece is halved while the frozen barrier at its middle is
 ## more than WALL_REFINE_TOL (m) off its chord, up to WALL_REFINE_DEPTH levels (0.25 m -> 1.6 cm).
 const WALL_REFINE_TOL: float = 0.005
 const WALL_REFINE_DEPTH: int = 4
-## T-junction repair (_fix_t_junctions): a vertex within TJ_EPS (m, in XZ) of another triangle's
-## edge and within TJ_HEIGHT_TOL (m) of the edge's height there is inserted into that triangle, so
-## refined, split and clipped cells share every edge vertex and no ray can slip between them.
-## TJ_HEIGHT_TOL is above REFINE_TOL (the largest mid-height mismatch a refinement makes) and below
-## RAMP_LIFT and the floor gap, so a ramp foot or the floor is never stitched into a deck. Edges
-## longer than TJ_MAX_EDGE (the floor, whole zones) are skipped.
-const TJ_EPS: float = 0.0001
-const TJ_HEIGHT_TOL: float = 0.007
-const TJ_CELL: float = 0.5
-const TJ_MAX_EDGE: float = 2.0
-## How far (m) the kept side of an ownership cut runs past the cut line, so the two decks of a seam
-## overlap by a sliver instead of meeting on a line.
-const SEAM_OVERLAP: float = 0.002
-## Seam handling: subdivision levels of a cell touching another road's ownership (1 m / 2^5 = 3 cm),
-## how far (m) a seam probe sits inside the kept side of a cut, and the height tolerance (m) of a
-## seam probe against the holding road's frozen height (the planar cells are within millimetres;
-## a fall-through lands a deck thickness or more lower).
-const SEAM_DEPTH: int = 5
-const SEAM_PROBE_IN: float = 0.005
-const SEAM_CAST_TOL: float = 0.02
+## Seam check (seam_cast_report): probes at each two-owner leaf's chord middle and SEAM_CHECK_OFF (m)
+## inside the leaf from each cut point; a probe falls through when the cast misses or lands more than
+## SEAM_CHECK_TOL (m) under the lower side (a fall-through lands a deck thickness or more lower).
+const SEAM_CHECK_OFF: float = 0.002
+const SEAM_CHECK_TOL: float = 0.02
 const PROBE_MAX_DROP: float = 4.0
+## ADR-0005 I12 collision triangle budget (ground + wall triangles): WARN above, FAIL above.
+const TRI_WARN: int = 120000
+const TRI_FAIL: int = 160000
+## A clipped piece's vertex this close (m) to a corner of its triangle is that corner exactly, so the
+## Clipper coordinate rounding never moves a shared deck vertex; geometry, not tuning.
+const CLIP_SNAP: float = 0.0001
+## Final-mesh check tag of a fold chord: each polygon's own edge, seen once in XZ; not tuning.
+const FOLD_TAG: int = -2
+## Edge key = lower vertex id x EDGE_KEY_STRIDE + higher id (ids stay below it per deck); not tuning.
+const EDGE_KEY_STRIDE: int = 4194304
 ## Smallest grille half thickness (m) of a portcullis box.
 const MIN_GRILLE_HALF: float = 0.1
 ## Area tolerance (m^2) of the clip bookkeeping; geometry, not tuning.
@@ -163,8 +167,8 @@ class BakeResult:
 	var stats: Dictionary = {}
 	## Frozen-step vertices of the decks as (lower, upper) pairs at one XZ (step_cast_problem()).
 	var step_points: PackedVector3Array = PackedVector3Array()
-	## Seam-coverage probes (seam_cast_problem()): x, the holding deck's frozen height, z; and per probe
-	## the other deck's height when it legitimately holds the point too (NAN otherwise).
+	## Seam probes (seam_cast_problem()) at and beside every ownership cut point: x, one side's frozen
+	## height, z; and per probe the other side's frozen height (seam_alt).
 	var seam_points: PackedVector3Array = PackedVector3Array()
 	var seam_alt: PackedFloat32Array = PackedFloat32Array()
 
@@ -191,6 +195,8 @@ class BakePath:
 	## Frozen query window (TrackData.query_window): segments searched each side for the barrier.
 	var window: int = 14
 	var bounds: Rect2 = Rect2()
+	## Bounding boxes of NEAREST_CHUNK consecutive segments (the exact whole-path nearest search).
+	var chunks: Array[Rect2] = []
 
 	func seg_count() -> int:
 		return points.size() if closed else points.size() - 1
@@ -264,31 +270,52 @@ class BakePath:
 	func nearest(p: Vector2, hint: int, window: int, y_lo: float = -INF, y_hi: float = INF) -> PackedFloat32Array:
 		var count: int = seg_count()
 		var whole: bool = window < 0 or window * 2 + 1 >= count
-		var lo: int = 0 if whole else -window
-		var hi: int = count - 1 if whole else window
 		var best_i: int = -1
 		var best_t: float = 0.0
 		var best_d: float = INF
-		for o in range(lo, hi + 1):
-			var i: int = o if whole else hint + o
-			if not whole:
+		if whole:
+			# Exact branch and bound over NEAREST_CHUNK-segment boxes, in index order: a box whose
+			# distance is not below the best so far cannot hold a strictly nearer segment.
+			for ci in chunks.size():
+				var r: Rect2 = chunks[ci]
+				var dx: float = maxf(maxf(r.position.x - p.x, p.x - r.end.x), 0.0)
+				var dy: float = maxf(maxf(r.position.y - p.y, p.y - r.end.y), 0.0)
+				if dx * dx + dy * dy >= best_d:
+					continue
+				for i in range(ci * NEAREST_CHUNK, mini((ci + 1) * NEAREST_CHUNK, count)):
+					var a: Vector2 = points[i]
+					var ab: Vector2 = points[nxt(i)] - a
+					var l2: float = ab.length_squared()
+					var t: float = clampf((p - a).dot(ab) / l2, 0.0, 1.0) if l2 > 0.0 else 0.0
+					var d: float = p.distance_squared_to(a + ab * t)
+					if d >= best_d:
+						continue
+					var yc: float = centre_height(i, t)
+					if yc < y_lo or yc > y_hi:
+						continue
+					best_d = d
+					best_i = i
+					best_t = t
+		else:
+			for o in range(-window, window + 1):
+				var i: int = hint + o
 				if closed:
 					i = posmod(i, count)
 				elif i < 0 or i >= count:
 					continue
-			var a: Vector2 = points[i]
-			var ab: Vector2 = points[nxt(i)] - a
-			var l2: float = ab.length_squared()
-			var t: float = clampf((p - a).dot(ab) / l2, 0.0, 1.0) if l2 > 0.0 else 0.0
-			var d: float = p.distance_squared_to(a + ab * t)
-			if d >= best_d:
-				continue
-			var yc: float = centre_height(i, t)
-			if yc < y_lo or yc > y_hi:
-				continue
-			best_d = d
-			best_i = i
-			best_t = t
+				var a: Vector2 = points[i]
+				var ab: Vector2 = points[nxt(i)] - a
+				var l2: float = ab.length_squared()
+				var t: float = clampf((p - a).dot(ab) / l2, 0.0, 1.0) if l2 > 0.0 else 0.0
+				var d: float = p.distance_squared_to(a + ab * t)
+				if d >= best_d:
+					continue
+				var yc: float = centre_height(i, t)
+				if yc < y_lo or yc > y_hi:
+					continue
+				best_d = d
+				best_i = i
+				best_t = t
 		if best_i < 0:
 			return PackedFloat32Array([-1.0, 0.0, INF, 1.0])
 		var a2: Vector2 = points[best_i]
@@ -355,8 +382,6 @@ class Acc:
 	var walls_dropped_junction: int = 0
 	var walls_dropped_opening: int = 0
 	var fences_dropped: int = 0
-	var deck_dropped_overlap: int = 0
-	var deck_cut: int = 0
 	var walls_clipped: int = 0
 	var walls_clipped_junction: int = 0
 	var edges_outer: int = 0
@@ -364,17 +389,55 @@ class Acc:
 	var edges_step: int = 0
 	var edges_bad: PackedStringArray = PackedStringArray()
 	var edges_bad_count: int = 0
+	## Final-mesh watertightness (_check_final): emitted deck edges without their expected partner.
+	var final_edges: int = 0
+	var final_bad: PackedStringArray = PackedStringArray()
+	var final_bad_count: int = 0
+	var final_degenerate: int = 0
 	## Frozen-step vertices: pairs (lower, upper) at the same XZ, for the runner's cast check.
 	var step_points: PackedVector3Array = PackedVector3Array()
-	## Seam-coverage probes: points next to an ownership cut, or inside a dropped cell, with the
-	## frozen height of the road that must hold them there.
+	## Seam probes at the ownership cut points: x, one side's frozen height, z; and the other side's.
 	var seam_points: PackedVector3Array = PackedVector3Array()
-	## Per seam probe, the other deck's frozen height there when its deck also holds the point (else NAN).
 	var seam_alt: PackedFloat32Array = PackedFloat32Array()
-	var seam_splits: int = 0
-	var refined: int = 0
-	var tj_fixed: int = 0
+	var edge_splits: int = 0
+	var centroid_splits: int = 0
+	var cut_cells: int = 0
+	var cut_points: int = 0
+	var fold_points: int = 0
+	var three_owner_cells: int = 0
+	var owner_vertices: int = 0
+	var owner_gate_skips: int = 0
+	var owner_samples: int = 0
 	var wall_refined: int = 0
+	var deck_triangles: int = 0
+
+
+## State of one deck's bake (_bake_deck): the road, the roads that can own its points, and the
+## per-edge caches that make the refinement and the ownership cuts conforming.
+class DeckCtx:
+	extends RefCounted
+	var bp: BakePath = null
+	var others: Array[BakePath] = []
+	## Per other road, its gate-deck along spans: a static owner nowhere inside them (the deck is a mover).
+	var other_skip: Array[PackedVector2Array] = []
+	var sep: float = 0.0
+	var keep_band: float = 0.0
+	var switch_margin: float = 0.0
+	var local: Array[Region] = []
+	var level_tol: float = 0.0
+	var pad_tol: float = 0.0
+	var road_id: int = 0
+	var acc: Acc = null
+	## Vertex ids (Vector3 -> int) and positions, shared by the base grid check and the edge caches.
+	var vid: Dictionary = {}
+	var vpos: PackedVector3Array = PackedVector3Array()
+	## Edge key -> Vector4(x, height, z, owner) of the split midpoint, or null when the edge is not split.
+	var split: Dictionary = {}
+	## Edge key -> Vector4(x, z, height on the lower-id end's side, height on the other side).
+	var cuts: Dictionary = {}
+	## Final-mesh check: XZ edge (Vector4) -> occurrences, and -> base edge key it lies on (-1 inside a cell).
+	var fin_count: Dictionary = {}
+	var fin_tag: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -398,25 +461,36 @@ func _initialize() -> void:
 			print("FAIL %s: no JSON (run tools/legacy_track_export.gd first)" % id)
 			failures += 1
 			continue
+		var t0: int = Time.get_ticks_msec()
 		var baked: BakeResult = bake_doc(doc, surfaces, walls)
 		if not baked.problem.is_empty():
 			print("FAIL %s bake: %s" % [id, baked.problem])
 			failures += 1
 			continue
-		print("BAKED %s: %s" % [id, JSON.stringify(baked.stats)])
+		print("BAKED %s in %.1f s: %s" % [id, float(Time.get_ticks_msec() - t0) / 1000.0, JSON.stringify(baked.stats)])
 		for note in baked.notes:
 			print("  note: %s" % note)
+		var budget: String = budget_problem(baked)
+		if budget.begins_with("FAIL"):
+			failures += 1
+		print("%s %s" % [budget, id])
+		var fin: Dictionary = baked.stats["deck_final_edges"]
+		if int(fin["unexpected"]) == 0 and int(baked.stats["deck_open_edges"]["unexpected"]) == 0:
+			print("PASS %s: deck watertight (base grid and all %d emitted deck edges)" % [id, int(fin["edges"])])
+		else:
+			print("FAIL %s: deck edges without their partner: base %d, emitted %d" % [id, int(baked.stats["deck_open_edges"]["unexpected"]), int(fin["unexpected"])])
+			failures += 1
 		for variant in ["normal", "mirrored"]:
 			var data: TrackCollisionData = baked.data if variant == "normal" else baked.data.mirrored()
 			var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(data, surfaces, walls, PROBE_MAX_DROP)
 			if checked.problem.is_empty():
 				print("PASS %s %s: checked_query built the query and the load checks passed" % [id, variant])
 				if variant == "normal":
-					var seam: String = seam_cast_problem(checked.query, baked)
-					if seam.is_empty():
-						print("PASS %s: all %d seam probes land on the holding deck" % [id, baked.seam_points.size()])
+					var seam: Dictionary = seam_cast_report(checked.query, baked)
+					if int(seam["fell"]) == 0:
+						print("PASS %s: none of the %d seam probes falls through (%d hit a surface above the deck)" % [id, baked.seam_points.size(), int(seam["above"])])
 					else:
-						print("FAIL %s: %s" % [id, seam])
+						print("FAIL %s: %d of %d seam probes fell through: %s" % [id, int(seam["fell"]), baked.seam_points.size(), seam["listed"]])
 						failures += 1
 					var step: String = step_cast_problem(checked.query, baked)
 					if step.is_empty():
@@ -429,6 +503,15 @@ func _initialize() -> void:
 				print("FAIL %s %s: %s" % [id, variant, checked.problem])
 				failures += 1
 	quit(0 if failures == 0 else 1)
+
+
+## ADR-0005 I12 on [param baked]: "PASS", "WARN" or "FAIL" followed by the ground + wall count
+## against TRI_WARN / TRI_FAIL.
+static func budget_problem(baked: BakeResult) -> String:
+	var n: int = int(baked.stats["collision_triangles"])
+	var verdict: String = "FAIL" if n > TRI_FAIL else ("WARN" if n > TRI_WARN else "PASS")
+	return "%s I12 budget: %d collision triangles (ground %d + walls %d; WARN > %d, FAIL > %d) on" % [verdict, n,
+			int(baked.stats["ground_triangles"]), n - int(baked.stats["ground_triangles"]), TRI_WARN, TRI_FAIL]
 
 
 ## Reads and parses the JSON at [param path] (res:// or absolute). Returns {} when it is missing
@@ -497,7 +580,8 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 	var removed: Dictionary = _gate_deck_spans(doc["movers"])
 	for bp in paths:
 		_bake_deck(bp, removed.get(bp.index, PackedVector2Array()), regions, paths, float(doc["level_separation"]),
-				float(doc.get("road_keep_band", 0.0)), float(doc.get("branch_switch_margin", 0.0)), level_tol, pad_tol, road_id, acc)
+				float(doc.get("road_keep_band", 0.0)), float(doc.get("branch_switch_margin", 0.0)), level_tol, pad_tol, road_id, acc, removed)
+	var n_deck: int = acc.surf.size()
 	for rp in doc["ramps"]:
 		var ri: int = int(rp["path"])
 		var bp: BakePath = _path_of(paths, ri)
@@ -505,9 +589,11 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 			result.problem = "ramp on unknown path %d" % ri
 			return result
 		_bake_ramp(bp, rp, ramp_id, acc)
+	var n_ramp: int = acc.surf.size()
 	for zi in zones.size():
 		if not bool(zones[zi]["on_road"]):
 			_bake_zone_ground(zone_regions[zi], acc)
+	var n_zone: int = acc.surf.size()
 	_bake_floor(paths, ground_y, road_id, acc)
 	for bp in paths:
 		var attr: WallAttr = _nearest_attr(walls, bp.wall_drag_mult)
@@ -517,7 +603,6 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 	for zi in zones.size():
 		if bool(zones[zi]["fence"]):
 			_bake_fence(zones[zi], zone_regions[zi], paths, sep, standard.id, acc)
-	_fix_t_junctions(acc)
 	var data: TrackCollisionData = TrackCollisionData.new()
 	data.ground_faces = acc.ground
 	data.surface_of_face = acc.surf
@@ -552,21 +637,35 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 		return result
 	for e in acc.edges_bad:
 		result.notes.append("open deck edge (watertightness): %s" % e)
+	for e in acc.final_bad:
+		result.notes.append("emitted deck edge without its partner (watertightness): %s" % e)
+	if acc.three_owner_cells > 0:
+		result.notes.append("%d deck leaves with three owners were emitted uncut" % acc.three_owner_cells)
 	if acc.fallback > 0:
 		result.notes.append("%d deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)" % acc.fallback)
 	for bp in paths:
 		if not is_equal_approx(_path_floor_drag(doc, bp.index), 1.0):
 			result.notes.append("path %s floor_drag_mult %s is a road property with no core surface; baked as its surfaces (story 026 parity gap)" % [bp.id, _path_floor_drag(doc, bp.index)])
+	var n_wall: int = 0
+	for f in wall_faces:
+		n_wall += int(f.size() / 3.0)
 	result.stats = {
-		"ground_triangles": data.ground_triangle_count(), "clipped_triangles": acc.clipped,
+		"ground_triangles": data.ground_triangle_count(), "wall_triangles_total": n_wall,
+		"collision_triangles": data.ground_triangle_count() + n_wall,
+		"ground_by_part": {"decks": n_deck, "ramps": n_ramp - n_deck, "zones": n_zone - n_ramp, "floor": acc.surf.size() - n_zone},
+		"clipped_triangles": acc.clipped,
 		"wall_shapes": wall_ids.size(), "wall_attr_ids": Array(wall_ids),
 		"wall_triangles": wall_faces.map(func(f: PackedVector3Array) -> int: return int(f.size() / 3.0)),
 		"walls_dropped_opening": acc.walls_dropped_opening, "wall_chords_clipped": acc.walls_clipped, "walls_clipped_junction": acc.walls_clipped_junction, "walls_dropped_junction": acc.walls_dropped_junction,
-		"fence_pieces_dropped": acc.fences_dropped,
-		"deck_triangles_dropped_overlap": acc.deck_dropped_overlap, "seam_splits": acc.seam_splits, "cells_refined": acc.refined, "t_junction_triangles_fixed": acc.tj_fixed, "wall_pieces_refined": acc.wall_refined,
-		"seam_probes": acc.seam_points.size(), "deck_triangles_cut_at_seam": acc.deck_cut,
+		"fence_pieces_dropped": acc.fences_dropped, "wall_pieces_refined": acc.wall_refined,
+		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "centroid_splits": acc.centroid_splits,
+		"ownership_cut_cells": acc.cut_cells, "ownership_cut_points": acc.cut_points, "fold_points": acc.fold_points, "three_owner_cells_uncut": acc.three_owner_cells,
+		"vertices_given_to_owner": acc.owner_vertices, "owner_samples_given_to_other_road": acc.owner_samples,
+		"seam_probes": acc.seam_points.size(),
 		"deck_open_edges": {"outer": acc.edges_outer, "path_end_or_gate": acc.edges_end, "frozen_step": acc.edges_step,
-				"unexpected": acc.edges_bad_count}, "movers": movers.size(),
+				"unexpected": acc.edges_bad_count},
+		"deck_final_edges": {"edges": acc.final_edges, "unexpected": acc.final_bad_count, "degenerate_under_0.1mm": acc.final_degenerate},
+		"movers": movers.size(),
 		"solid_movers": movers.filter(func(m: MoverDef) -> bool: return m.solid).size(),
 	}
 	result.step_points = acc.step_points
@@ -576,32 +675,40 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 	return result
 
 
-## Casts straight down at every seam-coverage probe of [param baked] (next to an ownership cut on the
-## kept side, or inside a cell given to another road) and returns "" when each lands within
-## SEAM_CAST_TOL of the deck the frozen game assigns the point to, or of the other deck when that
-## one legitimately holds the point too; else the count and the first few. The watertightness
-## check of the cut mesh: a seam gap shows up here.
-static func seam_cast_problem(query: CollisionQuery, baked: BakeResult) -> String:
+## Casts straight down at every seam probe of [param baked] (each two-owner leaf's chord middle,
+## and its cut points SEAM_CHECK_OFF inside the leaf). Returns {"fell": count, "above": count,
+## "listed": first few falls}: a fall-through is a miss or a hit more than SEAM_CHECK_TOL under the
+## lower side (the step check's rule); a hit more than SEAM_CHECK_TOL over the upper side is another
+## surface over the deck there (a mover at t = 0), counted in "above". Heights are the equivalence
+## run's job.
+static func seam_cast_report(query: CollisionQuery, baked: BakeResult) -> Dictionary:
 	var cursor: QueryCursor = QueryCursor.new()
 	var hit: GroundHit = GroundHit.new()
 	var bad: PackedStringArray = PackedStringArray()
 	var n_bad: int = 0
+	var n_above: int = 0
 	for k in baked.seam_points.size():
 		var p: Vector3 = baked.seam_points[k]
 		var alt: float = baked.seam_alt[k]
-		var top: float = maxf(p.y, alt) if is_finite(alt) else p.y
-		var low: float = minf(p.y, alt) if is_finite(alt) else p.y
+		var top: float = maxf(p.y, alt)
+		var low: float = minf(p.y, alt)
 		var got: bool = query.cast_ground(cursor, Vector3(p.x, top + STEP_CAST_START, p.z), Vector3.DOWN,
-				STEP_CAST_START + (top - low) + SEAM_CAST_TOL * 2.0, 0.0, hit)
-		var on_holder: bool = got and absf(hit.point.y - p.y) <= SEAM_CAST_TOL
-		var on_alt: bool = got and is_finite(alt) and absf(hit.point.y - alt) <= SEAM_CAST_TOL
-		if not (on_holder or on_alt):
+				STEP_CAST_START + (top - low) + SEAM_CHECK_TOL * 2.0, 0.0, hit)
+		if not got or hit.point.y < low - SEAM_CHECK_TOL:
 			n_bad += 1
 			if bad.size() < EDGES_LISTED:
-				bad.append("%s (holding deck %.4f, %s)" % [Vector2(p.x, p.z), p.y, "hit %.4f" % hit.point.y if got else "no hit"])
-	if n_bad == 0:
+				bad.append("%s (side heights %.4f / %.4f, %s)" % [Vector2(p.x, p.z), p.y, alt, "hit %.4f" % hit.point.y if got else "no hit"])
+		elif hit.point.y > top + SEAM_CHECK_TOL:
+			n_above += 1
+	return {"fell": n_bad, "above": n_above, "listed": ", ".join(bad)}
+
+
+## seam_cast_report() as a problem string: "" when no seam probe falls through.
+static func seam_cast_problem(query: CollisionQuery, baked: BakeResult) -> String:
+	var r: Dictionary = seam_cast_report(query, baked)
+	if int(r["fell"]) == 0:
 		return ""
-	return "%d of %d seam probes missed the holding deck: %s" % [n_bad, baked.seam_points.size(), ", ".join(bad)]
+	return "%d of %d seam probes fell through both sides: %s" % [int(r["fell"]), baked.seam_points.size(), r["listed"]]
 
 
 ## Casts straight down exactly at every frozen-step vertex of [param baked] (where two segments'
@@ -724,6 +831,11 @@ static func _path_from(pd: Dictionary) -> BakePath:
 		hi = Vector2(maxf(hi.x, bp.points[i].x), maxf(hi.y, bp.points[i].y))
 	var pad: float = widest + 1.0
 	bp.bounds = Rect2(lo - Vector2(pad, pad), hi - lo + Vector2(pad, pad) * 2.0)
+	for ci in range(0, bp.seg_count(), NEAREST_CHUNK):
+		var r: Rect2 = Rect2(bp.points[ci], Vector2.ZERO)
+		for i in range(ci, mini(ci + NEAREST_CHUNK, bp.seg_count())):
+			r = r.expand(bp.points[i]).expand(bp.points[bp.nxt(i)])
+		bp.chunks.append(r)
 	return bp
 
 
@@ -900,108 +1012,197 @@ static func _row_vertices(bp: BakePath, seg: int, xz: PackedVector2Array) -> Pac
 	return row
 
 
-## Per vertex 1 when another road owns it (_owned_by_other).
-static func _row_cov(bp: BakePath, seg: int, f: float, xz: PackedVector2Array, others: Array[BakePath], sep: float,
-		keep_band: float, switch_margin: float) -> PackedByteArray:
-	var cov: PackedByteArray = PackedByteArray()
-	cov.resize(xz.size())
-	var yc: float = bp.centre_height(seg, f)
+## Frozen support at [param p] for a vertex of road c.bp's deck in a cell of segment [param seg]
+## (centre-line height [param yc]): x = the owner (-1 = this road, else an index into c.others),
+## y = the height. The frozen hint-free levelled query (TrackModel.query): the best road by
+## _better over this road and every other road at the level, then the main road's keep rules
+## (_frozen_prefers against main). When the winner's deck holds p (and p is not on its gate-deck
+## span, a mover) it owns p; else the highest deck holding p does (TrackModel._support_off_deck
+## takes the highest deck under the kart). This road's own height comes from the cell's segment
+## (_deck_height), every other road's from its nearest centre-line point.
+static func _sample_at(c: DeckCtx, p: Vector2, seg: int, yc: float) -> Vector2:
+	var dist0: PackedFloat32Array = PackedFloat32Array([0.0])
+	var own_h: float = _deck_height(c.bp, p, seg, 0.0, dist0)
+	if c.others.is_empty():
+		return Vector2(-1.0, own_h)
+	var own: PackedFloat32Array = c.bp.nearest(p, seg, NEAREST_WINDOW)
+	if own[0] < 0.0:
+		return Vector2(-1.0, own_h)
+	# Candidates: [code, road index, dist, excess, holds, height].
+	var cands: Array = [[-1, c.bp.index, own[2], own[2] - c.bp.wall(int(own[0]), own[1], int(own[3])),
+			own[2] <= c.bp.reach(int(own[0]), own[1]), own_h]]
+	for oi in c.others.size():
+		var o: BakePath = c.others[oi]
+		if not o.bounds.has_point(p):
+			continue
+		var h: PackedFloat32Array = o.nearest(p, -1, -1, yc - c.sep, yc + c.sep)
+		if h[0] < 0.0:
+			continue
+		var holds: bool = h[2] <= o.reach(int(h[0]), h[1]) and not _in_spans(o.along_of(int(h[0]), h[1]), c.other_skip[oi])
+		cands.append([oi, o.index, h[2], h[2] - o.wall(int(h[0]), h[1], int(h[3])), holds, o.height(int(h[0]), h[1], h[2] * h[3])])
+	var best: Array = cands[0]
+	var main_c: Array = []
+	for cd in cands:
+		if int(cd[1]) == -1:
+			main_c = cd
+		if cd != best and _better(float(cd[2]), float(cd[3]), float(best[2]), float(best[3])):
+			best = cd
+	if not main_c.is_empty() and best != main_c and not _frozen_prefers(int(best[1]), float(best[2]), float(best[3]),
+			-1, float(main_c[2]), float(main_c[3]), c.keep_band, c.switch_margin):
+		best = main_c
+	if not bool(best[4]):
+		# Off the winner's deck: the highest deck holding p (this road first on a tie).
+		var top: Array = []
+		for cd in cands:
+			if bool(cd[4]) and (top.is_empty() or float(cd[5]) > float(top[5])):
+				top = cd
+		if top.is_empty():
+			return Vector2(-1.0, own_h)
+		best = top
+	if int(best[0]) >= 0:
+		c.acc.owner_samples += 1
+	return Vector2(float(best[0]), float(best[5]))
+
+
+## TrackModel._better: inside beats outside; among inside roads the nearer centre line wins; among
+## outside roads the smaller excess.
+static func _better(a_dist: float, a_ex: float, b_dist: float, b_ex: float) -> bool:
+	var a_in: bool = a_ex <= 0.0
+	var b_in: bool = b_ex <= 0.0
+	if a_in != b_in:
+		return a_in
+	if a_in:
+		return a_dist < b_dist
+	return a_ex < b_ex
+
+
+## Height at [param p] of owner [param owner] (-1 = c.bp from segment [param seg], else c.others[owner]).
+static func _owner_height(c: DeckCtx, owner: int, p: Vector2, seg: int, yc: float) -> float:
+	var dist: PackedFloat32Array = PackedFloat32Array([0.0])
+	if owner < 0:
+		return _deck_height(c.bp, p, seg, 0.0, dist)
+	var o: BakePath = c.others[owner]
+	var h: PackedFloat32Array = o.nearest(p, -1, -1, yc - c.sep, yc + c.sep)
+	if h[0] < 0.0:
+		return _deck_height(c.bp, p, seg, 0.0, dist)
+	return o.height(int(h[0]), h[1], h[2] * h[3])
+
+
+static func _in_spans(along: float, spans: PackedVector2Array) -> bool:
+	for s in spans:
+		if along >= s.x and along <= s.y:
+			return true
+	return false
+
+
+## Deck vertices and owners at [param xz] (cells of segment [param seg], centre height [param yc]).
+## Returns [PackedVector3Array, PackedInt32Array].
+static func _row_samples(c: DeckCtx, seg: int, yc: float, xz: PackedVector2Array) -> Array:
+	var row: PackedVector3Array = PackedVector3Array()
+	var own: PackedInt32Array = PackedInt32Array()
+	row.resize(xz.size())
+	own.resize(xz.size())
 	for j in xz.size():
-		cov[j] = 1 if _owned_by_other(bp, xz[j], seg, yc, others, sep, keep_band, switch_margin) else 0
-	return cov
+		var s: Vector2 = _sample_at(c, xz[j], seg, yc)
+		row[j] = Vector3(xz[j].x, s.y, xz[j].y)
+		own[j] = int(s.x)
+		if own[j] >= 0:
+			c.acc.owner_vertices += 1
+	return [row, own]
 
 
+## Bakes road [param bp]'s deck: base cells of the frozen cross-sections over its whole footprint
+## (no cell is ever dropped, so the decks together cover every point any of them covers), each
+## vertex at the frozen support height (_sample_at), refined and cut conformingly (_deck_tri).
+## Where decks overlap they describe the same frozen surface, and a ray hits it on either.
 static func _bake_deck(bp: BakePath, skip: PackedVector2Array, regions: Array[Region], paths: Array[BakePath],
-		sep: float, keep_band: float, switch_margin: float, level_tol: float, pad_tol: float, road_id: int, acc: Acc) -> void:
+		sep: float, keep_band: float, switch_margin: float, level_tol: float, pad_tol: float, road_id: int, acc: Acc,
+		spans: Dictionary) -> void:
+	var c: DeckCtx = DeckCtx.new()
+	c.bp = bp
+	c.sep = sep
+	c.keep_band = keep_band
+	c.switch_margin = switch_margin
+	c.level_tol = level_tol
+	c.pad_tol = pad_tol
+	c.road_id = road_id
+	c.acc = acc
 	var max_reach: float = 0.0
 	for i in bp.points.size():
 		max_reach = maxf(max_reach, bp.half[i] + bp.curb)
 	var m_lat: int = maxi(1, ceili(2.0 * max_reach / LAT_STEP))
-	var local: Array[Region] = []
 	for r in regions:
 		if r.bounds.intersects(bp.bounds):
-			local.append(r)
-	var others: Array[BakePath] = []
+			c.local.append(r)
 	for other in paths:
 		if other != bp and other.bounds.intersects(bp.bounds):
-			others.append(other)
+			c.others.append(other)
+			c.other_skip.append(spans.get(other.index, PackedVector2Array()))
 	# Boundary rows, shared by the two segments either side of a sample: vertex index ->
-	# [xz, vertices, cov, uses]. Steps: "vi:j" for a boundary vertex where the frozen surface steps.
+	# [xz, vertices, owners, uses]. Steps: "vi:j" for a boundary vertex where the frozen surface steps.
 	var boundary: Dictionary = {}
 	var steps: Dictionary = {}
-	# Watertightness bookkeeping over the base cell grid (every cell, before ownership and clipping).
-	var vid: Dictionary = {}
-	var vpos: PackedVector3Array = PackedVector3Array()
+	# Watertightness bookkeeping over the base cell grid (every cell, before refinement and clipping).
 	var edge_count: Dictionary = {}
 	var edge_meta: Dictionary = {}  # edge key -> Vector3i(code, vi, j): code 0 interior, 1 outer, 2 boundary row
 	for seg in bp.seg_count():
 		var mid_along: float = (bp.cumulative[seg] + bp.cumulative[seg + 1]) * 0.5
-		var skipped: bool = false
-		for span in skip:
-			if mid_along >= span.x and mid_along <= span.y:
-				skipped = true
-		if skipped:
+		if _in_spans(mid_along, skip):
 			continue
 		var k_n: int = maxi(1, ceili((bp.cumulative[seg + 1] - bp.cumulative[seg]) / ALONG_STEP))
-		var b0: Array = _boundary_row(bp, seg, 0.0, seg, m_lat, others, sep, keep_band, switch_margin, boundary, steps, acc.step_points)
+		var b0: Array = _boundary_row(c, seg, 0.0, seg, m_lat, boundary, steps)
 		var prev: PackedVector3Array = b0[0]
-		var prev_cov: PackedByteArray = b0[1]
+		var prev_o: PackedInt32Array = b0[1]
 		var prev_vi: int = seg
 		for a in k_n:
 			var f1: float = float(a + 1) / float(k_n)
 			var row: PackedVector3Array
-			var row_cov: PackedByteArray
+			var row_o: PackedInt32Array
 			var row_vi: int = -1
 			if a + 1 == k_n:
-				var b1: Array = _boundary_row(bp, seg, 1.0, bp.nxt(seg), m_lat, others, sep, keep_band, switch_margin, boundary, steps, acc.step_points)
+				var b1: Array = _boundary_row(c, seg, 1.0, bp.nxt(seg), m_lat, boundary, steps)
 				row = b1[0]
-				row_cov = b1[1]
+				row_o = b1[1]
 				row_vi = bp.nxt(seg)
 			else:
-				var xz: PackedVector2Array = _row_xz(bp, seg, f1, m_lat)
-				row = _row_vertices(bp, seg, xz)
-				row_cov = _row_cov(bp, seg, f1, xz, others, sep, keep_band, switch_margin)
+				var rs: Array = _row_samples(c, seg, bp.centre_height(seg, f1), _row_xz(bp, seg, f1, m_lat))
+				row = rs[0]
+				row_o = rs[1]
 			var yc: float = bp.centre_height(seg, (float(a) + 0.5) / float(k_n))
 			for j in m_lat:
-				var tris: Array = [[prev[j], row[j], prev[j + 1], prev_cov[j], row_cov[j], prev_cov[j + 1]],
-						[prev[j + 1], row[j], row[j + 1], prev_cov[j + 1], row_cov[j], row_cov[j + 1]]]
-				_count_edge(vid, vpos, edge_count, edge_meta, prev[j], row[j], Vector3i(1 if j == 0 else 0, -1, -1))
-				_count_edge(vid, vpos, edge_count, edge_meta, row[j], prev[j + 1], Vector3i(0, -1, -1))
-				_count_edge(vid, vpos, edge_count, edge_meta, prev[j + 1], prev[j], Vector3i(2 if prev_vi >= 0 else 0, prev_vi, j))
-				_count_edge(vid, vpos, edge_count, edge_meta, prev[j + 1], row[j], Vector3i(0, -1, -1))
-				_count_edge(vid, vpos, edge_count, edge_meta, row[j], row[j + 1], Vector3i(2 if row_vi >= 0 else 0, row_vi, j))
-				_count_edge(vid, vpos, edge_count, edge_meta, row[j + 1], prev[j + 1], Vector3i(1 if j + 1 == m_lat else 0, -1, -1))
-				for tr in tris:
-					var n_own: int = int(tr[3]) + int(tr[4]) + int(tr[5])
-					if n_own == 0:
-						var rv: Array[Vector3] = [tr[0], tr[1], tr[2]]
-						_refine_tri(bp, seg, rv, 0, local, level_tol, pad_tol, road_id, acc)
-					else:
-						var sv: Array[Vector3] = [tr[0], tr[1], tr[2]]
-						var sf: Array[int] = [int(tr[3]), int(tr[4]), int(tr[5])]
-						_seam_tri(bp, seg, yc, sv, sf, 0, others, sep, keep_band, switch_margin, local, level_tol, pad_tol, road_id, acc)
+				var k1: int = _count_edge(c, edge_count, edge_meta, prev[j], row[j], Vector3i(1 if j == 0 else 0, -1, -1))
+				var k2: int = _count_edge(c, edge_count, edge_meta, row[j], prev[j + 1], Vector3i(0, -1, -1))
+				var k3: int = _count_edge(c, edge_count, edge_meta, prev[j + 1], prev[j], Vector3i(2 if prev_vi >= 0 else 0, prev_vi, j))
+				var k4: int = _count_edge(c, edge_count, edge_meta, prev[j + 1], row[j], Vector3i(0, -1, -1))
+				var k5: int = _count_edge(c, edge_count, edge_meta, row[j], row[j + 1], Vector3i(2 if row_vi >= 0 else 0, row_vi, j))
+				var k6: int = _count_edge(c, edge_count, edge_meta, row[j + 1], prev[j + 1], Vector3i(1 if j + 1 == m_lat else 0, -1, -1))
+				var t1: Array[Vector3] = [prev[j], row[j], prev[j + 1]]
+				_deck_tri(c, seg, yc, t1, PackedInt32Array([prev_o[j], row_o[j], prev_o[j + 1]]), PackedInt64Array([k1, k2, k3]), 0)
+				var t2: Array[Vector3] = [prev[j + 1], row[j], row[j + 1]]
+				_deck_tri(c, seg, yc, t2, PackedInt32Array([prev_o[j + 1], row_o[j], row_o[j + 1]]), PackedInt64Array([k4, k5, k6]), 0)
 			prev = row
-			prev_cov = row_cov
+			prev_o = row_o
 			prev_vi = row_vi
-	_check_edges(bp, edge_count, edge_meta, vpos, boundary, steps, acc)
+	_check_edges(bp, edge_count, edge_meta, c.vpos, boundary, steps, acc)
+	_check_final(c, edge_count)
 
 
 ## The boundary row at sample [param vi] seen from segment [param seg] (f = 0 or 1): positions,
-## ownership and the vertices are computed once and shared; a vertex whose height from this segment
-## differs from the stored one by more than STEP_EPS is a frozen step and keeps this segment's height.
-## Returns [vertices, cov].
-static func _boundary_row(bp: BakePath, seg: int, f: float, vi: int, m_lat: int, others: Array[BakePath], sep: float,
-		keep_band: float, switch_margin: float, boundary: Dictionary, steps: Dictionary,
-		step_points: PackedVector3Array) -> Array:
+## owners and the vertices are computed once and shared; a vertex this road keeps whose height from
+## this segment differs from the stored one by more than STEP_EPS is a frozen step and keeps this
+## segment's height. Returns [vertices, owners].
+static func _boundary_row(c: DeckCtx, seg: int, f: float, vi: int, m_lat: int, boundary: Dictionary,
+		steps: Dictionary) -> Array:
+	var bp: BakePath = c.bp
 	if not boundary.has(vi):
 		var xz: PackedVector2Array = _row_xz(bp, seg, f, m_lat)
-		var v: PackedVector3Array = _row_vertices(bp, seg, xz)
-		var cov: PackedByteArray = _row_cov(bp, seg, f, xz, others, sep, keep_band, switch_margin)
-		boundary[vi] = [xz, v, cov, 1]
-		return [v, cov]
+		var rs: Array = _row_samples(c, seg, bp.centre_height(seg, f), xz)
+		boundary[vi] = [xz, rs[0], rs[1], 1]
+		return [rs[0], rs[1]]
 	var e: Array = boundary[vi]
 	e[3] = int(e[3]) + 1
 	var stored: PackedVector3Array = e[1]
+	var owners: PackedInt32Array = e[2]
 	var own: PackedVector3Array = _row_vertices(bp, seg, e[0])
 	var merged: PackedVector3Array = PackedVector3Array()
 	merged.resize(own.size())
@@ -1010,27 +1211,33 @@ static func _boundary_row(bp: BakePath, seg: int, f: float, vi: int, m_lat: int,
 	var t2: Vector2 = (bp.points[bp.nxt(seg)] - bp.points[seg]).normalized()
 	var into: Vector2 = -t2 if f <= 0.0 else t2
 	for j in own.size():
-		if absf(own[j].y - stored[j].y) <= STEP_EPS:
+		if owners[j] >= 0 or absf(own[j].y - stored[j].y) <= STEP_EPS:
+			# Another road's height does not depend on this road's segment: shared.
 			merged[j] = stored[j]
 		else:
 			merged[j] = Vector3(own[j].x + into.x * STEP_OVERLAP, own[j].y, own[j].z + into.y * STEP_OVERLAP)
 			steps["%d:%d" % [vi, j]] = true
-			if j > 0 and j < own.size() - 1 and (e[2] as PackedByteArray)[j] == 0:
-				# Interior step vertices this deck keeps: an edge vertex sits on the deck's outer
-				# boundary, and a vertex another road owns is that road's deck to hold.
-				step_points.append(Vector3(stored[j].x, minf(own[j].y, stored[j].y), stored[j].z))
-				step_points.append(Vector3(stored[j].x, maxf(own[j].y, stored[j].y), stored[j].z))
-	return [merged, e[2]]
+			if j > 0 and j < own.size() - 1:
+				# Interior step vertices (an edge vertex sits on the deck's outer boundary).
+				c.acc.step_points.append(Vector3(stored[j].x, minf(own[j].y, stored[j].y), stored[j].z))
+				c.acc.step_points.append(Vector3(stored[j].x, maxf(own[j].y, stored[j].y), stored[j].z))
+	return [merged, owners]
 
 
-static func _count_edge(vid: Dictionary, vpos: PackedVector3Array, edge_count: Dictionary, edge_meta: Dictionary,
-		a: Vector3, b: Vector3, meta: Vector3i) -> void:
-	var ia: int = _vertex_id(vid, vpos, a)
-	var ib: int = _vertex_id(vid, vpos, b)
-	var key: int = mini(ia, ib) * 1048576 + maxi(ia, ib)
+## Counts base edge (a, b) and returns its key (vertex ids in c.vid).
+static func _count_edge(c: DeckCtx, edge_count: Dictionary, edge_meta: Dictionary, a: Vector3, b: Vector3,
+		meta: Vector3i) -> int:
+	var key: int = _edge_key(c, a, b)
 	edge_count[key] = int(edge_count.get(key, 0)) + 1
 	if not edge_meta.has(key) or meta.x != 0:
 		edge_meta[key] = meta
+	return key
+
+
+static func _edge_key(c: DeckCtx, a: Vector3, b: Vector3) -> int:
+	var ia: int = _vertex_id(c.vid, c.vpos, a)
+	var ib: int = _vertex_id(c.vid, c.vpos, b)
+	return mini(ia, ib) * EDGE_KEY_STRIDE + maxi(ia, ib)
 
 
 static func _vertex_id(vid: Dictionary, vpos: PackedVector3Array, v: Vector3) -> int:
@@ -1069,323 +1276,252 @@ static func _check_edges(bp: BakePath, edge_count: Dictionary, edge_meta: Dictio
 		acc.edges_bad_count += 1
 		if acc.edges_bad.size() < EDGES_LISTED:
 			@warning_ignore("integer_division")
-			var ia: int = int(key) / 1048576
-			var ib: int = int(key) % 1048576
+			var ia: int = int(key) / EDGE_KEY_STRIDE
+			var ib: int = int(key) % EDGE_KEY_STRIDE
 			acc.edges_bad.append("path %s edge %s - %s %s" % [bp.id, vpos[ia], vpos[ib], why])
 
 
-## True when the frozen hint-free query gives [param p] (on road [param bp], centre-line height
-## [param yc]) to another road whose deck holds it (_frozen_prefers).
-static func _owned_by_other(bp: BakePath, p: Vector2, seg: int, yc: float, others: Array[BakePath], sep: float,
-		keep_band: float, switch_margin: float) -> bool:
-	return not _owner_of(bp, p, seg, yc, others, sep, keep_band, switch_margin, -1, -1).is_empty()
-
-
-## The road that owns [param p] instead of [param bp]: [index into others, its nearest segment], or
-## [] when bp keeps it. With [param only] >= 0, only others[only] is tested, searched within
-## 2 x NEAREST_WINDOW segments of [param hint] (the seam cut's bisection).
-static func _owner_of(bp: BakePath, p: Vector2, seg: int, yc: float, others: Array[BakePath], sep: float,
-		keep_band: float, switch_margin: float, only: int, hint: int) -> PackedInt32Array:
-	if others.is_empty():
-		return PackedInt32Array()
-	var own: PackedFloat32Array = bp.nearest(p, seg, NEAREST_WINDOW)
-	if own[0] < 0.0:
-		return PackedInt32Array()
-	var own_ex: float = own[2] - bp.wall(int(own[0]), own[1], int(own[3]))
-	for oi in others.size():
-		if only >= 0 and oi != only:
+## Watertightness of the emitted deck (after refinement and ownership cuts, before the surface
+## clip): in XZ, an edge inside a base cell must occur exactly twice, and an edge on a base edge as
+## often as that base edge does (2 inside the grid, 1 on an outer, end or step edge). A T-junction
+## or a cut that does not match across an edge breaks the count.
+static func _check_final(c: DeckCtx, edge_count: Dictionary) -> void:
+	for key in c.fin_count:
+		c.acc.final_edges += 1
+		var tag: int = c.fin_tag[key]
+		var want: int = 1 if tag == FOLD_TAG else (2 if tag < 0 else int(edge_count.get(tag, 2)))
+		var n: int = c.fin_count[key]
+		if n == want:
 			continue
-		var other: BakePath = others[oi]
-		if not other.bounds.has_point(p):
+		var k4d: Vector4 = key
+		if Vector2(k4d.x, k4d.y).distance_to(Vector2(k4d.z, k4d.w)) < CLIP_SNAP:
+			# Shorter than the clip snap: two cut points next to one leaf corner (reported, not a gap
+			# a ray can find).
+			c.acc.final_degenerate += 1
+			if c.acc.final_bad.size() < EDGES_LISTED:
+				c.acc.final_bad.append("path %s DEGENERATE edge (%.6f, %.6f) - (%.6f, %.6f) seen %d, want %d" % [c.bp.id, k4d.x, k4d.y, k4d.z, k4d.w, n, want])
 			continue
-		var h: PackedFloat32Array = other.nearest(p, hint, 2 * NEAREST_WINDOW, yc - sep, yc + sep) if only >= 0 \
-				else other.nearest(p, -1, -1, yc - sep, yc + sep)
-		if h[0] < 0.0 or h[2] > other.reach(int(h[0]), h[1]):
-			continue
-		var other_ex: float = h[2] - other.wall(int(h[0]), h[1], int(h[3]))
-		if _frozen_prefers(other.index, h[2], other_ex, bp.index, own[2], own_ex, keep_band, switch_margin):
-			return PackedInt32Array([oi, int(h[0])])
-	return PackedInt32Array()
+		c.acc.final_bad_count += 1
+		if c.acc.final_bad.size() < EDGES_LISTED:
+			var k4: Vector4 = key
+			c.acc.final_bad.append("path %s edge (%.4f, %.4f) - (%.4f, %.4f) seen %d, want %d" % [c.bp.id, k4.x, k4.y, k4.z, k4.w, n, want])
 
 
-## T-junction repair over every ground triangle with edges up to TJ_MAX_EDGE: inserts the vertices
-## that lie on its edges (TJ_EPS in XZ, TJ_HEIGHT_TOL in height) and re-triangulates it as a fan
-## around its centroid, keeping its surface id and facing.
-static func _fix_t_junctions(acc: Acc) -> void:
-	var g: PackedVector3Array = acc.ground
-	var seen: Dictionary = {}
-	var grid: Dictionary = {}
-	for v in g:
-		if seen.has(v):
-			continue
-		seen[v] = true
-		var key: Vector2i = Vector2i(floori(v.x / TJ_CELL), floori(v.z / TJ_CELL))
-		if not grid.has(key):
-			grid[key] = PackedVector3Array()
-		var list: PackedVector3Array = grid[key]
-		list.append(v)
-		grid[key] = list
-	var out_g: PackedVector3Array = PackedVector3Array()
-	var out_s: PackedInt32Array = PackedInt32Array()
-	for t in acc.surf.size():
-		var tri: Array[Vector3] = [g[t * 3], g[t * 3 + 1], g[t * 3 + 2]]
-		var poly: Array[Vector3] = []
-		var inserted: bool = false
-		for e in 3:
-			var a: Vector3 = tri[e]
-			var b: Vector3 = tri[(e + 1) % 3]
-			poly.append(a)
-			var a2: Vector2 = Vector2(a.x, a.z)
-			var b2: Vector2 = Vector2(b.x, b.z)
-			var len2: float = a2.distance_to(b2)
-			if len2 > TJ_MAX_EDGE or len2 < TJ_EPS:
-				continue
-			var found: Array = []  # [s, vertex]
-			var lo: Vector2i = Vector2i(floori(minf(a.x, b.x) / TJ_CELL), floori(minf(a.z, b.z) / TJ_CELL))
-			var hi: Vector2i = Vector2i(floori(maxf(a.x, b.x) / TJ_CELL), floori(maxf(a.z, b.z) / TJ_CELL))
-			for cx in range(lo.x, hi.x + 1):
-				for cz in range(lo.y, hi.y + 1):
-					var key2: Vector2i = Vector2i(cx, cz)
-					if not grid.has(key2):
-						continue
-					for v in grid[key2]:
-						if v == a or v == b:
-							continue
-						var v2: Vector2 = Vector2(v.x, v.z)
-						var sp: float = (v2 - a2).dot(b2 - a2) / (len2 * len2)
-						if sp <= TJ_EPS / len2 or sp >= 1.0 - TJ_EPS / len2:
-							continue
-						if v2.distance_to(a2.lerp(b2, sp)) > TJ_EPS:
-							continue
-						if absf(v.y - lerpf(a.y, b.y, sp)) > TJ_HEIGHT_TOL:
-							continue
-						found.append([sp, v])
-			if not found.is_empty():
-				found.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
-				for f in found:
-					poly.append(f[1])
-				inserted = true
-		if not inserted:
-			out_g.append_array(PackedVector3Array(tri))
-			out_s.append(acc.surf[t])
-			continue
-		acc.tj_fixed += 1
-		var c: Vector3 = (tri[0] + tri[1] + tri[2]) / 3.0
-		var front: Vector3 = (tri[2] - tri[0]).cross(tri[1] - tri[0])
-		for i in poly.size():
-			var p0: Vector3 = poly[i]
-			var p1: Vector3 = poly[(i + 1) % poly.size()]
-			if (p0 - c).cross(p1 - c).length_squared() < AREA_EPS * AREA_EPS * AREA_EPS:
-				continue
-			_facing_tri(out_g, c, p0, p1, front)
-			out_s.append(acc.surf[t])
-	acc.ground = out_g
-	acc.surf = out_s
-
-
-## Emits deck triangle [param v] of segment [param seg], split in four while the frozen height at an
-## edge midpoint or the centroid is more than REFINE_TOL off its plane (REFINE_DEPTH levels).
-## Mid heights come from the same segment, so the frozen surface is sampled exactly.
-static func _refine_tri(bp: BakePath, seg: int, v: Array[Vector3], depth: int, local: Array[Region],
-		level_tol: float, pad_tol: float, road_id: int, acc: Acc) -> void:
-	if depth < REFINE_DEPTH:
-		var dist: PackedFloat32Array = PackedFloat32Array([0.0])
-		var mids: Array[Vector3] = []
-		var worst: float = 0.0
-		for i in 3:
-			var a: Vector3 = v[i]
-			var b: Vector3 = v[(i + 1) % 3]
-			var m2: Vector2 = Vector2((a.x + b.x) * 0.5, (a.z + b.z) * 0.5)
-			var hm: float = _deck_height(bp, m2, seg, 0.0, dist)
-			mids.append(Vector3(m2.x, hm, m2.y))
-			worst = maxf(worst, absf(hm - (a.y + b.y) * 0.5))
-		var c2: Vector2 = Vector2((v[0].x + v[1].x + v[2].x) / 3.0, (v[0].z + v[1].z + v[2].z) / 3.0)
-		worst = maxf(worst, absf(_deck_height(bp, c2, seg, 0.0, dist) - (v[0].y + v[1].y + v[2].y) / 3.0))
-		if worst > REFINE_TOL:
-			acc.refined += 1
-			var kids: Array = [[v[0], mids[0], mids[2]], [mids[0], v[1], mids[1]], [mids[2], mids[1], v[2]], [mids[0], mids[1], mids[2]]]
-			for k in kids:
-				var kv: Array[Vector3] = [k[0], k[1], k[2]]
-				_refine_tri(bp, seg, kv, depth + 1, local, level_tol, pad_tol, road_id, acc)
-			return
-	_ground_tri(v[0], v[1], v[2], local, level_tol, pad_tol, road_id, acc)
-
-
-## A deck triangle at least one corner of which another road owns. Ownership is not convex inside a
-## cell (it is bounded by the other deck's edge and the frozen keep band, two lines that can cross
-## at a shallow angle), so a cell whose three corners are all owned can still hold a sliver this
-## road keeps. While the edge midpoints or the centroid disagree with the corners, the triangle is
-## split in four (SEAM_DEPTH levels, mid heights from this segment); a leaf is then kept, cut on the
-## ownership line (_cut_tri) or dropped. Every leaf records seam-coverage probes (step_cast check).
-static func _seam_tri(bp: BakePath, seg: int, yc: float, v: Array[Vector3], flags: Array[int], depth: int,
-		others: Array[BakePath], sep: float, keep_band: float, switch_margin: float, local: Array[Region],
-		level_tol: float, pad_tol: float, road_id: int, acc: Acc, oi: int = -1, oseg: int = -1) -> void:
-	var dist: PackedFloat32Array = PackedFloat32Array([0.0])
-	if oi < 0:
-		# The owning road and its segment near this cell, found once (whole search), then searched in a
-		# window by every probe of the cell's subdivision.
-		for i in 3:
-			if flags[i] == 1:
-				var found: PackedInt32Array = _owner_of(bp, Vector2(v[i].x, v[i].z), seg, yc, others, sep, keep_band, switch_margin, -1, -1)
-				if not found.is_empty():
-					oi = found[0]
-					oseg = found[1]
-					break
-	if depth < SEAM_DEPTH:
-		var mids: Array[Vector3] = []
-		var mflags: Array[int] = []
-		var uniform: bool = flags[0] == flags[1] and flags[1] == flags[2]
-		for i in 3:
-			var m2: Vector2 = (Vector2(v[i].x, v[i].z) + Vector2(v[(i + 1) % 3].x, v[(i + 1) % 3].z)) * 0.5
-			mids.append(Vector3(m2.x, _deck_height(bp, m2, seg, 0.0, dist), m2.y))
-			var mf: int = 1 if _owned_at(bp, m2, seg, yc, others, sep, keep_band, switch_margin, oi, oseg) else 0
-			mflags.append(mf)
-			if mf != flags[0]:
-				uniform = false
-		var c2: Vector2 = (Vector2(v[0].x, v[0].z) + Vector2(v[1].x, v[1].z) + Vector2(v[2].x, v[2].z)) / 3.0
-		if (1 if _owned_at(bp, c2, seg, yc, others, sep, keep_band, switch_margin, oi, oseg) else 0) != flags[0]:
-			uniform = false
-		if uniform and oi >= 0:
-			# Samples can step over a thin wedge of the other ownership. Every quantity the ownership
-			# rule compares is a distance or a difference of two, so it changes by at most 2 m per m:
-			# when the smallest of them at the centroid is under twice the cell's radius, an
-			# ownership boundary may cross the cell, and it is split.
-			var radius: float = 0.0
-			for i in 3:
-				radius = maxf(radius, c2.distance_to(Vector2(v[i].x, v[i].z)))
-			if _seam_margin(bp, c2, seg, yc, others[oi], oseg, sep, keep_band, switch_margin) < 2.0 * radius:
-				uniform = false
-		if not uniform:
-			acc.seam_splits += 1
-			var kids: Array = [[v[0], mids[0], mids[2], flags[0], mflags[0], mflags[2]],
-					[mids[0], v[1], mids[1], mflags[0], flags[1], mflags[1]],
-					[mids[2], mids[1], v[2], mflags[2], mflags[1], flags[2]],
-					[mids[0], mids[1], mids[2], mflags[0], mflags[1], mflags[2]]]
-			for k in kids:
-				var kv: Array[Vector3] = [k[0], k[1], k[2]]
-				var kf: Array[int] = [int(k[3]), int(k[4]), int(k[5])]
-				if kf[0] + kf[1] + kf[2] == 0 and depth + 1 >= SEAM_DEPTH:
-					_ground_tri(kv[0], kv[1], kv[2], local, level_tol, pad_tol, road_id, acc)
-				else:
-					_seam_tri(bp, seg, yc, kv, kf, depth + 1, others, sep, keep_band, switch_margin, local, level_tol, pad_tol, road_id, acc, oi, oseg)
-			return
-	var n_own: int = flags[0] + flags[1] + flags[2]
-	if n_own == 0:
-		_ground_tri(v[0], v[1], v[2], local, level_tol, pad_tol, road_id, acc)
-	elif n_own == 3:
-		acc.deck_dropped_overlap += 1
-		# The owning road must cover this cell: probe its centroid at that road's frozen height.
-		var c3: Vector2 = (Vector2(v[0].x, v[0].z) + Vector2(v[1].x, v[1].z) + Vector2(v[2].x, v[2].z)) / 3.0
-		if oi >= 0:
-			_seam_probe(bp, seg, yc, c3, others[oi], oseg, sep, keep_band, switch_margin, acc)
-	else:
-		_cut_tri(bp, seg, yc, v, flags, others, sep, keep_band, switch_margin, local, level_tol, pad_tol, road_id, acc)
-
-
-## The smallest absolute value at [param p] of the quantities the ownership rule between road
-## [param bp] and road [param o] compares (_frozen_prefers and the deck test of _owner_of): the other
-## deck's edge, both excesses, the main road's keep band, the nearer-centre-line and switch-margin
-## differences. Ownership cannot change within this distance / 2 of p.
-static func _seam_margin(bp: BakePath, p: Vector2, seg: int, yc: float, o: BakePath, oseg: int, sep: float,
-		keep_band: float, switch_margin: float) -> float:
-	var own: PackedFloat32Array = bp.nearest(p, seg, NEAREST_WINDOW)
-	var oh: PackedFloat32Array = o.nearest(p, oseg, 2 * NEAREST_WINDOW, yc - sep, yc + sep)
-	if own[0] < 0.0 or oh[0] < 0.0:
-		return 0.0
-	var a_d: float = own[2]
-	var b_d: float = oh[2]
-	var a_ex: float = a_d - bp.wall(int(own[0]), own[1], int(own[3]))
-	var b_ex: float = b_d - o.wall(int(oh[0]), oh[1], int(oh[3]))
-	var m: float = absf(b_d - o.reach(int(oh[0]), oh[1]))
-	m = minf(m, absf(a_ex))
-	m = minf(m, absf(b_ex))
-	m = minf(m, absf(a_d - b_d))
-	m = minf(m, absf(a_ex - b_ex))
-	var main_ex: float = a_ex if bp.index == -1 else b_ex
-	var main_d: float = a_d if bp.index == -1 else b_d
-	var br_ex: float = b_ex if bp.index == -1 else a_ex
-	var br_d: float = b_d if bp.index == -1 else a_d
-	m = minf(m, absf(main_ex + keep_band))
-	m = minf(m, absf(br_d + switch_margin - main_d))
-	m = minf(m, absf(main_ex - br_ex - switch_margin))
-	return m
-
-
-## Ownership of [param p] by others[oi] (windowed at [param oseg]) when the cell's owner is known,
-## else by any other road (whole search).
-static func _owned_at(bp: BakePath, p: Vector2, seg: int, yc: float, others: Array[BakePath], sep: float,
-		keep_band: float, switch_margin: float, oi: int, oseg: int) -> bool:
-	if oi < 0:
-		return _owned_by_other(bp, p, seg, yc, others, sep, keep_band, switch_margin)
-	return not _owner_of(bp, p, seg, yc, others, sep, keep_band, switch_margin, oi, oseg).is_empty()
-
-
-## Records a seam-coverage probe at [param p] between road [param bp] (segment [param seg]) and
-## road [param o] (near [param oseg]). The holding deck is the one the frozen hint-free query gives
-## the point to at exactly this xz (_frozen_prefers, the same rule the cut uses), when that road's
-## deck holds it; a point the frozen game puts off every deck is not probed. The other road's height
-## is kept as a legitimate alternative when its deck holds the point too.
-static func _seam_probe(bp: BakePath, seg: int, yc: float, p: Vector2, o: BakePath, oseg: int, sep: float,
-		keep_band: float, switch_margin: float, acc: Acc) -> void:
-	var own: PackedFloat32Array = bp.nearest(p, seg, NEAREST_WINDOW)
-	var oh: PackedFloat32Array = o.nearest(p, oseg, 2 * NEAREST_WINDOW, yc - sep, yc + sep)
-	if own[0] < 0.0 or oh[0] < 0.0:
+## Deck triangle [param v] of segment [param seg] with vertex owners [param o] and, per edge
+## (v0v1, v1v2, v2v0), the base edge it lies on ([param tags], -1 inside a base cell). Conforming
+## refinement: each edge's split decision and midpoint come from c.split (decided once, by whichever
+## cell meets the edge first), so neighbours always share their edge vertices. With no edge split,
+## a centroid vertex is added while the centroid is off the plane; a leaf goes to _deck_leaf.
+static func _deck_tri(c: DeckCtx, seg: int, yc: float, v: Array[Vector3], o: PackedInt32Array, tags: PackedInt64Array,
+		depth: int) -> void:
+	var mids: Array = [null, null, null]
+	var n_split: int = 0
+	for i in 3:
+		var a: Vector3 = v[i]
+		var b: Vector3 = v[(i + 1) % 3]
+		var key: int = _edge_key(c, a, b)
+		var rec: Variant = null
+		if c.split.has(key):
+			rec = c.split[key]
+		else:
+			if depth < REFINE_DEPTH:
+				var m2: Vector2 = Vector2((a.x + b.x) * 0.5, (a.z + b.z) * 0.5)
+				var s: Vector2 = _sample_at(c, m2, seg, yc)
+				var om: int = int(s.x)
+				if absf(s.y - (a.y + b.y) * 0.5) > REFINE_TOL or (om != o[i] and om != o[(i + 1) % 3]):
+					rec = Vector4(m2.x, s.y, m2.y, s.x)
+					c.acc.edge_splits += 1
+			c.split[key] = rec
+		if rec != null:
+			mids[i] = rec
+			n_split += 1
+	if n_split == 0:
+		if depth < REFINE_DEPTH:
+			var c2: Vector2 = Vector2((v[0].x + v[1].x + v[2].x) / 3.0, (v[0].z + v[1].z + v[2].z) / 3.0)
+			var s2: Vector2 = _sample_at(c, c2, seg, yc)
+			var oc: int = int(s2.x)
+			if absf(s2.y - (v[0].y + v[1].y + v[2].y) / 3.0) > REFINE_TOL or (oc != o[0] and oc != o[1] and oc != o[2]):
+				c.acc.centroid_splits += 1
+				var cv: Vector3 = Vector3(c2.x, s2.y, c2.y)
+				for i in 3:
+					var fv: Array[Vector3] = [v[i], v[(i + 1) % 3], cv]
+					_deck_tri(c, seg, yc, fv, PackedInt32Array([o[i], o[(i + 1) % 3], int(s2.x)]), PackedInt64Array([tags[i], -1, -1]), depth + 1)
+				return
+		_deck_leaf(c, seg, yc, v, o, tags)
 		return
-	var own_seg: int = int(own[0])
-	var o_seg: int = int(oh[0])
-	var own_ex: float = own[2] - bp.wall(own_seg, own[1], int(own[3]))
-	var o_ex: float = oh[2] - o.wall(o_seg, oh[1], int(oh[3]))
-	var own_deck: bool = own[2] <= bp.reach(own_seg, own[1])
-	var o_deck: bool = oh[2] <= o.reach(o_seg, oh[1])
-	var own_h: float = bp.height(own_seg, own[1], own[2] * own[3])
-	var o_h: float = o.height(o_seg, oh[1], oh[2] * oh[3])
-	var o_wins: bool = _frozen_prefers(o.index, oh[2], o_ex, bp.index, own[2], own_ex, keep_band, switch_margin)
-	if o_wins and o_deck:
-		acc.seam_points.append(Vector3(p.x, o_h, p.y))
-		acc.seam_alt.append(own_h if own_deck else NAN)
-	elif not o_wins and own_deck:
-		acc.seam_points.append(Vector3(p.x, own_h, p.y))
-		acc.seam_alt.append(o_h if o_deck else NAN)
+	var mv: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
+	var mo: PackedInt32Array = PackedInt32Array([0, 0, 0])
+	for i in 3:
+		if mids[i] != null:
+			var r: Vector4 = mids[i]
+			mv[i] = Vector3(r.x, r.y, r.z)
+			mo[i] = int(r.w)
+	var kids: Array = []  # [[3 vertices], [3 owners], [3 tags]]
+	if n_split == 3:
+		kids.append([[v[0], mv[0], mv[2]], [o[0], mo[0], mo[2]], [tags[0], -1, tags[2]]])
+		kids.append([[mv[0], v[1], mv[1]], [mo[0], o[1], mo[1]], [tags[0], tags[1], -1]])
+		kids.append([[mv[2], mv[1], v[2]], [mo[2], mo[1], o[2]], [-1, tags[1], tags[2]]])
+		kids.append([[mv[0], mv[1], mv[2]], [mo[0], mo[1], mo[2]], [-1, -1, -1]])
+	elif n_split == 1:
+		var i1: int = 0 if mids[0] != null else (1 if mids[1] != null else 2)
+		var ib: int = (i1 + 1) % 3
+		var ic: int = (i1 + 2) % 3
+		kids.append([[v[i1], mv[i1], v[ic]], [o[i1], mo[i1], o[ic]], [tags[i1], -1, tags[ic]]])
+		kids.append([[mv[i1], v[ib], v[ic]], [mo[i1], o[ib], o[ic]], [tags[i1], tags[ib], -1]])
+	else:
+		# Two split edges: the unsplit one is edge u = (v[u] -> v[u + 1]); name the corners so that
+		# edge ab (= edge ia) and edge bc (= edge ib) are split and edge ca (= edge u) is not.
+		var u: int = 0 if mids[0] == null else (1 if mids[1] == null else 2)
+		var ia: int = (u + 1) % 3
+		var ib2: int = (u + 2) % 3
+		kids.append([[mv[ia], v[ib2], mv[ib2]], [mo[ia], o[ib2], mo[ib2]], [tags[ia], tags[ib2], -1]])
+		kids.append([[v[ia], mv[ia], mv[ib2]], [o[ia], mo[ia], mo[ib2]], [tags[ia], -1, -1]])
+		kids.append([[v[ia], mv[ib2], v[u]], [o[ia], mo[ib2], o[u]], [-1, tags[ib2], tags[u]]])
+	for k in kids:
+		var kv: Array[Vector3] = [k[0][0], k[0][1], k[0][2]]
+		_deck_tri(c, seg, yc, kv, PackedInt32Array(k[1]), PackedInt64Array(k[2]), depth + 1)
 
 
-## Emits the part of deck triangle [param v] (vertex ownership flags [param own_flags], 1 = owned by
-## another road) that this road keeps: each edge whose ends disagree is cut where the frozen
-## ownership flips (bisection), so two overlapping decks meet on the frozen switch line with no gap
-## and no double deck (the frozen surface steps there).
-static func _cut_tri(bp: BakePath, seg: int, yc: float, v: Array[Vector3], own_flags: Array[int], others: Array[BakePath],
-		sep: float, keep_band: float, switch_margin: float, local: Array[Region], level_tol: float, pad_tol: float,
-		road_id: int, acc: Acc) -> void:
-	var poly: Array[Vector3] = []
-	var dist: PackedFloat32Array = PackedFloat32Array([0.0])
+## A leaf deck triangle. One owner: emitted as it is. Two owners: split on the ownership chord into
+## the two owners' polygons (each at its own owner's height). Where the heights agree at a cut point
+## the two polygons share it; where they differ (a frozen step, a fold) one side's cut point reaches
+## STEP_OVERLAP into the other side (_cut_point), so the polygons overlap by that sliver
+## instead of meeting at two vertices of one XZ, which a ray exactly there could slip between. The
+## triangle stays covered in XZ either way. Three owners (three roads in one leaf): emitted uncut
+## and counted. Records the leaf's seam probes (inside the leaf, so never on a deck's outer edge).
+static func _deck_leaf(c: DeckCtx, seg: int, yc: float, v: Array[Vector3], o: PackedInt32Array, tags: PackedInt64Array) -> void:
+	if o[0] == o[1] and o[1] == o[2]:
+		_deck_poly(c, v, tags)
+		return
+	if o[0] != o[1] and o[1] != o[2] and o[0] != o[2]:
+		c.acc.three_owner_cells += 1
+		_deck_poly(c, v, tags)
+		return
+	c.acc.cut_cells += 1
+	var cuts: Dictionary = {}  # edge index -> [point at o[i]'s height, point at o[k]'s height, fold]
+	var fold: bool = false
 	for i in 3:
 		var k: int = (i + 1) % 3
-		if own_flags[i] == 0:
-			poly.append(v[i])
-		if own_flags[i] != own_flags[k]:
-			var keep_p: Vector2 = Vector2(v[i].x, v[i].z) if own_flags[i] == 0 else Vector2(v[k].x, v[k].z)
-			var drop_p: Vector2 = Vector2(v[k].x, v[k].z) if own_flags[i] == 0 else Vector2(v[i].x, v[i].z)
-			var owner: PackedInt32Array = _owner_of(bp, drop_p, seg, yc, others, sep, keep_band, switch_margin, -1, -1)
-			if owner.is_empty():
-				# No owner found at the flagged end (float edge case): keep the whole edge, never a hole.
-				keep_p = drop_p
-			for it in CUT_ITERATIONS:
-				if owner.is_empty():
-					break
-				var mid: Vector2 = (keep_p + drop_p) * 0.5
-				if not _owner_of(bp, mid, seg, yc, others, sep, keep_band, switch_margin, owner[0], owner[1]).is_empty():
-					drop_p = mid
-				else:
-					keep_p = mid
-			var cut_p: Vector2 = keep_p.move_toward(drop_p, SEAM_OVERLAP)
-			poly.append(Vector3(cut_p.x, _deck_height(bp, cut_p, seg, 0.0, dist), cut_p.y))
-			# Seam probe just on this road's side of the cut point, at this road's frozen height.
-			var inward: Vector2 = Vector2(v[i].x, v[i].z) if own_flags[i] == 0 else Vector2(v[k].x, v[k].z)
-			if inward.distance_to(keep_p) > SEAM_PROBE_IN * 2.0 and not owner.is_empty():
-				var q2: Vector2 = keep_p.move_toward(inward, SEAM_PROBE_IN)
-				_seam_probe(bp, seg, yc, q2, others[owner[0]], owner[1], sep, keep_band, switch_margin, acc)
-	acc.deck_cut += 1
-	for i in range(1, poly.size() - 1):
-		_ground_tri(poly[0], poly[i], poly[i + 1], local, level_tol, pad_tol, road_id, acc)
+		if o[i] != o[k]:
+			cuts[i] = _cut_point(c, seg, yc, v[i], v[k], o[i], o[k])
+			fold = fold or bool(cuts[i][2])
+	# A chord between two shared cut points is shared by both polygons (tag -1, seen twice in XZ); a
+	# chord next to a fold is each polygon's own (FOLD_TAG, seen once).
+	var chord: int = FOLD_TAG if fold else -1
+	var pv: Dictionary = {}  # owner -> Array of Vector3
+	var pt: Dictionary = {}  # owner -> PackedInt64Array (tag of the edge leaving each vertex)
+	for i in 3:
+		if not pv.has(o[i]):
+			pv[o[i]] = []
+			pt[o[i]] = PackedInt64Array()
+	for i in 3:
+		var k: int = (i + 1) % 3
+		(pv[o[i]] as Array).append(v[i])
+		var ti: PackedInt64Array = pt[o[i]]
+		ti.append(tags[i])
+		if cuts.has(i):
+			# Leaving side o[i]: the chord follows the cut point. Entering side o[k]: edge i follows.
+			(pv[o[i]] as Array).append(cuts[i][0])
+			ti.append(chord)
+			(pv[o[k]] as Array).append(cuts[i][1])
+			var tk: PackedInt64Array = pt[o[k]]
+			tk.append(tags[i])
+			pt[o[k]] = tk
+		pt[o[i]] = ti
+	for key in pv:
+		var poly: Array[Vector3] = []
+		for q in pv[key]:
+			poly.append(q)
+		_deck_poly(c, poly, pt[key])
+	# Seam probes: the middle of side o[0]'s chord, and side o[0]'s cut points SEAM_CHECK_OFF in toward
+	# the leaf's centroid, each with both owners' frozen heights at the probe itself (seam_cast_report).
+	var ox: int = o[0]
+	var oy: int = o[1] if o[1] != ox else o[2]
+	var cen: Vector2 = Vector2((v[0].x + v[1].x + v[2].x) / 3.0, (v[0].z + v[1].z + v[2].z) / 3.0)
+	var xs: Array[Vector2] = []
+	for i in cuts:
+		var xp: Vector3 = cuts[i][0] if o[i] == ox else cuts[i][1]
+		xs.append(Vector2(xp.x, xp.z))
+	var probes: Array[Vector2] = []
+	if xs.size() == 2:
+		probes.append((xs[0] + xs[1]) * 0.5)
+	for x2 in xs:
+		probes.append(x2.move_toward(cen, SEAM_CHECK_OFF))
+	for sp in probes:
+		c.acc.seam_points.append(Vector3(sp.x, _owner_height(c, ox, sp, seg, yc), sp.y))
+		c.acc.seam_alt.append(_owner_height(c, oy, sp, seg, yc))
+
+
+## Cut point of edge (a, b) whose ends have owners [param oa] and [param ob]: bisection on the frozen
+## ownership, from the lower-id end, cached per edge (both cells of the edge get the same points).
+## Returns [the point on oa's side, the point on ob's side, fold]. Where the two owners' heights agree
+## within STEP_EPS both are one vertex; else (fold) the point of the side with the higher owner code
+## sits STEP_OVERLAP (at most half the way) into the other side, so that side overlaps the other.
+static func _cut_point(c: DeckCtx, seg: int, yc: float, a: Vector3, b: Vector3, oa: int, ob: int) -> Array:
+	var ia: int = _vertex_id(c.vid, c.vpos, a)
+	var ib: int = _vertex_id(c.vid, c.vpos, b)
+	var key: int = mini(ia, ib) * EDGE_KEY_STRIDE + maxi(ia, ib)
+	var lo_first: bool = ia < ib
+	if not c.cuts.has(key):
+		var p: Vector2 = Vector2(a.x, a.z) if lo_first else Vector2(b.x, b.z)
+		var q: Vector2 = Vector2(b.x, b.z) if lo_first else Vector2(a.x, a.z)
+		var op: int = oa if lo_first else ob
+		var oq: int = ob if lo_first else oa
+		var keep: Vector2 = p
+		var drop: Vector2 = q
+		for it in CUT_ITERATIONS:
+			var mid: Vector2 = (keep + drop) * 0.5
+			if int(_sample_at(c, mid, seg, yc).x) == op:
+				keep = mid
+			else:
+				drop = mid
+		var cp: Vector2 = (keep + drop) * 0.5
+		var hp: float = _owner_height(c, op, cp, seg, yc)
+		var hq: float = _owner_height(c, oq, cp, seg, yc)
+		var at_p: Vector3 = Vector3(cp.x, hp, cp.y)
+		var is_fold: bool = absf(hp - hq) > STEP_EPS
+		# One vertex when the heights agree; else each side at its own owner's height.
+		var at_q: Vector3 = Vector3(cp.x, hq, cp.y) if is_fold else at_p
+		if is_fold:
+			# The side of the higher owner code reaches over: the same side at both cuts of a leaf and
+			# in both cells of an edge, so the two chords never cross.
+			if oq > op:
+				var cq: Vector2 = cp.move_toward(p, minf(STEP_OVERLAP, cp.distance_to(p) * 0.5))
+				at_q = Vector3(cq.x, _owner_height(c, oq, cq, seg, yc), cq.y)
+			else:
+				var cpp: Vector2 = cp.move_toward(q, minf(STEP_OVERLAP, cp.distance_to(q) * 0.5))
+				at_p = Vector3(cpp.x, _owner_height(c, op, cpp, seg, yc), cpp.y)
+			c.acc.fold_points += 1
+		c.cuts[key] = [at_p, at_q, is_fold]
+		c.acc.cut_points += 1
+	var r: Array = c.cuts[key]
+	return [r[0], r[1], r[2]] if lo_first else [r[1], r[0], r[2]]
+
+
+## Emits deck polygon [param pv] (convex, 3 or 4 vertices; [param pt][k] = the tag of edge k ->
+## k + 1) as a fan: records every edge for _check_final, then clips each triangle into its regions.
+static func _deck_poly(c: DeckCtx, pv: Array[Vector3], pt: PackedInt64Array) -> void:
+	var n: int = pv.size()
+	for k in range(1, n - 1):
+		var a: Vector3 = pv[0]
+		var b: Vector3 = pv[k]
+		var d: Vector3 = pv[k + 1]
+		_fin_edge(c, a, b, pt[0] if k == 1 else -1)
+		_fin_edge(c, b, d, pt[k])
+		_fin_edge(c, d, a, pt[n - 1] if k + 1 == n - 1 else -1)
+		c.acc.deck_triangles += 1
+		_ground_tri(a, b, d, c.local, c.level_tol, c.pad_tol, c.road_id, c.acc)
+
+
+static func _fin_edge(c: DeckCtx, a: Vector3, b: Vector3, tag: int) -> void:
+	var a2: Vector2 = Vector2(a.x, a.z)
+	var b2: Vector2 = Vector2(b.x, b.z)
+	if a2 == b2:
+		return
+	var key: Vector4 = Vector4(a2.x, a2.y, b2.x, b2.y) if a2 < b2 else Vector4(b2.x, b2.y, a2.x, a2.y)
+	c.fin_count[key] = int(c.fin_count.get(key, 0)) + 1
+	if not c.fin_tag.has(key) or tag != -1:
+		c.fin_tag[key] = tag
 
 
 ## True when the frozen hint-free TrackModel.query gives a point to road [param b_index] (distance
@@ -1479,7 +1615,7 @@ static func _ground_tri(a: Vector3, b: Vector3, c: Vector3, local: Array[Region]
 		var poly2: PackedVector2Array = tr[0]
 		var idx: PackedInt32Array = tr[1]
 		for k in range(0, idx.size(), 3):
-			_emit_up(acc, _lift(poly2[idx[k]], a, b, c), _lift(poly2[idx[k + 1]], a, b, c), _lift(poly2[idx[k + 2]], a, b, c), int(tr[2]))
+			_emit_up(acc, _lift_snap(poly2[idx[k]], a, b, c), _lift_snap(poly2[idx[k + 1]], a, b, c), _lift_snap(poly2[idx[k + 2]], a, b, c), int(tr[2]))
 
 
 static func _centroid_id(centroid: Vector2, hits: Array[Region], road_id: int) -> int:
@@ -1507,6 +1643,16 @@ static func _lift(q: Vector2, a: Vector3, b: Vector3, c: Vector3) -> Vector3:
 	var wb: float = v2.cross(v1) / den
 	var wc: float = v0.cross(v2) / den
 	return Vector3(q.x, a.y + wb * (b.y - a.y) + wc * (c.y - a.y), q.y)
+
+
+
+## _lift, except that a point within CLIP_SNAP of a corner is that corner exactly (Clipper rounds
+## coordinates; a moved corner would no longer match the neighbouring triangle's vertex).
+static func _lift_snap(q: Vector2, a: Vector3, b: Vector3, c: Vector3) -> Vector3:
+	for v in [a, b, c]:
+		if q.distance_squared_to(Vector2(v.x, v.z)) <= CLIP_SNAP * CLIP_SNAP:
+			return v
+	return _lift(q, a, b, c)
 
 
 static func _emit_up(acc: Acc, a: Vector3, b: Vector3, c: Vector3, sid: int) -> void:
