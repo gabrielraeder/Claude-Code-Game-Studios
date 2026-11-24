@@ -7,13 +7,6 @@
 			"jump": 0.1253,
 			"step_offset": 0.0022,
 			"reason": "Main along 1074.83, lateral 9.10: the frozen support height steps by 0.125 m 2.2 mm from the sample (where main passes beside its own other leg). The mesh leaf there is 1.96 m and its vertices carry the frozen heights on each side, so a planar triangle straddling the step line returns the other side's height within 2.2 mm of the line. Measured 2026-11-24 round 10."
-		},
-		{
-			"id": "wall|1|22.50|-1",
-			"row": "wall: held",
-			"jump": 0.0643,
-			"step_offset": 0.001,
-			"reason": "Drawbridge branch along 22.50, side -1: the frozen barrier along the ray jumps by 0.064 m 1.0 mm along the road from the sample (a notch side of the tapering inside turn). The 0.06 m wall chord there follows the barrier on each side, so the sweep 1 mm from the step line meets the other side's chord (0.055 m off). Measured 2026-11-24 round 10."
 		}
 	]
 }

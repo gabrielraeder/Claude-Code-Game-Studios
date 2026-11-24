@@ -5,8 +5,8 @@ Spline = the frozen `TrackModel` run live. Mesh = `tools/legacy_test_bake.gd` fr
 `CollisionBootCheck.checked_query` and the public `cast_ground` / `sweep_walls` API at t = 1.2000 s (every gate down).
 
 Samples: 90001 deck + 9999 zone = 100000 height / surface samples; 11328 wall samples (every 0.25 m, both sides, every path).
-Bake: {"centroid_splits":153,"clipped_triangles":1970,"collision_triangles":84363,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93352,"unexpected":0},"deck_leaf_triangles":57348,"deck_open_edges":{"frozen_step":5236,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15948,"fence_pieces_dropped":8,"fold_points":2235,"ground_by_part":{"decks":58223,"floor":2,"ramps":402,"zones":342},"ground_triangles":58969,"movers":5,"owner_samples_given_to_other_road":39096,"ownership_cut_cells":2369,"ownership_cut_points":2409,"seam_probes":7107,"smooth_splits_past_refine_depth":1148,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":992,"wall_attr_ids":[0,1],"wall_chords_clipped":52,"wall_pieces_refined":1541,"wall_shapes":2,"wall_triangles":[24708,686],"wall_triangles_total":25394,"walls_clipped_junction":33,"walls_dropped_junction":2142,"walls_dropped_opening":993}
-Bake note: 3 deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)
+Bake: {"centroid_splits":153,"clipped_triangles":1988,"collision_triangles":86939,"deck_edge_fan_triangles":1170,"deck_edge_fans":299,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93412,"unexpected":0},"deck_leaf_triangles":57371,"deck_open_edges":{"frozen_step":5238,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15948,"fence_pieces_dropped":8,"fold_points":2255,"ground_by_part":{"decks":59351,"floor":2,"ramps":402,"zones":342},"ground_triangles":60097,"movers":5,"owner_samples_given_to_other_road":39012,"ownership_cut_cells":2385,"ownership_cut_points":2429,"seam_probes":7155,"smooth_splits_past_refine_depth":1149,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":994,"wall_attr_ids":[0,1],"wall_chords_clipped":569,"wall_pieces_at_opening_offset":993,"wall_pieces_refined":2079,"wall_shapes":2,"wall_triangles":[26156,686],"wall_triangles_total":26842,"walls_clipped_junction":47,"walls_dropped_junction":2694}
+Bake note: 7 deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)
 
 ## Tolerances (set by this story)
 
@@ -19,9 +19,11 @@ Bake note: 3 deck triangles classified by centroid (a clip made a hole or a piec
 ### Wall rows: the frozen truth of each row and why
 
 - **wall: held**: the own frozen barrier along the ray (where the frozen lateral clamp stops the kart).
-- **wall: wall opening (truth: own barrier or zone fence)** (gated): the segment or a neighbour has the side's opening bit. The frozen clamp sits at the opening's widened offset (tapered on a transition segment); where the sample's own segment is in the opening (TrackModel.query sets in_opening from its segment), zone_escape also holds an off-deck kart at the zone fence edges. Truth = the nearer of the own barrier and the first fence edge on the ray at the level; the closure exit when neither exists. The bake has no road wall on an opening segment (ADR-0002: an opening is the absence of wall) and bakes the fences as walls.
-- **wall: junction closure (truth: ray leaves every corridor)** (gated): the own barrier lies more than 0.05 m inside another road's corridor at the level. The frozen hint-free query hands the kart to that road there, so the own wall stops nothing; the kart is stopped where the ray leaves every corridor at the level (closure). Truth = that exit (union of the frozen excesses, bisected); a miss is a kart escaping the mesh.
-- **wall: no own barrier, closure (truth: ray leaves every corridor)** (gated): the own frozen excess never turns positive within wall_at + 1.0 m along the ray (the ray runs along the road); truth = the closure exit from there.
+- **Frozen stop** (the truth of the next three rows, round 11): kart_sim._constrain_to_track clamps the kart at |lateral| > wall_offset - radius on whichever road TrackModel.query gives it (in an opening the extractor's wall_offset is the widened one), and, in an opening off the deck, zone_escape holds it at the zone fence edges. The tool marches that query out along the ray (radius 0, the kart's segment hint carried along) to the first clamp, or to the first fence crossing in an opening off the deck. Traced by hand in round 11 (diag11.gd) at main 167.75 / 168.0 side -1, main 175.0 side -1 and main 25.0 side +1: the query hands the kart to the drawbridge or holds it at the opening's widened offset, as the march does.
+- Frozen stop in an opening off the deck and off every zone (zone_escape): over a hazard (the moat) the hazard takes the kart, so no wall is expected before the hazard entry (a mesh miss, or a hit at or past it, agrees); elsewhere, with a ground zone at the level, the kart is put back there (a stop). Traced in round 11 (diag11b.gd) at drawbridge 22.0 / 50.0 side +1 and main 230.0 side -1: the drawbridge leaves main through the side -1 opening over the moat.
+- **wall: wall opening (truth: frozen stop)** (gated): the segment or a neighbour has the side's opening bit. The bake keeps the road wall at the opening's widened offset (the frozen clamp) and bakes the zone fences.
+- **wall: junction (truth: frozen stop)** (gated): the own barrier lies more than 0.05 m inside another road's corridor at the level, so the frozen query can hand the kart to that road; the bake drops the own wall there.
+- **wall: no own barrier (truth: frozen stop)** (gated): the own frozen excess never turns positive within wall_at + 1.0 m along the ray (the ray runs along the road).
 - **wall: kart-radius sweep (diagnostic)** (diagnostic): held-row samples swept with the kart radius; contact point against the own frozen barrier. Shows the side-contact effect, not gated.
 - **wall: mesh vs wall_at at the sample (diagnostic)** (diagnostic): the held-row mesh hit against wall_at at the sample (the nominal offset), which differs from the barrier along the ray on turn insides and tapers; not gated.
 
@@ -29,24 +31,24 @@ Bake note: 3 deck triangles classified by centroid (a clip made a hole or a piec
 
 | Row | Gated | Samples | Out of tolerance | Misses | Max | p99 | p99.9 | Mean |
 |---|---|---|---|---|---|---|---|---|
-| height: held | yes | 98648 | 1 | 0 | 0.1256 | 0.0043 | 0.0063 | 0.00043 |
+| height: held | yes | 98648 | 1 | 0 | 0.1256 | 0.0043 | 0.0064 | 0.00043 |
 | height: ramp-edge band | no | 71 | 0 | 0 | 0.0056 | 0.0056 | 0.0056 | 0.00249 |
 | height: deck-edge band (open edge) | no | 906 | 15 | 0 | 0.1330 | 0.0645 | 0.1330 | 0.00527 |
 | height: drawbridge deck (mover) | no | 375 | 0 | 0 | 0.0287 | 0.0285 | 0.0287 | 0.01370 |
 | surface: held | yes | 97561 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
 | surface: boundary band | no | 2064 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
 | surface: drawbridge deck (mover) | no | 375 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
-| wall: held | yes | 9233 | 1 | 0 | 0.0551 | 0.0032 | 0.0258 | 0.00094 |
-| wall: wall opening (truth: own barrier or zone fence) | yes | 912 | 308 | 308 | 0.0496 | 0.0025 | 0.0496 | 0.00086 |
-| wall: junction closure (truth: ray leaves every corridor) | yes | 1181 | 222 | 98 | 29.0829 | 26.5400 | 26.5634 | 2.81143 |
-| wall: no own barrier, closure (truth: ray leaves every corridor) | yes | 2 | 2 | 2 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
-| wall: kart-radius sweep (diagnostic) | no | 9233 | 575 | 78 | 1.6555 | 0.2479 | 1.3448 | 0.01361 |
-| wall: mesh vs wall_at at the sample (diagnostic) | no | 9233 | 125 | 0 | 0.4977 | 0.0801 | 0.2986 | 0.00399 |
+| wall: held | yes | 9233 | 0 | 0 | 0.0390 | 0.0031 | 0.0269 | 0.00094 |
+| wall: wall opening (truth: frozen stop) | yes | 912 | 21 | 19 | 0.2578 | 0.0025 | 0.2578 | 0.00114 |
+| wall: junction (truth: frozen stop) | yes | 1181 | 48 | 47 | 29.2107 | 0.0069 | 0.0372 | 0.02668 |
+| wall: no own barrier (truth: frozen stop) | yes | 2 | 1 | 1 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
+| wall: kart-radius sweep (diagnostic) | no | 9233 | 573 | 78 | 1.6555 | 0.2479 | 1.3363 | 0.01361 |
+| wall: mesh vs wall_at at the sample (diagnostic) | no | 9233 | 124 | 0 | 0.4977 | 0.0807 | 0.2986 | 0.00398 |
 
-Closure rows against the own frozen barrier (no mesh wall within 0.05 m of it; the old 'misses'):
-- wall: wall opening (truth: own barrier or zone fence): 686 of 703 samples with a finite own barrier have no mesh wall there.
-- wall: junction closure (truth: ray leaves every corridor): 1181 of 1181 samples with a finite own barrier have no mesh wall there.
-- wall: no own barrier, closure (truth: ray leaves every corridor): 0 of 0 samples with a finite own barrier have no mesh wall there.
+Frozen-stop rows against the own frozen barrier (no mesh wall within 0.05 m of it; the old 'misses'):
+- wall: wall opening (truth: frozen stop): 686 of 703 samples with a finite own barrier have no mesh wall there.
+- wall: junction (truth: frozen stop): 1181 of 1181 samples with a finite own barrier have no mesh wall there.
+- wall: no own barrier (truth: frozen stop): 0 of 0 samples with a finite own barrier have no mesh wall there.
 
 ### Before / after the bake fixes (held rows)
 
@@ -56,55 +58,53 @@ Before = the first report (2026-11-22). Row changes since: the walled deck-edge 
 |---|---|---|---|---|---|---|---|---|
 | height: held | 98120 | 146 | 1 | 0.2212 | 98648 | 1 | 0 | 0.1256 |
 | surface: held | 97033 | 1 | 0 | 1.0000 | 97561 | 0 | 0 | 0.0000 |
-| wall: held | 9234 | 146 | 10 | 0.5147 | 9233 | 1 | 0 | 0.0551 |
+| wall: held | 9234 | 146 | 10 | 0.5147 | 9233 | 0 | 0 | 0.0390 |
 
 ## Gate (allow-list `tools/spline_mesh_equivalence_allow.json`)
 
 A gated failure passes only when it is listed (sample id, row, jump, step-line offset, reason) and is a step-position residue whose jump and offset match within 0.001 m. Case analysis: the frozen value probed 0.01 m each side; a jump above the row tolerance is a step-position residue (the sample sits within that distance of a frozen step line, so a planar mesh leaf straddling the line takes one side's value), otherwise a bake error.
 
-- Allow-list entries: 2; reproduced: 2; stale: 0. Unlisted gated failures: 532.
+- Allow-list entries: 1; reproduced: 1; stale: 0. Unlisted gated failures: 70.
   - listed, reproduced: `height|deck main#58161` (height: held): [deck main#58161] deck main at (-53.30, 10.59), path -1 along 1074.83 lateral 9.10, spline 1.380 (signed +0.1256) -> frozen jump within 0.01 m: 0.1253, step-line offset 0.0022 m, leaf 1.960 m -> step-position residue
-  - listed, reproduced: `wall|1|22.50|-1` (wall: held): [wall|1|22.50|-1] path 1 along 22.50 side -1, truth 3.429, own frozen barrier 3.429 (wall_at 3.374), mesh hit (31.17363, 0.622176, 116.0003) attr 0 mover 0 (signed -0.0551) -> frozen jump within 0.01 m: 0.0643, step-line offset 0.0010 m, leaf 0.060 m -> step-position residue
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|25.25|+1] path -1 along 25.25 side +1, truth 12.914, own frozen barrier 12.914 (wall_at 20.879) -> frozen jump within 0.01 m: 0.5226, step-line offset 0.0050 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|25.25|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 0.5226, "step_offset": 0.0050, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|25.50|+1] path -1 along 25.50 side +1, truth 25.958, own frozen barrier 25.958 (wall_at 32.880) -> frozen jump within 0.01 m: 0.5238, step-line offset 0.0050 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|25.50|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 0.5238, "step_offset": 0.0050, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|25.75|+1] path -1 along 25.75 side +1, truth 37.151, own frozen barrier 37.151 (wall_at 44.881) -> frozen jump within 0.01 m: 0.4584, step-line offset 0.0050 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|25.75|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 0.4584, "step_offset": 0.0050, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|26.00|+1] path -1 along 26.00 side +1, truth 74.489, own frozen barrier inf (wall_at 56.882) -> frozen jump within 0.01 m: 0.0043, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|26.25|+1] path -1 along 26.25 side +1, truth 74.596, own frozen barrier inf (wall_at 68.884) -> frozen jump within 0.01 m: 49.2704, step-line offset 0.0024 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|26.25|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 49.2704, "step_offset": 0.0024, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|26.50|+1] path -1 along 26.50 side +1, truth 30.155, own frozen barrier 30.155 (wall_at 69.000) -> frozen jump within 0.01 m: 0.2016, step-line offset 0.0050 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|26.50|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 0.2016, "step_offset": 0.0050, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|106.00|+1] path -1 along 106.00 side +1, truth 8.913, own frozen barrier 32.598 (wall_at 68.911) -> frozen jump within 0.01 m: 0.0151, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|106.25|+1] path -1 along 106.25 side +1, truth 27.945, own frozen barrier 27.945 (wall_at 68.887) -> frozen jump within 0.01 m: 0.1861, step-line offset 0.0050 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|106.25|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 0.1861, "step_offset": 0.0050, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|106.50|+1] path -1 along 106.50 side +1, truth 8.582, own frozen barrier inf (wall_at 60.030) -> frozen jump within 0.01 m: 66.0880, step-line offset 0.0053 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|106.50|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 66.0880, "step_offset": 0.0053, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|106.75|+1] path -1 along 106.75 side +1, truth 74.567, own frozen barrier inf (wall_at 48.023) -> frozen jump within 0.01 m: 0.0043, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|107.00|+1] path -1 along 107.00 side +1, truth 36.015, own frozen barrier 36.015 (wall_at 36.015) -> frozen jump within 0.01 m: 0.4804, step-line offset 0.0050 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|107.00|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 0.4804, "step_offset": 0.0050, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|107.25|+1] path -1 along 107.25 side +1, truth 22.772, own frozen barrier 22.772 (wall_at 24.007) -> frozen jump within 0.01 m: 0.7219, step-line offset 0.0050 m, leaf unknown -> step-position residue
-    - entry: `{"id": "wall|-1|107.25|+1", "row": "wall: wall opening (truth: own barrier or zone fence)", "jump": 0.7219, "step_offset": 0.0050, "reason": "..."}`
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|173.75|-1] path -1 along 173.75 side -1, truth 13.510, own frozen barrier 13.510 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0004, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|174.00|-1] path -1 along 174.00 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0003, step-line offset 0.0062 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|174.25|-1] path -1 along 174.25 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset 0.0001 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|174.50|-1] path -1 along 174.50 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset 0.0055 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|174.75|-1] path -1 along 174.75 side -1, truth 13.503, own frozen barrier 13.503 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0004, step-line offset 0.0049 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|175.00|-1] path -1 along 175.00 side -1, truth 13.511, own frozen barrier 13.511 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0004, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|175.25|-1] path -1 along 175.25 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0004, step-line offset 0.0052 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|175.50|-1] path -1 along 175.50 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|175.75|-1] path -1 along 175.75 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|176.00|-1] path -1 along 176.00 side -1, truth 13.502, own frozen barrier 13.502 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0004, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|176.25|-1] path -1 along 176.25 side -1, truth 13.510, own frozen barrier 13.510 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0004, step-line offset 0.0049 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|176.50|-1] path -1 along 176.50 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset 0.0074 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|176.75|-1] path -1 along 176.75 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset 0.0013 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|177.00|-1] path -1 along 177.00 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|177.25|-1] path -1 along 177.25 side -1, truth 13.502, own frozen barrier 13.502 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0004, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|177.50|-1] path -1 along 177.50 side -1, truth 13.509, own frozen barrier 13.509 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0004, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|177.75|-1] path -1 along 177.75 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset 0.0037 m, leaf unknown -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: own barrier or zone fence)): [wall|-1|178.00|-1] path -1 along 178.00 side -1, truth 13.500, own frozen barrier 13.500 (wall_at 13.500) -> frozen jump within 0.01 m: 0.0000, step-line offset 0.0074 m, leaf unknown -> bake error (frozen smooth here)
-  - ... 502 more unlisted
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|25.25|+1] path -1 along 25.25 side +1, truth 12.914, own frozen barrier 12.914 (wall_at 20.879) -> frozen jump within 0.01 m: 0.5226, step-line offset 0.0050 m, leaf unknown -> step-position residue
+    - entry: `{"id": "wall|-1|25.25|+1", "row": "wall: wall opening (truth: frozen stop)", "jump": 0.5226, "step_offset": 0.0050, "reason": "..."}`
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|25.50|+1] path -1 along 25.50 side +1, truth 25.958, own frozen barrier 25.958 (wall_at 32.880) -> frozen jump within 0.01 m: 0.5238, step-line offset 0.0050 m, leaf unknown -> step-position residue
+    - entry: `{"id": "wall|-1|25.50|+1", "row": "wall: wall opening (truth: frozen stop)", "jump": 0.5238, "step_offset": 0.0050, "reason": "..."}`
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|25.75|+1] path -1 along 25.75 side +1, truth 33.000, own frozen barrier 37.151 (wall_at 44.881) -> frozen jump within 0.01 m: 0.7500, step-line offset 0.0048 m, leaf unknown -> step-position residue
+    - entry: `{"id": "wall|-1|25.75|+1", "row": "wall: wall opening (truth: frozen stop)", "jump": 0.7500, "step_offset": 0.0048, "reason": "..."}`
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|26.00|+1] path -1 along 26.00 side +1, truth 16.750, own frozen barrier inf (wall_at 56.882) -> frozen jump within 0.01 m: 0.7500, step-line offset 0.0046 m, leaf unknown -> step-position residue
+    - entry: `{"id": "wall|-1|26.00|+1", "row": "wall: wall opening (truth: frozen stop)", "jump": 0.7500, "step_offset": 0.0046, "reason": "..."}`
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|26.25|+1] path -1 along 26.25 side +1, truth 9.250, own frozen barrier inf (wall_at 68.884) -> frozen jump within 0.01 m: 16.0758, step-line offset 0.0024 m, leaf unknown -> step-position residue
+    - entry: `{"id": "wall|-1|26.25|+1", "row": "wall: wall opening (truth: frozen stop)", "jump": 16.0758, "step_offset": 0.0024, "reason": "..."}`
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|26.50|+1] path -1 along 26.50 side +1, truth 9.250, own frozen barrier 30.155 (wall_at 69.000) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|26.75|+1] path -1 along 26.75 side +1, truth 9.250, own frozen barrier 34.788 (wall_at 69.000), mesh hit (34.41268, 0.752987, 9.313307) attr 0 mover 0 (signed -0.2578) -> frozen jump within 0.01 m: 0.2420, step-line offset 0.0047 m, leaf 0.250 m -> step-position residue
+    - entry: `{"id": "wall|-1|26.75|+1", "row": "wall: wall opening (truth: frozen stop)", "jump": 0.2420, "step_offset": 0.0047, "reason": "..."}`
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|106.00|+1] path -1 along 106.00 side +1, truth 8.913, own frozen barrier 32.598 (wall_at 68.911) -> frozen jump within 0.01 m: 0.0871, step-line offset 0.0012 m, leaf unknown -> step-position residue
+    - entry: `{"id": "wall|-1|106.00|+1", "row": "wall: wall opening (truth: frozen stop)", "jump": 0.0871, "step_offset": 0.0012, "reason": "..."}`
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|106.25|+1] path -1 along 106.25 side +1, truth 9.000, own frozen barrier 27.945 (wall_at 68.887) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|106.50|+1] path -1 along 106.50 side +1, truth 9.000, own frozen barrier inf (wall_at 60.030) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|106.75|+1] path -1 along 106.75 side +1, truth 9.000, own frozen barrier inf (wall_at 48.023) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|107.00|+1] path -1 along 107.00 side +1, truth 9.000, own frozen barrier 36.015 (wall_at 36.015) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|107.25|+1] path -1 along 107.25 side +1, truth 9.000, own frozen barrier 22.772 (wall_at 24.007) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|199.50|-1] path -1 along 199.50 side -1, truth -19.250, own frozen barrier 21.740 (wall_at 21.740), mesh hit (30.05987, 0.5, 131.3976) attr 0 mover 0, frozen kart enters a hazard at 19.250 (no wall expected before it) (signed -0.2159) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf 0.213 m -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|1090.00|-1] path -1 along 1090.00 side -1, truth 40.250, own frozen barrier inf (wall_at 59.693) -> frozen jump within 0.01 m: 1.7500, step-line offset 0.0048 m, leaf unknown -> step-position residue
+    - entry: `{"id": "wall|-1|1090.00|-1", "row": "wall: wall opening (truth: frozen stop)", "jump": 1.7500, "step_offset": 0.0048, "reason": "..."}`
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|1090.50|-1] path -1 along 1090.50 side -1, truth 10.500, own frozen barrier 54.790 (wall_at 70.320) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|1090.75|-1] path -1 along 1090.75 side -1, truth 10.382, own frozen barrier 70.366 (wall_at 70.366) -> frozen jump within 0.01 m: 0.0153, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|1120.50|-1] path -1 along 1120.50 side -1, truth 10.750, own frozen barrier 58.575 (wall_at 58.575) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|1120.75|-1] path -1 along 1120.75 side -1, truth 10.750, own frozen barrier 46.585 (wall_at 46.585) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|1121.00|-1] path -1 along 1121.00 side -1, truth 10.750, own frozen barrier 34.596 (wall_at 34.596) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|1121.25|-1] path -1 along 1121.25 side -1, truth 10.750, own frozen barrier 22.607 (wall_at 22.607) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|-1|167.75|-1] path -1 along 167.75 side -1, truth -42.750, own frozen barrier 7.500 (wall_at 7.500), mesh hit (30.60426, 0.5, 115.9141) attr 0 mover 0, frozen kart enters a hazard at 42.750 (no wall expected before it) (signed -29.2107) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf 0.055 m -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|2|0.00|-1] path 2 along 0.00 side -1, truth 34.414, own frozen barrier 2.650 (wall_at 2.650) -> frozen jump within 0.01 m: 0.0196, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|2|0.25|-1] path 2 along 0.25 side -1, truth 34.882, own frozen barrier 2.650 (wall_at 2.650) -> frozen jump within 0.01 m: 0.0184, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|2|0.50|-1] path 2 along 0.50 side -1, truth 35.342, own frozen barrier 2.650 (wall_at 2.650) -> frozen jump within 0.01 m: 0.0184, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|2|0.75|-1] path 2 along 0.75 side -1, truth 35.802, own frozen barrier 2.650 (wall_at 2.650) -> frozen jump within 0.01 m: 0.0182, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|2|1.00|-1] path 2 along 1.00 side -1, truth 36.233, own frozen barrier 2.650 (wall_at 2.650) -> frozen jump within 0.01 m: 0.0164, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|2|1.25|-1] path 2 along 1.25 side -1, truth 36.618, own frozen barrier 2.650 (wall_at 2.650) -> frozen jump within 0.01 m: 0.0149, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|2|1.50|-1] path 2 along 1.50 side -1, truth 36.992, own frozen barrier 2.650 (wall_at 2.650) -> frozen jump within 0.01 m: 0.0149, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - UNLISTED (wall: junction (truth: frozen stop)): [wall|2|1.75|-1] path 2 along 1.75 side -1, truth 37.358, own frozen barrier 2.650 (wall_at 2.650) -> frozen jump within 0.01 m: 0.0149, step-line offset 0.0050 m, leaf unknown -> bake error (frozen smooth here)
+  - ... 40 more unlisted
 
 Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Mean is the mismatch rate.
 
@@ -113,7 +113,7 @@ Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Me
 | Source | Samples | Out of tolerance | Misses | Max | p99 | Mean |
 |---|---|---|---|---|---|---|
 | deck drawbridge | 2159 | 0 | 0 | 0.0143 | 0.0097 | 0.00024 |
-| deck main | 81738 | 1 | 0 | 0.1256 | 0.0044 | 0.00051 |
+| deck main | 81738 | 1 | 0 | 0.1256 | 0.0045 | 0.00051 |
 | deck secret_passage | 1229 | 0 | 0 | 0.0018 | 0.0000 | 0.00001 |
 | deck village_lane | 4071 | 0 | 0 | 0.0039 | 0.0015 | 0.00008 |
 | zone kennel_yard | 3137 | 0 | 0 | 0.0184 | 0.0000 | 0.00005 |
@@ -126,6 +126,7 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
 
 - **height: held**
   - 0.1256: [deck main#58161] deck main at (-53.30, 10.59), path -1 along 1074.83 lateral 9.10, spline 1.380 (signed +0.1256) -> frozen jump within 0.01 m: 0.1253, step-line offset 0.0022 m, leaf 1.960 m -> step-position residue
+  - 0.0432: [deck main#31555] deck main at (-98.69, 159.55), path -1 along 761.33 lateral 6.39, spline 6.619 (signed +0.0432)
   - 0.0327: [deck main#19489] deck main at (119.05, 195.18), path -1 along 355.99 lateral -4.97, spline 1.408 (signed +0.0327)
   - 0.0323: [zone tourney_turf#7675] zone tourney_turf at (39.29, 10.15), path -1 along 33.08 lateral 8.73, spline 0.117 (signed +0.0323)
   - 0.0302: [deck main#31611] deck main at (-57.42, 7.87), path -1 along 1073.79 lateral 4.21, spline 1.473 (signed +0.0302)
@@ -134,7 +135,6 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
   - 0.0209: [deck main#68754] deck main at (125.06, 171.80), path -1 along 411.02 lateral -2.61, spline 5.548 (signed +0.0209)
   - 0.0203: [deck main#29016] deck main at (40.63, 10.61), path -1 along 34.77 lateral 8.75, spline 0.124 (signed +0.0203)
   - 0.0201: [zone tourney_turf#7940] zone tourney_turf at (40.44, 10.52), path -1 along 34.56 lateral 8.72, spline 0.123 (signed +0.0201)
-  - 0.0190: [deck main#60588] deck main at (38.63, 9.92), path -1 along 32.12 lateral 8.70, spline 0.132 (signed +0.0190)
 - **height: ramp-edge band**
   - 0.0056: [deck main#55057] deck main at (-20.72, 133.29), path -1 along 915.84 lateral -5.15, spline 8.473 (signed +0.0056)
   - 0.0055: [deck main#4213] deck main at (-20.04, 133.20), path -1 along 915.76 lateral -4.47, spline 8.462 (signed +0.0055)
@@ -169,72 +169,72 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
   - 0.0282: [deck drawbridge#12] deck drawbridge at (67.49, 134.38), path 1 along 65.43 lateral -0.81, spline 0.056 (signed -0.0282)
   - 0.0281: [deck drawbridge#2011] deck drawbridge at (67.35, 134.92), path 1 along 65.48 lateral -0.26, spline 0.056 (signed -0.0281)
 - **wall: held**
-  - 0.0551: [wall|1|22.50|-1] path 1 along 22.50 side -1, truth 3.429, own frozen barrier 3.429 (wall_at 3.374), mesh hit (31.17363, 0.622176, 116.0003) attr 0 mover 0 (signed -0.0551) -> frozen jump within 0.01 m: 0.0643, step-line offset 0.0010 m, leaf 0.060 m -> step-position residue
-  - 0.0367: [wall|1|23.25|-1] path 1 along 23.25 side -1, truth 4.169, own frozen barrier 4.169 (wall_at 4.101), mesh hit (32.1228, 0.621359, 116.0075) attr 0 mover 0 (signed -0.0367)
-  - 0.0354: [wall|-1|165.50|-1] path -1 along 165.50 side -1, truth 7.500, own frozen barrier 7.500 (wall_at 7.500), mesh hit (28.20656, 0.5, 109.9887) attr 0 mover 0 (signed -0.0354)
-  - 0.0344: [wall|1|15.25|-1] path 1 along 15.25 side -1, truth 2.848, own frozen barrier 2.848 (wall_at 2.848), mesh hit (28.67039, 0.628953, 110.8719) attr 0 mover 0 (signed +0.0344)
-  - 0.0329: [wall|1|15.50|-1] path 1 along 15.50 side -1, truth 3.100, own frozen barrier 3.100 (wall_at 3.057), mesh hit (28.88108, 0.628755, 111.0457) attr 0 mover 0 (signed -0.0329)
-  - 0.0312: [wall|-1|653.00|+1] path -1 along 653.00 side +1, truth 7.517, own frozen barrier 7.517 (wall_at 7.564), mesh hit (-75.37589, 6.734699, 236.7821) attr 0 mover 0 (signed -0.0312)
-  - 0.0286: [wall|-1|813.00|+1] path -1 along 813.00 side +1, truth 6.620, own frozen barrier 6.620 (wall_at 6.620), mesh hit (-62.6294, 8.877874, 188.8096) attr 0 mover 0 (signed -0.0286)
-  - 0.0272: [wall|1|22.25|-1] path 1 along 22.25 side -1, truth 3.134, own frozen barrier 3.134 (wall_at 3.134), mesh hit (30.88615, 0.622443, 115.9581) attr 0 mover 0 (signed +0.0272)
-  - 0.0269: [wall|-1|295.75|-1] path -1 along 295.75 side -1, truth 7.000, own frozen barrier 7.000 (wall_at 7.000), mesh hit (94.03391, 0.5, 142.4692) attr 0 mover 0 (signed -0.0269)
-  - 0.0258: [wall|-1|771.50|+1] path -1 along 771.50 side +1, truth 7.483, own frozen barrier 7.483 (wall_at 7.524), mesh hit (-94.69649, 7.793428, 164.1343) attr 0 mover 0 (signed +0.0258)
-- **wall: wall opening (truth: own barrier or zone fence)**
+  - 0.0390: [wall|1|22.50|-1] path 1 along 22.50 side -1, truth 3.429, own frozen barrier 3.429 (wall_at 3.374), mesh hit (31.18683, 0.622176, 115.9911) attr 0 mover 0 (signed -0.0390)
+  - 0.0374: [wall|-1|653.00|+1] path -1 along 653.00 side +1, truth 7.517, own frozen barrier 7.517 (wall_at 7.564), mesh hit (-75.31427, 6.730291, 236.7521) attr 0 mover 0 (signed +0.0374)
+  - 0.0366: [wall|1|23.25|-1] path 1 along 23.25 side -1, truth 4.169, own frozen barrier 4.169 (wall_at 4.101), mesh hit (32.12275, 0.621359, 116.0075) attr 0 mover 0 (signed -0.0366)
+  - 0.0354: [wall|-1|165.50|-1] path -1 along 165.50 side -1, truth 7.500, own frozen barrier 7.500 (wall_at 7.500), mesh hit (28.20655, 0.5, 109.9887) attr 0 mover 0 (signed -0.0354)
+  - 0.0347: [wall|-1|1086.25|+1] path -1 along 1086.25 side +1, truth 9.617, own frozen barrier 9.617 (wall_at 9.572), mesh hit (-49.09444, 1.360934, 9.559131) attr 0 mover 0 (signed -0.0347)
+  - 0.0332: [wall|1|22.25|-1] path 1 along 22.25 side -1, truth 3.134, own frozen barrier 3.134 (wall_at 3.134), mesh hit (30.89117, 0.622443, 115.9547) attr 0 mover 0 (signed +0.0332)
+  - 0.0291: [wall|-1|622.75|+1] path -1 along 622.75 side +1, truth 6.583, own frozen barrier 6.583 (wall_at 6.583), mesh hit (-59.31228, 5.301503, 245.3451) attr 0 mover 0 (signed +0.0291)
+  - 0.0285: [wall|-1|813.00|+1] path -1 along 813.00 side +1, truth 6.620, own frozen barrier 6.620 (wall_at 6.620), mesh hit (-62.62978, 8.877874, 188.8093) attr 0 mover 0 (signed -0.0285)
+  - 0.0279: [wall|1|15.50|-1] path 1 along 15.50 side -1, truth 3.100, own frozen barrier 3.100 (wall_at 3.057), mesh hit (28.88605, 0.628755, 111.0451) attr 0 mover 0 (signed -0.0279)
+  - 0.0269: [wall|-1|295.75|-1] path -1 along 295.75 side -1, truth 7.000, own frozen barrier 7.000 (wall_at 7.000), mesh hit (94.03393, 0.5, 142.4692) attr 0 mover 0 (signed -0.0269)
+- **wall: wall opening (truth: frozen stop)**
+  - 0.2578: [wall|-1|26.75|+1] path -1 along 26.75 side +1, truth 9.250, own frozen barrier 34.788 (wall_at 69.000), mesh hit (34.41268, 0.752987, 9.313307) attr 0 mover 0 (signed -0.2578) -> frozen jump within 0.01 m: 0.2420, step-line offset 0.0047 m, leaf 0.250 m -> step-position residue
+  - 0.2159: [wall|-1|199.50|-1] path -1 along 199.50 side -1, truth -19.250, own frozen barrier 21.740 (wall_at 21.740), mesh hit (30.05987, 0.5, 131.3976) attr 0 mover 0, frozen kart enters a hazard at 19.250 (no wall expected before it) (signed -0.2159) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf 0.213 m -> bake error (frozen smooth here)
   - 0.0496: [wall|-1|1089.75|-1] path -1 along 1089.75 side -1, truth 47.701, own frozen barrier 47.701 (wall_at 47.701), mesh hit (-45.20478, 1.148614, -47.66711) attr 0 mover 0 (signed -0.0496)
+  - 0.0492: [wall|-1|1089.00|-1] path -1 along 1089.00 side -1, truth 11.724, own frozen barrier 11.724 (wall_at 11.724), mesh hit (-46.94504, 1.192087, -11.72468) attr 0 mover 0 (signed -0.0492)
   - 0.0483: [wall|-1|1089.50|-1] path -1 along 1089.50 side -1, truth 35.709, own frozen barrier 35.709 (wall_at 35.709), mesh hit (-45.78483, 1.163105, -35.68744) attr 0 mover 0 (signed -0.0483)
+  - 0.0472: [wall|-1|1121.50|-1] path -1 along 1121.50 side -1, truth 10.617, own frozen barrier 10.617 (wall_at 10.617), mesh hit (-14.76546, 0.5, -10.56984) attr 0 mover 0 (signed -0.0472)
   - 0.0469: [wall|-1|1089.25|-1] path -1 along 1089.25 side -1, truth 23.716, own frozen barrier 23.716 (wall_at 23.716), mesh hit (-46.36487, 1.177596, -23.70782) attr 0 mover 0 (signed -0.0469)
-  - 0.0468: [wall|-1|1089.00|-1] path -1 along 1089.00 side -1, truth 11.724, own frozen barrier 11.724 (wall_at 11.724), mesh hit (-46.94492, 1.192087, -11.727) attr 0 mover 0 (signed -0.0468)
-  - 0.0321: [wall|-1|1090.25|-1] path -1 along 1090.25 side -1, truth 46.939, own frozen barrier 46.939 (wall_at 70.274), mesh hit (-45.24088, 1.119686, -46.92108) attr 0 mover 0 (signed -0.0321)
-  - 0.0313: [wall|-1|1090.50|-1] path -1 along 1090.50 side -1, truth 54.790, own frozen barrier 54.790 (wall_at 70.320), mesh hit (-44.861, 1.105659, -54.76746) attr 0 mover 0 (signed -0.0313)
-  - 0.0025: [wall|-1|265.50|-1] path -1 along 265.50 side -1, truth 14.133, own frozen barrier 16.160 (wall_at 16.160), mesh hit (59.24649, 0.5, 142.2317) attr -1 mover 0 (signed +0.0025)
+  - 0.0321: [wall|-1|1090.25|-1] path -1 along 1090.25 side -1, truth 46.939, own frozen barrier 46.939 (wall_at 70.274), mesh hit (-45.24089, 1.119686, -46.92108) attr 0 mover 0 (signed -0.0321)
+  - 0.0025: [wall|-1|265.75|-1] path -1 along 265.75 side -1, truth 13.967, own frozen barrier 16.160 (wall_at 16.160), mesh hit (59.53336, 0.5, 142.3198) attr -1 mover 0 (signed +0.0025)
   - 0.0025: [wall|-1|265.25|-1] path -1 along 265.25 side -1, truth 14.303, own frozen barrier 16.160 (wall_at 16.160), mesh hit (58.95848, 0.5, 142.1397) attr -1 mover 0 (signed +0.0025)
-  - 0.0023: [wall|-1|99.50|+1] path -1 along 99.50 side +1, truth 14.840, own frozen barrier 39.144 (wall_at 69.000), mesh hit (53.23735, 1.151494, 49.62602) attr -1 mover 0 (signed +0.0023)
-  - 0.0022: [wall|-1|269.00|-1] path -1 along 269.00 side -1, truth 11.946, own frozen barrier 15.692 (wall_at 15.692), mesh hit (63.22355, 0.5, 143.3342) attr -1 mover 0 (signed +0.0022)
   - miss: [wall|-1|25.25|+1] path -1 along 25.25 side +1, truth 12.914, own frozen barrier 12.914 (wall_at 20.879)
   - miss: [wall|-1|25.50|+1] path -1 along 25.50 side +1, truth 25.958, own frozen barrier 25.958 (wall_at 32.880)
-  - miss: [wall|-1|25.75|+1] path -1 along 25.75 side +1, truth 37.151, own frozen barrier 37.151 (wall_at 44.881)
-  - miss: [wall|-1|26.00|+1] path -1 along 26.00 side +1, truth 74.489, own frozen barrier inf (wall_at 56.882)
-  - miss: [wall|-1|26.25|+1] path -1 along 26.25 side +1, truth 74.596, own frozen barrier inf (wall_at 68.884)
-  - miss: [wall|-1|26.50|+1] path -1 along 26.50 side +1, truth 30.155, own frozen barrier 30.155 (wall_at 69.000)
+  - miss: [wall|-1|25.75|+1] path -1 along 25.75 side +1, truth 33.000, own frozen barrier 37.151 (wall_at 44.881)
+  - miss: [wall|-1|26.00|+1] path -1 along 26.00 side +1, truth 16.750, own frozen barrier inf (wall_at 56.882)
+  - miss: [wall|-1|26.25|+1] path -1 along 26.25 side +1, truth 9.250, own frozen barrier inf (wall_at 68.884)
+  - miss: [wall|-1|26.50|+1] path -1 along 26.50 side +1, truth 9.250, own frozen barrier 30.155 (wall_at 69.000)
   - miss: [wall|-1|106.00|+1] path -1 along 106.00 side +1, truth 8.913, own frozen barrier 32.598 (wall_at 68.911)
-  - miss: [wall|-1|106.25|+1] path -1 along 106.25 side +1, truth 27.945, own frozen barrier 27.945 (wall_at 68.887)
-  - miss: [wall|-1|106.50|+1] path -1 along 106.50 side +1, truth 8.582, own frozen barrier inf (wall_at 60.030)
-  - miss: [wall|-1|106.75|+1] path -1 along 106.75 side +1, truth 74.567, own frozen barrier inf (wall_at 48.023)
-- **wall: junction closure (truth: ray leaves every corridor)**
-  - 29.0829: [wall|-1|167.75|-1] path -1 along 167.75 side -1, truth 42.622, own frozen barrier 7.500 (wall_at 7.500), mesh hit (30.60431, 0.5, 115.9141) attr 0 mover 0 (signed -29.0829) -> frozen jump within 0.01 m: 0.0184, step-line offset 0.0050 m, leaf 0.054 m -> bake error (frozen smooth here)
-  - 26.5634: [wall|1|39.75|+1] path 1 along 39.75 side +1, truth 42.063, own frozen barrier 8.500 (wall_at 8.500), mesh hit (37.76041, 0.599058, 140.8131) attr 0 mover 0 (signed -26.5634) -> frozen jump within 0.01 m: 0.0000, step-line offset 0.0045 m, leaf 0.125 m -> bake error (frozen smooth here)
-  - 26.5601: [wall|1|40.00|+1] path 1 along 40.00 side +1, truth 42.060, own frozen barrier 8.500 (wall_at 8.500), mesh hit (37.99473, 0.598669, 140.8998) attr 0 mover 0 (signed -26.5601) -> frozen jump within 0.01 m: 0.0001, step-line offset 0.0053 m, leaf 0.125 m -> bake error (frozen smooth here)
-  - 26.5598: [wall|1|39.50|+1] path 1 along 39.50 side +1, truth 42.060, own frozen barrier 8.500 (wall_at 8.500), mesh hit (37.52475, 0.599446, 140.7267) attr 0 mover 0 (signed -26.5598) -> frozen jump within 0.01 m: 0.0003, step-line offset 0.0052 m, leaf 0.125 m -> bake error (frozen smooth here)
-  - 26.5559: [wall|1|40.25|+1] path 1 along 40.25 side +1, truth 42.057, own frozen barrier 8.500 (wall_at 8.500), mesh hit (38.22973, 0.598279, 140.9872) attr -1 mover 0 (signed -26.5559) -> frozen jump within 0.01 m: 0.0001, step-line offset 0.0056 m, leaf unknown -> bake error (frozen smooth here)
-  - 26.5533: [wall|1|40.50|+1] path 1 along 40.50 side +1, truth 42.053, own frozen barrier 8.500 (wall_at 8.500), mesh hit (38.46448, 0.597888, 141.073) attr 0 mover 0 (signed -26.5533) -> frozen jump within 0.01 m: 0.0001, step-line offset 0.0056 m, leaf 0.250 m -> bake error (frozen smooth here)
-  - 26.5523: [wall|1|39.25|+1] path 1 along 39.25 side +1, truth 42.053, own frozen barrier 8.500 (wall_at 8.500), mesh hit (37.28933, 0.599832, 140.6409) attr -1 mover 0 (signed -26.5523) -> frozen jump within 0.01 m: 0.0003, step-line offset 0.0051 m, leaf unknown -> bake error (frozen smooth here)
-  - 26.5492: [wall|1|40.75|+1] path 1 along 40.75 side +1, truth 42.050, own frozen barrier 8.500 (wall_at 8.500), mesh hit (38.6982, 0.597495, 141.16) attr -1 mover 0 (signed -26.5492) -> frozen jump within 0.01 m: 0.0001, step-line offset 0.0053 m, leaf unknown -> bake error (frozen smooth here)
-  - 26.5467: [wall|1|41.00|+1] path 1 along 41.00 side +1, truth 42.047, own frozen barrier 8.500 (wall_at 8.500), mesh hit (38.93374, 0.597102, 141.2458) attr 0 mover 0 (signed -26.5467) -> frozen jump within 0.01 m: 0.0001, step-line offset 0.0048 m, leaf 0.125 m -> bake error (frozen smooth here)
-  - 26.5463: [wall|1|39.00|+1] path 1 along 39.00 side +1, truth 42.046, own frozen barrier 8.500 (wall_at 8.500), mesh hit (37.05344, 0.600217, 140.5533) attr 0 mover 0 (signed -26.5463) -> frozen jump within 0.01 m: 0.0003, step-line offset 0.0049 m, leaf 0.125 m -> bake error (frozen smooth here)
-  - miss: [wall|-1|168.00|-1] path -1 along 168.00 side -1, truth 42.162, own frozen barrier 7.500 (wall_at 7.500)
-  - miss: [wall|-1|168.25|-1] path -1 along 168.25 side -1, truth 41.702, own frozen barrier 7.500 (wall_at 7.500)
-  - miss: [wall|-1|168.50|-1] path -1 along 168.50 side -1, truth 41.242, own frozen barrier 7.500 (wall_at 7.500)
-  - miss: [wall|-1|168.75|-1] path -1 along 168.75 side -1, truth 44.352, own frozen barrier 7.506 (wall_at 7.500)
-  - miss: [wall|-1|169.00|-1] path -1 along 169.00 side -1, truth 43.841, own frozen barrier 7.500 (wall_at 7.500)
-  - miss: [wall|-1|169.25|-1] path -1 along 169.25 side -1, truth 43.330, own frozen barrier 7.500 (wall_at 7.500)
-  - miss: [wall|-1|169.50|-1] path -1 along 169.50 side -1, truth 42.818, own frozen barrier 7.500 (wall_at 7.500)
-  - miss: [wall|-1|169.75|-1] path -1 along 169.75 side -1, truth 42.307, own frozen barrier 7.500 (wall_at 7.500)
-  - miss: [wall|-1|170.00|-1] path -1 along 170.00 side -1, truth 46.160, own frozen barrier 7.506 (wall_at 7.500)
-  - miss: [wall|-1|170.25|-1] path -1 along 170.25 side -1, truth 45.584, own frozen barrier 7.500 (wall_at 7.500)
-- **wall: no own barrier, closure (truth: ray leaves every corridor)**
-  - miss: [wall|-1|25.00|+1] path -1 along 25.00 side +1, truth inf, own frozen barrier inf (wall_at 9.000), no frozen closure within 40 m
-  - miss: [wall|-1|172.25|-1] path -1 along 172.25 side -1, truth 44.542, own frozen barrier inf (wall_at 12.450)
+  - miss: [wall|-1|106.25|+1] path -1 along 106.25 side +1, truth 9.000, own frozen barrier 27.945 (wall_at 68.887)
+  - miss: [wall|-1|106.50|+1] path -1 along 106.50 side +1, truth 9.000, own frozen barrier inf (wall_at 60.030)
+  - miss: [wall|-1|106.75|+1] path -1 along 106.75 side +1, truth 9.000, own frozen barrier inf (wall_at 48.023)
+- **wall: junction (truth: frozen stop)**
+  - 29.2107: [wall|-1|167.75|-1] path -1 along 167.75 side -1, truth -42.750, own frozen barrier 7.500 (wall_at 7.500), mesh hit (30.60426, 0.5, 115.9141) attr 0 mover 0, frozen kart enters a hazard at 42.750 (no wall expected before it) (signed -29.2107) -> frozen jump within 0.01 m: 0.0000, step-line offset none, leaf 0.055 m -> bake error (frozen smooth here)
+  - 0.0372: [wall|1|91.00|+1] path 1 along 91.00 side +1, truth 13.438, own frozen barrier 2.500 (wall_at 2.500), mesh hit (86.36251, 0.517203, 156.4906) attr 0 mover 0 (signed -0.0372)
+  - 0.0187: [wall|-1|784.00|+1] path -1 along 784.00 side +1, truth 16.782, own frozen barrier 6.000 (wall_at 6.000), mesh hit (-92.10316, 8.5, 181.5486) attr 1 mover 0 (signed -0.0187)
+  - 0.0173: [wall|-1|783.75|+1] path -1 along 783.75 side +1, truth 16.543, own frozen barrier 6.000 (wall_at 6.000), mesh hit (-92.13348, 8.5, 181.205) attr 1 mover 0 (signed -0.0173)
+  - 0.0153: [wall|-1|783.00|+1] path -1 along 783.00 side +1, truth 15.567, own frozen barrier 6.000 (wall_at 6.000), mesh hit (-92.05238, 8.5, 179.9788) attr 1 mover 0 (signed -0.0153)
+  - 0.0138: [wall|-1|783.50|+1] path -1 along 783.50 side +1, truth 16.225, own frozen barrier 6.000 (wall_at 6.000), mesh hit (-92.11285, 8.5, 180.8034) attr 1 mover 0 (signed -0.0138)
+  - 0.0091: [wall|-1|166.50|-1] path -1 along 166.50 side -1, truth 13.466, own frozen barrier 7.500 (wall_at 7.500), mesh hit (31.28972, 0.5, 115.2263) attr -1 mover 0 (signed -0.0091)
+  - 0.0084: [wall|-1|780.50|+1] path -1 along 780.50 side +1, truth 8.299, own frozen barrier 6.149 (wall_at 6.149), mesh hit (-89.67939, 8.472298, 172.0628) attr 1 mover 0 (signed -0.0084)
+  - 0.0082: [wall|-1|703.25|+1] path -1 along 703.25 side +1, truth 20.175, own frozen barrier 12.500 (wall_at 12.500), mesh hit (-86.42721, 8.5, 186.1112) attr 1 mover 0 (signed -0.0082)
+  - 0.0078: [wall|0|99.25|+1] path 0 along 99.25 side +1, truth 10.320, own frozen barrier 5.682 (wall_at 5.682), mesh hit (-49.62849, 5.145025, 240.5515) attr 0 mover 0 (signed -0.0078)
+  - miss: [wall|2|0.00|-1] path 2 along 0.00 side -1, truth 34.414, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|0.25|-1] path 2 along 0.25 side -1, truth 34.882, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|0.50|-1] path 2 along 0.50 side -1, truth 35.342, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|0.75|-1] path 2 along 0.75 side -1, truth 35.802, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|1.00|-1] path 2 along 1.00 side -1, truth 36.233, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|1.25|-1] path 2 along 1.25 side -1, truth 36.618, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|1.50|-1] path 2 along 1.50 side -1, truth 36.992, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|1.75|-1] path 2 along 1.75 side -1, truth 37.358, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|2.00|-1] path 2 along 2.00 side -1, truth 37.729, own frozen barrier 2.650 (wall_at 2.650)
+  - miss: [wall|2|2.25|-1] path 2 along 2.25 side -1, truth 38.066, own frozen barrier 2.650 (wall_at 2.650)
+- **wall: no own barrier (truth: frozen stop)**
+  - 0.0000: [wall|-1|172.25|-1] path -1 along 172.25 side -1, truth -44.750, own frozen barrier inf (wall_at 12.450), frozen kart enters a hazard at 44.750 (no wall expected before it) (signed +0.0000)
+  - miss: [wall|-1|25.00|+1] path -1 along 25.00 side +1, truth 23.500, own frozen barrier inf (wall_at 9.000)
 - **wall: kart-radius sweep (diagnostic)**
-  - 1.6555: [wall|1|27.25|-1] path 1 along 27.25 side -1, own frozen barrier 8.233, r 1.00, contact (34.96893, 0.616665, 115.552) (signed -1.6555)
-  - 1.5965: [wall|1|27.50|-1] path 1 along 27.50 side -1, own frozen barrier 8.428, r 1.00, contact (35.24706, 0.616353, 115.46) (signed -1.5965)
-  - 1.4303: [wall|1|27.75|-1] path 1 along 27.75 side -1, own frozen barrier 8.501, r 1.00, contact (35.50386, 0.616039, 115.3654) (signed -1.4303)
-  - 1.4051: [wall|1|27.00|-1] path 1 along 27.00 side -1, own frozen barrier 7.970, r 1.00, contact (34.96893, 0.616975, 115.552) (signed -1.4051)
-  - 1.3778: [wall|1|26.75|-1] path 1 along 26.75 side -1, own frozen barrier 7.702, r 1.00, contact (34.702, 0.617283, 115.6325) (signed -1.3778)
+  - 1.6555: [wall|1|27.25|-1] path 1 along 27.25 side -1, own frozen barrier 8.233, r 1.00, contact (34.96893, 0.616665, 115.5521) (signed -1.6555)
+  - 1.6035: [wall|1|27.50|-1] path 1 along 27.50 side -1, own frozen barrier 8.428, r 1.00, contact (35.23886, 0.616353, 115.4627) (signed -1.6035)
+  - 1.4302: [wall|1|27.75|-1] path 1 along 27.75 side -1, own frozen barrier 8.501, r 1.00, contact (35.50386, 0.616039, 115.3654) (signed -1.4302)
+  - 1.4052: [wall|1|27.00|-1] path 1 along 27.00 side -1, own frozen barrier 7.970, r 1.00, contact (34.96893, 0.616975, 115.5521) (signed -1.4052)
+  - 1.3839: [wall|1|26.75|-1] path 1 along 26.75 side -1, own frozen barrier 7.702, r 1.00, contact (34.69418, 0.617283, 115.6339) (signed -1.3839)
   - 1.3749: [wall|1|26.50|-1] path 1 along 26.50 side -1, own frozen barrier 7.446, r 1.00, contact (34.41541, 0.617588, 115.7084) (signed -1.3749)
-  - 1.3635: [wall|1|26.00|-1] path 1 along 26.00 side -1, own frozen barrier 6.937, r 1.00, contact (33.84004, 0.618191, 115.8356) (signed -1.3635)
-  - 1.3606: [wall|1|26.25|-1] path 1 along 26.25 side -1, own frozen barrier 7.191, r 1.00, contact (34.14053, 0.617891, 115.7749) (signed -1.3606)
-  - 1.3463: [wall|1|25.50|-1] path 1 along 25.50 side -1, own frozen barrier 6.430, r 1.00, contact (33.26102, 0.618785, 115.9322) (signed -1.3463)
-  - 1.3448: [wall|1|25.75|-1] path 1 along 25.75 side -1, own frozen barrier 6.683, r 1.00, contact (33.56621, 0.618489, 115.8878) (signed -1.3448)
+  - 1.3666: [wall|1|26.25|-1] path 1 along 26.25 side -1, own frozen barrier 7.191, r 1.00, contact (34.1326, 0.617891, 115.7759) (signed -1.3666)
+  - 1.3547: [wall|1|25.75|-1] path 1 along 25.75 side -1, own frozen barrier 6.683, r 1.00, contact (33.55164, 0.618489, 115.8877) (signed -1.3547)
+  - 1.3511: [wall|1|26.00|-1] path 1 along 26.00 side -1, own frozen barrier 6.937, r 1.00, contact (33.85629, 0.618191, 115.8337) (signed -1.3511)
+  - 1.3363: [wall|1|25.50|-1] path 1 along 25.50 side -1, own frozen barrier 6.430, r 1.00, contact (33.27585, 0.618785, 115.9325) (signed -1.3363)
   - miss: [wall|1|64.50|-1] path 1 along 64.50 side -1, own frozen barrier 8.500, r 1.00, started inside
   - miss: [wall|1|64.75|-1] path 1 along 64.75 side -1, own frozen barrier 8.500, r 1.00, started inside
   - miss: [wall|1|65.00|-1] path 1 along 65.00 side -1, own frozen barrier 8.500, r 1.00, started inside
@@ -247,16 +247,16 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
   - miss: [wall|1|66.75|-1] path 1 along 66.75 side -1, own frozen barrier 7.880, r 1.00, started inside
 - **wall: mesh vs wall_at at the sample (diagnostic)**
   - 0.4977: [wall|2|25.75|+1] path 2 along 25.75 side +1, truth 3.148, own frozen barrier 3.148 (wall_at 2.650), mesh hit (-91.51213, 8.5, 184.1281) attr 1 mover 0 (signed +0.4977)
-  - 0.4727: [wall|2|24.25|-1] path 2 along 24.25 side -1, truth 3.123, own frozen barrier 3.123 (wall_at 2.650), mesh hit (-86.76706, 8.5, 179.6344) attr 1 mover 0 (signed +0.4727)
+  - 0.4727: [wall|2|24.25|-1] path 2 along 24.25 side -1, truth 3.123, own frozen barrier 3.123 (wall_at 2.650), mesh hit (-86.76705, 8.5, 179.6344) attr 1 mover 0 (signed +0.4727)
   - 0.3750: [wall|2|25.50|+1] path 2 along 25.50 side +1, truth 3.025, own frozen barrier 3.025 (wall_at 2.650), mesh hit (-91.51935, 8.5, 183.8498) attr 1 mover 0 (signed +0.3750)
   - 0.3207: [wall|2|23.75|+1] path 2 along 23.75 side +1, truth 2.971, own frozen barrier 2.971 (wall_at 2.650), mesh hit (-86.60492, 8.5, 180.497) attr 1 mover 0 (signed +0.3207)
   - 0.3177: [wall|2|24.00|+1] path 2 along 24.00 side +1, truth 2.966, own frozen barrier 2.966 (wall_at 2.650), mesh hit (-86.60387, 8.5, 180.4936) attr -1 mover 0 (signed +0.3177)
-  - 0.3133: [wall|2|27.25|-1] path 2 along 27.25 side -1, truth 2.964, own frozen barrier 2.964 (wall_at 2.650), mesh hit (-92.03983, 8.5, 181.9088) attr 1 mover 0 (signed +0.3133)
+  - 0.3133: [wall|2|27.25|-1] path 2 along 27.25 side -1, truth 2.964, own frozen barrier 2.964 (wall_at 2.650), mesh hit (-92.03983, 8.5, 181.9089) attr 1 mover 0 (signed +0.3133)
   - 0.3116: [wall|-1|766.75|+1] path -1 along 766.75 side +1, truth 9.047, own frozen barrier 9.047 (wall_at 8.737), mesh hit (-98.07066, 7.26626, 162.7459) attr -1 mover 0 (signed +0.3116)
   - 0.3067: [wall|2|26.00|-1] path 2 along 26.00 side -1, truth 2.957, own frozen barrier 2.957 (wall_at 2.650), mesh hit (-91.55584, 8.5, 183.4976) attr 1 mover 0 (signed +0.3067)
   - 0.3013: [wall|2|27.50|-1] path 2 along 27.50 side -1, truth 2.965, own frozen barrier 2.965 (wall_at 2.650), mesh hit (-92.08444, 8.5, 181.6626) attr -1 mover 0 (signed +0.3013)
-  - 0.2986: [wall|2|27.00|-1] path 2 along 27.00 side -1, truth 2.957, own frozen barrier 2.957 (wall_at 2.650), mesh hit (-91.95853, 8.5, 182.1827) attr 1 mover 0 (signed +0.2986)
+  - 0.2986: [wall|2|27.00|-1] path 2 along 27.00 side -1, truth 2.957, own frozen barrier 2.957 (wall_at 2.650), mesh hit (-91.95854, 8.5, 182.1827) attr 1 mover 0 (signed +0.2986)
 
 ## Observation
 
-Gate: 532 unlisted gated failures, 0 stale allow-list entries, 2 allow-listed residues reproduced -> exit 1.
+Gate: 70 unlisted gated failures, 0 stale allow-list entries, 1 allow-listed residues reproduced -> exit 1.

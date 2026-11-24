@@ -48,7 +48,8 @@ extends SceneTree
 ##   - Walls: each path side at the frozen barrier (_barrier: where the frozen lateral clamp
 ##     stops a kart, which also closes turns tighter than the offset), from WALL_BELOW under the edge to
 ##     WALL_HEIGHT over it (down to the floor where the wall stands past an open edge), facing the
-##     road. Absent in wall openings (ADR-0002: an opening is the absence of wall), and where it
+##     road. In a wall opening the road wall is absent at its normal offset and stands at the opening's
+##     widened offset instead (the frozen clamp there; the zone fences hold the kart inside it), and where it
 ##     lies inside another road's corridor at the same level (the frozen query lets the kart change
 ##     road there). Zone fence edges are walls too, facing into the zone, except on a road deck or in
 ##     a branch corridor. A road's wall attribute is the core attribute whose scrape_drag_mult is
@@ -106,6 +107,8 @@ const CUT_ITERATIONS: int = 12
 const ROOT_MARCH: float = 0.1
 const ROOT_BISECT: int = 24
 const ROOT_SPAN: float = 2.0
+## Largest march step of _barrier as a fraction of the remaining negative excess; geometry, not tuning.
+const ROOT_SAFE: float = 0.5
 ## Two heights of one boundary vertex closer than this (m) are the same frozen value (float noise):
 ## the vertex is shared bit for bit. Farther apart, the frozen surface steps there (two feet) and the
 ## deck keeps both. Geometry, not tuning.
@@ -131,6 +134,13 @@ const REFINE_DEPTH_SMOOTH: int = 6
 ## more than WALL_REFINE_TOL (m) off its chord, up to WALL_REFINE_DEPTH levels (0.25 m -> 1.6 cm).
 const WALL_REFINE_TOL: float = 0.005
 const WALL_REFINE_DEPTH: int = 4
+## Deck edge fans (_edge_fan, round 11): along each outer deck chord between two rows, the frozen deck
+## edge (_barrier) is sampled where it is more than DECK_EDGE_TOL (m) off the chord at a 1/4, 1/2 or 3/4
+## point (halving up to DECK_EDGE_DEPTH levels, 1.5 m -> 9 cm), and the bulge between the chord and the
+## frozen edge is filled by a fan polygon that overlaps the cell by STEP_OVERLAP, so the deck reaches the
+## frozen edge (the wall line on a walled edge) at tight turns. Interior cells are not touched.
+const DECK_EDGE_TOL: float = 0.005
+const DECK_EDGE_DEPTH: int = 4
 ## Seam check (seam_cast_report): probes at each two-owner leaf's chord middle and SEAM_CHECK_OFF (m)
 ## inside the leaf from each cut point; a probe falls through when the cast misses or lands more than
 ## SEAM_CHECK_TOL (m) under the lower side (a fall-through lands a deck thickness or more lower).
@@ -436,7 +446,6 @@ class Acc:
 	var clipped: int = 0
 	var fallback: int = 0
 	var walls_dropped_junction: int = 0
-	var walls_dropped_opening: int = 0
 	var fences_dropped: int = 0
 	var walls_clipped: int = 0
 	var walls_clipped_junction: int = 0
@@ -470,6 +479,10 @@ class Acc:
 	var owner_gate_skips: int = 0
 	var owner_samples: int = 0
 	var wall_refined: int = 0
+	var edge_fans: int = 0
+	var edge_fan_triangles: int = 0
+	var edge_fans_failed: int = 0
+	var walls_in_opening: int = 0
 	var deck_triangles: int = 0
 
 
@@ -734,8 +747,9 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 		"clipped_triangles": acc.clipped,
 		"wall_shapes": wall_ids.size(), "wall_attr_ids": Array(wall_ids),
 		"wall_triangles": wall_faces.map(func(f: PackedVector3Array) -> int: return int(f.size() / 3.0)),
-		"walls_dropped_opening": acc.walls_dropped_opening, "wall_chords_clipped": acc.walls_clipped, "walls_clipped_junction": acc.walls_clipped_junction, "walls_dropped_junction": acc.walls_dropped_junction,
-		"fence_pieces_dropped": acc.fences_dropped, "wall_pieces_refined": acc.wall_refined,
+"wall_chords_clipped": acc.walls_clipped, "walls_clipped_junction": acc.walls_clipped_junction, "walls_dropped_junction": acc.walls_dropped_junction,
+		"fence_pieces_dropped": acc.fences_dropped, "wall_pieces_refined": acc.wall_refined, "deck_edge_fans": acc.edge_fans, "deck_edge_fan_triangles": acc.edge_fan_triangles, "deck_edge_fans_failed": acc.edge_fans_failed,
+		"wall_pieces_at_opening_offset": acc.walls_in_opening,
 		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "smooth_splits_past_refine_depth": acc.smooth_splits, "centroid_splits": acc.centroid_splits,
 		"ownership_cut_cells": acc.cut_cells, "ownership_cut_points": acc.cut_points, "fold_points": acc.fold_points, "three_owner_cells_uncut": acc.three_owner_cells,
 		"vertices_given_to_owner": acc.owner_vertices, "owner_samples_given_to_other_road": acc.owner_samples,
@@ -1223,7 +1237,8 @@ static func _barrier(bp: BakePath, seg: int, f: float, side: int, is_wall: bool)
 	var prev: float = 0.0
 	var s_at: float = ROOT_MARCH
 	while s_at <= s_max:
-		if _excess_at(bp, c + u * s_at, seg, is_wall) > 0.0:
+		var ex: float = _excess_at(bp, c + u * s_at, seg, is_wall)
+		if ex > 0.0:
 			var lo: float = prev
 			var hi: float = s_at
 			for it in ROOT_BISECT:
@@ -1235,7 +1250,9 @@ static func _barrier(bp: BakePath, seg: int, f: float, side: int, is_wall: bool)
 			found = (lo + hi) * 0.5
 			break
 		prev = s_at
-		s_at += ROOT_MARCH
+		# Adaptive march (round 11): never more than ROOT_SAFE of the remaining (negative) excess, so a
+		# crossing is not stepped over while the excess changes by at most 1 / ROOT_SAFE per metre.
+		s_at += maxf(ROOT_MARCH, -ex * ROOT_SAFE)
 	var p: Vector2 = c + u * found if found >= 0.0 else c + dir * (nominal * float(side))
 	if not is_wall and bp.wall(seg, f, side) <= bp.reach(seg, f) + OPEN_EPS:
 		p += u * EDGE_SKIRT
@@ -1429,16 +1446,20 @@ static func _bake_deck(bp: BakePath, skip: PackedVector2Array, regions: Array[Re
 		if _in_spans(mid_along, skip):
 			continue
 		var k_n: int = maxi(1, ceili((bp.cumulative[seg + 1] - bp.cumulative[seg]) / ALONG_STEP))
+		var fs: PackedFloat32Array = PackedFloat32Array()
+		for a in k_n + 1:
+			fs.append(1.0 if a == k_n else float(a) / float(k_n))
+		var edge_cache: Dictionary = {}
 		var b0: Array = _boundary_row(c, seg, 0.0, seg, m_lat, boundary, steps)
 		var prev: PackedVector3Array = b0[0]
 		var prev_o: PackedInt32Array = b0[1]
 		var prev_vi: int = seg
-		for a in k_n:
-			var f1: float = float(a + 1) / float(k_n)
+		for a in fs.size() - 1:
+			var f1: float = fs[a + 1]
 			var row: PackedVector3Array
 			var row_o: PackedInt32Array
 			var row_vi: int = -1
-			if a + 1 == k_n:
+			if a + 2 == fs.size():
 				var b1: Array = _boundary_row(c, seg, 1.0, bp.nxt(seg), m_lat, boundary, steps)
 				row = b1[0]
 				row_o = b1[1]
@@ -1447,7 +1468,7 @@ static func _bake_deck(bp: BakePath, skip: PackedVector2Array, regions: Array[Re
 				var rs: Array = _row_samples(c, seg, bp.centre_height(seg, f1), _row_xz(bp, seg, f1, m_lat))
 				row = rs[0]
 				row_o = rs[1]
-			var yc: float = bp.centre_height(seg, (float(a) + 0.5) / float(k_n))
+			var yc: float = bp.centre_height(seg, (fs[a] + f1) * 0.5)
 			for j in m_lat:
 				var k1: int = _count_edge(c, edge_count, edge_meta, prev[j], row[j], Vector3i(1 if j == 0 else 0, -1, -1))
 				var k2: int = _count_edge(c, edge_count, edge_meta, row[j], prev[j + 1], Vector3i(0, -1, -1))
@@ -1459,11 +1480,84 @@ static func _bake_deck(bp: BakePath, skip: PackedVector2Array, regions: Array[Re
 				_deck_tri(c, seg, yc, t1, PackedInt32Array([prev_o[j], row_o[j], prev_o[j + 1]]), PackedInt64Array([k1, k2, k3]), 0)
 				var t2: Array[Vector3] = [prev[j + 1], row[j], row[j + 1]]
 				_deck_tri(c, seg, yc, t2, PackedInt32Array([prev_o[j + 1], row_o[j], row_o[j + 1]]), PackedInt64Array([k4, k5, k6]), 0)
+			_edge_fan(c, seg, yc, fs[a], f1, prev[0], row[0], -1, edge_cache)
+			_edge_fan(c, seg, yc, fs[a], f1, prev[m_lat], row[m_lat], 1, edge_cache)
 			prev = row
 			prev_o = row_o
 			prev_vi = row_vi
 	_check_edges(bp, edge_count, edge_meta, c.vpos, boundary, steps, acc)
 	_check_final(c, edge_count)
+
+
+## Fills the bulge between the outer deck chord [param a3] - [param b3] (rows at fa, fb of segment
+## [param seg], side [param side]) and the frozen deck edge (_barrier) with a fan polygon: the chord's ends
+## moved STEP_OVERLAP into the cell, then the frozen edge points where _edge_fan_fs split the chord (each at
+## its frozen support height, _sample_at; a point inside the chord is put on the chord). Nothing when the
+## frozen edge stays within DECK_EDGE_TOL of the chord or never leaves it. Not part of the watertight
+## edge count: an overlapping skirt, like the step slivers.
+static func _edge_fan(c: DeckCtx, seg: int, yc: float, fa: float, fb: float, a3: Vector3, b3: Vector3, side: int,
+		cache: Dictionary) -> void:
+	var bp: BakePath = c.bp
+	var fs: PackedFloat32Array = PackedFloat32Array()
+	_edge_fan_fs(bp, seg, fa, fb, side, 0, fs, cache)
+	if fs.is_empty():
+		return
+	var a2: Vector2 = Vector2(a3.x, a3.z)
+	var b2: Vector2 = Vector2(b3.x, b3.z)
+	var u: Vector2 = bp.normal(seg, (fa + fb) * 0.5).normalized() * float(side)
+	var shift: Vector2 = -u * STEP_OVERLAP
+	var poly: PackedVector2Array = PackedVector2Array([a2 + shift])
+	var verts: Array[Vector3] = [Vector3(a3.x + shift.x, a3.y, a3.z + shift.y)]
+	var outside: bool = false
+	for f in fs:
+		var p: Vector2 = _cached_edge(bp, seg, f, side, cache)
+		var on_chord: Vector2 = a2.lerp(b2, (f - fa) / (fb - fa))
+		if (p - on_chord).dot(u) > DECK_EDGE_TOL:
+			outside = true
+		else:
+			p = on_chord
+		poly.append(p)
+		verts.append(Vector3(p.x, _sample_at(c, p, seg, yc).y, p.y))
+	if not outside:
+		return
+	poly.append(b2 + shift)
+	verts.append(Vector3(b3.x + shift.x, b3.y, b3.z + shift.y))
+	var idx: PackedInt32Array = Geometry2D.triangulate_polygon(poly)
+	if idx.is_empty():
+		c.acc.edge_fans_failed += 1
+		return
+	c.acc.edge_fans += 1
+	for k in range(0, idx.size(), 3):
+		c.acc.edge_fan_triangles += 1
+		_ground_tri(verts[idx[k]], verts[idx[k + 1]], verts[idx[k + 2]], c.local, c.level_tol, c.pad_tol, c.road_id, c.acc)
+
+
+## Appends, in order, the split fractions of chord interval [fa, fb] on [param side] to [param out]: the
+## interval is halved while the frozen deck edge at its 1/4, 1/2 or 3/4 cross-section is more than
+## DECK_EDGE_TOL off the chord between its ends (DECK_EDGE_DEPTH levels). [param cache]: Vector2(f, side)
+## -> barrier point.
+static func _edge_fan_fs(bp: BakePath, seg: int, fa: float, fb: float, side: int, depth: int, out: PackedFloat32Array,
+		cache: Dictionary) -> void:
+	if depth >= DECK_EDGE_DEPTH:
+		return
+	var pa: Vector2 = _cached_edge(bp, seg, fa, side, cache)
+	var pb: Vector2 = _cached_edge(bp, seg, fb, side, cache)
+	var off: float = 0.0
+	for t in [0.25, 0.5, 0.75]:
+		off = maxf(off, _cached_edge(bp, seg, lerpf(fa, fb, t), side, cache).distance_to(pa.lerp(pb, t)))
+	if off <= DECK_EDGE_TOL:
+		return
+	var fm: float = (fa + fb) * 0.5
+	_edge_fan_fs(bp, seg, fa, fm, side, depth + 1, out, cache)
+	out.append(fm)
+	_edge_fan_fs(bp, seg, fm, fb, side, depth + 1, out, cache)
+
+
+static func _cached_edge(bp: BakePath, seg: int, f: float, side: int, cache: Dictionary) -> Vector2:
+	var key: Vector2 = Vector2(f, side)
+	if not cache.has(key):
+		cache[key] = _barrier(bp, seg, f, side, false)
+	return cache[key]
 
 
 ## The boundary row at sample [param vi] seen from segment [param seg] (f = 0 or 1): positions,
@@ -2066,9 +2160,9 @@ static func _bake_walls(bp: BakePath, paths: Array[BakePath], sep: float, ground
 		var k_n: int = maxi(1, ceili((bp.cumulative[seg + 1] - bp.cumulative[seg]) / WALL_STEP))
 		for side in [1, -1]:
 			if not bp.opening.is_empty() and (bp.opening[seg] & (1 if side > 0 else 2)) != 0:
-				acc.walls_dropped_opening += k_n
-				last_end.erase(side)
-				continue
+				# Round 11: the frozen kart is still clamped at the opening's widened wall offset (the JSON
+				# wall_pos / wall_neg carry it; kart_sim clamps before zone_escape), so the wall stands there.
+				acc.walls_in_opening += k_n
 			var p_prev: Vector2 = _wall_point(bp, seg, 0.0, side, shared, seg)
 			for a in k_n:
 				var f0: float = float(a) / float(k_n)

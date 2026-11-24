@@ -439,17 +439,20 @@ func test_cart_and_burst_become_their_shapes_with_their_solid_flags() -> void:
 		assert_str(m.layout_error()).is_empty()
 
 
-## Opening fixture: the +1 side (the loop's inside) has no wall on samples OPEN_FROM..OPEN_TO.
+## Opening fixture: the +1 side (the loop's inside) is open on samples OPEN_FROM..OPEN_TO, its wall
+## offset widened by OPEN_DEPTH m there (as the extractor writes it: TrackModel._main_walls).
 const OPEN_FROM: int = 30
 const OPEN_TO: int = 33
+const OPEN_DEPTH: float = 3.0
 
 
-func test_wall_opening_has_no_wall_and_the_other_side_keeps_its_wall() -> void:
-	# Arrange: open the +1 side over a few samples.
+func test_wall_opening_moves_the_wall_out_to_the_widened_offset() -> void:
+	# Arrange: open the +1 side over a few samples, widening its wall offset as the frozen model does.
 	var doc: Dictionary = _fixture_doc()
-	var opening: Array = doc["paths"][0]["opening"]
+	var path: Dictionary = doc["paths"][0]
 	for i in range(OPEN_FROM, OPEN_TO + 1):
-		opening[i] = 1
+		path["opening"][i] = 1
+		path["wall_pos"][i] = WALL_OFFSET + OPEN_DEPTH
 	var baked: Bake.BakeResult = Bake.bake_doc(doc, _surfaces, _walls)
 	assert_str(baked.problem).is_empty()
 	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
@@ -458,15 +461,21 @@ func test_wall_opening_has_no_wall_and_the_other_side_keeps_its_wall() -> void:
 	var hit: WallHit = WallHit.new()
 	var c: Vector2 = _vertex(OPEN_FROM).lerp(_vertex(OPEN_FROM + 1), 0.5)
 	var inward: Vector2 = -c.normalized()
+	var reach: float = WALL_OFFSET + OPEN_DEPTH + SWEEP_EXTRA
 	# Act: sweep both sides from the centre line in the opening.
-	var to_in: Vector2 = c + inward * (WALL_OFFSET + SWEEP_EXTRA)
+	var to_in: Vector2 = c + inward * reach
 	var blocked_in: bool = _query.sweep_walls(QueryCursor.new(), Vector3(c.x, SWEEP_LIFT, c.y), Vector3(to_in.x, SWEEP_LIFT, to_in.y), SWEEP_RADIUS, 0.0, hit)
-	var to_out: Vector2 = c - inward * (WALL_OFFSET + SWEEP_EXTRA)
+	var in_at: float = (Vector2(hit.point.x, hit.point.z) - c).dot(inward)
+	var to_out: Vector2 = c - inward * reach
 	var blocked_out: bool = _query.sweep_walls(QueryCursor.new(), Vector3(c.x, SWEEP_LIFT, c.y), Vector3(to_out.x, SWEEP_LIFT, to_out.y), SWEEP_RADIUS, 0.0, hit)
-	# Assert
-	assert_int(int(baked.stats["walls_dropped_opening"])).is_greater(0)
-	assert_bool(blocked_in).override_failure_message("a wall stands in the opening").is_false()
+	var out_at: float = (Vector2(hit.point.x, hit.point.z) - c).dot(-inward)
+	# Assert: no wall at the normal offset in the opening; the wall stands at the widened offset (the
+	# frozen clamp); the other side keeps its wall at the normal offset.
+	assert_int(int(baked.stats["wall_pieces_at_opening_offset"])).is_greater(0)
+	assert_bool(blocked_in).is_true()
+	assert_float(in_at).is_equal_approx(WALL_OFFSET + OPEN_DEPTH, WALL_TOL + SWEEP_RADIUS)
 	assert_bool(blocked_out).is_true()
+	assert_float(out_at).is_equal_approx(WALL_OFFSET, WALL_TOL + SWEEP_RADIUS)
 
 
 ## Summed XZ area (m^2) and area-weighted XZ centroid of the ground triangles with surface [param sid].
