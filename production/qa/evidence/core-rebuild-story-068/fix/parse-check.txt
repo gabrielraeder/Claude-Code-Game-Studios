@@ -1,0 +1,35 @@
+== src/core/race_layout.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/core/race_layout.gd
+rc=0
+== tests/unit/race/race_layout_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_layout_test.gd
+rc=0
+== tests/unit/race/race_sim_buffers_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_sim_buffers_test.gd
+rc=0
+== tests/unit/race/race_sim_factory_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_sim_factory_test.gd
+rc=0
+== tests/unit/race/race_sim_stages_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_sim_stages_test.gd
+rc=0
+== tests/unit/race/race_suite_base.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_suite_base.gd
+rc=0
+== production/qa/evidence/core-rebuild-story-068/release_race_probe.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://production/qa/evidence/core-rebuild-story-068/release_race_probe.gd
+rc=0
