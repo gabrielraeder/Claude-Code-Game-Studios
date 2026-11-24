@@ -18,6 +18,13 @@ extends Resource
 ## handling field at its default. The frozen game ignores this field.
 @export var neutral: bool = false
 
+## The handling columns of pack_native(), in column order. The native table (native/src/drive/surface_params.h) has
+## the same list; a test pins both. Flags are packed as 0.0 / 1.0.
+const NATIVE_ROW_KEYS: Array[String] = [
+	"neutral", "max_speed_frac", "drag", "grip_mult", "steer_mult", "drift_allowed",
+	"surface_decel", "boost_ignores", "tail_time", "bump_yaw", "bump_cycles_per_m",
+]
+
 @export_group("Handling")
 ## Speed cap on this surface as a share of the kart's max_speed (1 = no cap).
 @export_range(0.05, 1.0, 0.01) var max_speed_frac: float = 1.0
@@ -86,3 +93,16 @@ extends Resource
 @export var enter_event: StringName = &""
 ## While the kart stays and moves, the event repeats every this many seconds (0 = once on entry).
 @export var repeat_interval: float = 0.0
+
+
+## The handling values as one packed row for the native drive stage (core-rebuild story 011; ADR-0007 section 2): one
+## double per NATIVE_ROW_KEYS entry, flags as 0.0 or 1.0. Look, puff and sound fields are not packed. The native
+## DriveState.validate_packed() checks the value ranges.
+## [codeblock]
+## var row: PackedFloat64Array = grass.pack_native()
+## [/codeblock]
+func pack_native() -> PackedFloat64Array:
+	var row: PackedFloat64Array = PackedFloat64Array()
+	for key: String in NATIVE_ROW_KEYS:
+		row.append(float(get(key)))
+	return row

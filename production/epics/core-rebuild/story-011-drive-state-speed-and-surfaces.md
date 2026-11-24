@@ -1,12 +1,12 @@
 # Story 011: DriveState speed, cap and floor surfaces
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Feature
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-11-24
 
 ## Context
 
@@ -53,10 +53,14 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*As built (native, ADR-0007; the planned GDScript `src/gameplay/driving/` files were not written).*
 
-- `src/gameplay/driving/drive_state.gd` (new)
-- `tests/unit/driving/drive_speed_test.gd`, `tests/unit/driving/driving_fixtures.gd` (new)
+- `native/src/drive/drive_state.h`, `native/src/drive/drive_state.cpp` (new: `DriveState`, speed law in a PER_TICK region)
+- `native/src/drive/surface_params.h`, `native/src/drive/surface_params.cpp` (new: packed `SurfaceSet` -> native table, validated)
+- `native/src/register_types.cpp` (`DriveState` registered)
+- `src/data/surface_type.gd`, `src/data/surface_set.gd` (additive: `pack_native()`, `NATIVE_ROW_KEYS`, `NATIVE_SCHEMA_VERSION`)
+- `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` (new, 27 cases)
+- `tools/core_greps.sh` (two rules: no numeric literal in the drive PER_TICK region; drive names no CollisionQuery/KartBody/src/legacy)
 
 ---
 
@@ -69,8 +73,8 @@
 ## Test Evidence
 
 **Story Type**: Logic
-**Required evidence**: `tests/unit/driving/drive_speed_test.gd`, `tests/unit/driving/driving_fixtures.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Required evidence**: `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
+**Status**: [x] Created; 27 cases pass (`production/qa/evidence/core-rebuild-story-011/drive_test_run5.txt`); measured numbers in `measured_numbers.txt`. Story left In Progress: close-out (own-calls question) is the owner's.
 
 ---
 

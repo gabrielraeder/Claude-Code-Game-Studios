@@ -1,0 +1,8 @@
+M AC1 cart 0->26 (want 1.857) final=26.0 max=26.0 first_tick=112 t=1.86666666666667 monotone_nonincreasing=false
+M AC1 bike 0->24.96 (want 1.371) final=24.96 max=24.96 first_tick=83 t=1.38333333333333 monotone_nonincreasing=false
+M AC2 cart boost 26->35.1 thr0 (want 0.217) final=35.1 max=35.1 first_tick=13 t=0.21666666666667 monotone_nonincreasing=false
+M AC2 cart boost from 0 cap final=35.1 max=35.1 first_tick=51 t=0.85 monotone_nonincreasing=false
+M AC2 bike boost from 0 cap final=33.696 max=33.696 first_tick=38 t=0.63333333333333 monotone_nonincreasing=false
+M AC3 cart 35.1->26 (want 0.506) final=26.0 max=35.1 first_tick=31 t=0.51666666666667 monotone_nonincreasing=true
+M AC4 cart grass (want 14.158) final=14.1577126226131 max=14.1577126226131 first_tick=-1 t=-0.01666666666667 monotone_nonincreasing=false
+M AC4 cart mud id3? (want 10.211) final=10.2110704790219 max=10.2110704790219 first_tick=-1 t=-0.01666666666667 monotone_nonincreasing=false

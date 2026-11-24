@@ -150,6 +150,11 @@ mk_tree() {  # name registered(1/0) suite_text
 	printf '// PER_TICK_BEGIN
 // PER_TICK_END
 ' > "$d/native/src/collision/stub.cpp"
+	# Story 011: the drive rules FAIL on a tree with no drive region, so every scratch tree carries an empty one.
+	mkdir -p "$d/native/src/drive"
+	printf '// PER_TICK_BEGIN
+// PER_TICK_END
+' > "$d/native/src/drive/stub.cpp"
 	# Story 068: the race-stage rule FAILS on a tree without race_sim.cpp, so every scratch tree carries one with all eight stages in a region.
 	mkdir -p "$d/native/src/race"
 	{ printf '// PER_TICK_BEGIN\n'; for st in begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick write_snapshots write_snapshot_row project_progress; do printf 'void RaceSim::%s() {}\n' "$st"; done; printf '// PER_TICK_END\n'; printf '// PER_TICK_BEGIN\ndouble now_usec() {}\nbool all_finite() {}\nBasis basis_from() {}\n// PER_TICK_END\n'; printf 'ClassDB::bind_method(D_METHOD("debug_emit_event", "slot"), &RaceSim::x);\n'; } > "$d/native/src/race/race_sim.cpp"
@@ -171,6 +176,17 @@ case_run greps_zero_suites_is_not_run 1 "NOT RUN: no suite" bash tools/core_grep
 case_run greps_comment_only_mention 1 "FAIL native suites call the shared hash helper .*does not preload" bash tools/core_greps.sh "$G/comment_only"
 case_run greps_name_without_call 1 "FAIL native suites call the shared hash helper .*does not preload" bash tools/core_greps.sh "$G/name_only"
 case_run greps_real_call_passes 0 "PASS native suites call the shared hash helper" bash tools/core_greps.sh "$G/real_call"
+# Story 011 (AC-21): a tuning literal in the drive per-tick region, and a KartBody name in native/src/drive, each FAIL the drive rules.
+mkdir -p "$G/drive_literal" "$G/drive_name"
+cp -R "$G/real_call/." "$G/drive_literal/" && cp -R "$G/real_call/." "$G/drive_name/"
+printf '// PER_TICK_BEGIN
+void f() { double x = 0.5; }
+// PER_TICK_END
+' > "$G/drive_literal/native/src/drive/stub.cpp"
+printf 'KartBody *b;
+' > "$G/drive_name/native/src/drive/stub.h"
+case_run greps_drive_literal 1 "FAIL no numeric tuning literal in the native drive per-tick region" bash tools/core_greps.sh "$G/drive_literal"
+case_run greps_drive_names_kart_body 1 "FAIL native/src/drive names no CollisionQuery, KartBody" bash tools/core_greps.sh "$G/drive_name"
 
 echo "== story 067: the native core_greps rules fail on planted violations, and a clean tree passes"
 P="$TMP/plants"

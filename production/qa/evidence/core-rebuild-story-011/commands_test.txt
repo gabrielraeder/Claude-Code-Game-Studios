@@ -1,0 +1,681 @@
+SH bda92ed2c25ff14a03510a8a3e73baa7c7163139f9b0795377877bc8cc6cef0a
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:9)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:9)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:132)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:100)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:100)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:144)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:153)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:160)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:166)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:178)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:179)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:198)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:199)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:217)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:218)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:234)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:291)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:293)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:319)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:321)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:334)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:335)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:344)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:345)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:398)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:411)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:427)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:453)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:455)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:490)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:528)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:530)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:545)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:547)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:566)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:567)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:588)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:601)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:612)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+   at: GDScript::reload (res://tests/integration/collision/generator_bake_test.gd:627)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+ERROR: Failed to load script "res://tests/integration/collision/generator_bake_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [5] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [6] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [7] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [8] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [9] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [10] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+[38;2;220;20;60mScript errors were detected during test discovery![0m
+[38;2;255;255;255m  Parse Error: Could not preload resource script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:9[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:9[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:132[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:100[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:100[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:144[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:153[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:160[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:166[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:178[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:179[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:198[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:199[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:217[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:218[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:234[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:291[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:293[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:319[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:321[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:334[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:335[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:344[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:345[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:398[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:411[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:427[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:453[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:455[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:490[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:528[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:530[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:545[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:547[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:566[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:567[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:588[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:601[0m
+[38;2;255;255;255m  Parse Error: Could not parse script from "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:612[0m
+[38;2;255;255;255m  Parse Error: Could not resolve script "res://tools/legacy_test_bake.gd".
+	at res://tests/integration/collision/generator_bake_test.gd:627[0m
+[38;2;220;20;60mAbnormal exit with 105[0m
+Run dispose test resources

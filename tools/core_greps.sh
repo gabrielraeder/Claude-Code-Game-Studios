@@ -121,10 +121,10 @@ rule_absent "ToolchainProbe.crash_for_test is not called from tests (story 066)"
 #  - class names declared under src/legacy/ (class_name lines), in .gd code with comment lines and
 #    "..." string literals removed (so a display string such as "Racer" does not count).
 legacy_rule="nothing under src/ outside src/legacy/ loads the legacy tools, their output or src/legacy/ (story 008)"
+legacy_paths='src/legacy/|legacy_track_export|legacy_test_bake|legacy_bake_tri_dump|spline_mesh_equivalence|legacy_tracks'
 if [ ! -d src/legacy ]; then
 	echo "PASS $legacy_rule (src/legacy/ is gone: nothing left to load)"
 else
-	legacy_paths='src/legacy/|legacy_track_export|legacy_test_bake|spline_mesh_equivalence|legacy_tracks'
 	raw=$(grep -rnE --include='*.gd' --include='*.tscn' --include='*.tres' "$legacy_paths" src 2>&1); rc=$?
 	hits=""
 	if [ $rc -ge 2 ]; then
@@ -151,6 +151,16 @@ $class_hits"
 		printf '%s\n' "$hits" | sed 's/^/  /'
 		fails=$((fails + 1))
 	fi
+fi
+
+# Story 008 review (LP 7): an autoload loads in every run of the project, the core included, so no [autoload] entry of
+# project.godot may name the legacy tools, their output or src/legacy/ (the legacy_paths list above). A missing
+# project.godot FAILS (it checked nothing).
+al8_rule="no project.godot autoload names the legacy tools, their output or src/legacy/ (story 008)"
+if [ ! -f project.godot ]; then echo "FAIL $al8_rule (project.godot is missing)"; fails=$((fails + 1)); else
+	al8_all=$(awk '/^\[autoload\]/ { s = 1; next } /^\[/ { s = 0 } s && /=/' project.godot); hits=$(printf '%s\n' "$al8_all" | grep -E "$legacy_paths")
+	if [ -z "$hits" ]; then echo "PASS $al8_rule ($(printf '%s\n' "$al8_all" | grep -c =) autoload entries)"; else
+		echo "FAIL $al8_rule"; printf '%s\n' "$hits" | sed 's/^/  project.godot: /'; fails=$((fails + 1)); fi
 fi
 
 # ---------------------------------------------------------------------------------------------------
@@ -299,6 +309,35 @@ else
 			echo "FAIL $al_rule (autoload script(s):$al_bad)"; fails=$((fails + 1))
 		fi
 	fi
+fi
+
+# Story 011 (Driving and Drift AC-21): the native drive stage holds no tuning literal. In every PER_TICK region of a .cpp under
+# native/src/drive/, a number other than 0, 1, 0.0 and 1.0 (and the -1 spelled as a unary minus on 1) is a FAIL; comments and
+# string literals are skipped. Every tuning value comes from the vehicle or surface table. A rule that finds no region FAILS.
+lit_rule="no numeric tuning literal in the native drive per-tick region (AC-21, story 011)"
+drive_files=$(find native/src/drive -name '*.cpp' 2>/dev/null | sort)
+if [ -z "$drive_files" ] || ! grep -qE '^// PER_TICK_BEGIN' $drive_files 2>/dev/null; then
+	echo "FAIL $lit_rule (NOT RUN: no .cpp with a PER_TICK region under native/src/drive)"; fails=$((fails + 1))
+else
+	hits=$(awk '
+		/^\/\/ PER_TICK_BEGIN/ { inr = 1; next }
+		/^\/\/ PER_TICK_END/ { inr = 0; next }
+		inr && $0 !~ /^[[:space:]]*(\/\/|\/\*|\*)/ {
+			line = $0; sub(/\/\/.*$/, "", line); gsub(/"[^"]*"/, "\"\"", line)
+			while (match(line, /(^|[^A-Za-z0-9_.])[0-9][0-9.]*([eE][-+]?[0-9]+)?f?/)) {
+				tok = substr(line, RSTART, RLENGTH); sub(/^[^0-9]/, "", tok); line = substr(line, RSTART + RLENGTH)
+				if (tok != "0" && tok != "1" && tok != "0.0" && tok != "1.0") print FILENAME ":" FNR ": literal " tok " in: " $0
+			}
+		}' $drive_files 2>&1); lit_rc=$?
+	if [ $lit_rc != 0 ]; then hits="awk failed (exit $lit_rc): $hits"; fi
+	if [ -z "$hits" ]; then echo "PASS $lit_rule ($(printf '%s\n' "$drive_files" | grep -c .) file(s))"; else
+		echo "FAIL $lit_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
+fi
+# Story 011 (AC-21): the drive stage never names CollisionQuery or KartBody (only the body mutates body state) and never reads src/legacy.
+ref_rule="native/src/drive names no CollisionQuery, KartBody or src/legacy (AC-21, story 011)"
+if [ ! -d native/src/drive ]; then echo "FAIL $ref_rule (native/src/drive is missing)"; fails=$((fails + 1)); else
+	hits=$(grep -rnE --include='*.cpp' --include='*.h' 'CollisionQuery|KartBody|src/legacy' native/src/drive 2>&1 | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|\*|/\*)')
+	if [ -z "$hits" ]; then echo "PASS $ref_rule"; else echo "FAIL $ref_rule"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 fi
 
 if [ $fails != 0 ]; then exit 1; fi

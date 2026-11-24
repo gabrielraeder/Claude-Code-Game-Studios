@@ -1,0 +1,250 @@
+#include "drive/drive_state.h"
+
+#include "race/race_layout.h"
+
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/core/error_macros.hpp>
+#include <godot_cpp/variant/variant.hpp>
+
+#include <cmath>
+
+using namespace godot;
+namespace dd = dogworks::drive;
+namespace dk = dogworks::kart;
+namespace rl = dogworks::race;
+
+static_assert(dd::INTENT_ROW_STRIDE == dk::KART_INTENT_FIELD_COUNT, "the bound intent row has one value per KartIntent field");
+
+namespace {
+/// Returns "" when `p_packed` has `p_key` holding a Dictionary, otherwise a message naming the key. Load time only.
+String dictionary_key_problem(const Dictionary &p_packed, const char *p_key) {
+	const String key = String(p_key);
+	if (!p_packed.has(key)) {
+		return String("DriveState packed: key '") + key + "' is missing";
+	}
+	const Variant value = p_packed[key];
+	if (value.get_type() != Variant::DICTIONARY) {
+		return String("DriveState packed: key '") + key + "' must be a Dictionary";
+	}
+	return String();
+}
+} // namespace
+
+// The speed law (tools/core_greps.sh scans this region: no allocation, no print, and no numeric literal other than 0
+// and 1, Driving and Drift AC-21). Every tuning value comes from the vehicle or the surface table.
+// PER_TICK_BEGIN
+namespace {
+/// `p_v` limited to [p_lo, p_hi].
+double clamp_d(double p_v, double p_lo, double p_hi) {
+	return p_v < p_lo ? p_lo : (p_v > p_hi ? p_hi : p_v);
+}
+
+/// `p_from` moved toward `p_to` by at most `p_delta` (GDScript move_toward).
+double move_toward_d(double p_from, double p_to, double p_delta) {
+	if (std::fabs(p_to - p_from) <= p_delta) {
+		return p_to;
+	}
+	return p_from < p_to ? p_from + p_delta : p_from - p_delta;
+}
+} // namespace
+
+void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p_dt) {
+	// The surface in force: looked up by the snapshot's id. An id the table does not hold reads as road (GDD E-16).
+	int16_t row_index = dd::NO_SURFACE_ROW;
+	if (p_surface_id >= 0 && p_surface_id <= dd::MAX_SURFACE_ID) {
+		row_index = surfaces.index_of_id[(size_t)p_surface_id];
+	}
+	if (row_index == dd::NO_SURFACE_ROW) {
+		unknown_surface_count++;
+		row_index = surfaces.index_of_id[(size_t)dd::ROAD_SURFACE_ID];
+	}
+	const dd::SurfaceRow &surface = surfaces.rows[(size_t)row_index];
+
+	const double steer = clamp_d(p_row[rl::DRIVER_STEER], -1.0, 1.0);
+	const double throttle = clamp_d(p_row[rl::DRIVER_THROTTLE], 0.0, 1.0);
+	const double brake = clamp_d(p_row[rl::DRIVER_BRAKE], 0.0, 1.0);
+
+	// Cap (GDD 4.1): a boost replaces the base term; the surface cap is lifted while boosting on a boost_ignores surface.
+	const bool boosting = boost_time > 0.0;
+	const double base_cap = boosting ? vehicle.max_speed * vehicle.boost_speed_mult : vehicle.max_speed;
+	const double surface_cap = vehicle.max_speed * surface.max_speed_frac;
+	const bool surface_capped = surface.max_speed_frac < 1.0 && !(boosting && surface.boost_ignores);
+	const double cap = surface_capped && surface_cap < base_cap ? surface_cap : base_cap;
+	const bool cap_is_surface = surface_capped && cap >= surface_cap;
+
+	double speed = snapshot.speed;
+	// In the air none of the speed law runs: planar speed is kept (GDD 3.1.2). Slope gravity is the body's (AC-5).
+	if (snapshot.grounded) {
+		// Push only raises speed toward the cap and never past it; a boost pushes regardless of throttle.
+		const double push = boosting ? vehicle.accel * vehicle.boost_accel_mult : vehicle.accel * throttle;
+		if (push > 0.0 && speed < cap) {
+			const double pushed = speed + push * p_dt;
+			speed = pushed < cap ? pushed : cap;
+		}
+		if (brake > 0.0) {
+			speed -= (speed > 0.0 ? vehicle.brake * brake : vehicle.accel * vehicle.reverse_accel_frac * brake) * p_dt;
+		}
+		if (throttle <= 0.0 && brake <= 0.0 && !boosting) {
+			speed = move_toward_d(speed, 0.0, vehicle.coast_drag * p_dt);
+		}
+		if (speed > cap) {
+			speed = move_toward_d(speed, cap, (cap_is_surface ? surface.surface_decel : vehicle.overspeed_decel) * p_dt);
+		}
+		if (surface.drag > 0.0 && !(boosting && surface.boost_ignores)) {
+			speed *= std::exp(-surface.drag * p_dt);
+		}
+		speed = speed > -vehicle.reverse_max ? speed : -vehicle.reverse_max;
+	}
+
+	// The intent. Yaw is story 016's (steering, drift, air yaw); grip is the vehicle's grounded grip times the surface's.
+	intent.yaw_rate = 0.0;
+	intent.target_speed = speed;
+	intent.grip = snapshot.grounded ? vehicle.grip * surface.grip_mult : 0.0;
+	intent.hop = false;
+	intent.steer = steer;
+	intent.throttle = throttle - brake;
+
+	// One timer, counted down once per tick (GDD 3.1.6).
+	const double left = boost_time - p_dt;
+	boost_time = left > 0.0 ? left : 0.0;
+}
+// PER_TICK_END
+
+String DriveState::validate_packed(const Dictionary &p_packed) {
+	const Array keys = p_packed.keys();
+	for (int64_t i = 0; i < keys.size(); i++) {
+		const Variant key = keys[i];
+		if (key.get_type() != Variant::STRING || (String(key) != "vehicle" && String(key) != "surfaces")) {
+			return String("DriveState packed: unknown key ") + String(key);
+		}
+	}
+	String problem = dictionary_key_problem(p_packed, "vehicle");
+	if (problem.is_empty()) {
+		problem = dictionary_key_problem(p_packed, "surfaces");
+	}
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	const Dictionary vehicle_packed = p_packed["vehicle"];
+	const Dictionary surfaces_packed = p_packed["surfaces"];
+	problem = dk::parse_vehicle(vehicle_packed, nullptr);
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	return dd::parse_surfaces(surfaces_packed, nullptr);
+}
+
+Ref<DriveState> DriveState::create(const Dictionary &p_packed) {
+	const String problem = validate_packed(p_packed);
+	if (!problem.is_empty()) {
+		ERR_FAIL_V_MSG(Ref<DriveState>(), problem);
+	}
+	Ref<DriveState> state;
+	state.instantiate();
+	const Dictionary vehicle_packed = p_packed["vehicle"];
+	const Dictionary surfaces_packed = p_packed["surfaces"];
+	dk::parse_vehicle(vehicle_packed, &state->vehicle);
+	dd::parse_surfaces(surfaces_packed, &state->surfaces);
+	state->built = true;
+	return state;
+}
+
+PackedStringArray DriveState::surface_row_keys() {
+	PackedStringArray keys;
+	for (int i = 0; i < dd::SURFACE_ROW_STRIDE; i++) {
+		keys.push_back(dd::SURFACE_ROW_KEYS[i]);
+	}
+	return keys;
+}
+
+void DriveState::set_snapshot(double p_speed, bool p_grounded, const Vector3 &p_up) {
+	ERR_FAIL_COND_MSG(!built, "DriveState.set_snapshot: the object is not built (use DriveState.create)");
+	ERR_FAIL_COND_MSG(!std::isfinite(p_speed) || !p_up.is_finite(), "DriveState.set_snapshot: the snapshot is not finite");
+	snapshot.speed = p_speed;
+	snapshot.grounded = p_grounded;
+	snapshot.up = p_up;
+}
+
+void DriveState::drive(const PackedFloat32Array &p_input_row, int64_t p_surface_id, double p_dt) {
+	ERR_FAIL_COND_MSG(!built, "DriveState.drive: the object is not built (use DriveState.create)");
+	ERR_FAIL_COND_MSG(p_input_row.size() != rl::DRIVER_STRIDE, "DriveState.drive: the driver row must hold DRIVER_STRIDE floats");
+	ERR_FAIL_COND_MSG(!std::isfinite(p_dt) || p_dt < 0.0, "DriveState.drive: dt must be finite and >= 0");
+	for (int i = 0; i < rl::DRIVER_STRIDE; i++) {
+		ERR_FAIL_COND_MSG(!std::isfinite(p_input_row[i]), "DriveState.drive: the driver row is not finite");
+	}
+	drive_native(p_input_row.ptr(), p_surface_id, p_dt);
+}
+
+void DriveState::grant_boost(double p_seconds) {
+	ERR_FAIL_COND_MSG(!built, "DriveState.grant_boost: the object is not built (use DriveState.create)");
+	ERR_FAIL_COND_MSG(!std::isfinite(p_seconds), "DriveState.grant_boost: seconds must be finite");
+	boost_time = p_seconds > boost_time ? p_seconds : boost_time;
+}
+
+void DriveState::reset() {
+	ERR_FAIL_COND_MSG(!built, "DriveState.reset: the object is not built (use DriveState.create)");
+	boost_time = 0.0;
+	unknown_surface_count = 0;
+	snapshot = dd::DriveSnapshot();
+	intent.reset();
+}
+
+void DriveState::dispose() {
+	if (!built) {
+		return;
+	}
+	built = false;
+	vehicle = dk::VehicleParams();
+	surfaces = dd::SurfaceTable();
+}
+
+#define DS_GUARD(m_name, m_ret) ERR_FAIL_COND_V_MSG(!built, m_ret, "DriveState." m_name ": the object is not built (use DriveState.create)")
+
+double DriveState::get_target_speed() const { DS_GUARD("get_target_speed", 0.0); return intent.target_speed; }
+double DriveState::get_grip() const { DS_GUARD("get_grip", 0.0); return intent.grip; }
+double DriveState::get_yaw_rate() const { DS_GUARD("get_yaw_rate", 0.0); return intent.yaw_rate; }
+double DriveState::get_steer() const { DS_GUARD("get_steer", 0.0); return intent.steer; }
+double DriveState::get_throttle() const { DS_GUARD("get_throttle", 0.0); return intent.throttle; }
+double DriveState::get_boost_time() const { DS_GUARD("get_boost_time", 0.0); return boost_time; }
+bool DriveState::is_boosting() const { DS_GUARD("is_boosting", false); return boost_time > 0.0; }
+int64_t DriveState::get_unknown_surface_count() const { DS_GUARD("get_unknown_surface_count", 0); return unknown_surface_count; }
+
+PackedFloat64Array DriveState::get_intent_row() const {
+	DS_GUARD("get_intent_row", PackedFloat64Array());
+	PackedFloat64Array row;
+	row.push_back(intent.yaw_rate);
+	row.push_back(intent.target_speed);
+	row.push_back(intent.grip);
+	row.push_back(intent.hop ? 1.0 : 0.0);
+	row.push_back(intent.steer);
+	row.push_back(intent.throttle);
+	return row;
+}
+
+#undef DS_GUARD
+
+void DriveState::_bind_methods() {
+	ClassDB::bind_static_method(get_class_static(), D_METHOD("validate_packed", "packed"), &DriveState::validate_packed);
+	ClassDB::bind_static_method(get_class_static(), D_METHOD("create", "packed"), &DriveState::create);
+	ClassDB::bind_static_method(get_class_static(), D_METHOD("surface_row_keys"), &DriveState::surface_row_keys);
+	ClassDB::bind_method(D_METHOD("set_snapshot", "speed", "grounded", "up"), &DriveState::set_snapshot);
+	ClassDB::bind_method(D_METHOD("drive", "input_row", "surface_id", "dt"), &DriveState::drive);
+	ClassDB::bind_method(D_METHOD("grant_boost", "seconds"), &DriveState::grant_boost);
+	ClassDB::bind_method(D_METHOD("reset"), &DriveState::reset);
+	ClassDB::bind_method(D_METHOD("dispose"), &DriveState::dispose);
+	ClassDB::bind_method(D_METHOD("is_built"), &DriveState::is_built);
+	ClassDB::bind_method(D_METHOD("get_target_speed"), &DriveState::get_target_speed);
+	ClassDB::bind_method(D_METHOD("get_grip"), &DriveState::get_grip);
+	ClassDB::bind_method(D_METHOD("get_yaw_rate"), &DriveState::get_yaw_rate);
+	ClassDB::bind_method(D_METHOD("get_steer"), &DriveState::get_steer);
+	ClassDB::bind_method(D_METHOD("get_throttle"), &DriveState::get_throttle);
+	ClassDB::bind_method(D_METHOD("get_boost_time"), &DriveState::get_boost_time);
+	ClassDB::bind_method(D_METHOD("is_boosting"), &DriveState::is_boosting);
+	ClassDB::bind_method(D_METHOD("get_unknown_surface_count"), &DriveState::get_unknown_surface_count);
+	ClassDB::bind_method(D_METHOD("get_intent_row"), &DriveState::get_intent_row);
+	ClassDB::bind_integer_constant(get_class_static(), "", "INTENT_ROW_STRIDE", dd::INTENT_ROW_STRIDE);
+	ClassDB::bind_integer_constant(get_class_static(), "", "SURFACE_ROW_STRIDE", dd::SURFACE_ROW_STRIDE);
+	ClassDB::bind_integer_constant(get_class_static(), "", "SURFACE_SCHEMA_VERSION", dd::SURFACE_SCHEMA_VERSION);
+	ClassDB::bind_integer_constant(get_class_static(), "", "MAX_SURFACE_ID", dd::MAX_SURFACE_ID);
+	ClassDB::bind_integer_constant(get_class_static(), "", "ROAD_SURFACE_ID", dd::ROAD_SURFACE_ID);
+}

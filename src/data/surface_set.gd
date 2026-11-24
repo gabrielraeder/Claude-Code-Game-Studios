@@ -51,6 +51,8 @@ const CORE_PATH: String = "res://assets/data/core/surface_set.tres"
 ## Largest surface id: ids travel as a u8 on the ADR-0006 wire (ADR-0002). A format limit, not
 ## tuning.
 const MAX_ID: int = 255
+## Schema version of pack_native() (native/src/drive/surface_params.h SURFACE_SCHEMA_VERSION; a test pins both).
+const NATIVE_SCHEMA_VERSION: int = 1
 ## The handling fields a neutral type keeps at the SurfaceType defaults (Track Collision GDD 3.2.2;
 ## ADR-0002: the load check asserts that neutral types hold the field defaults).
 const NEUTRAL_FIELDS: Array[StringName] = [
@@ -134,3 +136,24 @@ static func load_checked(path: String) -> SurfaceSet:
 	if loaded._by_kind.size() != loaded.types.size():
 		loaded._by_kind = by_kind
 	return loaded
+
+
+## The set as plain data for the native drive stage (core-rebuild story 011; ADR-0007 section 2): schema_version,
+## `ids` (PackedInt32Array, one per type in array order) and `rows` (PackedFloat64Array, SurfaceType.NATIVE_ROW_KEYS
+## doubles per type). A null type packs id -1 and NaN values, so the native check names it. Native
+## DriveState.validate_packed() checks ids (0..MAX_ID, unique, road present) and every value.
+## [codeblock]
+## var packed: Dictionary = surfaces.pack_native()
+## [/codeblock]
+func pack_native() -> Dictionary:
+	var ids: PackedInt32Array = PackedInt32Array()
+	var rows: PackedFloat64Array = PackedFloat64Array()
+	for t in types:
+		if t == null:
+			ids.append(-1)
+			for _i in SurfaceType.NATIVE_ROW_KEYS.size():
+				rows.append(NAN)
+			continue
+		ids.append(t.id)
+		rows.append_array(t.pack_native())
+	return {"schema_version": NATIVE_SCHEMA_VERSION, "ids": ids, "rows": rows}
