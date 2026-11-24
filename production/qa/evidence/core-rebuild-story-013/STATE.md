@@ -1,0 +1,8 @@
+- [x] Step 1: read story, GDD, ADRs, KartBody, sweep_walls (2026-11-24). Added coordinator ask: RAII collision stamp around sweep_walls; test collision_usec < stage_usec[STEP_BODIES] with walls in RaceSim.
+- [x] Step 2: C++ edits written (kart_body.h/.cpp: run_wall_phase, CollisionStamp, accessors, EV bits 8-10). Not built yet.
+- [x] Step 3: tests written: tests/unit/kart/kart_body_slide_test.gd, tests/unit/race/race_sim_wall_timing_test.gd, helpers appended to kart_fixtures.gd. Next: build when no scons/godot.
+- Step 4: build started via run_build.sh (waits for godot/scons), log build.txt
+- [x] Step 4: build exit 0, --check PASS (build.txt)
+- [x] Step 5: slide suite 15/15 + timing test pass (slide_run3.txt, slide_run2.txt). Next: measured numbers probe, kart suites, commands.test, regression, core_greps.
+- Step 6: run_final.sh started in background (final_codes.txt has progress)
+- [x] Step 6 done: check 0, parse 0, kart/race/collision suites 489 cases 1 fail, commands.test 595 cases 1 fail, core_greps 0, regression 0. The single failure is race_sim_drive_wiring_test golden hash = TO_BE_RECORDED (story 012 mid-edit, uncommitted). Hash this run: 9db535ee3966f1f35d37d47d1323c5a9dd9577a91e07da16fb2ddfde1373d437. Nothing staged/committed.

@@ -14,6 +14,7 @@
 #include "collision/collision_query.h"
 #include "collision/ground_hit.h"
 #include "collision/query_cursor.h"
+#include "collision/wall_hit.h"
 #include "kart/kart_intent.h"
 #include "kart/vehicle_params.h"
 
@@ -33,6 +34,17 @@ namespace kart {
 /// Event bits kept in the body (ADR-0003 section 8 table). Bits 0 to 6 are the wire bits; this story sets two.
 constexpr int64_t EV_TOOK_OFF = 1 << 0;
 constexpr int64_t EV_TELEPORTED = 1 << 5;
+/// Local-only event bits (ADR-0003 section 8; bits 8 and above never go on the wire). EV_DEPENETRATED is set by every push-out
+/// and by the wall-top guard; EV_DEPEN_GUARD adds the guard cause, EV_DEPEN_MOVER the cause "a mover overlapped the kart".
+constexpr int64_t EV_DEPENETRATED = 1 << 8;
+constexpr int64_t EV_DEPEN_GUARD = 1 << 9;
+constexpr int64_t EV_DEPEN_MOVER = 1 << 10;
+/// Horizontal part of a wall normal below which the contact is a wall top (ADR-0003 section 6 WALL_NORMAL_MIN; a numeric guard).
+constexpr double WALL_NORMAL_MIN = 0.3;
+/// Distance (m) between the sphere centre and the contact point below which the kart counts as over a wall top (a numeric guard).
+constexpr double CONTACT_POINT_EPSILON = 1e-4;
+/// Remaining slide motion (m) at or below which the slide loop ends (a numeric guard: nothing left to sweep).
+constexpr double WALL_MOTION_EPSILON = 1e-6;
 /// Floats in the bound intent row: yaw_rate, target_speed, grip, hop, steer, throttle (KartIntent order).
 constexpr int INTENT_ROW_STRIDE = 6;
 /// Dot product below which up and its target count as opposite (ADR-0003 UP_ANTIPARALLEL_DOT; a numeric guard).
@@ -121,6 +133,26 @@ public:
 		collision_usec = 0.0;
 		return usec;
 	}
+	/// Wall phase read seams (story 013). Each refuses on an unbuilt body.
+	/// Sweeps the slide loop ran in the last tick (never more than slide_max_sweeps).
+	int64_t get_wall_sweeps() const;
+	/// Ticks (since create) in which the loop ended on the sweep cap with motion left over (the motion was dropped).
+	int64_t get_wall_cap_hits() const;
+	/// Ticks (since create) in which a push-out used the whole max_depenetration_per_tick budget and the loop stopped.
+	int64_t get_push_budget_stops() const;
+	/// Push-outs and guard events (since create): every sweep that set EV_DEPENETRATED.
+	int64_t get_depenetrated_count() const;
+	/// Wall-top guard events (since create), the subset of get_depenetrated_count() with the guard cause.
+	int64_t get_depen_guard_count() const;
+	/// True when the last tick had a wall contact (blocking hit, touch or resting contact; not a guard event).
+	bool has_wall_contact() const;
+	/// Unit wall normal on the up plane of the FIRST contact of the last tick (zero without one).
+	Vector3 get_wall_contact_normal() const;
+	/// Wall attribute of the first contact of the last tick (WALL_ATTR_NONE = -1: story 014 uses the default attribute and
+	/// treats the normal as unreliable).
+	int64_t get_wall_contact_attr() const;
+	/// Speed (m/s, >= 0) of the velocity into the wall before the first contact removed it (story 014's response reads it).
+	double get_wall_first_into() const;
 	/// Last stepped tick (-1 before the first step).
 	int64_t get_tick() const;
 	/// GDScript: `snapshot_row() -> PackedFloat32Array`. The write_row() row as an array. Allocates: tests only.
@@ -133,6 +165,12 @@ protected:
 	static void _bind_methods();
 
 private:
+	/// Step 4 (ADR-0003 sections 5 and 6): moves `position` by `p_motion` through the wall slide loop (at most slide_max_sweeps
+	/// sweeps, started_inside handled inside it). Every CollisionQuery call is timed into `collision_usec`.
+	void run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, double p_dt, double p_t);
+	/// Removes from the velocity its component into the wall (unit horizontal normal `p_n`, collider velocity `p_wall_velocity`)
+	/// and records the first contact of the tick (normal, attribute, into-wall speed).
+	void note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_wall_velocity);
 	/// Casts the ground rays from the pose `p_pose` into the scratch arrays. Returns the hit count.
 	int cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t);
 
@@ -141,6 +179,7 @@ private:
 	dogworks::kart::KartConfigParams config;
 	Ref<QueryCursor> cursor;
 	Ref<GroundHit> hits[dogworks::kart::MAX_RAYS];
+	Ref<WallHit> wall_hit;
 	bool hit_valid[dogworks::kart::MAX_RAYS] = { false, false, false, false };
 
 	Vector3 position;
@@ -165,6 +204,15 @@ private:
 	int64_t events = 0;
 	int64_t tick = -1;
 	int ray_hits = 0;
+	int wall_sweeps = 0;
+	int64_t wall_cap_hits = 0;
+	int64_t push_budget_stops = 0;
+	int64_t depenetrated_count = 0;
+	int64_t depen_guard_count = 0;
+	bool wall_contact = false;
+	Vector3 wall_contact_normal;
+	int64_t wall_contact_attr = dogworks::WALL_ATTR_NONE;
+	double wall_first_into = 0.0;
 	/// Microseconds in CollisionQuery calls since the last `take_collision_usec()` (the story 012 stage stamp).
 	double collision_usec = 0.0;
 };

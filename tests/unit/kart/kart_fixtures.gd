@@ -133,3 +133,44 @@ static func packed(vehicle_path: String) -> Dictionary:
 ## One KartIntent row (INTENT_ROW_STRIDE doubles: yaw_rate, target_speed, grip, hop, steer, throttle).
 static func intent(target_speed: float, grip: float, yaw_rate: float = 0.0) -> PackedFloat64Array:
 	return PackedFloat64Array([yaw_rate, target_speed, grip, 0.0, 0.0, 0.0])
+
+
+## Wall-attribute id of the fixture walls (an id of CollisionFixtures.wall_registry(): the "standard" wall).
+const WALL_ATTR_ID: int = 4
+## Ids of shapes 0, 1, 2 of ground_with_wall_shapes (one wall shape per attribute id: the registry's three ids).
+const WALL_ATTR_IDS: Array[int] = [4, 17, 9]
+## Height (m) of the fixture walls, and half-length (m) of the long ones.
+const WALL_HEIGHT: float = 4.0
+const WALL_HALF_LENGTH: float = 50.0
+
+
+## Appends a wall quad whose bottom edge runs from [param bottom0] to [param bottom1] and whose top edge is shifted by
+## [param lean] (a vertical wall has lean = (0, height, 0)); its Godot front faces [param facing].
+static func append_wall(faces: PackedVector3Array, bottom0: Vector3, bottom1: Vector3, lean: Vector3, facing: Vector3) -> void:
+	_append_facing(faces, bottom0, bottom1, bottom0 + lean, facing)
+	_append_facing(faces, bottom1, bottom1 + lean, bottom0 + lean, facing)
+
+
+static func _append_facing(faces: PackedVector3Array, a: Vector3, b: Vector3, c: Vector3, facing: Vector3) -> void:
+	if (c - a).cross(b - a).dot(facing) > 0.0:
+		faces.append_array([a, b, c])
+	else:
+		faces.append_array([a, c, b])
+
+
+## Flat ground plus one wall shape per entry of [param shapes] (each a list of triangle points), shape i carries WALL_ATTR_IDS[i] (at most 3).
+static func ground_with_wall_shapes(shapes: Array[PackedVector3Array]) -> TrackCollisionData:
+	var data: TrackCollisionData = flat_ground()
+	var ids: PackedInt32Array = PackedInt32Array()
+	for i in shapes.size():
+		ids.append(WALL_ATTR_IDS[i])
+	data.wall_faces = shapes
+	data.wall_attr_ids = ids
+	return data
+
+
+## Flat ground plus a vertical wall in the plane x = 0 facing +X, z in [-WALL_HALF_LENGTH, WALL_HALF_LENGTH].
+static func ground_with_x_wall() -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	append_wall(faces, Vector3(0, 0, -WALL_HALF_LENGTH), Vector3(0, 0, WALL_HALF_LENGTH), Vector3(0, WALL_HEIGHT, 0), Vector3.RIGHT)
+	return ground_with_wall_shapes([faces])

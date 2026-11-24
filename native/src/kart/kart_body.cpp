@@ -121,6 +121,18 @@ double now_usec() {
 	return std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count();
 }
 
+/// RAII stamp: adds the microseconds between its construction and destruction to `r_sink`. Put one around every CollisionQuery
+/// call so the collision stage of story 012 covers the ground rays and the wall sweeps alike. Allocation-free.
+struct CollisionStamp {
+	double &sink;
+	const double start;
+	explicit CollisionStamp(double &r_sink) :
+			sink(r_sink), start(now_usec()) {}
+	~CollisionStamp() { sink += now_usec() - start; }
+	CollisionStamp(const CollisionStamp &) = delete;
+	CollisionStamp &operator=(const CollisionStamp &) = delete;
+};
+
 /// Votes among the first `p_n` valid ids equal to `p_ids[p_i]`.
 int votes_of(const int64_t *p_ids, int p_n, int64_t p_id) {
 	int votes = 0;
@@ -138,21 +150,146 @@ Vector3 KartBody::smooth_up(const Vector3 &p_up, const Vector3 &p_target, const 
 	return to_f(unit_d(out_up, dk::UP_PARALLEL_EPSILON, to_d(p_up)));
 }
 
+void KartBody::note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_wall_velocity) {
+	// Into-wall speed of the velocity relative to the wall (a mover's own velocity is not the kart's).
+	const double into = -(double)(velocity - p_wall_velocity).dot(p_n);
+	if (!wall_contact) {
+		wall_contact = true;
+		wall_contact_normal = p_n;
+		wall_contact_attr = p_attr;
+		wall_first_into = into > 0.0 ? into : 0.0;
+	}
+	if (into > 0.0) {
+		velocity += p_n * (real_t)into;
+	}
+}
+
+void KartBody::run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, double p_dt, double p_t) {
+	const double skin = config.wall_skin;
+	const int max_sweeps = (int)config.slide_max_sweeps;
+	const Vector3 centre_offset = up * (real_t)vehicle.sweep_center_height;
+	Vector3 motion = p_motion;
+	double push_left = config.max_depenetration_per_tick;
+	wall_sweeps = 0;
+	wall_contact = false;
+	wall_contact_normal = Vector3();
+	wall_contact_attr = dogworks::WALL_ATTR_NONE;
+	wall_first_into = 0.0;
+	// The first sweep always runs (the rest check at `from` is unconditional, so a kart at rest is checked too), and so does the
+	// retry after a push-out; after a blocking hit the loop goes on only while motion is left.
+	bool must_sweep = true;
+	while (must_sweep || motion.length() > dk::WALL_MOTION_EPSILON) {
+		if (wall_sweeps >= max_sweeps) {
+			// Cap reached: leftover motion is dropped and the kart stays at the last safe point (E-7).
+			wall_cap_hits += motion.length() > dk::WALL_MOTION_EPSILON ? 1 : 0;
+			return;
+		}
+		must_sweep = false;
+		const Vector3 from = position + centre_offset;
+		wall_sweeps++;
+		bool hit = false;
+		{
+			CollisionStamp stamp(collision_usec);
+			hit = p_query.sweep_walls(cursor, from, from + motion, vehicle.radius, p_t, wall_hit);
+		}
+		if (!hit) {
+			position += motion;
+			return;
+		}
+		const WallHit &h = *wall_hit.ptr();
+		const Vector3 n_flat = h.normal - up * h.normal.dot(up);
+		const double n_flat_len = n_flat.length();
+		const Vector3 n_h = n_flat_len > 0.0 ? n_flat / (real_t)n_flat_len : Vector3();
+		const bool usable = n_flat_len >= dk::WALL_NORMAL_MIN;
+		const Vector3 wall_shift = h.collider_velocity * (real_t)p_dt;
+		if (h.started_inside) {
+			const double depth = vehicle.radius - (double)(from - h.point).dot(h.normal);
+			if (depth <= skin) {
+				// Resting contact (a flush touch reads as started_inside, depth about 0): no push-out, no event. The cast is blind from
+				// here, so the motion loses its into-wall part and is taken whole; a second wall ahead is caught next tick.
+				if (usable) {
+					const double into = -(double)(motion - wall_shift).dot(n_h);
+					if (into > 0.0) {
+						motion += n_h * (real_t)into;
+					}
+					note_wall_contact(n_h, h.wall_attr, h.collider_velocity);
+				}
+				position += motion;
+				return;
+			}
+			if (!usable || (from - h.point).length() < dk::CONTACT_POINT_EPSILON) {
+				// Wall-top guard: no push, no wall response. The sweep would return the same overlap again, so the motion is taken whole.
+				events |= dk::EV_DEPENETRATED | dk::EV_DEPEN_GUARD;
+				depenetrated_count++;
+				depen_guard_count++;
+				position += motion;
+				return;
+			}
+			// Push-out along n_h by d / (n . n_h) + skin, inside what is left of the per-tick budget. n . n_h = |n_flat| >= WALL_NORMAL_MIN.
+			const double wanted = depth / (double)h.normal.dot(n_h) + skin;
+			const double pushed = wanted < push_left ? wanted : push_left;
+			position += n_h * (real_t)pushed;
+			push_left -= pushed;
+			events |= dk::EV_DEPENETRATED | (h.collider_id != 0 ? dk::EV_DEPEN_MOVER : 0);
+			depenetrated_count++;
+			note_wall_contact(n_h, h.wall_attr, h.collider_velocity);
+			if (wanted > pushed) {
+				// The budget is spent: the kart may still overlap and the next tick continues; the motion is dropped.
+				push_budget_stops++;
+				return;
+			}
+			const double into = -(double)(motion - wall_shift).dot(n_h);
+			if (into > 0.0) {
+				motion += n_h * (real_t)into;
+			}
+			must_sweep = true;
+			continue;
+		}
+		if (h.fraction >= 1.0) {
+			// Touch: the full move, no slide; the velocity loses its into-wall part (the scrape response is story 014).
+			position += motion;
+			if (usable) {
+				note_wall_contact(n_h, h.wall_attr, h.collider_velocity);
+			}
+			return;
+		}
+		// Blocking hit: advance to the contact less the skin, then slide the remainder along the wall.
+		const double len = motion.length();
+		const double advance = std::max(h.fraction * len - skin, 0.0);
+		const Vector3 dir = motion / (real_t)len;
+		position += dir * (real_t)advance;
+		motion -= dir * (real_t)advance;
+		if (!usable) {
+			// No horizontal normal to slide along (a floor-like wall face): the kart is stopped here.
+			return;
+		}
+		note_wall_contact(n_h, h.wall_attr, h.collider_velocity);
+		const double into = -(double)(motion - wall_shift).dot(n_h);
+		if (into > 0.0) {
+			motion += n_h * (real_t)into;
+		}
+	}
+	// The remaining motion is below WALL_MOTION_EPSILON: nothing left to sweep.
+	position += motion;
+}
+
 int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t) {
 	const double max_dist = vehicle.probe_lift + vehicle.air_takeoff_gap + vehicle.ride_snap_margin;
 	const Vector3 dir = -up;
 	const int count = (int)vehicle.ground_probe_points.size();
 	int valid = 0;
-	const double stamp = now_usec();
 	for (int i = 0; i < count; i++) {
 		const Vector3 point = position + p_pose.xform(vehicle.ground_probe_points[i]);
 		const Vector3 origin = point + up * (real_t)vehicle.probe_lift;
 		// A miss leaves the hit untouched, and a SURFACE_NONE hit has no usable face: both count as a miss.
-		const bool hit = p_query.cast_ground(cursor, origin, dir, max_dist, p_t, hits[i]);
+		bool hit = false;
+		{
+			CollisionStamp stamp(collision_usec);
+			hit = p_query.cast_ground(cursor, origin, dir, max_dist, p_t, hits[i]);
+		}
 		hit_valid[i] = hit && hits[i]->surface_id != dogworks::SURFACE_NONE;
 		valid += hit_valid[i] ? 1 : 0;
 	}
-	collision_usec += now_usec() - stamp;
 	return valid;
 }
 
@@ -187,9 +324,8 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		air_time += dt;
 	}
 	// Step 3.4: the proposed motion (knock, pending push and carry are zero until stories 022 and 021).
-	position += velocity * (real_t)dt;
-
-	// Step 4: the wall slide loop is a stub (stories 013 and 014).
+	// Step 4: the wall slide loop moves the kart by it (story 013; speed loss, scrape and rebound are story 014).
+	run_wall_phase(query, velocity * (real_t)dt, dt, p_t);
 
 	// Step 5: ground rays at the moved point (cast while airborne too: story 015 re-grounds from them).
 	ray_hits = cast_rays(query, pose, p_t);
@@ -378,6 +514,7 @@ Ref<KartBody> KartBody::create(const Dictionary &p_packed) {
 	for (int i = 0; i < dk::MAX_RAYS; i++) {
 		body->hits[i].instantiate();
 	}
+	body->wall_hit.instantiate();
 	// The default gravity vector is -world_up x air_gravity (ADR-0003 section 2); world up is the +Y axis of the world.
 	body->gravity = Vector3(0, 1, 0) * (real_t)-body->vehicle.air_gravity;
 	body->basis = Basis();
@@ -410,6 +547,11 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	for (int i = 0; i < dk::MAX_RAYS; i++) {
 		hit_valid[i] = false;
 	}
+	wall_sweeps = 0;
+	wall_contact = false;
+	wall_contact_normal = Vector3();
+	wall_contact_attr = dogworks::WALL_ATTR_NONE;
+	wall_first_into = 0.0;
 	surface_id = 0;
 	support_id = 0;
 	events = dk::EV_TELEPORTED;
@@ -427,6 +569,7 @@ void KartBody::dispose() {
 	}
 	built = false;
 	cursor.unref();
+	wall_hit.unref();
 	for (int i = 0; i < dk::MAX_RAYS; i++) {
 		hits[i].unref();
 		hit_valid[i] = false;
@@ -450,6 +593,15 @@ int64_t KartBody::get_support_id() const { KB_GUARD("support_id", 0); return sup
 Vector3 KartBody::get_ground_normal() const { KB_GUARD("ground_normal", Vector3()); return ground_normal; }
 int64_t KartBody::get_events() const { KB_GUARD("events", 0); return events; }
 int64_t KartBody::get_ray_hit_count() const { KB_GUARD("ray_hit_count", 0); return ray_hits; }
+int64_t KartBody::get_wall_sweeps() const { KB_GUARD("wall_sweeps", 0); return wall_sweeps; }
+int64_t KartBody::get_wall_cap_hits() const { KB_GUARD("wall_cap_hits", 0); return wall_cap_hits; }
+int64_t KartBody::get_push_budget_stops() const { KB_GUARD("push_budget_stops", 0); return push_budget_stops; }
+int64_t KartBody::get_depenetrated_count() const { KB_GUARD("depenetrated_count", 0); return depenetrated_count; }
+int64_t KartBody::get_depen_guard_count() const { KB_GUARD("depen_guard_count", 0); return depen_guard_count; }
+bool KartBody::has_wall_contact() const { KB_GUARD("wall_contact", false); return wall_contact; }
+Vector3 KartBody::get_wall_contact_normal() const { KB_GUARD("wall_contact_normal", Vector3()); return wall_contact_normal; }
+int64_t KartBody::get_wall_contact_attr() const { KB_GUARD("wall_contact_attr", dogworks::WALL_ATTR_NONE); return wall_contact_attr; }
+double KartBody::get_wall_first_into() const { KB_GUARD("wall_first_into", 0.0); return wall_first_into; }
 int64_t KartBody::get_tick() const { KB_GUARD("tick", -1); return tick; }
 
 void KartBody::clear_events() {
@@ -491,8 +643,20 @@ void KartBody::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("clear_events"), &KartBody::clear_events);
 	ClassDB::bind_method(D_METHOD("get_ray_hit_count"), &KartBody::get_ray_hit_count);
 	ClassDB::bind_method(D_METHOD("get_tick"), &KartBody::get_tick);
+	ClassDB::bind_method(D_METHOD("get_wall_sweeps"), &KartBody::get_wall_sweeps);
+	ClassDB::bind_method(D_METHOD("get_wall_cap_hits"), &KartBody::get_wall_cap_hits);
+	ClassDB::bind_method(D_METHOD("get_push_budget_stops"), &KartBody::get_push_budget_stops);
+	ClassDB::bind_method(D_METHOD("get_depenetrated_count"), &KartBody::get_depenetrated_count);
+	ClassDB::bind_method(D_METHOD("get_depen_guard_count"), &KartBody::get_depen_guard_count);
+	ClassDB::bind_method(D_METHOD("has_wall_contact"), &KartBody::has_wall_contact);
+	ClassDB::bind_method(D_METHOD("get_wall_contact_normal"), &KartBody::get_wall_contact_normal);
+	ClassDB::bind_method(D_METHOD("get_wall_contact_attr"), &KartBody::get_wall_contact_attr);
+	ClassDB::bind_method(D_METHOD("get_wall_first_into"), &KartBody::get_wall_first_into);
 	ClassDB::bind_method(D_METHOD("snapshot_row"), &KartBody::snapshot_row);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TOOK_OFF", dk::EV_TOOK_OFF);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TELEPORTED", dk::EV_TELEPORTED);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_DEPENETRATED", dk::EV_DEPENETRATED);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_DEPEN_GUARD", dk::EV_DEPEN_GUARD);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_DEPEN_MOVER", dk::EV_DEPEN_MOVER);
 	ClassDB::bind_integer_constant(get_class_static(), "", "INTENT_ROW_STRIDE", dk::INTENT_ROW_STRIDE);
 }

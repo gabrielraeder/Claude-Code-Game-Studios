@@ -1,0 +1,383 @@
+extends GdUnitTestSuite
+## Core-rebuild story 013: the native KartBody wall slide loop and push-out (ADR-0003 sections 5 and 6, GDD 3.1.5, 3.1.6, 4.9).
+## Fixtures are code-built walls on flat ground (kart_fixtures.gd). The cart sweep sphere has radius 1.0 and its centre 1.0 m
+## above the position, so a wall in the plane x = 0 is touched by a kart at x = 1.0.
+##
+## Story acceptance criteria -> GDD source -> tests:
+##   Loop cap and touch (Kart Physics AC-6)
+##       test_slide_loop_never_exceeds_three_sweeps_in_an_acute_wedge, test_wedge_reaches_the_cap_and_counts_it,
+##       test_clear_cast_with_rest_hit_at_to_moves_the_full_motion
+##   Push-out (AC-7)
+##       test_vertical_wall_0_3_inside_is_clear_within_two_ticks, test_sloped_wall_45_degrees_0_3_inside_is_clear_within_two_ticks,
+##       test_edge_0_3_inside_is_clear_within_two_ticks, test_inner_corner_clears_in_two_push_out_sweeps,
+##       test_deep_inner_corner_never_moves_more_than_the_cap_per_tick
+##   Wall-top guard (AC-8)
+##       test_wall_top_guard_sets_the_event_and_changes_nothing_else, test_wall_top_guard_at_rest_has_no_horizontal_push
+## Plus: resting contact (no event, no push), sliding along a wall at 45 degrees, determinism, accessor refusals.
+
+const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
+const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
+
+const T: float = 0.0
+## Sweep sphere radius of the cart (m), the push-out cap per tick and wall_skin (kart_physics.tres), and a position tolerance.
+const RADIUS: float = 1.0
+const MAX_PUSH: float = 0.25
+const WALL_SKIN: float = 0.02
+const POS_TOL: float = 1e-4
+## Depth (m) the kart starts inside the wall in the AC-7 cases.
+const DEPTH: float = 0.3
+## Depths (m) of the shallow inner corner (pushes 0.12 and 0.08 fit the 0.25 budget).
+const CORNER_DEPTH_A: float = 0.10
+const CORNER_DEPTH_B: float = 0.06
+## Half-angle (degrees) of the acute wedge, the speed (m/s) that drives into it (1 m per tick), start distance and wall length (m).
+const WEDGE_HALF_ANGLE: float = 20.0
+const WEDGE_SPEED: float = 60.0
+const WEDGE_START_DISTANCE: float = 3.5
+const WEDGE_LENGTH: float = 30.0
+const DETERMINISM_TICKS: int = 240
+const SLIDE_TICKS: int = 120
+
+var _queries: Array[CollisionQuery] = []
+var _bodies: Array[KartBody] = []
+
+
+func before() -> void:
+	assert_str(_GUARD.problem()).is_empty()
+
+
+func after_test() -> void:
+	for body: KartBody in _bodies:
+		body.dispose()
+	_bodies.clear()
+	for query: CollisionQuery in _queries:
+		query.dispose()
+	_queries.clear()
+
+
+# --- helpers --------------------------------------------------------------------------------------------------------
+
+func _query(data: TrackCollisionData) -> CollisionQuery:
+	var checked: CollisionBootCheck.CheckedQuery = Fixtures.checked(data)
+	assert_str(checked.problem).is_empty()
+	_queries.append(checked.query)
+	return checked.query
+
+
+func _body(at: Vector3, heading: Vector3 = Vector3(0, 0, -1)) -> KartBody:
+	var body: KartBody = KartBody.create(Fixtures.packed(KartDataLoader.CART_PATH))
+	assert_object(body).is_not_null()
+	_bodies.append(body)
+	body.place(at, Fixtures.pose_basis(Vector3.UP, heading))
+	return body
+
+
+func _grip() -> float:
+	return KartDataLoader.load_vehicle(KartDataLoader.CART_PATH).grip
+
+
+func _rest_row() -> PackedFloat64Array:
+	return Fixtures.intent(0.0, _grip())
+
+
+func _flat_length(v: Vector3) -> float:
+	return Vector2(v.x, v.z).length()
+
+
+## Steps [param body] at rest [param ticks] times; returns the horizontal displacement of each tick.
+func _rest_ticks(body: KartBody, query: CollisionQuery, ticks: int) -> PackedFloat64Array:
+	var moves: PackedFloat64Array = PackedFloat64Array()
+	for i in ticks:
+		var before_pos: Vector3 = body.get_position()
+		body.step(_rest_row(), query, T)
+		moves.append(_flat_length(body.get_position() - before_pos))
+	return moves
+
+
+## Acute wedge, apex at the origin opening toward +Z, half-angle WEDGE_HALF_ANGLE.
+func _wedge() -> TrackCollisionData:
+	var a: float = deg_to_rad(WEDGE_HALF_ANGLE)
+	var dir_a: Vector3 = Vector3(sin(a), 0, cos(a))
+	var dir_b: Vector3 = Vector3(-sin(a), 0, cos(a))
+	var wall_a: PackedVector3Array = PackedVector3Array()
+	var wall_b: PackedVector3Array = PackedVector3Array()
+	Fixtures.append_wall(wall_a, Vector3.ZERO, dir_a * WEDGE_LENGTH, Vector3(0, Fixtures.WALL_HEIGHT, 0), Vector3(-cos(a), 0, sin(a)))
+	Fixtures.append_wall(wall_b, Vector3.ZERO, dir_b * WEDGE_LENGTH, Vector3(0, Fixtures.WALL_HEIGHT, 0), Vector3(cos(a), 0, sin(a)))
+	return Fixtures.ground_with_wall_shapes([wall_a, wall_b])
+
+
+## Drives a kart down the wedge's bisector for [param ticks]; returns the body, the largest sweep count and the position trace.
+func _drive_wedge(ticks: int) -> Dictionary:
+	var query: CollisionQuery = _query(_wedge())
+	var body: KartBody = _body(Vector3(0, 0, WEDGE_START_DISTANCE))
+	var row: PackedFloat64Array = Fixtures.intent(WEDGE_SPEED, _grip())
+	var most: int = 0
+	var trace: PackedVector3Array = PackedVector3Array()
+	for i in ticks:
+		body.step(row, query, T)
+		most = maxi(most, body.get_wall_sweeps())
+		trace.append(body.get_position())
+	return {"body": body, "most": most, "trace": trace}
+
+
+# --- AC-6: loop cap and touch ---------------------------------------------------------------------------------------
+
+func test_slide_loop_never_exceeds_three_sweeps_in_an_acute_wedge() -> void:
+	# Act
+	var run: Dictionary = _drive_wedge(60)
+	# Assert
+	assert_int(run["most"]).is_less_equal(3)
+	assert_int(run["most"]).is_greater(0)
+
+
+func test_wedge_reaches_the_cap_and_counts_it() -> void:
+	# Act
+	var run: Dictionary = _drive_wedge(60)
+	var body: KartBody = run["body"]
+	# Assert: some tick ran all 3 sweeps with motion left over, which is dropped and counted.
+	assert_int(run["most"]).is_equal(3)
+	assert_int(body.get_wall_cap_hits()).is_greater(0)
+
+
+func test_clear_cast_with_rest_hit_at_to_moves_the_full_motion() -> void:
+	# Arrange: measure one free tick heading -X, then put the wall exactly so the sphere ends flush against it.
+	var start: Vector3 = Vector3(20, 0, 0)
+	var row: PackedFloat64Array = Fixtures.intent(30.0, _grip())
+	var free: KartBody = _body(start, Vector3.LEFT)
+	free.step(row, _query(Fixtures.flat_ground()), T)
+	var moved: float = start.x - free.get_position().x
+	assert_float(moved).is_greater(0.05)
+	var wall_x: float = start.x - moved - RADIUS
+	var faces: PackedVector3Array = PackedVector3Array()
+	Fixtures.append_wall(faces, Vector3(wall_x, 0, -50), Vector3(wall_x, 0, 50), Vector3(0, Fixtures.WALL_HEIGHT, 0), Vector3.RIGHT)
+	var query: CollisionQuery = _query(Fixtures.ground_with_wall_shapes([faces]))
+	var body: KartBody = _body(start, Vector3.LEFT)
+	# Act
+	body.step(row, query, T)
+	# Assert: the full motion (a blocking hit would stop 0.02 m short), one sweep, no slide, no push-out.
+	assert_float(body.get_position().x).is_equal_approx(start.x - moved, POS_TOL)
+	assert_int(body.get_wall_sweeps()).is_equal(1)
+	assert_bool(body.has_wall_contact()).is_true()
+	assert_int(body.get_depenetrated_count()).is_equal(0)
+	# The into-wall velocity is removed and recorded for story 014.
+	assert_float(body.get_velocity().x).is_equal_approx(0.0, 1e-5)
+	assert_float(body.get_wall_first_into()).is_greater(1.0)
+	assert_int(body.get_wall_contact_attr()).is_equal(Fixtures.WALL_ATTR_ID)
+	assert_vector(body.get_wall_contact_normal()).is_equal_approx(Vector3.RIGHT, Vector3(1e-4, 1e-4, 1e-4))
+
+
+# --- AC-7: push-out ---------------------------------------------------------------------------------------------------
+
+## The AC-7 shape: tick 1 pushes exactly the cap, no tick more, and the sphere is clear after tick 2.
+func _assert_pushed_out(body: KartBody, query: CollisionQuery, gap_of: Callable) -> void:
+	assert_float(gap_of.call(body.get_position())).is_less(-0.2)
+	var moves: PackedFloat64Array = _rest_ticks(body, query, 2)
+	for i in moves.size():
+		assert_float(moves[i]).override_failure_message("tick %d moved %f" % [i + 1, moves[i]]).is_less_equal(MAX_PUSH + POS_TOL)
+	assert_float(moves[0]).is_equal_approx(MAX_PUSH, POS_TOL)
+	assert_float(gap_of.call(body.get_position())).is_greater_equal(-POS_TOL)
+	assert_int(body.get_depenetrated_count()).is_equal(2)
+	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_not_equal(0)
+	assert_int(body.get_events() & KartBody.EV_DEPEN_GUARD).is_equal(0)
+
+
+func test_vertical_wall_0_3_inside_is_clear_within_two_ticks() -> void:
+	# Arrange: wall x = 0 facing +X; the centre at x = 0.7 is 0.3 inside.
+	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
+	var body: KartBody = _body(Vector3(RADIUS - DEPTH, 0, 0))
+	# Act / Assert: tick 1 pushes the cap (0.25), tick 2 pushes 0.05 + skin.
+	_assert_pushed_out(body, query, func(p: Vector3) -> float: return p.x - RADIUS)
+	assert_float(body.get_position().x).is_equal_approx(RADIUS + WALL_SKIN, POS_TOL)
+
+
+func test_sloped_wall_45_degrees_0_3_inside_is_clear_within_two_ticks() -> void:
+	# Arrange: the wall leans back 45 degrees: bottom edge on x = 0, top edge at x = -4, normal (1, 1, 0) / sqrt 2.
+	var faces: PackedVector3Array = PackedVector3Array()
+	Fixtures.append_wall(faces, Vector3(0, 0, -50), Vector3(0, 0, 50), Vector3(-4, 4, 0), Vector3(1, 1, 0).normalized())
+	var query: CollisionQuery = _query(Fixtures.ground_with_wall_shapes([faces]))
+	# The centre (cx, 1, 0) is at normal distance (cx + 1) / sqrt 2; 0.3 inside means 0.7.
+	var cx: float = (RADIUS - DEPTH) * sqrt(2.0) - 1.0
+	var body: KartBody = _body(Vector3(cx, 0, 0))
+	# Act / Assert: the gap is measured along the wall normal; tick 1 pushes the cap, tick 2 the d / (n . n_h) + skin rest.
+	_assert_pushed_out(body, query, func(p: Vector3) -> float: return (p.x + 1.0) / sqrt(2.0) - RADIUS)
+
+
+func test_edge_0_3_inside_is_clear_within_two_ticks() -> void:
+	# Arrange: a wall in x = 0 that ends at z = 0; the centre sits 0.7 from the vertical end edge, 45 degrees off the wall plane.
+	var faces: PackedVector3Array = PackedVector3Array()
+	Fixtures.append_wall(faces, Vector3(0, 0, -50), Vector3(0, 0, 0), Vector3(0, Fixtures.WALL_HEIGHT, 0), Vector3.RIGHT)
+	var query: CollisionQuery = _query(Fixtures.ground_with_wall_shapes([faces]))
+	var offset: float = (RADIUS - DEPTH) / sqrt(2.0)
+	var body: KartBody = _body(Vector3(offset, 0, offset))
+	# Act / Assert: the gap is the distance from the edge line minus the radius.
+	_assert_pushed_out(body, query, func(p: Vector3) -> float: return Vector2(p.x, p.z).length() - RADIUS)
+
+
+## An inner corner at the origin: wall A in x = 0 facing +X (z >= 0), wall B in z = 0 facing +Z (x >= 0); drivable x > 0, z > 0.
+## Returns [query, body] with the kart [param depth_a] inside A and [param depth_b] inside B.
+func _corner(depth_a: float, depth_b: float) -> Array:
+	var wall_a: PackedVector3Array = PackedVector3Array()
+	var wall_b: PackedVector3Array = PackedVector3Array()
+	Fixtures.append_wall(wall_a, Vector3.ZERO, Vector3(0, 0, 50), Vector3(0, Fixtures.WALL_HEIGHT, 0), Vector3.RIGHT)
+	Fixtures.append_wall(wall_b, Vector3.ZERO, Vector3(50, 0, 0), Vector3(0, Fixtures.WALL_HEIGHT, 0), Vector3.BACK)
+	var query: CollisionQuery = _query(Fixtures.ground_with_wall_shapes([wall_a, wall_b]))
+	return [query, _body(Vector3(RADIUS - depth_a, 0, RADIUS - depth_b))]
+
+
+func test_inner_corner_clears_in_two_push_out_sweeps() -> void:
+	# Arrange: 0.10 m into wall A and 0.06 m into wall B (rest reports only the deepest, so one sweep each).
+	var pair: Array = _corner(CORNER_DEPTH_A, CORNER_DEPTH_B)
+	var query: CollisionQuery = pair[0]
+	var body: KartBody = pair[1]
+	# Act
+	body.step(_rest_row(), query, T)
+	# Assert: exactly 2 push-outs, each depth + skin, and the sphere is clear of both walls.
+	assert_int(body.get_depenetrated_count()).is_equal(2)
+	assert_float(body.get_position().x).is_equal_approx(RADIUS + WALL_SKIN, POS_TOL)
+	assert_float(body.get_position().z).is_equal_approx(RADIUS + WALL_SKIN, POS_TOL)
+	assert_int(body.get_push_budget_stops()).is_equal(0)
+	# A second tick finds nothing to push.
+	body.clear_events()
+	body.step(_rest_row(), query, T)
+	assert_int(body.get_depenetrated_count()).is_equal(2)
+	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_equal(0)
+
+
+func test_deep_inner_corner_never_moves_more_than_the_cap_per_tick() -> void:
+	# Arrange: 0.3 m into both walls: the per-tick budget spreads the push over several ticks.
+	var pair: Array = _corner(DEPTH, DEPTH)
+	var query: CollisionQuery = pair[0]
+	var body: KartBody = pair[1]
+	# Act
+	var moves: PackedFloat64Array = _rest_ticks(body, query, 8)
+	# Assert: each tick moves at most the cap (the two axes are pushed in sequence from one budget), then both walls are clear.
+	for i in moves.size():
+		assert_float(moves[i]).override_failure_message("tick %d" % (i + 1)).is_less_equal(MAX_PUSH + POS_TOL)
+	assert_float(body.get_position().x).is_greater_equal(RADIUS - POS_TOL)
+	assert_float(body.get_position().z).is_greater_equal(RADIUS - POS_TOL)
+	assert_int(body.get_push_budget_stops()).is_greater(0)
+
+
+# --- AC-8: wall-top guard ---------------------------------------------------------------------------------------------
+
+## Flat ground plus an up-facing wall-layer quad at y = 0.5 under the kart (centre height 1.0: depth 0.5, n_h = 0).
+func _wall_top() -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var h: float = Fixtures.WALL_HALF_LENGTH
+	var y: float = 0.5
+	faces.append_array([Vector3(-h, y, -h), Vector3(h, y, -h), Vector3(-h, y, h)])
+	faces.append_array([Vector3(h, y, -h), Vector3(h, y, h), Vector3(-h, y, h)])
+	return Fixtures.ground_with_wall_shapes([faces])
+
+
+func test_wall_top_guard_sets_the_event_and_changes_nothing_else() -> void:
+	# Arrange: the same drive on plain ground is the control.
+	var row: PackedFloat64Array = Fixtures.intent(10.0, _grip())
+	var control: KartBody = _body(Vector3.ZERO)
+	var control_query: CollisionQuery = _query(Fixtures.flat_ground())
+	var body: KartBody = _body(Vector3.ZERO)
+	var query: CollisionQuery = _query(_wall_top())
+	for i in 10:
+		# Act
+		control.step(row, control_query, T)
+		body.step(row, query, T)
+		# Assert: no wall response and no push: the same position, velocity and speed as the control.
+		assert_vector(body.get_position()).is_equal_approx(control.get_position(), Vector3(1e-6, 1e-6, 1e-6))
+		assert_vector(body.get_velocity()).is_equal_approx(control.get_velocity(), Vector3(1e-6, 1e-6, 1e-6))
+		assert_float(body.get_speed()).is_equal(control.get_speed())
+		assert_bool(body.get_position().is_finite()).is_true()
+		assert_bool(body.has_wall_contact()).is_false()
+	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_not_equal(0)
+	assert_int(body.get_events() & KartBody.EV_DEPEN_GUARD).is_not_equal(0)
+	assert_int(body.get_depen_guard_count()).is_equal(10)
+	assert_int(body.get_depenetrated_count()).is_equal(10)
+	assert_int(control.get_depenetrated_count()).is_equal(0)
+
+
+func test_wall_top_guard_at_rest_has_no_horizontal_push() -> void:
+	# Arrange / Act
+	var query: CollisionQuery = _query(_wall_top())
+	var body: KartBody = _body(Vector3(3, 0, -2))
+	body.step(_rest_row(), query, T)
+	# Assert: a division by n . n_h (n_h is zero here) would give NaN: the position is finite and did not move sideways.
+	assert_bool(body.get_position().is_finite()).is_true()
+	assert_float(body.get_position().x).is_equal_approx(3.0, POS_TOL)
+	assert_float(body.get_position().z).is_equal_approx(-2.0, POS_TOL)
+	assert_int(body.get_events() & KartBody.EV_DEPEN_GUARD).is_not_equal(0)
+
+
+# --- resting contact, sliding, determinism ----------------------------------------------------------------------------
+
+func test_flush_resting_contact_has_no_push_out_and_no_event() -> void:
+	# Arrange: 0.01 m deep (below wall_skin 0.02), driving into the wall.
+	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
+	var body: KartBody = _body(Vector3(RADIUS - 0.01, 0, 0), Vector3.LEFT)
+	var row: PackedFloat64Array = Fixtures.intent(12.0, _grip())
+	for i in 30:
+		# Act
+		body.step(row, query, T)
+		# Assert
+		assert_float(body.get_position().x).is_equal_approx(RADIUS - 0.01, POS_TOL)
+	assert_int(body.get_depenetrated_count()).is_equal(0)
+	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_equal(0)
+	assert_bool(body.has_wall_contact()).is_true()
+	assert_float(body.get_velocity().x).is_greater_equal(-1e-4)
+
+
+func test_resting_contact_moving_away_takes_the_full_motion() -> void:
+	# Arrange
+	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
+	var body: KartBody = _body(Vector3(RADIUS - 0.01, 0, 0), Vector3.RIGHT)
+	# Act
+	body.step(Fixtures.intent(12.0, _grip()), query, T)
+	# Assert
+	assert_float(body.get_position().x).is_greater(RADIUS)
+	assert_int(body.get_depenetrated_count()).is_equal(0)
+
+
+func test_driving_at_45_degrees_slides_along_the_wall_without_entering_it() -> void:
+	# Arrange: heading 45 degrees off the wall, the start 4 m from it.
+	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
+	var body: KartBody = _body(Vector3(4, 0, 0), Vector3(-1, 0, -1))
+	var row: PackedFloat64Array = Fixtures.intent(12.0, _grip())
+	var most: int = 0
+	for i in SLIDE_TICKS:
+		# Act
+		body.step(row, query, T)
+		most = maxi(most, body.get_wall_sweeps())
+		# Assert: never inside the wall beyond the skin.
+		assert_float(body.get_position().x).override_failure_message("tick %d x %f" % [i + 1, body.get_position().x]).is_greater_equal(RADIUS - 0.005)
+	# The kart slid along -Z for most of the run.
+	assert_float(body.get_position().z).is_less(-10.0)
+	assert_int(most).is_less_equal(3)
+	assert_int(body.get_depenetrated_count()).is_equal(0)
+	assert_bool(body.is_grounded()).is_true()
+
+
+func test_run_is_deterministic() -> void:
+	# Act: the wedge run twice.
+	var first: Dictionary = _drive_wedge(DETERMINISM_TICKS)
+	var second: Dictionary = _drive_wedge(DETERMINISM_TICKS)
+	var a: PackedVector3Array = first["trace"]
+	var b: PackedVector3Array = second["trace"]
+	# Assert: bit for bit.
+	for i in a.size():
+		assert_bool(a[i] == b[i]).override_failure_message("tick %d" % i).is_true()
+	var body_a: KartBody = first["body"]
+	var body_b: KartBody = second["body"]
+	assert_bool(body_a.get_velocity() == body_b.get_velocity()).is_true()
+	assert_int(body_a.get_wall_cap_hits()).is_equal(body_b.get_wall_cap_hits())
+	assert_int(body_a.get_depenetrated_count()).is_equal(body_b.get_depenetrated_count())
+
+
+func test_wall_accessors_return_neutral_values_on_an_unbuilt_body() -> void:
+	# Arrange
+	var body: KartBody = KartBody.new()
+	# Act / Assert: each accessor refuses (logging the error) and returns its neutral value.
+	assert_int(body.get_wall_sweeps()).is_equal(0)
+	assert_int(body.get_wall_cap_hits()).is_equal(0)
+	assert_int(body.get_push_budget_stops()).is_equal(0)
+	assert_int(body.get_depenetrated_count()).is_equal(0)
+	assert_int(body.get_depen_guard_count()).is_equal(0)
+	assert_bool(body.has_wall_contact()).is_false()
+	assert_vector(body.get_wall_contact_normal()).is_equal(Vector3.ZERO)
+	assert_float(body.get_wall_first_into()).is_equal(0.0)

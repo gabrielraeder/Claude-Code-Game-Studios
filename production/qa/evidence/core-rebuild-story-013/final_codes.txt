@@ -1,0 +1,7 @@
+check 0
+parse 0
+kart_suites 100
+commands.test 100
+core_greps 0
+regression 0
+finished

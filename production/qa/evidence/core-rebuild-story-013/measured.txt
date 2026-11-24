@@ -1,0 +1,8 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+vertical t1 move=0.25000 pos=(0.9500,0.0000) t2 move=0.07000 pos=(1.0200,0.0000) depen=2 budget_stops=1
+slope45 t1 move=0.25000 pos=(0.2399,0.0000) t2 move=0.19426 pos=(0.4342,0.0000) depen=2 budget_stops=1
+edge t1 move=0.25000 pos=(0.6718,0.6718) t2 move=0.07000 pos=(0.7212,0.7212) depen=2 budget_stops=1
+corner(0.10,0.06) t1 move=0.14422 pos=(1.0200,1.0200) depen=2 budget_stops=0
+corner(0.3,0.3) t1 move=0.25000 pos=(0.9500,0.7000) t2 move=0.25000 pos=(0.9500,0.9500) t3 move=0.09899 pos=(1.0200,1.0200) t4 move=0.00000 pos=(1.0200,1.0200) t5 move=0.00000 pos=(1.0200,1.0200) t6 move=0.00000 pos=(1.0200,1.0200) depen=4 budget_stops=2
+rest x=0.99000000953674 depen=0
