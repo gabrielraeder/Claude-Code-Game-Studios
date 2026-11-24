@@ -675,7 +675,9 @@ allows float accumulation.
   exceeds 26.0 m/s. Bike: 24.96 m/s at 1.371 s ± 1 tick.
 - AC-2: With `boost_time > 0`, target speed never exceeds 35.1 (Cart) / 33.696 (Bike) m/s; from 26.0 it
   reaches 35.1 in 0.217 s ± 1 tick with throttle 0 (boost pushes without throttle).
-- AC-3: Starting at 35.1 with no boost, Cart returns to 26.0 in 0.506 s ± 1 tick, monotonically (no snap).
+- AC-3: Starting at 35.1 with no boost and the throttle held, Cart returns to 26.0 in 0.506 s ± 1 tick,
+  monotonically (no snap). (With the throttle released, coast drag adds to the decel and it takes about
+  0.396 s; owner decision 2026-11-24: the criterion is throttle held.)
 - AC-4: Cart on grass at full throttle settles at 14.158 ± 0.01 m/s; on mud at 10.211 ± 0.01 m/s.
 - AC-5: `drive()`'s `target_speed` excludes slope gravity: on a stub snapshot with a 10° slope, output
   equals the flat-ground output.
@@ -761,3 +763,4 @@ allows float accumulation.
 | Date | Change | By |
 |---|---|---|
 | 2026-11-22 | First draft, reverse-documented from `src/legacy` at `00b5afc` | game-designer (orchestrated run) |
+| 2026-11-24 | AC-3: throttle held (owner decision, story 011 review) | owner |

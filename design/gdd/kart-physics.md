@@ -203,7 +203,11 @@ layer (ADR-0002), so the sphere never catches the ground.
 cast is blind from an overlapped start, probe F). Definitions: c = sphere centre, p = `hit.point`,
 n = **raw** rest normal, `n_h` = n projected onto the up plane, r = sweep radius.
 
-1. **Wall-top guard (checked first):** if `|n_h| < WALL_NORMAL_MIN` (0.3, a named const) or
+0. **Resting contact (checked first; owner decision 2026-11-24):** if the depth `d` (step 2) is at most
+   `wall_skin`, the contact is a resting touch (story 004 decision, 2026-11-22): no push-out, no
+   `depenetrated` event. The into-wall part of the motion is removed when `|n_h| ≥ WALL_NORMAL_MIN`, and
+   the rest of the motion is taken whole. A flush touch on a wall top therefore counts no guard event.
+1. **Wall-top guard (checked after resting):** if `|n_h| < WALL_NORMAL_MIN` (0.3, a named const) or
    `|c − p| < CONTACT_POINT_EPSILON` (1e-4 m): no horizontal push-out and no wall response this sweep;
    set `depenetrated` with the guard cause; continue with the remaining motion. The ground cast or Fall
    & Respawn handles a kart over a wall top.
@@ -211,6 +215,10 @@ n = **raw** rest normal, `n_h` = n projected onto the up plane, r = sweep radius
    `min(d / (n · n̂_h) + wall_skin, max_depenetration_per_tick)` (§4.9; cap 0.25 m); remove the
    velocity's into-wall component; set `depenetrated`; retry. The retry counts against the 3-sweep cap.
    An inner corner takes 2 push-out sweeps (rest returns only the deepest contact).
+   **One budget per tick (owner decision 2026-11-24):** `max_depenetration_per_tick` is shared by every
+   push-out of the tick, across all walls, so a kart in a corner is never pushed more than 0.25 m in total.
+   When the budget runs out before the kart is clear, the push stops there, the rest of that tick's motion
+   is dropped, and the next tick continues the push-out.
 3. **A mover that moved into the kart:** the same push-out, and the into-kart part of the mover's
    `collider_velocity` is added to **`knock`** (capped at `bump_knock_max`), not to `velocity`. Whether
    the hit also spins the kart is Track Hazards' call.
@@ -251,8 +259,9 @@ on the wall layer**; ADR-0005's `track_check` enforces it on every baked track.
   more than 0.3 m above it. At the floor clamp the rate becomes `max(rate, target_rate)`; at the
   ceiling clamp `min(rate, target_rate)` (frozen `kart_sim.gd:901-906`).
 - Pitch and roll come only from the smoothed normal (§3.1.10). No per-wheel springs.
-- The feed-forward `target_rate` on the mesh is **[inferred — confirm]**: the change of contact height
-  along up since last tick over `dt` (the frozen `(target − _surface_target) / dt`).
+- The feed-forward `target_rate` on the mesh (**confirmed by the owner 2026-11-24**): the change of contact
+  height along up since last tick over `dt` (the frozen `(target − _surface_target) / dt`), measured over
+  the same set of hit rays on both ticks; on a tick where the set of hit rays changes, `target_rate` is 0.
 
 #### 3.1.9 Takeoff, air and landing (ADR-0003 §5; frozen `_ride_surface`, `_take_off`, `_land`)
 
@@ -871,3 +880,4 @@ driving-and-drift.md AC-P1/AC-P2, not repeated here)
 | Date | Change | By |
 |---|---|---|
 | 2026-11-22 | First draft, reverse-documented from `src/legacy` at `59614ff` against ADR-0003 v3 | game-designer (orchestrated run) |
+| 2026-11-24 | §3.1.6: resting contact checked before the wall-top guard; one push-out budget per tick. §3.1.8: feed-forward confirmed (stable ray set, 0 when it changes). Owner decisions from story 010 and 013 reviews | owner |
