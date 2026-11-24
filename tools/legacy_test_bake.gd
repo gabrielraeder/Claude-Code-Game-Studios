@@ -139,6 +139,12 @@ const TRI_FAIL: int = 160000
 ## A clipped piece's vertex this close (m) to a corner of its triangle is that corner exactly, so the
 ## Clipper coordinate rounding never moves a shared deck vertex; geometry, not tuning.
 const CLIP_SNAP: float = 0.0001
+## Owner code of this road's own other leg (a far part of the same path that the frozen hint-free
+## query's nearest centre-line point lands on, e.g. where main passes beside itself); not tuning.
+const OTHER_LEG: int = -3
+## A cut point stays at least this far (m) from its edge's ends (at most a quarter of the edge), so
+## an ownership line passing within float noise of a vertex never makes sliver polygons; geometry.
+const CUT_END_GAP: float = 0.001
 ## Final-mesh check tag of a fold chord: each polygon's own edge, seen once in XZ; not tuning.
 const FOLD_TAG: int = -2
 ## Edge key = lower vertex id x EDGE_KEY_STRIDE + higher id (ids stay below it per deck); not tuning.
@@ -265,9 +271,10 @@ class BakePath:
 
 	## Nearest centre-line point to [param p]: [seg, t, distance, side (+1 normal side, -1 other)].
 	## Searches [param window] segments each side of [param hint] (a closed path), or the whole path
+	## (then skipping the segments within NEAREST_WINDOW of [param exclude] when it is >= 0)
 	## when [param window] < 0. Segments whose centre-line height there is outside [y_lo, y_hi] are
 	## skipped; seg is -1 when none is left.
-	func nearest(p: Vector2, hint: int, window: int, y_lo: float = -INF, y_hi: float = INF) -> PackedFloat32Array:
+	func nearest(p: Vector2, hint: int, window: int, y_lo: float = -INF, y_hi: float = INF, exclude: int = -1) -> PackedFloat32Array:
 		var count: int = seg_count()
 		var whole: bool = window < 0 or window * 2 + 1 >= count
 		var best_i: int = -1
@@ -283,6 +290,12 @@ class BakePath:
 				if dx * dx + dy * dy >= best_d:
 					continue
 				for i in range(ci * NEAREST_CHUNK, mini((ci + 1) * NEAREST_CHUNK, count)):
+					if exclude >= 0:
+						var dseg: int = absi(i - exclude)
+						if closed:
+							dseg = mini(dseg, count - dseg)
+						if dseg <= NEAREST_WINDOW:
+							continue
 					var a: Vector2 = points[i]
 					var ab: Vector2 = points[nxt(i)] - a
 					var l2: float = ab.length_squared()
@@ -1023,14 +1036,22 @@ static func _row_vertices(bp: BakePath, seg: int, xz: PackedVector2Array) -> Pac
 static func _sample_at(c: DeckCtx, p: Vector2, seg: int, yc: float) -> Vector2:
 	var dist0: PackedFloat32Array = PackedFloat32Array([0.0])
 	var own_h: float = _deck_height(c.bp, p, seg, 0.0, dist0)
-	if c.others.is_empty():
-		return Vector2(-1.0, own_h)
 	var own: PackedFloat32Array = c.bp.nearest(p, seg, NEAREST_WINDOW)
 	if own[0] < 0.0:
 		return Vector2(-1.0, own_h)
 	# Candidates: [code, road index, dist, excess, holds, height].
-	var cands: Array = [[-1, c.bp.index, own[2], own[2] - c.bp.wall(int(own[0]), own[1], int(own[3])),
-			own[2] <= c.bp.reach(int(own[0]), own[1]), own_h]]
+	var own_c: Array = [-1, c.bp.index, own[2], own[2] - c.bp.wall(int(own[0]), own[1], int(own[3])),
+			own[2] <= c.bp.reach(int(own[0]), own[1]), own_h]
+	var cands: Array = [own_c]
+	# The frozen query takes this road's nearest centre-line point over the whole path at the level:
+	# where another leg of it is nearer than the own leg, that leg is this road's hit (OTHER_LEG).
+	var far: PackedFloat32Array = c.bp.nearest(p, -1, -1, yc - c.sep, yc + c.sep, seg)
+	var far_used: bool = far[0] >= 0.0 and far[2] < own[2]
+	if far_used:
+		cands[0] = [OTHER_LEG, c.bp.index, far[2], far[2] - c.bp.wall(int(far[0]), far[1], int(far[3])),
+				far[2] <= c.bp.reach(int(far[0]), far[1]), c.bp.height(int(far[0]), far[1], far[2] * far[3])]
+	elif c.others.is_empty():
+		return Vector2(-1.0, own_h)
 	for oi in c.others.size():
 		var o: BakePath = c.others[oi]
 		if not o.bounds.has_point(p):
@@ -1052,14 +1073,18 @@ static func _sample_at(c: DeckCtx, p: Vector2, seg: int, yc: float) -> Vector2:
 		best = main_c
 	if not bool(best[4]):
 		# Off the winner's deck: the highest deck holding p (this road first on a tie).
+		# (The own leg's deck is there in the mesh, so it counts as a holder too.)
 		var top: Array = []
-		for cd in cands:
+		var holders: Array = cands.duplicate()
+		if far_used:
+			holders.append(own_c)
+		for cd in holders:
 			if bool(cd[4]) and (top.is_empty() or float(cd[5]) > float(top[5])):
 				top = cd
 		if top.is_empty():
 			return Vector2(-1.0, own_h)
 		best = top
-	if int(best[0]) >= 0:
+	if int(best[0]) != -1:
 		c.acc.owner_samples += 1
 	return Vector2(float(best[0]), float(best[5]))
 
@@ -1076,11 +1101,17 @@ static func _better(a_dist: float, a_ex: float, b_dist: float, b_ex: float) -> b
 	return a_ex < b_ex
 
 
-## Height at [param p] of owner [param owner] (-1 = c.bp from segment [param seg], else c.others[owner]).
+## Height at [param p] of owner [param owner] (-1 = c.bp from segment [param seg], OTHER_LEG = c.bp's
+## other leg there, else c.others[owner]).
 static func _owner_height(c: DeckCtx, owner: int, p: Vector2, seg: int, yc: float) -> float:
 	var dist: PackedFloat32Array = PackedFloat32Array([0.0])
-	if owner < 0:
+	if owner == -1:
 		return _deck_height(c.bp, p, seg, 0.0, dist)
+	if owner == OTHER_LEG:
+		var far: PackedFloat32Array = c.bp.nearest(p, -1, -1, yc - c.sep, yc + c.sep, seg)
+		if far[0] < 0.0:
+			return _deck_height(c.bp, p, seg, 0.0, dist)
+		return c.bp.height(int(far[0]), far[1], far[2] * far[3])
 	var o: BakePath = c.others[owner]
 	var h: PackedFloat32Array = o.nearest(p, -1, -1, yc - c.sep, yc + c.sep)
 	if h[0] < 0.0:
@@ -1106,7 +1137,7 @@ static func _row_samples(c: DeckCtx, seg: int, yc: float, xz: PackedVector2Array
 		var s: Vector2 = _sample_at(c, xz[j], seg, yc)
 		row[j] = Vector3(xz[j].x, s.y, xz[j].y)
 		own[j] = int(s.x)
-		if own[j] >= 0:
+		if own[j] != -1:
 			c.acc.owner_vertices += 1
 	return [row, own]
 
@@ -1211,7 +1242,7 @@ static func _boundary_row(c: DeckCtx, seg: int, f: float, vi: int, m_lat: int, b
 	var t2: Vector2 = (bp.points[bp.nxt(seg)] - bp.points[seg]).normalized()
 	var into: Vector2 = -t2 if f <= 0.0 else t2
 	for j in own.size():
-		if owners[j] >= 0 or absf(own[j].y - stored[j].y) <= STEP_EPS:
+		if owners[j] != -1 or absf(own[j].y - stored[j].y) <= STEP_EPS:
 			# Another road's height does not depend on this road's segment: shared.
 			merged[j] = stored[j]
 		else:
@@ -1476,6 +1507,9 @@ static func _cut_point(c: DeckCtx, seg: int, yc: float, a: Vector3, b: Vector3, 
 			else:
 				drop = mid
 		var cp: Vector2 = (keep + drop) * 0.5
+		var edge_len: float = p.distance_to(q)
+		var gap: float = minf(CUT_END_GAP, edge_len * 0.25)
+		cp = p.move_toward(q, clampf(p.distance_to(cp), gap, edge_len - gap))
 		var hp: float = _owner_height(c, op, cp, seg, yc)
 		var hq: float = _owner_height(c, oq, cp, seg, yc)
 		var at_p: Vector3 = Vector3(cp.x, hp, cp.y)

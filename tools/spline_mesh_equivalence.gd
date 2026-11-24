@@ -48,7 +48,7 @@ const RAY_DROP: float = 4.0
 ## (m) and how far past the true wall the sweep reaches (m).
 const WALL_SAMPLE_STEP: float = 0.25
 const WALL_PROBE_LIFT: float = 0.5
-const WALL_PROBE_RADIUS: float = 0.01
+const WALL_PROBE_RADIUS: float = 0.001
 const WALL_SWEEP_EXTRA: float = 1.0
 ## A frozen wall point this far (m) inside another road's corridor at its level is a junction
 ## (the frozen query lets the kart change road there; the bake drops that wall).
@@ -531,7 +531,7 @@ func _report(rows: Dictionary, by_source: Dictionary, baked: Bake.BakeResult, n_
 	lines.append("- Height: |mesh - spline| <= %.3f m on every held sample. The bake puts every deck vertex exactly on the frozen surface, so the only error is the planar triangle between vertices <= %.1f m apart against the frozen bank and corner fans; %.0f cm is under a tenth of the kart's suspension travel and far under the 3 m level separation." % [HEIGHT_TOL, Bake.ALONG_STEP, HEIGHT_TOL * 100.0])
 	lines.append("- Surface id: must match on every held sample, i.e. every sample farther than %.2f m from a zone, pad or ramp outline. The bake clips deck triangles exactly to zone and pad outlines, so only the cross-section interpolation (lerped mitred normals vs the frozen perpendicular projection) and the ramp wedge cells can move an outline; %.2f m is a quarter of a kart width." % [SURFACE_BAND, SURFACE_BAND])
 	lines.append("- Wall offset: |mesh - spline| <= %.3f m on every held sample. The mesh wall vertices sit on the frozen offset; the chord between mitred vertices <= %.1f m apart deviates by w(1 - cos) of the half turn per sample." % [WALL_TOL, Bake.WALL_STEP])
-	lines.append("- Wall probe: a %.2f m sphere. It measures the wall offset along the sweep ray, not kart contact: a 0.1 m sphere touches a wall that runs nearly along the ray (a steep taper) with its side, up to r / sin(angle) early (about 0.32 m at 17 degrees on the drawbridge), which is the probe, not the mesh." % WALL_PROBE_RADIUS)
+	lines.append("- Wall probe: a %.3f m sphere. It measures the wall offset along the sweep ray, not kart contact: a sphere touches a wall that runs nearly along the ray (a steep taper, or the side of a frozen notch) with its side, up to r / sin(angle) early (a 0.1 m sphere: about 0.32 m at 17 degrees on the drawbridge; a 0.01 m sphere: 0.254 m at main 763.25, where a notch wall runs 8 mm from the ray), which is the probe, not the mesh." % WALL_PROBE_RADIUS)
 	lines.append("- Not held (own rows): samples within %.2f m of a frozen height step (ramp edges; a deck edge over an open drop), the drawbridge deck (a rigid mover box in the mesh by design, a road-following deck in the frozen game), wall openings (ADR-0002: an opening is the absence of wall) and walls inside another road's corridor (the frozen query lets the kart change road there, so that wall is not a barrier)." % HEIGHT_BAND)
 	lines.append("")
 	lines.append("## Results")
