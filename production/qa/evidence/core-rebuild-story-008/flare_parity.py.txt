@@ -1,0 +1,54 @@
+"""Round 17 parity check: minimum XZ distance from every kart centre in the frozen-race traces to the
+opening-flare wall chords of the baked mesh (build/legacy_tracks/<track>_flare_walls.csv)."""
+import csv, glob, math, os, sys
+
+root = sys.argv[1]
+KART_RADIUS = 1.0  # largest core kart (armored_cart VehicleStats.radius); a centre closer than this touches
+
+
+def seg_dist(px, pz, x0, z0, x1, z1):
+    dx, dz = x1 - x0, z1 - z0
+    l2 = dx * dx + dz * dz
+    t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((px - x0) * dx + (pz - z0) * dz) / l2))
+    return math.hypot(px - (x0 + dx * t), pz - (z0 + dz * t))
+
+
+chords = {}
+for track in ('castle_circuit', 'dungeon_depths'):
+    p = os.path.join(root, 'build', 'legacy_tracks', track + '_flare_walls.csv')
+    rows = list(csv.DictReader(open(p)))
+    chords[track] = [tuple(float(r[k]) for k in ('x0', 'z0', 'x1', 'z1')) for r in rows]
+    print(f'{track}: {len(rows)} flare wall chords')
+
+files = sorted(set(glob.glob(os.path.join(root, 'production', 'qa', 'evidence', '**', '*.csv'), recursive=True)))
+for f in files:
+    track = 'castle_circuit' if 'castle' in os.path.basename(f) else ('dungeon_depths' if 'dungeon' in os.path.basename(f) else None)
+    if track is None:
+        continue
+    with open(f, newline='') as fh:
+        rd = csv.DictReader(fh)
+        if not rd.fieldnames or 'x' not in rd.fieldnames or 'z' not in rd.fieldnames:
+            continue
+        best = (math.inf, None)
+        touches = 0
+        n = 0
+        ch = chords[track]
+        # Bounding box prefilter of the chords.
+        bx0 = min(min(c[0], c[2]) for c in ch) - 50
+        bx1 = max(max(c[0], c[2]) for c in ch) + 50
+        bz0 = min(min(c[1], c[3]) for c in ch) - 50
+        bz1 = max(max(c[1], c[3]) for c in ch) + 50
+        for r in rd:
+            try:
+                x, z = float(r['x']), float(r['z'])
+            except (ValueError, KeyError):
+                continue
+            n += 1
+            if not (bx0 <= x <= bx1 and bz0 <= z <= bz1):
+                continue
+            d = min(seg_dist(x, z, *c) for c in ch)
+            if d < best[0]:
+                best = (d, (r.get('tick'), r.get('kart'), round(x, 2), round(z, 2)))
+            if d < KART_RADIUS:
+                touches += 1
+    print(f'{os.path.relpath(f, root)}: {n} kart positions, min distance to a flare wall {best[0]:.3f} m at tick/kart/x/z {best[1]}, positions within {KART_RADIUS} m: {touches}')

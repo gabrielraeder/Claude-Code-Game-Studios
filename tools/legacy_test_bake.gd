@@ -140,18 +140,12 @@ const WALL_REFINE_DEPTH: int = 4
 ## frozen edge is filled by a fan polygon that overlaps the cell by STEP_OVERLAP, so the deck reaches the
 ## frozen edge (the wall line on a walled edge) at tight turns. Interior cells are not touched.
 const DECK_EDGE_TOL: float = 0.005
-## Flare walls (round 15): a segment whose wall offset changes by more than FLARE_DW (m) across it, or
-## whose neighbour's does, is a flare (an opening's flared end). Its wall is built from segment-normal rays
-## every FLARE_STEP m along the road, each at the first point where the frozen excess turns positive
-## (marched FLARE_MARCH m, then bisected): the frozen clamp is |lateral| > wall_offset along the segment
-## normal, and at a flare that boundary is fragmented (the nearest segment's offset jumps by tens of
-## metres), which the mitred cross-sections and the adaptive march cannot follow.
-const FLARE_DW: float = 1.0
-const FLARE_STEP: float = 0.01
-const FLARE_MARCH: float = 0.01
-## A first clamp that needs the new hint and is more than this (m) past the wall is a frozen hint-switch
-## snap (the same rule as the equivalence's SNAP_JUMP): no wall point on that ray.
-const FLARE_SNAP_JUMP: float = 5.0
+## Opening flares (rounds 15-17): a segment at an opening whose wall offset changes by more than FLARE_DW
+## (m) across it, or whose neighbour's does, is an opening's flared end. Its wall is the frozen wall offset
+## blended along the segment (_flare_point) in FLARE_PIECES pieces; the frozen clamp there depends on the
+## query's hint history (a frozen artefact, not copied: owner decision 2026-11-24).
+const FLARE_DW: float = 5.0
+const FLARE_PIECES: int = 4
 const DECK_EDGE_DEPTH: int = 4
 ## Seam check (seam_cast_report): probes at each two-owner leaf's chord middle and SEAM_CHECK_OFF (m)
 ## inside the leaf from each cut point; a probe falls through when the cast misses or lands more than
@@ -240,6 +234,8 @@ class BakeResult:
 	var wall_chords: PackedVector3Array = PackedVector3Array()
 	var wall_chord_out: PackedVector2Array = PackedVector2Array()
 	var wall_chord_joint: PackedByteArray = PackedByteArray()
+	## Opening-flare wall chords as XZ point pairs (round 17 parity check).
+	var flare_chords: PackedVector2Array = PackedVector2Array()
 
 
 ## One path (centre line) of the JSON, with the frozen per-sample arrays and the frozen
@@ -493,6 +489,8 @@ class Acc:
 	var owner_samples: int = 0
 	var wall_refined: int = 0
 	var flare_points: int = 0
+	## Flare wall chords (pairs of XZ points), for the parity check.
+	var flare_chords: PackedVector2Array = PackedVector2Array()
 	var edge_fans: int = 0
 	var edge_fan_triangles: int = 0
 	var edge_fans_failed: int = 0
@@ -558,6 +556,13 @@ func _initialize() -> void:
 		var bake_s: float = float(Time.get_ticks_msec() - t0) / 1000.0
 		print("BAKED %s: %s" % [id, JSON.stringify(baked.stats)])
 		print("MESH HASH %s: %s" % [id, mesh_hash(baked)])
+		# Opening-flare wall chords for the parity check (tool output, build/ is gitignored).
+		var fc: FileAccess = FileAccess.open(ProjectSettings.globalize_path(in_dir.path_join("%s_flare_walls.csv" % id)), FileAccess.WRITE)
+		if fc != null:
+			fc.store_line("x0,z0,x1,z1")
+			for ci in range(0, baked.flare_chords.size() - 1, 2):
+				fc.store_line("%.4f,%.4f,%.4f,%.4f" % [baked.flare_chords[ci].x, baked.flare_chords[ci].y, baked.flare_chords[ci + 1].x, baked.flare_chords[ci + 1].y])
+			fc.close()
 		for note in baked.notes:
 			print("  note: %s" % note)
 		var budget: String = budget_problem(baked)
@@ -762,7 +767,7 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 		"wall_shapes": wall_ids.size(), "wall_attr_ids": Array(wall_ids),
 		"wall_triangles": wall_faces.map(func(f: PackedVector3Array) -> int: return int(f.size() / 3.0)),
 "wall_chords_clipped": acc.walls_clipped, "walls_clipped_junction": acc.walls_clipped_junction, "walls_dropped_junction": acc.walls_dropped_junction,
-		"fence_pieces_dropped": acc.fences_dropped, "fence_pieces_clipped_at_deck": acc.fences_clipped, "wall_pieces_refined": acc.wall_refined, "flare_wall_points": acc.flare_points, "deck_edge_fans": acc.edge_fans, "deck_edge_fan_triangles": acc.edge_fan_triangles, "deck_edge_fans_failed": acc.edge_fans_failed,
+		"fence_pieces_dropped": acc.fences_dropped, "fence_pieces_clipped_at_deck": acc.fences_clipped, "wall_pieces_refined": acc.wall_refined, "flare_wall_pieces": acc.flare_points, "deck_edge_fans": acc.edge_fans, "deck_edge_fan_triangles": acc.edge_fan_triangles, "deck_edge_fans_failed": acc.edge_fans_failed,
 		"wall_pieces_at_opening_offset": acc.walls_in_opening,
 		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "smooth_splits_past_refine_depth": acc.smooth_splits, "centroid_splits": acc.centroid_splits,
 		"ownership_cut_cells": acc.cut_cells, "ownership_cut_points": acc.cut_points, "fold_points": acc.fold_points, "three_owner_cells_uncut": acc.three_owner_cells,
@@ -784,6 +789,7 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 	result.wall_chords = acc.wall_chords
 	result.wall_chord_out = acc.wall_chord_out
 	result.wall_chord_joint = acc.wall_chord_joint
+	result.flare_chords = acc.flare_chords
 	result.data = data
 	return result
 
@@ -2176,20 +2182,20 @@ static func _bake_walls(bp: BakePath, paths: Array[BakePath], sep: float, ground
 		for side in [1, -1]:
 			var flare: bool = _is_flare(bp, seg, side)
 			var start: Vector2 = _flare_point(bp, seg, 0.0, side) if flare else _wall_point(bp, seg, 0.0, side, shared, seg)
-			if prev_pt.has(side) and (flare or bool(prev_pt[side][1])) and (prev_pt[side][0] as Vector2).is_finite() and start.is_finite() \
-					and (prev_pt[side][0] as Vector2).distance_to(start) > CLIP_SNAP:
+			if prev_pt.has(side) and (flare or bool(prev_pt[side][1])) and (prev_pt[side][0] as Vector2).distance_to(start) > CLIP_SNAP:
 				# Joint chord between a flare segment's polyline and its neighbour's first point.
 				if _wall_piece(bp, paths, sep, ground_y, seg, side, 0.0, 0.0, prev_pt[side][0], start, faces, acc):
 					acc.wall_chord_joint.append(0)
 			if flare:
-				var n_f: int = maxi(1, ceili((bp.cumulative[seg + 1] - bp.cumulative[seg]) / FLARE_STEP))
+				var n_f: int = FLARE_PIECES
 				var q0: Vector2 = start
 				for k in n_f:
 					var f1f: float = 1.0 if k + 1 == n_f else float(k + 1) / float(n_f)
 					var q1: Vector2 = _flare_point(bp, seg, f1f, side)
 					acc.flare_points += 1
-					# No chord to or from a snap ray (a non-finite point).
-					if q0.is_finite() and q1.is_finite() and _wall_piece(bp, paths, sep, ground_y, seg, side, float(k) / float(n_f), f1f, q0, q1, faces, acc):
+					acc.flare_chords.append(q0)
+					acc.flare_chords.append(q1)
+					if _wall_piece(bp, paths, sep, ground_y, seg, side, float(k) / float(n_f), f1f, q0, q1, faces, acc):
 						acc.wall_chord_joint.append(1 if k > 0 else 0)
 					q0 = q1
 				prev_pt[side] = [q0, true]
@@ -2351,60 +2357,13 @@ static func _is_flare(bp: BakePath, seg: int, side: int) -> bool:
 	return false
 
 
-## The flare wall point of cross-section (seg, f) on [param side]: out along the SEGMENT normal from the
-## centre line, the first point where the frozen excess (_excess_at, wall) turns positive, marched
-## FLARE_MARCH from the smallest wall offset in the query window, bisected ROOT_BISECT times; the
-## nominal offset when none is found.
+## The flare wall point of cross-section (seg, f) on [param side] (round 17, owner decision 2026-11-24: the
+## frozen game is a reference only and its hint-dependent flare clamp is not copied): the frozen wall offset
+## blended along the segment (bp.wall, the per-sample offsets interpolated), out along the lerped mitre
+## direction from the centre line. Depends on position only; a flare segment's end points equal its
+## neighbour flare segment's, so the polyline is closed.
 static func _flare_point(bp: BakePath, seg: int, f: float, side: int) -> Vector2:
-	var c: Vector2 = bp.center(seg, f)
-	var ab: Vector2 = bp.points[bp.nxt(seg)] - bp.points[seg]
-	var u: Vector2 = Vector2(-ab.y, ab.x).normalized() * float(side)
-	var w_min: float = INF
-	var w_max: float = 0.0
-	for o in range(-bp.window, bp.window + 1):
-		var i: int = seg + o
-		if bp.closed:
-			i = posmod(i, bp.seg_count())
-		elif i < 0 or i >= bp.seg_count():
-			continue
-		w_min = minf(w_min, bp.wall(i, 0.0, side))
-		w_max = maxf(w_max, bp.wall(i, 0.0, side))
-	var prev: float = maxf(w_min - FLARE_MARCH * 2.0, 0.0)
-	var s: float = prev + FLARE_MARCH
-	# Round 16: the segment hint is carried from step to step as the frozen kart's is (kart_sim keeps
-	# q.segment), so the query window follows the kart; a fixed window picked a stale segment at main 25.25.
-	var hint: int = seg
-	var prev_hint: int = seg
-	while s <= w_max + ROOT_SPAN:
-		var ex: float = _excess_hinted(bp, c + u * s, hint)
-		if ex > 0.0:
-			if _excess_hinted(bp, c + u * s, prev_hint) <= 0.0 and ex > FLARE_SNAP_JUMP:
-				# A hint-switch snap (the frozen clamp throws the kart back tens of metres in one tick):
-				# no stop and no wall on this ray (owner decision 2026-11-24, option c).
-				return Vector2.INF
-			var lo: float = prev
-			var hi: float = s
-			for it in ROOT_BISECT:
-				var mid: float = (lo + hi) * 0.5
-				if _excess_hinted(bp, c + u * mid, prev_hint) > 0.0:
-					hi = mid
-				else:
-					lo = mid
-			return c + u * ((lo + hi) * 0.5)
-		prev = s
-		prev_hint = hint
-		hint = int(bp.nearest(c + u * s, hint, bp.window)[0])
-		s += FLARE_MARCH
-	return c + u * bp.wall(seg, f, side)
-
-
-## Frozen excess of [param p] over the wall offset, nearest centre-line point in the query window around
-## [param hint] (TrackModel.Path.nearest with the kart's segment hint).
-static func _excess_hinted(bp: BakePath, p: Vector2, hint: int) -> float:
-	var h: PackedFloat32Array = bp.nearest(p, hint, bp.window)
-	if h[0] < 0.0:
-		return INF
-	return h[2] - bp.wall(int(h[0]), h[1], int(h[3]))
+	return bp.center(seg, f) + bp.normal(seg, f) * (bp.wall(seg, f, side) * float(side))
 
 
 ## True when segment [param seg] or a neighbour has the opening bit of [param side] (an opening or its

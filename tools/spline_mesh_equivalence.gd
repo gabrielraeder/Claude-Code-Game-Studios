@@ -24,7 +24,7 @@ extends SceneTree
 ## Band rows and the diagnostic rows are reported, not gated. Writes the report to REPORT_PATH.
 ##
 ## Run (after the extractor):
-##   godot --headless --path . -s res://tools/spline_mesh_equivalence.gd [-- --plant=no-walls|snap-wall] [--dump=FILE]
+##   godot --headless --path . -s res://tools/spline_mesh_equivalence.gd [-- --plant=no-walls|snap-wall|flare-edge] [--dump=FILE]
 ## --plant=snap-wall adds a real wall across the ray of a hint-switch snap sample (the snap rule's planted
 ## negative: that sample must fail).
 ## --dump=FILE writes every unlisted gated failure to FILE (one line each) for triage.
@@ -87,6 +87,12 @@ const SNAP_JUMP: float = 5.0
 ## of the planted wall; a snap sample of round 13.
 const PLANT_SNAP_ALONG: float = 106.5
 const PLANT_SNAP_AT: float = 15.0
+## Planted negative of the flare zone (--plant=flare-edge): the wall is moved this far (m) into the road on
+## the ray of the main +1 sample just before the first opening flare zone.
+const PLANT_INTO_ROAD: float = 1.0
+## Samples back from the first zone sample to the planted one (the sample right before the zone, main 25.00,
+## is a listed frozen step and fails anyway).
+const PLANT_EDGE_BACK: int = 2
 const RECHECK_STEP: float = 0.01
 const FENCE_SIDE: float = 0.01
 ## Piece length (m) of the frozen-stop rows' piecewise sweep (_piecewise_sweep).
@@ -133,6 +139,7 @@ const ROW_W: String = "wall: held"
 const ROW_OPEN: String = "wall: wall opening (truth: frozen stop)"
 const ROW_JUNCTION: String = "wall: junction (truth: frozen stop)"
 const ROW_NO_BARRIER: String = "wall: no own barrier (truth: frozen stop)"
+const ROW_FLARE: String = "wall: opening flare zone (mesh differs on purpose)"
 const ROW_KART: String = "wall: kart-radius sweep (diagnostic)"
 const ROW_WALL_AT: String = "wall: mesh vs wall_at at the sample (diagnostic)"
 
@@ -227,6 +234,10 @@ var _case_memo: Dictionary = {}
 var _stop_kind: String = "none"
 ## Samples whose frozen stop is a hint-switch snap, per row name.
 var _snaps: Dictionary = {}
+## Opening flare zone samples: [id, frozen stop, mesh stop] (round 17).
+var _flare_samples: Array = []
+## Sample id of the planted check.
+var _plant_id: String = ""
 
 
 func _initialize() -> void:
@@ -270,8 +281,9 @@ func _run() -> int:
 		for f in _baked.data.wall_faces:
 			planted.append(PackedVector3Array([far, far + Vector3.RIGHT, far + Vector3.BACK]))
 		_baked.data.wall_faces = planted
-	elif plant == "snap-wall":
-		# Planted negative of the snap rule: a real wall across the ray of a snap sample, PLANT_SNAP_AT m out.
+	elif plant == "snap-wall" or plant == "flare-edge":
+		# Planted negatives: a real wall across the ray of a snap sample (snap-wall), or a wall 1 m into the
+		# road on the ray of the sample just outside an opening flare zone (flare-edge).
 		pass
 	elif not plant.is_empty():
 		print("unknown --plant=%s (no-walls or snap-wall)" % plant)
@@ -281,10 +293,19 @@ func _run() -> int:
 		print("FAIL checked_query: %s" % checked.problem)
 		return 1
 	_query = checked.query
-	if plant == "snap-wall":
+	if plant == "snap-wall" or plant == "flare-edge":
 		_query.dispose()
-		var wt0: Dictionary = _wall_truth(_model.main, PLANT_SNAP_ALONG, 1)
-		var pc: Vector2 = (wt0["c"] as Vector2) + (wt0["dir"] as Vector2) * PLANT_SNAP_AT
+		var p_along: float = PLANT_SNAP_ALONG
+		var p_at: float = PLANT_SNAP_AT
+		if plant == "flare-edge":
+			p_along = _flare_edge_along()
+			var wte: Dictionary = _wall_truth(_model.main, p_along, 1)
+			p_at = float(wte["truth"]) - PLANT_INTO_ROAD
+			_plant_id = "wall|-1|%.2f|+1" % p_along
+		else:
+			_plant_id = "wall|-1|%.2f|+1" % PLANT_SNAP_ALONG
+		var wt0: Dictionary = _wall_truth(_model.main, p_along, 1)
+		var pc: Vector2 = (wt0["c"] as Vector2) + (wt0["dir"] as Vector2) * p_at
 		var tv: Vector2 = Vector2(-(wt0["dir"] as Vector2).y, (wt0["dir"] as Vector2).x)
 		var y0: float = float(wt0["yc"])
 		var a0: Vector3 = Vector3(pc.x - tv.x, y0 - 1.0, pc.y - tv.y)
@@ -309,7 +330,7 @@ func _run() -> int:
 		["height: deck-edge band (open edge)", false, HEIGHT_TOL], ["height: drawbridge deck (mover)", false, HEIGHT_TOL],
 		[ROW_S, true, 0.0], ["surface: boundary band", false, 0.0], ["surface: drawbridge deck (mover)", false, 0.0],
 		[ROW_W, true, WALL_TOL], [ROW_OPEN, true, WALL_TOL], [ROW_JUNCTION, true, WALL_TOL], [ROW_NO_BARRIER, true, WALL_TOL],
-		[ROW_KART, false, WALL_TOL], [ROW_WALL_AT, false, WALL_TOL],
+		[ROW_FLARE, false, WALL_TOL], [ROW_KART, false, WALL_TOL], [ROW_WALL_AT, false, WALL_TOL],
 	]:
 		var r: Row = Row.new()
 		r.name = spec[0]
@@ -338,13 +359,13 @@ func _run() -> int:
 		for name in [ROW_W, ROW_OPEN, ROW_JUNCTION, ROW_NO_BARRIER]:
 			var r: Row = rows[name]
 			print("  %s: %d samples, %d out of tolerance, %d misses" % [name, r.count(), r.fails, r.misses])
-		if plant == "snap-wall":
-			var hit_id: String = "wall|-1|%.2f|+1" % PLANT_SNAP_ALONG
+		if plant == "snap-wall" or plant == "flare-edge":
 			var failed: bool = false
 			for u in gate["unlisted"]:
-				if str(u[1]) == hit_id:
+				if str(u[1]) == _plant_id:
 					failed = true
-			print("PLANTED snap-wall: a wall %.1f m out on the ray of snap sample %s -> that sample fails: %s" % [PLANT_SNAP_AT, hit_id, failed])
+			print("PLANTED %s: planted wall on the ray of sample %s (outside every flare zone: %s) -> that sample fails: %s" % [plant, _plant_id,
+					not _in_flare_zone(_model.main, int(_model.main.seg_t_at(float(_plant_id.split("|")[2])).x), 1), failed])
 		print("GATE: %d unlisted gated failures, %d stale allow-list entries -> exit %d" % [
 				(gate["unlisted"] as Array).size(), (gate["stale"] as Array).size(), int(gate["exit"])])
 		return int(gate["exit"])
@@ -561,6 +582,38 @@ func _zone_samples(rows: Dictionary, by_source: Dictionary) -> int:
 	return n_all
 
 
+## Along (m) of the main +1 wall sample PLANT_EDGE_BACK samples before the first opening flare zone (the planted check).
+func _flare_edge_along() -> float:
+	var k: int = 1
+	while float(k) * WALL_SAMPLE_STEP < _model.main.length:
+		var along: float = float(k) * WALL_SAMPLE_STEP
+		if _in_flare_zone(_model.main, int(_model.main.seg_t_at(along).x), 1):
+			return along - PLANT_EDGE_BACK * WALL_SAMPLE_STEP
+		k += 1
+	return 0.0
+
+
+## True when segment [param seg] of [param road] is in an opening flare zone on [param side] (the bake's
+## _is_flare on the frozen arrays: the segment or a neighbour has the side's opening bit, and the wall
+## offset changes by more than Bake.FLARE_DW across the segment or a neighbour). Round 17.
+func _in_flare_zone(road: TrackModel.Path, seg: int, side: int) -> bool:
+	if road.opening.is_empty():
+		return false
+	var n: int = road.points.size()
+	var bit: int = 1 if side > 0 else 2
+	var near: bool = false
+	var flare: bool = false
+	for d in [-1, 0, 1]:
+		var s: int = posmod(seg + d, n) if road.closed else seg + d
+		if s < 0 or s >= n:
+			continue
+		if (road.opening[s] & bit) != 0:
+			near = true
+		if s < n - (0 if road.closed else 1) and absf(road.wall_at(s, 1.0, side) - road.wall_at(s, 0.0, side)) > Bake.FLARE_DW:
+			flare = true
+	return near and flare
+
+
 ## The frozen wall truth of [param road] at [param along] on [param side]:
 ## {row, truth, w (own barrier), w_sample (wall_at), c, dir, seg, t, yc}. The row decides the truth:
 ##   - held: the own frozen barrier along the ray (_frozen_barrier);
@@ -614,6 +667,10 @@ func _wall_samples(rows: Dictionary) -> int:
 				var truth: float = wt["truth"]
 				var w: float = wt["w"]
 				var row: String = wt["row"]
+				var in_flare: bool = _in_flare_zone(road, seg, side)
+				if in_flare:
+					# Opening flare zone (owner decision 2026-11-24): the mesh differs on purpose; reported, not gated.
+					row = ROW_FLARE
 				var id: String = "wall|%d|%.2f|%+d" % [road.index, along, side]
 				var where: String = "[%s] path %d along %.2f side %+d, truth %.3f, own frozen barrier %.3f (wall_at %.3f)" % [
 						id, road.index, along, side, truth, w, wt["w_sample"]]
@@ -624,7 +681,7 @@ func _wall_samples(rows: Dictionary) -> int:
 				var err: float = INF
 				var hit_off: float = INF
 				var hitp: Vector3 = Vector3.INF
-				if row != ROW_W:
+				if row != ROW_W and row != ROW_FLARE or (in_flare and str(wt["row"]) != ROW_W):
 					# Frozen-stop rows: the probe follows the queried road's height (round 12).
 					hit_off = _piecewise_sweep(c, dir, seg, float(wt["yc"]), far)
 					if is_finite(hit_off) and (not is_finite(truth) or truth < 0.0 or hit_off < truth - WALL_TOL):
@@ -667,6 +724,8 @@ func _wall_samples(rows: Dictionary) -> int:
 						where += ", no frozen stop within %.1f m but the mesh stops at %.3f" % [searched, hit_off]
 				var r: Row = rows[row]
 				r.add(err, "%s (signed %+.4f)" % [where, err] if is_finite(err) else where, id, ["wall", road.index, along, side, hitp])
+				if in_flare:
+					_flare_samples.append([id, truth, hit_off])
 				if row != ROW_W and is_finite(w):
 					r.own_checked += 1
 					if not is_finite(hit_off) or absf(hit_off - w) > WALL_TOL:
@@ -1040,6 +1099,7 @@ func _report(rows: Dictionary, by_source: Dictionary, n_deck: int, n_zone: int, 
 	lines.append("- **%s**: the own frozen barrier along the ray (where the frozen lateral clamp stops the kart)." % ROW_W)
 	lines.append("- **Frozen stop** (the truth of the next three rows, round 11): kart_sim._constrain_to_track clamps the kart at |lateral| > wall_offset - radius on whichever road TrackModel.query gives it (in an opening the extractor's wall_offset is the widened one), and, in an opening off the deck, zone_escape holds it at the zone fence edges. The tool marches that query out along the ray (radius 0, the kart's segment hint carried along) to the first clamp, or to the first fence crossing in an opening off the deck. Traced by hand in round 11 (diag11.gd) at main 167.75 / 168.0 side -1, main 175.0 side -1 and main 25.0 side +1: the query hands the kart to the drawbridge or holds it at the opening's widened offset, as the march does.")
 	lines.append("- Frozen stop in an opening off the deck and off every zone (zone_escape): over a hazard (the moat) the hazard takes the kart, so no wall is expected before the hazard entry (a mesh miss, or a hit at or past it, agrees); elsewhere zone_escape only moves the kart onto the nearest zone edge (0.2-0.75 m in the round 12 trace), where the fences hold it, so that is not a stop. Traced in rounds 11-12 (diag11b.gd, diag12.gd) at drawbridge 22.0 / 50.0 side +1, main 230.0 / 199.5 / 1090.5 / 1121.0 side -1 and main 25.0 / 106.5 side +1.")
+	lines.append("- **Opening flare zone: the mesh differs on purpose** (owner decision 2026-11-24, round 17). The owner decided that the old game is a reference only and that frozen artefacts are not copied. At an opening's flared end the frozen clamp depends on the query's segment-hint history (the kart's per-tick positions), not on position, so it is an artefact: the bake builds a clean wall there (the frozen wall offset blended along the segment) and the samples on those flare segments (the segment or a neighbour at an opening, wall offset changing by more than %.1f m) are reported in their own row, not gated. Every other tolerance and gate is unchanged; planted check `--plant=flare-edge` (a wall 1 m into the road just outside a zone must fail)." % Bake.FLARE_DW)
 	lines.append("- **Hint-switch snap** (owner decision 2026-11-24, option c): at an opening's flared end the frozen kart can run on until the hinted query leaves the opening's segments, where the clamp throws it about 30 m back in one tick. A first clamp that exists only under the new hint and would move the kart more than %.1f m is that teleport, not a wall: no stop and no wall is expected before it (a mesh miss, or a hit at or past it, agrees; a mesh wall before it fails: planted check `--plant=snap-wall`). Not allow-listed: a named rule. Snap samples per row: %s." % [SNAP_JUMP, JSON.stringify(_snaps)])
 	lines.append("- Frozen-stop rows are swept piecewise (%.1f m pieces, each at the queried road's surface height + %.1f m): the frozen clamp is 2.5D, and a ray that crosses onto a road at another height (secret_passage at y 8 onto main, whose far wall is lower) must follow that road's height to meet its wall." % [SWEEP_PIECE, WALL_PROBE_LIFT])
 	lines.append("- **%s** (gated): the segment or a neighbour has the side's opening bit. The bake keeps the road wall at the opening's widened offset (the frozen clamp) and bakes the zone fences." % ROW_OPEN)
@@ -1069,6 +1129,23 @@ func _report(rows: Dictionary, by_source: Dictionary, n_deck: int, n_zone: int, 
 	for b in BASELINE:
 		var r: Row = rows[b[0]]
 		lines.append("| %s | %d | %d | %d | %.4f | %d | %d | %d | %.4f |" % [b[0], b[1], b[2], b[3], b[4], r.count(), r.fails, r.misses, r.pct(1.0)])
+	lines.append("")
+	lines.append("### Opening flare zone samples (not gated: the mesh differs on purpose)")
+	lines.append("")
+	var fz_lo: Dictionary = {}
+	for fs in _flare_samples:
+		var parts: PackedStringArray = str(fs[0]).split("|")
+		var key: String = "path %s side %s" % [parts[1], parts[3]]
+		var al: float = float(parts[2])
+		if not fz_lo.has(key):
+			fz_lo[key] = []
+		(fz_lo[key] as Array).append(al)
+	lines.append("Extent (along, m): %s. %d samples." % [JSON.stringify(fz_lo), _flare_samples.size()])
+	lines.append("")
+	lines.append("| Sample | Frozen stop (m; negative = hazard or snap, no wall before it) | Mesh stop (m) | Reason |")
+	lines.append("|---|---|---|---|")
+	for fs in _flare_samples:
+		lines.append("| %s | %s | %s | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |" % [fs[0], "%.3f" % fs[1] if is_finite(float(fs[1])) else "none", "%.3f" % fs[2] if is_finite(float(fs[2])) else "none"])
 	lines.append("")
 	lines.append("## Gate (allow-list `%s`)" % ALLOW_PATH.trim_prefix("res://"))
 	lines.append("")

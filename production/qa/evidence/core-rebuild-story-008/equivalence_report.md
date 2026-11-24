@@ -5,7 +5,7 @@ Spline = the frozen `TrackModel` run live. Mesh = `tools/legacy_test_bake.gd` fr
 `CollisionBootCheck.checked_query` and the public `cast_ground` / `sweep_walls` API at t = 1.2000 s (every gate down).
 
 Samples: 90001 deck + 9999 zone = 100000 height / surface samples; 11328 wall samples (every 0.25 m, both sides, every path).
-Bake: {"centroid_splits":153,"clipped_triangles":1988,"collision_triangles":91331,"deck_edge_fan_triangles":1170,"deck_edge_fans":299,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93412,"unexpected":0},"deck_leaf_triangles":57371,"deck_open_edges":{"frozen_step":5238,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15948,"fence_pieces_clipped_at_deck":2,"fence_pieces_dropped":6,"flare_wall_points":4274,"fold_points":2255,"ground_by_part":{"decks":59351,"floor":2,"ramps":402,"zones":342},"ground_triangles":60097,"movers":5,"owner_samples_given_to_other_road":39012,"ownership_cut_cells":2385,"ownership_cut_points":2429,"seam_probes":7155,"smooth_splits_past_refine_depth":1149,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":994,"wall_attr_ids":[0,1],"wall_chords_clipped":34,"wall_pieces_at_opening_offset":822,"wall_pieces_refined":1929,"wall_shapes":2,"wall_triangles":[30548,686],"wall_triangles_total":31234,"walls_clipped_junction":73,"walls_dropped_junction":4731}
+Bake: {"centroid_splits":153,"clipped_triangles":1988,"collision_triangles":87299,"deck_edge_fan_triangles":1170,"deck_edge_fans":299,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93412,"unexpected":0},"deck_leaf_triangles":57371,"deck_open_edges":{"frozen_step":5238,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15948,"fence_pieces_clipped_at_deck":2,"fence_pieces_dropped":6,"flare_wall_pieces":40,"fold_points":2255,"ground_by_part":{"decks":59351,"floor":2,"ramps":402,"zones":342},"ground_triangles":60097,"movers":5,"owner_samples_given_to_other_road":39012,"ownership_cut_cells":2385,"ownership_cut_points":2429,"seam_probes":7155,"smooth_splits_past_refine_depth":1149,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":994,"wall_attr_ids":[0,1],"wall_chords_clipped":34,"wall_pieces_at_opening_offset":958,"wall_pieces_refined":2013,"wall_shapes":2,"wall_triangles":[26516,686],"wall_triangles_total":27202,"walls_clipped_junction":47,"walls_dropped_junction":2694}
 Bake note: 7 deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)
 
 ## Tolerances (set by this story)
@@ -21,7 +21,8 @@ Bake note: 7 deck triangles classified by centroid (a clip made a hole or a piec
 - **wall: held**: the own frozen barrier along the ray (where the frozen lateral clamp stops the kart).
 - **Frozen stop** (the truth of the next three rows, round 11): kart_sim._constrain_to_track clamps the kart at |lateral| > wall_offset - radius on whichever road TrackModel.query gives it (in an opening the extractor's wall_offset is the widened one), and, in an opening off the deck, zone_escape holds it at the zone fence edges. The tool marches that query out along the ray (radius 0, the kart's segment hint carried along) to the first clamp, or to the first fence crossing in an opening off the deck. Traced by hand in round 11 (diag11.gd) at main 167.75 / 168.0 side -1, main 175.0 side -1 and main 25.0 side +1: the query hands the kart to the drawbridge or holds it at the opening's widened offset, as the march does.
 - Frozen stop in an opening off the deck and off every zone (zone_escape): over a hazard (the moat) the hazard takes the kart, so no wall is expected before the hazard entry (a mesh miss, or a hit at or past it, agrees); elsewhere zone_escape only moves the kart onto the nearest zone edge (0.2-0.75 m in the round 12 trace), where the fences hold it, so that is not a stop. Traced in rounds 11-12 (diag11b.gd, diag12.gd) at drawbridge 22.0 / 50.0 side +1, main 230.0 / 199.5 / 1090.5 / 1121.0 side -1 and main 25.0 / 106.5 side +1.
-- **Hint-switch snap** (owner decision 2026-11-24, option c): at an opening's flared end the frozen kart can run on until the hinted query leaves the opening's segments, where the clamp throws it about 30 m back in one tick. A first clamp that exists only under the new hint and would move the kart more than 5.0 m is that teleport, not a wall: no stop and no wall is expected before it (a mesh miss, or a hit at or past it, agrees; a mesh wall before it fails: planted check `--plant=snap-wall`). Not allow-listed: a named rule. Snap samples per row: {"wall: wall opening (truth: frozen stop)":3}.
+- **Opening flare zone: the mesh differs on purpose** (owner decision 2026-11-24, round 17). The owner decided that the old game is a reference only and that frozen artefacts are not copied. At an opening's flared end the frozen clamp depends on the query's segment-hint history (the kart's per-tick positions), not on position, so it is an artefact: the bake builds a clean wall there (the frozen wall offset blended along the segment) and the samples on those flare segments (the segment or a neighbour at an opening, wall offset changing by more than 5.0 m) are reported in their own row, not gated. Every other tolerance and gate is unchanged; planted check `--plant=flare-edge` (a wall 1 m into the road just outside a zone must fail).
+- **Hint-switch snap** (owner decision 2026-11-24, option c): at an opening's flared end the frozen kart can run on until the hinted query leaves the opening's segments, where the clamp throws it about 30 m back in one tick. A first clamp that exists only under the new hint and would move the kart more than 5.0 m is that teleport, not a wall: no stop and no wall is expected before it (a mesh miss, or a hit at or past it, agrees; a mesh wall before it fails: planted check `--plant=snap-wall`). Not allow-listed: a named rule. Snap samples per row: {"wall: opening flare zone (mesh differs on purpose)":4}.
 - Frozen-stop rows are swept piecewise (1.0 m pieces, each at the queried road's surface height + 0.5 m): the frozen clamp is 2.5D, and a ray that crosses onto a road at another height (secret_passage at y 8 onto main, whose far wall is lower) must follow that road's height to meet its wall.
 - **wall: wall opening (truth: frozen stop)** (gated): the segment or a neighbour has the side's opening bit. The bake keeps the road wall at the opening's widened offset (the frozen clamp) and bakes the zone fences.
 - **wall: junction (truth: frozen stop)** (gated): the own barrier lies more than 0.05 m inside another road's corridor at the level, so the frozen query can hand the kart to that road; the bake drops the own wall there.
@@ -41,14 +42,15 @@ Bake note: 7 deck triangles classified by centroid (a clip made a hole or a piec
 | surface: boundary band | no | 2064 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
 | surface: drawbridge deck (mover) | no | 375 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
 | wall: held | yes | 9233 | 0 | 0 | 0.0390 | 0.0031 | 0.0269 | 0.00094 |
-| wall: wall opening (truth: frozen stop) | yes | 912 | 12 | 0 | 25.7962 | 1.9632 | 25.7962 | 0.09466 |
+| wall: wall opening (truth: frozen stop) | yes | 862 | 0 | 0 | 0.0029 | 0.0026 | 0.0029 | 0.00049 |
 | wall: junction (truth: frozen stop) | yes | 1181 | 0 | 0 | 0.0172 | 0.0078 | 0.0165 | 0.00097 |
-| wall: no own barrier (truth: frozen stop) | yes | 2 | 1 | 0 | 0.7200 | 0.7200 | 0.7200 | 0.36000 |
+| wall: no own barrier (truth: frozen stop) | yes | 2 | 1 | 1 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
+| wall: opening flare zone (mesh differs on purpose) | no | 50 | 14 | 8 | 25.7962 | 25.7962 | 25.7962 | 0.97128 |
 | wall: kart-radius sweep (diagnostic) | no | 9233 | 573 | 78 | 1.6555 | 0.2479 | 1.3363 | 0.01361 |
 | wall: mesh vs wall_at at the sample (diagnostic) | no | 9233 | 124 | 0 | 0.4977 | 0.0807 | 0.2986 | 0.00398 |
 
 Frozen-stop rows against the own frozen barrier (no mesh wall within 0.05 m of it; the old 'misses'):
-- wall: wall opening (truth: frozen stop): 680 of 703 samples with a finite own barrier have no mesh wall there.
+- wall: wall opening (truth: frozen stop): 663 of 663 samples with a finite own barrier have no mesh wall there.
 - wall: junction (truth: frozen stop): 1181 of 1181 samples with a finite own barrier have no mesh wall there.
 - wall: no own barrier (truth: frozen stop): 0 of 0 samples with a finite own barrier have no mesh wall there.
 
@@ -62,25 +64,70 @@ Before = the first report (2026-11-22). Row changes since: the walled deck-edge 
 | surface: held | 97033 | 1 | 0 | 1.0000 | 97561 | 0 | 0 | 0.0000 |
 | wall: held | 9234 | 146 | 10 | 0.5147 | 9233 | 0 | 0 | 0.0390 |
 
+### Opening flare zone samples (not gated: the mesh differs on purpose)
+
+Extent (along, m): {"path -1 side +1":[25.25,25.5,25.75,26.0,26.25,26.5,26.75,27.0,27.25,27.5,105.25,105.5,105.75,106.0,106.25,106.5,106.75,107.0,107.25,107.5,107.75,108.0,108.25,108.5,108.75],"path -1 side -1":[1089.0,1089.25,1089.5,1089.75,1090.0,1090.25,1090.5,1090.75,1091.0,1091.25,1119.25,1119.5,1119.75,1120.0,1120.25,1120.5,1120.75,1121.0,1121.25,1121.5,1121.75,1122.0,1122.25,1122.5,1122.75]}. 50 samples.
+
+| Sample | Frozen stop (m; negative = hazard or snap, no wall before it) | Mesh stop (m) | Reason |
+|---|---|---|---|
+| wall|-1|25.25|+1 | 12.914 | 11.826 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|25.50|+1 | 25.958 | 21.355 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|25.75|+1 | 37.151 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|26.00|+1 | -40.250 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|26.25|+1 | -40.250 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|26.50|+1 | 30.155 | 29.026 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|26.75|+1 | 34.788 | 8.992 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|27.00|+1 | 9.371 | 9.371 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|27.25|+1 | 9.749 | 9.748 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|27.50|+1 | 10.128 | 10.127 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|105.25|+1 | 10.046 | 10.045 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|105.50|+1 | 9.668 | 9.668 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|105.75|+1 | 9.291 | 9.289 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|106.00|+1 | 8.913 | 8.915 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|106.25|+1 | 27.945 | 25.545 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|106.50|+1 | -40.250 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|106.75|+1 | -40.250 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|107.00|+1 | 36.015 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|107.25|+1 | 22.772 | 17.307 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|107.50|+1 | 8.747 | 8.760 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|107.75|+1 | 8.745 | 8.757 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|108.00|+1 | 8.721 | 8.727 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|108.25|+1 | 8.698 | 8.698 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|108.50|+1 | 8.674 | 8.671 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|108.75|+1 | 8.632 | 8.634 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1089.00|-1 | 11.724 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1089.25|-1 | 23.716 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1089.50|-1 | 35.709 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1089.75|-1 | 47.701 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1090.00|-1 | 70.373 | 70.407 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1090.25|-1 | 46.939 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1090.50|-1 | 54.790 | none | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1090.75|-1 | 10.382 | 10.381 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1091.00|-1 | 10.763 | 10.762 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1091.25|-1 | 11.144 | 11.146 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1119.25|-1 | 11.921 | 11.920 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1119.50|-1 | 11.568 | 11.567 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1119.75|-1 | 11.215 | 11.216 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1120.00|-1 | 10.862 | 10.861 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1120.25|-1 | 10.508 | 10.508 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1120.50|-1 | 58.575 | 58.527 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1120.75|-1 | 46.585 | 46.539 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1121.00|-1 | 34.596 | 34.551 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1121.25|-1 | 22.607 | 22.561 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1121.50|-1 | 10.617 | 10.570 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1121.75|-1 | 10.500 | 10.500 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1122.00|-1 | 10.500 | 10.500 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1122.25|-1 | 10.500 | 10.500 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1122.50|-1 | 10.500 | 10.500 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+| wall|-1|1122.75|-1 | 10.500 | 10.500 | opening flare: frozen clamp depends on the hint history (artefact); mesh wall = frozen offset blended along the segment |
+
 ## Gate (allow-list `tools/spline_mesh_equivalence_allow.json`)
 
 A gated failure passes only when it is listed (sample id, row, jump, step-line offset, reason) and is a step-position residue whose jump and offset match within 0.001 m. Case analysis: the frozen value probed 0.01 m each side; a jump above the row tolerance is a step-position residue (the sample sits within that distance of a frozen step line, so a planar mesh leaf straddling the line takes one side's value), otherwise a bake error.
 
-- Allow-list entries: 4; reproduced: 4; stale: 0. Unlisted gated failures: 10.
+- Allow-list entries: 2; reproduced: 2; stale: 0. Unlisted gated failures: 0.
   - listed, reproduced: `height|deck main#58161` (height: held): [deck main#58161] deck main at (-53.30, 10.59), path -1 along 1074.83 lateral 9.10, spline 1.380 (signed +0.1256) -> frozen jump within 0.01 m: 0.1253, step-line offset 0.0022 m, change across 0.0002 m there 0.1245, leaf 1.960 m -> step-position residue
-  - listed, reproduced: `wall|-1|25.00|+1` (wall: no own barrier (truth: frozen stop)): [wall|-1|25.00|+1] path -1 along 25.00 side +1, truth 40.349, own frozen barrier inf (wall_at 9.000), frozen clamp found at 40.354 by the 1 cm re-check, mesh stop 39.634 (piecewise sweep, attr -1 mover 0) (signed -0.7200) -> frozen jump within 0.01 m: 31.3226, step-line offset 0.0026 m, change across 0.0002 m there 31.3231, leaf unknown -> step-position residue
-  - listed, reproduced: `wall|-1|26.25|+1` (wall: wall opening (truth: frozen stop)): [wall|-1|26.25|+1] path -1 along 26.25 side +1, truth -40.250, own frozen barrier inf (wall_at 68.884), frozen clamp found at 40.196 by the 1 cm re-check, mesh stop 39.446 (piecewise sweep, attr 0 mover 0) (signed -0.7500) -> frozen jump within 0.01 m: 14.9242, step-line offset 0.0024 m, change across 0.0002 m there 15.0741, leaf 13.585 m -> step-position residue
-  - listed, reproduced: `wall|-1|26.75|+1` (wall: wall opening (truth: frozen stop)): [wall|-1|26.75|+1] path -1 along 26.75 side +1, truth 34.788, own frozen barrier 34.788 (wall_at 69.000), mesh stop 8.992 (piecewise sweep, attr 0 mover 0) (signed -25.7962) -> frozen jump within 0.01 m: 25.7802, step-line offset 0.0047 m, change across 0.0002 m there 25.8570, leaf 0.250 m -> step-position residue
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|25.50|+1] path -1 along 25.50 side +1, truth 25.958, own frozen barrier 25.958 (wall_at 32.880), frozen clamp found at 25.961 by the 1 cm re-check, mesh stop 25.441 (piecewise sweep, attr 0 mover 0) (signed -0.5200) -> frozen jump within 0.01 m: 0.5238, step-line offset 0.0050 m, change across 0.0002 m there 0.0129, leaf 15.053 m -> steep ramp, not a step (bake error)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|25.75|+1] path -1 along 25.75 side +1, truth 37.151, own frozen barrier 37.151 (wall_at 44.881), mesh stop 30.338 (piecewise sweep, attr 0 mover 0) (signed -6.8131) -> frozen jump within 0.01 m: 0.4584, step-line offset 0.0050 m, change across 0.0002 m there 0.0098, leaf 15.053 m -> steep ramp, not a step (bake error)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|26.00|+1] path -1 along 26.00 side +1, truth -40.250, own frozen barrier inf (wall_at 56.882), mesh stop 35.232 (piecewise sweep, attr 0 mover 0), frozen hint-switch snap at 40.250 (no stop, no wall expected before it) (signed -5.0175) -> frozen jump within 0.01 m: 0.0000, step-line offset none, change across 0.0002 m there 0.0000, leaf 15.053 m -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|26.50|+1] path -1 along 26.50 side +1, truth 30.155, own frozen barrier 30.155 (wall_at 69.000), mesh stop 28.191 (piecewise sweep, attr 0 mover 0) (signed -1.9632) -> frozen jump within 0.01 m: 0.2016, step-line offset 0.0050 m, change across 0.0002 m there 0.0051, leaf 15.053 m -> steep ramp, not a step (bake error)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|106.25|+1] path -1 along 106.25 side +1, truth 27.945, own frozen barrier 27.945 (wall_at 68.887), mesh stop 23.729 (piecewise sweep, attr 0 mover 0) (signed -4.2167) -> frozen jump within 0.01 m: 0.1861, step-line offset 0.0050 m, change across 0.0002 m there 0.0037, leaf 31.409 m -> steep ramp, not a step (bake error)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|106.50|+1] path -1 along 106.50 side +1, truth -40.250, own frozen barrier inf (wall_at 60.030), mesh stop 37.404 (piecewise sweep, attr 0 mover 0), frozen hint-switch snap at 40.250 (no stop, no wall expected before it) (signed -2.8456) -> frozen jump within 0.01 m: 0.0000, step-line offset none, change across 0.0002 m there 0.0000, leaf 13.585 m -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|106.75|+1] path -1 along 106.75 side +1, truth -40.250, own frozen barrier inf (wall_at 48.023), mesh stop 31.656 (piecewise sweep, attr 0 mover 0), frozen hint-switch snap at 40.250 (no stop, no wall expected before it) (signed -8.5937) -> frozen jump within 0.01 m: 0.0000, step-line offset none, change across 0.0002 m there 0.0000, leaf 31.480 m -> bake error (frozen smooth here)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|107.00|+1] path -1 along 107.00 side +1, truth 36.015, own frozen barrier 36.015 (wall_at 36.015), mesh stop 24.641 (piecewise sweep, attr 0 mover 0) (signed -11.3739) -> frozen jump within 0.01 m: 0.4805, step-line offset 0.0050 m, change across 0.0002 m there 0.0095, leaf 31.480 m -> steep ramp, not a step (bake error)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|107.25|+1] path -1 along 107.25 side +1, truth 22.772, own frozen barrier 22.772 (wall_at 24.007), mesh stop 15.905 (piecewise sweep, attr 0 mover 0) (signed -6.8669) -> frozen jump within 0.01 m: 0.7219, step-line offset 0.0050 m, change across 0.0002 m there 0.0128, leaf 31.409 m -> steep ramp, not a step (bake error)
-  - UNLISTED (wall: wall opening (truth: frozen stop)): [wall|-1|1090.00|-1] path -1 along 1090.00 side -1, truth 70.373, own frozen barrier inf (wall_at 59.693), mesh stop 59.776 (piecewise sweep, attr 0 mover 0) (signed -10.5962) -> frozen jump within 0.01 m: 0.0020, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 24.502 m -> bake error (frozen smooth here)
+  - listed, reproduced: `wall|-1|25.00|+1` (wall: no own barrier (truth: frozen stop)): [wall|-1|25.00|+1] path -1 along 25.00 side +1, truth 40.349, own frozen barrier inf (wall_at 9.000) -> frozen jump within 0.01 m: 31.3226, step-line offset 0.0026 m, change across 0.0002 m there 31.3231, leaf unknown -> step-position residue
 
 Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Mean is the mismatch rate.
 
@@ -156,16 +203,16 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
   - 0.0279: [wall|1|15.50|-1] path 1 along 15.50 side -1, truth 3.100, own frozen barrier 3.100 (wall_at 3.057), mesh hit (28.88605, 0.628755, 111.0451) attr 0 mover 0 (signed -0.0279)
   - 0.0269: [wall|-1|295.75|-1] path -1 along 295.75 side -1, truth 7.000, own frozen barrier 7.000 (wall_at 7.000), mesh hit (94.03393, 0.5, 142.4692) attr 0 mover 0 (signed -0.0269)
 - **wall: wall opening (truth: frozen stop)**
-  - 25.7962: [wall|-1|26.75|+1] path -1 along 26.75 side +1, truth 34.788, own frozen barrier 34.788 (wall_at 69.000), mesh stop 8.992 (piecewise sweep, attr 0 mover 0) (signed -25.7962) -> frozen jump within 0.01 m: 25.7802, step-line offset 0.0047 m, change across 0.0002 m there 25.8570, leaf 0.250 m -> step-position residue
-  - 11.3739: [wall|-1|107.00|+1] path -1 along 107.00 side +1, truth 36.015, own frozen barrier 36.015 (wall_at 36.015), mesh stop 24.641 (piecewise sweep, attr 0 mover 0) (signed -11.3739) -> frozen jump within 0.01 m: 0.4805, step-line offset 0.0050 m, change across 0.0002 m there 0.0095, leaf 31.480 m -> steep ramp, not a step (bake error)
-  - 10.5962: [wall|-1|1090.00|-1] path -1 along 1090.00 side -1, truth 70.373, own frozen barrier inf (wall_at 59.693), mesh stop 59.776 (piecewise sweep, attr 0 mover 0) (signed -10.5962) -> frozen jump within 0.01 m: 0.0020, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 24.502 m -> bake error (frozen smooth here)
-  - 8.5937: [wall|-1|106.75|+1] path -1 along 106.75 side +1, truth -40.250, own frozen barrier inf (wall_at 48.023), mesh stop 31.656 (piecewise sweep, attr 0 mover 0), frozen hint-switch snap at 40.250 (no stop, no wall expected before it) (signed -8.5937) -> frozen jump within 0.01 m: 0.0000, step-line offset none, change across 0.0002 m there 0.0000, leaf 31.480 m -> bake error (frozen smooth here)
-  - 6.8669: [wall|-1|107.25|+1] path -1 along 107.25 side +1, truth 22.772, own frozen barrier 22.772 (wall_at 24.007), mesh stop 15.905 (piecewise sweep, attr 0 mover 0) (signed -6.8669) -> frozen jump within 0.01 m: 0.7219, step-line offset 0.0050 m, change across 0.0002 m there 0.0128, leaf 31.409 m -> steep ramp, not a step (bake error)
-  - 6.8131: [wall|-1|25.75|+1] path -1 along 25.75 side +1, truth 37.151, own frozen barrier 37.151 (wall_at 44.881), mesh stop 30.338 (piecewise sweep, attr 0 mover 0) (signed -6.8131) -> frozen jump within 0.01 m: 0.4584, step-line offset 0.0050 m, change across 0.0002 m there 0.0098, leaf 15.053 m -> steep ramp, not a step (bake error)
-  - 5.0175: [wall|-1|26.00|+1] path -1 along 26.00 side +1, truth -40.250, own frozen barrier inf (wall_at 56.882), mesh stop 35.232 (piecewise sweep, attr 0 mover 0), frozen hint-switch snap at 40.250 (no stop, no wall expected before it) (signed -5.0175) -> frozen jump within 0.01 m: 0.0000, step-line offset none, change across 0.0002 m there 0.0000, leaf 15.053 m -> bake error (frozen smooth here)
-  - 4.2167: [wall|-1|106.25|+1] path -1 along 106.25 side +1, truth 27.945, own frozen barrier 27.945 (wall_at 68.887), mesh stop 23.729 (piecewise sweep, attr 0 mover 0) (signed -4.2167) -> frozen jump within 0.01 m: 0.1861, step-line offset 0.0050 m, change across 0.0002 m there 0.0037, leaf 31.409 m -> steep ramp, not a step (bake error)
-  - 2.8456: [wall|-1|106.50|+1] path -1 along 106.50 side +1, truth -40.250, own frozen barrier inf (wall_at 60.030), mesh stop 37.404 (piecewise sweep, attr 0 mover 0), frozen hint-switch snap at 40.250 (no stop, no wall expected before it) (signed -2.8456) -> frozen jump within 0.01 m: 0.0000, step-line offset none, change across 0.0002 m there 0.0000, leaf 13.585 m -> bake error (frozen smooth here)
-  - 1.9632: [wall|-1|26.50|+1] path -1 along 26.50 side +1, truth 30.155, own frozen barrier 30.155 (wall_at 69.000), mesh stop 28.191 (piecewise sweep, attr 0 mover 0) (signed -1.9632) -> frozen jump within 0.01 m: 0.2016, step-line offset 0.0050 m, change across 0.0002 m there 0.0051, leaf 15.053 m -> steep ramp, not a step (bake error)
+  - 0.0029: [wall|-1|78.50|+1] path -1 along 78.50 side +1, truth 22.143, own frozen barrier 39.495 (wall_at 69.000), mesh stop 22.146 (piecewise sweep, attr -1 mover 0) (signed +0.0029)
+  - 0.0028: [wall|-1|78.75|+1] path -1 along 78.75 side +1, truth 22.067, own frozen barrier 39.175 (wall_at 69.000), mesh stop 22.069 (piecewise sweep, attr -1 mover 0) (signed +0.0028)
+  - 0.0028: [wall|-1|84.25|+1] path -1 along 84.25 side +1, truth 21.201, own frozen barrier inf (wall_at 69.000), mesh stop 21.204 (piecewise sweep, attr -1 mover 0) (signed +0.0028)
+  - 0.0027: [wall|-1|274.50|-1] path -1 along 274.50 side -1, truth 9.225, own frozen barrier 13.500 (wall_at 13.500), mesh stop 9.228 (piecewise sweep, attr -1 mover 0) (signed +0.0027)
+  - 0.0027: [wall|-1|88.00|+1] path -1 along 88.00 side +1, truth 20.234, own frozen barrier inf (wall_at 69.000), mesh stop 20.236 (piecewise sweep, attr -1 mover 0) (signed +0.0027)
+  - 0.0027: [wall|-1|70.75|+1] path -1 along 70.75 side +1, truth 22.904, own frozen barrier inf (wall_at 69.000), mesh stop 22.906 (piecewise sweep, attr -1 mover 0) (signed +0.0027)
+  - 0.0026: [wall|-1|61.75|+1] path -1 along 61.75 side +1, truth 22.889, own frozen barrier inf (wall_at 69.000), mesh stop 22.892 (piecewise sweep, attr -1 mover 0) (signed +0.0026)
+  - 0.0026: [wall|-1|43.75|+1] path -1 along 43.75 side +1, truth 20.087, own frozen barrier inf (wall_at 69.000), mesh stop 20.090 (piecewise sweep, attr -1 mover 0) (signed +0.0026)
+  - 0.0026: [wall|-1|268.50|-1] path -1 along 268.50 side -1, truth 12.240, own frozen barrier 16.160 (wall_at 16.160), mesh stop 12.242 (piecewise sweep, attr -1 mover 0) (signed +0.0026)
+  - 0.0026: [wall|-1|269.25|-1] path -1 along 269.25 side -1, truth 11.804, own frozen barrier 15.161 (wall_at 15.161), mesh stop 11.807 (piecewise sweep, attr -1 mover 0) (signed +0.0026)
 - **wall: junction (truth: frozen stop)**
   - 0.0172: [wall|-1|783.75|+1] path -1 along 783.75 side +1, truth 16.543, own frozen barrier 6.000 (wall_at 6.000), mesh stop 16.526 (piecewise sweep, attr 1 mover 0) (signed -0.0172)
   - 0.0165: [wall|-1|784.00|+1] path -1 along 784.00 side +1, truth 16.782, own frozen barrier 6.000 (wall_at 6.000), mesh stop 16.766 (piecewise sweep, attr -1 mover 0) (signed -0.0165)
@@ -178,8 +225,27 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
   - 0.0100: [wall|2|7.75|-1] path 2 along 7.75 side -1, truth inf, own frozen barrier 2.650 (wall_at 2.650), frozen clamp found at 43.445 by the 1 cm re-check, mesh stop 43.435 (piecewise sweep, attr 0 mover 0) (signed -0.0100)
   - 0.0100: [wall|2|8.00|-1] path 2 along 8.00 side -1, truth inf, own frozen barrier 2.650 (wall_at 2.650), frozen clamp found at 43.628 by the 1 cm re-check, mesh stop 43.618 (piecewise sweep, attr 0 mover 0) (signed -0.0100)
 - **wall: no own barrier (truth: frozen stop)**
-  - 0.7200: [wall|-1|25.00|+1] path -1 along 25.00 side +1, truth 40.349, own frozen barrier inf (wall_at 9.000), frozen clamp found at 40.354 by the 1 cm re-check, mesh stop 39.634 (piecewise sweep, attr -1 mover 0) (signed -0.7200) -> frozen jump within 0.01 m: 31.3226, step-line offset 0.0026 m, change across 0.0002 m there 31.3231, leaf unknown -> step-position residue
   - 0.0000: [wall|-1|172.25|-1] path -1 along 172.25 side -1, truth -44.542, own frozen barrier inf (wall_at 12.450), frozen kart enters a hazard at 44.542 (no wall expected before it) (signed +0.0000)
+  - miss: [wall|-1|25.00|+1] path -1 along 25.00 side +1, truth 40.349, own frozen barrier inf (wall_at 9.000)
+- **wall: opening flare zone (mesh differs on purpose)**
+  - 25.7962: [wall|-1|26.75|+1] path -1 along 26.75 side +1, truth 34.788, own frozen barrier 34.788 (wall_at 69.000), mesh stop 8.992 (piecewise sweep, attr 0 mover 0) (signed -25.7962) -> frozen jump within 0.01 m: 25.7802, step-line offset 0.0047 m, change across 0.0002 m there 25.8570, leaf 0.250 m -> step-position residue
+  - 5.4656: [wall|-1|107.25|+1] path -1 along 107.25 side +1, truth 22.772, own frozen barrier 22.772 (wall_at 24.007), mesh stop 17.307 (piecewise sweep, attr 0 mover 0) (signed -5.4656) -> frozen jump within 0.01 m: 0.7219, step-line offset 0.0050 m, change across 0.0002 m there 0.0128, leaf 15.034 m -> steep ramp, not a step (bake error)
+  - 4.6025: [wall|-1|25.50|+1] path -1 along 25.50 side +1, truth 25.958, own frozen barrier 25.958 (wall_at 32.880), mesh stop 21.355 (piecewise sweep, attr 0 mover 0) (signed -4.6025) -> frozen jump within 0.01 m: 0.5238, step-line offset 0.0050 m, change across 0.0002 m there 0.0129, leaf 15.005 m -> steep ramp, not a step (bake error)
+  - 2.4003: [wall|-1|106.25|+1] path -1 along 106.25 side +1, truth 27.945, own frozen barrier 27.945 (wall_at 68.887), mesh stop 25.545 (piecewise sweep, attr 0 mover 0) (signed -2.4003) -> frozen jump within 0.01 m: 0.1861, step-line offset 0.0050 m, change across 0.0002 m there 0.0037, leaf 15.030 m -> steep ramp, not a step (bake error)
+  - 1.1287: [wall|-1|26.50|+1] path -1 along 26.50 side +1, truth 30.155, own frozen barrier 30.155 (wall_at 69.000), mesh stop 29.026 (piecewise sweep, attr 0 mover 0) (signed -1.1287) -> frozen jump within 0.01 m: 0.2016, step-line offset 0.0050 m, change across 0.0002 m there 0.0051, leaf 15.001 m -> steep ramp, not a step (bake error)
+  - 1.0880: [wall|-1|25.25|+1] path -1 along 25.25 side +1, truth 12.914, own frozen barrier 12.914 (wall_at 20.879), mesh stop 11.826 (piecewise sweep, attr 0 mover 0) (signed -1.0880) -> frozen jump within 0.01 m: 0.5226, step-line offset 0.0050 m, change across 0.0002 m there 0.0108, leaf 15.005 m -> steep ramp, not a step (bake error)
+  - 0.0476: [wall|-1|1120.50|-1] path -1 along 1120.50 side -1, truth 58.575, own frozen barrier 58.575 (wall_at 58.575), mesh stop 58.527 (piecewise sweep, attr 0 mover 0) (signed -0.0476)
+  - 0.0468: [wall|-1|1121.50|-1] path -1 along 1121.50 side -1, truth 10.617, own frozen barrier 10.617 (wall_at 10.617), mesh stop 10.570 (piecewise sweep, attr 0 mover 0) (signed -0.0468)
+  - 0.0464: [wall|-1|1120.75|-1] path -1 along 1120.75 side -1, truth 46.585, own frozen barrier 46.585 (wall_at 46.585), mesh stop 46.539 (piecewise sweep, attr 0 mover 0) (signed -0.0464)
+  - 0.0460: [wall|-1|1121.25|-1] path -1 along 1121.25 side -1, truth 22.607, own frozen barrier 22.607 (wall_at 22.607), mesh stop 22.561 (piecewise sweep, attr 0 mover 0) (signed -0.0460)
+  - miss: [wall|-1|25.75|+1] path -1 along 25.75 side +1, truth 37.151, own frozen barrier 37.151 (wall_at 44.881)
+  - miss: [wall|-1|107.00|+1] path -1 along 107.00 side +1, truth 36.015, own frozen barrier 36.015 (wall_at 36.015)
+  - miss: [wall|-1|1089.00|-1] path -1 along 1089.00 side -1, truth 11.724, own frozen barrier 11.724 (wall_at 11.724)
+  - miss: [wall|-1|1089.25|-1] path -1 along 1089.25 side -1, truth 23.716, own frozen barrier 23.716 (wall_at 23.716)
+  - miss: [wall|-1|1089.50|-1] path -1 along 1089.50 side -1, truth 35.709, own frozen barrier 35.709 (wall_at 35.709)
+  - miss: [wall|-1|1089.75|-1] path -1 along 1089.75 side -1, truth 47.701, own frozen barrier 47.701 (wall_at 47.701)
+  - miss: [wall|-1|1090.25|-1] path -1 along 1090.25 side -1, truth 46.939, own frozen barrier 46.939 (wall_at 70.274)
+  - miss: [wall|-1|1090.50|-1] path -1 along 1090.50 side -1, truth 54.790, own frozen barrier 54.790 (wall_at 70.320)
 - **wall: kart-radius sweep (diagnostic)**
   - 1.6555: [wall|1|27.25|-1] path 1 along 27.25 side -1, own frozen barrier 8.233, r 1.00, contact (34.96893, 0.616665, 115.5521) (signed -1.6555)
   - 1.6035: [wall|1|27.50|-1] path 1 along 27.50 side -1, own frozen barrier 8.428, r 1.00, contact (35.23886, 0.616353, 115.4627) (signed -1.6035)
@@ -215,4 +281,4 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
 
 ## Observation
 
-Gate: 10 unlisted gated failures, 0 stale allow-list entries, 4 allow-listed residues reproduced -> exit 1.
+Gate: 0 unlisted gated failures, 0 stale allow-list entries, 2 allow-listed residues reproduced -> exit 0.
