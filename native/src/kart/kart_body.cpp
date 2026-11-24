@@ -7,6 +7,7 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
 #include <godot_cpp/core/math.hpp>
+#include <godot_cpp/core/math_defs.hpp>
 #include <godot_cpp/variant/variant.hpp>
 
 #include <algorithm>
@@ -86,7 +87,32 @@ V3d rotate_d(const V3d &p_v, const V3d &p_k, double p_angle) {
 /// `p_v` minus its component along the unit `p_up`, as a unit vector; `p_fallback` when the projection is shorter than HEADING_EPSILON.
 V3d project_unit(const V3d &p_v, const V3d &p_up, const V3d &p_fallback) {
 	const V3d flat = added_d(p_v, scaled_d(p_up, -dot_d(p_v, p_up)));
-	return unit_d(flat, dk::HEADING_EPSILON, p_fallback);
+	// The fallback is projected onto the up plane too (it was a heading of an earlier up); raw only if that also degenerates.
+	const V3d fallback_flat = added_d(p_fallback, scaled_d(p_up, -dot_d(p_fallback, p_up)));
+	return unit_d(flat, dk::HEADING_EPSILON, unit_d(fallback_flat, dk::HEADING_EPSILON, p_fallback));
+}
+
+/// Moves unit `p_up` toward unit `p_target` by the fraction `p_alpha` of the angle between them and carries `p_heading`
+/// (perpendicular to `p_up`) through the same rotation, so it stays on the new up plane. When the two are opposite
+/// (dot < UP_ANTIPARALLEL_DOT) the rotation is about the heading by `p_alpha` x PI and the heading is unchanged.
+void smooth_rotation(const V3d &p_up, const V3d &p_target, const V3d &p_heading, double p_alpha, V3d &r_up, V3d &r_heading) {
+	const double d = std::max(-1.0, std::min(1.0, dot_d(p_up, p_target)));
+	r_up = p_up;
+	r_heading = p_heading;
+	if (d < dk::UP_ANTIPARALLEL_DOT) {
+		// The slerp axis is undefined: rotate about the heading by the same fraction of PI (ADR-0003 section 4 step 7).
+		r_up = rotate_d(p_up, unit_d(p_heading, dk::UP_PARALLEL_EPSILON, V3d{ 0.0, 0.0, -1.0 }), Math::PI * p_alpha);
+		return;
+	}
+	const V3d axis = cross_d(p_up, p_target);
+	const double sin_angle = length_d(axis);
+	if (sin_angle > dk::UP_PARALLEL_EPSILON) {
+		// atan2 keeps the angle exact for the tiny differences of a settled kart.
+		const V3d unit_axis = scaled_d(axis, 1.0 / sin_angle);
+		const double angle = std::atan2(sin_angle, d) * p_alpha;
+		r_up = rotate_d(p_up, unit_axis, angle);
+		r_heading = rotate_d(p_heading, unit_axis, angle);
+	}
 }
 
 /// Votes among the first `p_n` valid ids equal to `p_ids[p_i]`.
@@ -100,22 +126,10 @@ int votes_of(const int64_t *p_ids, int p_n, int64_t p_id) {
 } // namespace
 
 Vector3 KartBody::smooth_up(const Vector3 &p_up, const Vector3 &p_target, const Vector3 &p_heading, double p_alpha) {
-	const V3d up_d = to_d(p_up);
-	const V3d target_d = to_d(p_target);
-	const double d = std::max(-1.0, std::min(1.0, dot_d(up_d, target_d)));
-	V3d out = up_d;
-	if (d < dk::UP_ANTIPARALLEL_DOT) {
-		// The slerp axis is undefined: rotate about the heading by the same fraction of PI (ADR-0003 section 4 step 7).
-		out = rotate_d(up_d, unit_d(to_d(p_heading), dk::UP_PARALLEL_EPSILON, V3d{ 0.0, 0.0, -1.0 }), std::acos(-1.0) * p_alpha);
-	} else {
-		const V3d axis = cross_d(up_d, target_d);
-		const double sin_angle = length_d(axis);
-		if (sin_angle > dk::UP_PARALLEL_EPSILON) {
-			// atan2 keeps the angle exact for the tiny differences of a settled kart.
-			out = rotate_d(up_d, scaled_d(axis, 1.0 / sin_angle), std::atan2(sin_angle, d) * p_alpha);
-		}
-	}
-	return to_f(unit_d(out, dk::UP_PARALLEL_EPSILON, up_d));
+	V3d out_up;
+	V3d out_heading;
+	smooth_rotation(to_d(p_up), to_d(p_target), to_d(p_heading), p_alpha, out_up, out_heading);
+	return to_f(unit_d(out_up, dk::UP_PARALLEL_EPSILON, to_d(p_up)));
 }
 
 int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t) {
@@ -134,6 +148,8 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
 	return valid;
 }
 
+// The guards in step_intent are preconditions: RaceSim validates the query, the cursor and the finite intent at setup, so in a
+// correct run they never fire. They are not debug-only (the same input behaves the same in every build).
 void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQuery> &p_query, double p_t) {
 	ERR_FAIL_COND_MSG(!built, "KartBody.step: the object is not built (use KartBody.create)");
 	ERR_FAIL_COND_MSG(p_query.is_null() || !p_query->is_built(), "KartBody.step: the query is not built");
@@ -167,28 +183,25 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 
 	// Step 4: the wall slide loop is a stub (stories 013 and 014).
 
-	// Step 5: ground rays at the moved point.
+	// Step 5: ground rays at the moved point (cast while airborne too: story 015 re-grounds from them).
 	ray_hits = cast_rays(query, pose, p_t);
 	Vector3 target_up = up;
-	double up_rate = vehicle.air_up_smoothing;
-	if (ray_hits == 0) {
+	double up_rate = vehicle.up_smoothing;
+	if (grounded && ray_hits == 0) {
 		// No ray hits: a grounded kart takes off (landing is story 015).
-		if (grounded) {
-			grounded = false;
-			air_time = 0.0;
-			events |= dk::EV_TOOK_OFF;
-		}
+		grounded = false;
+		air_time = 0.0;
+		events |= dk::EV_TOOK_OFF;
 		has_prev_contact = false;
-		if (gravity.length_squared() > 0.0) {
-			target_up = -gravity.normalized();
-		}
-	} else {
+		prev_hit_mask = 0;
+	} else if (grounded) {
 		Vector3 mean_point;
 		Vector3 normal_sum;
 		double mean_height = 0.0;
 		int64_t ids[dk::MAX_RAYS];
 		double plane_dist_sq[dk::MAX_RAYS];
 		int n = 0;
+		int mask = 0;
 		int nearest = -1;
 		double nearest_dist_sq = 0.0;
 		for (int i = 0; i < (int)vehicle.ground_probe_points.size(); i++) {
@@ -196,11 +209,12 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 				continue;
 			}
 			const GroundHit &hit = *hits[i].ptr();
-			mean_point += hit.point;
-			normal_sum += hit.normal;
-			mean_height += (double)(hit.point - position).dot(up);
 			const Vector3 offset = hit.point - position;
 			const Vector3 planar = offset - up * offset.dot(up);
+			mean_point += hit.point;
+			normal_sum += hit.normal;
+			mean_height += (double)offset.dot(up);
+			mask |= 1 << i;
 			ids[n] = hit.surface_id;
 			plane_dist_sq[n] = planar.length_squared();
 			// Support: the hit nearest the centre of mass, ties to the lower probe index (strict less keeps the first).
@@ -214,7 +228,6 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		mean_height /= (double)n;
 		ground_normal = normal_sum.length_squared() > 0.0 ? normal_sum.normalized() : up;
 		target_up = ground_normal;
-		up_rate = vehicle.up_smoothing;
 
 		// Surface: the majority; a tie goes to the tied kind of the hit nearest the centre of mass (lowest index on equal distance).
 		int best_votes = 0;
@@ -235,21 +248,22 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 
 		// Step 6: gap above the contact plane, then the takeoff test and the damped spring along up.
 		const double gap = -mean_height;
-		if (grounded && gap > vehicle.air_takeoff_gap) {
+		if (gap > vehicle.air_takeoff_gap) {
 			grounded = false;
 			air_time = 0.0;
 			events |= dk::EV_TOOK_OFF;
 			has_prev_contact = false;
-			target_up = -gravity.normalized();
-			up_rate = vehicle.air_up_smoothing;
-		} else if (grounded) {
-			// Feed-forward: the change of the contact plane along its normal since last tick, clamped (frozen _ride_surface).
+			prev_hit_mask = 0;
+		} else {
+			// Feed-forward: the change of the contact height along up since last tick over the SAME rays (a changed ray set
+			// would read as a jump of the plane), clamped (frozen _ride_surface; the mesh form is "[inferred - confirm]").
 			double target_rate = 0.0;
-			if (has_prev_contact) {
-				target_rate = (double)(mean_point - prev_contact_point).dot(ground_normal) / dt;
+			if (has_prev_contact && mask == prev_hit_mask) {
+				target_rate = (double)(mean_point - prev_contact_point).dot(up) / dt;
 				target_rate = std::max(-vehicle.ride_max_target_speed, std::min(vehicle.ride_max_target_speed, target_rate));
 			}
 			prev_contact_point = mean_point;
+			prev_hit_mask = mask;
 			has_prev_contact = true;
 			const double accel = vehicle.ride_spring * (0.0 - gap) + vehicle.ride_damping * (target_rate - ride_velocity);
 			ride_velocity += accel * dt;
@@ -265,12 +279,20 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 			ride_offset = offset;
 		}
 	}
+	if (!grounded) {
+		// Airborne (from before this tick or taking off now): up eases toward -gravity at the air rate; surface, support and
+		// ground normal stay as they were until story 015 re-grounds the body. No gravity means no target: up stays.
+		up_rate = vehicle.air_up_smoothing;
+		target_up = gravity.length_squared() > 0.0 ? -gravity.normalized() : up;
+	}
 
-	// Step 7: up smoothing (antiparallel guard inside smooth_up), then the basis from up and heading.
+	// Step 7: up smoothing (antiparallel guard inside smooth_rotation) carries the heading with up, then the basis is rebuilt.
 	const double alpha = 1.0 - std::exp(-up_rate * dt);
-	up = smooth_up(up, target_up, heading, alpha);
-	const V3d new_up_d = to_d(up);
-	const Vector3 flat_heading = to_f(project_unit(heading_d, new_up_d, to_d(last_heading)));
+	V3d smoothed_up_d;
+	V3d carried_heading_d;
+	smooth_rotation(to_d(up), to_d(target_up), heading_d, alpha, smoothed_up_d, carried_heading_d);
+	up = to_f(unit_d(smoothed_up_d, dk::UP_PARALLEL_EPSILON, to_d(up)));
+	const Vector3 flat_heading = to_f(project_unit(carried_heading_d, to_d(up), to_d(last_heading)));
 	last_heading = flat_heading;
 	basis = Basis(up.cross(-flat_heading), up, -flat_heading);
 
@@ -282,8 +304,10 @@ void KartBody::write_row(float *p_row) const {
 	const Vector3 x = basis.get_column(0);
 	const Vector3 y = basis.get_column(1);
 	const Vector3 z = basis.get_column(2);
-	const float values[rl::SNAP_STRIDE] = { position.x, position.y, position.z, x.x, x.y, x.z, y.x, y.y, y.z, z.x, z.y, z.z,
-		velocity.x, velocity.y, velocity.z, (float)speed,
+	static_assert(sizeof(real_t) == sizeof(float), "write_row copies real_t into float32 row slots; a double-precision build needs casts");
+	const float values[rl::SNAP_STRIDE] = { (float)position.x, (float)position.y, (float)position.z, (float)x.x, (float)x.y, (float)x.z,
+		(float)y.x, (float)y.y, (float)y.z, (float)z.x, (float)z.y, (float)z.z,
+		(float)velocity.x, (float)velocity.y, (float)velocity.z, (float)speed,
 		(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), 0.0f, 0.0f, (float)tick };
 	for (int i = 0; i < rl::SNAP_STRIDE; i++) {
 		p_row[i] = values[i];
@@ -357,11 +381,12 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	ERR_FAIL_COND_MSG(!built, "KartBody.place: the object is not built (use KartBody.create)");
 	const Vector3 y = p_basis.get_column(1);
 	ERR_FAIL_COND_MSG(!p_position.is_finite() || !y.is_finite() || !p_basis.get_column(2).is_finite() || y.length_squared() == 0.0, "KartBody.place: the pose is not finite");
+	const Vector3 heading = -p_basis.get_column(2);
+	const Vector3 flat = heading - y.normalized() * heading.dot(y.normalized());
+	ERR_FAIL_COND_MSG(flat.length() < dk::HEADING_EPSILON, "KartBody.place: the basis has no heading on its up plane");
 	position = p_position;
 	up = y.normalized();
-	const Vector3 heading = -p_basis.get_column(2);
-	const Vector3 flat = heading - up * heading.dot(up);
-	last_heading = flat.length_squared() > 0.0 ? flat.normalized() : Vector3(0, 0, -1);
+	last_heading = flat.normalized();
 	basis = Basis(up.cross(-last_heading), up, -last_heading);
 	ground_normal = up;
 	velocity = Vector3();
@@ -372,6 +397,11 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	air_time = 0.0;
 	grounded = true;
 	has_prev_contact = false;
+	prev_hit_mask = 0;
+	ray_hits = 0;
+	for (int i = 0; i < dk::MAX_RAYS; i++) {
+		hit_valid[i] = false;
+	}
 	surface_id = 0;
 	support_id = 0;
 	events = dk::EV_TELEPORTED;

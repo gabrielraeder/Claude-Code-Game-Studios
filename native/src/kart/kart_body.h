@@ -5,6 +5,11 @@
 /// (then rebuilds the Basis from up and heading). The wall phase is a stub (stories 013 and 014), as are air and
 /// landing (015), platforms (021), knock and contact (022). Takeoff is detected and the body then falls under its own
 /// gravity vector; nothing re-grounds it yet.
+///
+/// CALLER CONTRACT (story 012 and RaceSim): (1) a body that takes off stays airborne until story 015 adds landing, so do
+/// not wire KartBody into a race before story 015. (2) `events` accumulates: RaceSim calls `clear_events()` once per tick,
+/// before `step` (after the end-of-tick snapshot, ADR-0003 section 4 step 12). (3) The guards in `step_intent` are
+/// preconditions that RaceSim validates once at setup; they never fire in a correct run.
 
 #include "collision/collision_query.h"
 #include "collision/ground_hit.h"
@@ -61,7 +66,8 @@ public:
 	static Ref<KartBody> create(const Dictionary &p_packed);
 	/// GDScript: `KartBody.smooth_up(up, target, heading, alpha) -> Vector3`. Pure. Moves unit `up` toward unit `target` by
 	/// the fraction `alpha` of the angle between them; when they are opposite (dot < UP_ANTIPARALLEL_DOT) it rotates `up`
-	/// about unit `heading` by `alpha` x PI instead. The result is unit length. Allocation-free.
+	/// about unit `heading` by `alpha` x PI instead. The result is unit length. Allocation-free. A NaN input passes through
+	/// as NaN (no check: callers hold finite state).
 	static Vector3 smooth_up(const Vector3 &p_up, const Vector3 &p_target, const Vector3 &p_heading, double p_alpha);
 
 	/// GDScript: `place(position, basis) -> void`. Puts the body at a pose: grounded, velocity, speed, spring state and
@@ -81,8 +87,9 @@ public:
 
 	/// GDScript: `dispose() -> void`. Drops the cursor and hits; clears `built`. Idempotent (silent no-op when not built).
 	void dispose();
-	/// GDScript: `is_built() -> bool`. Does not refuse.
-	bool is_built() const { return built; }
+	/// GDScript: `is_built() -> bool`. True while the body is built and its query cursor is still alive (a hot reload
+	/// that released the cursor makes this false). Does not refuse.
+	bool is_built() const { return built && cursor.is_valid() && cursor->is_built(); }
 
 	/// GDScript read accessors (test seams and snapshots). Each refuses on an unbuilt body.
 	Vector3 get_position() const;
@@ -139,6 +146,8 @@ private:
 	Vector3 support_velocity;
 	Vector3 prev_contact_point;
 	bool has_prev_contact = false;
+	/// Bit i set when ray i hit last tick (the feed-forward compares the same ray set only).
+	int prev_hit_mask = 0;
 	double speed = 0.0;
 	double ride_offset = 0.0;
 	double ride_velocity = 0.0;

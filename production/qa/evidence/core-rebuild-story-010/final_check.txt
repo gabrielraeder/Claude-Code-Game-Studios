@@ -1,0 +1,7 @@
+SH ca2c6a2321c3aeab0f6632896da96ee4575aaa3cc5ce8cd0f4822e437292bffb
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+CHECK_EXIT=0

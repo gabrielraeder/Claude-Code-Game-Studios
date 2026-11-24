@@ -1,0 +1,5 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/kart/kart_body_ground_test.gd
+ok: res://tests/unit/kart/kart_fixtures.gd
+PARSE_EXIT=0

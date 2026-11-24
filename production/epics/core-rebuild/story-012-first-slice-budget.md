@@ -38,6 +38,7 @@
 
 - This is the early warning on the kart budget: run it before walls, air and contact are added.
 - Use `tools/profile_tick.gd`-style stage stamps; profiler numbers are used as shares only (the profiler inflates time).
+- **KartBody wiring contract (story 010 review):** `KartBody` is not wired into `RaceSim.step_bodies` yet. When it is: (1) a body that takes off stays airborne until story 015 adds landing, so the slice must keep karts grounded (no takeoff geometry) until then; (2) `RaceSim` calls `KartBody::clear_events()` once per tick, before `step_intent` (events accumulate and are never auto-cleared); (3) `RaceSim` validates the query, the cursor and the finite intent once at setup, so the guards in `step_intent` never fire in a correct run; (4) `write_row` writes the 20 approved snapshot fields only: `surface_id` and event bits wait for the owner's decision in `production/qa/evidence/core-rebuild-story-010/proposed-layout-amendment.md`.
 
 ---
 

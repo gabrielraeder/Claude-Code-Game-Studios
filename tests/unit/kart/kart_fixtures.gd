@@ -72,6 +72,41 @@ static func step_down_ground(height: float) -> TrackCollisionData:
 	return data
 
 
+## Quadrant marker: no ground quad in this quadrant.
+const NO_QUAD: int = -99
+## Half-size (m) of each quadrant of quadrant_ground (probes sit at +-0.75 m).
+const QUADRANT_SIZE: float = 4.0
+
+
+## Flat ground at y = 0 in four quadrants around the origin: [param ids][q] is the surface id of quadrant q, with q = 0 front-left
+## (x < 0, z < 0), 1 front-right (x > 0, z < 0), 2 rear-left (x < 0, z > 0), 3 rear-right. NO_QUAD leaves the quadrant empty;
+## any other value (even -1, SURFACE_NONE) is written as the face id. The load probe uses the first present quadrant.
+static func quadrant_ground(ids: Array[int]) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var face_ids: PackedInt32Array = PackedInt32Array()
+	var probe: Vector3 = Vector3.ZERO
+	var probe_id: int = ROAD_ID
+	var have_probe: bool = false
+	for q in 4:
+		if ids[q] == NO_QUAD:
+			continue
+		var x_sign: float = 1.0 if q % 2 == 1 else -1.0
+		var z_sign: float = 1.0 if q >= 2 else -1.0
+		var x0: float = 0.0 if x_sign > 0.0 else -QUADRANT_SIZE
+		var z0: float = 0.0 if z_sign > 0.0 else -QUADRANT_SIZE
+		_append_quad(faces, face_ids, x0, x0 + QUADRANT_SIZE, z0, z0 + QUADRANT_SIZE, 0.0, 0.0, 0.0)
+		face_ids[face_ids.size() - 1] = ids[q]
+		face_ids[face_ids.size() - 2] = ids[q]
+		if not have_probe:
+			probe = Vector3(x_sign, PROBE_HEIGHT, z_sign)
+			probe_id = ids[q]
+			have_probe = true
+	var data: TrackCollisionData = _data(faces, face_ids)
+	data.probe_point = probe
+	data.probe_surface_id = probe_id
+	return data
+
+
 ## Builds and load-checks the collision query of [param data]; the caller asserts problem is empty and disposes the query.
 static func checked(data: TrackCollisionData) -> CollisionBootCheck.CheckedQuery:
 	return CollisionBootCheck.checked_query(data, CollisionFixtures.non_contiguous_registry(), CollisionFixtures.wall_registry(), PROBE_MAX_DROP)
