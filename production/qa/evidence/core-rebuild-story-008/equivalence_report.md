@@ -5,7 +5,7 @@ Spline = the frozen `TrackModel` run live. Mesh = `tools/legacy_test_bake.gd` fr
 `CollisionBootCheck.checked_query` and the public `cast_ground` / `sweep_walls` API at t = 1.2000 s (every gate down).
 
 Samples: 90001 deck + 9999 zone = 100000 height / surface samples; 11328 wall samples (every 0.25 m, both sides, every path).
-Bake: {"centroid_splits":668,"clipped_triangles":1970,"collision_triangles":73227,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":76486,"unexpected":0},"deck_leaf_triangles":46601,"deck_open_edges":{"frozen_step":5236,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":9381,"fence_pieces_dropped":8,"fold_points":2201,"ground_by_part":{"decks":47491,"floor":2,"ramps":402,"zones":342},"ground_triangles":48237,"movers":5,"owner_samples_given_to_other_road":22023,"ownership_cut_cells":2336,"ownership_cut_points":2375,"seam_probes":7008,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":992,"wall_attr_ids":[0,1],"wall_chords_clipped":52,"wall_pieces_refined":1186,"wall_shapes":2,"wall_triangles":[24304,686],"wall_triangles_total":24990,"walls_clipped_junction":33,"walls_dropped_junction":1989,"walls_dropped_opening":993}
+Bake: {"centroid_splits":153,"clipped_triangles":1970,"collision_triangles":84363,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93352,"unexpected":0},"deck_leaf_triangles":57348,"deck_open_edges":{"frozen_step":5236,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15948,"fence_pieces_dropped":8,"fold_points":2235,"ground_by_part":{"decks":58223,"floor":2,"ramps":402,"zones":342},"ground_triangles":58969,"movers":5,"owner_samples_given_to_other_road":39096,"ownership_cut_cells":2369,"ownership_cut_points":2409,"seam_probes":7107,"smooth_splits_past_refine_depth":1148,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":992,"wall_attr_ids":[0,1],"wall_chords_clipped":52,"wall_pieces_refined":1541,"wall_shapes":2,"wall_triangles":[24708,686],"wall_triangles_total":25394,"walls_clipped_junction":33,"walls_dropped_junction":2142,"walls_dropped_opening":993}
 Bake note: 3 deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)
 
 ## Tolerances (set by this story)
@@ -20,16 +20,16 @@ Bake note: 3 deck triangles classified by centroid (a clip made a hole or a piec
 
 | Row | Held | Samples | Out of tolerance | Misses | Max | p99 | p99.9 | Mean |
 |---|---|---|---|---|---|---|---|---|
-| height: held | yes | 98648 | 5 | 0 | 0.1256 | 0.0059 | 0.0130 | 0.00057 |
+| height: held | yes | 98648 | 1 | 0 | 0.1256 | 0.0043 | 0.0063 | 0.00043 |
 | height: ramp-edge band | no | 71 | 0 | 0 | 0.0056 | 0.0056 | 0.0056 | 0.00249 |
 | height: deck-edge band (open edge) | no | 906 | 15 | 0 | 0.1330 | 0.0645 | 0.1330 | 0.00527 |
 | height: drawbridge deck (mover) | no | 375 | 0 | 0 | 0.0287 | 0.0285 | 0.0287 | 0.01370 |
 | surface: held | yes | 97561 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
 | surface: boundary band | no | 2064 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
 | surface: drawbridge deck (mover) | no | 375 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
-| wall: held | yes | 9233 | 3 | 0 | 0.0616 | 0.0041 | 0.0312 | 0.00099 |
+| wall: held | yes | 9233 | 1 | 0 | 0.0551 | 0.0032 | 0.0258 | 0.00094 |
 | wall: wall opening or its transition segment | no | 912 | 895 | 268 | 59.9922 | 58.5799 | 59.9922 | 14.67018 |
-| wall: junction (inside another corridor) | no | 1181 | 1180 | 1043 | 1.0000 | 1.0000 | 1.0000 | 0.70710 |
+| wall: junction (inside another corridor) | no | 1181 | 1181 | 1044 | 1.0000 | 1.0000 | 1.0000 | 0.71203 |
 | wall: no frozen barrier on the ray | no | 2 | 2 | 2 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
 
 ### Before / after the bake fixes (held rows)
@@ -38,9 +38,9 @@ Before = the first report (2026-11-22). Row changes since: the walled deck-edge 
 
 | Row | Before: samples | Before: out | Before: misses | Before: max | After: samples | After: out | After: misses | After: max |
 |---|---|---|---|---|---|---|---|---|
-| height: held | 98120 | 146 | 1 | 0.2212 | 98648 | 5 | 0 | 0.1256 |
+| height: held | 98120 | 146 | 1 | 0.2212 | 98648 | 1 | 0 | 0.1256 |
 | surface: held | 97033 | 1 | 0 | 1.0000 | 97561 | 0 | 0 | 0.0000 |
-| wall: held | 9234 | 146 | 10 | 0.5147 | 9233 | 3 | 0 | 0.0616 |
+| wall: held | 9234 | 146 | 10 | 0.5147 | 9233 | 1 | 0 | 0.0551 |
 
 Held worst entries carry a case-by-case verdict: the frozen value probed 0.01 m each side; a jump above the row tolerance there is the frozen game's own discontinuity, otherwise a bake error.
 
@@ -51,7 +51,7 @@ Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Me
 | Source | Samples | Out of tolerance | Misses | Max | p99 | Mean |
 |---|---|---|---|---|---|---|
 | deck drawbridge | 2159 | 0 | 0 | 0.0143 | 0.0097 | 0.00024 |
-| deck main | 81738 | 5 | 0 | 0.1256 | 0.0061 | 0.00067 |
+| deck main | 81738 | 1 | 0 | 0.1256 | 0.0044 | 0.00051 |
 | deck secret_passage | 1229 | 0 | 0 | 0.0018 | 0.0000 | 0.00001 |
 | deck village_lane | 4071 | 0 | 0 | 0.0039 | 0.0015 | 0.00008 |
 | zone kennel_yard | 3137 | 0 | 0 | 0.0184 | 0.0000 | 0.00005 |
@@ -62,15 +62,15 @@ Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Me
 
 - **height: held**
   - 0.1256: deck main at (-53.30, 10.59), path -1 along 1074.83 lateral 9.10, spline 1.380 (signed +0.1256) -> frozen jump within 0.01 m: 0.1253 -> FROZEN DISCONTINUITY
-  - 0.1109: deck main at (-67.08, -1.90), path -1 along 1075.12 lateral -9.50, spline 1.892 (signed +0.1109) -> frozen jump within 0.01 m: 1.9420 -> FROZEN DISCONTINUITY
-  - 0.0602: deck main at (-66.70, -1.51), path -1 along 1075.09 lateral -8.95, spline 1.894 (signed +0.0602) -> frozen jump within 0.01 m: 0.0029 -> bake error (frozen smooth here)
-  - 0.0518: deck main at (-65.29, -3.11), path -1 along 1076.42 lateral -9.09, spline 1.569 (signed +0.0518) -> frozen jump within 0.01 m: 0.0016 -> bake error (frozen smooth here)
-  - 0.0507: deck main at (-68.51, 3.20), path -1 along 1071.66 lateral -7.62, spline 3.118 (signed -0.0507) -> frozen jump within 0.01 m: 0.0030 -> bake error (frozen smooth here)
-  - 0.0397: deck main at (-66.17, -0.02), path -1 along 1074.32 lateral -7.58, spline 2.138 (signed -0.0397)
-  - 0.0368: deck main at (-68.23, 2.59), path -1 along 1072.32 lateral -7.69, spline 2.910 (signed +0.0368)
-  - 0.0365: deck main at (-73.22, 15.51), path -1 along 1063.75 lateral -9.49, spline 4.870 (signed +0.0365)
-  - 0.0353: deck main at (-67.00, 4.28), path -1 along 1071.51 lateral -5.77, spline 2.875 (signed -0.0353)
-  - 0.0340: deck main at (-72.74, 11.23), path -1 along 1066.41 lateral -9.12, spline 4.271 (signed +0.0340)
+  - 0.0327: deck main at (119.05, 195.18), path -1 along 355.99 lateral -4.97, spline 1.408 (signed +0.0327)
+  - 0.0323: zone tourney_turf at (39.29, 10.15), path -1 along 33.08 lateral 8.73, spline 0.117 (signed +0.0323)
+  - 0.0302: deck main at (-57.42, 7.87), path -1 along 1073.79 lateral 4.21, spline 1.473 (signed +0.0302)
+  - 0.0242: deck main at (58.69, 52.40), path -1 along 100.26 lateral 8.75, spline 0.621 (signed +0.0242)
+  - 0.0219: deck main at (133.92, 178.02), path -1 along 397.27 lateral -3.37, spline 4.030 (signed +0.0219)
+  - 0.0209: deck main at (125.06, 171.80), path -1 along 411.02 lateral -2.61, spline 5.548 (signed +0.0209)
+  - 0.0203: deck main at (40.63, 10.61), path -1 along 34.77 lateral 8.75, spline 0.124 (signed +0.0203)
+  - 0.0201: zone tourney_turf at (40.44, 10.52), path -1 along 34.56 lateral 8.72, spline 0.123 (signed +0.0201)
+  - 0.0190: deck main at (38.63, 9.92), path -1 along 32.12 lateral 8.70, spline 0.132 (signed +0.0190)
 - **height: ramp-edge band**
   - 0.0056: deck main at (-20.72, 133.29), path -1 along 915.84 lateral -5.15, spline 8.473 (signed +0.0056)
   - 0.0055: deck main at (-20.04, 133.20), path -1 along 915.76 lateral -4.47, spline 8.462 (signed +0.0055)
@@ -105,16 +105,16 @@ Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Me
   - 0.0282: deck drawbridge at (67.49, 134.38), path 1 along 65.43 lateral -0.81, spline 0.056 (signed -0.0282)
   - 0.0281: deck drawbridge at (67.35, 134.92), path 1 along 65.48 lateral -0.26, spline 0.056 (signed -0.0281)
 - **wall: held**
-  - 0.0616: path 1 along 17.75 side -1, frozen barrier 5.057 (wall_at 4.982), mesh hit (31.12162, 0.626858, 112.2485) attr 0 mover 0 (signed -0.0616) -> frozen jump within 0.01 m: 0.0091 -> bake error (frozen smooth here)
-  - 0.0565: path 1 along 18.25 side -1, frozen barrier 5.504 (wall_at 5.421), mesh hit (31.65313, 0.626406, 112.4201) attr 0 mover 0 (signed -0.0565) -> frozen jump within 0.01 m: 0.0092 -> bake error (frozen smooth here)
   - 0.0551: path 1 along 22.50 side -1, frozen barrier 3.429 (wall_at 3.374), mesh hit (31.17363, 0.622176, 116.0003) attr 0 mover 0 (signed -0.0551) -> frozen jump within 0.01 m: 0.0643 -> FROZEN DISCONTINUITY
-  - 0.0421: path 1 along 20.75 side -1, frozen barrier 4.402 (wall_at 4.453), mesh hit (31.40777, 0.624004, 114.3488) attr -1 mover 0 (signed +0.0421)
-  - 0.0389: path 1 along 27.00 side +1, frozen barrier 7.821 (wall_at 7.821), mesh hit (26.67098, 0.616975, 127.2785) attr 0 mover 0 (signed -0.0389)
   - 0.0367: path 1 along 23.25 side -1, frozen barrier 4.169 (wall_at 4.101), mesh hit (32.1228, 0.621359, 116.0075) attr 0 mover 0 (signed -0.0367)
   - 0.0354: path -1 along 165.50 side -1, frozen barrier 7.500 (wall_at 7.500), mesh hit (28.20656, 0.5, 109.9887) attr 0 mover 0 (signed -0.0354)
   - 0.0344: path 1 along 15.25 side -1, frozen barrier 2.848 (wall_at 2.848), mesh hit (28.67039, 0.628953, 110.8719) attr 0 mover 0 (signed +0.0344)
   - 0.0329: path 1 along 15.50 side -1, frozen barrier 3.100 (wall_at 3.057), mesh hit (28.88108, 0.628755, 111.0457) attr 0 mover 0 (signed -0.0329)
   - 0.0312: path -1 along 653.00 side +1, frozen barrier 7.517 (wall_at 7.564), mesh hit (-75.37589, 6.734699, 236.7821) attr 0 mover 0 (signed -0.0312)
+  - 0.0286: path -1 along 813.00 side +1, frozen barrier 6.620 (wall_at 6.620), mesh hit (-62.6294, 8.877874, 188.8096) attr 0 mover 0 (signed -0.0286)
+  - 0.0272: path 1 along 22.25 side -1, frozen barrier 3.134 (wall_at 3.134), mesh hit (30.88615, 0.622443, 115.9581) attr 0 mover 0 (signed +0.0272)
+  - 0.0269: path -1 along 295.75 side -1, frozen barrier 7.000 (wall_at 7.000), mesh hit (94.03391, 0.5, 142.4692) attr 0 mover 0 (signed -0.0269)
+  - 0.0258: path -1 along 771.50 side +1, frozen barrier 7.483 (wall_at 7.524), mesh hit (-94.69649, 7.793428, 164.1343) attr 0 mover 0 (signed +0.0258)
 - **wall: wall opening or its transition segment**
   - 59.9922: path -1 along 1120.25 side -1, frozen barrier 70.500 (wall_at 70.500), mesh hit (-16.01595, 0.5, -10.50777) attr 0 mover 0 (signed -59.9922)
   - 59.7400: path -1 along 1091.00 side -1, frozen barrier 70.502 (wall_at 70.413), mesh hit (-45.08874, 1.077603, -10.76824) attr 0 mover 0 (signed -59.7400)
@@ -163,4 +163,4 @@ Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Me
 
 ## Observation
 
-Held samples out of tolerance: 8.
+Held samples out of tolerance: 2.

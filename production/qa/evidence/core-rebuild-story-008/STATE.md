@@ -309,3 +309,34 @@ Design chosen: **A, built as "cover, never cut away"** (A's goal of one surface 
 2. Drawbridge walls 17.75 / 18.25 (0.062 / 0.057, frozen smooth): the taper; not diagnosed.
 3. gdUnit needs a run on a fresh DLL (the 12 cases pass; the guard fails).
 4. Carried: kart contact on the doubled overlap layers (story 026); E-25; mine_rail floor_drag_mult (story 026); 3 centroid-classified triangles per track.
+
+## Round 9 (2026-11-24; coordinator items 1-3, last bake round before review)
+
+- [x] Diagnostic `diag9.gd` (scratchpad; REFINE_DEPTH set to 5 only for this run, then put back to 4):
+  - Item 2, drawbridge walls 17.75 / 18.25 side -1: BAKE ERROR, not the probe. Sweeps at r 0.01 / 0.001 / 0.0001 hit at 4.9797 / 4.9948 / 4.9970 and 5.4315 / 5.4485 / 5.4508, against frozen 5.057 / 5.504. The wall piece crossing the ray is ONE unrefined chord over segment 71 (0.33 m, a fast taper), from (31.0938, 112.2424) to (31.4124, 112.3127). `_wall_refine` tests only the middle cross-section, which lies on the chord within 5 mm, while the barrier between the cross-sections bulges 6 cm out (the frozen jump within 1 cm is 0.009: a steep notch side, not a discontinuity).
+  - Item 1, depth-5 seam fall-throughs: 1-2 mm GAPS between the two polygons of a fold. Castle (23.782, 112.376): tri 3415 (0.128) and tri 3581 (0.0) leave the probe just outside both (barycentric -0.006 / -0.001), and the leaves there are about 25 cm (refinement stopped before depth 5 on height). Not reproduced on the two-road fixture at depth 5 (0 fall-throughs, `diag_fx2.gd`). Root cause not found; the cut code reads correct (the higher-code side reaches over).
+- [x] Fixes:
+  - refinement: any split (height or ownership) still stops at REFINE_DEPTH 4, the setting proven at 0 fall-throughs. New REFINE_DEPTH_SMOOTH 6: an edge whose two ends and midpoint have one owner, or a centroid whose cell has one owner, is still split while the frozen height bends beyond REFINE_TOL. So the extra depth goes only where the surface bends, and ownership cuts stay at the validated leaf size;
+  - walls: `_wall_refine` also tests the 1/4 and 3/4 cross-sections of each piece, so a notch between cross-sections splits the piece.
+- [x] Bake 03:36-03:42 (`bake_run.txt`) **exit 0**; equivalence 03:42-03:45 (`equivalence_report.md`, `equivalence_run.txt`) exit 1.
+  - Castle: 168.4 s; ground 58,402 + walls 25,394 = 83,796 (I12 PASS); 5,052 one-owner splits past depth 4; watertight 0 of 91,735 unexpected; seam probes 0 of 7,008 fall through (1 hits a mover above); step casts 0 of 2,023.
+  - Dungeon: 163.2 s; ground 55,554 + walls 22,100 = 77,654 (I12 PASS); watertight 0 of 90,976; seam 0 of 12,483; step 0 of 1,989.
+  - Equivalence held rows: **height 2 out** / 0 misses / max 0.1256 (main 1074.83 FROZEN DISCONTINUITY; main 1071.66 -0.0636 bake error); surface 0; **wall 1 out** / 0 / 0.0551 (drawbridge 22.50 FROZEN DISCONTINUITY). Drawbridge 17.75 / 18.25 FIXED by the quarter-point wall refinement. Main 1075.09 / 1076.42 FIXED by the one-owner deep refinement.
+  - `build_native.sh --check` at 03:45: CHECK FAIL (3), stale DLL (the other stories have not rebuilt yet). gdUnit is waiting for that.
+- [ ] Main 1071.66: frozen = segment 856 at distance 7.617 (3.1176); segment 855 at t = 1 is only 2 mm farther (3.1788): the point is about 2 cm on segment 856's side of a 6 cm inside-of-turn mitre step (the case probe's +/-1 cm does not cross it). The mesh gives about 3.054, lower than both. Triangle dump (`diag.gd`): ONE leaf covers it, tri 41912, about 1.7 m long, corners 3.179 / 2.777 / 2.774. The frozen height bends sharply near one end of its edges (the segment projection clamps at t = 0 / 1 on the inside of this tight turn); the plane gives 3.062. The midpoint and centroid samples miss a bend near an edge end.
+- [x] Fix: a deck edge also tests its 1/4 and 3/4 points (one owner required for splits past depth 4; mixed-owner splits still stop at 4).
+- [x] Bake 03:52-04:03 exit 0, equivalence 04:03-04:08 (copies in scratchpad `bake_r9b.txt` / `equiv_r9b.md`):
+  - Castle 326.1 s: ground 58,969 + walls 25,394 = 84,363 (I12 PASS); watertight 0 of 93,352; seam 0 of 7,107 fall through; step 0 of 2,023.
+  - Dungeon 332.1 s: ground 58,896 + walls 22,100 = 80,996 (I12 PASS); watertight 0 of 96,473; seam 0 of 12,795; step 0 of 1,989.
+  - **Held rows: height 1 out (main 1074.83, FROZEN DISCONTINUITY), surface 0, wall 1 out (drawbridge 22.50, FROZEN DISCONTINUITY). Every held residue is a proven frozen discontinuity.**
+  - Bake time back up to about 11 min for both tracks: the round-8 other-leg search scans the whole path for every sample.
+- [x] Speed-up, same results by construction: the other-leg search gets the own leg's distance as an exact pruning bound (`BakePath.nearest(..., max_dist)`; only a nearer leg is ever used), and edges already split by their midpoint at depth < 4 skip the quarter samples (same decision).
+- [x] FINAL evidence (current code): bake 04:09-04:17 **exit 0** (`bake_run.txt`); equivalence 04:25-04:28 (`equivalence_report.md`, `equivalence_run.txt`; exit 1 only on the 2 proven frozen discontinuities); `build_native.sh --check` CHECK PASS 04:28 (`build_native_check.txt`); gdUnit 04:30 **12/12 PASS, exit 0** (`gdunit_generator_bake_test.txt`).
+  - Castle 211.2 s: ground 58,969 + walls 25,394 = 84,363 (I12 PASS); watertight 0 of 93,352; seam probes 0 of 7,107 fall through (1 hits a mover above); step casts 0 of 2,023.
+  - Dungeon 249.4 s: ground 58,896 + walls 22,100 = 80,996 (I12 PASS); watertight 0 of 96,473; seam probes 0 of 12,795; step casts 0 of 1,989.
+  - Triangle counts are identical to the run before the speed-up (results unchanged; time 326 / 332 s -> 211 / 249 s).
+  - Held rows: height 1 out (main 1074.83 +0.1256, FROZEN DISCONTINUITY: frozen jump 0.1253 within 1 cm); surface 0; wall 1 out (drawbridge 22.50 -0.0551, FROZEN DISCONTINUITY: frozen jump 0.0643 within 1 cm).
+
+### Round 9 remaining items
+1. Depth-5 fold gaps (all leaves at 8 cm): root cause not found. Avoided by design: ownership cuts stay at depth-4 leaves, and only one-owner splits go deeper. Not reproduced on the fixture.
+2. Carried: kart contact on the doubled overlap layers (story 026); E-25 shared-vertex surface id; mine_rail floor_drag_mult (story 026); 3 centroid-classified deck triangles per track.

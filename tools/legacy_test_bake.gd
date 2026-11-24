@@ -118,12 +118,16 @@ const EDGES_LISTED: int = 10
 const STEP_CAST_START: float = 0.5
 const STEP_CAST_EPS: float = 0.001
 ## Conforming deck refinement (_deck_tri): an edge is split at its midpoint while the frozen support
-## height there is more than REFINE_TOL (m) off the edge's chord, and a cell gets a centroid vertex
+## height at its 1/4, 1/2 or 3/4 point is more than REFINE_TOL (m) off the edge's chord, and a cell gets a centroid vertex
 ## while its centroid is that far off its plane, up to REFINE_DEPTH levels (2.5 m -> 16 cm). The
 ## decision and the midpoint vertex are cached per edge, so both cells of an edge agree.
 const REFINE_TOL: float = 0.005
 const REFINE_DEPTH: int = 4
-## Adaptive wall pieces (_wall_refine): a piece is halved while the frozen barrier at its middle is
+## Deeper levels (16 cm -> 4 cm) for splits inside one owner only: an edge whose two ends and midpoint
+## have the same owner, or a centroid whose cell has one owner, is still split while the frozen height
+## bends more than REFINE_TOL (steep tight turns). Ownership cuts stay at REFINE_DEPTH leaves.
+const REFINE_DEPTH_SMOOTH: int = 6
+## Adaptive wall pieces (_wall_refine): a piece is halved while the frozen barrier at its 1/4, 1/2 or 3/4 cross-section is
 ## more than WALL_REFINE_TOL (m) off its chord, up to WALL_REFINE_DEPTH levels (0.25 m -> 1.6 cm).
 const WALL_REFINE_TOL: float = 0.005
 const WALL_REFINE_DEPTH: int = 4
@@ -271,15 +275,17 @@ class BakePath:
 
 	## Nearest centre-line point to [param p]: [seg, t, distance, side (+1 normal side, -1 other)].
 	## Searches [param window] segments each side of [param hint] (a closed path), or the whole path
-	## (then skipping the segments within NEAREST_WINDOW of [param exclude] when it is >= 0)
+	## (then skipping the segments within NEAREST_WINDOW of [param exclude] when it is >= 0). Only a
+	## point strictly nearer than [param max_dist] counts (seg -1 when there is none).
 	## when [param window] < 0. Segments whose centre-line height there is outside [y_lo, y_hi] are
 	## skipped; seg is -1 when none is left.
-	func nearest(p: Vector2, hint: int, window: int, y_lo: float = -INF, y_hi: float = INF, exclude: int = -1) -> PackedFloat32Array:
+	func nearest(p: Vector2, hint: int, window: int, y_lo: float = -INF, y_hi: float = INF, exclude: int = -1, max_dist: float = INF) -> PackedFloat32Array:
 		var count: int = seg_count()
 		var whole: bool = window < 0 or window * 2 + 1 >= count
 		var best_i: int = -1
 		var best_t: float = 0.0
-		var best_d: float = INF
+		# Only a point strictly nearer than max_dist is looked for (the search prunes with it).
+		var best_d: float = max_dist * max_dist if is_finite(max_dist) else INF
 		if whole:
 			# Exact branch and bound over NEAREST_CHUNK-segment boxes, in index order: a box whose
 			# distance is not below the best so far cannot hold a strictly nearer segment.
@@ -413,6 +419,7 @@ class Acc:
 	var seam_points: PackedVector3Array = PackedVector3Array()
 	var seam_alt: PackedFloat32Array = PackedFloat32Array()
 	var edge_splits: int = 0
+	var smooth_splits: int = 0
 	var centroid_splits: int = 0
 	var cut_cells: int = 0
 	var cut_points: int = 0
@@ -671,7 +678,7 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 		"wall_triangles": wall_faces.map(func(f: PackedVector3Array) -> int: return int(f.size() / 3.0)),
 		"walls_dropped_opening": acc.walls_dropped_opening, "wall_chords_clipped": acc.walls_clipped, "walls_clipped_junction": acc.walls_clipped_junction, "walls_dropped_junction": acc.walls_dropped_junction,
 		"fence_pieces_dropped": acc.fences_dropped, "wall_pieces_refined": acc.wall_refined,
-		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "centroid_splits": acc.centroid_splits,
+		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "smooth_splits_past_refine_depth": acc.smooth_splits, "centroid_splits": acc.centroid_splits,
 		"ownership_cut_cells": acc.cut_cells, "ownership_cut_points": acc.cut_points, "fold_points": acc.fold_points, "three_owner_cells_uncut": acc.three_owner_cells,
 		"vertices_given_to_owner": acc.owner_vertices, "owner_samples_given_to_other_road": acc.owner_samples,
 		"seam_probes": acc.seam_points.size(),
@@ -1045,7 +1052,7 @@ static func _sample_at(c: DeckCtx, p: Vector2, seg: int, yc: float) -> Vector2:
 	var cands: Array = [own_c]
 	# The frozen query takes this road's nearest centre-line point over the whole path at the level:
 	# where another leg of it is nearer than the own leg, that leg is this road's hit (OTHER_LEG).
-	var far: PackedFloat32Array = c.bp.nearest(p, -1, -1, yc - c.sep, yc + c.sep, seg)
+	var far: PackedFloat32Array = c.bp.nearest(p, -1, -1, yc - c.sep, yc + c.sep, seg, own[2])
 	var far_used: bool = far[0] >= 0.0 and far[2] < own[2]
 	if far_used:
 		cands[0] = [OTHER_LEG, c.bp.index, far[2], far[2] - c.bp.wall(int(far[0]), far[1], int(far[3])),
@@ -1355,23 +1362,37 @@ static func _deck_tri(c: DeckCtx, seg: int, yc: float, v: Array[Vector3], o: Pac
 		if c.split.has(key):
 			rec = c.split[key]
 		else:
-			if depth < REFINE_DEPTH:
+			if depth < REFINE_DEPTH_SMOOTH:
 				var m2: Vector2 = Vector2((a.x + b.x) * 0.5, (a.z + b.z) * 0.5)
 				var s: Vector2 = _sample_at(c, m2, seg, yc)
 				var om: int = int(s.x)
-				if absf(s.y - (a.y + b.y) * 0.5) > REFINE_TOL or (om != o[i] and om != o[(i + 1) % 3]):
+				var bend: bool = absf(s.y - (a.y + b.y) * 0.5) > REFINE_TOL
+				var one_owner: bool = om == o[i] and om == o[(i + 1) % 3]
+				# The quarter points too: the frozen height can bend near one end of a long edge (the
+				# segment projection clamps at t = 0 / 1 on the inside of a tight turn).
+				var decided: bool = depth < REFINE_DEPTH and (bend or (om != o[i] and om != o[(i + 1) % 3]))
+				for u in ([] if decided else [0.25, 0.75]):
+					var mq: Vector2 = Vector2(lerpf(a.x, b.x, u), lerpf(a.z, b.z, u))
+					var sq: Vector2 = _sample_at(c, mq, seg, yc)
+					bend = bend or absf(sq.y - lerpf(a.y, b.y, u)) > REFINE_TOL
+					one_owner = one_owner and int(sq.x) == om
+				if (depth < REFINE_DEPTH and (bend or (om != o[i] and om != o[(i + 1) % 3]))) or (one_owner and bend):
 					rec = Vector4(m2.x, s.y, m2.y, s.x)
 					c.acc.edge_splits += 1
+					if depth >= REFINE_DEPTH:
+						c.acc.smooth_splits += 1
 			c.split[key] = rec
 		if rec != null:
 			mids[i] = rec
 			n_split += 1
 	if n_split == 0:
-		if depth < REFINE_DEPTH:
+		if depth < REFINE_DEPTH_SMOOTH:
 			var c2: Vector2 = Vector2((v[0].x + v[1].x + v[2].x) / 3.0, (v[0].z + v[1].z + v[2].z) / 3.0)
 			var s2: Vector2 = _sample_at(c, c2, seg, yc)
 			var oc: int = int(s2.x)
-			if absf(s2.y - (v[0].y + v[1].y + v[2].y) / 3.0) > REFINE_TOL or (oc != o[0] and oc != o[1] and oc != o[2]):
+			var cbend: bool = absf(s2.y - (v[0].y + v[1].y + v[2].y) / 3.0) > REFINE_TOL
+			var c_one: bool = oc == o[0] and oc == o[1] and oc == o[2]
+			if (depth < REFINE_DEPTH and (cbend or (oc != o[0] and oc != o[1] and oc != o[2]))) or (c_one and cbend):
 				c.acc.centroid_splits += 1
 				var cv: Vector3 = Vector3(c2.x, s2.y, c2.y)
 				for i in 3:
@@ -1853,14 +1874,19 @@ static func _clip_fraction(bp: BakePath, a: Vector2, b: Vector2, seg: int) -> fl
 
 
 ## Splits wall piece (fa, pa) - (fb, pb) of segment [param seg] while the frozen barrier at its
-## middle is more than WALL_REFINE_TOL off its chord (WALL_REFINE_DEPTH levels); appends
+## quarter, middle or three-quarter cross-section is more than WALL_REFINE_TOL off its chord (WALL_REFINE_DEPTH levels); appends
 ## [fa, pa, fb, pb] leaves to [param out].
 static func _wall_refine(bp: BakePath, seg: int, side: int, fa: float, pa: Vector2, fb: float, pb: Vector2, depth: int,
 		out: Array, acc: Acc) -> void:
 	if depth < WALL_REFINE_DEPTH:
 		var fm: float = (fa + fb) * 0.5
 		var pm: Vector2 = _barrier(bp, seg, fm, side, true)
-		if pm.distance_to((pa + pb) * 0.5) > WALL_REFINE_TOL:
+		var off: float = pm.distance_to((pa + pb) * 0.5)
+		# The quarter cross-sections too: the barrier can bulge between them (a frozen notch at a
+		# tapering inside turn) while the middle lies on the chord.
+		for u in [0.25, 0.75]:
+			off = maxf(off, _barrier(bp, seg, lerpf(fa, fb, u), side, true).distance_to(pa.lerp(pb, u)))
+		if off > WALL_REFINE_TOL:
 			acc.wall_refined += 1
 			_wall_refine(bp, seg, side, fa, pa, fm, pm, depth + 1, out, acc)
 			_wall_refine(bp, seg, side, fm, pm, fb, pb, depth + 1, out, acc)
