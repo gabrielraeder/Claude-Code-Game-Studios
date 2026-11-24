@@ -168,7 +168,7 @@ func test_clear_cast_with_rest_hit_at_to_moves_the_full_motion() -> void:
 # --- AC-7: push-out ---------------------------------------------------------------------------------------------------
 
 ## The AC-7 shape: tick 1 pushes exactly the cap, no tick more, and the sphere is clear after tick 2.
-func _assert_pushed_out(body: KartBody, query: CollisionQuery, gap_of: Callable) -> void:
+func _assert_pushed_out(body: KartBody, query: CollisionQuery, gap_of: Callable, cleared: Vector2) -> void:
 	assert_float(gap_of.call(body.get_position())).is_less(-0.2)
 	var moves: PackedFloat64Array = _rest_ticks(body, query, 2)
 	for i in moves.size():
@@ -178,6 +178,15 @@ func _assert_pushed_out(body: KartBody, query: CollisionQuery, gap_of: Callable)
 	assert_int(body.get_depenetrated_count()).is_equal(2)
 	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_not_equal(0)
 	assert_int(body.get_events() & KartBody.EV_DEPEN_GUARD).is_equal(0)
+	# The exact cleared position (dropping the skin term, or the d / (n . n_h) division, moves it by more than the tolerance).
+	assert_float(body.get_position().x).is_equal_approx(cleared.x, POS_TOL)
+	assert_float(body.get_position().z).is_equal_approx(cleared.y, POS_TOL)
+	# A third tick is stable and silent: no move, no new push-out, no event bit.
+	body.clear_events()
+	var third: PackedFloat64Array = _rest_ticks(body, query, 1)
+	assert_float(third[0]).is_less_equal(POS_TOL)
+	assert_int(body.get_depenetrated_count()).is_equal(2)
+	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_equal(0)
 
 
 func test_vertical_wall_0_3_inside_is_clear_within_two_ticks() -> void:
@@ -185,7 +194,7 @@ func test_vertical_wall_0_3_inside_is_clear_within_two_ticks() -> void:
 	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
 	var body: KartBody = _body(Vector3(RADIUS - DEPTH, 0, 0))
 	# Act / Assert: tick 1 pushes the cap (0.25), tick 2 pushes 0.05 + skin.
-	_assert_pushed_out(body, query, func(p: Vector3) -> float: return p.x - RADIUS)
+	_assert_pushed_out(body, query, func(p: Vector3) -> float: return p.x - RADIUS, Vector2(RADIUS + WALL_SKIN, 0.0))
 	assert_float(body.get_position().x).is_equal_approx(RADIUS + WALL_SKIN, POS_TOL)
 
 
@@ -198,7 +207,11 @@ func test_sloped_wall_45_degrees_0_3_inside_is_clear_within_two_ticks() -> void:
 	var cx: float = (RADIUS - DEPTH) * sqrt(2.0) - 1.0
 	var body: KartBody = _body(Vector3(cx, 0, 0))
 	# Act / Assert: the gap is measured along the wall normal; tick 1 pushes the cap, tick 2 the d / (n . n_h) + skin rest.
-	_assert_pushed_out(body, query, func(p: Vector3) -> float: return (p.x + 1.0) / sqrt(2.0) - RADIUS)
+	# Tick 1 moves the cap along +X; tick 2 moves depth / 0.7071 + skin (n . n_h of a 45 degree wall).
+	var after_one: float = cx + MAX_PUSH
+	var depth_two: float = RADIUS - (after_one + 1.0) / sqrt(2.0)
+	var expected_x: float = after_one + depth_two / (1.0 / sqrt(2.0)) + WALL_SKIN
+	_assert_pushed_out(body, query, func(p: Vector3) -> float: return (p.x + 1.0) / sqrt(2.0) - RADIUS, Vector2(expected_x, 0.0))
 
 
 func test_edge_0_3_inside_is_clear_within_two_ticks() -> void:
@@ -209,7 +222,9 @@ func test_edge_0_3_inside_is_clear_within_two_ticks() -> void:
 	var offset: float = (RADIUS - DEPTH) / sqrt(2.0)
 	var body: KartBody = _body(Vector3(offset, 0, offset))
 	# Act / Assert: the gap is the distance from the edge line minus the radius.
-	_assert_pushed_out(body, query, func(p: Vector3) -> float: return Vector2(p.x, p.z).length() - RADIUS)
+	# The radial distance from the edge goes 0.7 -> 0.95 (cap) -> 0.95 + 0.05 + skin = 1.02, along the 45 degree diagonal.
+	var cleared_axis: float = (RADIUS + WALL_SKIN) / sqrt(2.0)
+	_assert_pushed_out(body, query, func(p: Vector3) -> float: return Vector2(p.x, p.z).length() - RADIUS, Vector2(cleared_axis, cleared_axis))
 
 
 ## An inner corner at the origin: wall A in x = 0 facing +X (z >= 0), wall B in z = 0 facing +Z (x >= 0); drivable x > 0, z > 0.
@@ -255,6 +270,63 @@ func test_deep_inner_corner_never_moves_more_than_the_cap_per_tick() -> void:
 	assert_float(body.get_position().x).is_greater_equal(RADIUS - POS_TOL)
 	assert_float(body.get_position().z).is_greater_equal(RADIUS - POS_TOL)
 	assert_int(body.get_push_budget_stops()).is_greater(0)
+
+
+## Depths just either side of wall_skin (0.02): at 0.019 the contact is resting (no push, no event), at 0.021 it is a push-out
+## of depth + skin (0.041 m) that leaves the sphere skin clear.
+func test_depth_just_below_the_skin_is_resting_and_just_above_is_pushed_out() -> void:
+	# Arrange
+	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
+	var resting: KartBody = _body(Vector3(RADIUS - 0.019, 0, 0))
+	var pushed: KartBody = _body(Vector3(RADIUS - 0.021, 0, 0))
+	# Act
+	resting.step(_rest_row(), query, T)
+	pushed.step(_rest_row(), query, T)
+	# Assert
+	assert_float(resting.get_position().x).is_equal_approx(RADIUS - 0.019, POS_TOL)
+	assert_int(resting.get_depenetrated_count()).is_equal(0)
+	assert_float(pushed.get_position().x).is_equal_approx(RADIUS + WALL_SKIN, POS_TOL)
+	assert_int(pushed.get_depenetrated_count()).is_equal(1)
+
+
+## A wall plane through (0, 0, z) whose unit normal is (h, sqrt(1 - h^2), 0): its horizontal part |n_h| is [param h].
+func _leaning_wall_query(h: float) -> CollisionQuery:
+	var v: float = sqrt(1.0 - h * h)
+	var faces: PackedVector3Array = PackedVector3Array()
+	Fixtures.append_wall(faces, Vector3(0, 0, -50), Vector3(0, 0, 50), Vector3(-v / h * 4.0, 4.0, 0), Vector3(h, v, 0))
+	return _query(Fixtures.ground_with_wall_shapes([faces]))
+
+
+## The kart x at which the sphere centre (height 1.0) is 0.3 m inside that plane.
+func _leaning_start_x(h: float) -> float:
+	return (RADIUS - DEPTH - sqrt(1.0 - h * h)) / h
+
+
+func test_face_with_horizontal_normal_0_25_is_a_wall_top_guard() -> void:
+	# Arrange: |n_h| = 0.25 is below WALL_NORMAL_MIN (0.3).
+	var query: CollisionQuery = _leaning_wall_query(0.25)
+	var body: KartBody = _body(Vector3(_leaning_start_x(0.25), 0, 0))
+	var start_x: float = body.get_position().x
+	# Act
+	body.step(_rest_row(), query, T)
+	# Assert: guard, no push.
+	assert_int(body.get_depen_guard_count()).is_equal(1)
+	assert_int(body.get_events() & KartBody.EV_DEPEN_GUARD).is_not_equal(0)
+	assert_float(body.get_position().x).is_equal_approx(start_x, POS_TOL)
+
+
+func test_face_with_horizontal_normal_0_35_is_pushed_out() -> void:
+	# Arrange: |n_h| = 0.35 is above WALL_NORMAL_MIN.
+	var query: CollisionQuery = _leaning_wall_query(0.35)
+	var body: KartBody = _body(Vector3(_leaning_start_x(0.35), 0, 0))
+	var start_x: float = body.get_position().x
+	# Act
+	body.step(_rest_row(), query, T)
+	# Assert: a push-out (not the guard), capped at the per-tick budget along +X.
+	assert_int(body.get_depenetrated_count()).is_equal(1)
+	assert_int(body.get_depen_guard_count()).is_equal(0)
+	assert_int(body.get_events() & KartBody.EV_DEPEN_GUARD).is_equal(0)
+	assert_float(body.get_position().x - start_x).is_equal_approx(MAX_PUSH, POS_TOL)
 
 
 # --- AC-8: wall-top guard ---------------------------------------------------------------------------------------------

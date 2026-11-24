@@ -192,7 +192,7 @@ void KartBody::resolve_guard(WallLoop &r_loop) {
 bool KartBody::push_out(WallLoop &r_loop, const WallContact &p_c, double p_depth) {
 	const WallHit &h = *p_c.hit;
 	// Push-out along n_h by d / (n . n_h) + skin, inside what is left of the per-tick budget. n . n_h = |n_flat| >= WALL_NORMAL_MIN.
-	const double wanted = p_depth / (double)h.normal.dot(p_c.n_h) + config.wall_skin;
+	const double wanted = p_depth / p_c.n_flat_len + config.wall_skin;
 	const double pushed = wanted < r_loop.push_left ? wanted : r_loop.push_left;
 	position += p_c.n_h * (real_t)pushed;
 	r_loop.push_left -= pushed;

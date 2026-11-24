@@ -9,3 +9,5 @@
 - Review fixes (08:3x): steps 1-4 edited (zero-length guard, wall_attr documented as story 014 owned, comment/docs, collision_calls counter + tests); building
 - Review steps 1-4 GREEN (rf_build1/rf_suites1). Step 5 split edited, building (rf_build2)
 - Step 5 GREEN: rf_build2 PASS + check PASS, kart/race/collision suites (rf_suites2) result above; golden hash test included. Open: items 3,4,5,7,8,11, mutations, test gaps.
+- Cycle 2 (08:3x): item 8 + test gaps edited; backup of kart_body.cpp before edit: kart_body.cpp.c9e1faa_copy (delete not needed). Building rf_build3
+- Cycle 2 GREEN: rf_build3 + check PASS, kart/race/collision 513/513 (rf_suites3), golden hash passes, core_greps no FAIL.
