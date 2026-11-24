@@ -234,6 +234,9 @@ private:
 		Basis basis;
 		Vector3 velocity;
 		float speed = 0.0f;
+		/// The body's surface id and event bits as floats (SNAP_SURFACE and SNAP_EVENTS); 0 without a body.
+		float surface = 0.0f;
+		float events = 0.0f;
 		bool teleported_pending = false;
 		bool held = false;
 		bool contact_eligible = false;

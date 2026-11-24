@@ -170,6 +170,8 @@ void RaceSim::_bind_methods() {
 	RS_CONST(SNAP_KNOCK);
 	RS_CONST(SNAP_STATE);
 	RS_CONST(SNAP_TICK);
+	RS_CONST(SNAP_SURFACE);
+	RS_CONST(SNAP_EVENTS);
 	RS_CONST(SNAP_FLAG_TELEPORTED);
 	RS_CONST(SNAP_FLAG_BUMPED);
 	RS_CONST(SNAP_FLAG_HELD);
@@ -473,6 +475,8 @@ void RaceSim::write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) c
 	p_row[rl::SNAP_KNOCK] = 0.0f;
 	p_row[rl::SNAP_STATE] = 0.0f;
 	p_row[rl::SNAP_TICK] = (float)p_tick;
+	p_row[rl::SNAP_SURFACE] = st.surface;
+	p_row[rl::SNAP_EVENTS] = st.events;
 }
 
 void RaceSim::write_snapshots(float *p_out, int64_t p_tick) const {
@@ -745,6 +749,8 @@ void RaceSim::take_body_row(int64_t p_slot, const float *p_row) {
 	st.basis = basis_from(p_row + rl::SNAP_BASIS);
 	st.velocity = Vector3(p_row[rl::SNAP_VEL], p_row[rl::SNAP_VEL + 1], p_row[rl::SNAP_VEL + 2]);
 	st.speed = p_row[rl::SNAP_SPEED];
+	st.surface = p_row[rl::SNAP_SURFACE];
+	st.events = p_row[rl::SNAP_EVENTS];
 }
 /// Hook, stage 4: CourseProgress update for the slot just stepped. Filled by the progress stories (051-053).
 void RaceSim::hook_progress_update(int64_t) {}

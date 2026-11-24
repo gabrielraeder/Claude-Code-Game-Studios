@@ -1,0 +1,6 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+RUN stride=22 floats=26400 sha256=e657fbd792faedb0c509a4bb2fb176802cadc609f7bf4f66c6ace4d89055ee28
+DUMPED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/new_run.bin
+COMPARE old_rows=1200 new_rows=1200 old_stride=20 new_stride=22 fields_compared=24000 bit_mismatches=0 IDENTICAL
+NEW_FIELDS max_surface=0.0 distinct_event_values=[0]

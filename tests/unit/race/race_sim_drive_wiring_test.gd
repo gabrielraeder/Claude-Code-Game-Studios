@@ -16,7 +16,7 @@ const SETTLED_TOLERANCE: float = 0.01
 ## Ticks of the settle run (10 s).
 const SETTLE_TICKS: int = 600
 ## SHA-256 of the 300-tick scripted run's snapshots on the owner's PC (a golden for same-machine regressions; see the test).
-const GOLDEN_RUN_SHA256: String = "9db535ee3966f1f35d37d47d1323c5a9dd9577a91e07da16fb2ddfde1373d437"
+const GOLDEN_RUN_SHA256: String = "e657fbd792faedb0c509a4bb2fb176802cadc609f7bf4f66c6ace4d89055ee28"
 ## Ticks of the determinism run.
 const DETERMINISM_TICKS: int = 300
 ## Cart accel (assets/data/core/vehicles/armored_cart.tres) over one tick: 14 m/s2 / 60.
@@ -381,6 +381,27 @@ func test_two_slots_on_different_surfaces_settle_at_their_own_speeds() -> void:
 	assert_int(sim.slot_surface_id(1)).is_equal(DriveFixtures.ROAD_ID)
 	assert_float(sim.snapshot_speed(0)).is_equal_approx(GRASS_SETTLED, SETTLED_TOLERANCE)
 	assert_float(sim.snapshot_speed(1)).is_greater(GRASS_SETTLED + 5.0)
+
+
+func test_published_row_carries_surface_id_and_event_bits_and_clears_them_next_tick() -> void:
+	# Arrange: two slots, slot 0 on grass (x < SPLIT_X), slot 1 on road; slot 1 is lifted 5 m so it takes off on tick 0.
+	var grass: int = DriveFixtures.surface_id(&"grass")
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), _core_query(_split_data(true, SPLIT_X, grass, DriveFixtures.ROAD_ID)))
+	sim.place(0, PackedFloat32Array([0.0, 0.0, 0.0, 1, 0, 0, 0, 1, 0, 0, 0, 1]))
+	sim.place(1, PackedFloat32Array([4.0, TAKEOFF_HEIGHT, 0.0, 1, 0, 0, 0, 1, 0, 0, 0, 1]))
+	# Act / Assert: after place the row carries the teleported event bit.
+	var stride: int = RaceLayout.SNAP_STRIDE
+	assert_float(sim.snapshots()[RaceLayout.SNAP_EVENTS]).is_equal(float(KartBody.EV_TELEPORTED))
+	_tick(sim, 0, _throttle_rows(2))
+	var row: PackedFloat32Array = sim.snapshots()
+	assert_float(row[RaceLayout.SNAP_SURFACE]).is_equal(float(grass))
+	assert_float(row[RaceLayout.SNAP_EVENTS]).is_equal(0.0)
+	assert_float(row[stride + RaceLayout.SNAP_EVENTS]).is_equal(float(KartBody.EV_TOOK_OFF))
+	# The next tick clears the bits (the airborne kart does not take off again).
+	_tick(sim, 1, _throttle_rows(2))
+	row = sim.snapshots()
+	assert_float(row[RaceLayout.SNAP_SURFACE]).is_equal(float(grass))
+	assert_float(row[stride + RaceLayout.SNAP_EVENTS]).is_equal(0.0)
 
 
 func test_airborne_kart_gets_no_grip_from_the_drive_stage(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_body"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:

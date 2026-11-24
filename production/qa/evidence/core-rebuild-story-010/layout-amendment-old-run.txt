@@ -1,0 +1,4 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+RUN stride=20 floats=24000 sha256=9db535ee3966f1f35d37d47d1323c5a9dd9577a91e07da16fb2ddfde1373d437
+DUMPED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/old_run.bin

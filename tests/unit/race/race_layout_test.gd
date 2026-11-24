@@ -13,8 +13,8 @@ const PINNED: Dictionary = {
 	"STAGE_STEP_CONTACT": 5, "STAGE_PROGRESS_ITEMS_HAZARDS": 6, "STAGE_END_TICK": 7, "STAGE_COUNT": 8,
 	"ROLE_LOCAL": 0, "ROLE_BOT": 1, "ROLE_REMOTE": 2,
 	"DRIVER_STRIDE": 6, "DRIVER_STEER": 0, "DRIVER_THROTTLE": 1, "DRIVER_BRAKE": 2, "DRIVER_DRIFT": 3, "DRIVER_HOP": 4, "DRIVER_ITEM_USE": 5,
-	"SNAP_STRIDE": 20, "SNAP_POS": 0, "SNAP_BASIS": 3, "SNAP_VEL": 12, "SNAP_SPEED": 15, "SNAP_FLAGS": 16, "SNAP_KNOCK": 17,
-	"SNAP_STATE": 18, "SNAP_TICK": 19, "SNAP_FLAG_TELEPORTED": 1, "SNAP_FLAG_BUMPED": 2, "SNAP_FLAG_HELD": 4, "SNAP_FLAG_CONTACT_ELIGIBLE": 8,
+	"SNAP_STRIDE": 22, "SNAP_POS": 0, "SNAP_BASIS": 3, "SNAP_VEL": 12, "SNAP_SPEED": 15, "SNAP_FLAGS": 16, "SNAP_KNOCK": 17,
+	"SNAP_STATE": 18, "SNAP_TICK": 19, "SNAP_SURFACE": 20, "SNAP_EVENTS": 21, "SNAP_FLAG_TELEPORTED": 1, "SNAP_FLAG_BUMPED": 2, "SNAP_FLAG_HELD": 4, "SNAP_FLAG_CONTACT_ELIGIBLE": 8,
 	"REMOTE_STRIDE": 16, "PLACE_STRIDE": 12,
 	"PROG_STRIDE": 4, "PROG_DISTANCE": 0, "PROG_LAP": 1, "PROG_RANK": 2, "PROG_FLAGS": 3,
 	"PROG_FLAG_MOVED": 1, "PROG_FLAG_SAFE": 2, "PROG_FLAG_FINISHED": 4,
@@ -56,8 +56,8 @@ func test_payload_floats_matches_the_kind_table() -> void:
 
 func test_snapshot_fields_do_not_overlap_and_fill_the_stride() -> void:
 	var starts: Array[int] = [RaceLayout.SNAP_POS, RaceLayout.SNAP_BASIS, RaceLayout.SNAP_VEL, RaceLayout.SNAP_SPEED, RaceLayout.SNAP_FLAGS,
-		RaceLayout.SNAP_KNOCK, RaceLayout.SNAP_STATE, RaceLayout.SNAP_TICK]
-	var widths: Array[int] = [3, 9, 3, 1, 1, 1, 1, 1]
+		RaceLayout.SNAP_KNOCK, RaceLayout.SNAP_STATE, RaceLayout.SNAP_TICK, RaceLayout.SNAP_SURFACE, RaceLayout.SNAP_EVENTS]
+	var widths: Array[int] = [3, 9, 3, 1, 1, 1, 1, 1, 1, 1]
 	var next: int = 0
 	for i in starts.size():
 		assert_int(starts[i]).is_equal(next)

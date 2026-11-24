@@ -41,7 +41,7 @@ const DRIVER_HOP: int = 4
 const DRIVER_ITEM_USE: int = 5
 
 ## snapshots(): one row per slot. Basis is three column vectors. Fields no system writes yet are zero.
-const SNAP_STRIDE: int = 20
+const SNAP_STRIDE: int = 22
 const SNAP_POS: int = 0
 const SNAP_BASIS: int = 3
 const SNAP_VEL: int = 12
@@ -50,6 +50,9 @@ const SNAP_FLAGS: int = 16
 const SNAP_KNOCK: int = 17
 const SNAP_STATE: int = 18
 const SNAP_TICK: int = 19
+## Appended by the 2026-11-24 amendment (owner approved, story 010): the body's surface id and its event bits (floats, exact below 2^24).
+const SNAP_SURFACE: int = 20
+const SNAP_EVENTS: int = 21
 const SNAP_FLAG_TELEPORTED: int = 1
 const SNAP_FLAG_BUMPED: int = 2
 const SNAP_FLAG_HELD: int = 4

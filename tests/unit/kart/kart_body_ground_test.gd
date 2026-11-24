@@ -566,6 +566,33 @@ func test_snapshot_row_carries_pose_speed_and_tick() -> void:
 	assert_int(int(row[RaceLayout.SNAP_FLAGS]) & RaceLayout.SNAP_FLAG_TELEPORTED).is_equal(RaceLayout.SNAP_FLAG_TELEPORTED)
 
 
+func test_snapshot_row_carries_the_surface_id_of_each_surface() -> void:
+	# Arrange / Act: one step on ground whose probes read ID_A (three) and on ground whose probes read ID_B (three).
+	var on_a: KartBody = _quadrant_step(KartDataLoader.CART_PATH, [ID_A, ID_B, ID_A, ID_A])
+	var on_b: KartBody = _quadrant_step(KartDataLoader.CART_PATH, [ID_B, ID_A, ID_B, ID_B])
+	# Assert: the row's SNAP_SURFACE is the body's surface id as a float, and the two surfaces differ.
+	assert_float(on_a.snapshot_row()[RaceLayout.SNAP_SURFACE]).is_equal(float(ID_A))
+	assert_float(on_b.snapshot_row()[RaceLayout.SNAP_SURFACE]).is_equal(float(ID_B))
+
+
+func test_snapshot_row_carries_the_takeoff_event_bit_and_clears_with_the_accessors() -> void:
+	# Arrange: 5 m above the ground: the first step takes off.
+	var pair: Array = _flat_rest(KartDataLoader.CART_PATH, Vector3(0, 5, 0))
+	var body: KartBody = pair[0]
+	assert_float(body.snapshot_row()[RaceLayout.SNAP_EVENTS]).is_equal(float(KartBody.EV_TELEPORTED))
+	# Act: clear once before the step, as RaceSim does (events accumulate and are never auto-cleared).
+	body.clear_events()
+	body.step(Fixtures.intent(0.0, 0.0), pair[1], T)
+	# Assert: the row and the accessor show the same bits.
+	assert_float(body.snapshot_row()[RaceLayout.SNAP_EVENTS]).is_equal(float(KartBody.EV_TOOK_OFF))
+	assert_int(body.get_events()).is_equal(KartBody.EV_TOOK_OFF)
+	# Act: the caller clears once per tick (RaceSim does); the next row has no bits.
+	body.clear_events()
+	body.step(Fixtures.intent(0.0, 0.0), pair[1], T)
+	assert_float(body.snapshot_row()[RaceLayout.SNAP_EVENTS]).is_equal(float(body.get_events()))
+	assert_float(body.snapshot_row()[RaceLayout.SNAP_EVENTS]).is_equal(0.0)
+
+
 # --- Factory, place and guards -----------------------------------------------------------------------------------------------
 
 func test_create_with_an_unknown_key_returns_null_and_validate_names_it() -> void:

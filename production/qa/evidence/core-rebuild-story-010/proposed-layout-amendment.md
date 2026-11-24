@@ -1,4 +1,4 @@
-# Proposed snapshot layout amendment (story 010) - NOT APPLIED, needs owner approval
+# Proposed snapshot layout amendment (story 010) - APPLIED 2026-11-24 <COMMIT_SHA> (owner approved 2026-11-24; keep SNAP_FLAGS as approved, SNAP_EVENTS carries the full event set)
 
 The owner-approved `snapshots()` row (ADR-0003 story-068 amendment, `native/src/race/race_layout.h`, `src/core/race_layout.gd`) is
 20 floats and has no `surface_id` and no event bits. Story 010 did not change it. `KartBody` keeps both as native per-body

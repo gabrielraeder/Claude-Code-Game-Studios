@@ -480,7 +480,8 @@ void KartBody::write_row(float *p_row) const {
 	const float values[rl::SNAP_STRIDE] = { (float)position.x, (float)position.y, (float)position.z, (float)x.x, (float)x.y, (float)x.z,
 		(float)y.x, (float)y.y, (float)y.z, (float)z.x, (float)z.y, (float)z.z,
 		(float)velocity.x, (float)velocity.y, (float)velocity.z, (float)speed,
-		(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), 0.0f, 0.0f, (float)tick };
+		(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), 0.0f, 0.0f, (float)tick,
+		(float)surface_id, (float)events };
 	for (int i = 0; i < rl::SNAP_STRIDE; i++) {
 		p_row[i] = values[i];
 	}
