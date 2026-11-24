@@ -1,0 +1,273 @@
+extends SceneTree
+## First-slice budget bench (core-rebuild story 012; ADR-0003 Migration Plan step 2; Kart Physics AC-28 first half).
+## DEBUG TOOL: every number here is a named bench constant (tuning-values.md allows that in tools/); it changes no game file.
+##
+## In a running tree, from _physics_process (a Hook node), it drives the native RaceSim with KARTS local karts (the cart,
+## core data) over story 007's 48k-triangle mesh for one lap, and times the eight stage calls of every tick with
+## Time.get_ticks_usec(). Rows are prebuilt (no writes per tick); the grounded check and the stage reads happen after the
+## timed window. Reported per run: the whole tick (the eight bound calls from GDScript), each native stage (stage_usec),
+## and the collision time inside step_bodies (collision_usec) as its own line.
+##
+## THE ROUTE (own call, story 012): driving has no steering yet (DriveState yaw is 0 until story 016) and walls are stubs until
+## story 013, so a kart cannot follow the closed track and there is no landing before story 015. A lap is therefore LAP_SEGMENTS
+## segments of SEGMENT_LENGTH m: at the start of each segment (every SEGMENT_TICKS ticks) every kart is re-placed with
+## RaceSim.place() on its lane, headed along the chord of the segment, and drives straight under scripted throttle and brake
+## rows. The kart never leaves the ground: the lanes stay clear of the ramp (RAMP lanes |lateral| >= LANE_MIN) and the run
+## counts every grounded loss (it must be 0). place() is between ticks and outside the timed window.
+##
+## Run (one process at a time; the timings depend on it; use the bench DLL, see tools/bench_first_slice.sh):
+##   godot --headless --path . -s res://tools/bench_first_slice.gd -- --out=PATH.txt
+## Switches: --out=PATH (summary), --segments=N (lap segments; default one lap, a smaller N is a smoke run).
+
+const Fixture = preload("res://tools/bench_track_fixture.gd")
+
+## Karts (ADR-0002 / ADR-0003 budget: 12), all local slots.
+const KARTS: int = 12
+## Length (m) of a route segment and segments in one lap of the 1200 m mesh.
+const SEGMENT_LENGTH: float = 40.0
+const LAP_SEGMENTS: int = 30
+## Ticks between re-placements: the cart reaches its top speed (26 m/s at 14 m/s2) in ~1.9 s and covers a segment in ~2.5 s.
+const SEGMENT_TICKS: int = 150
+## Ticks at the start of each segment that use the full-throttle row; the rest use the coast row (throttle off, light brake on
+## odd karts), so the speed law runs its push, coast and brake branches.
+const THROTTLE_TICKS: int = 110
+## Lanes: kart i sits at lateral +-(LANE_MIN + LANE_STEP x (i / 2)), alternating sides, so |lateral| >= LANE_MIN keeps the
+## ramp (half width 3 m) clear. The road is 7 m each side.
+const LANE_MIN: float = 5.0
+const LANE_STEP: float = 0.3
+## Throttle of kart i on its full-throttle row: THROTTLE_TOP - THROTTLE_STEP x i.
+const THROTTLE_TOP: float = 1.0
+const THROTTLE_STEP: float = 0.02
+## Brake on the odd karts' coast row.
+const COAST_BRAKE: float = 0.3
+## Steer value written into the row (driving ignores steering until story 016; the value only reaches the snapshot intent).
+const STEER_AMPLITUDE: float = 0.5
+## Untimed warm-up ticks before the timed lap (one segment).
+const WARMUP_TICKS: int = 150
+## Event capacity and seed of the race setup (not used by this slice).
+const EVENT_CAPACITY: int = 16
+const SEED: int = 12
+## The registered budget (ms p95 per tick) and the load-probe drop (m) of the query check.
+const BUDGET_MS: float = 0.3
+const PROBE_MAX_DROP: float = 5.0
+## Columns of the per-tick record: total, then the 8 stages, then collision.
+const COL_TOTAL: int = 0
+const COL_STAGE0: int = 1
+const COL_COLLISION: int = 9
+const COLS: int = 10
+const STAGE_NAMES: PackedStringArray = ["begin_tick", "apply_events", "step_drive", "step_bodies", "set_remote",
+		"step_contact", "step_progress_items_hazards", "end_tick"]
+
+var _out: String = ""
+var _segments: int = LAP_SEGMENTS
+var _fixture: RefCounted = null
+var _query: CollisionQuery = null
+var _sim: RaceSim = null
+var _frame: PackedVector3Array = PackedVector3Array()
+var _frame2: PackedVector3Array = PackedVector3Array()
+var _rows_full: PackedFloat32Array = PackedFloat32Array()
+var _rows_coast: PackedFloat32Array = PackedFloat32Array()
+var _tick: int = 0
+var _timed_ticks: int = 0
+var _record: PackedFloat64Array = PackedFloat64Array()
+var _airborne: int = 0
+var _speed_max: float = 0.0
+var _airborne_first: String = ""
+var _done: bool = false
+
+
+func _initialize() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="):
+			_out = a.substr("--out=".length())
+		elif a.begins_with("--segments="):
+			_segments = int(a.substr("--segments=".length()))
+	if _segments < 1:
+		printerr("[bench] --segments must be >= 1")
+		quit(2)
+		return
+	var settings_problem: String = CollisionBootCheck.assert_boot_settings()
+	if not settings_problem.is_empty():
+		printerr("[bench] boot settings: %s" % settings_problem)
+		quit(2)
+		return
+	_fixture = Fixture.new()
+	_fixture.build()
+	_frame.resize(4)
+	_frame2.resize(4)
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(_fixture.data, surfaces, walls, PROBE_MAX_DROP)
+	if not checked.problem.is_empty():
+		printerr("[bench] load check failed: %s" % checked.problem)
+		quit(2)
+		return
+	_query = checked.query
+	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH)
+	var config: KartPhysicsConfig = KartDataLoader.load_config()
+	var roles: PackedInt32Array = PackedInt32Array()
+	var vehicles: Array = []
+	for i in KARTS:
+		roles.append(RaceLayout.ROLE_LOCAL)
+		vehicles.append(stats.pack_native())
+	_sim = RaceSim.create({
+		"schema_version": RaceLayout.SETUP_SCHEMA_VERSION, "slot_count": KARTS, "slot_roles": roles,
+		"seeds": PackedInt64Array([SEED]), "event_capacity": EVENT_CAPACITY,
+		"slot_vehicles": vehicles, "config": config.pack_native(), "surfaces": surfaces.pack_native(), "query": _query,
+	})
+	if _sim == null:
+		printerr("[bench] RaceSim.create failed")
+		quit(2)
+		return
+	_build_rows()
+	_timed_ticks = _segments * SEGMENT_TICKS
+	_record.resize(_timed_ticks * COLS)
+	print("[bench] karts=%d lap_segments=%d segment_ticks=%d timed_ticks=%d ground_tris=%d physics_ticks=%d editor=%s" % [
+		KARTS, _segments, SEGMENT_TICKS, _timed_ticks, _fixture.data.ground_triangle_count(), Engine.physics_ticks_per_second,
+		"debug" if OS.is_debug_build() else "release"])
+	var hook: Hook = Hook.new()
+	hook.name = &"BenchFirstSliceHook"
+	hook.on_tick = _on_tick
+	root.add_child(hook)
+
+
+## The two scripted driver rows of every kart: full throttle, and coast (odd karts brake lightly).
+func _build_rows() -> void:
+	_rows_full.resize(KARTS * RaceLayout.DRIVER_STRIDE)
+	_rows_full.fill(0.0)
+	_rows_coast.resize(KARTS * RaceLayout.DRIVER_STRIDE)
+	_rows_coast.fill(0.0)
+	for i in KARTS:
+		var base: int = i * RaceLayout.DRIVER_STRIDE
+		var steer: float = STEER_AMPLITUDE if i % 3 == 0 else (-STEER_AMPLITUDE if i % 3 == 1 else 0.0)
+		_rows_full[base + RaceLayout.DRIVER_STEER] = steer
+		_rows_full[base + RaceLayout.DRIVER_THROTTLE] = THROTTLE_TOP - THROTTLE_STEP * float(i)
+		_rows_coast[base + RaceLayout.DRIVER_STEER] = steer
+		_rows_coast[base + RaceLayout.DRIVER_BRAKE] = COAST_BRAKE if i % 2 == 1 else 0.0
+
+
+## Places every kart at the start of segment [param segment] on its lane, heading along the segment chord. Between ticks.
+func _place_segment(segment: int) -> void:
+	var s0: float = SEGMENT_LENGTH * float(segment)
+	for i in KARTS:
+		var side: float = -1.0 if i % 2 == 0 else 1.0
+		@warning_ignore("integer_division")
+		var lateral: float = side * (LANE_MIN + LANE_STEP * float(i / 2))
+		_fixture.frame_at(s0, lateral, _frame)
+		_fixture.frame_at(s0 + SEGMENT_LENGTH, lateral, _frame2)
+		var up: Vector3 = _frame[2]
+		var chord: Vector3 = _frame2[0] - _frame[0]
+		var heading: Vector3 = (chord - up * chord.dot(up)).normalized()
+		var basis: Basis = Basis(up.cross(-heading), up, -heading)
+		var p: Vector3 = _frame[0]
+		_sim.place(i, PackedFloat32Array([p.x, p.y, p.z, basis.x.x, basis.x.y, basis.x.z, basis.y.x, basis.y.y, basis.y.z, basis.z.x, basis.z.y, basis.z.z]))
+
+
+func _on_tick() -> void:
+	if _done:
+		return
+	var measured: int = _tick - WARMUP_TICKS
+	if measured >= _timed_ticks:
+		_finish()
+		return
+	# The warm-up segment is the lap's last one, so the first timed tick starts segment 0 (WARMUP_TICKS == SEGMENT_TICKS).
+	var segment_index: int = LAP_SEGMENTS - 1
+	if measured >= 0:
+		@warning_ignore("integer_division")
+		segment_index = (measured / SEGMENT_TICKS) % LAP_SEGMENTS
+	var phase: int = (_tick % SEGMENT_TICKS)
+	if phase == 0:
+		_place_segment(segment_index)
+	var rows: PackedFloat32Array = _rows_full if phase < THROTTLE_TICKS else _rows_coast
+	var t0: int = Time.get_ticks_usec()
+	_sim.begin_tick(_tick)
+	_sim.apply_events(_no_headers, _no_payload)
+	_sim.step_drive(rows)
+	_sim.step_bodies()
+	_sim.set_remote(_no_payload, 0)
+	_sim.step_contact()
+	_sim.step_progress_items_hazards()
+	_sim.end_tick()
+	var us: int = Time.get_ticks_usec() - t0
+	if measured >= 0:
+		var base: int = measured * COLS
+		var stages: PackedFloat64Array = _sim.stage_usec()
+		_record[base + COL_TOTAL] = float(us)
+		for s in STAGE_NAMES.size():
+			_record[base + COL_STAGE0 + s] = stages[s]
+		_record[base + COL_COLLISION] = _sim.collision_usec()
+	_speed_max = maxf(_speed_max, _sim.snapshot_speed(0))
+	for i in KARTS:
+		if not _sim.slot_grounded(i):
+			_airborne += 1
+			if _airborne_first.is_empty():
+				_airborne_first = "tick %d kart %d at %s" % [_tick, i, _sim.snapshot_position(i)]
+	_tick += 1
+
+
+var _no_headers: PackedInt32Array = PackedInt32Array()
+var _no_payload: PackedFloat32Array = PackedFloat32Array()
+
+
+## Value at quantile [param q] (0..1) of sorted [param v]: the ceil(q n)-th smallest.
+static func _pct(v: PackedFloat64Array, q: float) -> float:
+	return v[clampi(int(ceil(q * float(v.size()))) - 1, 0, v.size() - 1)]
+
+
+## Sorted copy of column [param col] of the record.
+func _column(col: int) -> PackedFloat64Array:
+	var out: PackedFloat64Array = PackedFloat64Array()
+	out.resize(_timed_ticks)
+	for k in _timed_ticks:
+		out[k] = _record[k * COLS + col]
+	out.sort()
+	return out
+
+
+func _line(label: String, col: int) -> String:
+	var v: PackedFloat64Array = _column(col)
+	var sum: float = 0.0
+	for x in v:
+		sum += x
+	return "%s median_us=%.2f p95_us=%.2f p99_us=%.2f max_us=%.2f mean_us=%.2f" % [label, _pct(v, 0.5), _pct(v, 0.95), _pct(v, 0.99), v[v.size() - 1], sum / float(v.size())]
+
+
+func _finish() -> void:
+	_done = true
+	var lines: PackedStringArray = PackedStringArray()
+	lines.append("[bench] first slice karts=%d timed_ticks=%d engine=%s editor=%s" % [KARTS, _timed_ticks, Engine.get_version_info()["string"], "debug" if OS.is_debug_build() else "release"])
+	lines.append(_line("BENCH section=whole_tick", COL_TOTAL))
+	for s in STAGE_NAMES.size():
+		lines.append(_line("STAGE name=%s" % STAGE_NAMES[s], COL_STAGE0 + s))
+	lines.append(_line("COLLISION section=inside_step_bodies", COL_COLLISION))
+	var bodies: PackedFloat64Array = PackedFloat64Array()
+	bodies.resize(_timed_ticks)
+	for k in _timed_ticks:
+		bodies[k] = _record[k * COLS + COL_STAGE0 + 3] - _record[k * COLS + COL_COLLISION]
+	bodies.sort()
+	lines.append("BODY_OTHER section=step_bodies_minus_collision median_us=%.2f p95_us=%.2f" % [_pct(bodies, 0.5), _pct(bodies, 0.95)])
+	lines.append("SPEED kart0_max_mps=%.2f (the cart's top speed is 26 m/s on road)" % _speed_max)
+	lines.append("GROUNDED airborne_kart_ticks=%d %s" % [_airborne, "ok" if _airborne == 0 else "TOOK_OFF " + _airborne_first])
+	var whole: PackedFloat64Array = _column(COL_TOTAL)
+	lines.append("VERDICT_INPUTS whole_tick_p95_us=%.2f collision_p95_us=%.2f budget_us=%d" % [_pct(whole, 0.95), _pct(_column(COL_COLLISION), 0.95), int(BUDGET_MS * 1000.0)])
+	var text: String = "\n".join(lines)
+	print(text)
+	if not _out.is_empty():
+		var file: FileAccess = FileAccess.open(_out, FileAccess.WRITE)
+		if file == null:
+			printerr("[bench] cannot write %s" % _out)
+		else:
+			file.store_string(text + "\n")
+			file.close()
+	_sim.dispose()
+	_query.dispose()
+	_query = null
+	quit(0 if _airborne == 0 else 3)
+
+
+## Calls [member on_tick] every physics tick.
+class Hook extends Node:
+	var on_tick: Callable
+
+	func _physics_process(_delta: float) -> void:
+		on_tick.call()

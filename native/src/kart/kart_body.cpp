@@ -11,6 +11,7 @@
 #include <godot_cpp/variant/variant.hpp>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 
 using namespace godot;
@@ -115,6 +116,11 @@ void smooth_rotation(const V3d &p_up, const V3d &p_target, const V3d &p_heading,
 	}
 }
 
+/// Microseconds on a monotonic clock. Allocation-free; the collision stage stamp uses it.
+double now_usec() {
+	return std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+
 /// Votes among the first `p_n` valid ids equal to `p_ids[p_i]`.
 int votes_of(const int64_t *p_ids, int p_n, int64_t p_id) {
 	int votes = 0;
@@ -137,6 +143,7 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
 	const Vector3 dir = -up;
 	const int count = (int)vehicle.ground_probe_points.size();
 	int valid = 0;
+	const double stamp = now_usec();
 	for (int i = 0; i < count; i++) {
 		const Vector3 point = position + p_pose.xform(vehicle.ground_probe_points[i]);
 		const Vector3 origin = point + up * (real_t)vehicle.probe_lift;
@@ -145,6 +152,7 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
 		hit_valid[i] = hit && hits[i]->surface_id != dogworks::SURFACE_NONE;
 		valid += hit_valid[i] ? 1 : 0;
 	}
+	collision_usec += now_usec() - stamp;
 	return valid;
 }
 

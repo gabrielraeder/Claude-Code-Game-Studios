@@ -1,0 +1,5 @@
+regression: out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-012/regression_rerun port=24690 golden=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-001/golden checks=native_negative core_greps item_net
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS item_net_test (host + 2 clients, 1 lap)
+RESULT PARTIAL PASS (3/10: native_negative core_greps item_net) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-012/regression_rerun)

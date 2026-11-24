@@ -138,9 +138,10 @@ const UNBUILT_CASES: Array = [
 	["snapshot_basis", [0]], ["snapshot_velocity", [0]], ["snapshot_speed", [0]], ["snapshot_flags", [0]], ["progress_distance", [0]],
 	["progress_lap", [0]], ["progress_rank", [0]], ["slot_count", []], ["slot_roles", []], ["local_slot_count", []],
 	["event_capacity", []], ["consumer_count", []], ["consumer_seed", [0]], ["tick", []], ["tick_time", []],
+	["has_bodies", []], ["slot_grounded", [0]], ["slot_surface_id", [0]], ["collision_usec", []],
 	["debug_emit_event", [0, 1, "f32"]], ["debug_write_progress", [0, 0, 1.0]], ["debug_drive_rows", [0]],
 	["debug_start_rows", [0]], ["debug_integrated", [0]], ["debug_bot_decisions", [0]], ["debug_progress_double", [0, 0]],
-	["debug_published_index", []],
+	["debug_published_index", []], ["debug_body", [0]], ["debug_drive", [0]],
 ]
 ## Bound methods that do not refuse on an unbuilt object.
 const UNBUILT_EXEMPT: PackedStringArray = ["is_built", "dispose"]

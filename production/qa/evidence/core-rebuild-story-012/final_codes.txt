@@ -1,0 +1,7 @@
+check 0
+parse 0
+unit 0
+commands.test 0
+core_greps 1
+regression 1
+finished

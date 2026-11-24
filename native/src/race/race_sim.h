@@ -1,8 +1,13 @@
 #pragma once
-/// RaceSim: the native race tick (ADR-0007 section 3; core-rebuild story 068). A skeleton: it owns the eight stage
+/// RaceSim: the native race tick (ADR-0007 section 3; core-rebuild stories 068 and 012). It owns the eight stage
 /// calls and their order assertion, the double-buffered outputs, the event pair, the stage timers, the slot roles and
-/// the race-flow calls. The stage bodies are empty hooks; the stories named on each hook fill them.
+/// the race-flow calls. With a body setup (below) it also owns one DriveState and one KartBody per non-remote slot:
+/// `step_drive` feeds each DriveState from its body and `step_bodies` steps each body. Contact, progress and the other
+/// hooks stay empty; the stories named on each hook fill them.
 
+#include "collision/collision_query.h"
+#include "drive/drive_state.h"
+#include "kart/kart_body.h"
 #include "race/race_layout.h"
 
 #include <godot_cpp/classes/random_number_generator.hpp>
@@ -52,6 +57,12 @@ public:
 	/// GDScript: `RaceSim.validate_packed(setup: Dictionary) -> String`. "" when valid, else one message naming the key.
 	/// Keys: `schema_version` (int, 1), `slot_count` (int, 1..32), `slot_roles` (PackedInt32Array of slot_count roles:
 	/// 0 local, 1 bot, 2 remote), `seeds` (PackedInt64Array, 1..64 per-consumer seeds) and `event_capacity` (int, 1..4096).
+	/// Body setup (story 012), optional but all four keys together or none: `slot_vehicles` (Array of `slot_count` entries: a
+	/// `VehicleStats.pack_native()` Dictionary for every local and bot slot, null for a remote slot), `config`
+	/// (`KartPhysicsConfig.pack_native()`), `surfaces` (`SurfaceSet.pack_native()`) and `query` (a built CollisionQuery,
+	/// kept by reference and not owned: the caller disposes it after `dispose()` of this object). Every packed part is
+	/// validated by the KartBody and DriveState validators and the problem names the slot. Without the four keys no body
+	/// exists and the stage hooks only count their calls (the skeleton of story 068).
 	/// Unknown keys are refused. Load time only (allocates).
 	static String validate_packed(const Dictionary &p_packed);
 	/// GDScript: `RaceSim.create(setup: Dictionary) -> RaceSim`. Same validation as `validate_packed`; null with an error
@@ -81,10 +92,12 @@ public:
 	void apply_events(const PackedInt32Array &p_headers, const PackedFloat32Array &p_payload);
 	/// GDScript: `step_drive(driver_input_packed: PackedFloat32Array) -> void`. Stage 3. Exactly one row of DRIVER_STRIDE
 	/// floats per LOCAL slot in slot order; a wrong row count or width, or a non-finite value, refuses the call. Rows of held slots still reach the
-	/// start-logic hook. Hooks filled by stories 009, 011, 016-020 (drive) and 054 (bot decisions, item use).
+	/// start-logic hook. With bodies, each local slot that is not held copies its body's speed, grounded flag and up into its
+	/// DriveState and calls `drive_native` with the body's surface id and SIM_DT. Hooks filled by stories 016-020 (drive) and 054 (bot decisions, item use).
 	void step_drive(const PackedFloat32Array &p_driver_input_packed);
 	/// GDScript: `step_bodies() -> void`. Stage 4. Integrates every local and bot body that is not held, then updates its
-	/// progress. Hook filled by stories 010, 013-015, 021.
+	/// progress. With bodies, per slot: `KartBody::clear_events()`, `step_intent` with the slot's DriveState intent at t, then
+	/// `write_row`, whose pose, velocity and speed become the slot's snapshot state. Hook filled by stories 013-015, 021.
 	void step_bodies();
 	/// GDScript: `set_remote(remote_snaps_packed: PackedFloat32Array, contact_eligible_mask: int) -> void`. Stage 5. One row
 	/// of REMOTE_STRIDE floats per REMOTE slot in slot order, copied into native structs (the array is not kept). Bit i of the
@@ -102,7 +115,9 @@ public:
 	// ---- Race flow, between ticks only (after end_tick, before the next begin_tick) ----
 
 	/// GDScript: `place(slot: int, pose_packed: PackedFloat32Array) -> void`. Start grid and debug only. `pose_packed` is
-	/// PLACE_STRIDE floats (position, basis columns). Local and bot slots only. Writes that slot's row (new pose, `teleported`) into the
+	/// PLACE_STRIDE floats (position, basis columns). Local and bot slots only. With bodies it places the body (grounded, speed 0,
+	/// event bits reset), resets the slot's DriveState (race start, GDD 3.2) and takes the pose back from the body, so the
+	/// snapshot shows the orthonormalised basis; a basis with no heading on its up plane is refused. Writes that slot's row (new pose, `teleported`) into the
 	/// published snapshot buffer at once, so `snapshots()` shows it before the next tick (a held copy keeps the old row: one copy is
 	/// paid, which is fine for the start grid), and the next tick's snapshot carries `teleported` again.
 	void place(int64_t p_slot, const PackedFloat32Array &p_pose_packed);
@@ -162,6 +177,16 @@ public:
 	int64_t tick() const;
 	/// GDScript: `tick_time() -> float`. t = tick * SIM_DT of the last `begin_tick`.
 	double tick_time() const;
+	/// GDScript: `has_bodies() -> bool`. True when the setup carried the body keys (see `validate_packed`).
+	bool has_bodies() const;
+	/// GDScript: `slot_grounded(slot: int) -> bool`. The body's grounded flag after the last body step. Refuses a slot with no body.
+	bool slot_grounded(int64_t p_slot) const;
+	/// GDScript: `slot_surface_id(slot: int) -> int`. The body's surface id (majority of the last grounded hits). Refuses a slot with no body.
+	int64_t slot_surface_id(int64_t p_slot) const;
+	/// GDScript: `collision_usec() -> float`. Microseconds the last completed tick spent inside the CollisionQuery calls of
+	/// `step_bodies` (a part of stage 4, reported on its own; story 012). 0 without bodies. It is measured with two clock reads
+	/// per body step, which is inside the stage-4 time too.
+	double collision_usec() const;
 
 	// ---- Test seams (debug accessors; the production tick never calls them) ----
 
@@ -185,6 +210,12 @@ public:
 	double debug_progress_double(int64_t p_slot, int64_t p_field) const;
 	/// GDScript: `debug_published_index() -> int`. 0 or 1: which buffer of each output pair `snapshots()` etc. serve now.
 	int64_t debug_published_index() const;
+	/// GDScript: `debug_body(slot: int) -> KartBody`. The slot's body (null when it has none), for tests that read its event bits.
+	/// Tests must not step, place or dispose it.
+	Ref<KartBody> debug_body(int64_t p_slot) const;
+	/// GDScript: `debug_drive(slot: int) -> DriveState`. The slot's drive state (null when it has none), for tests that read its
+	/// intent. Tests must not drive, reset or dispose it.
+	Ref<DriveState> debug_drive(int64_t p_slot) const;
 
 	RaceSim() = default;
 	~RaceSim();
@@ -227,6 +258,8 @@ private:
 	void hook_start_logic(int64_t p_slot, const float *p_row);
 	void hook_bot_decision(int64_t p_slot);
 	void hook_integrate_body(int64_t p_slot);
+	/// Reads `p_row` (a KartBody::write_row result) into the slot's pose, velocity and speed. Per tick.
+	void take_body_row(int64_t p_slot, const float *p_row);
 	void hook_progress_update(int64_t p_slot);
 	void hook_contact();
 	void hook_progress_items_hazards();
@@ -235,6 +268,8 @@ private:
 
 	bool built = false;
 	bool registered = false;
+	/// True when the setup carried bodies; `bodies`, `drives` and `query` are then filled (null entries for remote slots).
+	bool with_bodies = false;
 	/// Stages completed in the current tick: 0 between ticks, 1 after begin_tick ... 7 after the 7th stage.
 	int phase = 0;
 	int64_t slot_count_ = 0;
@@ -253,6 +288,14 @@ private:
 	std::vector<SlotState> slots;
 	std::vector<Ref<RandomNumberGenerator>> rngs;
 	std::vector<int64_t> seeds;
+	/// One per slot when `with_bodies`: null for a remote slot. Built at create(), never reallocated.
+	std::vector<Ref<KartBody>> bodies;
+	std::vector<Ref<DriveState>> drives;
+	/// The setup's query, shared with the caller (RaceSim never disposes it).
+	Ref<CollisionQuery> query;
+	/// Microseconds of CollisionQuery time this tick (scratch) and in the last completed tick (published by end_tick).
+	double collision_scratch = 0.0;
+	double collision_published = 0.0;
 
 	PackedFloat32Array snap_buf[2];
 	PackedFloat32Array prog_buf[2];

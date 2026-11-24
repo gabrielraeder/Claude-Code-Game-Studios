@@ -1,0 +1,14 @@
+[bench] first slice karts=12 timed_ticks=450 engine=4.8-beta3 (official) editor=debug
+BENCH section=whole_tick median_us=46.00 p95_us=55.00 p99_us=58.00 max_us=60.00 mean_us=46.01
+STAGE name=begin_tick median_us=0.10 p95_us=0.20 p99_us=0.20 max_us=0.30 mean_us=0.12
+STAGE name=apply_events median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.10 mean_us=0.02
+STAGE name=step_drive median_us=1.20 p95_us=1.40 p99_us=1.80 max_us=3.70 mean_us=1.24
+STAGE name=step_bodies median_us=40.70 p95_us=50.20 p99_us=53.40 max_us=54.00 mean_us=41.39
+STAGE name=set_remote median_us=0.10 p95_us=0.10 p99_us=0.10 max_us=0.20 mean_us=0.06
+STAGE name=step_contact median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.10 mean_us=0.03
+STAGE name=step_progress_items_hazards median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.10 mean_us=0.02
+STAGE name=end_tick median_us=0.30 p95_us=0.30 p99_us=0.70 max_us=4.80 mean_us=0.29
+COLLISION section=inside_step_bodies median_us=36.00 p95_us=44.80 p99_us=48.00 max_us=49.00 mean_us=36.63
+BODY_OTHER section=step_bodies_minus_collision median_us=4.70 p95_us=5.50
+GROUNDED airborne_kart_ticks=0 ok
+VERDICT_INPUTS whole_tick_p95_us=55.00 collision_p95_us=44.80 budget_us=300

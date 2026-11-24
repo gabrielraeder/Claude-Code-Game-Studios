@@ -1,0 +1,18 @@
+# bench-dll: median across 3 runs of each run's median_us and p95_us
+AGG BENCH section=whole_tick median_of_medians_us=51.00 median_of_p95_us=57.00 runs_median=[ 51.00 51.00 51.00 ] runs_p95=[ 57.00 56.00 57.00 ] runs_max=[ 102.00 122.00 128.00 ]
+AGG STAGE name=begin_tick median_of_medians_us=0.10 median_of_p95_us=0.10 runs_median=[ 0.10 0.10 0.10 ] runs_p95=[ 0.10 0.10 0.10 ] runs_max=[ 0.60 6.00 5.10 ]
+AGG STAGE name=apply_events median_of_medians_us=0.00 median_of_p95_us=0.10 runs_median=[ 0.00 0.00 0.00 ] runs_p95=[ 0.10 0.10 0.10 ] runs_max=[ 12.10 0.10 0.20 ]
+AGG STAGE name=step_drive median_of_medians_us=1.30 median_of_p95_us=1.40 runs_median=[ 1.30 1.20 1.30 ] runs_p95=[ 1.40 1.40 1.40 ] runs_max=[ 6.50 12.00 14.70 ]
+AGG STAGE name=step_bodies median_of_medians_us=46.60 median_of_p95_us=51.80 runs_median=[ 46.60 46.40 46.80 ] runs_p95=[ 51.80 51.20 52.30 ] runs_max=[ 97.00 115.30 120.60 ]
+AGG STAGE name=set_remote median_of_medians_us=0.10 median_of_p95_us=0.10 runs_median=[ 0.10 0.10 0.10 ] runs_p95=[ 0.10 0.10 0.10 ] runs_max=[ 3.80 0.20 0.20 ]
+AGG STAGE name=step_contact median_of_medians_us=0.00 median_of_p95_us=0.10 runs_median=[ 0.00 0.00 0.00 ] runs_p95=[ 0.10 0.10 0.10 ] runs_max=[ 0.10 3.90 0.10 ]
+AGG STAGE name=step_progress_items_hazards median_of_medians_us=0.00 median_of_p95_us=0.10 runs_median=[ 0.00 0.00 0.00 ] runs_p95=[ 0.10 0.10 0.10 ] runs_max=[ 0.10 0.10 0.10 ]
+AGG STAGE name=end_tick median_of_medians_us=0.30 median_of_p95_us=0.30 runs_median=[ 0.30 0.30 0.30 ] runs_p95=[ 0.30 0.30 0.30 ] runs_max=[ 4.40 1.60 4.40 ]
+AGG COLLISION section=inside_step_bodies median_of_medians_us=41.40 median_of_p95_us=46.40 runs_median=[ 41.40 41.30 41.60 ] runs_p95=[ 46.40 45.80 46.70 ] runs_max=[ 91.60 109.50 113.40 ]
+AGG BODY_OTHER section=step_bodies_minus_collision median_of_medians_us=5.10 median_of_p95_us=5.70 runs_median=[ 5.10 5.10 5.20 ] runs_p95=[ 5.70 5.50 5.70 ] runs_max=[ ]
+GROUNDED airborne_kart_ticks=0 ok
+VERDICT_INPUTS whole_tick_p95_us=57.00 collision_p95_us=46.40 budget_us=300
+GROUNDED airborne_kart_ticks=0 ok
+VERDICT_INPUTS whole_tick_p95_us=56.00 collision_p95_us=45.80 budget_us=300
+GROUNDED airborne_kart_ticks=0 ok
+VERDICT_INPUTS whole_tick_p95_us=57.00 collision_p95_us=46.70 budget_us=300

@@ -114,6 +114,13 @@ public:
 	void clear_events();
 	/// Rays that hit last tick.
 	int64_t get_ray_hit_count() const;
+	/// Microseconds spent inside the CollisionQuery calls since the last call of this method, then resets the sum to 0.
+	/// Not bound. RaceSim reads it once per body step to report collision as its own stage (story 012). Allocation-free.
+	double take_collision_usec() {
+		const double usec = collision_usec;
+		collision_usec = 0.0;
+		return usec;
+	}
 	/// Last stepped tick (-1 before the first step).
 	int64_t get_tick() const;
 	/// GDScript: `snapshot_row() -> PackedFloat32Array`. The write_row() row as an array. Allocates: tests only.
@@ -158,6 +165,8 @@ private:
 	int64_t events = 0;
 	int64_t tick = -1;
 	int ray_hits = 0;
+	/// Microseconds in CollisionQuery calls since the last `take_collision_usec()` (the story 012 stage stamp).
+	double collision_usec = 0.0;
 };
 
 } // namespace godot

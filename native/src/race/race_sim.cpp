@@ -4,6 +4,7 @@
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
+#include <godot_cpp/variant/array.hpp>
 
 #include <algorithm>
 #include <chrono>
@@ -12,6 +13,7 @@
 
 using namespace godot;
 namespace rl = dogworks::race;
+namespace dk = dogworks::kart;
 
 namespace {
 /// Every built RaceSim, for `live_count()` and the hot-reload release. Touched only in create(), dispose(), the
@@ -57,6 +59,77 @@ String check_key(const Dictionary &p_dict, const String &p_key, Variant::Type p_
 	const Variant value = p_dict.get(p_key, Variant());
 	if (value.get_type() != p_type) {
 		return String("setup.") + p_key + ": wrong type (expected " + Variant::get_type_name(p_type) + ", got " + Variant::get_type_name(value.get_type()) + ")";
+	}
+	return String();
+}
+
+/// The KartBody setup Dictionary of one slot. Load time only (allocates).
+Dictionary body_packed(const Variant &p_vehicle, const Variant &p_config) {
+	Dictionary packed;
+	packed["vehicle"] = p_vehicle;
+	packed["config"] = p_config;
+	return packed;
+}
+
+/// The DriveState setup Dictionary of one slot. Load time only (allocates).
+Dictionary drive_packed(const Variant &p_vehicle, const Variant &p_surfaces) {
+	Dictionary packed;
+	packed["vehicle"] = p_vehicle;
+	packed["surfaces"] = p_surfaces;
+	return packed;
+}
+
+/// "" when the optional body keys of `p_packed` are absent or all valid, otherwise one message naming the key or the slot.
+/// `p_roles` are the already validated slot roles. Load time only.
+String body_setup_problem(const Dictionary &p_packed, const PackedInt32Array &p_roles) {
+	const bool any = p_packed.has("slot_vehicles") || p_packed.has("config") || p_packed.has("surfaces") || p_packed.has("query");
+	if (!any) {
+		return String();
+	}
+	String problem = check_key(p_packed, "slot_vehicles", Variant::ARRAY);
+	if (problem.is_empty()) {
+		problem = check_key(p_packed, "config", Variant::DICTIONARY);
+	}
+	if (problem.is_empty()) {
+		problem = check_key(p_packed, "surfaces", Variant::DICTIONARY);
+	}
+	if (problem.is_empty()) {
+		problem = check_key(p_packed, "query", Variant::OBJECT);
+	}
+	if (!problem.is_empty()) {
+		return problem + " (the body keys slot_vehicles, config, surfaces and query come together)";
+	}
+	const Variant query_value = p_packed.get("query", Variant());
+	Object *query_object = query_value;
+	CollisionQuery *query = Object::cast_to<CollisionQuery>(query_object);
+	if (query == nullptr || !query->is_built()) {
+		return "setup.query: must be a built CollisionQuery";
+	}
+	const Array vehicles = p_packed.get("slot_vehicles", Variant());
+	if (vehicles.size() != p_roles.size()) {
+		return String("setup.slot_vehicles: needs one entry per slot (") + String::num_int64(p_roles.size()) + "), got " + String::num_int64(vehicles.size());
+	}
+	const Variant config = p_packed.get("config", Variant());
+	const Variant surfaces = p_packed.get("surfaces", Variant());
+	for (int64_t i = 0; i < vehicles.size(); i++) {
+		const Variant vehicle = vehicles[i];
+		const String where = String("setup.slot_vehicles[") + String::num_int64(i) + "]: ";
+		if (p_roles[i] == rl::ROLE_REMOTE) {
+			if (vehicle.get_type() != Variant::NIL) {
+				return where + String("a remote slot has no body: the entry must be null");
+			}
+			continue;
+		}
+		if (vehicle.get_type() != Variant::DICTIONARY) {
+			return where + String("must be a VehicleStats.pack_native() Dictionary");
+		}
+		problem = KartBody::validate_packed(body_packed(vehicle, config));
+		if (problem.is_empty()) {
+			problem = DriveState::validate_packed(drive_packed(vehicle, surfaces));
+		}
+		if (!problem.is_empty()) {
+			return where + problem;
+		}
 	}
 	return String();
 }
@@ -175,6 +248,10 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("consumer_seed", "consumer"), &RaceSim::consumer_seed);
 	ClassDB::bind_method(D_METHOD("tick"), &RaceSim::tick);
 	ClassDB::bind_method(D_METHOD("tick_time"), &RaceSim::tick_time);
+	ClassDB::bind_method(D_METHOD("has_bodies"), &RaceSim::has_bodies);
+	ClassDB::bind_method(D_METHOD("slot_grounded", "slot"), &RaceSim::slot_grounded);
+	ClassDB::bind_method(D_METHOD("slot_surface_id", "slot"), &RaceSim::slot_surface_id);
+	ClassDB::bind_method(D_METHOD("collision_usec"), &RaceSim::collision_usec);
 
 #ifdef DEBUG_ENABLED
 	// Test seams: bound only in the debug DLL (LP 5, engine A6). The release DLL does not expose them.
@@ -186,6 +263,8 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("debug_bot_decisions", "slot"), &RaceSim::debug_bot_decisions);
 	ClassDB::bind_method(D_METHOD("debug_progress_double", "slot", "field"), &RaceSim::debug_progress_double);
 	ClassDB::bind_method(D_METHOD("debug_published_index"), &RaceSim::debug_published_index);
+	ClassDB::bind_method(D_METHOD("debug_body", "slot"), &RaceSim::debug_body);
+	ClassDB::bind_method(D_METHOD("debug_drive", "slot"), &RaceSim::debug_drive);
 #endif
 }
 
@@ -194,7 +273,7 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 	for (int64_t i = 0; i < keys.size(); i++) {
 		const Variant key = keys[i];
 		const String name = key.get_type() == Variant::STRING || key.get_type() == Variant::STRING_NAME ? String(key) : String();
-		if (name != "schema_version" && name != "slot_count" && name != "slot_roles" && name != "seeds" && name != "event_capacity") {
+		if (name != "schema_version" && name != "slot_count" && name != "slot_roles" && name != "seeds" && name != "event_capacity" && name != "slot_vehicles" && name != "config" && name != "surfaces" && name != "query") {
 			return String("setup: unknown key ") + String(key);
 		}
 	}
@@ -242,7 +321,7 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 	if (capacity < 1 || capacity > rl::MAX_EVENT_CAPACITY) {
 		return String("setup.event_capacity: must be in 1..") + String::num_int64(rl::MAX_EVENT_CAPACITY) + ", got " + String::num_int64(capacity);
 	}
-	return String();
+	return body_setup_problem(p_packed, roles);
 }
 
 Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
@@ -283,6 +362,28 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 		sim->payload_buf[b].fill(0.0f);
 		sim->write_snapshots(sim->snap_buf[b].ptrw(), -1);
 	}
+	if (p_packed.has("slot_vehicles")) {
+		const Array vehicles = p_packed.get("slot_vehicles", Variant());
+		const Variant config = p_packed.get("config", Variant());
+		const Variant surfaces = p_packed.get("surfaces", Variant());
+		const Variant query_value = p_packed.get("query", Variant());
+		Object *query_object = query_value;
+		sim->query = Ref<CollisionQuery>(Object::cast_to<CollisionQuery>(query_object));
+		sim->bodies.resize((size_t)sim->slot_count_);
+		sim->drives.resize((size_t)sim->slot_count_);
+		for (int64_t s = 0; s < sim->slot_count_; s++) {
+			if (sim->roles[(size_t)s] == rl::ROLE_REMOTE) {
+				continue;
+			}
+			const Variant vehicle = vehicles[s];
+			// One body and one drive state per slot, each started at the origin (the start grid places them).
+			sim->bodies[(size_t)s] = KartBody::create(body_packed(vehicle, config));
+			sim->drives[(size_t)s] = DriveState::create(drive_packed(vehicle, surfaces));
+			ERR_FAIL_COND_V_MSG(sim->bodies[(size_t)s].is_null() || sim->drives[(size_t)s].is_null(), Ref<RaceSim>(), "RaceSim.create: a slot's body or drive state could not be built");
+			sim->drives[(size_t)s]->reset();
+		}
+		sim->with_bodies = true;
+	}
 	owners().push_back(sim.ptr());
 	sim->registered = true;
 	sim->built = true;
@@ -314,6 +415,21 @@ void RaceSim::release_buffers() {
 		head_buf[b].clear();
 		payload_buf[b].clear();
 	}
+	// The bodies free their cursors; the query belongs to the caller, so only the reference is dropped.
+	for (Ref<KartBody> &body : bodies) {
+		if (body.is_valid()) {
+			body->dispose();
+		}
+	}
+	for (Ref<DriveState> &drive : drives) {
+		if (drive.is_valid()) {
+			drive->dispose();
+		}
+	}
+	bodies.clear();
+	drives.clear();
+	query.unref();
+	with_bodies = false;
 	slots.clear();
 	roles.clear();
 	rngs.clear();
@@ -394,6 +510,7 @@ void RaceSim::begin_tick(int64_t p_tick) {
 	current_t = (double)p_tick * DogworksCore::SIM_DT;
 	hold_active = hold_pending;
 	contact_mask = 0;
+	collision_scratch = 0.0;
 	for (int64_t s = 0; s < slot_count_; s++) {
 		slots[(size_t)s].held = ((hold_active >> s) & 1) != 0;
 		slots[(size_t)s].contact_eligible = false;
@@ -549,6 +666,7 @@ void RaceSim::end_tick() {
 	}
 	// Swap: the buffers just written become the published ones; the overflow flag follows the same swap. The event pair is
 	// not touched here: it is cleared at begin_tick, on the buffer tick N-2 published (a consumer may still hold this one).
+	collision_published = collision_scratch;
 	overflow_published = overflow_now;
 	overflow_now = false;
 	published = work;
@@ -584,8 +702,17 @@ void RaceSim::record_stage(int p_stage, double p_start_usec) {
 /// Hook, stage 2: applies one received event (max-merge knock, speed loss, item hits). Filled by stories 022 and 031.
 void RaceSim::hook_apply_event(int64_t, int64_t, const float *) {}
 /// Hook, stage 3: `drive()` for a local slot. Filled by stories 009, 011 and 016-020.
-void RaceSim::hook_drive(int64_t p_slot, const float *) {
+void RaceSim::hook_drive(int64_t p_slot, const float *p_row) {
 	slots[(size_t)p_slot].drive_rows += 1;
+	if (!with_bodies) {
+		return;
+	}
+	// The wiring contract (story 011 review): the drive stage reads the body's speed, grounded flag and up, and takes the
+	// body's surface id as an argument, on the same tick, before it computes the intent.
+	const KartBody &body = *bodies[(size_t)p_slot].ptr();
+	DriveState &drive = *drives[(size_t)p_slot].ptr();
+	drive.set_snapshot(body.get_speed(), body.is_grounded(), body.get_up());
+	drive.drive_native(p_row, body.get_surface_id(), DogworksCore::SIM_DT);
 }
 /// Hook, stage 3: DriveState start logic for a held slot (start boost, Driving & Drift 3.1.9). Filled by stories 016 to 020; story 011 is the speed law only.
 void RaceSim::hook_start_logic(int64_t p_slot, const float *) {
@@ -598,6 +725,27 @@ void RaceSim::hook_bot_decision(int64_t p_slot) {
 /// Hook, stage 4: body integration (wall slide, ground cast, suspension, basis, timers). Filled by stories 010, 013-015 and 021.
 void RaceSim::hook_integrate_body(int64_t p_slot) {
 	slots[(size_t)p_slot].integrated += 1;
+	if (!with_bodies) {
+		return;
+	}
+	KartBody &body = *bodies[(size_t)p_slot].ptr();
+	// Events accumulate and are never auto-cleared: clear once per tick, before the step (story 010 review).
+	body.clear_events();
+	body.step_intent(drives[(size_t)p_slot]->get_intent(), query, current_t);
+	collision_scratch += body.take_collision_usec();
+	float row[rl::SNAP_STRIDE];
+	body.write_row(row);
+	take_body_row(p_slot, row);
+}
+
+/// Reads the pose, velocity and speed fields of a body row into the slot. The flags, knock and state fields of the row are not
+/// read: RaceSim owns the snapshot flags (teleported, held, contact eligible).
+void RaceSim::take_body_row(int64_t p_slot, const float *p_row) {
+	SlotState &st = slots[(size_t)p_slot];
+	st.position = Vector3(p_row[rl::SNAP_POS], p_row[rl::SNAP_POS + 1], p_row[rl::SNAP_POS + 2]);
+	st.basis = basis_from(p_row + rl::SNAP_BASIS);
+	st.velocity = Vector3(p_row[rl::SNAP_VEL], p_row[rl::SNAP_VEL + 1], p_row[rl::SNAP_VEL + 2]);
+	st.speed = p_row[rl::SNAP_SPEED];
 }
 /// Hook, stage 4: CourseProgress update for the slot just stepped. Filled by the progress stories (051-053).
 void RaceSim::hook_progress_update(int64_t) {}
@@ -617,8 +765,24 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 	const float *pose = p_pose_packed.ptr();
 	ERR_FAIL_COND_MSG(!all_finite(pose, rl::PLACE_STRIDE), "RaceSim.place: the pose holds a non-finite value");
 	SlotState &st = slots[(size_t)p_slot];
-	st.position = Vector3(pose[0], pose[1], pose[2]);
-	st.basis = basis_from(pose + 3);
+	if (with_bodies) {
+		// Refuse what the body would refuse, before any state changes: an up axis of length 0 or no heading on the up plane.
+		const Basis wanted = basis_from(pose + 3);
+		const Vector3 y = wanted.get_column(1);
+		ERR_FAIL_COND_MSG(y.length_squared() == 0.0, "RaceSim.place: the basis has no up axis");
+		const Vector3 up_unit = y.normalized();
+		const Vector3 heading = -wanted.get_column(2);
+		ERR_FAIL_COND_MSG((heading - up_unit * heading.dot(up_unit)).length() < dk::HEADING_EPSILON, "RaceSim.place: the basis has no heading on its up plane");
+		bodies[(size_t)p_slot]->place(Vector3(pose[0], pose[1], pose[2]), wanted);
+		// Race start and respawn reset the drive state (story 012 criterion 2).
+		drives[(size_t)p_slot]->reset();
+		float row[rl::SNAP_STRIDE];
+		bodies[(size_t)p_slot]->write_row(row);
+		take_body_row(p_slot, row);
+	} else {
+		st.position = Vector3(pose[0], pose[1], pose[2]);
+		st.basis = basis_from(pose + 3);
+	}
 	st.velocity = Vector3();
 	st.speed = 0.0f;
 	st.teleported_pending = true;
@@ -768,6 +932,42 @@ int64_t RaceSim::tick() const {
 double RaceSim::tick_time() const {
 	ERR_FAIL_COND_V_MSG(!built, 0.0, "RaceSim.tick_time: the object is not built");
 	return current_t;
+}
+
+bool RaceSim::has_bodies() const {
+	ERR_FAIL_COND_V_MSG(!built, false, "RaceSim.has_bodies: the object is not built");
+	return with_bodies;
+}
+
+bool RaceSim::slot_grounded(int64_t p_slot) const {
+	ERR_FAIL_COND_V_MSG(!built, false, "RaceSim.slot_grounded: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, false, "RaceSim.slot_grounded: slot out of range");
+	ERR_FAIL_COND_V_MSG(!with_bodies || bodies[(size_t)p_slot].is_null(), false, "RaceSim.slot_grounded: the slot has no body");
+	return bodies[(size_t)p_slot]->is_grounded();
+}
+
+int64_t RaceSim::slot_surface_id(int64_t p_slot) const {
+	ERR_FAIL_COND_V_MSG(!built, 0, "RaceSim.slot_surface_id: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, 0, "RaceSim.slot_surface_id: slot out of range");
+	ERR_FAIL_COND_V_MSG(!with_bodies || bodies[(size_t)p_slot].is_null(), 0, "RaceSim.slot_surface_id: the slot has no body");
+	return bodies[(size_t)p_slot]->get_surface_id();
+}
+
+double RaceSim::collision_usec() const {
+	ERR_FAIL_COND_V_MSG(!built, 0.0, "RaceSim.collision_usec: the object is not built");
+	return collision_published;
+}
+
+Ref<KartBody> RaceSim::debug_body(int64_t p_slot) const {
+	ERR_FAIL_COND_V_MSG(!built, Ref<KartBody>(), "RaceSim.debug_body: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, Ref<KartBody>(), "RaceSim.debug_body: slot out of range");
+	return with_bodies ? bodies[(size_t)p_slot] : Ref<KartBody>();
+}
+
+Ref<DriveState> RaceSim::debug_drive(int64_t p_slot) const {
+	ERR_FAIL_COND_V_MSG(!built, Ref<DriveState>(), "RaceSim.debug_drive: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, Ref<DriveState>(), "RaceSim.debug_drive: slot out of range");
+	return with_bodies ? drives[(size_t)p_slot] : Ref<DriveState>();
 }
 
 bool RaceSim::debug_emit_event(int64_t p_slot, int64_t p_kind, const PackedFloat32Array &p_payload) {

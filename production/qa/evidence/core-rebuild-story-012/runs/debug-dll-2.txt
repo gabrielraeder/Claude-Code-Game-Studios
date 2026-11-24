@@ -1,0 +1,15 @@
+[bench] first slice karts=12 timed_ticks=4500 engine=4.8-beta3 (official) editor=debug
+BENCH section=whole_tick median_us=52.00 p95_us=57.00 p99_us=62.00 max_us=111.00 mean_us=51.85
+STAGE name=begin_tick median_us=0.10 p95_us=0.10 p99_us=0.10 max_us=0.40 mean_us=0.08
+STAGE name=apply_events median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.20 mean_us=0.02
+STAGE name=step_drive median_us=1.30 p95_us=1.50 p99_us=2.00 max_us=6.60 mean_us=1.35
+STAGE name=step_bodies median_us=47.20 p95_us=52.20 p99_us=56.20 max_us=106.50 mean_us=47.14
+STAGE name=set_remote median_us=0.10 p95_us=0.10 p99_us=0.10 max_us=2.20 mean_us=0.06
+STAGE name=step_contact median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.10 mean_us=0.02
+STAGE name=step_progress_items_hazards median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.10 mean_us=0.02
+STAGE name=end_tick median_us=0.30 p95_us=0.40 p99_us=0.50 max_us=2.70 mean_us=0.31
+COLLISION section=inside_step_bodies median_us=42.10 p95_us=46.80 p99_us=50.50 max_us=101.50 mean_us=42.02
+BODY_OTHER section=step_bodies_minus_collision median_us=5.10 p95_us=5.60
+SPEED kart0_max_mps=25.81 (the cart's top speed is 26 m/s on road)
+GROUNDED airborne_kart_ticks=0 ok
+VERDICT_INPUTS whole_tick_p95_us=57.00 collision_p95_us=46.80 budget_us=300
