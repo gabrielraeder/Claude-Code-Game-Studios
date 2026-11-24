@@ -1,0 +1,100 @@
+extends RefCounted
+## Fixtures for the kart body ground tests (core-rebuild story 010). Everything is built in code: no file I/O besides the
+## core vehicle data, no randomness. Preload from a test:
+## [codeblock]
+## const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
+## var checked: CollisionBootCheck.CheckedQuery = Fixtures.checked(Fixtures.slope_ground(10.0))
+## [/codeblock]
+
+const CollisionFixtures = preload("res://tests/unit/collision/collision_fixtures.gd")
+
+## Half-size (m) of every fixture ground plane (long enough for the 36,000-tick test to stay on it).
+const HALF_SIZE: float = 2000.0
+## Surface id of every fixture face (the fixture registry's road id).
+const ROAD_ID: int = 0
+## Height (m) the load probe starts above the ground.
+const PROBE_HEIGHT: float = 1.0
+## Largest drop (m) the load probe may travel.
+const PROBE_MAX_DROP: float = 5.0
+
+
+## Appends a quad over x in [x0, x1], z in [z0, z1] whose height is `rise_x * x + rise_z * z + base`, as two up-facing
+## Godot-front triangles.
+static func _append_quad(faces: PackedVector3Array, ids: PackedInt32Array, x0: float, x1: float, z0: float, z1: float,
+		rise_x: float, rise_z: float, base: float) -> void:
+	var a: Vector3 = Vector3(x0, rise_x * x0 + rise_z * z0 + base, z0)
+	var b: Vector3 = Vector3(x1, rise_x * x1 + rise_z * z0 + base, z0)
+	var c: Vector3 = Vector3(x0, rise_x * x0 + rise_z * z1 + base, z1)
+	var d: Vector3 = Vector3(x1, rise_x * x1 + rise_z * z1 + base, z1)
+	faces.append_array([a, b, c, b, d, c])
+	ids.append(ROAD_ID)
+	ids.append(ROAD_ID)
+
+
+static func _data(faces: PackedVector3Array, ids: PackedInt32Array) -> TrackCollisionData:
+	var data: TrackCollisionData = TrackCollisionData.new()
+	data.ground_faces = faces
+	data.surface_of_face = ids
+	data.probe_point = Vector3(0.0, PROBE_HEIGHT, 0.0)
+	data.probe_surface_id = ROAD_ID
+	return data
+
+
+## Flat ground at y = 0.
+static func flat_ground() -> TrackCollisionData:
+	return slope_ground(0.0)
+
+
+## A plane through the origin that rises along -Z by [param degrees] (uphill for a kart heading -Z).
+static func slope_ground(degrees: float) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, -HALF_SIZE, HALF_SIZE, 0.0, -tan(deg_to_rad(degrees)), 0.0)
+	return _data(faces, ids)
+
+
+## A plane through the origin that rises along +X by [param degrees]: a bank for a kart heading -Z.
+static func bank_ground(degrees: float) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, -HALF_SIZE, HALF_SIZE, tan(deg_to_rad(degrees)), 0.0, 0.0)
+	return _data(faces, ids)
+
+
+## Ground that is [param height] m high for z < 0 and 0 for z > 0: a step down for a kart heading +Z.
+static func step_down_ground(height: float) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, -HALF_SIZE, 0.0, 0.0, 0.0, height)
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, 0.0, HALF_SIZE, 0.0, 0.0, 0.0)
+	var data: TrackCollisionData = _data(faces, ids)
+	data.probe_point = Vector3(0.0, height + PROBE_HEIGHT, -1.0)
+	return data
+
+
+## Builds and load-checks the collision query of [param data]; the caller asserts problem is empty and disposes the query.
+static func checked(data: TrackCollisionData) -> CollisionBootCheck.CheckedQuery:
+	return CollisionBootCheck.checked_query(data, CollisionFixtures.non_contiguous_registry(), CollisionFixtures.wall_registry(), PROBE_MAX_DROP)
+
+
+## The unit normal of the up-facing plane that rises by [param rise_x] per metre along X and [param rise_z] along Z.
+static func plane_normal(rise_x: float, rise_z: float) -> Vector3:
+	return Vector3(-rise_x, 1.0, -rise_z).normalized()
+
+
+## A basis with +Y = [param up] and -Z = [param heading] projected onto the up plane (the body's own construction).
+static func pose_basis(up: Vector3, heading: Vector3) -> Basis:
+	var flat: Vector3 = (heading - up * heading.dot(up)).normalized()
+	return Basis(up.cross(-flat), up, -flat)
+
+
+## The packed dictionary the kart body factory takes, for the vehicle file at [param vehicle_path].
+static func packed(vehicle_path: String) -> Dictionary:
+	var stats: VehicleStats = KartDataLoader.load_vehicle(vehicle_path)
+	var config: KartPhysicsConfig = KartDataLoader.load_config()
+	return {"vehicle": stats.pack_native(), "config": config.pack_native()}
+
+
+## One KartIntent row (INTENT_ROW_STRIDE doubles: yaw_rate, target_speed, grip, hop, steer, throttle).
+static func intent(target_speed: float, grip: float, yaw_rate: float = 0.0) -> PackedFloat64Array:
+	return PackedFloat64Array([yaw_rate, target_speed, grip, 0.0, 0.0, 0.0])

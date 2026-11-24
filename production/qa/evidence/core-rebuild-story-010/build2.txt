@@ -1,0 +1,23 @@
+building debug (timeout 900s)
+debug rc=2 seconds=9
+build failed for debug (see /c/writechoice/Claude-Code-Game-Studios/native/obj/logs/build-debug.log)
+cl /Foobj\debug\o\register_types.obj /c src\register_types.cpp /TP /std:c++17 /Zc:__cplusplus /nologo /utf-8 /MT /Zi /FS /O2 /fp:precise /DTYPED_METHOD_BIND /DNOMINMAX /DWINDOWS_ENABLED /D_HAS_EXCEPTIONS=0 /DTHREADS_ENABLED /DHOT_RELOAD_ENABLED /DDEBUG_ENABLED /DNDEBUG /DGDEXTENSION /Igodot-cpp\include /Iobj\debug\godot-cpp\gen\include /Isrc /Z7
+cl /Foobj\debug\o\build_marker.obj /c obj\debug\build_marker.cpp /TP /std:c++17 /Zc:__cplusplus /nologo /utf-8 /MT /Zi /FS /O2 /fp:precise /DTYPED_METHOD_BIND /DNOMINMAX /DWINDOWS_ENABLED /D_HAS_EXCEPTIONS=0 /DTHREADS_ENABLED /DHOT_RELOAD_ENABLED /DDEBUG_ENABLED /DNDEBUG /DGDEXTENSION /Igodot-cpp\include /Iobj\debug\godot-cpp\gen\include /Isrc /Z7
+cl : Linha de comando warning D9025 : substituindo '/Zi' com '/Z7'
+cl : Linha de comando warning D9025 : substituindo '/Zi' com '/Z7'
+cl : Linha de comando warning D9025 : substituindo '/Zi' com '/Z7'
+cl : Linha de comando warning D9025 : substituindo '/Zi' com '/Z7'
+src\drive\drive_state.cpp(135): error C2027: uso de tipo indefinido 'godot::Ref<godot::DriveState>'
+C:\writechoice\Claude-Code-Game-Studios\native\godot-cpp\include\godot_cpp/core/binder_common.hpp(135): note: consulte a declaração de 'godot::Ref<godot::DriveState>'
+src\drive\drive_state.cpp(135): error C2079: 'godot::DriveState::create' usa class 'godot::Ref<godot::DriveState>' indefinido
+src\drive\drive_state.cpp(138): error C2027: uso de tipo indefinido 'godot::Ref<godot::DriveState>'
+C:\writechoice\Claude-Code-Game-Studios\native\godot-cpp\include\godot_cpp/core/binder_common.hpp(135): note: consulte a declaração de 'godot::Ref<godot::DriveState>'
+src\drive\drive_state.cpp(140): error C2079: 'state' usa class 'godot::Ref<godot::DriveState>' indefinido
+src\drive\drive_state.cpp(142): error C2660: 'dogworks::kart::parse_vehicle': função não recebe 1 argumentos
+C:\writechoice\Claude-Code-Game-Studios\native\src\kart/vehicle_params.h(90): note: consulte a declaração de 'dogworks::kart::parse_vehicle'
+src\drive\drive_state.cpp(142): note: ao tentar corresponder a lista de argumentos '(const godot::Variant)'
+src\drive\drive_state.cpp(143): error C2660: 'dogworks::drive::parse_surfaces': função não recebe 1 argumentos
+C:\writechoice\Claude-Code-Game-Studios\native\src\drive/surface_params.h(75): note: consulte a declaração de 'dogworks::drive::parse_surfaces'
+src\drive\drive_state.cpp(143): note: ao tentar corresponder a lista de argumentos '(const godot::Variant)'
+scons: *** [obj\debug\o\drive\drive_state.obj] Error 2
+scons: building terminated because of errors.

@@ -1,12 +1,12 @@
 # Story 010: KartBody ground, ride spring and up
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-11-24
 
 ## Context
 
@@ -61,8 +61,12 @@
 
 *Planned; `/dev-story` replaces this list with the files it changed.*
 
-- `src/core/kart/kart_body.gd` (new)
+- `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (new; native `KartBody`, ADR-0007 replaces `src/core/kart/kart_body.gd`)
+- `native/src/register_types.cpp` (registers `KartBody`)
 - `tests/unit/kart/kart_body_ground_test.gd`, `tests/unit/kart/kart_fixtures.gd` (new)
+- `production/qa/evidence/core-rebuild-story-010/` (STATE, measured numbers, proposed snapshot layout amendment: not applied)
+
+Not done here (left to story 012): wiring `KartBody` into `RaceSim.step_bodies`.
 
 ---
 
@@ -76,7 +80,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/kart/kart_body_ground_test.gd`, `tests/unit/kart/kart_fixtures.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created: `tests/unit/kart/kart_body_ground_test.gd` (14 cases, all four criteria) and `kart_fixtures.gd`; passing. Numbers: `production/qa/evidence/core-rebuild-story-010/measured_numbers.txt`
 
 ---
 

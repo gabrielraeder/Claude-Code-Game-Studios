@@ -1,0 +1,460 @@
+#include "kart/kart_body.h"
+
+#include "collision/collision_constants.h"
+#include "core/dogworks_core.h"
+#include "race/race_layout.h"
+
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/core/error_macros.hpp>
+#include <godot_cpp/core/math.hpp>
+#include <godot_cpp/variant/variant.hpp>
+
+#include <algorithm>
+#include <cmath>
+
+using namespace godot;
+namespace dk = dogworks::kart;
+namespace rl = dogworks::race;
+
+namespace {
+/// Returns "" when `p_packed` has `p_key` holding a Dictionary, otherwise a message naming the key. Load time only.
+String dictionary_key_problem(const Dictionary &p_packed, const char *p_key) {
+	const String key = String(p_key);
+	if (!p_packed.has(key)) {
+		return String("KartBody packed: key '") + key + "' is missing";
+	}
+	const Variant value = p_packed[key];
+	if (value.get_type() != Variant::DICTIONARY) {
+		return String("KartBody packed: key '") + key + "' must be a Dictionary";
+	}
+	return String();
+}
+} // namespace
+
+// The per-tick helpers and the step (tools/core_greps.sh scans this region: no allocation, no print).
+// PER_TICK_BEGIN
+namespace {
+/// A double precision 3-vector for the up and heading maths: float32 dot products near 1 lose the small angles that
+/// the settled bank test needs, so the rotations run in double and are cast back once.
+struct V3d {
+	double x = 0.0;
+	double y = 0.0;
+	double z = 0.0;
+};
+
+V3d to_d(const Vector3 &p_v) {
+	return V3d{ p_v.x, p_v.y, p_v.z };
+}
+
+Vector3 to_f(const V3d &p_v) {
+	return Vector3((real_t)p_v.x, (real_t)p_v.y, (real_t)p_v.z);
+}
+
+double dot_d(const V3d &p_a, const V3d &p_b) {
+	return p_a.x * p_b.x + p_a.y * p_b.y + p_a.z * p_b.z;
+}
+
+V3d cross_d(const V3d &p_a, const V3d &p_b) {
+	return V3d{ p_a.y * p_b.z - p_a.z * p_b.y, p_a.z * p_b.x - p_a.x * p_b.z, p_a.x * p_b.y - p_a.y * p_b.x };
+}
+
+V3d scaled_d(const V3d &p_v, double p_s) {
+	return V3d{ p_v.x * p_s, p_v.y * p_s, p_v.z * p_s };
+}
+
+V3d added_d(const V3d &p_a, const V3d &p_b) {
+	return V3d{ p_a.x + p_b.x, p_a.y + p_b.y, p_a.z + p_b.z };
+}
+
+double length_d(const V3d &p_v) {
+	return std::sqrt(dot_d(p_v, p_v));
+}
+
+/// Unit vector of `p_v`; `p_fallback` when it is shorter than `p_min`.
+V3d unit_d(const V3d &p_v, double p_min, const V3d &p_fallback) {
+	const double len = length_d(p_v);
+	return len < p_min ? p_fallback : scaled_d(p_v, 1.0 / len);
+}
+
+/// Rodrigues rotation of `p_v` about the unit axis `p_k` by `p_angle`.
+V3d rotate_d(const V3d &p_v, const V3d &p_k, double p_angle) {
+	const double c = std::cos(p_angle);
+	const double s = std::sin(p_angle);
+	return added_d(added_d(scaled_d(p_v, c), scaled_d(cross_d(p_k, p_v), s)), scaled_d(p_k, dot_d(p_k, p_v) * (1.0 - c)));
+}
+
+/// `p_v` minus its component along the unit `p_up`, as a unit vector; `p_fallback` when the projection is shorter than HEADING_EPSILON.
+V3d project_unit(const V3d &p_v, const V3d &p_up, const V3d &p_fallback) {
+	const V3d flat = added_d(p_v, scaled_d(p_up, -dot_d(p_v, p_up)));
+	return unit_d(flat, dk::HEADING_EPSILON, p_fallback);
+}
+
+/// Votes among the first `p_n` valid ids equal to `p_ids[p_i]`.
+int votes_of(const int64_t *p_ids, int p_n, int64_t p_id) {
+	int votes = 0;
+	for (int i = 0; i < p_n; i++) {
+		votes += p_ids[i] == p_id ? 1 : 0;
+	}
+	return votes;
+}
+} // namespace
+
+Vector3 KartBody::smooth_up(const Vector3 &p_up, const Vector3 &p_target, const Vector3 &p_heading, double p_alpha) {
+	const V3d up_d = to_d(p_up);
+	const V3d target_d = to_d(p_target);
+	const double d = std::max(-1.0, std::min(1.0, dot_d(up_d, target_d)));
+	V3d out = up_d;
+	if (d < dk::UP_ANTIPARALLEL_DOT) {
+		// The slerp axis is undefined: rotate about the heading by the same fraction of PI (ADR-0003 section 4 step 7).
+		out = rotate_d(up_d, unit_d(to_d(p_heading), dk::UP_PARALLEL_EPSILON, V3d{ 0.0, 0.0, -1.0 }), std::acos(-1.0) * p_alpha);
+	} else {
+		const V3d axis = cross_d(up_d, target_d);
+		const double sin_angle = length_d(axis);
+		if (sin_angle > dk::UP_PARALLEL_EPSILON) {
+			// atan2 keeps the angle exact for the tiny differences of a settled kart.
+			out = rotate_d(up_d, scaled_d(axis, 1.0 / sin_angle), std::atan2(sin_angle, d) * p_alpha);
+		}
+	}
+	return to_f(unit_d(out, dk::UP_PARALLEL_EPSILON, up_d));
+}
+
+int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t) {
+	const double max_dist = vehicle.probe_lift + vehicle.air_takeoff_gap + vehicle.ride_snap_margin;
+	const Vector3 dir = -up;
+	const int count = (int)vehicle.ground_probe_points.size();
+	int valid = 0;
+	for (int i = 0; i < count; i++) {
+		const Vector3 point = position + p_pose.xform(vehicle.ground_probe_points[i]);
+		const Vector3 origin = point + up * (real_t)vehicle.probe_lift;
+		// A miss leaves the hit untouched, and a SURFACE_NONE hit has no usable face: both count as a miss.
+		const bool hit = p_query.cast_ground(cursor, origin, dir, max_dist, p_t, hits[i]);
+		hit_valid[i] = hit && hits[i]->surface_id != dogworks::SURFACE_NONE;
+		valid += hit_valid[i] ? 1 : 0;
+	}
+	return valid;
+}
+
+void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQuery> &p_query, double p_t) {
+	ERR_FAIL_COND_MSG(!built, "KartBody.step: the object is not built (use KartBody.create)");
+	ERR_FAIL_COND_MSG(p_query.is_null() || !p_query->is_built(), "KartBody.step: the query is not built");
+	ERR_FAIL_COND_MSG(cursor.is_null() || !cursor->is_built(), "KartBody.step: the query cursor is not built");
+	constexpr double dt = DogworksCore::SIM_DT;
+	CollisionQuery &query = *p_query.ptr();
+	const V3d up_d = to_d(up);
+
+	// Step 3.1: rotate the heading about up by yaw_rate x dt.
+	V3d heading_d = project_unit(to_d(-basis.get_column(2)), up_d, to_d(last_heading));
+	heading_d = rotate_d(heading_d, up_d, p_intent.yaw_rate * dt);
+	heading_d = project_unit(heading_d, up_d, to_d(last_heading));
+	const Vector3 heading = to_f(heading_d);
+	last_heading = heading;
+	const Basis pose(up.cross(-heading), up, -heading);
+
+	// Step 3.2 and 3.3: integrate.
+	if (grounded) {
+		const Vector3 gravity_dir = gravity.length_squared() > 0.0 ? gravity.normalized() : Vector3();
+		speed = p_intent.target_speed + vehicle.slope_gravity * (double)gravity_dir.dot(heading) * dt;
+		// The wall-slide grip clamp joins here with story 013 (no wall contact exists yet).
+		const double blend = std::max(0.0, std::min(1.0, p_intent.grip * dt));
+		velocity = velocity + (heading * (real_t)speed - velocity) * (real_t)blend;
+		velocity -= up * velocity.dot(up);
+	} else {
+		velocity += gravity * (real_t)dt;
+		air_time += dt;
+	}
+	// Step 3.4: the proposed motion (knock, pending push and carry are zero until stories 022 and 021).
+	position += velocity * (real_t)dt;
+
+	// Step 4: the wall slide loop is a stub (stories 013 and 014).
+
+	// Step 5: ground rays at the moved point.
+	ray_hits = cast_rays(query, pose, p_t);
+	Vector3 target_up = up;
+	double up_rate = vehicle.air_up_smoothing;
+	if (ray_hits == 0) {
+		// No ray hits: a grounded kart takes off (landing is story 015).
+		if (grounded) {
+			grounded = false;
+			air_time = 0.0;
+			events |= dk::EV_TOOK_OFF;
+		}
+		has_prev_contact = false;
+		if (gravity.length_squared() > 0.0) {
+			target_up = -gravity.normalized();
+		}
+	} else {
+		Vector3 mean_point;
+		Vector3 normal_sum;
+		double mean_height = 0.0;
+		int64_t ids[dk::MAX_RAYS];
+		double plane_dist_sq[dk::MAX_RAYS];
+		int n = 0;
+		int nearest = -1;
+		double nearest_dist_sq = 0.0;
+		for (int i = 0; i < (int)vehicle.ground_probe_points.size(); i++) {
+			if (!hit_valid[i]) {
+				continue;
+			}
+			const GroundHit &hit = *hits[i].ptr();
+			mean_point += hit.point;
+			normal_sum += hit.normal;
+			mean_height += (double)(hit.point - position).dot(up);
+			const Vector3 offset = hit.point - position;
+			const Vector3 planar = offset - up * offset.dot(up);
+			ids[n] = hit.surface_id;
+			plane_dist_sq[n] = planar.length_squared();
+			// Support: the hit nearest the centre of mass, ties to the lower probe index (strict less keeps the first).
+			if (nearest < 0 || plane_dist_sq[n] < nearest_dist_sq) {
+				nearest = i;
+				nearest_dist_sq = plane_dist_sq[n];
+			}
+			n++;
+		}
+		mean_point /= (real_t)n;
+		mean_height /= (double)n;
+		ground_normal = normal_sum.length_squared() > 0.0 ? normal_sum.normalized() : up;
+		target_up = ground_normal;
+		up_rate = vehicle.up_smoothing;
+
+		// Surface: the majority; a tie goes to the tied kind of the hit nearest the centre of mass (lowest index on equal distance).
+		int best_votes = 0;
+		for (int i = 0; i < n; i++) {
+			best_votes = std::max(best_votes, votes_of(ids, n, ids[i]));
+		}
+		double best_dist_sq = 0.0;
+		bool have_surface = false;
+		for (int i = 0; i < n; i++) {
+			if (votes_of(ids, n, ids[i]) == best_votes && (!have_surface || plane_dist_sq[i] < best_dist_sq)) {
+				surface_id = ids[i];
+				best_dist_sq = plane_dist_sq[i];
+				have_surface = true;
+			}
+		}
+		support_id = hits[nearest]->collider_id;
+		support_velocity = hits[nearest]->collider_velocity;
+
+		// Step 6: gap above the contact plane, then the takeoff test and the damped spring along up.
+		const double gap = -mean_height;
+		if (grounded && gap > vehicle.air_takeoff_gap) {
+			grounded = false;
+			air_time = 0.0;
+			events |= dk::EV_TOOK_OFF;
+			has_prev_contact = false;
+			target_up = -gravity.normalized();
+			up_rate = vehicle.air_up_smoothing;
+		} else if (grounded) {
+			// Feed-forward: the change of the contact plane along its normal since last tick, clamped (frozen _ride_surface).
+			double target_rate = 0.0;
+			if (has_prev_contact) {
+				target_rate = (double)(mean_point - prev_contact_point).dot(ground_normal) / dt;
+				target_rate = std::max(-vehicle.ride_max_target_speed, std::min(vehicle.ride_max_target_speed, target_rate));
+			}
+			prev_contact_point = mean_point;
+			has_prev_contact = true;
+			const double accel = vehicle.ride_spring * (0.0 - gap) + vehicle.ride_damping * (target_rate - ride_velocity);
+			ride_velocity += accel * dt;
+			double offset = gap + ride_velocity * dt;
+			if (offset < 0.0) {
+				offset = 0.0;
+				ride_velocity = std::max(ride_velocity, target_rate);
+			} else if (offset > vehicle.ride_max_gap) {
+				offset = vehicle.ride_max_gap;
+				ride_velocity = std::min(ride_velocity, target_rate);
+			}
+			position += up * (real_t)(offset - gap);
+			ride_offset = offset;
+		}
+	}
+
+	// Step 7: up smoothing (antiparallel guard inside smooth_up), then the basis from up and heading.
+	const double alpha = 1.0 - std::exp(-up_rate * dt);
+	up = smooth_up(up, target_up, heading, alpha);
+	const V3d new_up_d = to_d(up);
+	const Vector3 flat_heading = to_f(project_unit(heading_d, new_up_d, to_d(last_heading)));
+	last_heading = flat_heading;
+	basis = Basis(up.cross(-flat_heading), up, -flat_heading);
+
+	// Step 8 (timers, knock decay) has nothing to decay yet. Step 9: the tick counter.
+	tick += 1;
+}
+
+void KartBody::write_row(float *p_row) const {
+	const Vector3 x = basis.get_column(0);
+	const Vector3 y = basis.get_column(1);
+	const Vector3 z = basis.get_column(2);
+	const float values[rl::SNAP_STRIDE] = { position.x, position.y, position.z, x.x, x.y, x.z, y.x, y.y, y.z, z.x, z.y, z.z,
+		velocity.x, velocity.y, velocity.z, (float)speed,
+		(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), 0.0f, 0.0f, (float)tick };
+	for (int i = 0; i < rl::SNAP_STRIDE; i++) {
+		p_row[i] = values[i];
+	}
+}
+// PER_TICK_END
+
+void KartBody::step(const PackedFloat64Array &p_intent_row, const Ref<CollisionQuery> &p_query, double p_t) {
+	ERR_FAIL_COND_MSG(!built, "KartBody.step: the object is not built (use KartBody.create)");
+	ERR_FAIL_COND_MSG(p_intent_row.size() != dk::INTENT_ROW_STRIDE, "KartBody.step: the intent row must hold INTENT_ROW_STRIDE values");
+	const double *row = p_intent_row.ptr();
+	for (int i = 0; i < dk::INTENT_ROW_STRIDE; i++) {
+		ERR_FAIL_COND_MSG(!std::isfinite(row[i]), "KartBody.step: the intent row holds a non-finite value");
+	}
+	ERR_FAIL_COND_MSG(!std::isfinite(p_t), "KartBody.step: t is not finite");
+	dk::KartIntent intent;
+	intent.yaw_rate = row[0];
+	intent.target_speed = row[1];
+	intent.grip = row[2];
+	intent.hop = row[3] != 0.0;
+	intent.steer = row[4];
+	intent.throttle = row[5];
+	step_intent(intent, p_query, p_t);
+}
+
+String KartBody::validate_packed(const Dictionary &p_packed) {
+	const Array keys = p_packed.keys();
+	for (int64_t i = 0; i < keys.size(); i++) {
+		const Variant key = keys[i];
+		const bool is_name = key.get_type() == Variant::STRING || key.get_type() == Variant::STRING_NAME;
+		if (!is_name || (String(key) != "vehicle" && String(key) != "config")) {
+			return String("KartBody packed: unknown key ") + String(key);
+		}
+	}
+	String problem = dictionary_key_problem(p_packed, "vehicle");
+	if (problem.is_empty()) {
+		problem = dictionary_key_problem(p_packed, "config");
+	}
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	problem = dk::parse_vehicle(p_packed["vehicle"], nullptr);
+	if (problem.is_empty()) {
+		problem = dk::parse_config(p_packed["config"], nullptr);
+	}
+	return problem;
+}
+
+Ref<KartBody> KartBody::create(const Dictionary &p_packed) {
+	const String problem = validate_packed(p_packed);
+	if (!problem.is_empty()) {
+		ERR_FAIL_V_MSG(Ref<KartBody>(), problem);
+	}
+	Ref<KartBody> body;
+	body.instantiate();
+	dk::parse_vehicle(p_packed["vehicle"], &body->vehicle);
+	dk::parse_config(p_packed["config"], &body->config);
+	body->cursor.instantiate();
+	ERR_FAIL_COND_V_MSG(!body->cursor->is_built(), Ref<KartBody>(), "KartBody.create: the query cursor could not be built (physics server missing)");
+	for (int i = 0; i < dk::MAX_RAYS; i++) {
+		body->hits[i].instantiate();
+	}
+	// The default gravity vector is -world_up x air_gravity (ADR-0003 section 2); world up is the +Y axis of the world.
+	body->gravity = Vector3(0, 1, 0) * (real_t)-body->vehicle.air_gravity;
+	body->basis = Basis();
+	body->built = true;
+	return body;
+}
+
+void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
+	ERR_FAIL_COND_MSG(!built, "KartBody.place: the object is not built (use KartBody.create)");
+	const Vector3 y = p_basis.get_column(1);
+	ERR_FAIL_COND_MSG(!p_position.is_finite() || !y.is_finite() || !p_basis.get_column(2).is_finite() || y.length_squared() == 0.0, "KartBody.place: the pose is not finite");
+	position = p_position;
+	up = y.normalized();
+	const Vector3 heading = -p_basis.get_column(2);
+	const Vector3 flat = heading - up * heading.dot(up);
+	last_heading = flat.length_squared() > 0.0 ? flat.normalized() : Vector3(0, 0, -1);
+	basis = Basis(up.cross(-last_heading), up, -last_heading);
+	ground_normal = up;
+	velocity = Vector3();
+	support_velocity = Vector3();
+	speed = 0.0;
+	ride_offset = 0.0;
+	ride_velocity = 0.0;
+	air_time = 0.0;
+	grounded = true;
+	has_prev_contact = false;
+	surface_id = 0;
+	support_id = 0;
+	events = dk::EV_TELEPORTED;
+}
+
+void KartBody::set_gravity(const Vector3 &p_gravity) {
+	ERR_FAIL_COND_MSG(!built, "KartBody.set_gravity: the object is not built (use KartBody.create)");
+	ERR_FAIL_COND_MSG(!p_gravity.is_finite(), "KartBody.set_gravity: the gravity is not finite");
+	gravity = p_gravity;
+}
+
+void KartBody::dispose() {
+	if (!built) {
+		return;
+	}
+	built = false;
+	cursor.unref();
+	for (int i = 0; i < dk::MAX_RAYS; i++) {
+		hits[i].unref();
+		hit_valid[i] = false;
+	}
+}
+
+#define KB_GUARD(m_name, m_ret) ERR_FAIL_COND_V_MSG(!built, m_ret, "KartBody." m_name ": the object is not built (use KartBody.create)")
+
+Vector3 KartBody::get_position() const { KB_GUARD("position", Vector3()); return position; }
+Basis KartBody::get_basis() const { KB_GUARD("basis", Basis()); return basis; }
+Vector3 KartBody::get_up() const { KB_GUARD("up", Vector3()); return up; }
+Vector3 KartBody::get_heading() const { KB_GUARD("heading", Vector3()); return -basis.get_column(2); }
+Vector3 KartBody::get_velocity() const { KB_GUARD("velocity", Vector3()); return velocity; }
+Vector3 KartBody::get_gravity() const { KB_GUARD("gravity", Vector3()); return gravity; }
+double KartBody::get_speed() const { KB_GUARD("speed", 0.0); return speed; }
+double KartBody::get_ride_offset() const { KB_GUARD("ride_offset", 0.0); return ride_offset; }
+double KartBody::get_ride_velocity() const { KB_GUARD("ride_velocity", 0.0); return ride_velocity; }
+bool KartBody::is_grounded() const { KB_GUARD("grounded", false); return grounded; }
+int64_t KartBody::get_surface_id() const { KB_GUARD("surface_id", 0); return surface_id; }
+int64_t KartBody::get_support_id() const { KB_GUARD("support_id", 0); return support_id; }
+Vector3 KartBody::get_ground_normal() const { KB_GUARD("ground_normal", Vector3()); return ground_normal; }
+int64_t KartBody::get_events() const { KB_GUARD("events", 0); return events; }
+int64_t KartBody::get_ray_hit_count() const { KB_GUARD("ray_hit_count", 0); return ray_hits; }
+int64_t KartBody::get_tick() const { KB_GUARD("tick", -1); return tick; }
+
+void KartBody::clear_events() {
+	ERR_FAIL_COND_MSG(!built, "KartBody.clear_events: the object is not built (use KartBody.create)");
+	events = 0;
+}
+
+PackedFloat32Array KartBody::snapshot_row() const {
+	PackedFloat32Array row;
+	ERR_FAIL_COND_V_MSG(!built, row, "KartBody.snapshot_row: the object is not built (use KartBody.create)");
+	row.resize(rl::SNAP_STRIDE);
+	write_row(row.ptrw());
+	return row;
+}
+
+void KartBody::_bind_methods() {
+	ClassDB::bind_static_method(get_class_static(), D_METHOD("validate_packed", "packed"), &KartBody::validate_packed);
+	ClassDB::bind_static_method(get_class_static(), D_METHOD("create", "packed"), &KartBody::create);
+	ClassDB::bind_static_method(get_class_static(), D_METHOD("smooth_up", "up", "target", "heading", "alpha"), &KartBody::smooth_up);
+	ClassDB::bind_method(D_METHOD("place", "position", "basis"), &KartBody::place);
+	ClassDB::bind_method(D_METHOD("set_gravity", "gravity"), &KartBody::set_gravity);
+	ClassDB::bind_method(D_METHOD("step", "intent_row", "query", "t"), &KartBody::step);
+	ClassDB::bind_method(D_METHOD("dispose"), &KartBody::dispose);
+	ClassDB::bind_method(D_METHOD("is_built"), &KartBody::is_built);
+	ClassDB::bind_method(D_METHOD("get_position"), &KartBody::get_position);
+	ClassDB::bind_method(D_METHOD("get_basis"), &KartBody::get_basis);
+	ClassDB::bind_method(D_METHOD("get_up"), &KartBody::get_up);
+	ClassDB::bind_method(D_METHOD("get_heading"), &KartBody::get_heading);
+	ClassDB::bind_method(D_METHOD("get_velocity"), &KartBody::get_velocity);
+	ClassDB::bind_method(D_METHOD("get_gravity"), &KartBody::get_gravity);
+	ClassDB::bind_method(D_METHOD("get_speed"), &KartBody::get_speed);
+	ClassDB::bind_method(D_METHOD("get_ride_offset"), &KartBody::get_ride_offset);
+	ClassDB::bind_method(D_METHOD("get_ride_velocity"), &KartBody::get_ride_velocity);
+	ClassDB::bind_method(D_METHOD("is_grounded"), &KartBody::is_grounded);
+	ClassDB::bind_method(D_METHOD("get_surface_id"), &KartBody::get_surface_id);
+	ClassDB::bind_method(D_METHOD("get_support_id"), &KartBody::get_support_id);
+	ClassDB::bind_method(D_METHOD("get_ground_normal"), &KartBody::get_ground_normal);
+	ClassDB::bind_method(D_METHOD("get_events"), &KartBody::get_events);
+	ClassDB::bind_method(D_METHOD("clear_events"), &KartBody::clear_events);
+	ClassDB::bind_method(D_METHOD("get_ray_hit_count"), &KartBody::get_ray_hit_count);
+	ClassDB::bind_method(D_METHOD("get_tick"), &KartBody::get_tick);
+	ClassDB::bind_method(D_METHOD("snapshot_row"), &KartBody::snapshot_row);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TOOK_OFF", dk::EV_TOOK_OFF);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TELEPORTED", dk::EV_TELEPORTED);
+	ClassDB::bind_integer_constant(get_class_static(), "", "INTENT_ROW_STRIDE", dk::INTENT_ROW_STRIDE);
+}

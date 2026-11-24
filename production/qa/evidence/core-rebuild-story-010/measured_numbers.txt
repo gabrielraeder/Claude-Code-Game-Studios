@@ -1,0 +1,9 @@
+SLOPE armored_cart.tres loss=0.00434120446443 worst_dev_from_0.00434=0.00000120446443
+FLAT armored_cart.tres speed=12.5 exact=true
+SLOPE war_bike.tres loss=0.00434120446443 worst_dev_from_0.00434=0.00000120446443
+FLAT war_bike.tres speed=12.5 exact=true
+SPRING offsets: 0.15000 0.09750 0.05737 0.03099 0.01533 0.00680 0.00254 0.00063 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000
+BANK first tick deg=6.2433124226554
+BANK settled maxdiff=0.00000005960464
+ORTHO worst over 36000 ticks (every tick)=0.00000011920929 pos=(-3.247867, -1.87511, -0.000164) grounded=true
+ANTIPARALLEL smooth_up=(0.608429, 0.793608, 0.0) len=1.0

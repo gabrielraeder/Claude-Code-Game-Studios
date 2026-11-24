@@ -6,6 +6,7 @@
 #include "collision/wall_hit.h"
 #include "core/dogworks_core.h"
 #include "core/toolchain_probe.h"
+#include "kart/kart_body.h"
 #include "kart/kart_data_check.h"
 #include "race/race_sim.h"
 
@@ -32,6 +33,7 @@ static void initialize_dogworks_core(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(QueryCursor);
 	GDREGISTER_CLASS(CollisionQuery);
 	GDREGISTER_CLASS(KartDataCheck);
+	GDREGISTER_CLASS(KartBody);
 	GDREGISTER_CLASS(RaceSim);
 	dogworks::g_servers_alive = true;
 }
