@@ -7,6 +7,34 @@
 			"jump": 0.1253,
 			"step_offset": 0.0022,
 			"reason": "Main along 1074.83, lateral 9.10: the frozen support height steps by 0.125 m 2.2 mm from the sample (where main passes beside its own other leg). The mesh leaf there is 1.96 m and its vertices carry the frozen heights on each side, so a planar triangle straddling the step line returns the other side's height within 2.2 mm of the line. Measured 2026-11-24 round 10."
+		},
+		{
+			"id": "wall|-1|25.00|+1",
+			"row": "wall: no own barrier (truth: frozen stop)",
+			"jump": 31.3226,
+			"step_offset": 0.0026,
+			"reason": "Main side +1 at an opening's flared end (the frozen wall offset climbs from 9 to 69 m over about 1.25 m of road). The frozen stop along the ray jumps by 31.32 m across 0.2 mm, 2.6 mm along the road from the sample (the hinted query changes segment there), so the sample sits on one side of a frozen step line and the mesh, whose flare wall follows the barrier at cross-sections, meets the other side's value. Proved round 12 (2026-11-24): jump within 0.01 m, step-line offset by bisection, change across 0.2 mm > tolerance."
+		},
+		{
+			"id": "wall|-1|26.25|+1",
+			"row": "wall: wall opening (truth: frozen stop)",
+			"jump": 14.9242,
+			"step_offset": 0.0024,
+			"reason": "Main side +1 at an opening's flared end (the frozen wall offset climbs from 9 to 69 m over about 1.25 m of road). The frozen stop along the ray jumps by 15.07 m across 0.2 mm, 2.4 mm along the road from the sample (the hinted query changes segment there), so the sample sits on one side of a frozen step line and the mesh, whose flare wall follows the barrier at cross-sections, meets the other side's value. Proved round 12 (2026-11-24): jump within 0.01 m, step-line offset by bisection, change across 0.2 mm > tolerance."
+		},
+		{
+			"id": "wall|-1|26.75|+1",
+			"row": "wall: wall opening (truth: frozen stop)",
+			"jump": 25.7802,
+			"step_offset": 0.0047,
+			"reason": "Main side +1 at an opening's flared end (the frozen wall offset climbs from 9 to 69 m over about 1.25 m of road). The frozen stop along the ray jumps by 25.86 m across 0.2 mm, 4.7 mm along the road from the sample (the hinted query changes segment there), so the sample sits on one side of a frozen step line and the mesh, whose flare wall follows the barrier at cross-sections, meets the other side's value. Proved round 12 (2026-11-24): jump within 0.01 m, step-line offset by bisection, change across 0.2 mm > tolerance."
+		},
+		{
+			"id": "wall|-1|106.00|+1",
+			"row": "wall: wall opening (truth: frozen stop)",
+			"jump": 23.4989,
+			"step_offset": 0.0012,
+			"reason": "Main side +1 at an opening's flared end (the frozen wall offset climbs from 9 to 69 m over about 1.25 m of road). The frozen stop along the ray jumps by 23.66 m across 0.2 mm, 1.2 mm along the road from the sample (the hinted query changes segment there), so the sample sits on one side of a frozen step line and the mesh, whose flare wall follows the barrier at cross-sections, meets the other side's value. Proved round 12 (2026-11-24): jump within 0.01 m, step-line offset by bisection, change across 0.2 mm > tolerance."
 		}
 	]
 }

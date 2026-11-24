@@ -402,3 +402,29 @@ Plan:
 4. Main 199.5 side -1 (mesh wall 0.216 m before the hazard entry) and main 167.75 side -1 (mesh wall at about 13.5 m, the frozen kart goes on to the moat at 42.75): 1 each.
 5. No-barrier main 25.0 side +1 (truth 23.5 m, mesh miss).
 6. Open-edge band at main 97-104: not diagnosed (no time).
+
+## Round 12 (2026-11-24 07:22; the 70 unlisted failures of round 11; report by about 08:40)
+
+Plan:
+1. Trace the frozen clamp (diag12.gd, frozen model only) at secret_passage s 3.0 / 39.0 side -1, main 1090.5 / 1121.0 side -1, main 199.5 / 167.75 side -1 and main 25.0 side +1; fix the bake or the tool's truth per case.
+2. Main +1 flared ends (13): prove each from the case analysis (jump, offset, leaf, what the mesh does); allow-list only real step-position residues.
+3. Re-run the bake and the equivalence; gdUnit once `--check` passes (story 013 is rebuilding the DLL).
+- [x] Trace `diag12.gd` 07:28 (frozen only, machine free):
+  - Secret_passage s 3.0 / 39.0 side -1: the passage is at y 8 and joins main. The query hands the kart to main (deck at 8.0), whose clamp stops it 34.5-39 m out, where main is lower (off deck). The equivalence sweep was ONE horizontal ray at the passage height + 0.5, so it flew over main's lower wall. TOOL artefact (the frozen clamp is 2.5D). Fix: frozen-stop rows sweep piecewise (1 m pieces at the queried road's surface height + 0.5).
+  - Main 1090.5 / 1121.0 side -1, main 25.0 / 106.5 side +1: off deck in an opening, off every zone at the kart's height, zone_escape moves the kart 0.22-0.75 m onto the nearest zone edge (fences hold it there). My round-11 "put back = stop" rule was WRONG and is removed (only a hazard ends the march there).
+  - Main 199.5 side -1: zone 2 from 7.5 to 19.25 m, then the moat (hazard); main 167.75 side -1: drawbridge, then the moat at 42.75. To be re-checked with the piecewise sweep.
+- [x] Equivalence 07:22-07:26 (piecewise sweep, no put-back stop): **17 unlisted** (from 70). Secret_passage 47 -> 0 and main 1121 -> 0. Left: 14 on main side +1 at the opening's flared ends (s 25-27, 106-107, incl. no-barrier 25.0), main 199.5 (mesh wall 0.215 m before the moat entry), main 1090.75 (frozen fence at 10.38 m on the deck edge), main 167.75 (mesh wall at 13.54 m; the frozen kart goes down the drawbridge to the moat at 42.75).
+- [x] Flare proofs: 10 of the 13 flagged "step" have a step-line offset of exactly 0.0050 m = CASE_PROBE / 2, the signature of a linear RAMP (the opening's wall offset climbs 12 m per 0.25 m sample, so about 0.5 m per cm), not a step. The tool's step test is tightened: the frozen value must also change by more than the tolerance across 0.2 mm (STEP_WIDTH) around the located line. Re-run to see which are real steps.
+- [x] Equivalence 07:27-07:31 (tightened proof): 17 unlisted. Real steps (the frozen stop jumps 15-31 m across 0.2 mm): main +1 at 25.00 (31.32 m, offset 2.6 mm), 26.25 (14.92, 2.4 mm), 26.75 (25.78, 4.7 mm), 106.00 (23.50, 1.2 mm). Steep ramps, not steps (change across 0.2 mm 0.004-0.013 m): 25.25, 25.50, 25.75, 26.50, 106.25, 107.00, 107.25. Smooth: 26.00, 106.50, 106.75, 199.50, 1090.75, 167.75.
+- [x] Bake change: `_wall_piece` no longer clips a chord whose middle cuts back into the corridor on an opening or transition segment (`_near_opening`). At a flared end the frozen barrier itself runs almost radially, so the clip left gaps. Re-bake and equivalence next.
+- [x] Bake 07:33-07:39 (no clip at openings) **exit 0**: Castle 87,457 / Dungeon 83,070, all checks 0 (footprint, seam, step, watertight, closure). Hash Castle 8afa73b4..., Dungeon 49e85884... Equivalence 07:39-07:42: still 17 unlisted, but 5 flare ramps now HIT the flare wall, 1.4-6.6 m early along the ray. At the flare the frozen barrier is about 1 degree off the ray (the offset climbs about 48 m/m), so the along-ray error is about 48x the perpendicular gap, which is about 3-14 cm. The along-ray measure is ill-conditioned there; not fixed in this round.
+- [x] Allow-list: the 4 proved steps added (main +1 at 25.00, 26.25, 26.75, 106.00) with the measured jump, offset and reason.
+- [x] FINAL (07:43-07:51, current code):
+  - `--check` CHECK PASS at 07:43 (`build_native_check.txt`).
+  - Equivalence 07:43-07:45 exit 1: allow-list 5 entries, 5 reproduced, 0 stale. Held rows: height 1 (listed), surface 0, wall 0. **13 unlisted**: 9 at the main +1 opening flares (ramps 25.25, 25.50, 25.75, 26.50, 106.25, 107.00, 107.25; smooth 26.00, 106.50, 106.75, minus the listed steps; see below), main 199.50, 1090.75, 167.75.
+  - Bake 07:46-07:49 **exit 0**; MESH HASH identical to the 07:33 run (Castle 8afa73b4..., Dungeon 49e85884...), Castle 87,457 / Dungeon 83,070.
+  - gdUnit 07:49-07:51: 22/22 cases PASSED. The suite reports FAILED only on the before() stale-DLL guard: `--check` passed at 07:49, then other stories' native edits (kart_body, race_sim, register_types) made the DLL stale before the run (CHECK FAIL (3) at 07:52). Re-run after their rebuild.
+
+### Round 12 remaining items (13 unlisted)
+1. Opening flares on main +1 (s 25.25-26.50 and 106.25-107.25; 9 samples + 26.00 / 106.50 / 106.75): the frozen wall offset ramps about 48 m per metre, so the along-ray error is ill-conditioned. Hits are 1.4-6.6 m early along the ray, about 3-14 cm perpendicular to the wall. Misses at 25.75, 26.00, 106.50, 106.75. Next: measure flare samples perpendicular to the frozen barrier, or refine the flare walls; then decide.
+2. Main 199.50 side -1: mesh wall 0.215 m before the moat entry (zone 2 boundary); main 1090.75 side -1: frozen fence at 10.38 m on the deck edge, mesh miss; main 167.75 side -1: a mesh wall at 13.54 m inside the drawbridge corridor (the frozen kart reaches the moat at 42.75). Not traced further.

@@ -2276,9 +2276,11 @@ static func _wall_piece(bp: BakePath, paths: Array[BakePath], sep: float, ground
 	var b1: Vector3 = Vector3(p1.x, bot1, p1.y)
 	var t0: Vector3 = Vector3(p0.x, h0 + WALL_HEIGHT, p0.y)
 	var t1: Vector3 = Vector3(p1.x, h1 + WALL_HEIGHT, p1.y)
-	if _excess_at(bp, mid, seg, true) < -JUNCTION_EPS:
+	if _excess_at(bp, mid, seg, true) < -JUNCTION_EPS and not _near_opening(bp, seg, side):
 		# The chord between two barrier points cuts back into the road (a corner tighter than
-		# the wall offset): keep only its two ends up to where they enter the corridor.
+		# the wall offset): keep only its two ends up to where they enter the corridor. Not at an opening's
+		# flared end (round 12), where the frozen barrier itself runs almost radially (the wall offset climbs
+		# tens of metres per metre), so the whole chord is the frozen boundary.
 		acc.walls_clipped += 1
 		var u0: float = _clip_fraction(bp, p0, p1, seg)
 		var u1: float = _clip_fraction(bp, p1, p0, seg)
@@ -2292,6 +2294,16 @@ static func _wall_piece(bp: BakePath, paths: Array[BakePath], sep: float, ground
 	acc.wall_chords.append(Vector3(p1.x, h1, p1.y))
 	acc.wall_chord_out.append(-n2)
 	return true
+
+
+## True when segment [param seg] or a neighbour has the opening bit of [param side] (an opening or its
+## flared transition).
+static func _near_opening(bp: BakePath, seg: int, side: int) -> bool:
+	if bp.opening.is_empty():
+		return false
+	var bit: int = 1 if side > 0 else 2
+	var n: int = bp.opening.size()
+	return (bp.opening[seg] & bit) != 0 or (bp.opening[(seg + 1) % n] & bit) != 0 or (bp.opening[(seg - 1 + n) % n] & bit) != 0
 
 
 ## The wall point (frozen barrier, _barrier) of cross-section (seg, f) on [param side]; at a sample

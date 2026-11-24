@@ -70,6 +70,8 @@ const WALL_SWEEP_EXTRA: float = 1.0
 const JUNCTION_EPS: float = 0.05
 ## How far (m) past wall_at the frozen stop (_frozen_stop) is searched for.
 const CLOSURE_REACH: float = 40.0
+## Piece length (m) of the frozen-stop rows' piecewise sweep (_piecewise_sweep).
+const SWEEP_PIECE: float = 1.0
 ## TOLERANCES (story 008 sets them; rationale in the report):
 ## height |mesh - spline| (m), wall offset |mesh - spline| (m), and the surface-boundary band (m)
 ## inside which a surface id may differ.
@@ -98,6 +100,9 @@ const GATE_SCAN_TICKS: int = 3600
 ## offset). Otherwise the frozen value is smooth there and the failure is a bake error.
 const CASE_PROBE: float = 0.01
 const STEP_BISECT: int = 20
+## Width (m) of the window around the located step line across which a step must change the frozen value
+## by more than the row tolerance (a steep ramp does not); tool constant, not tuning.
+const STEP_WIDTH: float = 0.0002
 ## A mesh triangle is the leaf under a hit when the hit lies within this (m) of it; tool constant.
 const LEAF_MATCH: float = 0.001
 ## Worst samples listed per row, and unlisted gated failures listed in the gate section.
@@ -563,7 +568,15 @@ func _wall_samples(rows: Dictionary) -> int:
 				var err: float = INF
 				var hit_off: float = INF
 				var hitp: Vector3 = Vector3.INF
-				if _query.sweep_walls(_cursor, from, to, WALL_PROBE_RADIUS, _t_eval, _whit) and not _whit.started_inside:
+				if row != ROW_W:
+					# Frozen-stop rows: the probe follows the queried road's height (round 12).
+					hit_off = _piecewise_sweep(c, dir, seg, float(wt["yc"]), far)
+					if is_finite(hit_off):
+						hitp = _whit.point
+						if is_finite(truth):
+							err = hit_off - truth
+						where += ", mesh stop %.3f (piecewise sweep, attr %d mover %d)" % [hit_off, _whit.wall_attr, _whit.collider_id]
+				elif _query.sweep_walls(_cursor, from, to, WALL_PROBE_RADIUS, _t_eval, _whit) and not _whit.started_inside:
 					hit_off = (Vector2(_whit.point.x, _whit.point.z) - c).dot(dir)
 					hitp = _whit.point
 					if is_finite(truth):
@@ -651,12 +664,10 @@ func _frozen_stop(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> 
 		var q: TrackModel.Query = _model.query(c + dir * s, hint, yc)
 		if absf(q.lateral) <= q.wall_offset and q.in_opening and not q.on_deck and _model.surface_zone_at(c + dir * s, q.support) < 0:
 			# zone_escape off every zone: over a hazard the hazard takes the kart (no wall expected before
-			# it: returned negative); else, when a ground zone exists at the level, the kart is put back
-			# on its nearest edge (stopped about here); with no zone at the level nothing happens.
+			# it: returned negative). Elsewhere it only moves the kart onto the nearest zone edge (round 12
+			# trace: 0.2-0.75 m), where the fences hold it: not a stop here.
 			if _model.in_hazard_area(c + dir * s):
 				return -s
-			if _ground_zone_at_level(q.support):
-				return s
 		if absf(q.lateral) > q.wall_offset:
 			var lo: float = prev
 			var hi: float = s
@@ -675,12 +686,28 @@ func _frozen_stop(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> 
 	return INF
 
 
-## True when a ground (not on-road) zone lies at the level of [param y] (zone_escape's put-back case).
-func _ground_zone_at_level(y: float) -> bool:
-	for z in _model.zone_polygons.size():
-		if not _model.zone_types[z].on_road and _model._zone_level(z, y):
-			return true
-	return false
+## Sweeps the mesh walls out along the ray from [param c] (unit [param dir]) up to [param far] m in
+## SWEEP_PIECE m pieces, each at the surface height of the road TrackModel.query gives at the piece start
+## (hinted from [param seg] as the kart is) plus WALL_PROBE_LIFT: the frozen clamp is 2.5D, so the probe
+## follows the road the kart is on (a mesh wall stands at its own road's height). Returns the first hit's
+## offset along the ray (INF when none) and leaves the hit in _whit; a piece that starts inside a wall
+## counts as a hit at its start.
+func _piecewise_sweep(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> float:
+	var hint: int = seg
+	var s0: float = 0.0
+	while s0 < far:
+		var s1: float = minf(s0 + SWEEP_PIECE, far)
+		var q: TrackModel.Query = _model.query(c + dir * s0, hint, yc)
+		hint = q.segment
+		var h: float = q.height + WALL_PROBE_LIFT
+		var a: Vector2 = c + dir * s0
+		var b: Vector2 = c + dir * s1
+		if _query.sweep_walls(_cursor, Vector3(a.x, h, a.y), Vector3(b.x, h, b.y), WALL_PROBE_RADIUS, _t_eval, _whit):
+			if _whit.started_inside:
+				return s0
+			return (Vector2(_whit.point.x, _whit.point.z) - c).dot(dir)
+		s0 = s1
+	return INF
 
 
 ## Distance (m) along the ray from [param c] (unit [param dir], up to [param far]) to the first frozen
@@ -720,7 +747,7 @@ func _case(r: Row, where: String) -> Dictionary:
 	var key: String = r.name + "|" + where
 	if _case_memo.has(key):
 		return _case_memo[key]
-	var out: Dictionary = {"jump": 0.0, "offset": -1.0, "leaf": -1.0, "step": false, "text": ""}
+	var out: Dictionary = {"jump": 0.0, "offset": -1.0, "local": 0.0, "leaf": -1.0, "step": false, "text": ""}
 	if not r.cases.has(where):
 		return out
 	var c: Array = r.cases[where]
@@ -743,6 +770,9 @@ func _case(r: Row, where: String) -> Dictionary:
 				else:
 					lo = mid
 			out["offset"] = CASE_PROBE * (lo + hi) * 0.5
+			var u: Vector2 = dbest / CASE_PROBE
+			var at: Vector2 = p + u * float(out["offset"])
+			out["local"] = absf(_model.query(at + u * STEP_WIDTH * 0.5, -1, c[2]).support - _model.query(at - u * STEP_WIDTH * 0.5, -1, c[2]).support)
 		var hit: Vector3 = c[3]
 		if hit.is_finite():
 			out["leaf"] = _ground_leaf(hit)
@@ -770,13 +800,19 @@ func _case(r: Row, where: String) -> Dictionary:
 				else:
 					lo = mid
 			out["offset"] = CASE_PROBE * (lo + hi) * 0.5
+			var sgn: float = signf(dbest)
+			var va: float = _wall_truth(road, along + sgn * (float(out["offset"]) + STEP_WIDTH * 0.5), side)["truth"]
+			var vb: float = _wall_truth(road, along + sgn * (float(out["offset"]) - STEP_WIDTH * 0.5), side)["truth"]
+			out["local"] = absf(va - vb) if is_finite(va) and is_finite(vb) else (0.0 if is_finite(va) == is_finite(vb) else INF)
 		var hit: Vector3 = c[4]
 		if hit.is_finite():
 			out["leaf"] = _wall_leaf(hit)
-	out["step"] = float(out["jump"]) > r.tol
-	out["text"] = " -> frozen jump within %.2f m: %.4f, step-line offset %s, leaf %s -> %s" % [CASE_PROBE, out["jump"],
-			("%.4f m" % out["offset"]) if out["offset"] >= 0.0 else "none", ("%.3f m" % out["leaf"]) if out["leaf"] >= 0.0 else "unknown",
-			"step-position residue" if out["step"] else "bake error (frozen smooth here)"]
+	# A step, not a steep ramp: the frozen value changes by more than the tolerance across STEP_WIDTH m
+	# around the located line too (round 12; a linear ramp shows its offset at exactly CASE_PROBE / 2).
+	out["step"] = float(out["jump"]) > r.tol and float(out["local"]) > r.tol
+	out["text"] = " -> frozen jump within %.2f m: %.4f, step-line offset %s, change across %.4f m there %.4f, leaf %s -> %s" % [CASE_PROBE, out["jump"],
+			("%.4f m" % out["offset"]) if out["offset"] >= 0.0 else "none", STEP_WIDTH, out["local"], ("%.3f m" % out["leaf"]) if out["leaf"] >= 0.0 else "unknown",
+			"step-position residue" if out["step"] else ("steep ramp, not a step (bake error)" if float(out["jump"]) > r.tol else "bake error (frozen smooth here)")]
 	_case_memo[key] = out
 	return out
 
@@ -894,7 +930,8 @@ func _report(rows: Dictionary, by_source: Dictionary, n_deck: int, n_zone: int, 
 	lines.append("")
 	lines.append("- **%s**: the own frozen barrier along the ray (where the frozen lateral clamp stops the kart)." % ROW_W)
 	lines.append("- **Frozen stop** (the truth of the next three rows, round 11): kart_sim._constrain_to_track clamps the kart at |lateral| > wall_offset - radius on whichever road TrackModel.query gives it (in an opening the extractor's wall_offset is the widened one), and, in an opening off the deck, zone_escape holds it at the zone fence edges. The tool marches that query out along the ray (radius 0, the kart's segment hint carried along) to the first clamp, or to the first fence crossing in an opening off the deck. Traced by hand in round 11 (diag11.gd) at main 167.75 / 168.0 side -1, main 175.0 side -1 and main 25.0 side +1: the query hands the kart to the drawbridge or holds it at the opening's widened offset, as the march does.")
-	lines.append("- Frozen stop in an opening off the deck and off every zone (zone_escape): over a hazard (the moat) the hazard takes the kart, so no wall is expected before the hazard entry (a mesh miss, or a hit at or past it, agrees); elsewhere, with a ground zone at the level, the kart is put back there (a stop). Traced in round 11 (diag11b.gd) at drawbridge 22.0 / 50.0 side +1 and main 230.0 side -1: the drawbridge leaves main through the side -1 opening over the moat.")
+	lines.append("- Frozen stop in an opening off the deck and off every zone (zone_escape): over a hazard (the moat) the hazard takes the kart, so no wall is expected before the hazard entry (a mesh miss, or a hit at or past it, agrees); elsewhere zone_escape only moves the kart onto the nearest zone edge (0.2-0.75 m in the round 12 trace), where the fences hold it, so that is not a stop. Traced in rounds 11-12 (diag11b.gd, diag12.gd) at drawbridge 22.0 / 50.0 side +1, main 230.0 / 199.5 / 1090.5 / 1121.0 side -1 and main 25.0 / 106.5 side +1.")
+	lines.append("- Frozen-stop rows are swept piecewise (%.1f m pieces, each at the queried road's surface height + %.1f m): the frozen clamp is 2.5D, and a ray that crosses onto a road at another height (secret_passage at y 8 onto main, whose far wall is lower) must follow that road's height to meet its wall." % [SWEEP_PIECE, WALL_PROBE_LIFT])
 	lines.append("- **%s** (gated): the segment or a neighbour has the side's opening bit. The bake keeps the road wall at the opening's widened offset (the frozen clamp) and bakes the zone fences." % ROW_OPEN)
 	lines.append("- **%s** (gated): the own barrier lies more than %.2f m inside another road's corridor at the level, so the frozen query can hand the kart to that road; the bake drops the own wall there." % [ROW_JUNCTION, JUNCTION_EPS])
 	lines.append("- **%s** (gated): the own frozen excess never turns positive within wall_at + %.1f m along the ray (the ray runs along the road)." % [ROW_NO_BARRIER, WALL_SWEEP_EXTRA])

@@ -1,29 +1,29 @@
-bake start 07:13:50
+bake start 07:45:43
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
-BAKED castle_circuit: {"centroid_splits":153,"clipped_triangles":1988,"collision_triangles":86939,"deck_edge_fan_triangles":1170,"deck_edge_fans":299,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93412,"unexpected":0},"deck_leaf_triangles":57371,"deck_open_edges":{"frozen_step":5238,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15948,"fence_pieces_dropped":8,"fold_points":2255,"ground_by_part":{"decks":59351,"floor":2,"ramps":402,"zones":342},"ground_triangles":60097,"movers":5,"owner_samples_given_to_other_road":39012,"ownership_cut_cells":2385,"ownership_cut_points":2429,"seam_probes":7155,"smooth_splits_past_refine_depth":1149,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":994,"wall_attr_ids":[0,1],"wall_chords_clipped":569,"wall_pieces_at_opening_offset":993,"wall_pieces_refined":2079,"wall_shapes":2,"wall_triangles":[26156,686],"wall_triangles_total":26842,"walls_clipped_junction":47,"walls_dropped_junction":2694}
-MESH HASH castle_circuit: dc5238d50120174c5e495d5be07cfde4d4defda5eacf11d5255eefbde06afd5c
+BAKED castle_circuit: {"centroid_splits":153,"clipped_triangles":1988,"collision_triangles":87457,"deck_edge_fan_triangles":1170,"deck_edge_fans":299,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93412,"unexpected":0},"deck_leaf_triangles":57371,"deck_open_edges":{"frozen_step":5238,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15948,"fence_pieces_dropped":8,"fold_points":2255,"ground_by_part":{"decks":59351,"floor":2,"ramps":402,"zones":342},"ground_triangles":60097,"movers":5,"owner_samples_given_to_other_road":39012,"ownership_cut_cells":2385,"ownership_cut_points":2429,"seam_probes":7155,"smooth_splits_past_refine_depth":1149,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":994,"wall_attr_ids":[0,1],"wall_chords_clipped":34,"wall_pieces_at_opening_offset":993,"wall_pieces_refined":2079,"wall_shapes":2,"wall_triangles":[26674,686],"wall_triangles_total":27360,"walls_clipped_junction":47,"walls_dropped_junction":2694}
+MESH HASH castle_circuit: 8afa73b4aa4143c9d522936ae061845a615382b019193e7294f98c42f33e524e
   note: 7 deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)
-PASS I12 budget: 86939 collision triangles (ground 60097 + walls 26842; WARN > 120000, FAIL > 160000) on castle_circuit
+PASS I12 budget: 87457 collision triangles (ground 60097 + walls 27360; WARN > 120000, FAIL > 160000) on castle_circuit
 PASS castle_circuit: deck watertight (base grid and all 93412 emitted deck edges)
 PASS castle_circuit normal: checked_query built the query and the load checks passed
 PASS castle_circuit: none of the 7155 seam probes falls through (2 hit a surface above the deck)
 PASS castle_circuit: none of the 2024 step-vertex casts falls through the deck
 PASS castle_circuit: footprint sweep, none of the 160055 casts falls through (0 needed the candidate recast)
-PASS castle_circuit: wall-chord closure, none of the 24040 probes passes a chord by more than 0.001 m (267 stopped in front, max past -0.00055 m)
-TIME castle_circuit: bake 94.8 s, footprint sweep 5.7 s, wall closure 0.2 s
+PASS castle_circuit: wall-chord closure, none of the 25175 probes passes a chord by more than 0.001 m (361 stopped in front, max past -0.00055 m)
+TIME castle_circuit: bake 93.4 s, footprint sweep 5.6 s, wall closure 0.3 s
 PASS castle_circuit mirrored: checked_query built the query and the load checks passed
-BAKED dungeon_depths: {"centroid_splits":106,"clipped_triangles":1436,"collision_triangles":82764,"deck_edge_fan_triangles":654,"deck_edge_fans":177,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":96479,"unexpected":0},"deck_leaf_triangles":58414,"deck_open_edges":{"frozen_step":4928,"outer":3616,"path_end_or_gate":30,"unexpected":0},"edge_splits":12190,"fence_pieces_dropped":11,"fold_points":4036,"ground_by_part":{"decks":59349,"floor":2,"ramps":150,"zones":45},"ground_triangles":59546,"movers":4,"owner_samples_given_to_other_road":67252,"ownership_cut_cells":4265,"ownership_cut_points":4313,"seam_probes":12795,"smooth_splits_past_refine_depth":395,"solid_movers":1,"three_owner_cells_uncut":0,"vertices_given_to_owner":2084,"wall_attr_ids":[0,1],"wall_chords_clipped":180,"wall_pieces_at_opening_offset":602,"wall_pieces_refined":607,"wall_shapes":2,"wall_triangles":[22590,628],"wall_triangles_total":23218,"walls_clipped_junction":32,"walls_dropped_junction":2995}
-MESH HASH dungeon_depths: 636cd4ee4b15cdac39c5b24e66550b92e3a324c7e78cc92de62d4560b008f547
+BAKED dungeon_depths: {"centroid_splits":106,"clipped_triangles":1436,"collision_triangles":83070,"deck_edge_fan_triangles":654,"deck_edge_fans":177,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":96479,"unexpected":0},"deck_leaf_triangles":58414,"deck_open_edges":{"frozen_step":4928,"outer":3616,"path_end_or_gate":30,"unexpected":0},"edge_splits":12190,"fence_pieces_dropped":11,"fold_points":4036,"ground_by_part":{"decks":59349,"floor":2,"ramps":150,"zones":45},"ground_triangles":59546,"movers":4,"owner_samples_given_to_other_road":67252,"ownership_cut_cells":4265,"ownership_cut_points":4313,"seam_probes":12795,"smooth_splits_past_refine_depth":395,"solid_movers":1,"three_owner_cells_uncut":0,"vertices_given_to_owner":2084,"wall_attr_ids":[0,1],"wall_chords_clipped":10,"wall_pieces_at_opening_offset":602,"wall_pieces_refined":607,"wall_shapes":2,"wall_triangles":[22896,628],"wall_triangles_total":23524,"walls_clipped_junction":32,"walls_dropped_junction":2995}
+MESH HASH dungeon_depths: 49e8588422baa8e8d99335ed30c752d4e17e7de44c8a5b59207b15f6a038931e
   note: 29 deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)
   note: path mine_rail floor_drag_mult 1.25 is a road property with no core surface; baked as its surfaces (story 026 parity gap)
-PASS I12 budget: 82764 collision triangles (ground 59546 + walls 23218; WARN > 120000, FAIL > 160000) on dungeon_depths
+PASS I12 budget: 83070 collision triangles (ground 59546 + walls 23524; WARN > 120000, FAIL > 160000) on dungeon_depths
 PASS dungeon_depths: deck watertight (base grid and all 96479 emitted deck edges)
 PASS dungeon_depths normal: checked_query built the query and the load checks passed
 PASS dungeon_depths: none of the 12795 seam probes falls through (0 hit a surface above the deck)
 PASS dungeon_depths: none of the 1989 step-vertex casts falls through the deck
 PASS dungeon_depths: footprint sweep, none of the 167165 casts falls through (0 needed the candidate recast)
-PASS dungeon_depths: wall-chord closure, none of the 22206 probes passes a chord by more than 0.001 m (49 stopped in front, max past -0.00054 m)
-TIME dungeon_depths: bake 102.1 s, footprint sweep 6.1 s, wall closure 0.2 s
+PASS dungeon_depths: wall-chord closure, none of the 22556 probes passes a chord by more than 0.001 m (78 stopped in front, max past -0.00054 m)
+TIME dungeon_depths: bake 98.7 s, footprint sweep 5.8 s, wall closure 0.2 s
 PASS dungeon_depths mirrored: checked_query built the query and the load checks passed
-bake exit 0 at 07:17:20
+bake exit 0 at 07:49:08
