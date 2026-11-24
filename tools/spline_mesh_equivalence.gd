@@ -24,7 +24,9 @@ extends SceneTree
 ## Band rows and the diagnostic rows are reported, not gated. Writes the report to REPORT_PATH.
 ##
 ## Run (after the extractor):
-##   godot --headless --path . -s res://tools/spline_mesh_equivalence.gd [-- --plant=no-walls] [--dump=FILE]
+##   godot --headless --path . -s res://tools/spline_mesh_equivalence.gd [-- --plant=no-walls|snap-wall] [--dump=FILE]
+## --plant=snap-wall adds a real wall across the ray of a hint-switch snap sample (the snap rule's planted
+## negative: that sample must fail).
 ## --dump=FILE writes every unlisted gated failure to FILE (one line each) for triage.
 ## Exit 0 when every gated failure is allow-listed and every allow-list entry reproduces, 1
 ## otherwise, 2 when an input (track, JSON, registries, allow-list) is missing or malformed.
@@ -76,6 +78,15 @@ const MIN_MARCH: float = 0.0005
 ## Local re-check of the frozen clamp around a mesh hit that the truth puts too early: span (m) each side
 ## and step (m); tool constants.
 const RECHECK_SPAN: float = 1.0
+## Hint-switch snap (owner decision 2026-11-24, option c): a first clamp that exists only under the query's
+## new segment hint (the previous hint's query is not clamped there) and would move the kart more than
+## SNAP_JUMP m in one tick is a frozen teleport (the hinted query leaving an opening's segments throws the
+## kart about 30 m back), not a wall: no stop, no wall expected before it. Tool constant.
+const SNAP_JUMP: float = 5.0
+## Planted negative of the snap rule (--plant=snap-wall): main sample (along m, side +1) and distance (m)
+## of the planted wall; a snap sample of round 13.
+const PLANT_SNAP_ALONG: float = 106.5
+const PLANT_SNAP_AT: float = 15.0
 const RECHECK_STEP: float = 0.01
 const FENCE_SIDE: float = 0.01
 ## Piece length (m) of the frozen-stop rows' piecewise sweep (_piecewise_sweep).
@@ -212,6 +223,10 @@ var _boundary_polys: Array[PackedVector2Array] = []
 var _boundary_rects: Array[Rect2] = []
 var _gate_spans: Array[Vector3] = []  # (path, from, to) of the drawbridge-style gate decks
 var _case_memo: Dictionary = {}
+## Kind of the last _frozen_stop result: "clamp", "fence", "hazard", "snap" or "none".
+var _stop_kind: String = "none"
+## Samples whose frozen stop is a hint-switch snap, per row name.
+var _snaps: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -255,14 +270,38 @@ func _run() -> int:
 		for f in _baked.data.wall_faces:
 			planted.append(PackedVector3Array([far, far + Vector3.RIGHT, far + Vector3.BACK]))
 		_baked.data.wall_faces = planted
+	elif plant == "snap-wall":
+		# Planted negative of the snap rule: a real wall across the ray of a snap sample, PLANT_SNAP_AT m out.
+		pass
 	elif not plant.is_empty():
-		print("unknown --plant=%s (only no-walls)" % plant)
+		print("unknown --plant=%s (no-walls or snap-wall)" % plant)
 		return 2
 	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(_baked.data, _surfaces, walls, Bake.PROBE_MAX_DROP)
 	if not checked.problem.is_empty():
 		print("FAIL checked_query: %s" % checked.problem)
 		return 1
 	_query = checked.query
+	if plant == "snap-wall":
+		_query.dispose()
+		var wt0: Dictionary = _wall_truth(_model.main, PLANT_SNAP_ALONG, 1)
+		var pc: Vector2 = (wt0["c"] as Vector2) + (wt0["dir"] as Vector2) * PLANT_SNAP_AT
+		var tv: Vector2 = Vector2(-(wt0["dir"] as Vector2).y, (wt0["dir"] as Vector2).x)
+		var y0: float = float(wt0["yc"])
+		var a0: Vector3 = Vector3(pc.x - tv.x, y0 - 1.0, pc.y - tv.y)
+		var a1: Vector3 = Vector3(pc.x + tv.x, y0 - 1.0, pc.y + tv.y)
+		var b0: Vector3 = Vector3(pc.x - tv.x, y0 + 3.0, pc.y - tv.y)
+		var b1: Vector3 = Vector3(pc.x + tv.x, y0 + 3.0, pc.y + tv.y)
+		var faces0: PackedVector3Array = _baked.data.wall_faces[0]
+		# Both windings: the planted quad blocks from either side.
+		faces0.append_array(PackedVector3Array([a0, b0, a1, a1, b0, b1, a0, a1, b0, a1, b1, b0]))
+		var planted_faces: Array[PackedVector3Array] = _baked.data.wall_faces.duplicate()
+		planted_faces[0] = faces0
+		_baked.data.wall_faces = planted_faces
+		checked = CollisionBootCheck.checked_query(_baked.data, _surfaces, walls, Bake.PROBE_MAX_DROP)
+		if not checked.problem.is_empty():
+			print("FAIL checked_query (planted): %s" % checked.problem)
+			return 1
+		_query = checked.query
 	_build_boundaries()
 	var rows: Dictionary = {}
 	for spec in [
@@ -299,6 +338,13 @@ func _run() -> int:
 		for name in [ROW_W, ROW_OPEN, ROW_JUNCTION, ROW_NO_BARRIER]:
 			var r: Row = rows[name]
 			print("  %s: %d samples, %d out of tolerance, %d misses" % [name, r.count(), r.fails, r.misses])
+		if plant == "snap-wall":
+			var hit_id: String = "wall|-1|%.2f|+1" % PLANT_SNAP_ALONG
+			var failed: bool = false
+			for u in gate["unlisted"]:
+				if str(u[1]) == hit_id:
+					failed = true
+			print("PLANTED snap-wall: a wall %.1f m out on the ray of snap sample %s -> that sample fails: %s" % [PLANT_SNAP_AT, hit_id, failed])
 		print("GATE: %d unlisted gated failures, %d stale allow-list entries -> exit %d" % [
 				(gate["unlisted"] as Array).size(), (gate["stale"] as Array).size(), int(gate["exit"])])
 		return int(gate["exit"])
@@ -544,9 +590,11 @@ func _wall_truth(road: TrackModel.Path, along: float, side: int) -> Dictionary:
 		row = ROW_NO_BARRIER
 	elif _junction(road, c + dir * w, yc, sep):
 		row = ROW_JUNCTION
+	var kind: String = "clamp"
 	if row != ROW_W:
 		truth = _frozen_stop(c, dir, seg, yc, w_sample + CLOSURE_REACH)
-	return {"row": row, "truth": truth, "w": w, "w_sample": w_sample, "c": c, "dir": dir, "seg": seg, "t": st.y, "yc": yc}
+		kind = _stop_kind
+	return {"kind": kind, "row": row, "truth": truth, "w": w, "w_sample": w_sample, "c": c, "dir": dir, "seg": seg, "t": st.y, "yc": yc}
 
 
 func _wall_samples(rows: Dictionary) -> int:
@@ -600,9 +648,14 @@ func _wall_samples(rows: Dictionary) -> int:
 				elif _whit.started_inside:
 					where += ", started inside (attr %d mover %d)" % [_whit.wall_attr, _whit.collider_id]
 				if is_finite(truth) and truth < 0.0:
-					# The frozen kart enters a hazard at -truth: the mesh agrees when no wall stops it before.
+					# A hazard (the frozen kart enters it at -truth) or a hint-switch snap (SNAP_JUMP): no stop and
+					# no wall before -truth; the mesh agrees when no wall stops it before.
 					err = 0.0 if not is_finite(hit_off) or hit_off >= -truth - WALL_TOL else hit_off + truth
-					where += ", frozen kart enters a hazard at %.3f (no wall expected before it)" % -truth
+					if str(wt["kind"]) == "snap":
+						_snaps[row] = int(_snaps.get(row, 0)) + 1
+						where += ", frozen hint-switch snap at %.3f (no stop, no wall expected before it)" % -truth
+					else:
+						where += ", frozen kart enters a hazard at %.3f (no wall expected before it)" % -truth
 				if not is_finite(truth):
 					# Nothing stops the frozen kart within the search: the mesh agrees when it has no wall there
 					# either (a miss, or a hit past the searched distance).
@@ -666,6 +719,7 @@ func _frozen_barrier(road: TrackModel.Path, c: Vector2, dir: Vector2, seg: int, 
 ## NEGATIVE: the hazard takes the kart, no wall is expected before it) or the put-back point (a ground zone
 ## exists at the level). INF when nothing stops the ray within [param far].
 func _frozen_stop(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> float:
+	_stop_kind = "none"
 	var fences: Array = _fence_crossings(c, dir, far)
 	var fi: int = 0
 	var hint: int = seg
@@ -684,6 +738,7 @@ func _frozen_stop(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> 
 			var before: Vector2 = c + dir * maxf(fc.x - FENCE_SIDE, 0.0)
 			var qb: TrackModel.Query = _model.query(before, hint, yc)
 			if qf.in_opening and not qf.on_deck and _model.surface_zone_at(before, qb.support) == int(fc.y):
+				_stop_kind = "fence"
 				return fc.x
 		var q: TrackModel.Query = _model.query(c + dir * s, hint, yc)
 		if absf(q.lateral) <= q.wall_offset and q.in_opening and not q.on_deck and _model.surface_zone_at(c + dir * s, q.support) < 0:
@@ -691,8 +746,14 @@ func _frozen_stop(c: Vector2, dir: Vector2, seg: int, yc: float, far: float) -> 
 			# it: returned negative). Elsewhere it only moves the kart onto the nearest zone edge (round 12
 			# trace: 0.2-0.75 m), where the fences hold it: not a stop here.
 			if _model.in_hazard_area(c + dir * s):
+				_stop_kind = "hazard"
 				return -s
 		if absf(q.lateral) > q.wall_offset:
+			var qp: TrackModel.Query = _model.query(c + dir * s, prev_hint, yc)
+			if absf(qp.lateral) <= qp.wall_offset and absf(q.lateral) - q.wall_offset > SNAP_JUMP:
+				_stop_kind = "snap"
+				return -s
+			_stop_kind = "clamp"
 			var lo: float = prev
 			var hi: float = s
 			for it in WALL_BISECT:
@@ -977,6 +1038,7 @@ func _report(rows: Dictionary, by_source: Dictionary, n_deck: int, n_zone: int, 
 	lines.append("- **%s**: the own frozen barrier along the ray (where the frozen lateral clamp stops the kart)." % ROW_W)
 	lines.append("- **Frozen stop** (the truth of the next three rows, round 11): kart_sim._constrain_to_track clamps the kart at |lateral| > wall_offset - radius on whichever road TrackModel.query gives it (in an opening the extractor's wall_offset is the widened one), and, in an opening off the deck, zone_escape holds it at the zone fence edges. The tool marches that query out along the ray (radius 0, the kart's segment hint carried along) to the first clamp, or to the first fence crossing in an opening off the deck. Traced by hand in round 11 (diag11.gd) at main 167.75 / 168.0 side -1, main 175.0 side -1 and main 25.0 side +1: the query hands the kart to the drawbridge or holds it at the opening's widened offset, as the march does.")
 	lines.append("- Frozen stop in an opening off the deck and off every zone (zone_escape): over a hazard (the moat) the hazard takes the kart, so no wall is expected before the hazard entry (a mesh miss, or a hit at or past it, agrees); elsewhere zone_escape only moves the kart onto the nearest zone edge (0.2-0.75 m in the round 12 trace), where the fences hold it, so that is not a stop. Traced in rounds 11-12 (diag11b.gd, diag12.gd) at drawbridge 22.0 / 50.0 side +1, main 230.0 / 199.5 / 1090.5 / 1121.0 side -1 and main 25.0 / 106.5 side +1.")
+	lines.append("- **Hint-switch snap** (owner decision 2026-11-24, option c): at an opening's flared end the frozen kart can run on until the hinted query leaves the opening's segments, where the clamp throws it about 30 m back in one tick. A first clamp that exists only under the new hint and would move the kart more than %.1f m is that teleport, not a wall: no stop and no wall is expected before it (a mesh miss, or a hit at or past it, agrees; a mesh wall before it fails: planted check `--plant=snap-wall`). Not allow-listed: a named rule. Snap samples per row: %s." % [SNAP_JUMP, JSON.stringify(_snaps)])
 	lines.append("- Frozen-stop rows are swept piecewise (%.1f m pieces, each at the queried road's surface height + %.1f m): the frozen clamp is 2.5D, and a ray that crosses onto a road at another height (secret_passage at y 8 onto main, whose far wall is lower) must follow that road's height to meet its wall." % [SWEEP_PIECE, WALL_PROBE_LIFT])
 	lines.append("- **%s** (gated): the segment or a neighbour has the side's opening bit. The bake keeps the road wall at the opening's widened offset (the frozen clamp) and bakes the zone fences." % ROW_OPEN)
 	lines.append("- **%s** (gated): the own barrier lies more than %.2f m inside another road's corridor at the level, so the frozen query can hand the kart to that road; the bake drops the own wall there." % [ROW_JUNCTION, JUNCTION_EPS])

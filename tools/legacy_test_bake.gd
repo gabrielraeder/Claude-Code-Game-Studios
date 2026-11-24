@@ -140,6 +140,15 @@ const WALL_REFINE_DEPTH: int = 4
 ## frozen edge is filled by a fan polygon that overlaps the cell by STEP_OVERLAP, so the deck reaches the
 ## frozen edge (the wall line on a walled edge) at tight turns. Interior cells are not touched.
 const DECK_EDGE_TOL: float = 0.005
+## Flare walls (round 15): a segment whose wall offset changes by more than FLARE_DW (m) across it, or
+## whose neighbour's does, is a flare (an opening's flared end). Its wall is built from segment-normal rays
+## every FLARE_STEP m along the road, each at the first point where the frozen excess turns positive
+## (marched FLARE_MARCH m, then bisected): the frozen clamp is |lateral| > wall_offset along the segment
+## normal, and at a flare that boundary is fragmented (the nearest segment's offset jumps by tens of
+## metres), which the mitred cross-sections and the adaptive march cannot follow.
+const FLARE_DW: float = 1.0
+const FLARE_STEP: float = 0.01
+const FLARE_MARCH: float = 0.01
 const DECK_EDGE_DEPTH: int = 4
 ## Seam check (seam_cast_report): probes at each two-owner leaf's chord middle and SEAM_CHECK_OFF (m)
 ## inside the leaf from each cut point; a probe falls through when the cast misses or lands more than
@@ -480,6 +489,7 @@ class Acc:
 	var owner_gate_skips: int = 0
 	var owner_samples: int = 0
 	var wall_refined: int = 0
+	var flare_points: int = 0
 	var edge_fans: int = 0
 	var edge_fan_triangles: int = 0
 	var edge_fans_failed: int = 0
@@ -749,7 +759,7 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 		"wall_shapes": wall_ids.size(), "wall_attr_ids": Array(wall_ids),
 		"wall_triangles": wall_faces.map(func(f: PackedVector3Array) -> int: return int(f.size() / 3.0)),
 "wall_chords_clipped": acc.walls_clipped, "walls_clipped_junction": acc.walls_clipped_junction, "walls_dropped_junction": acc.walls_dropped_junction,
-		"fence_pieces_dropped": acc.fences_dropped, "fence_pieces_clipped_at_deck": acc.fences_clipped, "wall_pieces_refined": acc.wall_refined, "deck_edge_fans": acc.edge_fans, "deck_edge_fan_triangles": acc.edge_fan_triangles, "deck_edge_fans_failed": acc.edge_fans_failed,
+		"fence_pieces_dropped": acc.fences_dropped, "fence_pieces_clipped_at_deck": acc.fences_clipped, "wall_pieces_refined": acc.wall_refined, "flare_wall_points": acc.flare_points, "deck_edge_fans": acc.edge_fans, "deck_edge_fan_triangles": acc.edge_fan_triangles, "deck_edge_fans_failed": acc.edge_fans_failed,
 		"wall_pieces_at_opening_offset": acc.walls_in_opening,
 		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "smooth_splits_past_refine_depth": acc.smooth_splits, "centroid_splits": acc.centroid_splits,
 		"ownership_cut_cells": acc.cut_cells, "ownership_cut_points": acc.cut_points, "fold_points": acc.fold_points, "three_owner_cells_uncut": acc.three_owner_cells,
@@ -2157,9 +2167,30 @@ static func _bake_walls(bp: BakePath, paths: Array[BakePath], sep: float, ground
 	var faces: PackedVector3Array = _wall_faces(acc, attr_id)
 	var shared: Dictionary = {}  # "vi:side" -> barrier point, shared by the two segments of a sample
 	var last_end: Dictionary = {}  # side -> end point of the last unclipped chord on that side
+	var prev_pt: Dictionary = {}  # side -> [end point, was a flare segment] of the previous segment
 	for seg in bp.seg_count():
 		var k_n: int = maxi(1, ceili((bp.cumulative[seg + 1] - bp.cumulative[seg]) / WALL_STEP))
 		for side in [1, -1]:
+			var flare: bool = _is_flare(bp, seg, side)
+			var start: Vector2 = _flare_point(bp, seg, 0.0, side) if flare else _wall_point(bp, seg, 0.0, side, shared, seg)
+			if prev_pt.has(side) and (flare or bool(prev_pt[side][1])) and (prev_pt[side][0] as Vector2).distance_to(start) > CLIP_SNAP:
+				# Joint chord between a flare segment's polyline and its neighbour's first point.
+				if _wall_piece(bp, paths, sep, ground_y, seg, side, 0.0, 0.0, prev_pt[side][0], start, faces, acc):
+					acc.wall_chord_joint.append(0)
+			if flare:
+				var n_f: int = maxi(1, ceili((bp.cumulative[seg + 1] - bp.cumulative[seg]) / FLARE_STEP))
+				var q0: Vector2 = start
+				for k in n_f:
+					var f1f: float = 1.0 if k + 1 == n_f else float(k + 1) / float(n_f)
+					var q1: Vector2 = _flare_point(bp, seg, f1f, side)
+					acc.flare_points += 1
+					if _wall_piece(bp, paths, sep, ground_y, seg, side, float(k) / float(n_f), f1f, q0, q1, faces, acc):
+						acc.wall_chord_joint.append(1 if k > 0 else 0)
+					q0 = q1
+				prev_pt[side] = [q0, true]
+				last_end.erase(side)
+				continue
+			prev_pt[side] = [_wall_point(bp, seg, 1.0, side, shared, bp.nxt(seg)), false]
 			if not bp.opening.is_empty() and (bp.opening[seg] & (1 if side > 0 else 2)) != 0:
 				# Round 11: the frozen kart is still clamped at the opening's widened wall offset (the JSON
 				# wall_pos / wall_neg carry it; kart_sim clamps before zone_escape), so the wall stands there.
@@ -2295,6 +2326,57 @@ static func _wall_piece(bp: BakePath, paths: Array[BakePath], sep: float, ground
 	acc.wall_chords.append(Vector3(p1.x, h1, p1.y))
 	acc.wall_chord_out.append(-n2)
 	return true
+
+
+## True when the wall offset on [param side] changes by more than FLARE_DW across segment [param seg] or
+## a neighbour (an opening's flared end; round 15).
+static func _is_flare(bp: BakePath, seg: int, side: int) -> bool:
+	var n: int = bp.seg_count()
+	for d in [-1, 0, 1]:
+		var s: int = seg + d
+		if bp.closed:
+			s = posmod(s, n)
+		elif s < 0 or s >= n:
+			continue
+		if absf(bp.wall(s, 1.0, side) - bp.wall(s, 0.0, side)) > FLARE_DW:
+			return true
+	return false
+
+
+## The flare wall point of cross-section (seg, f) on [param side]: out along the SEGMENT normal from the
+## centre line, the first point where the frozen excess (_excess_at, wall) turns positive, marched
+## FLARE_MARCH from the smallest wall offset in the query window, bisected ROOT_BISECT times; the
+## nominal offset when none is found.
+static func _flare_point(bp: BakePath, seg: int, f: float, side: int) -> Vector2:
+	var c: Vector2 = bp.center(seg, f)
+	var ab: Vector2 = bp.points[bp.nxt(seg)] - bp.points[seg]
+	var u: Vector2 = Vector2(-ab.y, ab.x).normalized() * float(side)
+	var w_min: float = INF
+	var w_max: float = 0.0
+	for o in range(-bp.window, bp.window + 1):
+		var i: int = seg + o
+		if bp.closed:
+			i = posmod(i, bp.seg_count())
+		elif i < 0 or i >= bp.seg_count():
+			continue
+		w_min = minf(w_min, bp.wall(i, 0.0, side))
+		w_max = maxf(w_max, bp.wall(i, 0.0, side))
+	var prev: float = maxf(w_min - FLARE_MARCH * 2.0, 0.0)
+	var s: float = prev + FLARE_MARCH
+	while s <= w_max + ROOT_SPAN:
+		if _excess_at(bp, c + u * s, seg, true) > 0.0:
+			var lo: float = prev
+			var hi: float = s
+			for it in ROOT_BISECT:
+				var mid: float = (lo + hi) * 0.5
+				if _excess_at(bp, c + u * mid, seg, true) > 0.0:
+					hi = mid
+				else:
+					lo = mid
+			return c + u * ((lo + hi) * 0.5)
+		prev = s
+		s += FLARE_MARCH
+	return c + u * bp.wall(seg, f, side)
 
 
 ## True when segment [param seg] or a neighbour has the opening bit of [param side] (an opening or its
