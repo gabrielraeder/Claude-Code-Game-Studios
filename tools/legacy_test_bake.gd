@@ -149,6 +149,9 @@ const DECK_EDGE_TOL: float = 0.005
 const FLARE_DW: float = 1.0
 const FLARE_STEP: float = 0.01
 const FLARE_MARCH: float = 0.01
+## A first clamp that needs the new hint and is more than this (m) past the wall is a frozen hint-switch
+## snap (the same rule as the equivalence's SNAP_JUMP): no wall point on that ray.
+const FLARE_SNAP_JUMP: float = 5.0
 const DECK_EDGE_DEPTH: int = 4
 ## Seam check (seam_cast_report): probes at each two-owner leaf's chord middle and SEAM_CHECK_OFF (m)
 ## inside the leaf from each cut point; a probe falls through when the cast misses or lands more than
@@ -2173,7 +2176,8 @@ static func _bake_walls(bp: BakePath, paths: Array[BakePath], sep: float, ground
 		for side in [1, -1]:
 			var flare: bool = _is_flare(bp, seg, side)
 			var start: Vector2 = _flare_point(bp, seg, 0.0, side) if flare else _wall_point(bp, seg, 0.0, side, shared, seg)
-			if prev_pt.has(side) and (flare or bool(prev_pt[side][1])) and (prev_pt[side][0] as Vector2).distance_to(start) > CLIP_SNAP:
+			if prev_pt.has(side) and (flare or bool(prev_pt[side][1])) and (prev_pt[side][0] as Vector2).is_finite() and start.is_finite() \
+					and (prev_pt[side][0] as Vector2).distance_to(start) > CLIP_SNAP:
 				# Joint chord between a flare segment's polyline and its neighbour's first point.
 				if _wall_piece(bp, paths, sep, ground_y, seg, side, 0.0, 0.0, prev_pt[side][0], start, faces, acc):
 					acc.wall_chord_joint.append(0)
@@ -2184,7 +2188,8 @@ static func _bake_walls(bp: BakePath, paths: Array[BakePath], sep: float, ground
 					var f1f: float = 1.0 if k + 1 == n_f else float(k + 1) / float(n_f)
 					var q1: Vector2 = _flare_point(bp, seg, f1f, side)
 					acc.flare_points += 1
-					if _wall_piece(bp, paths, sep, ground_y, seg, side, float(k) / float(n_f), f1f, q0, q1, faces, acc):
+					# No chord to or from a snap ray (a non-finite point).
+					if q0.is_finite() and q1.is_finite() and _wall_piece(bp, paths, sep, ground_y, seg, side, float(k) / float(n_f), f1f, q0, q1, faces, acc):
 						acc.wall_chord_joint.append(1 if k > 0 else 0)
 					q0 = q1
 				prev_pt[side] = [q0, true]
@@ -2328,9 +2333,12 @@ static func _wall_piece(bp: BakePath, paths: Array[BakePath], sep: float, ground
 	return true
 
 
-## True when the wall offset on [param side] changes by more than FLARE_DW across segment [param seg] or
-## a neighbour (an opening's flared end; round 15).
+## True when segment [param seg] is at an opening (_near_opening) and the wall offset on [param side]
+## changes by more than FLARE_DW across it or a neighbour (an opening's flared end; rounds 15-16).
 static func _is_flare(bp: BakePath, seg: int, side: int) -> bool:
+	if not _near_opening(bp, seg, side):
+		# Round 16: only an opening's flared end (not an open-edge reach transition).
+		return false
 	var n: int = bp.seg_count()
 	for d in [-1, 0, 1]:
 		var s: int = seg + d
@@ -2363,20 +2371,40 @@ static func _flare_point(bp: BakePath, seg: int, f: float, side: int) -> Vector2
 		w_max = maxf(w_max, bp.wall(i, 0.0, side))
 	var prev: float = maxf(w_min - FLARE_MARCH * 2.0, 0.0)
 	var s: float = prev + FLARE_MARCH
+	# Round 16: the segment hint is carried from step to step as the frozen kart's is (kart_sim keeps
+	# q.segment), so the query window follows the kart; a fixed window picked a stale segment at main 25.25.
+	var hint: int = seg
+	var prev_hint: int = seg
 	while s <= w_max + ROOT_SPAN:
-		if _excess_at(bp, c + u * s, seg, true) > 0.0:
+		var ex: float = _excess_hinted(bp, c + u * s, hint)
+		if ex > 0.0:
+			if _excess_hinted(bp, c + u * s, prev_hint) <= 0.0 and ex > FLARE_SNAP_JUMP:
+				# A hint-switch snap (the frozen clamp throws the kart back tens of metres in one tick):
+				# no stop and no wall on this ray (owner decision 2026-11-24, option c).
+				return Vector2.INF
 			var lo: float = prev
 			var hi: float = s
 			for it in ROOT_BISECT:
 				var mid: float = (lo + hi) * 0.5
-				if _excess_at(bp, c + u * mid, seg, true) > 0.0:
+				if _excess_hinted(bp, c + u * mid, prev_hint) > 0.0:
 					hi = mid
 				else:
 					lo = mid
 			return c + u * ((lo + hi) * 0.5)
 		prev = s
+		prev_hint = hint
+		hint = int(bp.nearest(c + u * s, hint, bp.window)[0])
 		s += FLARE_MARCH
 	return c + u * bp.wall(seg, f, side)
+
+
+## Frozen excess of [param p] over the wall offset, nearest centre-line point in the query window around
+## [param hint] (TrackModel.Path.nearest with the kart's segment hint).
+static func _excess_hinted(bp: BakePath, p: Vector2, hint: int) -> float:
+	var h: PackedFloat32Array = bp.nearest(p, hint, bp.window)
+	if h[0] < 0.0:
+		return INF
+	return h[2] - bp.wall(int(h[0]), h[1], int(h[3]))
 
 
 ## True when segment [param seg] or a neighbour has the opening bit of [param side] (an opening or its

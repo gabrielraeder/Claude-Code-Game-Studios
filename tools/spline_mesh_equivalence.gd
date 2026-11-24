@@ -887,10 +887,12 @@ func _case(r: Row, where: String) -> Dictionary:
 		var road: TrackModel.Path = _model.path_of(c[1])
 		var along: float = c[2]
 		var side: int = c[3]
-		var base: float = _wall_truth(road, along, side)["truth"]
+		# Stop distances by magnitude (round 16): a hazard or snap is returned negative as a "no wall
+		# before it" sentinel, and its sign must not count as a jump.
+		var base: float = absf(float(_wall_truth(road, along, side)["truth"]))
 		var dbest: float = 0.0
 		for da in [-CASE_PROBE, CASE_PROBE]:
-			var v: float = _wall_truth(road, along + da, side)["truth"]
+			var v: float = absf(float(_wall_truth(road, along + da, side)["truth"]))
 			var j: float = absf(v - base) if is_finite(v) and is_finite(base) else (0.0 if is_finite(v) == is_finite(base) else INF)
 			if j > out["jump"]:
 				out["jump"] = j
@@ -900,7 +902,7 @@ func _case(r: Row, where: String) -> Dictionary:
 			var hi: float = 1.0
 			for it in STEP_BISECT:
 				var mid: float = (lo + hi) * 0.5
-				var v: float = _wall_truth(road, along + dbest * mid, side)["truth"]
+				var v: float = absf(float(_wall_truth(road, along + dbest * mid, side)["truth"]))
 				var moved: bool = is_finite(v) != is_finite(base) or (is_finite(v) and absf(v - base) > float(out["jump"]) * 0.5)
 				if moved:
 					hi = mid
@@ -908,8 +910,8 @@ func _case(r: Row, where: String) -> Dictionary:
 					lo = mid
 			out["offset"] = CASE_PROBE * (lo + hi) * 0.5
 			var sgn: float = signf(dbest)
-			var va: float = _wall_truth(road, along + sgn * (float(out["offset"]) + STEP_WIDTH * 0.5), side)["truth"]
-			var vb: float = _wall_truth(road, along + sgn * (float(out["offset"]) - STEP_WIDTH * 0.5), side)["truth"]
+			var va: float = absf(float(_wall_truth(road, along + sgn * (float(out["offset"]) + STEP_WIDTH * 0.5), side)["truth"]))
+			var vb: float = absf(float(_wall_truth(road, along + sgn * (float(out["offset"]) - STEP_WIDTH * 0.5), side)["truth"]))
 			out["local"] = absf(va - vb) if is_finite(va) and is_finite(vb) else (0.0 if is_finite(va) == is_finite(vb) else INF)
 		var hit: Vector3 = c[4]
 		if hit.is_finite():

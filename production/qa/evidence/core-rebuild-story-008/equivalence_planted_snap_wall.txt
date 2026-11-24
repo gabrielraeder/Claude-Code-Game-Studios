@@ -1,0 +1,11 @@
+planted start 11:40:21
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+PLANTED snap-wall: wall rows only, no report written
+  wall: held: 9233 samples, 0 out of tolerance, 0 misses
+  wall: wall opening (truth: frozen stop): 912 samples, 12 out of tolerance, 0 misses
+  wall: junction (truth: frozen stop): 1181 samples, 0 out of tolerance, 0 misses
+  wall: no own barrier (truth: frozen stop): 2 samples, 1 out of tolerance, 0 misses
+PLANTED snap-wall: a wall 15.0 m out on the ray of snap sample wall|-1|106.50|+1 -> that sample fails: true
+GATE: 10 unlisted gated failures, 1 stale allow-list entries -> exit 1
+planted exit 1 at 11:47:18
