@@ -6,3 +6,6 @@
 - [x] Step 5: slide suite 15/15 + timing test pass (slide_run3.txt, slide_run2.txt). Next: measured numbers probe, kart suites, commands.test, regression, core_greps.
 - Step 6: run_final.sh started in background (final_codes.txt has progress)
 - [x] Step 6 done: check 0, parse 0, kart/race/collision suites 489 cases 1 fail, commands.test 595 cases 1 fail, core_greps 0, regression 0. The single failure is race_sim_drive_wiring_test golden hash = TO_BE_RECORDED (story 012 mid-edit, uncommitted). Hash this run: 9db535ee3966f1f35d37d47d1323c5a9dd9577a91e07da16fb2ddfde1373d437. Nothing staged/committed.
+- Review fixes (08:3x): steps 1-4 edited (zero-length guard, wall_attr documented as story 014 owned, comment/docs, collision_calls counter + tests); building
+- Review steps 1-4 GREEN (rf_build1/rf_suites1). Step 5 split edited, building (rf_build2)
+- Step 5 GREEN: rf_build2 PASS + check PASS, kart/race/collision suites (rf_suites2) result above; golden hash test included. Open: items 3,4,5,7,8,11, mutations, test gaps.

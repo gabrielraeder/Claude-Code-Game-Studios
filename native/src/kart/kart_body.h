@@ -34,8 +34,11 @@ namespace kart {
 /// Event bits kept in the body (ADR-0003 section 8 table). Bits 0 to 6 are the wire bits; this story sets two.
 constexpr int64_t EV_TOOK_OFF = 1 << 0;
 constexpr int64_t EV_TELEPORTED = 1 << 5;
-/// Local-only event bits (ADR-0003 section 8; bits 8 and above never go on the wire). EV_DEPENETRATED is set by every push-out
-/// and by the wall-top guard; EV_DEPEN_GUARD adds the guard cause, EV_DEPEN_MOVER the cause "a mover overlapped the kart".
+/// Local-only event bits (ADR-0003 section 8 table; bits 8 and above never go on the wire, and the snapshot row carries none of
+/// them). EV_DEPENETRATED (bit 8) is set by every push-out AND by the wall-top guard (the GDD says the guard sets "depenetrated
+/// with the guard cause"); EV_DEPEN_GUARD (bit 9) adds the guard cause; EV_DEPEN_MOVER (bit 10) adds the cause "a mover overlapped
+/// the kart". A static push-out is bit 8 alone. The ADR table lists bits 8 to 10 as separate causes; setting bit 8 with the cause
+/// bit is this story's reading (a consumer counting "depenetrated" sees every kind, a cause bit tells them apart).
 constexpr int64_t EV_DEPENETRATED = 1 << 8;
 constexpr int64_t EV_DEPEN_GUARD = 1 << 9;
 constexpr int64_t EV_DEPEN_MOVER = 1 << 10;
@@ -137,7 +140,11 @@ public:
 		collision_usec = 0.0;
 		return usec;
 	}
-	/// Wall phase read seams (story 013). Each refuses on an unbuilt body.
+	/// Wall phase read seams (story 013). Each refuses on an unbuilt body. The four counters below (cap hits, budget stops,
+	/// depenetrated, guard) are monotonic since `create()`: `place()` does not reset them, and a race builds its bodies fresh, so
+	/// they count per race. Story 026 reports them per track by reading them at the end of a run.
+	/// CollisionQuery calls of the last step: ground rays plus wall sweeps (one stamp each). Reset at the start of every step.
+	int64_t get_collision_calls() const;
 	/// Sweeps the slide loop ran in the last tick (never more than slide_max_sweeps).
 	int64_t get_wall_sweeps() const;
 	/// Ticks (since create) in which the loop ended on the sweep cap with motion left over (the motion was dropped).
@@ -152,8 +159,11 @@ public:
 	bool has_wall_contact() const;
 	/// Unit wall normal on the up plane of the FIRST contact of the last tick (zero without one).
 	Vector3 get_wall_contact_normal() const;
-	/// Wall attribute of the first contact of the last tick (WALL_ATTR_NONE = -1: story 014 uses the default attribute and
-	/// treats the normal as unreliable).
+	/// Wall attribute of the first contact of the last tick, passed through as the query reported it. WALL_ATTR_NONE (-1) means no
+	/// usable shape index (the blocked-cast fallback also reports a synthetic normal, minus the motion direction). Story 013 does
+	/// not look the attribute up, so it needs no default here and the slide treats such a normal like any other (it removes the
+	/// whole into-wall motion: the kart is blocked). STORY 014 OWNS the substitution: it maps -1 to the default WallAttr entry
+	/// before reading scrape drag or bounce, and treats the normal as unreliable for the response.
 	int64_t get_wall_contact_attr() const;
 	/// Speed (m/s, >= 0) of the velocity into the wall before the first contact removed it (story 014's response reads it).
 	double get_wall_first_into() const;
@@ -169,6 +179,34 @@ protected:
 	static void _bind_methods();
 
 private:
+	/// Loop state of one run_wall_phase: the remaining motion, the push-out budget left this tick and whether the next sweep
+	/// must run even when no motion is left (the first sweep and the retry after a push-out).
+	struct WallLoop {
+		Vector3 motion;
+		double push_left = 0.0;
+		bool must_sweep = true;
+	};
+	/// What the slide helpers need to know about the sweep's hit: its unit horizontal normal, whether that normal is usable
+	/// (|n_h| >= WALL_NORMAL_MIN), and how far a moving wall moves this tick.
+	struct WallContact {
+		const WallHit *hit = nullptr;
+		Vector3 n_h;
+		double n_flat_len = 0.0;
+		bool usable = false;
+		Vector3 wall_shift;
+	};
+	/// Removes from `r_loop.motion` its into-wall part relative to the moving wall (the slide of a blocking hit and of a push-out retry).
+	static void remove_into_wall(WallLoop &r_loop, const WallContact &p_c);
+	/// started_inside with depth <= wall_skin: a resting contact. Takes the motion whole (minus its into-wall part). Always ends the loop.
+	void resolve_resting(WallLoop &r_loop, const WallContact &p_c);
+	/// Wall-top guard: no push, no response; sets EV_DEPENETRATED | EV_DEPEN_GUARD and takes the motion whole. Always ends the loop.
+	void resolve_guard(WallLoop &r_loop);
+	/// Push-out of `p_depth` m inside what is left of the per-tick budget. Returns true when the budget is spent (loop ends, motion dropped).
+	bool push_out(WallLoop &r_loop, const WallContact &p_c, double p_depth);
+	/// A swept hit (touch or blocking). Returns true when the loop ends, false to sweep the remaining motion.
+	bool resolve_swept(WallLoop &r_loop, const WallContact &p_c);
+	/// Blocking hit: advance to the contact less wall_skin, then slide the remainder along the wall. Returns true when the loop ends.
+	bool slide_blocked(WallLoop &r_loop, const WallContact &p_c);
 	/// Step 4 (ADR-0003 sections 5 and 6): moves `position` by `p_motion` through the wall slide loop (at most slide_max_sweeps
 	/// sweeps, started_inside handled inside it). Every CollisionQuery call is timed into `collision_usec`.
 	void run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, double p_dt, double p_t);
@@ -219,6 +257,8 @@ private:
 	double wall_first_into = 0.0;
 	/// Microseconds in CollisionQuery calls since the last `take_collision_usec()` (the story 012 stage stamp).
 	double collision_usec = 0.0;
+	/// CollisionQuery calls in the current step (rays plus sweeps).
+	int64_t collision_calls = 0;
 };
 
 } // namespace godot

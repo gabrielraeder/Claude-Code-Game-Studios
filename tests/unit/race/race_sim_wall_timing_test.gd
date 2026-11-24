@@ -64,8 +64,8 @@ func test_collision_time_with_walls_is_positive_and_strictly_below_the_body_stag
 		sim.end_tick()
 		if body != null and body.has_wall_contact():
 			touched = true
-		# Assert: the collision time is part of, and strictly less than, the body stage (stage 4).
-		assert_float(sim.collision_usec()).is_greater(0.0)
+		# Assert: the collision time is part of, and strictly less than, the body stage (stage 4). No lower bound on the time:
+		# a clock reading can be 0 on a coarse timer; the call count (kart_body_slide_test) proves the sweeps are stamped.
 		assert_float(sim.collision_usec()).override_failure_message("tick %d" % tick).is_less(sim.stage_usec()[RaceLayout.STAGE_STEP_BODIES])
 	if body != null:
 		assert_bool(touched).override_failure_message("the kart never reached the wall").is_true()

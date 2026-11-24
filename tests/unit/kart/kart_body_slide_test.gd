@@ -353,6 +353,35 @@ func test_driving_at_45_degrees_slides_along_the_wall_without_entering_it() -> v
 	assert_bool(body.is_grounded()).is_true()
 
 
+func test_motion_of_zero_length_with_a_wall_nearby_is_stable() -> void:
+	# Arrange: a kart at rest 0.5 m clear of the wall (zero-length motion: no division by the motion length).
+	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
+	var body: KartBody = _body(Vector3(RADIUS + 0.5, 0, 0))
+	# Act
+	_rest_ticks(body, query, 3)
+	# Assert
+	assert_bool(body.get_position().is_finite()).is_true()
+	assert_float(body.get_position().x).is_equal_approx(RADIUS + 0.5, POS_TOL)
+	assert_int(body.get_wall_sweeps()).is_equal(1)
+	assert_bool(body.has_wall_contact()).is_false()
+
+
+func test_collision_calls_equal_ground_rays_plus_wall_sweeps() -> void:
+	# Arrange: the cart's probe count, a wedge drive (several sweeps per tick) and a free tick.
+	var rays: int = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH).ground_probe_points.size()
+	var query: CollisionQuery = _query(_wedge())
+	var body: KartBody = _body(Vector3(0, 0, WEDGE_START_DISTANCE))
+	var row: PackedFloat64Array = Fixtures.intent(WEDGE_SPEED, _grip())
+	var multi_sweep_ticks: int = 0
+	for i in 40:
+		# Act
+		body.step(row, query, T)
+		# Assert: every CollisionQuery call of the step is stamped: rays plus sweeps.
+		assert_int(body.get_collision_calls()).override_failure_message("tick %d" % (i + 1)).is_equal(rays + body.get_wall_sweeps())
+		multi_sweep_ticks += 1 if body.get_wall_sweeps() > 1 else 0
+	assert_int(multi_sweep_ticks).is_greater(0)
+
+
 func test_run_is_deterministic() -> void:
 	# Act: the wedge run twice.
 	var first: Dictionary = _drive_wedge(DETERMINISM_TICKS)
