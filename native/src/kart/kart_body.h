@@ -82,6 +82,10 @@ public:
 	/// as NaN (no check: callers hold finite state).
 	static Vector3 smooth_up(const Vector3 &p_up, const Vector3 &p_target, const Vector3 &p_heading, double p_alpha);
 
+	/// "" when `place(p_position, p_basis)` would accept the pose, otherwise the reason ("the pose is not finite" or "the basis has no
+	/// heading on its up plane"). Not bound. Shared by `place` and `RaceSim::place`, so a refusal never leaves one of them half done.
+	/// Allocates a String only on a refusal; not for per-tick use.
+	static String place_problem(const Vector3 &p_position, const Basis &p_basis);
 	/// GDScript: `place(position, basis) -> void`. Puts the body at a pose: grounded, velocity, speed, spring state and
 	/// contact memory cleared, surface id 0, event bits reset to teleported. The gravity vector is kept.
 	void place(const Vector3 &p_position, const Basis &p_basis);

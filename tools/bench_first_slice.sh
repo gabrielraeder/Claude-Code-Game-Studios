@@ -7,6 +7,9 @@
 # Usage: bash tools/bench_first_slice.sh OUTDIR LABEL [RUNS] [EXTRA_ARGS...]
 #   OUTDIR  where each run's summary goes (LABEL-N.txt, LABEL-N.log) and LABEL-aggregate.txt
 #   RUNS    default 3; EXTRA_ARGS go to the bench after "--" (for example --segments=3 for a smoke run)
+# ALLOW_ANY_DLL=1 passes --allow-any-dll (smoke runs only). Without it each run must print "dll=bench" (DogworksCore.build_target()),
+# otherwise the script stops with a FAIL and writes no aggregate: a timing never comes from the wrong DLL.
+# Extra args such as --cluster (every kart in one segment) go to the bench.
 # GODOT overrides the binary (default C:/Godot/Godot_v4.8-beta3_win64_console.exe).
 set -u
 GODOT="${GODOT:-C:/Godot/Godot_v4.8-beta3_win64_console.exe}"
@@ -20,8 +23,14 @@ if tasklist 2>/dev/null | grep -qi "Godot_v4"; then echo "refusing: a Godot proc
 for n in $(seq 1 "$RUNS"); do
 	out="$OUTABS/$LABEL-$n.txt"
 	echo "== $LABEL run $n"
-	(cd "$ROOT" && "$GODOT" --headless --path . -s res://tools/bench_first_slice.gd -- --out="$(win "$out")" "$@") > "$OUTABS/$LABEL-$n.log" 2>&1
-	echo "   exit $?"
+	extra=""; [ "${ALLOW_ANY_DLL:-0}" = 1 ] && extra="--allow-any-dll"
+	(cd "$ROOT" && "$GODOT" --headless --path . -s res://tools/bench_first_slice.gd -- --out="$(win "$out")" $extra "$@") > "$OUTABS/$LABEL-$n.log" 2>&1
+	code=$?
+	echo "   exit $code"
+	if [ "${ALLOW_ANY_DLL:-0}" != 1 ] && { [ "$code" != 0 ] || ! grep -q "dll=bench" "$out" 2>/dev/null || ! grep -q "dll=bench" "$OUTABS/$LABEL-$n.log" 2>/dev/null; }; then
+		echo "FAIL run $n did not run on the bench DLL (exit $code, no dll=bench in $out and the log); see $OUTABS/$LABEL-$n.log" >&2
+		exit 1
+	fi
 done
 agg="$OUTABS/$LABEL-aggregate.txt"
 {

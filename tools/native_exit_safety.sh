@@ -77,4 +77,26 @@ else
 		bad=$((bad + 1))
 	fi
 fi
+
+# Story 012: a RaceSim that owns twelve KartBody and DriveState objects, plus its CollisionQuery, held in static vars at quit
+# (tools/race_sim_exit_probe.gd, run with --verbose). Same four conditions as the collision run.
+if [ ! -f "$DLL" ]; then
+	echo "NOT RUN native_exit race_sim (the debug DLL is missing: $DLL)"
+	bad=$((bad + 1))
+else
+	timeout "$TIMEOUT" "$GODOT" --headless --verbose --path . -s res://tools/race_sim_exit_probe.gd > "$OUT/race_sim.txt" 2>&1
+	code=$?
+	ran=$(grep -c '^PROBE_RAN ' "$OUT/race_sim.txt")
+	errors=$(grep -c 'ERROR:' "$OUT/race_sim.txt")
+	leaks=$(grep -cE "$LEAK_LINES" "$OUT/race_sim.txt")
+	if [ "$ran" != 1 ] || [ "$code" = 124 ]; then
+		echo "NOT RUN native_exit race_sim (exit $code, sentinel PROBE_RAN not seen; see $OUT/race_sim.txt)"
+		bad=$((bad + 1))
+	elif [ "$code" = 0 ] && [ "$errors" = 0 ] && [ "$leaks" = 0 ]; then
+		echo "PASS native_exit race_sim (exit 0, sentinel seen, no ERROR: line, no leak line; body-built RaceSim + CollisionQuery held at quit)"
+	else
+		echo "FAIL native_exit race_sim (exit $code, $errors ERROR: line(s), $leaks leak line(s), see $OUT/race_sim.txt)"
+		bad=$((bad + 1))
+	fi
+fi
 [ $bad = 0 ]

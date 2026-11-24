@@ -1,13 +1,13 @@
 #include "race/race_sim.h"
 
 #include "core/dogworks_core.h"
+#include "core/stage_clock.h"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
 #include <godot_cpp/variant/array.hpp>
 
 #include <algorithm>
-#include <chrono>
 #include <cmath>
 #include <cstring>
 
@@ -28,10 +28,7 @@ std::vector<RaceSim *> &owners() {
 // The small per-tick helpers (A4): tools/core_greps.sh scans this region like the stage region below.
 // PER_TICK_BEGIN
 namespace {
-/// Microseconds on a monotonic clock. Allocation-free; the stage timers use it.
-double now_usec() {
-	return std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count();
-}
+using dogworks::now_usec;
 
 /// True when every one of `p_count` floats is finite.
 bool all_finite(const float *p_values, int64_t p_count) {
@@ -100,7 +97,7 @@ String body_setup_problem(const Dictionary &p_packed, const PackedInt32Array &p_
 		return problem + " (the body keys slot_vehicles, config, surfaces and query come together)";
 	}
 	const Variant query_value = p_packed.get("query", Variant());
-	Object *query_object = query_value;
+	Object *query_object = query_value.get_validated_object();
 	CollisionQuery *query = Object::cast_to<CollisionQuery>(query_object);
 	if (query == nullptr || !query->is_built()) {
 		return "setup.query: must be a built CollisionQuery";
@@ -367,7 +364,7 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 		const Variant config = p_packed.get("config", Variant());
 		const Variant surfaces = p_packed.get("surfaces", Variant());
 		const Variant query_value = p_packed.get("query", Variant());
-		Object *query_object = query_value;
+		Object *query_object = query_value.get_validated_object();
 		sim->query = Ref<CollisionQuery>(Object::cast_to<CollisionQuery>(query_object));
 		sim->bodies.resize((size_t)sim->slot_count_);
 		sim->drives.resize((size_t)sim->slot_count_);
@@ -502,6 +499,8 @@ void RaceSim::begin_tick(int64_t p_tick) {
 	RS_GUARD_PHASE("begin_tick", 0);
 	ERR_FAIL_COND_MSG(p_tick < 0, "RaceSim.begin_tick: the tick number must not be negative");
 	ERR_FAIL_COND_MSG(p_tick <= current_tick, "RaceSim.begin_tick: the tick number must be greater than the last tick");
+	// One refusal per tick, before any state changes (a disposed query would otherwise report from every body step).
+	ERR_FAIL_COND_MSG(with_bodies && (query.is_null() || !query->is_built()), "RaceSim.begin_tick: the CollisionQuery of the setup was disposed before the RaceSim (dispose the RaceSim first)");
 	const double start = now_usec();
 	for (int i = 0; i < rl::STAGE_COUNT; i++) {
 		usec_scratch[i] = 0.0;
@@ -766,13 +765,10 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 	ERR_FAIL_COND_MSG(!all_finite(pose, rl::PLACE_STRIDE), "RaceSim.place: the pose holds a non-finite value");
 	SlotState &st = slots[(size_t)p_slot];
 	if (with_bodies) {
-		// Refuse what the body would refuse, before any state changes: an up axis of length 0 or no heading on the up plane.
+		// Refuse what the body would refuse, before any state changes (one shared check).
 		const Basis wanted = basis_from(pose + 3);
-		const Vector3 y = wanted.get_column(1);
-		ERR_FAIL_COND_MSG(y.length_squared() == 0.0, "RaceSim.place: the basis has no up axis");
-		const Vector3 up_unit = y.normalized();
-		const Vector3 heading = -wanted.get_column(2);
-		ERR_FAIL_COND_MSG((heading - up_unit * heading.dot(up_unit)).length() < dk::HEADING_EPSILON, "RaceSim.place: the basis has no heading on its up plane");
+		const String problem = KartBody::place_problem(Vector3(pose[0], pose[1], pose[2]), wanted);
+		ERR_FAIL_COND_MSG(!problem.is_empty(), String("RaceSim.place: ") + problem);
 		bodies[(size_t)p_slot]->place(Vector3(pose[0], pose[1], pose[2]), wanted);
 		// Race start and respawn reset the drive state (story 012 criterion 2).
 		drives[(size_t)p_slot]->reset();

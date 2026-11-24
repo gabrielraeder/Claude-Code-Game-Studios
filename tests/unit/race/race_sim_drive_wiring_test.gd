@@ -4,7 +4,7 @@ extends "res://tests/unit/race/race_suite_base.gd"
 ## body's speed, grounded flag, up and surface id. Plus the story 010 body contract (events cleared once per tick, before
 ## the step), the stage order with real bodies, determinism, the body setup validation and the refusals of the new methods.
 ##
-## Tests that read a debug_* seam skip themselves on a DLL that does not bind it (the release DLL).
+## Tests that read a debug_* seam are reported as skipped (gdUnit4 do_skip) on a DLL that does not bind it (the release DLL).
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
@@ -15,6 +15,8 @@ const GRASS_SETTLED: float = 14.158
 const SETTLED_TOLERANCE: float = 0.01
 ## Ticks of the settle run (10 s).
 const SETTLE_TICKS: int = 600
+## SHA-256 of the 300-tick scripted run's snapshots on the owner's PC (a golden for same-machine regressions; see the test).
+const GOLDEN_RUN_SHA256: String = "9db535ee3966f1f35d37d47d1323c5a9dd9577a91e07da16fb2ddfde1373d437"
 ## Ticks of the determinism run.
 const DETERMINISM_TICKS: int = 300
 ## Cart accel (assets/data/core/vehicles/armored_cart.tres) over one tick: 14 m/s2 / 60.
@@ -24,6 +26,14 @@ const FIRST_TICK_TOLERANCE: float = 0.0001
 const TAKEOFF_HEIGHT: float = 5.0
 ## Roles of the multi-slot tests: local, bot, remote, local.
 const ROLES: PackedInt32Array = [0, 1, 2, 0]
+## Seam of the grass-to-road test: the kart starts on grass and reaches the road after SEAM_Z metres; ticks settled on grass and ticks that follow.
+const SEAM_Z: float = 100.0
+const SEAM_SETTLE_TICKS: int = 300
+const SEAM_CROSS_TICKS: int = 600
+## X of the two-surface split of the two-slot test (slot 0 at x = 0, slot 1 at x = 4).
+const SPLIT_X: float = 2.0
+## A surface id in the kart fixtures' collision registry that the core drive table does not hold.
+const UNKNOWN_DRIVE_ID: int = 42
 ## Maximum fraction of the drive rows a scripted route steers (the route is a fixed pattern, not tuning).
 const STEER_PATTERN: PackedFloat32Array = [0.0, 0.5, -0.5, 1.0, -1.0]
 
@@ -45,10 +55,6 @@ func after_test() -> void:
 
 
 # --- helpers ----------------------------------------------------------------------------------------------------------
-
-func _has_seams() -> bool:
-	return ClassDB.class_has_method(&"RaceSim", &"debug_body")
-
 
 ## Flat ground at y = 0 whose every face carries [param surface_id] (an id of the core SurfaceSet), checked against the core registries.
 func _query(surface_id: int) -> CollisionQuery:
@@ -175,9 +181,7 @@ func test_place_resets_the_drive_state_and_stops_the_kart() -> void:
 
 # --- stage order with real bodies -------------------------------------------------------------------------------------
 
-func test_body_moves_in_step_bodies_not_in_step_drive() -> void:
-	if not _has_seams():
-		return
+func test_body_moves_in_step_bodies_not_in_step_drive(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_body"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
 	# Arrange
 	var sim: RaceSim = _make(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
 	_place_all(sim)
@@ -203,9 +207,7 @@ func test_body_moves_in_step_bodies_not_in_step_drive() -> void:
 	assert_float(sim.snapshot_speed(0)).is_equal_approx(FIRST_TICK_SPEED, FIRST_TICK_TOLERANCE)
 
 
-func test_step_bodies_before_step_drive_is_refused_and_no_body_moves() -> void:
-	if not _has_seams():
-		return
+func test_step_bodies_before_step_drive_is_refused_and_no_body_moves(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_body"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
 	# Arrange
 	var sim: RaceSim = _make(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
 	_place_all(sim)
@@ -231,14 +233,20 @@ func test_remote_slot_has_no_body_and_bot_has_a_neutral_one() -> void:
 	refuses(func() -> void: sim.slot_surface_id(2), "has no body")
 
 
-func test_collision_stage_is_reported_inside_step_bodies() -> void:
-	# Arrange / Act
-	var sim: RaceSim = _make(PackedInt32Array([0, 0]), _query(DriveFixtures.ROAD_ID))
+func test_collision_stage_is_part_of_step_bodies_and_not_all_of_it() -> void:
+	# Arrange: four karts, so the body work besides the ground casts is well above the clock resolution.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0, 0]), _query(DriveFixtures.ROAD_ID))
 	_place_all(sim)
-	_tick(sim, 0, _throttle_rows(2))
-	# Assert: the collision time is positive and not more than the whole body stage.
-	assert_float(sim.collision_usec()).is_greater(0.0)
-	assert_float(sim.collision_usec()).is_less_equal(sim.stage_usec()[RaceLayout.STAGE_STEP_BODIES])
+	# Act: sum 60 ticks (one tick's timers are too small to compare strictly).
+	var collision: float = 0.0
+	var bodies: float = 0.0
+	for tick in 60:
+		_tick(sim, tick, _throttle_rows(4))
+		collision += sim.collision_usec()
+		bodies += sim.stage_usec()[RaceLayout.STAGE_STEP_BODIES]
+	# Assert: not negative, and strictly inside the body stage (it holds the ground casts and the rest of the step).
+	assert_float(collision).is_greater_equal(0.0)
+	assert_float(collision).is_less(bodies)
 
 
 # --- determinism ------------------------------------------------------------------------------------------------------
@@ -256,6 +264,21 @@ func _run_scripted(query: CollisionQuery) -> PackedFloat32Array:
 	return all
 
 
+func _hash_of(values: PackedFloat32Array) -> String:
+	var ctx: HashingContext = HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(values.to_byte_array())
+	return ctx.finish().hex_encode()
+
+
+func test_scripted_run_matches_the_golden_hash_of_this_machine() -> void:
+	# Arrange / Act: the same scripted run as the determinism test, in this process.
+	var run: PackedFloat32Array = _run_scripted(_query(DriveFixtures.ROAD_ID))
+	# Assert: equal to the hash recorded on the owner's PC. Same machine only (native-code.md: transcendentals are not bit-identical
+	# across CPUs): regenerate GOLDEN_RUN_SHA256 from this test's failure message after an intended change to the sim.
+	assert_str(_hash_of(run)).override_failure_message("golden hash changed: %s" % _hash_of(run)).is_equal(GOLDEN_RUN_SHA256)
+
+
 func test_two_identical_runs_give_bit_equal_snapshots() -> void:
 	# Arrange / Act: two sims, same setup, same scripted rows.
 	var query: CollisionQuery = _query(DriveFixtures.ROAD_ID)
@@ -269,9 +292,7 @@ func test_two_identical_runs_give_bit_equal_snapshots() -> void:
 
 # --- events cleared each tick ------------------------------------------------------------------------------------------
 
-func test_body_events_are_cleared_before_each_step() -> void:
-	if not _has_seams():
-		return
+func test_body_events_are_cleared_before_each_step(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_body"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
 	# Arrange: a kart 5 m up takes off on its first step (no ray reaches the ground).
 	var sim: RaceSim = _make(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
 	sim.place(0, PackedFloat32Array([0.0, TAKEOFF_HEIGHT, 0.0, 1, 0, 0, 0, 1, 0, 0, 0, 1]))
@@ -284,9 +305,7 @@ func test_body_events_are_cleared_before_each_step() -> void:
 	assert_int(body.get_events()).is_equal(0)
 
 
-func test_held_slot_body_is_not_stepped_or_cleared() -> void:
-	if not _has_seams():
-		return
+func test_held_slot_body_is_not_stepped_or_cleared(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_body"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
 	# Arrange: slot 0 held; its body keeps the placement events and does not step.
 	var sim: RaceSim = _make(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
 	_place_all(sim)
@@ -295,8 +314,111 @@ func test_held_slot_body_is_not_stepped_or_cleared() -> void:
 	_tick(sim, 0, _throttle_rows(1))
 	# Assert
 	assert_int(sim.debug_body(0).get_tick()).is_equal(-1)
+	assert_int(sim.debug_body(0).get_events() & KartBody.EV_TELEPORTED).is_equal(KartBody.EV_TELEPORTED)
 	assert_float(sim.snapshot_speed(0)).is_equal(0.0)
 	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_HELD).is_equal(RaceLayout.SNAP_FLAG_HELD)
+
+
+# --- the drive stage follows the body's surface tick by tick (story 011 review) ---------------------------------------------
+
+## Flat ground made of two quads over x and z in [-HALF, HALF]: `low_id` where (axis coordinate) < [param at], `high_id` above.
+## [param on_x] splits along X instead of Z.
+func _split_data(on_x: bool, at: float, low_id: int, high_id: int) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	var half: float = Fixtures.HALF_SIZE
+	if on_x:
+		Fixtures._append_quad(faces, ids, -half, at, -half, half, 0.0, 0.0, 0.0)
+		Fixtures._append_quad(faces, ids, at, half, -half, half, 0.0, 0.0, 0.0)
+	else:
+		Fixtures._append_quad(faces, ids, -half, half, -half, at, 0.0, 0.0, 0.0)
+		Fixtures._append_quad(faces, ids, -half, half, at, half, 0.0, 0.0, 0.0)
+	ids[0] = low_id
+	ids[1] = low_id
+	ids[2] = high_id
+	ids[3] = high_id
+	var data: TrackCollisionData = Fixtures._data(faces, ids)
+	data.probe_surface_id = high_id if at <= 0.0 else low_id
+	return data
+
+
+func _core_query(data: TrackCollisionData) -> CollisionQuery:
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(data, SurfaceSet.load_checked(SurfaceSet.CORE_PATH), WallAttrSet.load_checked(WallAttrSet.CORE_PATH), Fixtures.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_queries.append(checked.query)
+	return checked.query
+
+
+func test_kart_crossing_from_grass_to_road_speeds_up_the_drive_follows_the_surface_each_tick() -> void:
+	# Arrange: grass for z > -SEAM_Z (where the kart starts), road beyond. A surface id read once (at place) would stay grass.
+	var grass: int = DriveFixtures.surface_id(&"grass")
+	var sim: RaceSim = _make(PackedInt32Array([0]), _core_query(_split_data(false, -SEAM_Z, DriveFixtures.ROAD_ID, grass)))
+	_place_all(sim)
+	# Act: settle on grass, then cross the seam.
+	var grass_speed: float = 0.0
+	for tick in SEAM_SETTLE_TICKS:
+		_tick(sim, tick, _throttle_rows(1))
+	grass_speed = sim.snapshot_speed(0)
+	assert_int(sim.slot_surface_id(0)).is_equal(grass)
+	for tick in range(SEAM_SETTLE_TICKS, SEAM_SETTLE_TICKS + SEAM_CROSS_TICKS):
+		_tick(sim, tick, _throttle_rows(1))
+	# Assert
+	assert_float(grass_speed).is_equal_approx(GRASS_SETTLED, SETTLED_TOLERANCE)
+	assert_int(sim.slot_surface_id(0)).is_equal(DriveFixtures.ROAD_ID)
+	assert_float(sim.snapshot_speed(0)).is_greater(GRASS_SETTLED + 5.0)
+
+
+func test_two_slots_on_different_surfaces_settle_at_their_own_speeds() -> void:
+	# Arrange: slot 0 at x = 0 on grass (x < SPLIT_X), slot 1 at x = 4 on road. Each drive state must read its own body.
+	var grass: int = DriveFixtures.surface_id(&"grass")
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), _core_query(_split_data(true, SPLIT_X, grass, DriveFixtures.ROAD_ID)))
+	_place_all(sim)
+	# Act
+	for tick in SETTLE_TICKS:
+		_tick(sim, tick, _throttle_rows(2))
+	# Assert
+	assert_int(sim.slot_surface_id(0)).is_equal(grass)
+	assert_int(sim.slot_surface_id(1)).is_equal(DriveFixtures.ROAD_ID)
+	assert_float(sim.snapshot_speed(0)).is_equal_approx(GRASS_SETTLED, SETTLED_TOLERANCE)
+	assert_float(sim.snapshot_speed(1)).is_greater(GRASS_SETTLED + 5.0)
+
+
+func test_airborne_kart_gets_no_grip_from_the_drive_stage(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_body"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
+	# Arrange: a kart 5 m up leaves the ground on its first body step.
+	var sim: RaceSim = _make(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
+	sim.place(0, PackedFloat32Array([0.0, TAKEOFF_HEIGHT, 0.0, 1, 0, 0, 0, 1, 0, 0, 0, 1]))
+	var drive: DriveState = sim.debug_drive(0)
+	# Act / Assert: tick 0 sees the grounded placement and has grip; tick 1 sees the airborne body and has none.
+	_tick(sim, 0, _throttle_rows(1))
+	assert_float(drive.get_grip()).is_greater(0.0)
+	assert_bool(sim.slot_grounded(0)).is_false()
+	_tick(sim, 1, _throttle_rows(1))
+	assert_float(drive.get_grip()).is_equal(0.0)
+
+
+func test_unknown_surface_counter_counts_through_race_sim_and_survives_place(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_body"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
+	# Arrange: ground whose faces carry id 42: in the collision registry of the kart fixtures, not in the core drive table.
+	var data: TrackCollisionData = Fixtures.flat_ground()
+	var ids: PackedInt32Array = data.surface_of_face
+	ids.fill(UNKNOWN_DRIVE_ID)
+	data.surface_of_face = ids
+	data.probe_surface_id = UNKNOWN_DRIVE_ID
+	var checked: CollisionBootCheck.CheckedQuery = Fixtures.checked(data)
+	assert_str(checked.problem).is_empty()
+	_queries.append(checked.query)
+	var sim: RaceSim = _make(PackedInt32Array([0]), checked.query)
+	_place_all(sim)
+	# Act
+	for tick in 3:
+		_tick(sim, tick, _throttle_rows(1))
+	var counted: int = sim.debug_drive(0).get_unknown_surface_count()
+	_place_all(sim)
+	# Assert: ticks 1 and 2 saw the id on the body (tick 0 saw the placement's road id 0); place() reset the drive but kept the counter.
+	assert_int(counted).is_greater(0)
+	assert_int(sim.debug_drive(0).get_unknown_surface_count()).is_equal(counted)
+	_tick(sim, 3, _throttle_rows(1))
+	_tick(sim, 4, _throttle_rows(1))
+	assert_int(sim.debug_drive(0).get_unknown_surface_count()).is_greater(counted)
 
 
 # --- setup validation and refusals ------------------------------------------------------------------------------------
@@ -336,6 +458,52 @@ func test_setup_with_a_bad_surface_table_is_refused() -> void:
 	setup["surfaces"] = {}
 	assert_str(RaceSim.validate_packed(setup)).contains("setup.slot_vehicles[0]")
 	refuses(func() -> void: RaceSim.create(setup), "setup.slot_vehicles[0]")
+
+
+func test_setup_with_a_bad_config_is_refused() -> void:
+	var setup: Dictionary = _body_setup(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
+	setup["config"] = {}
+	assert_str(RaceSim.validate_packed(setup)).contains("setup.slot_vehicles[0]")
+
+
+func test_setup_with_slot_vehicles_that_is_not_an_array_is_refused() -> void:
+	var setup: Dictionary = _body_setup(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
+	setup["slot_vehicles"] = PackedInt32Array([0])
+	assert_str(RaceSim.validate_packed(setup)).contains("setup.slot_vehicles: wrong type")
+
+
+func test_setup_with_a_remote_slot_given_a_vehicle_is_refused() -> void:
+	var setup: Dictionary = _body_setup(ROLES, _query(DriveFixtures.ROAD_ID))
+	var vehicles: Array = setup["slot_vehicles"]
+	vehicles[2] = vehicles[0]
+	assert_str(RaceSim.validate_packed(setup)).contains("a remote slot has no body")
+
+
+func test_setup_with_the_largest_slot_count_builds_every_body() -> void:
+	# Arrange: 32 slots (MAX_SLOTS), every third one remote.
+	var roles: PackedInt32Array = PackedInt32Array()
+	for i in RaceLayout.MAX_SLOTS:
+		roles.append(RaceLayout.ROLE_REMOTE if i % 3 == 2 else RaceLayout.ROLE_LOCAL)
+	# Act
+	var sim: RaceSim = _make(roles, _query(DriveFixtures.ROAD_ID))
+	_place_all(sim)
+	_tick(sim, 0, _throttle_rows(sim.local_slot_count()))
+	# Assert
+	assert_int(sim.slot_count()).is_equal(RaceLayout.MAX_SLOTS)
+	assert_bool(sim.has_bodies()).is_true()
+	assert_float(sim.snapshot_speed(0)).is_greater(0.0)
+
+
+func test_query_disposed_before_the_sim_refuses_begin_tick_and_changes_nothing() -> void:
+	# Arrange: a running sim whose query is then disposed first (the wrong order; the doc says dispose the sim first).
+	var query: CollisionQuery = _query(DriveFixtures.ROAD_ID)
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), query)
+	_place_all(sim)
+	_tick(sim, 0, _throttle_rows(2))
+	query.dispose()
+	# Act / Assert: the next tick is refused once, before any state changes, instead of 24 errors from the body steps.
+	refuses_unchanged(sim, func() -> void: sim.begin_tick(1), "CollisionQuery of the setup was disposed")
+	assert_int(sim.tick()).is_equal(0)
 
 
 func test_setup_without_body_keys_has_no_bodies() -> void:

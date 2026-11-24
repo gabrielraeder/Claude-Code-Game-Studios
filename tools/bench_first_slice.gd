@@ -17,7 +17,11 @@ extends SceneTree
 ##
 ## Run (one process at a time; the timings depend on it; use the bench DLL, see tools/bench_first_slice.sh):
 ##   godot --headless --path . -s res://tools/bench_first_slice.gd -- --out=PATH.txt
-## Switches: --out=PATH (summary), --segments=N (lap segments; default one lap, a smaller N is a smoke run).
+## Switches: --out=PATH (summary), --segments=N (lap segments; default one lap, a smaller N is a smoke run),
+## --cluster (every kart starts in the same segment: the best case of story 012's first report; the default spreads kart i
+## to segment i x LAP_SEGMENTS / KARTS, which is the review's fair case), --allow-any-dll (smoke runs only: without it the
+## bench refuses to run unless DogworksCore.build_target() reads "bench", so a timing can never come from the wrong DLL).
+## The Godot binary is the editor build (headless); the header prints it as editor_binary.
 
 const Fixture = preload("res://tools/bench_track_fixture.gd")
 
@@ -55,11 +59,18 @@ const COL_TOTAL: int = 0
 const COL_STAGE0: int = 1
 const COL_COLLISION: int = 9
 const COLS: int = 10
+## The only native build variant the budget numbers may come from (the release-flag DLL swapped in by build_native.sh --bench).
+const REQUIRED_DLL: String = "bench"
 const STAGE_NAMES: PackedStringArray = ["begin_tick", "apply_events", "step_drive", "step_bodies", "set_remote",
 		"step_contact", "step_progress_items_hazards", "end_tick"]
 
 var _out: String = ""
 var _segments: int = LAP_SEGMENTS
+var _cluster: bool = false
+var _allow_any_dll: bool = false
+var _dll: String = ""
+## Start segment of kart i (see --cluster).
+var _kart_offset: PackedInt32Array = PackedInt32Array()
 var _fixture: RefCounted = null
 var _query: CollisionQuery = null
 var _sim: RaceSim = null
@@ -82,10 +93,26 @@ func _initialize() -> void:
 			_out = a.substr("--out=".length())
 		elif a.begins_with("--segments="):
 			_segments = int(a.substr("--segments=".length()))
+		elif a == "--cluster":
+			_cluster = true
+		elif a == "--allow-any-dll":
+			_allow_any_dll = true
 	if _segments < 1:
 		printerr("[bench] --segments must be >= 1")
 		quit(2)
 		return
+	_dll = DogworksCore.build_target()
+	if _dll != REQUIRED_DLL and not _allow_any_dll:
+		printerr("[bench] the loaded DLL is '%s', not '%s': swap it in with tools/build_native.sh --bench (or pass --allow-any-dll for a smoke run)" % [_dll, REQUIRED_DLL])
+		quit(2)
+		return
+	if Engine.physics_ticks_per_second != DogworksCore.sim_hz():
+		printerr("[bench] physics_ticks_per_second %d is not the native SIM_HZ %d" % [Engine.physics_ticks_per_second, DogworksCore.sim_hz()])
+		quit(2)
+		return
+	for i in KARTS:
+		@warning_ignore("integer_division")
+		_kart_offset.append(0 if _cluster else i * LAP_SEGMENTS / KARTS)
 	var settings_problem: String = CollisionBootCheck.assert_boot_settings()
 	if not settings_problem.is_empty():
 		printerr("[bench] boot settings: %s" % settings_problem)
@@ -122,9 +149,9 @@ func _initialize() -> void:
 	_build_rows()
 	_timed_ticks = _segments * SEGMENT_TICKS
 	_record.resize(_timed_ticks * COLS)
-	print("[bench] karts=%d lap_segments=%d segment_ticks=%d timed_ticks=%d ground_tris=%d physics_ticks=%d editor=%s" % [
+	print("[bench] karts=%d lap_segments=%d segment_ticks=%d timed_ticks=%d ground_tris=%d physics_ticks=%d dll=%s start=%s editor_binary=%s editor_debug=%s" % [
 		KARTS, _segments, SEGMENT_TICKS, _timed_ticks, _fixture.data.ground_triangle_count(), Engine.physics_ticks_per_second,
-		"debug" if OS.is_debug_build() else "release"])
+		_dll, "cluster" if _cluster else "spread", OS.has_feature("editor"), OS.is_debug_build()])
 	var hook: Hook = Hook.new()
 	hook.name = &"BenchFirstSliceHook"
 	hook.on_tick = _on_tick
@@ -148,8 +175,8 @@ func _build_rows() -> void:
 
 ## Places every kart at the start of segment [param segment] on its lane, heading along the segment chord. Between ticks.
 func _place_segment(segment: int) -> void:
-	var s0: float = SEGMENT_LENGTH * float(segment)
 	for i in KARTS:
+		var s0: float = SEGMENT_LENGTH * float((segment + _kart_offset[i]) % LAP_SEGMENTS)
 		var side: float = -1.0 if i % 2 == 0 else 1.0
 		@warning_ignore("integer_division")
 		var lateral: float = side * (LANE_MIN + LANE_STEP * float(i / 2))
@@ -235,11 +262,18 @@ func _line(label: String, col: int) -> String:
 func _finish() -> void:
 	_done = true
 	var lines: PackedStringArray = PackedStringArray()
-	lines.append("[bench] first slice karts=%d timed_ticks=%d engine=%s editor=%s" % [KARTS, _timed_ticks, Engine.get_version_info()["string"], "debug" if OS.is_debug_build() else "release"])
+	lines.append("[bench] first slice karts=%d timed_ticks=%d engine=%s dll=%s start=%s editor_binary=%s editor_debug=%s" % [KARTS, _timed_ticks, Engine.get_version_info()["string"], _dll, "cluster" if _cluster else "spread", OS.has_feature("editor"), OS.is_debug_build()])
 	lines.append(_line("BENCH section=whole_tick", COL_TOTAL))
 	for s in STAGE_NAMES.size():
 		lines.append(_line("STAGE name=%s" % STAGE_NAMES[s], COL_STAGE0 + s))
 	lines.append(_line("COLLISION section=inside_step_bodies", COL_COLLISION))
+	var sums: PackedFloat64Array = PackedFloat64Array()
+	sums.resize(_timed_ticks)
+	for k in _timed_ticks:
+		for st in STAGE_NAMES.size():
+			sums[k] += _record[k * COLS + COL_STAGE0 + st]
+	sums.sort()
+	lines.append("STAGE_SUM section=sum_of_the_8_native_stages median_us=%.2f p95_us=%.2f max_us=%.2f (whole tick minus this is the GDScript call cost)" % [_pct(sums, 0.5), _pct(sums, 0.95), sums[sums.size() - 1]])
 	var bodies: PackedFloat64Array = PackedFloat64Array()
 	bodies.resize(_timed_ticks)
 	for k in _timed_ticks:
@@ -249,7 +283,7 @@ func _finish() -> void:
 	lines.append("SPEED kart0_max_mps=%.2f (the cart's top speed is 26 m/s on road)" % _speed_max)
 	lines.append("GROUNDED airborne_kart_ticks=%d %s" % [_airborne, "ok" if _airborne == 0 else "TOOK_OFF " + _airborne_first])
 	var whole: PackedFloat64Array = _column(COL_TOTAL)
-	lines.append("VERDICT_INPUTS whole_tick_p95_us=%.2f collision_p95_us=%.2f budget_us=%d" % [_pct(whole, 0.95), _pct(_column(COL_COLLISION), 0.95), int(BUDGET_MS * 1000.0)])
+	lines.append("VERDICT_INPUTS dll=%s start=%s whole_tick_p95_us=%.2f collision_p95_us=%.2f budget_us=%d" % [_dll, "cluster" if _cluster else "spread", _pct(whole, 0.95), _pct(_column(COL_COLLISION), 0.95), int(BUDGET_MS * 1000.0)])
 	var text: String = "\n".join(lines)
 	print(text)
 	if not _out.is_empty():

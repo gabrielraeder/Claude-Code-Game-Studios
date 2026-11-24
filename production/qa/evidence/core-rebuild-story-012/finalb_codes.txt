@@ -1,0 +1,8 @@
+check 0
+parse 0
+core_greps 1
+native_exit 0
+unit 100
+commands.test 100
+regression 1
+finished

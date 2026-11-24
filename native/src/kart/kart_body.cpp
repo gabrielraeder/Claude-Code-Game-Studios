@@ -2,6 +2,7 @@
 
 #include "collision/collision_constants.h"
 #include "core/dogworks_core.h"
+#include "core/stage_clock.h"
 #include "race/race_layout.h"
 
 #include <godot_cpp/core/class_db.hpp>
@@ -11,7 +12,6 @@
 #include <godot_cpp/variant/variant.hpp>
 
 #include <algorithm>
-#include <chrono>
 #include <cmath>
 
 using namespace godot;
@@ -116,10 +116,7 @@ void smooth_rotation(const V3d &p_up, const V3d &p_target, const V3d &p_heading,
 	}
 }
 
-/// Microseconds on a monotonic clock. Allocation-free; the collision stage stamp uses it.
-double now_usec() {
-	return std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count();
-}
+using dogworks::now_usec;
 
 /// RAII stamp: adds the microseconds between its construction and destruction to `r_sink`. Put one around every CollisionQuery
 /// call so the collision stage of story 012 covers the ground rays and the wall sweeps alike. Allocation-free.
@@ -522,13 +519,26 @@ Ref<KartBody> KartBody::create(const Dictionary &p_packed) {
 	return body;
 }
 
-void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
-	ERR_FAIL_COND_MSG(!built, "KartBody.place: the object is not built (use KartBody.create)");
+String KartBody::place_problem(const Vector3 &p_position, const Basis &p_basis) {
 	const Vector3 y = p_basis.get_column(1);
-	ERR_FAIL_COND_MSG(!p_position.is_finite() || !y.is_finite() || !p_basis.get_column(2).is_finite() || y.length_squared() == 0.0, "KartBody.place: the pose is not finite");
+	if (!p_position.is_finite() || !y.is_finite() || !p_basis.get_column(2).is_finite() || y.length_squared() == 0.0) {
+		return "the pose is not finite";
+	}
 	const Vector3 heading = -p_basis.get_column(2);
 	const Vector3 flat = heading - y.normalized() * heading.dot(y.normalized());
-	ERR_FAIL_COND_MSG(flat.length() < dk::HEADING_EPSILON, "KartBody.place: the basis has no heading on its up plane");
+	if (flat.length() < dk::HEADING_EPSILON) {
+		return "the basis has no heading on its up plane";
+	}
+	return String();
+}
+
+void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
+	ERR_FAIL_COND_MSG(!built, "KartBody.place: the object is not built (use KartBody.create)");
+	const String problem = place_problem(p_position, p_basis);
+	ERR_FAIL_COND_MSG(!problem.is_empty(), String("KartBody.place: ") + problem);
+	const Vector3 y = p_basis.get_column(1);
+	const Vector3 heading = -p_basis.get_column(2);
+	const Vector3 flat = heading - y.normalized() * heading.dot(y.normalized());
 	position = p_position;
 	up = y.normalized();
 	last_heading = flat.normalized();

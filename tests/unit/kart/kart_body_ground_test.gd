@@ -586,7 +586,7 @@ func test_place_with_a_degenerate_basis_is_refused_and_changes_nothing() -> void
 	body.place(Vector3(1, 2, 3), Basis())
 	# Act / Assert
 	await assert_error(func() -> void: body.place(Vector3.ZERO, Basis(Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 1, 0)))) \
-			.is_push_error("Condition \"flat.length() < dk::HEADING_EPSILON\" is true.")
+			.is_push_error("Condition \"!problem.is_empty()\" is true.")
 	assert_vector(body.get_position()).is_equal(Vector3(1, 2, 3))
 
 

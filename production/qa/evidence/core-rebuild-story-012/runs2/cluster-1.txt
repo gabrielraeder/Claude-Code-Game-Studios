@@ -1,0 +1,16 @@
+[bench] first slice karts=12 timed_ticks=4500 engine=4.8-beta3 (official) dll=bench start=cluster editor_binary=true editor_debug=true
+BENCH section=whole_tick median_us=56.00 p95_us=64.00 p99_us=88.00 max_us=128.00 mean_us=56.63
+STAGE name=begin_tick median_us=0.10 p95_us=0.10 p99_us=0.10 max_us=0.60 mean_us=0.07
+STAGE name=apply_events median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.30 mean_us=0.02
+STAGE name=step_drive median_us=1.10 p95_us=1.30 p99_us=4.10 max_us=6.40 mean_us=1.18
+STAGE name=step_bodies median_us=51.60 p95_us=58.70 p99_us=80.30 max_us=120.60 mean_us=52.27
+STAGE name=set_remote median_us=0.10 p95_us=0.10 p99_us=0.10 max_us=0.10 mean_us=0.06
+STAGE name=step_contact median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.10 mean_us=0.02
+STAGE name=step_progress_items_hazards median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=4.50 mean_us=0.02
+STAGE name=end_tick median_us=0.20 p95_us=0.30 p99_us=0.60 max_us=5.80 mean_us=0.23
+COLLISION section=inside_step_bodies median_us=46.10 p95_us=53.00 p99_us=71.90 max_us=114.10 mean_us=46.71
+STAGE_SUM section=sum_of_the_8_native_stages median_us=53.10 p95_us=60.40 max_us=122.40 (whole tick minus this is the GDScript call cost)
+BODY_OTHER section=step_bodies_minus_collision median_us=5.40 p95_us=6.40
+SPEED kart0_max_mps=25.81 (the cart's top speed is 26 m/s on road)
+GROUNDED airborne_kart_ticks=0 ok
+VERDICT_INPUTS dll=bench start=cluster whole_tick_p95_us=64.00 collision_p95_us=53.00 budget_us=300

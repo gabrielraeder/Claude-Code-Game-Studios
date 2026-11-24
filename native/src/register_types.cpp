@@ -51,6 +51,8 @@ static void uninitialize_dogworks_core(ModuleInitializationLevel p_level) {
 	ToolchainProbe::release_all_server_objects();
 	CollisionQuery::release_all_server_objects();
 	QueryCursor::release_all_engine_objects();
+	// Must stay before the g_servers_alive clear below and after the cursor release above: it drops every body-built RaceSim's
+	// KartBody and DriveState objects (story 012 review).
 	RaceSim::release_all();
 	dogworks::g_servers_alive = false;
 }

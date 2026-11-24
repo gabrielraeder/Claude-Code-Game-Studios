@@ -49,7 +49,10 @@ namespace godot {
 /// composition root needs one for a restart is story 050's decision.
 ///
 /// Hot reload: when the extension is unloaded every live RaceSim has its `built` flag cleared (`release_all`); call
-/// `create()` again afterwards. RaceSim owns no server objects, so there is no RID to free.
+/// `create()` again afterwards. RaceSim creates no RID itself, but with bodies it holds KartBody objects whose QueryCursors own
+/// engine Resources: `release_all` drops them (`dispose()` on each body) and so must run before `g_servers_alive` is cleared
+/// (`register_types.cpp`). The setup's CollisionQuery is the caller's: dispose the RaceSim before the query; a query disposed first makes
+/// every `begin_tick` refuse (one error per tick, no state change).
 class RaceSim : public RefCounted {
 	GDCLASS(RaceSim, RefCounted)
 
@@ -57,7 +60,7 @@ public:
 	/// GDScript: `RaceSim.validate_packed(setup: Dictionary) -> String`. "" when valid, else one message naming the key.
 	/// Keys: `schema_version` (int, 1), `slot_count` (int, 1..32), `slot_roles` (PackedInt32Array of slot_count roles:
 	/// 0 local, 1 bot, 2 remote), `seeds` (PackedInt64Array, 1..64 per-consumer seeds) and `event_capacity` (int, 1..4096).
-	/// Body setup (story 012), optional but all four keys together or none: `slot_vehicles` (Array of `slot_count` entries: a
+	/// Body setup (story 012), optional but all four keys together or none: `slot_vehicles` (an untyped Array, not a typed Array[Dictionary], of `slot_count` entries: a
 	/// `VehicleStats.pack_native()` Dictionary for every local and bot slot, null for a remote slot), `config`
 	/// (`KartPhysicsConfig.pack_native()`), `surfaces` (`SurfaceSet.pack_native()`) and `query` (a built CollisionQuery,
 	/// kept by reference and not owned: the caller disposes it after `dispose()` of this object). Every packed part is

@@ -254,9 +254,9 @@ race_rule="every RaceSim stage method and per-tick helper sits inside a PER_TICK
 if [ ! -f native/src/race/race_sim.cpp ]; then
 	echo "FAIL $race_rule (native/src/race/race_sim.cpp is missing)"; fails=$((fails + 1))
 else
-	inside=$(awk '/^\/\/ PER_TICK_BEGIN/ { inr = 1; next } /^\/\/ PER_TICK_END/ { inr = 0; next } inr && /^(void RaceSim::|double |bool |Basis )(begin_tick|apply_events|step_drive|step_bodies|set_remote|step_contact|step_progress_items_hazards|end_tick|write_snapshots|write_snapshot_row|project_progress|now_usec|all_finite|basis_from)\(/ { sub(/^(void RaceSim::|double |bool |Basis )/, ""); sub(/\(.*$/, ""); print }' native/src/race/race_sim.cpp | sort -u | paste -sd' ' -)
+	inside=$(awk '/^\/\/ PER_TICK_BEGIN/ { inr = 1; next } /^\/\/ PER_TICK_END/ { inr = 0; next } inr && /^(void RaceSim::|double |bool |Basis )(begin_tick|apply_events|step_drive|step_bodies|set_remote|step_contact|step_progress_items_hazards|end_tick|write_snapshots|write_snapshot_row|project_progress|all_finite|basis_from)\(/ { sub(/^(void RaceSim::|double |bool |Basis )/, ""); sub(/\(.*$/, ""); print }' native/src/race/race_sim.cpp | sort -u | paste -sd' ' -)
 		want=$(printf '%s
-' begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick write_snapshots write_snapshot_row project_progress now_usec all_finite basis_from | sort -u | paste -sd' ' -)
+' begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick write_snapshots write_snapshot_row project_progress all_finite basis_from | sort -u | paste -sd' ' -)
 		if [ "$inside" = "$want" ]; then echo "PASS $race_rule"; else
 		echo "FAIL $race_rule (inside the region: [$inside]; wanted: [$want])"; fails=$((fails + 1)); fi
 fi
