@@ -37,6 +37,7 @@
 ## Implementation Notes
 
 - Frozen reference: `kart_sim.gd:916` sets `_trick_pending`, `:931` pays it in `_land`.
+- From story 015 (2026-12-03): the QA cases must cover "a hop-only flight pays no trick boost" (ADR-0003 Validation Criteria) and the step-13 copy of EV_TOOK_OFF / EV_LANDED (with `land_airtime`, `land_impact`, `land_hop_airborne`) into `DriveState`. KartBody exposes the landing payload through `get_land_airtime()`, `get_land_impact()`, `get_land_hop_airborne()` (no snapshot slot).
 - Pads are a surface kind (`boost_pad`), read by id.
 
 ---

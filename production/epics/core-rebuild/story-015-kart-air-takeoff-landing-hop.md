@@ -1,12 +1,12 @@
 # Story 015: KartBody air: takeoff, landing and hop
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -54,10 +54,9 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/core/kart/kart_body.gd` (air)
+- `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (takeoff, landing, hop, air surface, read seams)
 - `tests/unit/kart/kart_body_air_test.gd` (new)
+- `tests/unit/kart/kart_fixtures.gd` (ramp_lip_ground, ledge_ground)
 
 ---
 
@@ -71,7 +70,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/kart/kart_body_air_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (2026-12-03)
 
 ---
 
@@ -79,3 +78,24 @@
 
 - Depends on: `production/epics/core-rebuild/story-014-kart-wall-response.md`
 - Unlocks: `production/epics/core-rebuild/story-019-drive-trick-and-pads.md`, `production/epics/core-rebuild/story-021-kart-moving-platforms.md`
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: Advisory: (1) GDD §3.1.9, E-30 and P9 described the hop as going through the gap path; the code follows ADR-0003 v4 §3 (explicit takeoff) and the GDD was aligned on the owner's yes 2026-12-03; (2) ADR-0003 §5 hop wording, landing at gap <= 1e-4 m and the §8 EV_LANDED payload (`land_hop_airborne`) amended 2026-12-03; (3) the final regression had `item_net` fail once and pass on re-run alone, the frozen-game flake TD-014 (occurrence added); (4) `step_intent` length logged as TD-021; the landing branch versus a future ground launch logged as TD-022; (5) story 019's QA cases must cover the hop-only no-trick rule and the step-13 copy (note added to story 019). Advisory test gaps (QL): a hop on a grounded no-ray tick, the 0.44 m case's ride_offset assert, exact epsilon boundaries.
+**Test Evidence**: tests/unit/kart/kart_body_air_test.gd (14 tests); production/qa/evidence/core-rebuild-story-015/ (final_codes.txt: parse, build, check, core_greps, exit_safety, unit 700/700 all 0; regression 9/10 with the item_net flake, rerun_item_net_codes.txt 0; mutation_codes.txt: 3 mutations each caught; golden unchanged). Commits 66d06e8, 80eb3ce.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: APPROVE, 3 doc should-fix items applied 2026-12-03); qa-lead (QL-TEST-COVERAGE: ADEQUATE); engine check by godot-gdextension-specialist: no problems
+
+## Calls beyond the design
+- Landing at gap <= `LANDING_GAP_EPSILON` = 1e-4 m, a named numeric guard (kart_body.h:105, kart_body.cpp:684) · kept 2026-12-03
+- Every takeoff folds `up × ride_velocity` into `velocity`; `ride_velocity` keeps its value in the air and is reset at landing (kart_body.cpp:578, :597) · kept 2026-12-03
+- "New up" at landing is the landing contact normal; impact and the along-up removal use it (kart_body.cpp:599) · kept 2026-12-03
+- Impact taken relative to `support_velocity` (zero on static ground; the mover subtraction is story 021) (kart_body.cpp:600) · kept 2026-12-03
+- `speed` taken after the basis rebuild on the landing tick, from the heading that tick publishes (kart_body.cpp:716) · kept 2026-12-03
+- Hop priority: a takeoff by gap or no ray hit on the hop tick wins; a hop needs grounded with rays hitting; only the ceiling is skipped on the hop tick, the floor at 0 stays (kart_body.cpp:585, :676, :694) · kept 2026-12-03
+- The landing payload (`land_airtime`, `land_impact`, `land_hop_airborne`) lives until `clear_events()` or `place()` (kart_body.cpp:993) · kept 2026-12-03
+- New read seams `get_air_time`, `is_hop_airborne`, `get_land_airtime`, `get_land_impact`, `get_land_hop_airborne`; snapshot layout unchanged (kart_body.h:261-269) · kept 2026-12-03
+- `hop_airborne` is cleared by a non-hop takeoff and at landing (kart_body.cpp:572, :607) · kept 2026-12-03
+- `air_time` counts the landing tick, as frozen, and resets at landing · kept 2026-12-03
+- AC-11's "launched with 5 m/s along up" uses a hop with `hop_speed` 5 as the launch, since no launch event exists yet (kart_body_air_test.gd) · kept 2026-12-03
+- Story 014 air behaviours unchanged: turnback during wall_slide_time in the air; applied grip reads 0 after an airborne tick · kept 2026-12-03

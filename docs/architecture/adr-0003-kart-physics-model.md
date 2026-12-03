@@ -353,11 +353,11 @@ After every simulated kart has stepped:
     - clamped between 0 (never below the support) and `ride_max_gap` 0.3.
   - Pitch and roll come only from the smoothed normal.
 - **Takeoff:**
-  - The kart leaves the ground when no ray hits, or when the gap above the contact plane exceeds `air_takeoff_gap` (0.45). A hop takes the same path, through `ride_velocity` (§3).
+  - The kart leaves the ground when no ray hits, or when the gap above the contact plane exceeds `air_takeoff_gap` (0.45). A hop is an explicit takeoff on the same tick (§3, P9), not a takeoff through the gap test (amended 2026-12-03, story 015).
   - On a mover, the support's point velocity is folded into `velocity` once, so the kart keeps the platform's momentum.
   - The took-off event is set.
 - **Landing:**
-  - When airborne and the gap reaches 0 or less, the kart snaps to the plane.
+  - When airborne and the gap reaches 0 or less, the kart snaps to the plane. (Amended 2026-12-03, story 015: "0 or less" is `gap <= LANDING_GAP_EPSILON` = 1e-4 m, a numeric guard: float32 rounding left the kart 1.5e-8 m above the plane on the touchdown tick, which delayed the landing one tick and broke kart-physics AC-11's impact tolerance.)
   - The impact speed is the into-ground speed relative to the support.
   - On a mover, the up-plane part of `support_velocity` is subtracted from `velocity`, so `velocity` becomes relative to the support again. The carry (§9) moves the kart with the platform from then on.
   - The velocity component along the new up is removed. Only then is `speed` taken: `speed` = velocity·heading.
@@ -463,7 +463,7 @@ This section ports the frozen owner-authoritative model (`main.gd` `_resolve_kar
   | Bit | Name | Set by | Payload fields |
   |---|---|---|---|
   | 0 | `EV_TOOK_OFF` | §5 takeoff (also the hop takeoff) | — |
-  | 1 | `EV_LANDED` | §5 landing | `land_airtime`, `land_impact` |
+  | 1 | `EV_LANDED` | §5 landing | `land_airtime`, `land_impact`, `land_hop_airborne` (amended 2026-12-03, story 015) |
   | 2 | `EV_WALL_TOUCH` | §5 first wall contact, scrape or touch | `wall_angle` |
   | 3 | `EV_WALL_IMPACT` | §5 impact (`angle >= threshold`) | `wall_angle` |
   | 4 | `EV_BUMPED` | §7 contact, received bump | `bump_strength` |
@@ -871,6 +871,7 @@ The GDD sync check is **NOT ASSESSED** for v4. This pass read only the GDD's Ope
 - ADR-0009 Anti-gravity and wall-riding (enabled: per-body gravity and up target)
 - **Amended 2026-11-22** by ADR-0007 (native simulation core): §4 tick order as `RaceSim` stages, Key Interfaces (`create(packed)`, `drive(...)` parameters, `KartIntent` internal, event pair), `hold`.
 - **Amended 2026-12-03** (owner, story 014): §5 rebound factor clamped to [1, 2] (Track Collision C5 = B); §4 step 8 wall timers age between steps 3 and 4 (kart-physics AC-4, AC-5).
+- **Amended 2026-12-03** (owner, story 015): §5 hop takeoff wording (explicit, §3); landing at gap <= 1e-4 m (`LANDING_GAP_EPSILON`); §8 EV_LANDED payload adds `land_hop_airborne`. `ride_velocity` is meaningful only while grounded (it keeps its takeoff value in the air and is reset at landing).
 - `docs/architecture/architecture.md` (API Boundaries: Kart Physics, Driving & Drift; Data Flow 1-3; Performance Budgets amended 2026-11-22)
 - `design/gdd/systems-index.md` rows 6, 9, 12, 13, 14, 26, 27
 - `production/qa/evidence/core-rebuild-story-001/perf-per-system.md`, `golden/`

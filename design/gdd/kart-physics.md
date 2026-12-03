@@ -288,11 +288,13 @@ on the wall layer**; ADR-0005's `track_check` enforces it on every baked track.
   `kart_sim.gd:923`); on a mover, subtract the up-plane part of `support_velocity` from `velocity`;
   remove the velocity component along the new up; **then** `speed = velocity · heading`. Event: landed
   (airtime, impact, `hop_airborne`). The trick boost is paid by Driving (driving-and-drift.md §3.1.10).
-- **Hop** (`intent.hop`): when grounded, add `hop_speed` to `ride_velocity`, so any takeoff goes
-  through the normal `air_takeoff_gap` path. **`hop_speed` = 0.0 through parity** (visual hop only).
-  A flight started by a hop alone sets `hop_airborne`; how "alone" is detected is **[inferred — confirm]**
-  (a takeoff by gap with rays still hitting, within the hop's rise). Physical hop: Open decision **D2**
-  (driving-and-drift.md) — see P9 for a blocking gap.
+- **Hop** (`intent.hop`): an **explicit takeoff** (P9, decided in ADR-0003 v4 §3). When grounded with
+  rays hitting and `hop_speed > 0`, the body sets `ride_velocity = hop_speed` and takes off on the same
+  tick: `EV_TOOK_OFF` and `EV_HOP_AIRBORNE` are set and `hop_airborne` = true; for that tick only the
+  ride ceiling (`ride_max_gap`) is bypassed (the floor at 0 stays). A takeoff by gap or by no ray hit on
+  the same tick wins, and the hop adds nothing. `hop_airborne` is cleared by any other takeoff and at
+  landing (story 015, 2026-12-03). **`hop_speed` = 0.0 through parity** (visual hop only). Physical
+  hop: Open decision **D2** (driving-and-drift.md).
 
 #### 3.1.10 Up smoothing and basis (ADR-0003 §4 step 7; ADR-0001 §3)
 
@@ -685,7 +687,7 @@ the acceptance bound is 1 mm over 600 ticks (AC-16).
 | E-27 | Remote kart's `distance` stale or at a junction | 2 m broadphase margin; invalid progress tests against all; story 022 brute-force cross-check requires zero misses. |
 | E-28 | Figure-eight course (self-crossing at the same height) | All-pairs fallback via the ADR-0004 `self_crossing` flag. |
 | E-29 | Reversing into a wall | Impact and scrape still apply (θ uses velocity); frozen turnback requires `speed > 0`, so none while reversing. |
-| E-30 | Physical hop with the current spring clamp | With `hop_speed > 0`, the grounded clamp at 0.3 m (< 0.45 takeoff gap) cancels the hop before it can take off — see P9. Unreachable through parity (`hop_speed = 0`). |
+| E-30 | Physical hop with the current spring clamp | Resolved by P9 (ADR-0003 v4 §3): the hop is an explicit takeoff and the ride ceiling is bypassed on the hop tick, so the 0.3 m clamp no longer cancels it. Unreachable through parity (`hop_speed = 0`). |
 | E-31 | **Degenerate: ramming** | The Cart loses ≤ 10% speed and pushes 1.5 vs 0.7; the Bike loses up to 40%. A Cart driver can trade 10% to cost a Bike 40%. This is the designed asymmetry ("knocked harder"), but if ramming beats racing the line it becomes a dominant strategy (Sirlin: degenerate, not mastery). Playtest check AC-X3. |
 | E-32 | **Degenerate: wall-riding** | Not profitable on the shipped tracks: pinned at θ < 10° the drag rate is 0.8 × 2 = 1.6 /s, i.e. 41.6 m/s² of deceleration at 26 m/s vs `accel` 14. If Driving's acceleration is a constant `accel` below the cap, the pinned equilibrium is 14 / 1.6 = 8.75 m/s. A future low-drag wall attribute could change this; `track_check` or design review should flag `scrape_drag` < 1. |
 
@@ -868,7 +870,7 @@ driving-and-drift.md AC-P1/AC-P2, not repeated here)
 | **P6** | **Body while sinking / falling** (frozen: speed, velocity, knock zeroed every tick; a fall keeps falling to `ground_y`) | A. controller sends a `hold` each tick; B. a `frozen` body mode set by Fall & Respawn; C. a "sink" event that parks the body until respawn | Decide in the Fall & Respawn GDD; **B** looks simplest (no per-tick events, one flag in the snapshot already exists: `sinking`). Needs an ADR-0003 amendment. |
 | P7 | Frozen per-track `wall_drag_mult` (2.0 on both tracks) on the new core | per `WallAttr` scrape drag (2.0 for the migrated tracks' wall attributes); drop it | Per `WallAttr`, set to 2.0 for Castle Circuit and Dungeon Depths walls, so parity holds. |
 | P8 | Vertical contact gate: whose `bump_max_height_diff` | the smaller of the two (frozen); kart i's (ADR-0003 wording) | Smaller of the two — symmetric and frozen. |
-| **P9** | **Physical hop cannot take off through the spring** | the grounded clamp at `ride_max_gap` 0.3 m (< `air_takeoff_gap` 0.45) cancels any `hop_speed`; options: skip the ceiling clamp on a hop tick; take off directly when `ride_velocity` exceeds a threshold; keep hop visual | No action through parity (`hop_speed = 0`). Raise with the technical director before **D2** is decided: ADR-0003's own test "a hop lifts through `ride_velocity` and takes off past `air_takeoff_gap`" is unreachable as written. |
+| **P9** | **Physical hop cannot take off through the spring** | options: skip the ceiling clamp on a hop tick; take off directly when `ride_velocity` exceeds a threshold; keep hop visual | **Decided** (ADR-0003 v4 §3, 2026-11-22): the hop is an explicit takeoff on the same tick with the ride ceiling bypassed for that tick; implemented in story 015 (2026-12-03). |
 | D2 | Physical hop after A1 | see `design/gdd/driving-and-drift.md` Open decisions | Owned there; blocked on P9. |
 | D3 | Parity tolerances | see `design/gdd/driving-and-drift.md` Open decisions | Owned there; this GDD's AC-P1 uses the same gate. |
 
