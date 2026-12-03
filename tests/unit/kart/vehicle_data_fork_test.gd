@@ -277,6 +277,48 @@ func _bad_vehicles() -> Array[Array]:
 	s = _cart()
 	s.ground_probe_points = PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])
 	cases.append(["five probe points", s, "ground_probe_points"])
+	# Story 009 load-check fixes (owner-approved 2026-12-03).
+	s = _cart()
+	s.drift_tier_times = PackedFloat32Array([0.9, 1.9, 3.0, 4.0])
+	s.drift_boost_times = PackedFloat32Array([0.0, 0.7, 1.1, 1.6, 2.0])
+	cases.append(["four drift tiers, boost times consistent", s, "drift_tier_times"])
+	s = _cart()
+	s.drift_tier_times = PackedFloat32Array([0.9, 1.9])
+	s.drift_boost_times = PackedFloat32Array([0.0, 0.7, 1.1])
+	cases.append(["two drift tiers, boost times consistent", s, "drift_tier_times"])
+	s = _cart()
+	s.drift_boost_times = PackedFloat32Array([0.1, 0.7, 1.1, 1.6])
+	cases.append(["boost index 0 not 0.0 (E-23)", s, "drift_boost_times"])
+	s = _cart()
+	s.drift_boost_times = PackedFloat32Array([0.0, 0.7, 0.5, 1.6])
+	cases.append(["decreasing boost times (E-23)", s, "drift_boost_times"])
+	s = _cart()
+	s.drift_boost_times = PackedFloat32Array([0.0, -0.1, 1.1, 1.6])
+	cases.append(["negative boost time", s, "drift_boost_times"])
+	s = _cart()
+	s.radius = 0.0
+	cases.append(["radius 0", s, "radius"])
+	s = _cart()
+	s.sweep_center_height = 0.0
+	cases.append(["sweep_center_height 0", s, "sweep_center_height"])
+	s = _cart()
+	s.probe_lift = -0.1
+	cases.append(["negative probe_lift", s, "probe_lift"])
+	s = _cart()
+	s.ride_snap_margin = -0.1
+	cases.append(["negative ride_snap_margin", s, "ride_snap_margin"])
+	s = _cart()
+	s.up_smoothing = 0.0
+	cases.append(["up_smoothing 0", s, "up_smoothing"])
+	s = _cart()
+	s.air_up_smoothing = 0.0
+	cases.append(["air_up_smoothing 0", s, "air_up_smoothing"])
+	s = _cart()
+	s.ride_max_gap = s.air_takeoff_gap
+	cases.append(["ride_max_gap equal to air_takeoff_gap", s, "ride_max_gap"])
+	s = _cart()
+	s.ride_max_gap = 0.0
+	cases.append(["ride_max_gap 0 (GDD section 7 range is (0, air_takeoff_gap))", s, "ride_max_gap"])
 	return cases
 
 
@@ -317,6 +359,63 @@ func test_hit_profile_and_start_boost_counts_are_pinned() -> void:
 	assert_int(KartDataCheck.HIT_PROFILE_COUNT).is_equal(3)
 	assert_int(VehicleStats.START_BOOST_COUNT).is_equal(4)
 	assert_int(KartDataCheck.START_BOOST_COUNT).is_equal(4)
+	assert_int(VehicleStats.DRIFT_TIER_COUNT).is_equal(3)
+	assert_int(KartDataCheck.DRIFT_TIER_COUNT).is_equal(3)
+	assert_int(VehicleStats.DRIFT_TIER_COUNT + 1).is_equal(VehicleStats.START_BOOST_COUNT)
+
+
+func test_pairing_rejects_a_wall_skin_not_below_the_radius_and_accepts_the_shipped_pair() -> void:
+	# Arrange
+	var config: KartPhysicsConfig = load(KartDataLoader.CONFIG_PATH)
+	var stats: VehicleStats = _cart()
+	# Act / Assert: shipped data pairs.
+	assert_str(KartDataLoader.pair_problem(stats, config)).is_empty()
+	assert_object(KartDataLoader.load_vehicle(KartDataLoader.CART_PATH, config)).is_not_null()
+	assert_object(KartDataLoader.load_vehicle(KartDataLoader.BIKE_PATH, config)).is_not_null()
+	# Skin equal to the radius and above it are refused; each side alone is still valid.
+	var wide: KartPhysicsConfig = config.duplicate()
+	wide.wall_skin = stats.radius
+	assert_str(wide.layout_error()).is_empty()
+	assert_str(KartDataLoader.pair_problem(stats, wide)).contains("wall_skin")
+	wide.wall_skin = stats.radius + 0.5
+	assert_str(KartDataLoader.pair_problem(stats, wide)).contains("wall_skin")
+	assert_str(KartDataLoader.pair_problem(null, config)).is_not_empty()
+	assert_str(KartDataLoader.pair_problem(stats, null)).is_not_empty()
+	# The loader path refuses the pair too (a saved good vehicle, a wide-skin config).
+	var path: String = "user://story009_pair_vehicle.tres"
+	assert_int(ResourceSaver.save(stats, path)).is_equal(OK)
+	var result: Array = [null]
+	refuses(func() -> void: result[0] = KartDataLoader.load_vehicle(path, wide), "wall_skin")
+	assert_object(result[0]).is_null()
+	DirAccess.remove_absolute(path)
+
+
+func test_bot_push_mult_edges_are_checked_on_both_sides() -> void:
+	# Arrange / Act / Assert: -0.1 is refused, the ends 0.0 and 1.0 are accepted, on the GDScript and native sides.
+	for c in [[-0.1, false], [0.0, true], [1.0, true]]:
+		var config: KartPhysicsConfig = (load(KartDataLoader.CONFIG_PATH) as KartPhysicsConfig).duplicate()
+		config.bot_push_mult = c[0]
+		var gd: String = config.layout_error()
+		var native: String = KartDataCheck.validate_config(config.pack_native())
+		assert_bool(gd.is_empty()).override_failure_message("GDScript %s: %s" % [c, gd]).is_equal(c[1])
+		assert_bool(native.is_empty()).override_failure_message("native %s: %s" % [c, native]).is_equal(c[1])
+		assert_bool(KartDataLoader.config_problem(config).is_empty()).is_equal(c[1])
+
+
+func test_bot_push_mult_doc_comment_states_the_range_and_the_fork() -> void:
+	# Arrange: the ## lines right above the declaration.
+	var source: PackedStringArray = FileAccess.get_file_as_string("res://src/core/kart/kart_physics_config.gd").split("\n")
+	var at: int = -1
+	for i in source.size():
+		if source[i].begins_with("@export var bot_push_mult: "):
+			at = i
+	assert_int(at).is_greater(1)
+	var doc: String = source[at - 2].strip_edges() + " " + source[at - 1].strip_edges()
+	# Assert
+	assert_bool(source[at - 2].begins_with("## ") and source[at - 1].begins_with("## ")).is_true()
+	assert_str(doc).contains("bots push humans less")
+	assert_str(doc).contains("In [0, 1]")
+	assert_str(doc).contains("Forked from the frozen NetConfig")
 
 
 func test_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file() -> void:

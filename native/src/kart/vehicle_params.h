@@ -27,6 +27,8 @@ constexpr int64_t MAX_PROBE_POINTS = 4;
 constexpr int HIT_PROFILE_STRIDE = 3;
 /// Exactly this many hit slowdown profiles (light, medium, heavy).
 constexpr int64_t HIT_PROFILE_COUNT = 3;
+/// Exactly this many drift tiers (Driving and Drift GDD section 7); drift_boost_times has one more entry.
+constexpr int64_t DRIFT_TIER_COUNT = 3;
 /// Exactly this many start boost entries (no boost, then levels 1 to 3).
 constexpr int64_t START_BOOST_COUNT = 4;
 /// Most wall slide sweeps per tick (ADR-0002 budget, asserted at load).
@@ -84,7 +86,8 @@ struct KartConfigParams {
 };
 
 /// Checks a packed vehicle (VehicleStats.pack_native()): unknown keys, every key and Variant type, finite values and
-/// the load rules (Driving and Drift AC-23: ascending tier times, boost times = tiers + 1). Returns "" when valid,
+/// the load rules (Driving and Drift AC-23 and E-23: exactly DRIFT_TIER_COUNT ascending tier times, boost times = tiers + 1
+/// with index 0 exactly 0 and non-decreasing; Kart Physics section 7 structural ranges). Returns "" when valid,
 /// otherwise a message naming the key. When `r_out` is not null it is filled from a valid packed vehicle (untouched
 /// on a problem). Load-time only: it allocates.
 godot::String parse_vehicle(const godot::Dictionary &p_packed, VehicleParams *r_out);

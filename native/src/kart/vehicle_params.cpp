@@ -150,6 +150,47 @@ String parse_vehicle(const Dictionary &p_packed, VehicleParams *r_out) {
 	if (out.drift_boost_times.size() != tiers.size() + 1) {
 		return where + String(" key 'drift_boost_times' has ") + inum((int64_t)out.drift_boost_times.size()) + " entries, expected " + inum((int64_t)tiers.size() + 1) + " (tiers + 1)";
 	}
+	if ((int64_t)tiers.size() != DRIFT_TIER_COUNT) {
+		return where + String(" key 'drift_tier_times' has ") + inum((int64_t)tiers.size()) + " entries, expected " + inum(DRIFT_TIER_COUNT) + " (3 tiers)";
+	}
+	// Driving and Drift E-23: index 0 is "no tier" and pays exactly 0, every entry >= 0, non-decreasing.
+	const std::vector<double> &boosts = out.drift_boost_times;
+	if (boosts[0] != 0.0) {
+		return where + String(" key 'drift_boost_times'[0] is ") + num(boosts[0]) + " (index 0 is no tier and pays 0.0)";
+	}
+	for (size_t i = 1; i < boosts.size(); i++) {
+		if (boosts[i] < 0.0) {
+			return where + String(" key 'drift_boost_times'[") + inum((int64_t)i) + "] is " + num(boosts[i]) + " (>= 0)";
+		}
+		if (boosts[i] < boosts[i - 1]) {
+			return where + String(" key 'drift_boost_times'[") + inum((int64_t)i) + "] is below [" + inum((int64_t)i - 1) + "] (non-decreasing)";
+		}
+	}
+	// Kart Physics GDD section 7 structural ranges.
+	if (!(out.radius > 0.0)) {
+		return where + String(" key 'radius' is ") + num(out.radius) + " (> 0)";
+	}
+	if (!(out.sweep_center_height > 0.0)) {
+		return where + String(" key 'sweep_center_height' is ") + num(out.sweep_center_height) + " (> 0)";
+	}
+	if (!(out.probe_lift >= 0.0)) {
+		return where + String(" key 'probe_lift' is ") + num(out.probe_lift) + " (>= 0)";
+	}
+	if (!(out.ride_snap_margin >= 0.0)) {
+		return where + String(" key 'ride_snap_margin' is ") + num(out.ride_snap_margin) + " (>= 0)";
+	}
+	if (!(out.up_smoothing > 0.0)) {
+		return where + String(" key 'up_smoothing' is ") + num(out.up_smoothing) + " (> 0)";
+	}
+	if (!(out.air_up_smoothing > 0.0)) {
+		return where + String(" key 'air_up_smoothing' is ") + num(out.air_up_smoothing) + " (> 0)";
+	}
+	if (!(out.ride_max_gap > 0.0)) {
+		return where + String(" key 'ride_max_gap' is ") + num(out.ride_max_gap) + " (> 0)";
+	}
+	if (!(out.ride_max_gap < out.air_takeoff_gap)) {
+		return where + String(" key 'ride_max_gap' is ") + num(out.ride_max_gap) + ", not below air_takeoff_gap " + num(out.air_takeoff_gap);
+	}
 	if (out.start_boost_times.size() != (size_t)START_BOOST_COUNT) {
 		return where + String(" key 'start_boost_times' has ") + inum((int64_t)out.start_boost_times.size()) + " entries, expected " + inum(START_BOOST_COUNT) + " (no boost, then levels 1 to 3)";
 	}

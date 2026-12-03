@@ -36,14 +36,28 @@ static func config_problem(config: KartPhysicsConfig) -> String:
 	return problem
 
 
+## "" when [param stats] and [param config] fit together, otherwise the first problem. The one pairing rule is
+## wall_skin < radius (Kart Physics GDD section 7: the skin is well under the vehicle radius). GDScript only: no native
+## class holds both yet, so the native side has no pair check. Each argument is also checked on its own by
+## vehicle_problem() and config_problem(); this one does not repeat that.
+static func pair_problem(stats: VehicleStats, config: KartPhysicsConfig) -> String:
+	if stats == null or config == null:
+		return "vehicle or kart physics config is null"
+	if not (config.wall_skin < stats.radius):
+		return "wall_skin %s is not below the vehicle radius %s" % [config.wall_skin, stats.radius]
+	return ""
+
+
 ## Loads a VehicleStats; null (with an error naming the file and the problem) when it is missing, of the wrong type
-## or rejected by vehicle_problem().
-static func load_vehicle(path: String) -> VehicleStats:
+## or rejected by vehicle_problem(). With a non-null [param config] it is also rejected by pair_problem().
+static func load_vehicle(path: String, config: KartPhysicsConfig = null) -> VehicleStats:
 	var stats: VehicleStats = load(path) as VehicleStats
 	if stats == null:
 		push_error("KartDataLoader: %s is not a VehicleStats" % path)
 		return null
 	var problem: String = vehicle_problem(stats)
+	if problem.is_empty() and config != null:
+		problem = pair_problem(stats, config)
 	if not problem.is_empty():
 		push_error("KartDataLoader: %s rejected: %s" % [path, problem])
 		return null

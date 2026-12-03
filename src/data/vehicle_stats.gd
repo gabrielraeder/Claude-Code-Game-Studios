@@ -227,6 +227,9 @@ const HIT_PROFILE_STRIDE: int = 3
 ## Exactly this many hit slowdown profiles (light, medium, heavy: index 0, 1, 2; Driving and Drift GDD 3.2).
 ## Mirrored as KartDataCheck.HIT_PROFILE_COUNT. A format number, not tuning.
 const HIT_PROFILE_COUNT: int = 3
+## Exactly this many drift tiers: drift_tier_times has this many entries and drift_boost_times one more (Driving and
+## Drift GDD section 7: 3 entries, brief: 3 tiers). Mirrored as KartDataCheck.DRIFT_TIER_COUNT. A format number, not tuning.
+const DRIFT_TIER_COUNT: int = 3
 ## Exactly this many start boost entries: index 0 is "no boost", then levels 1, 2, 3 (Driving and Drift GDD
 ## 3.2 and 3.1.9). Mirrored as KartDataCheck.START_BOOST_COUNT. A format number, not tuning.
 const START_BOOST_COUNT: int = 4
@@ -290,6 +293,12 @@ func pack_native() -> Dictionary:
 ## - every float is finite;
 ## - drift_tier_times has at least one entry, the first is > 0, and each entry is after the one before;
 ## - drift_boost_times has exactly one more entry than drift_tier_times (index 0 is "no tier");
+## - drift_tier_times has exactly DRIFT_TIER_COUNT entries (checked after the line above, so a wrong-length
+##   boost list is named first);
+## - drift_boost_times[0] is exactly 0.0, every entry is >= 0 and the list is non-decreasing (Driving and Drift E-23);
+## - radius, sweep_center_height, up_smoothing, air_up_smoothing and ride_max_gap are > 0; probe_lift and
+##   ride_snap_margin are >= 0; ride_max_gap < air_takeoff_gap (Kart Physics GDD section 7; the pairing rule
+##   wall_skin < radius is in KartDataLoader.pair_problem);
 ## - start_boost_times has exactly START_BOOST_COUNT finite entries (index 0 is "no boost");
 ## - ground_probe_points has MIN_PROBE_POINTS to MAX_PROBE_POINTS finite points;
 ## - hit_slowdown_profiles has exactly HIT_PROFILE_COUNT entries, none null, every value finite, duration >= 0,
@@ -313,6 +322,31 @@ func layout_error() -> String:
 	for i in drift_boost_times.size():
 		if not is_finite(drift_boost_times[i]):
 			return "drift_boost_times[%d] is not finite" % i
+	if drift_tier_times.size() != DRIFT_TIER_COUNT:
+		return "drift_tier_times has %d entries, expected %d (3 tiers)" % [drift_tier_times.size(), DRIFT_TIER_COUNT]
+	if drift_boost_times[0] != 0.0:
+		return "drift_boost_times[0] is %s (index 0 is no tier and pays 0.0)" % drift_boost_times[0]
+	for i in range(1, drift_boost_times.size()):
+		if drift_boost_times[i] < 0.0:
+			return "drift_boost_times[%d] is %s (>= 0)" % [i, drift_boost_times[i]]
+		if drift_boost_times[i] < drift_boost_times[i - 1]:
+			return "drift_boost_times[%d] is %s, below [%d] %s (non-decreasing)" % [i, drift_boost_times[i], i - 1, drift_boost_times[i - 1]]
+	if not (radius > 0.0):
+		return "radius is %s (> 0)" % radius
+	if not (sweep_center_height > 0.0):
+		return "sweep_center_height is %s (> 0)" % sweep_center_height
+	if not (probe_lift >= 0.0):
+		return "probe_lift is %s (>= 0)" % probe_lift
+	if not (ride_snap_margin >= 0.0):
+		return "ride_snap_margin is %s (>= 0)" % ride_snap_margin
+	if not (up_smoothing > 0.0):
+		return "up_smoothing is %s (> 0)" % up_smoothing
+	if not (air_up_smoothing > 0.0):
+		return "air_up_smoothing is %s (> 0)" % air_up_smoothing
+	if not (ride_max_gap > 0.0):
+		return "ride_max_gap is %s (> 0)" % ride_max_gap
+	if not (ride_max_gap < air_takeoff_gap):
+		return "ride_max_gap is %s, not below air_takeoff_gap %s" % [ride_max_gap, air_takeoff_gap]
 	if start_boost_times.size() != START_BOOST_COUNT:
 		return "start_boost_times has %d entries, expected %d (no boost, then levels 1 to 3)" % [start_boost_times.size(), START_BOOST_COUNT]
 	for i in start_boost_times.size():
