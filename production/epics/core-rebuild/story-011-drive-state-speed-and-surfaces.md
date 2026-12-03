@@ -30,7 +30,7 @@
 
 - [ ] **Acceleration.** Cart, full throttle on road from 0: target speed reaches 26.0 m/s at 1.857 s +/- 1 tick and never exceeds 26.0; Bike reaches 24.96 m/s at 1.371 s +/- 1 tick (Driving & Drift AC-1).
 - [ ] **Boost cap and decay.** With `boost_time > 0`, target speed never exceeds 35.1 (Cart) / 33.696 (Bike) m/s and reaches 35.1 from 26.0 in 0.217 s +/- 1 tick with throttle 0; from 35.1 with no boost the Cart returns to 26.0 in 0.506 s +/- 1 tick, monotonically (Driving & Drift AC-2, AC-3).
-- [ ] **Floor surfaces.** Cart on grass at full throttle settles at 14.158 +/- 0.01 m/s, on mud at 10.211 +/- 0.01 m/s, with the surface looked up in `SurfaceSet` by `snapshot.surface_id` (Driving & Drift AC-4).
+- [ ] **Floor surfaces.** Cart on grass at full throttle settles at 14.158 +/- 0.01 m/s, on mud at 10.211 +/- 0.01 m/s, with the surface looked up in `SurfaceSet` by the surface id passed as an argument, `drive(input_row, surface_id, dt)` (not read from `snapshot.surface_id`) (Driving & Drift AC-4).
 - [ ] **No slope gravity.** On a stub snapshot with a 10° slope, `drive()`'s `target_speed` equals the flat-ground output (Driving & Drift AC-5).
 
 ---
@@ -40,8 +40,8 @@
 - `DriveState.drive()` re-implements the frozen control law in `src/gameplay/driving/`, re-typed against `KartSnapshot` / `KartIntent`; nothing is imported from `src/legacy/` (read `kart_sim.gd` as reference only).
 - No numeric tuning literal other than 0/1/-1 in `drive()` (Driving & Drift AC-21).
 - **Deviation (review):** ADR-0003 and this story say the surface is looked up by `snapshot.surface_id`; as built (ADR-0003 amended, ADR-0007) the surface id is an argument of `drive(input_row, surface_id, dt)` and the speed, grounded flag and up are DriveState snapshot fields. Story 012 owns the copy from the body (its acceptance criterion "Drive wiring").
-- **Divergence from the frozen law, GDD Open decision D6:** `floor_drag_mult` (`base_cap = max_speed / max(floor_drag_mult, 1)`) is not implemented; the base cap is `max_speed`. Its frozen source was never traced (INTENT UNKNOWN), so no shipped value is known to lower the cap. Open until the owner decides D6 (drop it, or map it to a surface field).
-- The GDD AC-3 example (0.506 s) assumes throttle held (with throttle 0 coast drag adds 5 m/s2 and the time is about 0.396 s). The test holds throttle; the AC text is the owner's to clarify.
+- **Divergence from the frozen law, GDD Open decision D6:** `floor_drag_mult` (`base_cap = max_speed / max(floor_drag_mult, 1)`) is not implemented; the base cap is `max_speed`. Its frozen source was never traced (INTENT UNKNOWN), so no shipped value is known to lower the cap. **Closed:** D6 not applied (owner, 2026-11-24 kept; 2026-12-03 GDD aligned, term removed from GDD §3.1.2 and §4.1).
+- The GDD AC-3 example (0.506 s) assumes throttle held (with throttle 0 coast drag adds 5 m/s2 and the time is about 0.396 s). The test holds throttle. **Resolved:** GDD AC-3 says throttle held (owner, 2026-11-24, commit f0105e7).
 
 ---
 
@@ -62,7 +62,7 @@
 - `native/src/drive/surface_params.h`, `native/src/drive/surface_params.cpp` (new: packed `SurfaceSet` -> native table, validated)
 - `native/src/register_types.cpp` (`DriveState` registered)
 - `src/data/surface_type.gd`, `src/data/surface_set.gd` (additive: `pack_native()`, `NATIVE_ROW_KEYS`, `NATIVE_SCHEMA_VERSION`)
-- `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` (new, 42 cases)
+- `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` (new, 42 cases; 44 after the 2026-12-03 review gaps: E-17 and the equal-cap tie)
 - `tools/core_greps.sh` (two rules: no numeric literal in the drive PER_TICK region; drive names no CollisionQuery/KartBody/src/legacy)
 
 ---
@@ -77,7 +77,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [x] Created; 42 cases pass (`production/qa/evidence/core-rebuild-story-011/drive_test_r2_1.txt`); measured numbers in `measured_numbers.txt`. Story left In Progress: close-out (own-calls question) is the owner's.
+**Status**: [x] Created; 42 cases pass (`production/qa/evidence/core-rebuild-story-011/drive_test_r2_1.txt`); measured numbers in `measured_numbers.txt`. 2026-12-03 review gaps (E-17, equal-cap tie, fixture constants): 44 cases pass (`close-fix-drive-suite-rerun-2026-12-03.txt`); both new tests seen failing against a mutation (`close-fix-watch-fail-2026-12-03.txt`, `close-fix-watch-fail-equal-cap-2026-12-03.txt`). Story left In Progress: close-out (own-calls question) is the owner's.
 
 ---
 

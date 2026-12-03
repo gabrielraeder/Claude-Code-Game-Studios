@@ -13,6 +13,15 @@ const ROAD_ID: int = 0
 const UNKNOWN_ID: int = 150
 ## Seconds per tick (GDScript keeps its own copy of SIM_DT; the native one is separate).
 const DT: float = 1.0 / 60.0
+## The Cart's grass cap, m/s: max_speed 26.0 x grass max_speed_frac 0.55 (Driving and Drift GDD 4.1, "Cart surface caps").
+const CART_GRASS_CAP: float = 14.3
+## Slack (m/s) for "has eased down to the grass cap": the +/- 0.01 m/s of the settled-speed criterion (story 011
+## acceptance criterion "Floor surfaces", Driving and Drift AC-4). Drag keeps the settled speed just under the cap.
+const CAP_REACHED_TOLERANCE: float = 0.01
+## A Cart test speed, m/s, between the grass cap (14.3) and max_speed (26.0) of GDD 4.1: a grounded grass tick would ease
+## it down and a boost push would raise it, so a test that sees it unchanged (air, dt = 0) or rising (a boost with no
+## coast) shows the rule it pins. Not a GDD number; any value strictly between the two caps works.
+const SPEED_BETWEEN_CAPS: float = 20.0
 
 
 ## The core SurfaceSet, checked by SurfaceSet.load_checked (null with an error when it is broken).
@@ -73,4 +82,18 @@ static func packed_with_column(vehicle_path: String, kind: StringName, key: Stri
 	var at: int = ids.find(surface_id(kind))
 	rows[at * SurfaceType.NATIVE_ROW_KEYS.size() + SurfaceType.NATIVE_ROW_KEYS.find(key)] = value
 	result["surfaces"]["rows"] = rows
+	return result
+
+
+## The packed dictionary where, while boosting on [param kind], the base cap equals the surface cap exactly: the surface's
+## boost_ignores is 0 (so the surface cap stays in force under a boost) and the vehicle's boost_speed_mult is set to the
+## very same double as the surface's packed max_speed_frac, so max_speed x boost_speed_mult == max_speed x max_speed_frac
+## bit for bit. Not a real vehicle: with shipped data (boost_speed_mult >= 1, max_speed_frac < 1) the tie cannot occur,
+## so this is the only way to reach the tie rule of GDD 4.2 / frozen kart_sim.gd `cap >= surface_cap`.
+static func packed_equal_cap(vehicle_path: String, kind: StringName) -> Dictionary:
+	var result: Dictionary = packed_with_column(vehicle_path, kind, "boost_ignores", 0.0)
+	var ids: PackedInt32Array = result["surfaces"]["ids"]
+	var rows: PackedFloat64Array = result["surfaces"]["rows"]
+	var at: int = ids.find(surface_id(kind))
+	result["vehicle"]["boost_speed_mult"] = rows[at * SurfaceType.NATIVE_ROW_KEYS.size() + SurfaceType.NATIVE_ROW_KEYS.find("max_speed_frac")]
 	return result

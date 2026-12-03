@@ -98,12 +98,12 @@ Speed is a signed scalar along the heading. Applied in this exact order each gro
 matters for parity):
 
 1. **Slope gravity** (frozen: here; new core: in the body, ADR-0003 §1 — Driving omits it).
-2. **Cap** = `min(base_cap, surface_cap)` where `base_cap = max_speed / max(floor_drag_mult, 1)`, or
-   `max_speed × boost_speed_mult` while boosting (a boost replaces the floor term entirely).
+2. **Cap** = `min(base_cap, surface_cap)` where `base_cap = max_speed`, or
+   `max_speed × boost_speed_mult` while boosting.
    `surface_cap = max_speed × max_speed_frac` of the surface in force, or no cap when there is no
    surface, `max_speed_frac >= 1`, or the kart is boosting on a surface with `boost_ignores = true`.
-   **INTENT UNKNOWN:** `floor_drag_mult` comes from the frozen `TrackModel.Query` (a per-floor drag
-   value of the spline track); no shipped data has been traced to it here. See Open decision D6.
+   The frozen per-floor term `floor_drag_mult` (`max_speed / max(floor_drag_mult, 1)`, from the
+   frozen `TrackModel.Query`) is not applied on the new core: Open decision D6, closed.
 3. **Push:** while boosting, push = `accel × boost_accel_mult` *regardless of throttle*; otherwise
    `accel × throttle`. Push only raises speed toward the cap and never past it.
 4. **Brake:** above 0 speed, subtract `brake × brake_input`; at or below 0, reverse at
@@ -415,7 +415,7 @@ Pillar 3 (do not ship rough) pull toward A or B. This is an open decision, not r
 ### 4.1 Speed cap
 
 ```
-base_cap    = boosting ? max_speed × boost_speed_mult : max_speed / max(floor_drag_mult, 1)
+base_cap    = boosting ? max_speed × boost_speed_mult : max_speed
 surface_cap = (no surface, or max_speed_frac >= 1, or (boosting and boost_ignores)) ? ∞
               : max_speed × max_speed_frac
 cap         = min(base_cap, surface_cap)
@@ -424,7 +424,6 @@ cap         = min(base_cap, surface_cap)
 |---|---|---|
 | `max_speed` | unboosted top speed | 24.96-26.0 m/s |
 | `boost_speed_mult` | boosted cap multiplier | 1.35 |
-| `floor_drag_mult` | frozen track floor term (INTENT UNKNOWN) | values `< 1` are ignored |
 | `max_speed_frac` | surface share of `max_speed` | 0.4-1.0 (export range 0.05-1.0) |
 
 Examples: Cart boosted cap 26.0 × 1.35 = **35.1 m/s**; Bike 24.96 × 1.35 = **33.696 m/s**.
@@ -588,7 +587,7 @@ Cart at the rubble cap 15.6 m/s: frequency 0.8 × 15.6 = 12.48 Hz; heading ampli
 | E-26 | Slowdown while already below its floor | No change. |
 | E-27 | Reversing | Steering is inverted (`sign(v)`); `high_speed_steer_damp` does not apply (`v/max_speed` clamped at 0); a drift cannot start. |
 | E-28 | Rubble at near-zero speed | No wobble (`|v| <= 0.001`); phase does not advance. |
-| E-29 | `floor_drag_mult < 1` | Ignored (`max(…, 1)`); a boost ignores it entirely. |
+| E-29 | `floor_drag_mult < 1` | Not applicable on the new core: the term is not applied (D6, closed). Frozen: ignored (`max(…, 1)`). |
 | E-30 | Start stall | Throttle is 0 for 1.0 s; steering and brake work. |
 | E-31 | Hop pressed with `hop_speed = 0` (new core) | No physical change; the trick timer still starts. |
 | E-32 | Trick armed but airtime < 0.25 s | No trick boost; the arm is cleared on landing. |
@@ -744,7 +743,7 @@ allows float accumulation.
 | **D3** | **Parity tolerances** | keep ADR-0003's (lap ±2%, sectors ±3%, top speed ±1%, drift boosts ±1 per tier per lap, counts exact); move any of them at the A1 sign-off | Keep as stated until the noise floor is measured; the owner may move them at A1. |
 | D4 | Drift start on a held button (E-3) | keep level-triggered (frozen); require a fresh press (MK-style) | Keep frozen behaviour through parity; revisit at A1 if it feels wrong. INTENT UNKNOWN. |
 | D5 | Where the pad boost duration lives on the new core (frozen: per track, 1.10 / 0.80) | per track (Course/Track data); per `boost_pad` `SurfaceType` (one value, loses the per-track difference); several pad kinds | Per track, to keep parity; needs a Track Features / ADR-0004 owner. |
-| D6 | `floor_drag_mult` (frozen track floor term, INTENT UNKNOWN) | drop it; map it to a surface field | Trace its frozen source first; if no shipped track sets it below the cap, drop it. |
+| D6 | `floor_drag_mult` (frozen track floor term, INTENT UNKNOWN) | drop it; map it to a surface field | **Closed: not applied** (owner, 2026-11-24 kept; 2026-12-03 GDD aligned). The base cap is `max_speed` (§3.1.2, §4.1). |
 | D7 | Whether a boost pad or trick ramp should cut a slick tail (§3.1.7, E-15) | no (frozen, parity default); yes | No through parity. |
 
 ---
@@ -764,3 +763,4 @@ allows float accumulation.
 |---|---|---|
 | 2026-11-22 | First draft, reverse-documented from `src/legacy` at `00b5afc` | game-designer (orchestrated run) |
 | 2026-11-24 | AC-3: throttle held (owner decision, story 011 review) | owner |
+| 2026-12-03 | D6 closed, `floor_drag_mult` not applied: term removed from §3.1.2 and the §4.1 formula and variable table, E-29 marked not applicable (owner, 2026-11-24 kept; 2026-12-03 GDD aligned; core-rebuild story 011) | owner |

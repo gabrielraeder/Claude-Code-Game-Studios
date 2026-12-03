@@ -13,7 +13,8 @@ extends GdUnitTestSuite
 ##   No slope gravity (AC-5)
 ##       test_target_speed_on_a_10_degree_slope_snapshot_equals_flat_output
 ##   Determinism (AC-22): test_two_runs_give_bit_identical_intent_streams
-## Plus: surface rules (test_entering_grass_*, test_boost_on_grass_*, test_neutral_*, test_unknown_surface_*), edge cases
+## Plus: surface rules (test_entering_grass_*, test_boost_on_grass_* for E-18, test_boost_ending_on_grass_* for E-17,
+## test_equal_base_and_surface_caps_* for the cap tie, test_neutral_*, test_unknown_surface_* for E-16), edge cases
 ## (test_air_*, test_zero_dt_*), data (test_packed_surface_*, test_validate_*), and the factory and guards (test_create_*,
 ## test_unbuilt_*, test_dispose_*).
 
@@ -51,6 +52,9 @@ const BIKE_BOOST_RISE_TIME: float = 0.160
 ## overspeed_decel (18) the drop would be 0.5557, so this pins which decel is read.
 const GRASS_FIRST_DROP: float = 0.4897
 const FIRST_DROP_TOLERANCE: float = 0.001
+## Float slack (m/s) between a step this suite computes in GDScript and the same step computed natively (std::exp may
+## differ from GDScript's exp in the last bits). Far below one tick of any decel in the GDD.
+const DECEL_STEP_SLACK: float = 1e-6
 ## First-tick drop of a road overspeed from 35.1 with throttle held: overspeed_decel 18 m/s2 / 60.
 const ROAD_FIRST_DROP: float = 0.3
 ## Coast from top speed to 0 with no input (GDD 4.2, Cart).
@@ -319,7 +323,7 @@ func test_entering_grass_at_26_eases_down_within_the_gdd_bound_never_snapping() 
 			first_drop = previous - speed
 		largest_drop = maxf(largest_drop, previous - speed)
 		previous = speed
-		if reached < 0 and speed <= 14.3 + 0.01:
+		if reached < 0 and speed <= Fixtures.CART_GRASS_CAP + Fixtures.CAP_REACHED_TOLERANCE:
 			reached = i + 1
 	# Assert: the ease is gradual (surface_decel 14 m/s2 plus grass drag: 0.49 m/s the first tick, a snap would be 11.7)
 	# and ends inside 0.84 s.
@@ -334,6 +338,41 @@ func test_boost_on_grass_lifts_the_surface_cap_and_drag() -> void:
 	state.grant_boost(LONG_BOOST)
 	var result: Dictionary = _run(state, CART_MAX, Fixtures.row(0.0, 0.0, 0.0), Fixtures.surface_id(&"grass"), RUN_TICKS, CART_BOOST_CAP)
 	assert_float(result["speed"]).is_equal_approx(CART_BOOST_CAP, CAP_SLACK)
+
+
+func test_boost_ending_on_grass_eases_down_at_surface_decel_and_settles_at_14_158() -> void:
+	# Arrange: GDD E-17. The Cart at the boosted cap on grass, throttle held, a short boost that ends inside the run.
+	var grass: SurfaceType = Fixtures.surface_set().type_of(&"grass")
+	var state: DriveState = _make(KartDataLoader.CART_PATH)
+	state.grant_boost(SHORT_BOOST)
+	var speed: float = CART_BOOST_CAP
+	var previous: float = speed
+	var within_one_step: bool = true
+	# Act
+	for i in RUN_TICKS:
+		speed = _tick(state, speed, Fixtures.row(0.0, 1.0, 0.0), Fixtures.surface_id(&"grass"))
+		# The fastest legal fall: one surface_decel step toward the cap, then the grass drag that resumes with the cap.
+		var slowest: float = (previous - grass.surface_decel * DT) * exp(-grass.drag * DT)
+		within_one_step = within_one_step and speed >= slowest - DECEL_STEP_SLACK
+		previous = speed
+	# Assert: never faster than surface_decel (no snap, not overspeed_decel), settled on the grass speed, boost over.
+	assert_bool(within_one_step).is_true()
+	assert_float(speed).is_equal_approx(GRASS_SETTLED, SETTLED_TOLERANCE)
+	assert_bool(state.is_boosting()).is_false()
+
+
+func test_equal_base_and_surface_caps_ease_down_at_the_surface_decel() -> void:
+	# Arrange: boosting on grass with boost_ignores 0 and boost_speed_mult equal to grass max_speed_frac, so the base cap
+	# equals the surface cap (14.3) exactly. The tie goes to the surface (frozen kart_sim.gd `cap >= surface_cap`).
+	var state: DriveState = DriveState.create(Fixtures.packed_equal_cap(KartDataLoader.CART_PATH, &"grass"))
+	assert_object(state).is_not_null()
+	_states.append(state)
+	state.grant_boost(LONG_BOOST)
+	# Act: one tick from 26 m/s, above the tied cap, throttle held.
+	var after_one: float = _tick(state, CART_MAX, Fixtures.row(0.0, 1.0, 0.0), Fixtures.surface_id(&"grass"))
+	# Assert: still boosting, and the drop is surface_decel's (0.4897 with drag); overspeed_decel would give 0.5557.
+	assert_bool(state.is_boosting()).is_true()
+	assert_float(CART_MAX - after_one).is_equal_approx(GRASS_FIRST_DROP, FIRST_DROP_TOLERANCE)
 
 
 func test_neutral_surfaces_behave_as_road() -> void:
@@ -380,12 +419,12 @@ func test_holding_brake_reverses_and_stops_at_the_reverse_limit() -> void:
 
 
 func test_air_keeps_the_snapshot_speed_and_gives_no_grip() -> void:
-	# Arrange / Act: airborne at 20 m/s with full throttle, on grass.
+	# Arrange / Act: airborne above the grass cap with full throttle, on grass.
 	var state: DriveState = _make(KartDataLoader.CART_PATH)
-	state.set_snapshot(20.0, false, Vector3.UP)
+	state.set_snapshot(Fixtures.SPEED_BETWEEN_CAPS, false, Vector3.UP)
 	state.drive(Fixtures.row(0.0, 1.0, 0.0), Fixtures.surface_id(&"grass"), DT)
 	# Assert
-	assert_float(state.get_target_speed()).is_equal(20.0)
+	assert_float(state.get_target_speed()).is_equal(Fixtures.SPEED_BETWEEN_CAPS)
 	assert_float(state.get_grip()).is_equal(0.0)
 
 
@@ -393,11 +432,11 @@ func test_zero_dt_changes_no_speed_and_no_boost_timer() -> void:
 	# Arrange
 	var state: DriveState = _make(KartDataLoader.CART_PATH)
 	state.grant_boost(1.0)
-	state.set_snapshot(20.0, true, Vector3.UP)
+	state.set_snapshot(Fixtures.SPEED_BETWEEN_CAPS, true, Vector3.UP)
 	# Act
 	state.drive(Fixtures.row(0.0, 1.0, 0.0), Fixtures.ROAD_ID, 0.0)
 	# Assert
-	assert_float(state.get_target_speed()).is_equal(20.0)
+	assert_float(state.get_target_speed()).is_equal(Fixtures.SPEED_BETWEEN_CAPS)
 	assert_float(state.get_boost_time()).is_equal(1.0)
 
 
@@ -555,10 +594,11 @@ func test_cart_coasts_from_26_to_0_in_5_2_s_with_no_input() -> void:
 
 
 func test_a_boost_with_throttle_0_never_coasts() -> void:
-	# Arrange: 20 m/s, throttle and brake 0, boosting: coast drag must not act, the boost push raises the speed every tick.
+	# Arrange: below top speed, throttle and brake 0, boosting: coast drag must not act, the boost push raises the speed
+	# every tick.
 	var state: DriveState = _make(KartDataLoader.CART_PATH)
 	state.grant_boost(LONG_BOOST)
-	var speed: float = 20.0
+	var speed: float = Fixtures.SPEED_BETWEEN_CAPS
 	for i in NO_COAST_TICKS:
 		var next: float = _tick(state, speed, Fixtures.row(0.0, 0.0, 0.0), Fixtures.ROAD_ID)
 		assert_bool(next > speed or next == CART_BOOST_CAP).is_true()
