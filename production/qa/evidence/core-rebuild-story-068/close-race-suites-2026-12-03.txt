@@ -1,0 +1,16 @@
+# story 068 /story-done re-run, 2026-12-03, HEAD 8b5f0ab: gdUnit4 -a res://tests/unit/race (debug DLL, no rebuild)
+Run Test Suite: res://tests/unit/race/race_layout_test.gd
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 139ms
+Run Test Suite: res://tests/unit/race/race_sim_buffers_test.gd
+Statistics: 21 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 226ms
+Run Test Suite: res://tests/unit/race/race_sim_drive_wiring_test.gd
+Statistics: 29 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 592ms
+Run Test Suite: res://tests/unit/race/race_sim_factory_test.gd
+Statistics: 75 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 742ms
+Run Test Suite: res://tests/unit/race/race_sim_stages_test.gd
+Statistics: 49 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 548ms
+Run Test Suite: res://tests/unit/race/race_sim_wall_timing_test.gd
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 35ms
+Overall Summary: 179 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test cases : (179/179)
+Full log (gitignored *.log, kept on disk): close-race-suites-2026-12-03.log

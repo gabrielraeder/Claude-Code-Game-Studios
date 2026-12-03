@@ -1,0 +1,25 @@
+diff --git a/native/src/race/race_sim.cpp b/native/src/race/race_sim.cpp
+index 5350fbd..fb82b20 100644
+--- a/native/src/race/race_sim.cpp
++++ b/native/src/race/race_sim.cpp
+@@ -570,7 +570,7 @@ void RaceSim::step_drive(const PackedFloat32Array &p_driver_input_packed) {
+ 	for (int64_t s = 0; s < slot_count_; s++) {
+ 		const int32_t role = roles[(size_t)s];
+ 		if (role == rl::ROLE_LOCAL) {
+-			const float *row = rows + next_row * rl::DRIVER_STRIDE;
++			const float *row = rows + (local_count - 1 - next_row) * rl::DRIVER_STRIDE;
+ 			next_row++;
+ 			if (slots[(size_t)s].held) {
+ 				hook_start_logic(s, row);
+@@ -660,6 +660,11 @@ void RaceSim::end_tick() {
+ 	project_progress(prog_buf[work].ptrw());
+ 	for (int64_t s = 0; s < slot_count_; s++) {
+ 		slots[(size_t)s].teleported_pending = false;
++		// A held slot (countdown) publishes the body events of `place` once, on the first published tick, then 0 while it stays
++		// held (story 012 N2): a consumer that snaps on EV_TELEPORTED must not fire on every countdown tick.
++		if (slots[(size_t)s].held) {
++			slots[(size_t)s].events = 0.0f;
++		}
+ 	}
+ 	// The stage-8 timer covers the snapshot and progress writes. The timer copy and the swap below are not in it.
+ 	record_stage(rl::STAGE_END_TICK, start);

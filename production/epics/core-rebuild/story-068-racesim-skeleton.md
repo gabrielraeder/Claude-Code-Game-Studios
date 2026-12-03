@@ -1,12 +1,12 @@
 # Story 068: RaceSim skeleton: stages, buffers, stage timers, slot roles
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-11-22
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -67,14 +67,17 @@
 
 ---
 
-## Files (planned)
+## Files
 
-- `native/src/race/race_sim.{h,cpp}` and the layout constants header (new); `native/src/register_types.cpp` (edited)
-- a GDScript layout mirror under `src/core/` (new, plus `.uid`; exact name is the implementer's call)
-- `tests/unit/race/` suites: factory, stage order, slot roles, race flow, buffers, events, timers, heap, layouts (new, plus `.uid`)
-- `tools/core_greps.sh` (native rules extended to `native/src/race/`)
-- `docs/architecture/adr-0003-kart-physics-model.md` Key Interfaces (amendment, owner-approved at the time)
-- `production/qa/evidence/core-rebuild-story-068/` (STATE.md, gdUnit4 log, heap runs, release-DLL order run, negative grep runs)
+*As built (commits 1ec4cd8, 7b981fa, e6d2f97, af823b1; the close batch of 2026-12-03).*
+
+- `native/src/race/race_sim.h`, `native/src/race/race_sim.cpp`, `native/src/race/race_layout.h` (new); `native/src/register_types.cpp` (edited)
+- `src/core/race_layout.gd` (new: the GDScript layout mirror)
+- `tests/unit/race/race_suite_base.gd`, `race_layout_test.gd`, `race_sim_factory_test.gd`, `race_sim_stages_test.gd`, `race_sim_buffers_test.gd` (new); `race_sim_wall_timing_test.gd` and `race_sim_drive_wiring_test.gd` (later stories; the row-to-slot tests of G1 are in the wiring suite)
+- `tools/core_greps.sh`, `tools/native_negative_checks.sh` (native rules extended to `native/src/race/`)
+- `docs/architecture/adr-0003-kart-physics-model.md` Key Interfaces (layout amendment, owner-approved 2026-11-22), `docs/architecture/adr-0007-native-simulation-core.md`, `.claude/rules/native-code.md`
+- `docs/tech-debt-register.md` (TD-016, the release-build hook counters)
+- `production/qa/evidence/core-rebuild-story-068/` (STATE.md, logs, release-DLL order run, review files, close evidence)
 
 ## QA Test Cases
 
@@ -86,7 +89,10 @@
 
 **Story Type**: Logic
 **Required evidence**: automated unit tests in `tests/unit/race/`, all passing; heap and release-DLL runs retained in `production/qa/evidence/core-rebuild-story-068/`
-**Status**: [ ] Not yet created
+**Status**: [x] Created
+- Tests: `tests/unit/race/race_layout_test.gd`, `race_sim_factory_test.gd`, `race_sim_stages_test.gd`, `race_sim_buffers_test.gd` and the row-mapping tests in `race_sim_drive_wiring_test.gd` (support: `race_suite_base.gd`).
+- Close evidence (2026-12-03): `close-race-suites-2026-12-03.txt`, `close-fix-g1-mutation-diff-2026-12-03.txt`, `close-fix-g1-mutation-build-2026-12-03.txt` and `close-fix-g1-mutation-race-2026-12-03.txt` (the swapped row-to-slot mutation, test fails), `close-fix-build-2026-12-03.txt`, `close-fix-check-2026-12-03.txt`, `close-fix-core_greps-2026-12-03.txt`, `close-fix-exit_safety-2026-12-03.txt`, `close-fix-unit-2026-12-03.txt`, `close-fix-regression-2026-12-03.txt`.
+- Earlier evidence: `release-dll-order-run.log`, `release_race_probe.gd`, `regression-final.txt`, `core_greps-final.txt`, `gdunit-commands-test.log`.
 
 ---
 
@@ -94,3 +100,29 @@
 
 - Depends on: `production/epics/core-rebuild/story-067-native-collision-query-port.md`
 - Unlocks: `production/epics/core-rebuild/story-009-core-vehicle-data-and-kart-types.md`, `production/epics/core-rebuild/story-012-first-slice-budget.md`
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 12/12 passing (none deferred)
+**Deviations**: None open. Advisory: the test-hook counters (`drive_rows`, `start_rows`, `integrated`, `bot_decisions`) still run in release builds; logged as TD-016 (owner, 2026-12-03).
+**Test Evidence**: `tests/unit/race/` (`race_layout_test.gd`, `race_sim_factory_test.gd`, `race_sim_stages_test.gd`, `race_sim_buffers_test.gd`, row-mapping tests in `race_sim_drive_wiring_test.gd`); `production/qa/evidence/core-rebuild-story-068/close-race-suites-2026-12-03.txt`, `close-fix-g1-mutation-race-2026-12-03.txt` (swapped row-to-slot mutation: the test fails), `close-fix-build-2026-12-03.txt`, `close-fix-check-2026-12-03.txt`, `close-fix-core_greps-2026-12-03.txt`, `close-fix-exit_safety-2026-12-03.txt`, `close-fix-unit-2026-12-03.txt` (628/628), `close-fix-regression-2026-12-03.txt` (10/10)
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW APPROVE, 2026-12-03); qa-lead QL-TEST-COVERAGE GAPS (G1 addressed)
+
+## Calls beyond the design
+- Setup is a Dictionary with keys `schema_version`, `slot_count`, `slot_roles`, `seeds`, `event_capacity`; unknown keys refused; limits 32 slots and 4,096 events per tick (`native/src/race/race_sim.cpp`, `race_layout.h`) · kept 2026-11-24
+- Buffer layout (snapshot 20 values, progress 4, event kinds KNOCK=1, PICKUP=2, ITEM_HIT=3 with payloads 4, 1, 2) and the 7 named payload-field constants added in review (ADR-0003 amendment, `native/src/race/race_layout.h`, `src/core/race_layout.gd`) · kept 2026-11-24
+- The two buffers alternate at each `end_tick()`; code must not infer the buffer from the tick number (`native/src/race/race_sim.cpp`) · kept 2026-11-24
+- The overflow flag stays set until the end of the first tick that drops nothing (`native/src/race/race_sim.cpp`) · kept 2026-11-24
+- Slot masks are by slot index; `hold` lasts until the next `hold`, including `hold(0)` (`native/src/race/race_sim.cpp`) · kept 2026-11-24
+- A refused stage call leaves the tick part-way; the caller finishes or retries; no abort until story 050 decides (`native/src/race/race_sim.cpp`) · kept 2026-11-24
+- `place` writes the published snapshot at once; a consumer holding the array pays one copy (`native/src/race/race_sim.cpp`) · kept 2026-11-24
+- The `debug_*` hooks exist only in debug builds; a grep rule keeps them out of game code (`native/src/race/race_sim.cpp`, `tools/core_greps.sh`) · kept 2026-11-24
+- `refuses()` uses an internal gdUnit4 API to clear the expected error entry (`tests/unit/race/race_suite_base.gd`) · kept 2026-11-24
+- Release-DLL evidence is a plain probe script, not a gdUnit run (`production/qa/evidence/core-rebuild-story-068/release_race_probe.gd`) · kept 2026-11-24
+- `unordered_*` containers are banned anywhere in `native/src`, stricter than the story asked (`tools/core_greps.sh`) · kept 2026-11-24
+- `begin_tick` accepts only a tick greater than the last one, so a race restart needs a new RaceSim (`native/src/race/race_sim.cpp`, `begin_tick`) · kept 2026-12-03
+- A non-finite number in a driver row or pose refuses the whole call (`native/src/race/race_sim.cpp`, `step_drive`, `place`, `set_remote`) · kept 2026-12-03
+- `place`, `hold` and the contact mask refuse remote slots (`native/src/race/race_sim.cpp`, `place`, `hold`, `set_remote`) · kept 2026-12-03
+- The last stage timer covers the snapshot and progress writes, not the final copy and swap (`native/src/race/race_sim.cpp`, `end_tick`) · kept 2026-12-03
