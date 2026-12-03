@@ -1,0 +1,35 @@
+M1_diff_lines 2
+M1_build 0
+M1_unit 100
+M1   res://tests/unit/drive/drive_drift_test.gd > test_steer_exactly_0_30_with_the_button_held_starts_no_drift FAILED 7ms
+M1 Statistics: 22 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 342ms
+M1 Overall Summary: 22 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+M1_restore 0
+M2_diff_lines 2
+M2_build 0
+M2_unit 100
+M2   res://tests/unit/drive/drive_drift_test.gd > test_speed_exactly_12_with_the_button_held_starts_no_drift FAILED 7ms
+M2 Statistics: 22 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 337ms
+M2 Overall Summary: 22 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+M2_restore 0
+M3_diff_lines 2
+M3_build 0
+M3_unit 100
+M3   res://tests/unit/drive/drive_drift_test.gd > test_cart_fully_in_reaches_tiers_at_0_5625_1_1875_1_875_s FAILED 12ms
+M3   res://tests/unit/drive/drive_drift_test.gd > test_bike_fully_in_reaches_tiers_at_0_368_0_789_1_263_s FAILED 11ms
+M3   res://tests/unit/drive/drive_drift_test.gd > test_right_drift_fully_in_charges_like_the_left FAILED 10ms
+M3 Statistics: 22 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 368ms
+M3 Overall Summary: 22 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |
+M3_restore 0
+M4_diff_lines 2
+M4_build 0
+M4_unit 100
+M4   res://tests/unit/drive/drive_drift_test.gd > test_cart_drift_yaw_at_out_neutral_in_is_0_40_1_25_2_10 FAILED 9ms
+M4   res://tests/unit/drive/drive_drift_test.gd > test_bike_drift_yaw_at_out_neutral_in_is_0_65_1_60_2_55 FAILED 10ms
+M4 Statistics: 22 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 332ms
+M4 Overall Summary: 22 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+M4_restore 0
+diff_after_restore_lines 0
+rebuild 0
+recheck 0
+finished

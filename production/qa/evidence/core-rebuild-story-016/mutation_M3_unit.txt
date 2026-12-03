@@ -1,0 +1,306 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_speed_exactly_12_with_the_button_held_starts_no_drift[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_speed_exactly_12_with_the_button_held_starts_no_drift[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steer_exactly_0_30_with_the_button_held_starts_no_drift[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steer_exactly_0_30_with_the_button_held_starts_no_drift[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_speed_12_01_and_steer_0_31_start_a_drift_with_drift_started_plus_1[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_speed_12_01_and_steer_0_31_start_a_drift_with_drift_started_plus_1[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steer_minus_0_31_starts_a_right_drift_with_drift_started_minus_1[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steer_minus_0_31_starts_a_right_drift_with_drift_started_minus_1[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_drift_starts_without_the_button_in_the_air_on_grass_or_reversing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_drift_starts_without_the_button_in_the_air_on_grass_or_reversing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drift_started_is_set_only_on_the_start_step[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drift_started_is_set_only_on_the_start_step[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_neutral_steer_reaches_tiers_at_0_9_1_9_3_0_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_neutral_steer_reaches_tiers_at_0_9_1_9_3_0_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_fully_in_reaches_tiers_at_0_5625_1_1875_1_875_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_fully_in_reaches_tiers_at_0_5625_1_1875_1_875_s[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 12ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mtier 1 at tick 54 (0.9000 s), expected 0.5625 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_cart_fully_in_reaches_tiers_at_0_5625_1_1875_1_875_s' in res://tests/unit/drive/drive_drift_test.gd:241[0m  [38;2;128;128;128mtier 2 at tick 114 (1.9000 s), expected 1.1875 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_cart_fully_in_reaches_tiers_at_0_5625_1_1875_1_875_s' in res://tests/unit/drive/drive_drift_test.gd:241[0m  [38;2;128;128;128mtier 3 at tick 181 (3.0167 s), expected 1.8750 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_cart_fully_in_reaches_tiers_at_0_5625_1_1875_1_875_s' in res://tests/unit/drive/drive_drift_test.gd:241[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bike_fully_in_reaches_tiers_at_0_368_0_789_1_263_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bike_fully_in_reaches_tiers_at_0_368_0_789_1_263_s[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 11ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mtier 1 at tick 42 (0.7000 s), expected 0.3680 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_bike_fully_in_reaches_tiers_at_0_368_0_789_1_263_s' in res://tests/unit/drive/drive_drift_test.gd:245[0m  [38;2;128;128;128mtier 2 at tick 91 (1.5167 s), expected 0.7890 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_bike_fully_in_reaches_tiers_at_0_368_0_789_1_263_s' in res://tests/unit/drive/drive_drift_test.gd:245[0m  [38;2;128;128;128mtier 3 at tick 145 (2.4167 s), expected 1.2630 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_bike_fully_in_reaches_tiers_at_0_368_0_789_1_263_s' in res://tests/unit/drive/drive_drift_test.gd:245[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bike_neutral_steer_reaches_tiers_at_0_7_1_5_2_4_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bike_neutral_steer_reaches_tiers_at_0_7_1_5_2_4_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_right_drift_fully_in_charges_like_the_left[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_right_drift_fully_in_charges_like_the_left[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 10ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mtier 1 at tick 54 (0.9000 s), expected 0.5625 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_right_drift_fully_in_charges_like_the_left' in res://tests/unit/drive/drive_drift_test.gd:254[0m  [38;2;128;128;128mtier 2 at tick 114 (1.9000 s), expected 1.1875 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_right_drift_fully_in_charges_like_the_left' in res://tests/unit/drive/drive_drift_test.gd:254[0m  [38;2;128;128;128mtier 3 at tick 181 (3.0167 s), expected 1.8750 s +/- 1 tick[0m[38;2;173;216;230m	at '_assert_tier_times' in res://tests/unit/drive/drive_drift_test.gd:129
+	at 'test_right_drift_fully_in_charges_like_the_left' in res://tests/unit/drive/drive_drift_test.gd:254[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steering_out_charges_at_the_neutral_rate_and_keeps_the_direction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steering_out_charges_at_the_neutral_rate_and_keeps_the_direction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_release_at_tier_1_2_3_pays_0_7_1_1_1_6_and_drift_ended[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_release_at_tier_1_2_3_pays_0_7_1_1_1_6_and_drift_ended[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_release_at_tier_0_ends_with_0_and_leaves_boost_unchanged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_release_at_tier_0_ends_with_0_and_leaves_boost_unchanged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_release_at_tier_0_does_not_raise_a_running_boost[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_release_at_tier_0_does_not_raise_a_running_boost[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_release_boost_lifts_the_cap_on_the_release_step[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_release_boost_lifts_the_cap_on_the_release_step[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_drift_yaw_at_out_neutral_in_is_0_40_1_25_2_10[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_drift_yaw_at_out_neutral_in_is_0_40_1_25_2_10[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bike_drift_yaw_at_out_neutral_in_is_0_65_1_60_2_55[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bike_drift_yaw_at_out_neutral_in_is_0_65_1_60_2_55[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drift_yaw_never_takes_the_opposite_sign_over_the_whole_steer_range[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drift_yaw_never_takes_the_opposite_sign_over_the_whole_steer_range[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grip_is_the_drift_grip_while_drifting_and_the_grip_after_release[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grip_is_the_drift_grip_while_drifting_and_the_grip_after_release[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_the_drift_and_the_events[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_the_drift_and_the_events[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_every_drift_accessor[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: DriveState.is_drifting: the object is not built (use DriveState.create)
+   at: godot::DriveState::is_drifting (src\drive\drive_state.cpp:315)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_drift_test.gd:384)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_drift_accessor (res://tests/unit/drive/drive_drift_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_drift_dir: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_drift_dir (src\drive\drive_state.cpp:316)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_drift_test.gd:385)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_drift_accessor (res://tests/unit/drive/drive_drift_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_drift_time: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_drift_time (src\drive\drive_state.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_drift_test.gd:386)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_drift_accessor (res://tests/unit/drive/drive_drift_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_drift_tier: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_drift_tier (src\drive\drive_state.cpp:318)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_drift_test.gd:387)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_drift_accessor (res://tests/unit/drive/drive_drift_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_drive_events: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_drive_events (src\drive\drive_state.cpp:319)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_drift_test.gd:388)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_drift_accessor (res://tests/unit/drive/drive_drift_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_drift_started_dir: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_drift_started_dir (src\drive\drive_state.cpp:320)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_drift_test.gd:389)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_drift_accessor (res://tests/unit/drive/drive_drift_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_drift_ended_tier: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_drift_ended_tier (src\drive\drive_state.cpp:321)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_drift_test.gd:390)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_drift_accessor (res://tests/unit/drive/drive_drift_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_drift_ended_boost: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_drift_ended_boost (src\drive\drive_state.cpp:322)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_drift_test.gd:391)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_drift_accessor (res://tests/unit/drive/drive_drift_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/drive/drive_drift_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_every_drift_accessor[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 22 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 368ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 22 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (22/22)[0m
+[38;2;233;150;122mTotal execution time: 368ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_266/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_266/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

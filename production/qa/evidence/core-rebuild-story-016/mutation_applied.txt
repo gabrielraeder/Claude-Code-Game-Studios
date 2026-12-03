@@ -1,0 +1,36 @@
+diff --git a/native/src/drive/drive_state.cpp b/native/src/drive/drive_state.cpp
+index 2dfcd45..6a01dc0 100644
+--- a/native/src/drive/drive_state.cpp
++++ b/native/src/drive/drive_state.cpp
+@@ -86,3 +86,3 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
+ 	if (!drifting && snapshot.grounded && drift_button && surface.drift_allowed &&
+-			std::fabs((float)steer) > (float)vehicle.drift_start_steer && snapshot.speed > vehicle.drift_min_speed) {
++			std::fabs(steer) > vehicle.drift_start_steer /* MUTATION M1 */ && snapshot.speed > vehicle.drift_min_speed) {
+ 		drifting = true;
+diff --git a/native/src/drive/drive_state.cpp b/native/src/drive/drive_state.cpp
+index 2dfcd45..cde3cbf 100644
+--- a/native/src/drive/drive_state.cpp
++++ b/native/src/drive/drive_state.cpp
+@@ -86,3 +86,3 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
+ 	if (!drifting && snapshot.grounded && drift_button && surface.drift_allowed &&
+-			std::fabs((float)steer) > (float)vehicle.drift_start_steer && snapshot.speed > vehicle.drift_min_speed) {
++			std::fabs((float)steer) > (float)vehicle.drift_start_steer && snapshot.speed >= vehicle.drift_min_speed /* MUTATION M2 */) {
+ 		drifting = true;
+diff --git a/native/src/drive/drive_state.cpp b/native/src/drive/drive_state.cpp
+index 2dfcd45..5acda05 100644
+--- a/native/src/drive/drive_state.cpp
++++ b/native/src/drive/drive_state.cpp
+@@ -149,3 +149,3 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
+ 		const double into = steer * (double)drift_dir;
+-		drift_time += dt * (1.0 + vehicle.drift_charge_steer_bonus * (into > 0.0 ? into : 0.0));
++		drift_time += dt * (1.0 + vehicle.drift_charge_steer_bonus * 0.0 /* MUTATION M3 */);
+ 		int64_t tier = 0;
+diff --git a/native/src/drive/drive_state.cpp b/native/src/drive/drive_state.cpp
+index 2dfcd45..f9d70a2 100644
+--- a/native/src/drive/drive_state.cpp
++++ b/native/src/drive/drive_state.cpp
+@@ -136,3 +136,3 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
+ 		const double dir = (double)drift_dir;
+-		yaw_rate = dir * (vehicle.drift_yaw_base + vehicle.drift_yaw_range * clamp_d(steer * dir, -1.0, 1.0));
++		yaw_rate = dir * (vehicle.drift_yaw_base + vehicle.drift_yaw_range * clamp_d(steer /* MUTATION M4 */, -1.0, 1.0));
+ 	}
