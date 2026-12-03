@@ -148,6 +148,15 @@ const DECK_EDGE_TOL: float = 0.005
 const FLARE_DW: float = 5.0
 const FLARE_PIECES: int = 4
 const DECK_EDGE_DEPTH: int = 4
+## Round 18: past REFINE_DEPTH, an edge whose middle belongs to a third road (both ends to others) is
+## still split while it is at least OWNER_SPLIT_MIN (m) long. Shorter edges, and centroid splits past
+## REFINE_DEPTH, are not: their pieces get so small that the cut slivers leave sub-millimetre holes (the
+## seam check found them). Geometry, not tuning.
+const OWNER_SPLIT_MIN: float = 0.25
+## ... and only where the third road's height at the middle is more than OWNER_SPLIT_STEP (m) off the
+## edge (a real step, like the drawbridge deck over main's open edge at main 171.8; a 2.5 cm step is left
+## to the leaf's cut, whose deep split left a sub-millimetre hole at Castle (84.90, 143.65)).
+const OWNER_SPLIT_STEP: float = 0.05
 ## Seam check (seam_cast_report): probes at each two-owner leaf's chord middle and SEAM_CHECK_OFF (m)
 ## inside the leaf from each cut point; a probe falls through when the cast misses or lands more than
 ## SEAM_CHECK_TOL (m) under the lower side (a fall-through lands a deck thickness or more lower).
@@ -1797,7 +1806,9 @@ static func _deck_tri(c: DeckCtx, seg: int, yc: float, v: Array[Vector3], o: Pac
 				# segment projection clamps at t = 0 / 1 on the inside of a tight turn).
 				# Round 18: an edge whose middle belongs to a third road (both ends to others) is split down to
 				# REFINE_DEPTH_SMOOTH: a straight ownership chord cannot cross another owner's region.
-				var owner_mid: bool = om != o[i] and om != o[(i + 1) % 3]
+				var owner_mid: bool = om != o[i] and om != o[(i + 1) % 3] and (depth < REFINE_DEPTH
+						or (Vector2(a.x - b.x, a.z - b.z).length() >= OWNER_SPLIT_MIN
+						and absf(s.y - (a.y + b.y) * 0.5) > OWNER_SPLIT_STEP))
 				var decided: bool = (depth < REFINE_DEPTH and bend) or owner_mid
 				for u in ([] if decided else [0.25, 0.75]):
 					var mq: Vector2 = Vector2(lerpf(a.x, b.x, u), lerpf(a.z, b.z, u))
@@ -1823,11 +1834,9 @@ static func _deck_tri(c: DeckCtx, seg: int, yc: float, v: Array[Vector3], o: Pac
 			var oc: int = int(s2.x)
 			var cbend: bool = absf(s2.y - (v[0].y + v[1].y + v[2].y) / 3.0) > REFINE_TOL
 			var c_one: bool = oc == o[0] and oc == o[1] and oc == o[2]
-			var c_other: bool = oc != o[0] and oc != o[1] and oc != o[2]
+			var c_other: bool = oc != o[0] and oc != o[1] and oc != o[2] and depth < REFINE_DEPTH
 			if (depth < REFINE_DEPTH and cbend) or c_other or (c_one and cbend):
 				c.acc.centroid_splits += 1
-				if depth >= REFINE_DEPTH and c_other:
-					c.acc.owner_splits_deep += 1
 				var cv: Vector3 = Vector3(c2.x, s2.y, c2.y)
 				for i in 3:
 					var fv: Array[Vector3] = [v[i], v[(i + 1) % 3], cv]

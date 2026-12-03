@@ -58,12 +58,19 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+Changed by the story (commits `wip: ... (core-rebuild story 008)`, rounds 1-18):
 
-- `tools/legacy_track_export.gd`, `tools/legacy_test_bake.gd`, `tools/spline_mesh_equivalence.gd` (new)
-- `tools/core_greps.sh` (new rule)
-- `tests/integration/collision/generator_bake_test.gd` (new)
-- `production/qa/evidence/core-rebuild-story-008/` (equivalence report)
+- Code (debug tools, retired at A3 by story 065):
+  - `tools/legacy_track_export.gd` (new): the extractor, frozen `TrackModel` to the neutral JSON in `build/legacy_tracks/` (gitignored).
+  - `tools/legacy_test_bake.gd` (new): the generator bake, JSON to `TrackCollisionData`, with its runner checks (I12 budget, watertight deck, seam and step casts, footprint sweep, wall-chord closure, mesh hash).
+  - `tools/legacy_bake_tri_dump.gd` (new): triangle dump of a bake, for triage.
+- Tools:
+  - `tools/spline_mesh_equivalence.gd` (new): the spline-vs-mesh equivalence run, gate and planted negatives (`--plant=no-walls|snap-wall|flare-edge|zone-lift`).
+  - `tools/spline_mesh_equivalence_allow.json` (new): the allow-list of step-position residues (2 entries).
+  - `tools/core_greps.sh`: the legacy-tools rule (`legacy_paths`; it landed in commit eadd8ab).
+- Test:
+  - `tests/integration/collision/generator_bake_test.gd` (new).
+- Evidence: `production/qa/evidence/core-rebuild-story-008/` (see Test Evidence).
 
 ---
 
@@ -77,7 +84,15 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/collision/generator_bake_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-008/`
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (round 18, 2026-12-03). Retained evidence in `production/qa/evidence/core-rebuild-story-008/`:
+- `gdunit_generator_bake_test.txt`: the gdUnit run of `generator_bake_test.gd`.
+- `bake_run.txt`: two full bakes (Castle, Dungeon); every runner check passes and the mesh hashes match across the runs.
+- `equivalence_report.md`, `equivalence_run.txt`: the equivalence report and run (exit 0; gated rows, allow-list, the opening flare zone and the decision paragraph).
+- Planted negatives (each must fail): `equivalence_planted_no_walls.txt`, `equivalence_planted_snap_wall.txt`, `equivalence_planted_flare_edge.txt`, `equivalence_planted_zone_lift.txt`.
+- `core_greps_real.txt`, `core_greps_planted.txt`: the legacy-tools grep rule and its planted fail.
+- `extract_run.txt`: the extractor run.
+- `flare_parity.txt` (script `flare_parity.py.txt`): the flare walls against the frozen-race traces, for story 026.
+- `STATE.md`: the round-by-round record (rounds 1-18).
 
 ---
 
