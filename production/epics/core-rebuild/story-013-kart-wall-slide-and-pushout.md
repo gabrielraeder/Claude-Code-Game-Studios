@@ -43,6 +43,12 @@
 - Depth is computed (no depth field in `PhysicsGetRestInfoResult3D`); at an inner corner rest returns only the deepest contact, hence 2 push-out sweeps (ADR-0003 probes).
 - Count `depenetrated` guard events per track; story 026 reports them.
 
+- **Decided 2026-11-24 (owner, GDD 3.1.6):** resting (depth <= `wall_skin`) is checked before the wall-top guard; one push-out budget per tick is shared by all walls and a budget stop drops the rest of that tick's motion.
+- **Resting contact and a second wall (review item 5).** The cast is blind from an overlapped start, so a resting contact first took the motion whole and a second wall ahead was entered by up to one tick of motion (0.43 m at 26 m/s), then pushed out next tick, a 6 cm jitter every other tick in a corner. Fixed at the root: a resting contact moves the sweep start `RESTING_CLEARANCE_SKINS` (2) x `wall_skin` clear of its wall (`WallLoop::nudge`, the kart itself is not moved) and sweeps the remaining motion again, inside the 3-sweep cap. Pinned by `test_resting_on_wall_a_while_driving_into_wall_b_stops_at_wall_b`.
+- **Faces with |n_h| < 0.3 that a sweep touches or blocks (review item 7).** The kart is stopped (blocked) or takes the touch with no slide; the sweep sets the local event bit `EV_WALL_FACE_UNUSABLE` (bit 12) and counts it (`get_unusable_face_count()`), so story 026 can report them per track. Such a face should not exist on a baked track (GDD E-9 and E-14: floor-like faces belong on the ground layer; `track_check` is the gate). This is the E-11/E-14 note for the unusable-face case; the GDD itself was not edited.
+- **Mover shove.** A mover moving into a kart at rest never becomes kart velocity (GDD 3.1.6 item 3: that shove is knock, story 022): the velocity removal takes at most the kart's own speed into the wall.
+- `speed` is not reduced near walls until story 014 (TD-015).
+
 ---
 
 ## Out of Scope
@@ -55,10 +61,11 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/core/kart/kart_body.gd` (slide loop)
-- `tests/unit/kart/kart_body_slide_test.gd` (new)
+- `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (wall slide loop, push-out, wall-top guard, resting contact, counters and event bits; the code is native, not `src/core/kart/kart_body.gd` as first planned)
+- `tests/unit/kart/kart_body_slide_test.gd` (new: AC-6, AC-7, AC-8, the owner-decision boundaries, movers, floor-like faces, determinism)
+- `tests/unit/race/race_sim_wall_timing_test.gd` (new: collision stage is strictly below the body stage with walls in play)
+- `tests/unit/kart/kart_fixtures.gd` (wall fixture helpers appended)
+- Evidence: `production/qa/evidence/core-rebuild-story-013/` (run logs, `mutations.md`, `measured.txt`)
 
 ---
 
