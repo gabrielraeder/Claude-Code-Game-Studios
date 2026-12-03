@@ -1,12 +1,12 @@
 # Story 011: DriveState speed, cap and floor surfaces
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-11-24
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -63,7 +63,9 @@
 - `native/src/register_types.cpp` (`DriveState` registered)
 - `src/data/surface_type.gd`, `src/data/surface_set.gd` (additive: `pack_native()`, `NATIVE_ROW_KEYS`, `NATIVE_SCHEMA_VERSION`)
 - `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` (new, 42 cases; 44 after the 2026-12-03 review gaps: E-17 and the equal-cap tie)
-- `tools/core_greps.sh` (two rules: no numeric literal in the drive PER_TICK region; drive names no CollisionQuery/KartBody/src/legacy)
+- `tools/core_greps.sh`, `tools/native_negative_checks.sh` (two rules: no numeric literal in the drive PER_TICK region; drive names no CollisionQuery/KartBody/src/legacy)
+- `native/src/race/race_sim.cpp` (review fix: the drive stage reads the body's surface id), `design/gdd/driving-and-drift.md` (D6 closed, AC-3 throttle held), `docs/architecture/adr-0003-kart-physics-model.md` (line 222 aligned to `drive(input_row, surface_id, dt)`, 2026-12-03)
+- Commits: eadd8ab, 5eebcd1, 0f4c06d, 98a6500
 
 ---
 
@@ -77,7 +79,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [x] Created; 42 cases pass (`production/qa/evidence/core-rebuild-story-011/drive_test_r2_1.txt`); measured numbers in `measured_numbers.txt`. 2026-12-03 review gaps (E-17, equal-cap tie, fixture constants): 44 cases pass (`close-fix-drive-suite-rerun-2026-12-03.txt`); both new tests seen failing against a mutation (`close-fix-watch-fail-2026-12-03.txt`, `close-fix-watch-fail-equal-cap-2026-12-03.txt`). Story left In Progress: close-out (own-calls question) is the owner's.
+**Status**: [x] Created; 42 cases pass (`production/qa/evidence/core-rebuild-story-011/drive_test_r2_1.txt`); measured numbers in `measured_numbers.txt`. 2026-12-03 review gaps (E-17, equal-cap tie, fixture constants): 44 cases pass (`close-fix-drive-suite-rerun-2026-12-03.txt`); both new tests seen failing against a mutation (`close-fix-watch-fail-2026-12-03.txt`, `close-fix-watch-fail-equal-cap-2026-12-03.txt`). Close evidence (2026-12-03): `close-drive-suite-2026-12-03.txt`, `close-core-greps-2026-12-03.txt`, `close-fix-build-2026-12-03.txt`, `close-fix-check-2026-12-03.txt`, `close-fix-core_greps-2026-12-03.txt`, `close-fix-exit_safety-2026-12-03.txt`, `close-fix-unit-2026-12-03.txt` (628/628 on the final DLL), `close-fix-regression-2026-12-03.txt` (10/10).
 
 ---
 
@@ -85,3 +87,21 @@
 
 - Depends on: `production/epics/core-rebuild/story-009-core-vehicle-data-and-kart-types.md`
 - Unlocks: `production/epics/core-rebuild/story-012-first-slice-budget.md`, `production/epics/core-rebuild/story-016-drive-drift-tiers.md`
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: None open. The surface id as a `drive()` argument (ADR-0003 and this story's text) is aligned; GDD D6 is closed as not applied.
+**Test Evidence**: `tests/unit/drive/drive_speed_test.gd`, `tests/unit/drive/drive_fixtures.gd`; `production/qa/evidence/core-rebuild-story-011/drive_test_r2_1.txt`, `close-drive-suite-2026-12-03.txt`, `close-core-greps-2026-12-03.txt`, `close-fix-unit-2026-12-03.txt`, `close-fix-regression-2026-12-03.txt`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW CONCERNS, revised 2026-12-03); qa-lead QL-TEST-COVERAGE GAPS (E-17, tie, fixtures addressed in 0f4c06d)
+
+## Calls beyond the design
+- Yaw rate is 0 and steering is not driven yet; drift arrives in story 016 (`native/src/drive/drive_state.cpp`) · kept 2026-11-24
+- `floor_drag_mult` is not applied (GDD D6; the term is removed from the GDD) (`native/src/drive/drive_state.cpp`) · kept 2026-11-24
+- An unknown surface id is treated as road and counted (GDD E-16 proposal) (`native/src/drive/drive_state.cpp`) · kept 2026-11-24
+- The surface data is packed as float64 rows with 11 columns (`native/src/drive/surface_params.cpp`, `src/data/surface_set.gd`) · kept 2026-11-24
+- AC-3 throttle held: the 0.506 s return from 35.1 to 26.0 m/s assumes the throttle held; with throttle 0 it is about 0.396 s (`tests/unit/drive/drive_speed_test.gd`, GDD AC-3) · kept 2026-11-24
+- On the native path a NaN input reads as 0 and a bad `dt` as no time passing; the bound method refuses these loudly; RaceSim validates upstream (`native/src/drive/drive_state.cpp`, `drive_native`) · kept 2026-12-03
+- The unknown-surface counter survives `reset()` and counts per tick, so a respawn does not hide bad ids (`native/src/drive/drive_state.cpp`) · kept 2026-12-03
