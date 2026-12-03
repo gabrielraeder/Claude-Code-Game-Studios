@@ -1,12 +1,12 @@
 # Story 014: KartBody wall response: impact, scrape, rebound, turnback
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -33,14 +33,14 @@
 - [ ] **Impact.** Cart at 20 m/s into a vertical wall at 90°, cooldown clear: `speed` 8.00 +/- 0.01, `wall_slide_time` 0.25 s, `wall_cooldown` 0.5 s, hard wall-hit event; Bike 6.00 +/- 0.01. At exactly `wall_impact_threshold_angle` it counts as an impact (`>=`) (Kart Physics AC-2; ADR-0003).
 - [ ] **Scrape and cooldown.** Cart at 20 m/s at 25.0° -> 18.29 +/- 0.01 (impact); at 24.9° -> scrape × (1 - 0.8 × 0.45 × W / 60); a second 90° hit 0.4 s after the first -> scrape only, at 0.5 s -> impact; for 0.25 s after an impact the grip applied is <= 2.2 even when `intent.grip` = 9 (Kart Physics AC-3, AC-4, AC-5).
 - [ ] **Wall attributes.** Rough (2.0) vs standard (1.0) wall, Cart at 26.0 m/s, 5° graze, 1 tick: 25.307 and 25.653 m/s +/- 0.001 (Track Collision AC-8).
-- [ ] **Rebound and turnback.** 10 m/s into a standard wall with bounce 1.0 gives outgoing normal speed 4.0 (Cart) / 9.0 (Bike) +/- 0.01, bounce 0 removes it only; a kart scraping at 20° turns toward the tangent at no more than `turnback_rate × dt` per tick and is not wall-stuck after 1 s; until owner decisions P1/P2 land, the frozen rebound is asserted behind a flag (Kart Physics AC-9; Track Collision AC-9; ADR-0003).
+- [ ] **Rebound and turnback.** 10 m/s into a standard wall with bounce 1.0 gives outgoing normal speed 4.0 (Cart) / 9.0 (Bike) +/- 0.01, bounce 0 removes it only; a kart scraping at 20° turns toward the tangent at no more than `turnback_rate × dt` per tick and is not wall-stuck after 1 s. The rebound is read from data (`bump_knockback` per vehicle, `bounce_mult` per wall attribute; P1 = C, P2 = B, ADR-0003 v4 §5) and the factor `1 + (bump_knockback − 1) × bounce_mult` is clamped to [1, 2] (Track Collision C5 = B, owner 2026-12-03): Cart on a bounce 10 wall leaves at 10.0 +/- 0.01 (Kart Physics AC-9; Track Collision AC-9; ADR-0003).
 
 ---
 
 ## Implementation Notes
 
 - Scrape drag and bounce come from `WallAttrSet` by `wall_attr` id (story 002).
-- Owner decisions P1/P2 (bounce, turnback) may change the asserted numbers; keep them in data.
+- P1/P2 are decided (ADR-0003 v4 §5) and C5 = B (owner 2026-12-03); bounce and turnback values stay in data.
 
 ---
 

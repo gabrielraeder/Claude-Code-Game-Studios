@@ -77,7 +77,7 @@ slams into its flank the bike is the one that goes flying.*
   remote kart is felt locally at once and by the other kart's owner on its next tick, and the max-merge
   dedup guarantees a contact both PCs detect is felt once (§3.1.7). Every rule is deterministic.
 - **Pillar 2 — Drift is the skill:** the body never decides feel. Walls slow but do not trap
-  (slide loop, turnback — Open decision P2), so the cost of a bad drift line is speed, not a stall.
+  (slide loop, turnback — P2, decided in ADR-0003 v4), so the cost of a bad drift line is speed, not a stall.
 - **Pillar 3 — Mario Kart-grade quality:** real 3D meshes, slopes, banks, decks and moving platforms,
   with the frozen feel as the floor (ADR-0003 parity rule).
 
@@ -128,7 +128,7 @@ For tick *n*, per kart simulated on this PC, in `RacerRegistry` slot order:
 5. **Ground cast** at the resolved point (§3.1.8).
 6. **Suspension, air, landing** (§3.1.8, §3.1.9). These moves are **not swept**.
 7. **Up smoothing and basis rebuild** (§3.1.10).
-8. **Timers and knock decay** (`wall_cooldown`, `bump_cooldown`, pair timers, `wall_slide_time`; §4.13).
+8. **Timers and knock decay** (`bump_cooldown`, pair timers; §4.13). `wall_cooldown` and `wall_slide_time` age once per tick after integration (step 3) and before the wall phase (step 4), per the ADR-0003 §4 step 8 amendment of 2026-12-03 (the only order meeting AC-4 and AC-5).
 9. **Pre-contact snapshot.**
 
 After every simulated kart has stepped: 10. course progress (ADR-0004); 11. kart-vs-kart contact
@@ -172,7 +172,9 @@ layer (ADR-0002), so the sphere never catches the ground.
 4. **`started_inside`:** overlap resolution (§3.1.6), inside the loop.
 5. **Cap reached:** the remaining motion is dropped; the kart stays at the last safe point.
 
-**Wall response** — runs on the **first** wall contact each tick only (ADR-0003 §5 step 3):
+**Wall response** — runs on the **first** wall contact each tick only (ADR-0003 §5 step 3). "First
+contact" means the first contact this tick whose velocity moves into the wall (`v_into > 0`); a resting
+contact along a wall (`v_into ≤ 0`, E-2) does not use up the tick's one response.
 1. **Incidence angle** θ (degrees) between the velocity and the wall tangent (§4.4). The frozen kart
    computes it only when the velocity points into the wall (`into_wall > 0`, `kart_sim.gd:729`).
 2. **Impact** when `θ ≥ wall_impact_threshold_angle` (25° / 25°) **and** `wall_cooldown ≤ 0`:
@@ -180,22 +182,26 @@ layer (ADR-0002), so the sphere never catches the ground.
    - `wall_slide_time = wall_impact_slide_time` (0.25 / 0.25 s) — the grip clamp of §3.1.4;
    - `wall_cooldown = wall_hit_cooldown` (0.5 / 0.5 s);
    - event: wall hit, hard, angle θ.
-   - Note: ADR-0003 says "above" the threshold; the frozen test is `>=` (`kart_sim.gd:1038`). This
-     document keeps `>=` for parity.
+   - The test is `>=`, as frozen (`kart_sim.gd:1038`); ADR-0003 v4 §5 uses `>=` (P5, decided 2026-11-22).
 3. **Otherwise scrape:** `speed *= 1 − wall_friction_drag × mult(θ) × scrape_drag × dt` (§4.6), where
    `scrape_drag` is the `WallAttrSet` entry for the hit's `wall_attr` (ADR-0002; replaces the frozen
    per-track `wall_drag_mult`, 2.0 on both shipped tracks — Open decision P7). Event: wall hit, soft.
-4. **Velocity into the wall:** removed, plus a bounce (Open decision **P1**). The frozen kart reflects
-   it with the per-vehicle `bump_knockback` (1.4 / 1.9): `velocity −= n × into × bump_knockback`, so
-   the Cart rebounds at 0.4× and the Bike at 0.9× the into-wall speed (§4.7). ADR-0003 instead takes the
-   bounce from the wall attribute.
+4. **Velocity into the wall:** removed, plus a rebound (P1 = option C, decided in ADR-0003 v4 §5,
+   2026-11-22): `velocity −= n_h × into × clamp(1 + (bump_knockback − 1) × bounce, 1, 2)`, with the
+   per-vehicle `bump_knockback` (1.4 / 1.9) and `bounce` from the hit's `WallAttrSet` entry (default 1.0).
+   With bounce 1.0 this is the frozen rebound: the Cart leaves at 0.4× and the Bike at 0.9× the into-wall
+   speed (§4.7). With bounce 0 only the into-wall component is removed. The factor is clamped to [1, 2]
+   (Track Collision C5 = option B, owner 2026-12-03).
 5. **Knock into the wall:** removed (frozen: "A wall stops the part of a bump knock that drives into
    it", `kart_sim.gd:726-727`). ADR-0003 is silent on knock; **[inferred — confirm]**: the body removes
    `max(knock · n_h, 0)` along `n_h` on every wall contact, not only the first.
-6. **Turnback** (frozen, `kart_sim.gd:734-741`, `1039-1040`): while touching or while
-   `wall_slide_time > 0`, and only when `speed > 0`, the heading turns toward the track direction at
+6. **Turnback** (P2 = option B, decided in ADR-0003 v4 §5, 2026-11-22; frozen `kart_sim.gd:734-741`,
+   `1039-1040`): while touching or while `wall_slide_time > 0`, and only when `speed > 0`, the heading
+   turns about up toward the **wall tangent** (the tangent on the up plane closest to the heading) at
    `lerp(wall_turnback_min_rate, wall_turnback_max_rate, clamp(θ / wall_impact_max_angle, 0, 1))`
-   (30-90 °/s, §4.8). **ADR-0003 does not carry this rule.** Open decision **P2**.
+   (30-90 °/s, §4.8), at most that rate × dt per tick. The rate resets to 0 on a tick with no wall
+   contact and no slide time. The frozen kart turned toward the road tangent; the wall tangent is its
+   mesh equivalent.
 
 #### 3.1.6 Overlap resolution (`started_inside`) (ADR-0003 §6)
 
@@ -542,8 +548,11 @@ full drag below 10° (more than in the 10-25° band) is **INTENT UNKNOWN** — O
 
 `velocity ← velocity − n_out × v_into × bump_knockback` ⇒ new into-wall component `(1 − k) × v_into`:
 Cart k = 1.4 → −0.4 × v_into; Bike k = 1.9 → −0.9 × v_into. Example: Cart hitting at 10 m/s into the
-wall leaves at 4 m/s away from it. ADR-0003: into-wall component removed (k = 1) plus a wall-attribute
-bounce (P1).
+wall leaves at 4 m/s away from it. That is the bounce-1.0 case of the decided rule (P1 = C, ADR-0003 v4
+§5): `velocity ← velocity − n_h × v_into × K`, `K = clamp(1 + (bump_knockback − 1) × bounce, 1, 2)`,
+`bounce` from the wall attribute (default 1.0); the clamp is Track Collision C5 = B (owner 2026-12-03).
+Cart at 10 m/s into the wall: bounce 1 → K 1.4, leaves at 4 m/s; bounce 0 → K 1, leaves at 0; bounce 10
+→ K 1 + 0.4 × 10 = 5.0, clamped to 2, leaves at 10 m/s.
 
 ### 4.8 Turnback rate (frozen, P2)
 
@@ -649,7 +658,7 @@ the acceptance bound is 1 mm over 600 ticks (AC-16).
 |---|---|---|
 | E-1 | `dt = 0` | No motion, no decay, no timer change; the spring's feed-forward must guard the divide (frozen: `target_v = 0` when `dt ≤ 0`, `kart_sim.gd:878`). |
 | E-2 | Wall contact at near-zero velocity | θ uses `max(|v|, ε)`; with `v_into ≤ 0` there is no wall response (frozen requires `into_wall > 0`). Only the slide applies. |
-| E-3 | Head-on wall at θ ≥ 85° | Maximum loss (Cart 60%, Bike 70%), slide grip for 0.25 s, cooldown 0.5 s, turnback at 90 °/s (if P2 keeps it). |
+| E-3 | Head-on wall at θ ≥ 85° | Maximum loss (Cart 60%, Bike 70%), slide grip for 0.25 s, cooldown 0.5 s, turnback at 90 °/s (P2, decided). |
 | E-4 | Second steep hit within 0.5 s | No impact; scrape with `mult = 1` above 40° (`kart_sim.gd:1049`). |
 | E-5 | Graze below 10° | Scrape at full `mult = 1` — more drag than the 10-25° band. INTENT UNKNOWN (P3). |
 | E-6 | Two walls in one tick (corner) | Response runs on the first contact only; later sweeps only slide. An inner-corner overlap takes 2 push-out sweeps. |
@@ -783,8 +792,11 @@ stated. "± 1 tick" allows float accumulation. These extend ADR-0003's Validatio
   most 0.25 m per tick and is clear within 2 ticks; an inner corner clears in 2 push-out sweeps.
 - AC-8: A kart over a wall top (`|n_h| < 0.3`) gets no horizontal push and no wall response, and has
   `depenetrated` set with the guard cause; no division by `n · n̂_h` occurs.
-- AC-9: Bounce and turnback match whatever P1 and P2 decide; until then, the test asserts the frozen
-  rebound (Cart −0.4 × v_into, Bike −0.9 × v_into) behind a flag.
+- AC-9: Rebound and turnback follow P1 = C and P2 = B (ADR-0003 v4 §5). The bounce comes from the hit's
+  wall attribute: with bounce 1.0 the rebound is the frozen one (Cart −0.4 × v_into, Bike −0.9 × v_into);
+  with bounce 0 only the into-wall component is removed (new into-wall component 0); the factor
+  `1 + (bump_knockback − 1) × bounce` is clamped to [1, 2] (Cart on bounce 10 → −1.0 × v_into; C5 = B).
+  Turnback turns the heading toward the wall tangent at `lerp(30, 90, clamp(θ / 85, 0, 1))` °/s (§4.8).
 
 **Ground, air, up**
 - AC-10: A 0.2 m step down at rest: `ride_offset` within 0.004 m of 0 by 0.25 s, never below 0, never
@@ -848,11 +860,11 @@ driving-and-drift.md AC-P1/AC-P2, not repeated here)
 
 | ID | Decision | Options | Recommendation |
 |---|---|---|---|
-| **P1** | **Wall rebound** | A. frozen per-vehicle `bump_knockback` (Cart 0.4×, Bike 0.9× rebound); B. ADR-0003: remove the into-wall velocity, bounce only from the wall attribute; C. both: vehicle term × wall-attribute bounce (default 1.0) | **C** — keeps parity and the Bike's lively feel, and still lets a track mark a padded or bouncy wall. Needs an ADR-0003 amendment (technical director). |
-| **P2** | **Wall turnback** (frozen: heading turned toward the track direction at 30-90 °/s while touching or sliding) | A. drop it (slide + grip only); B. body turns the heading toward the wall tangent nearest the heading; C. Driving applies it from a snapshot wall field | **B (proposal)** — it is wall physics like the slide-grip clamp, and the wall tangent replaces the spline tangent the mesh does not have. Without it, the "no wall-stuck" parity gate is at risk. Needs an ADR-0003 amendment. |
+| **P1** | **Wall rebound** | A. frozen per-vehicle `bump_knockback` (Cart 0.4×, Bike 0.9× rebound); B. ADR-0003: remove the into-wall velocity, bounce only from the wall attribute; C. both: vehicle term × wall-attribute bounce (default 1.0) | **Decided: C** (ADR-0003 v4 §5, 2026-11-22) — keeps parity and the Bike's lively feel, and still lets a track mark a padded or bouncy wall. Factor clamped to [1, 2] (Track Collision C5 = B, owner 2026-12-03). |
+| **P2** | **Wall turnback** (frozen: heading turned toward the track direction at 30-90 °/s while touching or sliding) | A. drop it (slide + grip only); B. body turns the heading toward the wall tangent nearest the heading; C. Driving applies it from a snapshot wall field | **Decided: B** (ADR-0003 v4 §5, 2026-11-22) — it is wall physics like the slide-grip clamp, and the wall tangent replaces the spline tangent the mesh does not have. Without it, the "no wall-stuck" parity gate is at risk. |
 | P3 | Full scrape drag below 10° (more than 10-25°) | keep (frozen); make `mult = 0.45` from 0° | Keep through parity; revisit at A1. INTENT UNKNOWN. |
 | **P4** | **Which `bump_restitution` applies** in a pair, and single vs ordered pair resolution | A. each kart its own `e` (frozen local behaviour), one resolution per pair i < j (ADR-0003); B. resolver's `e` for both (frozen remote behaviour) | **A** — symmetric, and it gives the same answer whichever PC resolves. The frozen ordered-pair double resolution is dropped (ADR-0003); the owner confirms bump feel at A1. |
-| P5 | `>=` vs "above" at the impact threshold | `>=` (frozen); `>` (ADR-0003 wording) | `>=`, for parity; ADR-0003 text fix. |
+| P5 | `>=` vs "above" at the impact threshold | `>=` (frozen); `>` (ADR-0003 wording) | Decided: `>=` (ADR-0003 v4 §5, 2026-11-22). |
 | **P6** | **Body while sinking / falling** (frozen: speed, velocity, knock zeroed every tick; a fall keeps falling to `ground_y`) | A. controller sends a `hold` each tick; B. a `frozen` body mode set by Fall & Respawn; C. a "sink" event that parks the body until respawn | Decide in the Fall & Respawn GDD; **B** looks simplest (no per-tick events, one flag in the snapshot already exists: `sinking`). Needs an ADR-0003 amendment. |
 | P7 | Frozen per-track `wall_drag_mult` (2.0 on both tracks) on the new core | per `WallAttr` scrape drag (2.0 for the migrated tracks' wall attributes); drop it | Per `WallAttr`, set to 2.0 for Castle Circuit and Dungeon Depths walls, so parity holds. |
 | P8 | Vertical contact gate: whose `bump_max_height_diff` | the smaller of the two (frozen); kart i's (ADR-0003 wording) | Smaller of the two — symmetric and frozen. |
@@ -869,7 +881,7 @@ driving-and-drift.md AC-P1/AC-P2, not repeated here)
   `hop_airborne` reach `drive()` "through `snapshot.events`", and its header cites ADR-0003 v2. ADR-0003
   v3 §4 step 13 makes the controller's copy into `DriveState` the **only** path (`events` is cleared
   after the end-of-tick snapshot). That document should be updated to v3 wording.
-- ADR-0003 amendments requested by P1, P2, P5, P6, P8, P9 (technical director).
+- ADR-0003 amendments requested by P1, P2, P5, P6, P8, P9: folded into ADR-0003 v4 (2026-11-22); the [1, 2] rebound clamp (C5 = B) and the wall-timer order added 2026-12-03.
 - Frozen mover behaviours with no ADR-0003 counterpart — solid traveling body pushed out to the free
   lane with `bump_knockback` rebound and `spin_min_speed` gate (`_push_off_body`), portcullis stop with
   `stop_rebound` speed reversal (`_mover_stop`) — must be specified in the Track Hazards GDD.

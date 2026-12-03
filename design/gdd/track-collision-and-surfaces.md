@@ -194,7 +194,7 @@ names and defaults are not yet written. Proposed fields below are marked.
 |---|---|---|---|
 | **Scrape — standard** | Stone walls and fences of every main road. A graze bleeds speed; a hit at ≥ 25° costs up to 60% (Cart) / 70% (Bike) of speed and a 0.25 s slide | `wall_drag_mult` 1.0 on the main road (`track_model.gd`); `VehicleStats` wall fields | `WallAttr` **`scrape_drag_mult` = 1.0** (proposed name), e.g. material `wall_stone` |
 | **Scrape — rough** | Narrow rough-stone passages that grind a sliding kart twice as hard | `wall_drag_mult = 2` on Castle Circuit `secret_passage` and Dungeon Depths `mine_rail` (`track_branch.gd`: "rough stone that grinds a kart sliding along it > 1") | `WallAttr` **`scrape_drag_mult` = 2.0**, e.g. `wall_rough` |
-| **Bounce** | How hard the kart is knocked off. Frozen: per vehicle only — Cart 1.4, Bike 1.9 ("harder wall bounce", `war_bike_notes.md`); no wall in the frozen game bounces differently | `VehicleStats.bump_knockback` (1 = dead stop, 2 = perfect bounce) | `WallAttr` **`bounce_mult` = 1.0** (proposed) multiplying `bump_knockback` (§4.3). A bumper-style wall (> 1.0) is new design: Open decision C5 |
+| **Bounce** | How hard the kart is knocked off. Frozen: per vehicle only — Cart 1.4, Bike 1.9 ("harder wall bounce", `war_bike_notes.md`); no wall in the frozen game bounces differently | `VehicleStats.bump_knockback` (1 = dead stop, 2 = perfect bounce) | `WallAttr` **`bounce_mult` = 1.0** scaling the vehicle's rebound part: `k = clamp(1 + (bump_knockback − 1) × bounce_mult, 1, 2)` (§4.3, ADR-0003 v4 §5). 0 removes only the into-wall velocity; 1.0 is the frozen rebound. A bumper-style wall (> 1.0) is new design after A1 (C5 decided: B) |
 | **Opening** | A stretch of road edge with no wall, where a kart can drive off onto off-road (frozen: onto a surface zone) or, at a rail-less edge, over a drop into water or a fall | `TrackData.wall_openings` ("stretches of the main road with no wall on one side, where a kart can drive onto a zone"), `open_edges` | **No wall triangles there.** Course Data derives `WALL_OPENING` and `OPEN_EDGE` spans (ADR-0004 §5). What ADR-0002's `WallAttr` "opening" field means is **INTENT UNKNOWN**: Open decision C6 |
 
 - **Frozen wall heights** (presentation, no gameplay effect in 2.5D): branch `wall_height` 1.3 m
@@ -366,38 +366,39 @@ fade    = 0                                                  if angle ≤ impact
 **Output range:** at parity the per-tick factor is between 1 − 0.8 × 1 × 2.0 / 60 = 0.97333 (rough wall,
 outside the band) and 1 − 0.8 × 0.45 × 1.0 / 60 = 0.99400 (standard wall, in the band). **The factor goes
 negative** when `wall_friction_drag × m_angle × scrape_drag_mult × SIM_DT > 1`, i.e. `scrape_drag_mult` >
-1 / (0.8 × 1 × 1/60) = 75. Bound it: a loader assert `scrape_drag_mult < 75` (structural) or clamp the
-factor at 0 (proposal).
+1 / (0.8 × 1 × 1/60) = 75. Such a value is refused at load (E-24; C5 = B, owner 2026-12-03).
 **Example:** Cart at 26.0 m/s, 5° graze (below the band, `m_angle` 1): standard wall
 26.0 × (1 − 0.8 / 60) = 26.0 × 0.98667 = 25.653 m/s; rough wall 26.0 × (1 − 1.6 / 60) = 25.307 m/s. Held
 for 1 s (60 ticks): 26.0 × 0.98667⁶⁰ ≈ 11.6 m/s vs 26.0 × 0.97333⁶⁰ ≈ 5.1 m/s (before Driving's
 re-acceleration on the next `drive()`).
 
-### 4.3 Wall bounce with a wall attribute (PROPOSAL)
+### 4.3 Wall bounce with a wall attribute (ADR-0003 v4 §5; C5 decided)
 
 ```
-into   = max(velocity · (−n_out), 0)
-velocity' = velocity + n_out × into × bump_knockback × bounce_mult
+into      = max(velocity · (−n_out), 0)
+k         = clamp(1 + (bump_knockback − 1) × bounce_mult, 1, 2)
+velocity' = velocity + n_out × into × k
 ```
-(frozen: `velocity -= outward × into_wall × bump_knockback`, `kart_sim.gd` line 732; `bounce_mult` is
-the proposed `WallAttr` field)
+(ADR-0003 v4 §5 rebound, Kart Physics P1 = C; clamp: C5 = B, owner 2026-12-03. With `bounce_mult` 1.0
+this is exactly the frozen `velocity -= outward × into_wall × bump_knockback`, `kart_sim.gd` line 732.)
 
 | Symbol | Type | Range | Description |
 |---|---|---|---|
 | `n_out` | Vector3 | unit, up-plane | Wall normal toward the route (ADR-0003: projected onto the up plane) |
 | `into` | float | ≥ 0 m/s | Velocity component into the wall |
 | `bump_knockback` | float | Cart 1.4, Bike 1.9 | Per vehicle: 1 = dead stop, 2 = perfect bounce |
-| `bounce_mult` | float | parity 1.0 | Wall attribute |
-| `k = bump_knockback × bounce_mult` | float | 1.0 – 2.0 meaningful | Effective restitution + 1 |
+| `bounce_mult` | float | ≥ 0; parity 1.0 | Wall attribute: scales the vehicle's rebound part `bump_knockback − 1` |
+| `k` | float | [1, 2] (clamped) | Effective restitution + 1 |
 
-**Output range:** outgoing normal speed = `into × (k − 1)`. k < 1 leaves the kart still moving into the
-wall (the slide loop then removes it, so the wall feels sticky); k > 2 adds energy (a kart leaves faster
-than it hit). Safe `bounce_mult`: Cart [1/1.4, 2/1.4] = [0.714, 1.429]; Bike [1/1.9, 2/1.9] = [0.526,
-1.053]. A shared bumper wall at 1.429 would push the Bike to k = 2.715 — over 2 — so a per-wall
-bounce must be clamped on k, not on the multiplier (proposal: `k = clamp(bump_knockback × bounce_mult,
-1, 2)`).
-**Example:** 10 m/s into a standard wall: Cart leaves at 10 × (1.4 − 1) = 4.0 m/s, Bike at
-10 × 0.9 = 9.0 m/s outward.
+**Output range:** outgoing normal speed = `into × (k − 1)`, in [0, into]. `bounce_mult` scales only the
+rebound part: at `bounce_mult` 0, k = 1 and the wall only removes the into-wall velocity (the kart stops
+moving into it and keeps its along-wall motion, no rebound). The clamp keeps k in [1, 2], so no wall
+leaves a kart still moving into it and none sends it off faster than it hit. A shared bumper wall at
+`bounce_mult` 2.0 gives the Cart k = 1.8 and the Bike 1 + 0.9 × 2 = 2.8, clamped to 2.
+**Example:** Cart (k = 1.4 at bounce 1) hitting at 10 m/s into the wall:
+- `bounce_mult` 1 → k 1.4 → leaves at 10 × 0.4 = 4.0 m/s outward (frozen; Bike 9.0 m/s);
+- `bounce_mult` 0 → k 1.0 → 0 m/s outward (into-wall part removed only);
+- `bounce_mult` 10 → 1 + 0.4 × 10 = 5.0, clamped to 2 → leaves at 10 × 1.0 = 10.0 m/s outward.
 
 ### 4.4 Mover pose and point velocity (ADR-0002)
 
@@ -495,7 +496,7 @@ atan(0.5 / 1.0) = 26.57° sustained over a sample, so `slope_limit` matters only
 | E-21 | Kart slides along a wall at exactly `fraction = 1.0` | Touch: full move, no slide, scrape response (ADR-0003 step 4). |
 | E-22 | Slick tail onto a boost pad or trick ramp | Tail keeps counting (`driving-and-drift.md` E-15, D7). Requires Driving to treat the three new kinds by kind (C2). |
 | E-23 | Collision triangles between 120,000 and 160,000 | Import WARN (I12); above 160,000 FAIL. |
-| E-24 | `scrape_drag_mult` ≥ 75 | Speed factor negative (§4.2). Must be refused by a loader assert or clamped (C5). |
+| E-24 | `scrape_drag_mult` large enough that `wall_friction_drag × scrape_drag_mult × SIM_DT > 1` (≥ 75 with the current values; the bound depends on each vehicle's `wall_friction_drag`) | Speed factor negative (§4.2). Refused at load: a `scrape_drag_mult` that would make the scrape speed factor negative is a load error, not clamped (decided, C5 = B, owner 2026-12-03). |
 | E-25 | Ground ray lands exactly on a vertex (or edge) shared by triangles with different surfaces | Any adjacent triangle is a valid answer: Jolt may report either face index (observed on the native `CollisionQuery`, story 008, 2026-11-22). No geometry fix is applied. Gameplay is unaffected because the kart's surface is the majority vote of its probes (§3, E-2), so one probe on a boundary cannot flip the result alone. Tests must not assert a surface id at an exact shared vertex. |
 
 ---
@@ -538,8 +539,8 @@ authoring limit.
 | `SurfaceType.pattern_cell`, `pattern_size` | F | readability | §3.2.3 | `pattern_size` < `pattern_cell` | marks must not merge into a solid fill |
 | `SurfaceType.puff_*`, `SurfaceSet.puff_max_amount` | F | feedback | §3.2.3, cap 14 | amount ≤ cap | cosmetic; per-kart particle budget |
 | `SurfaceType.repeat_interval` | F | splash sound | 0.45 s (shallows) | ≥ 0; 0 = once on entry | |
-| `WallAttr.scrape_drag_mult` (proposed) | F | wall grind | 1.0 standard, 2.0 rough | [0, 75) | ≥ 75 makes §4.2 negative |
-| `WallAttr.bounce_mult` (proposed) | F | knock-off strength | 1.0 | effective k in [1, 2] (§4.3) | k > 2 adds energy |
+| `WallAttr.scrape_drag_mult` | F | wall grind | 1.0 standard, 2.0 rough | [0, 75) | ≥ 75 makes §4.2 negative |
+| `WallAttr.bounce_mult` | F | knock-off strength | 1.0 | ≥ 0; effective k = clamp(1 + (bump_knockback − 1) × bounce_mult, 1, 2) (§4.3) | the clamp keeps k ≤ 2, so no wall adds energy |
 | `max_step_up` (`probe_lift`) | A | what is climbable | 0.5 m | > 0, < wheel-to-body height (NOT SOURCED) | owned by ADR-0003; I16 reads it |
 | ground `slope_limit` | A | what is climbable | NOT SOURCED | ≤ 26.57° to matter (§4.6) | C15 |
 | `collision_tris_warn` / `_fail` | A | collision budget | 120,000 / 160,000 | fail ≤ 154k-ish measured flat | ADR-0002 measured to 154k |
@@ -622,7 +623,7 @@ meshes, unless stated. Many restate ADR-0002 Validation Criteria as player-facin
 | **C2** | **How Driving recognises road / pad / ramp** | by kind (explicit "neutral" list); by a new `SurfaceType` flag (e.g. `neutral = true`); by values (fails: `tail_time = 0` would cut a slick tail) | A flag on `SurfaceType`, so a future neutral kind needs no code change. Coordinate with `driving-and-drift.md` D7. |
 | **C3** | **Per-track pad strength** (= `driving-and-drift.md` **D5**) | per track (Course/Track data); one value on the `boost_pad` `SurfaceType` (loses 1.10 vs 0.80); several pad kinds (`boost_pad_strong`, …) | Per track, for parity; several pad kinds is the MK-style alternative if the owner wants pads to differ inside one track. |
 | C4 | Keep the procedural zone look for blockout tracks | yes (reuse `SurfaceType` Look fields when `kk_render_collision = true`); no (blockouts render flat collision) | Yes — cheap readability for greybox playtests. INTENT UNKNOWN. |
-| **C5** | **Wall bounce per wall** | A. per vehicle only (frozen; `bounce_mult` absent); B. `bounce_mult` with k clamped to [1, 2]; C. bumper walls as a distinct class | B at 1.0 everywhere through parity; add bumpers only as new design after A1. |
+| **C5** | **Wall bounce per wall** | A. per vehicle only (frozen; `bounce_mult` absent); B. `bounce_mult` with k clamped to [1, 2]; C. bumper walls as a distinct class | **DECIDED (owner, 2026-12-03): B** — `k = clamp(1 + (bump_knockback − 1) × bounce_mult, 1, 2)` (ADR-0003 v4 §5 rebound, amended), `bounce_mult` 1.0 everywhere through parity; bumpers only as new design after A1. A `scrape_drag_mult` that would make the scrape speed factor negative is refused at load (E-24). |
 | **C6** | **What `WallAttr` "opening" means** (ADR-0002 names the field) | A. drop it: an opening is the absence of wall geometry, Course Data derives `WALL_OPENING`; B. a non-solid marker wall that Course Data reads (conflicts with "everything on the wall layer stops a kart") | A; amend ADR-0002's field list. Needs technical-director call. |
 | C7 | Minimum wall height and passage width | wall top ≥ 2 × kart radius (2.0 m) and passages ≥ `min_free_gap` 3.0 m (proposed); other values | Proposed values, enforced by track_check later. INTENT UNKNOWN. |
 | **C8** | **Drawbridge raised / portcullis closing behaviour on mesh physics** | A. parity: Track Hazards applies sink at progress ≥ 0.25 and the frozen "side of centre" rule for the portcullis; B. physical: the rising deck is a ramp that can launch a kart (≈ 20 m/s at the tip) | A through parity; B is a candidate MK-style feature after A1. |
@@ -640,7 +641,7 @@ meshes, unless stated. Many restate ADR-0002 Validation Criteria as player-facin
 
 ### Flagged Follow-Up Work
 - Add an import check for overlapping coplanar ground triangles with different surfaces (E-9).
-- Add a loader assert `scrape_drag_mult < 75` (or a clamp) and the k-clamp of §4.3 when `WallAttr` is
+- Add the load refusal for a `scrape_drag_mult` that makes the scrape factor negative (C5 = B: refuse, no clamp; story 014) and the k-clamp of §4.3 when `WallAttr` is
   written (E-24).
 - Art direction for `trick_ramp` and the boost pad's puff and sound is NOT SOURCED: art-director /
   audio-director to add entries to the art bible §4 and `AudioSet`.

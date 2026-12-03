@@ -22,7 +22,7 @@ This is **v4**, after two inputs.
 - stale bumps from before a teleport are dropped.
 
 **From the Kart Physics GDD (`design/gdd/kart-physics.md`, Open decisions; options chosen by the owner's delegate and logged):**
-- P1 wall rebound through `bump_knockback × bounce`;
+- P1 wall rebound through `1 + (bump_knockback − 1) × bounce`, clamped to [1, 2] (C5 = B, 2026-12-03);
 - P2 wall turnback;
 - P4 each kart uses its own restitution, and each pair is resolved once;
 - P5 the impact test is `>=`;
@@ -272,6 +272,7 @@ For tick n, for each racer simulated on this PC, in `RacerRegistry` slot order (
      - `x = up.cross(z)`
      - `basis = Basis(x, up, z)`
 8. **Timers and knock decay.** Wall and bump cooldowns, the pair timers, and `knock *= exp(−bump_knock_decay × dt)`.
+   - **Amended 2026-12-03 (owner decision "siga suas decisões" 2026-12-03, story 014):** the two wall timers, `wall_cooldown` and `wall_slide_time`, do not age here. They age once per tick after integration (step 3) and before the wall phase (step 4). That is the only order that meets kart-physics AC-4 (a new impact exactly 0.5 s = 30 ticks after the last one) and the 0.25 s (15-tick) slide-grip clamp of AC-5. The bump cooldown, the pair timers and the knock decay stay at this step.
 9. **Pre-contact snapshot.** `snapshot(snap)`. Contact and progress read this snapshot.
 
 After every simulated kart has stepped:
@@ -310,7 +311,7 @@ After every simulated kart has stepped:
      - take the wall normal projected onto the up plane, normalised (a wall never lifts or presses the kart);
      - remove the normal component from the remaining motion, measured relative to the wall's `collider_velocity` for movers;
      - sweep the remainder.
-  3. The **first** contact each tick runs the frozen wall response on `speed` and `velocity`:
+  3. The **first** contact each tick that moves into the wall (`v_into > 0`; a resting contact does not use it up, amended 2026-12-03) runs the frozen wall response on `speed` and `velocity`:
      - the angle between the velocity and the wall tangent;
      - impact when `angle >= wall_impact_threshold_angle` (`>=`, as frozen; GDD P5) and the cooldown allows: speed loss, `wall_slide_time`;
      - otherwise scrape drag, scaled by the `WallAttrSet` entry for `wall_attr` (ADR-0002);
@@ -319,6 +320,7 @@ After every simulated kart has stepped:
        - `bump_knockback` is the per-vehicle frozen field: 1.4 for the cart and 1.9 for the bike, so the effective rebound is 0.4 and 0.9 of the into-wall speed.
        - `bounce` is the wall attribute's value (default 1.0).
        - With bounce 1.0 this is exactly the frozen `velocity -= outward × into_wall × bump_knockback`. With bounce 0 the kart only loses its into-wall component.
+       - **Amended 2026-12-03 (owner, Track Collision open decision C5 = option B):** the factor `1 + (bump_knockback − 1) × bounce` is clamped to [1, 2]. A kart never keeps any into-wall speed, and never leaves faster than it arrived. Example: cart (1.4) on a bounce-10 wall gives 1 + 0.4 × 10 = 5.0, clamped to 2, a rebound of 1.0 × the into-wall speed.
      - **turnback (GDD P2):** set `turnback_rate = lerp(wall_turnback_min_rate, wall_turnback_max_rate, clamp(angle / wall_impact_max_angle, 0, 1))`, 30-90°/s (frozen `_wall_contact`).
        - While touching a wall, or while `wall_slide_time > 0`, with `speed > 0`, the body turns the heading about up toward `wall_tangent`. That is the wall tangent on the up plane closest to the heading, and the turn is at most `turnback_rate × dt` per tick.
        - The rate resets to 0 on a tick with no wall contact and no slide time.
@@ -662,7 +664,7 @@ Event arrays are always full capacity; only the first `event_count()` rows are v
 - Bump dedup **must** be the max-merge per other slot. A received bump with `tick < last_teleport_tick` **must** be dropped.
 - Each pair **must** be resolved once, with each kart's own `bump_restitution`. The vertical gate **must** use the smaller `bump_max_height_diff`.
 - The wall impact test **must** be `angle >= wall_impact_threshold_angle`.
-- The wall rebound **must** be `1 + (bump_knockback − 1) × bounce` times the into-wall speed. The turnback **must** follow the frozen rate.
+- The wall rebound **must** be `clamp(1 + (bump_knockback − 1) × bounce, 1, 2)` times the into-wall speed (clamp: 2026-12-03, C5 = B). The turnback **must** follow the frozen rate.
 - A FROZEN body **must** run no queries and no contacts. Only Fall & Respawn **may** set or clear the mode.
 - Event bits 0-7 **must never** be renumbered or reused without a wire VERSION bump (ADR-0006).
 - `resolve_all` **must** skip every kart whose `contact_eligible` is 0.
@@ -811,7 +813,7 @@ The GDD sync check is **NOT ASSESSED** for v4. This pass read only the GDD's Ope
   - **trick boost (`tests/unit/driving/`):** a takeoff within `trick_window` of the hop press, then a landing with airtime ≥ `trick_min_airtime`, pays `trick_boost_time` exactly once. The events arrive through the step 13 copy into `DriveState`. A takeoff outside the window pays nothing. Frozen reference: `kart_sim.gd:916` sets `_trick_pending`, and `:931` pays it in `_land`;
   - leaving a moving platform and landing back on it: no velocity is double-counted (speed relative to the platform is unchanged within 1e-3 across the flight, with no driver input);
   - with `hop_speed > 0` (test fixture only), a hop is an explicit takeoff on the same tick. The ride clamp is bypassed for that tick, and `EV_TOOK_OFF`, `EV_HOP_AIRBORNE` and, at landing, `hop_airborne` are set. A hop-only flight pays no trick boost;
-  - wall rebound: with bounce 1.0, the into-wall speed comes back at 0.4 (cart) and 0.9 (bike), matching the frozen `bump_knockback`. With bounce 0 it is removed only;
+  - wall rebound: with bounce 1.0, the into-wall speed comes back at 0.4 (cart) and 0.9 (bike), matching the frozen `bump_knockback`. With bounce 0 it is removed only; with bounce 10 the factor clamps to 2 and the kart leaves at its into-wall speed (2026-12-03);
   - wall impact at exactly `wall_impact_threshold_angle` counts as an impact (`>=`);
   - turnback: a kart scraping a wall at 20° turns toward the wall tangent at no more than `turnback_rate × dt` per tick, and is not wall-stuck after 1 s;
   - pair restitution: a cart-bike pair is resolved once, and each kart's knock uses its own `bump_restitution`. The vertical gate uses the smaller `bump_max_height_diff`;
@@ -868,6 +870,7 @@ The GDD sync check is **NOT ASSESSED** for v4. This pass read only the GDD's Ope
 - ADR-0006 Network snapshot for 3D (enabled: encodes `KartSnapshot` including `distance`; bump `KartEvent` on the reliable channel)
 - ADR-0009 Anti-gravity and wall-riding (enabled: per-body gravity and up target)
 - **Amended 2026-11-22** by ADR-0007 (native simulation core): §4 tick order as `RaceSim` stages, Key Interfaces (`create(packed)`, `drive(...)` parameters, `KartIntent` internal, event pair), `hold`.
+- **Amended 2026-12-03** (owner, story 014): §5 rebound factor clamped to [1, 2] (Track Collision C5 = B); §4 step 8 wall timers age between steps 3 and 4 (kart-physics AC-4, AC-5).
 - `docs/architecture/architecture.md` (API Boundaries: Kart Physics, Driving & Drift; Data Flow 1-3; Performance Budgets amended 2026-11-22)
 - `design/gdd/systems-index.md` rows 6, 9, 12, 13, 14, 26, 27
 - `production/qa/evidence/core-rebuild-story-001/perf-per-system.md`, `golden/`
