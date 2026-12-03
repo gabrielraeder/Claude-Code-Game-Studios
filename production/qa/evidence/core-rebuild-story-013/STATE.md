@@ -14,3 +14,5 @@
 - 2026-12-03 finish pass: item7 counter+EV bit 12, mover-velocity fix in note_wall_contact, new tests added; cycle c1 building
 - c1: only item-5 pin test failed (limit cycle: 0.045 m jitter every other tick in a corner = real defect). Implementing root fix: resting contact nudges sweep start clear of wall and sweeps again (WallLoop::nudge). cycle c2
 - c2: build+check PASS, only touch-on-floor-face test failed (probe: shift +3e-5 gives a touch). Item-5 nudge fix passes its pin test.
+- 25c037c committed (fix + tests). Running mutate13.py in background (mutations.md); sources restored by the script
+- Mutations done: 17 runs (M01-M16 + M08a/b), all caught except M01 (equivalent); M04 caught after new test. c4 green 271 cases. Next: final gates (run_final.sh)

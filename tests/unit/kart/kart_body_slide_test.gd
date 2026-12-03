@@ -258,6 +258,21 @@ func test_inner_corner_clears_in_two_push_out_sweeps() -> void:
 	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_equal(0)
 
 
+func test_two_push_outs_in_one_tick_share_one_budget() -> void:
+	# Arrange: 0.2 m into both corner walls. Each push alone (0.2 + skin = 0.22) fits the 0.25 budget; both together do not.
+	var pair: Array = _corner(0.2, 0.2)
+	var query: CollisionQuery = pair[0]
+	var body: KartBody = pair[1]
+	var start: Vector3 = body.get_position()
+	# Act
+	body.step(_rest_row(), query, T)
+	# Assert: the first push takes 0.22, the second only the 0.03 left, then the budget stop ends the tick.
+	var moved: Vector3 = body.get_position() - start
+	assert_float(absf(moved.x) + absf(moved.z)).is_equal_approx(MAX_PUSH, POS_TOL)
+	assert_int(body.get_depenetrated_count()).is_equal(2)
+	assert_int(body.get_push_budget_stops()).is_equal(1)
+
+
 func test_deep_inner_corner_never_moves_more_than_the_cap_per_tick() -> void:
 	# Arrange: 0.3 m into both walls: the per-tick budget spreads the push over several ticks.
 	var pair: Array = _corner(DEPTH, DEPTH)
