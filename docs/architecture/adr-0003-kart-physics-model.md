@@ -220,7 +220,8 @@ The scalar yaw is derived only (`yaw_derived()`), as ADR-0001 requires.
   - the pad test result;
   - the took-off and landed events (airtime, impact, `hop_airborne`), which the controller copies into `DriveState` at §4 step 13. `drive()` does not read them from `snapshot.events`;
   - `snapshot.surface_id`, looked up in the core `SurfaceSet` (ADR-0002).
-- `drive()` keeps the architecture signature, with the surface resolved by the caller: `drive(state, input, snap, stats, surface, dt, out)`.
+- `drive()` takes the surface from the caller as an id argument: `drive(input_row, surface_id, dt)` (the as-built signature, as in the native class listing under Key Interfaces). The state, vehicle stats and speed snapshot live inside `DriveState`.
+- **Amended 2026-12-03 (owner approved 2026-12-03, story 011 close):** this line said `drive(state, input, snap, stats, surface, dt, out)`. It now matches the as-built `drive(input_row, surface_id, dt)` that the native class listing under Key Interfaces already had. No behaviour changed.
 
 ### 4. Per-tick step order
 **Choice for bump-loss ordering:** the final snapshot is written **after contact**, and it is **refreshed after the queued remote events are applied**. With this, `drive()` always reads the body's current speed, and no bump loss (local or remote) or `bumped` bit is lost. Driving keeps reading `KartSnapshot` only.

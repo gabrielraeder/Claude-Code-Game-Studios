@@ -26,6 +26,13 @@ const FIRST_TICK_TOLERANCE: float = 0.0001
 const TAKEOFF_HEIGHT: float = 5.0
 ## Roles of the multi-slot tests: local, bot, remote, local.
 const ROLES: PackedInt32Array = [0, 1, 2, 0]
+## Roles of the row-mapping tests: local, bot, remote, local, remote (the locals are slots 0 and 3).
+const MAPPING_ROLES: PackedInt32Array = [0, 1, 2, 0, 2]
+## Ticks of the row-mapping run and the steer it reads back (a fixed test input, not tuning).
+const MAPPING_TICKS: int = 60
+const MAPPING_STEER: float = 0.5
+## Ticks a slot stays held in the countdown test.
+const HELD_TICKS: int = 5
 ## Seam of the grass-to-road test: the kart starts on grass and reaches the road after SEAM_Z metres; ticks settled on grass and ticks that follow.
 const SEAM_Z: float = 100.0
 const SEAM_SETTLE_TICKS: int = 300
@@ -317,6 +324,87 @@ func test_held_slot_body_is_not_stepped_or_cleared(do_skip := not ClassDB.class_
 	assert_int(sim.debug_body(0).get_events() & KartBody.EV_TELEPORTED).is_equal(KartBody.EV_TELEPORTED)
 	assert_float(sim.snapshot_speed(0)).is_equal(0.0)
 	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_HELD).is_equal(RaceLayout.SNAP_FLAG_HELD)
+
+
+func test_held_slot_publishes_the_teleported_event_on_its_first_tick_only() -> void:
+	# Arrange: slot 0 placed and held, as in a countdown (story 012 N2).
+	var sim: RaceSim = _make(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
+	_place_all(sim)
+	sim.hold(1)
+	# Act / Assert: the first published tick carries TELEPORTED in the events and the flags.
+	_tick(sim, 0, _throttle_rows(1))
+	assert_int(int(sim.snapshots()[RaceLayout.SNAP_EVENTS]) & KartBody.EV_TELEPORTED).is_equal(KartBody.EV_TELEPORTED)
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_TELEPORTED).is_equal(RaceLayout.SNAP_FLAG_TELEPORTED)
+	# Later held ticks publish 0 events; the flags still say held and no longer teleported.
+	for tick in range(1, HELD_TICKS):
+		_tick(sim, tick, _throttle_rows(1))
+		assert_float(sim.snapshots()[RaceLayout.SNAP_EVENTS]).override_failure_message("tick %d repeats the body events of place" % tick).is_equal(0.0)
+		assert_int(sim.snapshot_flags(0)).is_equal(RaceLayout.SNAP_FLAG_HELD)
+
+
+func test_first_drive_tick_after_place_reads_surface_zero_whatever_is_underneath() -> void:
+	# Arrange: ground that is all grass, a kart placed on it (story 012 N1: the body has not probed the ground yet).
+	var grass: int = DriveFixtures.surface_id(&"grass")
+	var sim: RaceSim = _make(PackedInt32Array([0]), _query(grass))
+	_place_all(sim)
+	# Act: the drive stage of tick 0 runs before the body step.
+	sim.begin_tick(0)
+	sim.apply_events(PackedInt32Array(), PackedFloat32Array())
+	sim.step_drive(_throttle_rows(1))
+	# Assert: the surface id the drive stage was handed is the road id; the body reads grass only after its step.
+	assert_int(sim.slot_surface_id(0)).is_equal(DriveFixtures.ROAD_ID)
+	sim.step_bodies()
+	assert_int(sim.slot_surface_id(0)).is_equal(grass)
+
+
+# --- the row-to-slot mapping of step_drive (story 068 G1) ---------------------------------------------------------------
+
+## Drives [param ticks] ticks of the five-slot setup (local, bot, remote, local, remote) with [param rows] and returns the sim.
+func _mapped_run(rows: PackedFloat32Array, ticks: int) -> RaceSim:
+	var sim: RaceSim = _make(MAPPING_ROLES, _query(DriveFixtures.ROAD_ID))
+	_place_all(sim)
+	for tick in ticks:
+		_tick(sim, tick, rows)
+	return sim
+
+
+func test_distinct_driver_rows_reach_their_own_local_slots() -> void:
+	# Arrange: the first local row (slot 0) idles, the second (slot 3) accelerates.
+	var rows: PackedFloat32Array = _throttle_rows(2)
+	rows[RaceLayout.DRIVER_THROTTLE] = 0.0
+	# Act
+	var sim: RaceSim = _mapped_run(rows, MAPPING_TICKS)
+	# Assert: only slot 3 moves; the bot (slot 1) does not.
+	assert_float(sim.snapshot_speed(0)).is_equal(0.0)
+	assert_float(sim.snapshot_speed(1)).is_equal(0.0)
+	assert_float(sim.snapshot_speed(3)).is_greater(1.0)
+
+
+func test_swapped_driver_rows_move_the_other_local_slot() -> void:
+	# Arrange: the mirror of the test above: the second local row idles, the first accelerates.
+	var rows: PackedFloat32Array = _throttle_rows(2)
+	rows[RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_THROTTLE] = 0.0
+	# Act
+	var sim: RaceSim = _mapped_run(rows, MAPPING_TICKS)
+	# Assert
+	assert_float(sim.snapshot_speed(0)).is_greater(1.0)
+	assert_float(sim.snapshot_speed(1)).is_equal(0.0)
+	assert_float(sim.snapshot_speed(3)).is_equal(0.0)
+
+
+func test_each_local_slot_reads_back_its_own_row_through_debug_drive(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_drive"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
+	# Arrange: distinct throttle and steer per local row.
+	var rows: PackedFloat32Array = _throttle_rows(2)
+	rows[RaceLayout.DRIVER_THROTTLE] = 0.0
+	rows[RaceLayout.DRIVER_STEER] = -MAPPING_STEER
+	rows[RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_STEER] = MAPPING_STEER
+	# Act
+	var sim: RaceSim = _mapped_run(rows, 1)
+	# Assert: each drive state holds the row of its own local index.
+	assert_float(sim.debug_drive(0).get_throttle()).is_equal(0.0)
+	assert_float(sim.debug_drive(3).get_throttle()).is_equal(1.0)
+	assert_float(sim.debug_drive(0).get_steer()).is_less(0.0)
+	assert_float(sim.debug_drive(3).get_steer()).is_greater(0.0)
 
 
 # --- the drive stage follows the body's surface tick by tick (story 011 review) ---------------------------------------------

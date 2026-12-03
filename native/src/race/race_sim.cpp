@@ -660,6 +660,11 @@ void RaceSim::end_tick() {
 	project_progress(prog_buf[work].ptrw());
 	for (int64_t s = 0; s < slot_count_; s++) {
 		slots[(size_t)s].teleported_pending = false;
+		// A held slot (countdown) publishes the body events of `place` once, on the first published tick, then 0 while it stays
+		// held (story 012 N2): a consumer that snaps on EV_TELEPORTED must not fire on every countdown tick.
+		if (slots[(size_t)s].held) {
+			slots[(size_t)s].events = 0.0f;
+		}
 	}
 	// The stage-8 timer covers the snapshot and progress writes. The timer copy and the swap below are not in it.
 	record_stage(rl::STAGE_END_TICK, start);

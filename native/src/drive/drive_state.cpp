@@ -155,6 +155,7 @@ Ref<DriveState> DriveState::create(const Dictionary &p_packed) {
 	}
 	Ref<DriveState> state;
 	state.instantiate();
+	// Validation ran first (validate_packed above), so the two parses below see known-good data and their return values are not checked.
 	const Dictionary vehicle_packed = p_packed["vehicle"];
 	const Dictionary surfaces_packed = p_packed["surfaces"];
 	dk::parse_vehicle(vehicle_packed, &state->vehicle);
