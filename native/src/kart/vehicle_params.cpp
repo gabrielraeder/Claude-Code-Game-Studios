@@ -191,6 +191,29 @@ String parse_vehicle(const Dictionary &p_packed, VehicleParams *r_out) {
 	if (!(out.ride_max_gap < out.air_takeoff_gap)) {
 		return where + String(" key 'ride_max_gap' is ") + num(out.ride_max_gap) + ", not below air_takeoff_gap " + num(out.air_takeoff_gap);
 	}
+	// Kart Physics GDD section 7 wall angle orderings (story 014 revision, owner 2026-12-03). The impact ramp divides by
+	// max - min and the turnback ratio by max; the scrape fade divides by wall_scrape_max_angle - wall_impact_threshold_angle.
+	if (!(out.wall_impact_max_angle > 0.0)) {
+		return where + String(" key 'wall_impact_max_angle' is ") + num(out.wall_impact_max_angle) + " (> 0: the turnback ratio divides by it)";
+	}
+	if (!(out.wall_impact_min_angle < out.wall_impact_max_angle)) {
+		return where + String(" key 'wall_impact_min_angle' is ") + num(out.wall_impact_min_angle) + ", not below wall_impact_max_angle " + num(out.wall_impact_max_angle);
+	}
+	if (!(out.wall_impact_max_angle <= WALL_ANGLE_MAX_DEG)) {
+		return where + String(" key 'wall_impact_max_angle' is ") + num(out.wall_impact_max_angle) + " (<= " + num(WALL_ANGLE_MAX_DEG) + ")";
+	}
+	if (!(out.wall_scrape_min_angle >= 0.0)) {
+		return where + String(" key 'wall_scrape_min_angle' is ") + num(out.wall_scrape_min_angle) + " (>= 0)";
+	}
+	if (!(out.wall_scrape_min_angle <= out.wall_impact_threshold_angle)) {
+		return where + String(" key 'wall_scrape_min_angle' is ") + num(out.wall_scrape_min_angle) + ", above wall_impact_threshold_angle " + num(out.wall_impact_threshold_angle);
+	}
+	if (!(out.wall_scrape_max_angle > out.wall_impact_threshold_angle)) {
+		return where + String(" key 'wall_scrape_max_angle' is ") + num(out.wall_scrape_max_angle) + ", not above wall_impact_threshold_angle " + num(out.wall_impact_threshold_angle);
+	}
+	if (!(out.wall_scrape_max_angle <= WALL_ANGLE_MAX_DEG)) {
+		return where + String(" key 'wall_scrape_max_angle' is ") + num(out.wall_scrape_max_angle) + " (<= " + num(WALL_ANGLE_MAX_DEG) + ")";
+	}
 	if (out.start_boost_times.size() != (size_t)START_BOOST_COUNT) {
 		return where + String(" key 'start_boost_times' has ") + inum((int64_t)out.start_boost_times.size()) + " entries, expected " + inum(START_BOOST_COUNT) + " (no boost, then levels 1 to 3)";
 	}

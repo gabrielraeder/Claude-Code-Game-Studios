@@ -23,6 +23,15 @@ const CORE_PATH: String = "res://assets/data/core/wall_attr_set.tres"
 ## not tuning.
 const MAX_ID: int = 255
 
+## scrape_drag_mult at or above which load_checked() refuses an attribute (Track Collision GDD 4.2,
+## E-24 and section 7: safe range [0, 75), owner 2026-12-03: refuse at load). The scrape speed factor
+## 1 - wall_friction_drag x m_angle x scrape_drag_mult x SIM_DT is <= 0 from 1 / (0.8 x 1 x 1/60) = 75
+## with the shipped wall_friction_drag. The set knows no vehicle, so this is the GDD's stated bound;
+## the native KartBody.set_wall_attrs() also checks each body's own vehicle exactly. A rule of the
+## design, not tuning: the native KartBody.validate_wall_attrs() refuses at the same value (a test
+## pins both).
+const SCRAPE_DRAG_MULT_LIMIT: float = 75.0
+
 ## Floats per row of pack_native(): id, scrape_drag_mult, bounce_mult. The native
 ## KartBody.WALL_ATTR_ROW_STRIDE is the same number (a test pins both).
 const NATIVE_ROW_STRIDE: int = 3
@@ -63,7 +72,9 @@ func attr_of(attr_name: StringName) -> WallAttr:
 
 ## Loads the WallAttrSet at [param path] and checks it (ADR-0002). Returns null, after a push_error
 ## naming the path and the problem, when: the path has no resource; it is not a WallAttrSet; an
-## attribute is null; a name is empty or repeated; or an id is outside 0..MAX_ID or repeated.
+## attribute is null; a name is empty or repeated; an id is outside 0..MAX_ID or repeated;
+## scrape_drag_mult is not in [0, SCRAPE_DRAG_MULT_LIMIT) (Track Collision E-24); or bounce_mult is
+## not finite and >= 0 (the native table check refuses both the same way).
 ## Reads only; safe to call from any thread, but the returned set is shared through the resource
 ## cache, so treat it as read-only.
 ## [codeblock]
@@ -95,6 +106,12 @@ static func load_checked(path: String) -> WallAttrSet:
 			return null
 		if seen_ids.has(a.id):
 			push_error("WallAttrSet.load_checked: %s repeats wall-attribute id %d (%s)" % [path, a.id, a.name])
+			return null
+		if not (a.scrape_drag_mult >= 0.0 and a.scrape_drag_mult < SCRAPE_DRAG_MULT_LIMIT):
+			push_error("WallAttrSet.load_checked: %s attribute %s has scrape_drag_mult %s, outside [0, %s) (Track Collision E-24: the scrape speed factor would be <= 0)" % [path, a.name, a.scrape_drag_mult, SCRAPE_DRAG_MULT_LIMIT])
+			return null
+		if not (is_finite(a.bounce_mult) and a.bounce_mult >= 0.0):
+			push_error("WallAttrSet.load_checked: %s attribute %s has bounce_mult %s (must be finite and >= 0)" % [path, a.name, a.bounce_mult])
 			return null
 		seen_names[a.name] = true
 		seen_ids[a.id] = true

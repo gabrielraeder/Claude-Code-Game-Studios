@@ -33,6 +33,9 @@ constexpr int64_t DRIFT_TIER_COUNT = 3;
 constexpr int64_t START_BOOST_COUNT = 4;
 /// Most wall slide sweeps per tick (ADR-0002 budget, asserted at load).
 constexpr int64_t MAX_SLIDE_SWEEPS = 3;
+/// Largest wall incidence angle in degrees (GDD 4.4: 0 is parallel to the wall, 90 head-on). Pure geometry, not tuning:
+/// the load check keeps wall_impact_max_angle and wall_scrape_max_angle at or below it (Kart Physics GDD section 7).
+constexpr double WALL_ANGLE_MAX_DEG = 90.0;
 
 /// Every scalar float key of the packed vehicle, in pack order. X(name) is expanded once per key.
 #define DOGWORKS_VEHICLE_FLOAT_FIELDS(X) \
@@ -87,7 +90,9 @@ struct KartConfigParams {
 
 /// Checks a packed vehicle (VehicleStats.pack_native()): unknown keys, every key and Variant type, finite values and
 /// the load rules (Driving and Drift AC-23 and E-23: exactly DRIFT_TIER_COUNT ascending tier times, boost times = tiers + 1
-/// with index 0 exactly 0 and non-decreasing; Kart Physics section 7 structural ranges). Returns "" when valid,
+/// with index 0 exactly 0 and non-decreasing; Kart Physics section 7 structural ranges, the wall angle orderings included:
+/// 0 < wall_impact_max_angle <= WALL_ANGLE_MAX_DEG, wall_impact_min_angle < wall_impact_max_angle, and
+/// 0 <= wall_scrape_min_angle <= wall_impact_threshold_angle < wall_scrape_max_angle <= WALL_ANGLE_MAX_DEG). Returns "" when valid,
 /// otherwise a message naming the key. When `r_out` is not null it is filled from a valid packed vehicle (untouched
 /// on a problem). Load-time only: it allocates.
 godot::String parse_vehicle(const godot::Dictionary &p_packed, VehicleParams *r_out);

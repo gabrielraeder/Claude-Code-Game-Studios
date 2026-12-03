@@ -15,7 +15,7 @@ extends GdUnitTestSuite
 ##                            test_wall_attr_has_drag_and_bounce_fields_and_no_opening_field,
 ##                            test_wall_attr_of_unknown_name_returns_null,
 ##                            test_wall_attr_of_non_contiguous_id_finds_by_name,
-##                            test_wall_attr_set_load_checked_* (one per rejection)
+##                            test_wall_attr_set_load_checked_* (one per rejection; E-24 scrape limit: below, at, above)
 ##   Additive shared data     test_surface_type_new_fields_have_defaults,
 ##                            test_registry_scripts_are_tool_scripts,
 ##                            test_core_neutral_kinds_hold_defaults_and_emit_no_puffs,
@@ -276,6 +276,45 @@ func test_wall_attr_set_load_checked_duplicate_name_returns_null() -> void:
 	var out: Array = []
 	await assert_error(func() -> void: out.append(WallAttrSet.load_checked(path))).is_push_error(
 		"WallAttrSet.load_checked: %s repeats name standard" % path)
+	assert_object(out[0]).is_null()
+
+
+## Track Collision E-24 (story 014 revision, owner 2026-12-03): the boundary values of the fixtures are the point.
+const SCRAPE_BELOW_LIMIT: float = 74.99
+const SCRAPE_AT_LIMIT: float = 75.0
+const SCRAPE_ABOVE_LIMIT: float = 75.5
+
+
+func _scrape_limit_error(path: String, scrape: float) -> String:
+	return "WallAttrSet.load_checked: %s attribute grinder has scrape_drag_mult %s, outside [0, %s) (Track Collision E-24: the scrape speed factor would be <= 0)" % [path, scrape, WallAttrSet.SCRAPE_DRAG_MULT_LIMIT]
+
+
+func test_wall_attr_set_scrape_limit_is_the_gdd_e24_bound_and_matches_native() -> void:
+	# Assert: 75 = 1 / (0.8 x 1 x 1/60); the native table check refuses at the same value and accepts just below it.
+	assert_float(WallAttrSet.SCRAPE_DRAG_MULT_LIMIT).is_equal(SCRAPE_AT_LIMIT)
+	assert_str(KartBody.validate_wall_attrs(PackedFloat64Array([1.0, SCRAPE_AT_LIMIT, 1.0]))).contains("scrape_drag_mult")
+	assert_str(KartBody.validate_wall_attrs(PackedFloat64Array([1.0, SCRAPE_BELOW_LIMIT, 1.0]))).is_empty()
+
+
+func test_wall_attr_set_load_checked_accepts_scrape_just_below_the_limit() -> void:
+	# Act
+	var walls: WallAttrSet = WallAttrSet.load_checked(FIXTURES + "wall_attr_set_scrape_below_limit.tres")
+	# Assert
+	assert_object(walls).is_not_null()
+	assert_float(walls.attr_of(&"grinder").scrape_drag_mult).is_equal(SCRAPE_BELOW_LIMIT)
+
+
+func test_wall_attr_set_load_checked_scrape_at_the_limit_returns_null() -> void:
+	var path: String = FIXTURES + "wall_attr_set_scrape_at_limit.tres"
+	var out: Array = []
+	await assert_error(func() -> void: out.append(WallAttrSet.load_checked(path))).is_push_error(_scrape_limit_error(path, SCRAPE_AT_LIMIT))
+	assert_object(out[0]).is_null()
+
+
+func test_wall_attr_set_load_checked_scrape_above_the_limit_returns_null() -> void:
+	var path: String = FIXTURES + "wall_attr_set_scrape_above_limit.tres"
+	var out: Array = []
+	await assert_error(func() -> void: out.append(WallAttrSet.load_checked(path))).is_push_error(_scrape_limit_error(path, SCRAPE_ABOVE_LIMIT))
 	assert_object(out[0]).is_null()
 
 

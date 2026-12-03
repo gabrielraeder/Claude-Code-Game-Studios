@@ -23,7 +23,9 @@ extends Resource
 ## Multiplier on the wall scrape drag of the kart's VehicleStats (1 = a standard wall; 2 = rough
 ## stone that grinds a sliding kart twice as hard). Used by the wall response (story 014).
 @export_range(0.0, 10.0, 0.01) var scrape_drag_mult: float = 1.0
-## Multiplier on VehicleStats.bump_knockback when a kart hits this wall. 1.0 is parity with the
-## frozen game, where no wall bounces differently (Track Collision GDD 3.3 / 4.3); > 1 would be a
-## bumper-style wall, which is new design (open decision C5). Used by the wall response (story 014).
+## Scales the rebound term (bump_knockback - 1) of VehicleStats.bump_knockback when a kart hits this
+## wall: the rebound factor is 1 + (bump_knockback - 1) x bounce_mult. 0 = only the into-wall speed is
+## removed, 1 = the frozen rebound (parity: no wall in the frozen game bounces differently). The
+## effective factor is clamped to [1, 2] (Track Collision GDD 4.3, open decision C5 option B), so a
+## kart never leaves a wall faster than it hit it. Used by the wall response (story 014).
 @export_range(0.0, 10.0, 0.01) var bounce_mult: float = 1.0

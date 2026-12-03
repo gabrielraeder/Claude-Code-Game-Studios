@@ -226,12 +226,14 @@ double KartBody::respond_to_wall(const Vector3 &p_n, int64_t p_attr, const Vecto
 	turn_from_response = true;
 	turn_normal = p_n;
 	turnback_rate = turnback_rate_for(angle);
-	// ADR-0003 P1: rebound factor 1 + (bump_knockback - 1) x bounce (bounce 1: the frozen rebound; bounce 0: removal only).
+	// ADR-0003 P1: rebound factor 1 + (bump_knockback - 1) x bounce (bounce 1: the frozen rebound; bounce 0: removal only),
+	// clamped to [1, 2] (Track Collision C5 option B): a kart never leaves a wall faster than it hit it.
 	// A touch (section 5 step 4) lists its velocity rule as "loses its into-wall component": no rebound.
 	if (p_touch) {
 		return 1.0;
 	}
-	return 1.0 + (vehicle.bump_knockback - 1.0) * bounce;
+	const double rebound = 1.0 + (vehicle.bump_knockback - 1.0) * bounce;
+	return std::max(dk::REBOUND_FACTOR_MIN, std::min(dk::REBOUND_FACTOR_MAX, rebound));
 }
 
 double KartBody::turnback_rate_for(double p_angle_deg) const {
@@ -810,6 +812,9 @@ String KartBody::validate_wall_attrs(const PackedFloat64Array &p_table) {
 		if (!std::isfinite(scrape) || scrape < 0.0) {
 			return where + String(" has scrape_drag_mult ") + String::num(scrape) + String(" (must be finite and >= 0)");
 		}
+		if (!(scrape < dk::WALL_SCRAPE_DRAG_MULT_LIMIT)) {
+			return where + String(" has scrape_drag_mult ") + String::num(scrape) + String(" (must be below ") + String::num(dk::WALL_SCRAPE_DRAG_MULT_LIMIT) + String(": Track Collision E-24, the scrape speed factor would be <= 0)");
+		}
 		if (!std::isfinite(bounce) || bounce < 0.0) {
 			return where + String(" has bounce_mult ") + String::num(bounce) + String(" (must be finite and >= 0)");
 		}
@@ -817,9 +822,23 @@ String KartBody::validate_wall_attrs(const PackedFloat64Array &p_table) {
 	return String();
 }
 
+String KartBody::scrape_factor_problem(const PackedFloat64Array &p_table) const {
+	const double worst_angle_mult = std::max(1.0, vehicle.wall_scrape_friction_mult);
+	for (int64_t i = 0; i < p_table.size(); i += dk::WALL_ATTR_ROW_STRIDE) {
+		const double scrape = p_table[i + 1];
+		if (vehicle.wall_friction_drag * worst_angle_mult * scrape >= (double)DogworksCore::SIM_HZ) {
+			return String("KartBody wall attrs: row ") + String::num_int64(i / dk::WALL_ATTR_ROW_STRIDE) + String(" has scrape_drag_mult ") + String::num(scrape) + String(", which makes this vehicle's scrape speed factor <= 0 (Track Collision E-24)");
+		}
+	}
+	return String();
+}
+
 void KartBody::set_wall_attrs(const PackedFloat64Array &p_table) {
 	ERR_FAIL_COND_MSG(!built, "KartBody.set_wall_attrs: the object is not built (use KartBody.create)");
-	const String problem = validate_wall_attrs(p_table);
+	String problem = validate_wall_attrs(p_table);
+	if (problem.is_empty()) {
+		problem = scrape_factor_problem(p_table);
+	}
 	ERR_FAIL_COND_MSG(!problem.is_empty(), String("KartBody.set_wall_attrs: ") + problem);
 	std::fill(wall_scrape_mult.begin(), wall_scrape_mult.end(), 1.0);
 	std::fill(wall_bounce_mult.begin(), wall_bounce_mult.end(), 1.0);

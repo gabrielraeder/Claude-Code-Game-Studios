@@ -81,6 +81,17 @@ constexpr double WALL_ANGLE_SNAP_DEG = 1e-4;
 constexpr double WALL_TIMER_EPSILON = 1e-9;
 /// Floats per row of the wall attribute table (`set_wall_attrs`): id, scrape_drag_mult, bounce_mult (WallAttrSet.pack_native()).
 constexpr int WALL_ATTR_ROW_STRIDE = 3;
+/// The range of the effective rebound factor k = 1 + (bump_knockback - 1) x bounce_mult (Track Collision GDD 4.3, open decision
+/// C5 option B, owner 2026-12-03): k is clamped to [REBOUND_FACTOR_MIN, REBOUND_FACTOR_MAX]. Below 1 the kart would keep
+/// moving into the wall; above 2 it would leave the wall faster than it hit it. A rule of the design (the GDD's k range), not tuning.
+constexpr double REBOUND_FACTOR_MIN = 1.0;
+constexpr double REBOUND_FACTOR_MAX = 2.0;
+/// scrape_drag_mult at or above which a wall attribute row is refused (Track Collision GDD 4.2, E-24 and section 7: safe range
+/// [0, 75), owner 2026-12-03: refuse at load). The scrape factor 1 - wall_friction_drag x m_angle x scrape_drag_mult x SIM_DT
+/// is <= 0 from 1 / (0.8 x 1 x 1/60) = 75 with the shipped wall_friction_drag. The table check knows no vehicle, so it uses
+/// the GDD's stated bound; `set_wall_attrs` also checks the body's own vehicle exactly (`scrape_factor_problem`). The GDD
+/// rule as a number, not tuning: WallAttrSet.SCRAPE_DRAG_MULT_LIMIT holds the same value (a test pins both).
+constexpr double WALL_SCRAPE_DRAG_MULT_LIMIT = 75.0;
 /// Most ground rays (MAX_PROBE_POINTS, as an int for the member arrays).
 constexpr int MAX_RAYS = 4;
 static_assert(MAX_RAYS == MAX_PROBE_POINTS, "ray arrays hold one entry per probe point");
@@ -121,14 +132,16 @@ public:
 	void set_gravity(const Vector3 &p_gravity);
 	/// GDScript: `KartBody.validate_wall_attrs(table: PackedFloat64Array) -> String`. "" when `table` (WallAttrSet.pack_native():
 	/// WALL_ATTR_ROW_STRIDE floats per attribute, id then scrape_drag_mult then bounce_mult) is usable: a whole number of rows,
-	/// every id a whole number in 0..255 and not repeated, both multipliers finite and >= 0. Otherwise the first problem.
-	/// Load time only (allocates a String on a problem).
+	/// every id a whole number in 0..255 and not repeated, both multipliers finite and >= 0, and scrape_drag_mult below
+	/// WALL_SCRAPE_DRAG_MULT_LIMIT (Track Collision E-24). Otherwise the first problem. Load time only (allocates a String on a problem).
 	static String validate_wall_attrs(const PackedFloat64Array &p_table);
 	/// GDScript: `set_wall_attrs(table: PackedFloat64Array) -> void`. Load time only (call after `create()`, before the first step).
 	/// Replaces the wall attribute table the wall response reads by the hit's `wall_attr` (ADR-0002): every id starts at the
 	/// identity (scrape drag 1, bounce 1, the WallAttr defaults) and the rows of `table` overwrite theirs. A body that is never
-	/// given a table treats every wall as the identity. Refuses (table unchanged) on an unbuilt body or a table that
-	/// `validate_wall_attrs` rejects. Writes into storage sized at `create()`; it never grows.
+	/// given a table treats every wall as the identity. Refuses (table unchanged) on an unbuilt body, a table that
+	/// `validate_wall_attrs` rejects, or a row whose scrape_drag_mult makes this body's scrape factor <= 0 (E-24 computed from
+	/// the body's own vehicle: wall_friction_drag x max(1, wall_scrape_friction_mult) x scrape_drag_mult >= SIM_HZ).
+	/// Writes into storage sized at `create()`; it never grows.
 	void set_wall_attrs(const PackedFloat64Array &p_table);
 	/// GDScript: `step(intent_row: PackedFloat64Array, query: CollisionQuery, t: float) -> void`. One tick at SIM_DT.
 	/// `intent_row` holds INTENT_ROW_STRIDE doubles in KartIntent order; `t` is the tick time passed to the query.
@@ -288,8 +301,13 @@ private:
 	void note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_wall_velocity, bool p_touch = false);
 	/// The wall response of ADR-0003 section 5 step 3 (GDD 3.1.5, 4.4 to 4.8) for a contact with into-wall speed `p_into` > 0 and
 	/// relative velocity `p_rel`: impact or scrape on `speed`, the event, the timers and the turnback rate. Returns the rebound
-	/// factor 1 + (bump_knockback - 1) x bounce the caller scales the removal by (1 for a WALL_ATTR_NONE contact).
+	/// factor 1 + (bump_knockback - 1) x bounce, clamped to [REBOUND_FACTOR_MIN, REBOUND_FACTOR_MAX] (C5), that the caller scales
+	/// the removal by (1 for a touch and for a WALL_ATTR_NONE contact).
 	double respond_to_wall(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_rel, double p_into, bool p_touch);
+	/// "" when every row of the valid `p_table` keeps this body's GDD 4.2 scrape factor above 0, otherwise the first row's problem.
+	/// m_angle is at most max(1, wall_scrape_friction_mult), so the factor is <= 0 when wall_friction_drag x that x
+	/// scrape_drag_mult >= SIM_HZ (the product form of x SIM_DT >= 1, exact for the shipped 0.8 x 75). Load time only.
+	String scrape_factor_problem(const PackedFloat64Array &p_table) const;
 	/// Turnback rate (rad/s) for the incidence angle `p_angle_deg` (GDD 4.8).
 	double turnback_rate_for(double p_angle_deg) const;
 	/// Ages wall_cooldown and wall_slide_time by `p_dt` (to 0 at or below WALL_TIMER_EPSILON).

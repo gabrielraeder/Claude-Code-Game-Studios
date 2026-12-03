@@ -319,6 +319,29 @@ func _bad_vehicles() -> Array[Array]:
 	s = _cart()
 	s.ride_max_gap = 0.0
 	cases.append(["ride_max_gap 0 (GDD section 7 range is (0, air_takeoff_gap))", s, "ride_max_gap"])
+	# Story 014 revision (owner 2026-12-03): the wall angle orderings of Kart Physics GDD section 7.
+	s = _cart()
+	s.wall_impact_min_angle = s.wall_impact_max_angle
+	cases.append(["impact min angle equal to max", s, "wall_impact_min_angle"])
+	s = _cart()
+	s.wall_impact_min_angle = -10.0
+	s.wall_impact_max_angle = 0.0
+	cases.append(["impact max angle 0 with min below it (turnback divides by max)", s, "wall_impact_max_angle"])
+	s = _cart()
+	s.wall_impact_max_angle = 91.0
+	cases.append(["impact max angle above 90", s, "wall_impact_max_angle"])
+	s = _cart()
+	s.wall_scrape_max_angle = s.wall_impact_threshold_angle
+	cases.append(["scrape max angle equal to the threshold (fade divides by the difference)", s, "wall_scrape_max_angle"])
+	s = _cart()
+	s.wall_scrape_max_angle = 91.0
+	cases.append(["scrape max angle above 90", s, "wall_scrape_max_angle"])
+	s = _cart()
+	s.wall_scrape_min_angle = -1.0
+	cases.append(["negative scrape min angle", s, "wall_scrape_min_angle"])
+	s = _cart()
+	s.wall_scrape_min_angle = s.wall_impact_threshold_angle + 1.0
+	cases.append(["scrape min angle above the threshold", s, "wall_scrape_min_angle"])
 	return cases
 
 
@@ -453,3 +476,22 @@ func test_loader_rejects_bad_config_on_both_sides() -> void:
 		assert_str(config.layout_error()).override_failure_message("GDScript accepted %s" % [c]).contains(c[0])
 		assert_str(KartDataCheck.validate_config(config.pack_native())).override_failure_message("native accepted %s" % [c]).contains(c[0])
 		assert_str(KartDataLoader.config_problem(config)).is_not_empty()
+
+
+func test_wall_angle_edges_are_accepted_on_both_sides() -> void:
+	# Arrange: the inclusive ends of the Kart Physics GDD section 7 wall angle order (90 is the geometric maximum).
+	var edges: Array[Callable] = [
+		func(s: VehicleStats) -> void: s.wall_impact_max_angle = VehicleStats.WALL_ANGLE_MAX_DEG,
+		func(s: VehicleStats) -> void: s.wall_scrape_max_angle = VehicleStats.WALL_ANGLE_MAX_DEG,
+		func(s: VehicleStats) -> void: s.wall_scrape_min_angle = s.wall_impact_threshold_angle,
+		func(s: VehicleStats) -> void: s.wall_scrape_min_angle = 0.0,
+	]
+	for i in edges.size():
+		var stats: VehicleStats = _cart()
+		edges[i].call(stats)
+		# Act
+		var gd: String = stats.layout_error()
+		var native: String = KartDataCheck.validate_vehicle(stats.pack_native())
+		# Assert
+		assert_str(gd).override_failure_message("GDScript edge %d: %s" % [i, gd]).is_empty()
+		assert_str(native).override_failure_message("native edge %d: %s" % [i, native]).is_empty()

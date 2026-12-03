@@ -233,6 +233,9 @@ const DRIFT_TIER_COUNT: int = 3
 ## Exactly this many start boost entries: index 0 is "no boost", then levels 1, 2, 3 (Driving and Drift GDD
 ## 3.2 and 3.1.9). Mirrored as KartDataCheck.START_BOOST_COUNT. A format number, not tuning.
 const START_BOOST_COUNT: int = 4
+## Largest wall incidence angle in degrees (Kart Physics GDD 4.4: 0 parallel, 90 head-on). Pure geometry,
+## not tuning; the native WALL_ANGLE_MAX_DEG is the same number.
+const WALL_ANGLE_MAX_DEG: float = 90.0
 ## Every scalar float @export, in pack_native() key order (the packed schema, ADR-0007 section 2).
 ## tests/unit/data/vehicle_pack_native_test.gd pins this list to the script's float properties, so a
 ## new float field cannot be forgotten.
@@ -299,6 +302,9 @@ func pack_native() -> Dictionary:
 ## - radius, sweep_center_height, up_smoothing, air_up_smoothing and ride_max_gap are > 0; probe_lift and
 ##   ride_snap_margin are >= 0; ride_max_gap < air_takeoff_gap (Kart Physics GDD section 7; the pairing rule
 ##   wall_skin < radius is in KartDataLoader.pair_problem);
+## - the wall angles keep the Kart Physics GDD section 7 order: 0 < wall_impact_max_angle <= 90,
+##   wall_impact_min_angle < wall_impact_max_angle, and 0 <= wall_scrape_min_angle <=
+##   wall_impact_threshold_angle < wall_scrape_max_angle <= 90 (WALL_ANGLE_MAX_DEG);
 ## - start_boost_times has exactly START_BOOST_COUNT finite entries (index 0 is "no boost");
 ## - ground_probe_points has MIN_PROBE_POINTS to MAX_PROBE_POINTS finite points;
 ## - hit_slowdown_profiles has exactly HIT_PROFILE_COUNT entries, none null, every value finite, duration >= 0,
@@ -347,6 +353,9 @@ func layout_error() -> String:
 		return "ride_max_gap is %s (> 0)" % ride_max_gap
 	if not (ride_max_gap < air_takeoff_gap):
 		return "ride_max_gap is %s, not below air_takeoff_gap %s" % [ride_max_gap, air_takeoff_gap]
+	var wall_angles: String = _wall_angle_error()
+	if not wall_angles.is_empty():
+		return wall_angles
 	if start_boost_times.size() != START_BOOST_COUNT:
 		return "start_boost_times has %d entries, expected %d (no boost, then levels 1 to 3)" % [start_boost_times.size(), START_BOOST_COUNT]
 	for i in start_boost_times.size():
@@ -371,4 +380,25 @@ func layout_error() -> String:
 			return "hit_slowdown_profiles[%d].min_speed_frac is %s (in [0, 1])" % [i, profile.min_speed_frac]
 		if profile.decel_frac < 0.0:
 			return "hit_slowdown_profiles[%d].decel_frac is %s (>= 0)" % [i, profile.decel_frac]
+	return ""
+
+
+## The wall angle part of layout_error() (Kart Physics GDD section 7; core-rebuild story 014 revision, owner
+## 2026-12-03): "" or the first problem. The impact ramp divides by wall_impact_max_angle - wall_impact_min_angle, the
+## turnback ratio by wall_impact_max_angle and the scrape fade by wall_scrape_max_angle - wall_impact_threshold_angle.
+func _wall_angle_error() -> String:
+	if not (wall_impact_max_angle > 0.0):
+		return "wall_impact_max_angle is %s (> 0: the turnback ratio divides by it)" % wall_impact_max_angle
+	if not (wall_impact_min_angle < wall_impact_max_angle):
+		return "wall_impact_min_angle is %s, not below wall_impact_max_angle %s" % [wall_impact_min_angle, wall_impact_max_angle]
+	if not (wall_impact_max_angle <= WALL_ANGLE_MAX_DEG):
+		return "wall_impact_max_angle is %s (<= %s)" % [wall_impact_max_angle, WALL_ANGLE_MAX_DEG]
+	if not (wall_scrape_min_angle >= 0.0):
+		return "wall_scrape_min_angle is %s (>= 0)" % wall_scrape_min_angle
+	if not (wall_scrape_min_angle <= wall_impact_threshold_angle):
+		return "wall_scrape_min_angle is %s, above wall_impact_threshold_angle %s" % [wall_scrape_min_angle, wall_impact_threshold_angle]
+	if not (wall_scrape_max_angle > wall_impact_threshold_angle):
+		return "wall_scrape_max_angle is %s, not above wall_impact_threshold_angle %s" % [wall_scrape_max_angle, wall_impact_threshold_angle]
+	if not (wall_scrape_max_angle <= WALL_ANGLE_MAX_DEG):
+		return "wall_scrape_max_angle is %s (<= %s)" % [wall_scrape_max_angle, WALL_ANGLE_MAX_DEG]
 	return ""

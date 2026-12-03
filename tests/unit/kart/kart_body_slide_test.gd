@@ -436,6 +436,26 @@ func test_flush_resting_contact_has_no_push_out_and_no_event() -> void:
 	assert_float(body.get_velocity().x).is_greater_equal(-1e-4)
 
 
+## Story 014 revision companion of the test above: the same flush contact on the default bounce-1 wall (the frozen rebound).
+const FLUSH_DEPTH: float = 0.01
+const FLUSH_SPEED: float = 12.0
+const FLUSH_TICKS: int = 30
+
+
+func test_flush_resting_contact_on_a_bounce_1_wall_has_no_push_out_and_never_goes_deeper() -> void:
+	# Arrange: no wall table, so the wall is the identity (bounce 1).
+	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
+	var body: KartBody = _body(Vector3(RADIUS - FLUSH_DEPTH, 0, 0), Vector3.LEFT)
+	var row: PackedFloat64Array = Fixtures.intent(FLUSH_SPEED, _grip())
+	for i in FLUSH_TICKS:
+		# Act
+		body.step(row, query, T)
+		# Assert: never deeper than the start, no push-out event.
+		assert_float(body.get_position().x).override_failure_message("tick %d" % i).is_greater_equal(RADIUS - FLUSH_DEPTH - POS_TOL)
+		assert_int(body.get_events() & KartBody.EV_DEPENETRATED).override_failure_message("tick %d" % i).is_equal(0)
+	assert_int(body.get_depenetrated_count()).is_equal(0)
+
+
 func test_resting_contact_moving_away_takes_the_full_motion() -> void:
 	# Arrange
 	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())

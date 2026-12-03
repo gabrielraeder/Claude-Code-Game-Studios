@@ -20,7 +20,7 @@ public:
 	/// GDScript: `KartDataCheck.validate_vehicle(packed: Dictionary) -> String`. "" when `packed`
 	/// (VehicleStats.pack_native()) is valid, otherwise a message that names the key (an unknown key, a missing or
 	/// wrong-typed key, a non-finite value, drift_tier_times not ascending, drift_boost_times not tiers + 1 long,
-	/// a probe point count outside 2 to 4).
+	/// a probe point count outside 2 to 4, a wall angle out of the Kart Physics section 7 order).
 	static String validate_vehicle(const Dictionary &p_packed);
 	/// GDScript: `KartDataCheck.validate_config(packed: Dictionary) -> String`. The same for
 	/// KartPhysicsConfig.pack_native() (slide_max_sweeps in 1 to 3, wall_skin > 0, max_depenetration_per_tick > 0,
