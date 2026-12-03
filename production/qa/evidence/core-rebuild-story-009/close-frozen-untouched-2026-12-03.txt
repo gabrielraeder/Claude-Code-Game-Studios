@@ -1,0 +1,11 @@
+# story 009 /story-done, 2026-12-03, HEAD 25c037c: frozen files untouched since the fork (4ca68ae)
+## git log 4ca68ae~1..HEAD -- assets/data/vehicles/ assets/data/net/net_config.tres
+(end; empty = no commit touched them)
+## git status --porcelain on the same paths
+(end; empty = no uncommitted change)
+## story-009 files changed after the review-fix commit a0b2934 (later stories)
+286f62b feat: snapshot layout amendment, SNAP_SURFACE and SNAP_EVENTS (core-rebuild story 010)
+07f07fa wip: story 012 phase B review fixes, spread re-bench (core-rebuild story 012)
+5eebcd1 fix: story 011 review fixes (core-rebuild story 011)
+eadd8ab wip: DriveState speed, cap and floor surfaces (core-rebuild story 011, reviews pending)
+2e253dc wip: KartBody ground, ride spring and up (core-rebuild story 010, reviews pending)

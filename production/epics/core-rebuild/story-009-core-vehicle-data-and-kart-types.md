@@ -1,12 +1,12 @@
 # Story 009: Core vehicle data fork, KartIntent and KartSnapshot
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-11-24
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -53,14 +53,15 @@
 
 ## Files
 
-*Files changed (the criteria text above is unchanged; the "Types" mapping to ADR-0007 is in `production/qa/evidence/core-rebuild-story-009/deviation.md`, for the owner's decision).*
+*Files changed, from commits 4ca68ae, a0b2934 and e739123 (the criteria text above is unchanged; the "Types" mapping to ADR-0007 is in `production/qa/evidence/core-rebuild-story-009/deviation.md`).*
 
-- `src/data/vehicle_stats.gd` (additive fields, `pack_native()`, `layout_error()`)
-- `src/core/kart/kart_physics_config.gd`, `src/core/kart/kart_data_loader.gd` (new)
-- `native/src/kart/kart_intent.h`, `native/src/kart/vehicle_params.h`, `native/src/kart/vehicle_params.cpp`, `native/src/kart/kart_data_check.h`, `native/src/kart/kart_data_check.cpp` (new); `native/src/register_types.cpp`
+- `src/data/vehicle_stats.gd` (additive fields, `pack_native()`, `layout_error()`; e739123: DRIFT_TIER_COUNT, E-23 and section 7 range checks)
+- `src/core/kart/kart_physics_config.gd`, `src/core/kart/kart_data_loader.gd` (new; e739123: `pair_problem`, `load_vehicle(path, config)`)
+- `native/src/kart/kart_intent.h`, `native/src/kart/vehicle_params.h`, `native/src/kart/vehicle_params.cpp`, `native/src/kart/kart_data_check.h`, `native/src/kart/kart_data_check.cpp` (new; e739123 adds the tier count, E-23 and range checks and the bound `DRIFT_TIER_COUNT`); `native/src/register_types.cpp`
 - `assets/data/core/vehicles/armored_cart.tres`, `assets/data/core/vehicles/war_bike.tres`, `assets/data/core/kart_physics.tres` (new)
-- `tests/unit/kart/vehicle_data_fork_test.gd`, `tests/unit/kart/kart_types_and_pack_native_test.gd` (new)
+- `tests/unit/kart/vehicle_data_fork_test.gd`, `tests/unit/kart/kart_types_and_pack_native_test.gd` (new; e739123 extends the fork test)
 - `tools/core_greps.sh`, `tools/native_negative_checks.sh` (autoload rule and its plants)
+- `production/qa/evidence/core-rebuild-story-009/` (evidence), `production/epics/core-rebuild/EPIC.md` (row 12)
 
 ---
 
@@ -74,7 +75,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/kart/vehicle_data_fork_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [x] Created. Evidence: `production/qa/evidence/core-rebuild-story-009/` (suites `tests/unit/kart/vehicle_data_fork_test.gd` and `tests/unit/kart/kart_types_and_pack_native_test.gd`)
+**Status**: [x] Created. Tests: `tests/unit/kart/vehicle_data_fork_test.gd` and `tests/unit/kart/kart_types_and_pack_native_test.gd`. Evidence: `production/qa/evidence/core-rebuild-story-009/` (close evidence: `close-kart-suites-2026-12-03.txt`, `close-frozen-untouched-2026-12-03.txt`, and the `close-fix-*-2026-12-03.txt` gate outputs of the load-check fix pass)
 
 ---
 
@@ -82,3 +83,22 @@
 
 - Depends on: `production/epics/core-rebuild/story-001-freeze-and-oracle.md` and `production/epics/core-rebuild/story-068-racesim-skeleton.md` (ADR-0007)
 - Unlocks: `production/epics/core-rebuild/story-010-kart-body-ground-and-up.md`, `production/epics/core-rebuild/story-011-drive-state-speed-and-surfaces.md`, `production/epics/core-rebuild/story-043-snapshot-codec-v10.md`
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 4/4 passing (no deferred items)
+**Deviations**: Advisory, still open: the core_greps autoload rule looks only one level deep (`tools/core_greps.sh` around :285), as its own comment states. The "Types" mapping to ADR-0007 (native KartIntent, story-068 snapshot row) is in `production/qa/evidence/core-rebuild-story-009/deviation.md`; its snapshot gap (surface_id, event bits) was closed by 286f62b and b57d8dd. The wall_skin < radius pairing check is GDScript-only (`KartDataLoader.pair_problem`): no native class holds both vehicle and config yet.
+**Test Evidence**: `tests/unit/kart/vehicle_data_fork_test.gd`, `tests/unit/kart/kart_types_and_pack_native_test.gd`; `production/qa/evidence/core-rebuild-story-009/close-kart-suites-2026-12-03.txt`, `close-frozen-untouched-2026-12-03.txt` and the `close-fix-*-2026-12-03.txt` gate outputs
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW APPROVE, round 2, 2026-12-03); qa-lead QL-TEST-COVERAGE GAPS (addressed 2026-12-03)
+
+## Calls beyond the design
+- Probe points from the wheel placement (cart 4 points, bike 2): `assets/data/core/vehicles/*.tres` `ground_probe_points` · kept 2026-11-24
+- Vehicle values probe_lift 0.5, ride_snap_margin 0.3, sweep_center_height 1.0 (cart) and 0.85 (bike), up_smoothing 14, air_up_smoothing 5, hop_speed 0: `assets/data/core/vehicles/*.tres` and the defaults in `src/data/vehicle_stats.gd` · kept 2026-11-24
+- kart_physics.tres values (3 sweeps, skin 0.02, push-out 0.25, margin 2.0, bot_push_mult 0.35): `assets/data/core/kart_physics.tres`, `src/core/kart/kart_physics_config.gd` · kept 2026-11-24
+- Extra load checks (2 to 4 probe points, first tier > 0, tiers strictly ascending, bot_push_mult in [0, 1]): `src/data/vehicle_stats.gd` `layout_error()`, `native/src/kart/vehicle_params.cpp`, `src/core/kart/kart_physics_config.gd` · kept 2026-11-24
+- Exactly 3 hit profiles and 4 start-boost entries: `HIT_PROFILE_COUNT`, `START_BOOST_COUNT` in `src/data/vehicle_stats.gd` and `native/src/kart/vehicle_params.h` · kept 2026-11-24
+- "Types" met by the native KartIntent and the story-068 row (owner answer 3): `native/src/kart/kart_intent.h`, `production/qa/evidence/core-rebuild-story-009/deviation.md` · kept 2026-11-24
+- NATIVE_SCHEMA_VERSION = 1: `src/data/vehicle_stats.gd`, `src/core/kart/kart_physics_config.gd`, `native/src/kart/vehicle_params.h` · kept 2026-12-03
+- The data root `res://assets/data/core/`: `src/core/kart/kart_data_loader.gd` (CART_PATH, BIKE_PATH, CONFIG_PATH) · kept 2026-12-03

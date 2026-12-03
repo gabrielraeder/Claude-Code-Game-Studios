@@ -29,7 +29,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 9 | 067 | CollisionQuery port to C++ with the GDScript oracle | Logic | Complete | ADR-0007 |
 | 10 | 068 | RaceSim skeleton: stages, buffers, stage timers, slot roles | Logic | Complete | ADR-0007 |
 | 11 | 008 | Legacy track extractor and generator-baked test mesh | Integration | Complete | ADR-0004, ADR-0002, ADR-0005 |
-| 12 | 009 | Core vehicle data fork, KartIntent and KartSnapshot | Logic | In Progress | ADR-0003 |
+| 12 | 009 | Core vehicle data fork, KartIntent and KartSnapshot | Logic | Complete | ADR-0003 |
 | 13 | 010 | KartBody ground, ride spring and up | Logic | Complete | ADR-0003, ADR-0002 |
 | 14 | 011 | DriveState speed, cap and floor surfaces | Logic | Complete | ADR-0003 |
 | 15 | 012 | First-slice budget: KartBody + drive() vs 0.3 ms | Integration | Complete | ADR-0003 |

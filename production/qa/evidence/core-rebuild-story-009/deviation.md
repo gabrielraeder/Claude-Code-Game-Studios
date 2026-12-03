@@ -18,3 +18,5 @@ The story text (not edited) was drafted before ADR-0007 was accepted. Mapping us
 - Unknown-key check accepts only String keys.
 - New core_greps rule: no autoload script names a native class, `KartDataLoader` or `kart_data_loader.gd` (the project has no `[autoload]` section today, so it passes with 0 scripts); negative plants in `tools/native_negative_checks.sh`.
 - Still open for the owner: the snapshot row has no `surface_id` and no event bits.
+
+- 2026-12-03: the snapshot gap in lines 9 and 20 (no `surface_id`, no event bits) was closed by 286f62b and b57d8dd (SNAP_SURFACE and SNAP_EVENTS).
