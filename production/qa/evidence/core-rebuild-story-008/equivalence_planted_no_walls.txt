@@ -1,10 +1,10 @@
-planted start 06:35:48
+planted start 14:33:27
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
 PLANTED no-walls: wall rows only, no report written
   wall: held: 9233 samples, 9233 out of tolerance, 9233 misses
-  wall: wall opening (truth: own barrier or zone fence): 912 samples, 912 out of tolerance, 912 misses
-  wall: junction closure (truth: ray leaves every corridor): 1181 samples, 1181 out of tolerance, 1181 misses
-  wall: no own barrier, closure (truth: ray leaves every corridor): 2 samples, 2 out of tolerance, 2 misses
-GATE: 11327 unlisted gated failures, 1 stale allow-list entries -> exit 1
-planted exit 1 at 06:38:45
+  wall: wall opening (truth: frozen stop): 862 samples, 579 out of tolerance, 579 misses
+  wall: junction (truth: frozen stop): 1181 samples, 909 out of tolerance, 909 misses
+  wall: no own barrier (truth: frozen stop): 2 samples, 1 out of tolerance, 1 misses
+GATE: 10721 unlisted gated failures, 1 stale allow-list entries -> exit 1
+planted exit 1 at 14:35:33

@@ -1,4 +1,4 @@
-planted start 12:36:17
+planted start 14:31:24
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
 PLANTED flare-edge: wall rows only, no report written
@@ -8,4 +8,4 @@ PLANTED flare-edge: wall rows only, no report written
   wall: no own barrier (truth: frozen stop): 2 samples, 1 out of tolerance, 0 misses
 PLANTED flare-edge: planted wall on the ray of sample wall|-1|24.75|+1 (outside every flare zone: true) -> that sample fails: true
 GATE: 6 unlisted gated failures, 1 stale allow-list entries -> exit 1
-planted exit 1 at 12:38:35
+planted exit 1 at 14:33:27

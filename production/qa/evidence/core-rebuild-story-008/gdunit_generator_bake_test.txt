@@ -1,3 +1,4 @@
+gdunit start 14:35:33
 ERROR: Remote Debugger: Unable to connect. Status: 1.
    at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
 ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
@@ -20,80 +21,80 @@ have no effect in the test!
 [38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
 [38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_bakes_with_valid_layout_and_core_ids[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_bakes_with_valid_layout_and_core_ids[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 142ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_bakes_with_valid_layout_and_core_ids[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 979ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_surface_ids_are_road_pad_slick_and_ramp[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_surface_ids_are_road_pad_slick_and_ramp[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 999ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_surface_ids_are_road_pad_slick_and_ramp[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 973ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_walls_are_one_standard_shape[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_walls_are_one_standard_shape[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 20ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_walls_are_one_standard_shape[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 914ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_barrel_becomes_a_non_solid_cylinder_mover[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_barrel_becomes_a_non_solid_cylinder_mover[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 189ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_barrel_becomes_a_non_solid_cylinder_mover[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 844ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checked_query_passes_and_casts_find_the_baked_surfaces[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checked_query_passes_and_casts_find_the_baked_surfaces[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5s 942ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checked_query_passes_and_casts_find_the_baked_surfaces[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 873ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_sweep_finds_the_wall_at_the_frozen_offset[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_sweep_finds_the_wall_at_the_frozen_offset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5s 821ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_sweep_finds_the_wall_at_the_frozen_offset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 895ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cast_exactly_on_a_shared_deck_vertex_hits_the_deck[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cast_exactly_on_a_shared_deck_vertex_hits_the_deck[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5s 505ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cast_exactly_on_a_shared_deck_vertex_hits_the_deck[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 807ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_deck_grid_is_watertight[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_deck_grid_is_watertight[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 346ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_deck_grid_is_watertight[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 997ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_road_seam_has_no_hole_and_each_side_has_its_owner_height[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_road_seam_has_no_hole_and_each_side_has_its_owner_height[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 784ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_road_seam_has_no_hole_and_each_side_has_its_owner_height[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 543ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_road_seam_bake_checks_pass[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_road_seam_bake_checks_pass[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 791ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_road_seam_bake_checks_pass[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 516ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrong_format_version_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrong_format_version_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bake_is_deterministic_on_every_fixture_movers_included[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bake_is_deterministic_on_every_fixture_movers_included[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37s 442ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bake_is_deterministic_on_every_fixture_movers_included[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 33s 498ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_portcullis_becomes_a_solid_box_lifted_by_lift_height_when_open[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_portcullis_becomes_a_solid_box_lifted_by_lift_height_when_open[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 735ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_portcullis_becomes_a_solid_box_lifted_by_lift_height_when_open[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 770ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drawbridge_becomes_a_solid_deck_box_turned_by_the_raised_angle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drawbridge_becomes_a_solid_deck_box_turned_by_the_raised_angle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5s 675ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drawbridge_becomes_a_solid_deck_box_turned_by_the_raised_angle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 99ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_and_burst_become_their_shapes_with_their_solid_flags[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_and_burst_become_their_shapes_with_their_solid_flags[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 894ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_and_burst_become_their_shapes_with_their_solid_flags[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 643ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_opening_moves_the_wall_out_to_the_widened_offset[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_opening_moves_the_wall_out_to_the_widened_offset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 121ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_opening_moves_the_wall_out_to_the_widened_offset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 696ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_slick_surfaces_cover_their_outlines_where_they_are[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_slick_surfaces_cover_their_outlines_where_they_are[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 144ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_slick_surfaces_cover_their_outlines_where_they_are[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 109ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_levels_each_hold_a_cast_from_just_above_them[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_levels_each_hold_a_cast_from_just_above_them[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 731ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_levels_each_hold_a_cast_from_just_above_them[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 364ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ramp_on_a_banked_deck_rises_over_the_banked_surface[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ramp_on_a_banked_deck_rises_over_the_banked_surface[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 613ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ramp_on_a_banked_deck_rises_over_the_banked_surface[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 301ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_sweep_and_wall_closure_pass_on_every_fixture[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_sweep_and_wall_closure_pass_on_every_fixture[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14s 282ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_sweep_and_wall_closure_pass_on_every_fixture[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14s 600ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_sweep_finds_a_removed_deck_patch[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_sweep_finds_a_removed_deck_patch[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 584ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_sweep_finds_a_removed_deck_patch[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 441ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_closure_finds_a_removed_wall_piece[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_closure_finds_a_removed_wall_piece[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 328ms[0m
+  [38;2;250;235;215mres://tests/integration/collision/generator_bake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_closure_finds_a_removed_wall_piece[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 91ms[0m
 [38;2;128;128;128m[0m
-[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 22 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2min 19s 247ms[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 22 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2min 7s 155ms[0m
 [38;2;128;128;128m[0m
 [38;2;128;128;128m[0m
 [38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 22 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
 [38;2;233;150;122mExecuted test suites: (1/1)[0m
 [38;2;233;150;122mExecuted test cases : (22/22)[0m
-[38;2;233;150;122mTotal execution time: 2min 19s 247ms[0m
-[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///c:/writechoice/Claude-Code-Game-Studios/reports/report_168/results.xml[0m
-[38;2;100;149;237mOpen HTML Report at: file:///c:/writechoice/Claude-Code-Game-Studios/reports/report_168/index.html[0m
+[38;2;233;150;122mTotal execution time: 2min 7s 155ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_200/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_200/index.html[0m
 [38;2;233;150;122mExit code: 0[0m
 Run dispose test resources
-gdunit exit 0 at 12:44:59
+gdunit exit 0 at 14:37:47

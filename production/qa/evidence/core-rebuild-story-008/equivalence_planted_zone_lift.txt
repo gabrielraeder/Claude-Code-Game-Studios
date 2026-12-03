@@ -1,0 +1,17 @@
+planted start 14:29:27
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+PLANTED zone-lift: ok: zone tourney_turf triangle [(60.183, 48.27), (58.626, 52.647), (56.573, 56.765)] lifted -0.003 m (0.10 m over the deck at (58.11, 53.30), main along 101.60, lateral 8.90)
+PLANTED zone-lift: height / surface rows only, no report written
+  height: held: 98648 samples, 1 out of tolerance, 0 misses
+  height: deck-edge band (open edge): 906 samples, 6 out of tolerance, 0 misses
+  surface: held: 97561 samples, 0 out of tolerance, 0 misses
+  under the planted triangle: [deck main#25952] deck main at (59.32, 50.34), path -1 along 97.29 lateral 8.91, spline 0.604 (signed +0.0679)
+  under the planted triangle: [deck main#43943] deck main at (57.86, 53.91), path -1 along 102.26 lateral 8.85, spline 0.660 (signed +0.0821)
+  under the planted triangle: [deck main#67776] deck main at (58.09, 53.28), path -1 along 101.59 lateral 8.92, spline 0.628 (signed +0.1091)
+  under the planted triangle: [zone tourney_turf#2691] zone tourney_turf at (57.93, 53.91), path -1 along 102.23 lateral 8.79, spline 0.664 (signed +0.0548)
+  under the planted triangle: [zone tourney_turf#3156] zone tourney_turf at (58.42, 52.75), path -1 along 100.70 lateral 8.85, spline 0.616 (signed +0.0743)
+  under the planted triangle: [zone tourney_turf#3621] zone tourney_turf at (58.91, 51.59), path -1 along 99.16 lateral 8.85, spline 0.608 (signed +0.0539)
+PLANTED zone-lift: 6 unlisted band-row failures under the planted triangle -> the plant fails: true
+GATE: 6 unlisted gated failures, 1 stale allow-list entries -> exit 1
+planted exit 1 at 14:31:24
