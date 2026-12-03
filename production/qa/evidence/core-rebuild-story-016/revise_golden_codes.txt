@@ -1,0 +1,10 @@
+old e657fbd792faedb0c509a4bb2fb176802cadc609f7bf4f66c6ace4d89055ee28
+new 1714af9cda79222b64eff3edd6a6bb7181f44af823f45ae4c13bfe3e785899fc (reason: story 016 grounded steering; the scripted driver steers)
+golden_run1 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 15ms
+Overall Summary: 34 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+golden_run2 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 15ms
+Overall Summary: 34 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+unit 0
+Overall Summary: 434 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |

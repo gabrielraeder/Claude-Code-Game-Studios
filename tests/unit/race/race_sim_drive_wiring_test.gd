@@ -16,7 +16,9 @@ const SETTLED_TOLERANCE: float = 0.01
 ## Ticks of the settle run (10 s).
 const SETTLE_TICKS: int = 600
 ## SHA-256 of the 300-tick scripted run's snapshots on the owner's PC (a golden for same-machine regressions; see the test).
-const GOLDEN_RUN_SHA256: String = "e657fbd792faedb0c509a4bb2fb176802cadc609f7bf4f66c6ace4d89055ee28"
+## Re-recorded 2026-12-03, core-rebuild story 016 (owner approved): grounded steering added, and the scripted driver steers
+## (was e657fbd792faedb0c509a4bb2fb176802cadc609f7bf4f66c6ace4d89055ee28).
+const GOLDEN_RUN_SHA256: String = "1714af9cda79222b64eff3edd6a6bb7181f44af823f45ae4c13bfe3e785899fc"
 ## Ticks of the determinism run.
 const DETERMINISM_TICKS: int = 300
 ## Cart accel (assets/data/core/vehicles/armored_cart.tres) over one tick: 14 m/s2 / 60.
