@@ -1,12 +1,12 @@
 # Story 012: First-slice budget: KartBody + drive() vs 0.3 ms
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-11-24
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -54,12 +54,14 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*As built (commits b0f18d2, 07f07fa, 98a6500).*
 
-- `tools/bench_kart.gd` (new)
-- `production/qa/evidence/core-rebuild-story-012/` (report)
-
----
+- `native/src/race/race_sim.h`, `native/src/race/race_sim.cpp` (RaceSim owns one `KartBody` and one `DriveState` per non-remote slot; the drive and body hooks; the held-slot event fix N2)
+- `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (accessors RaceSim reads, the collision-time accessor); `native/src/core/stage_clock.h`; `native/src/register_types.cpp`
+- `tests/unit/race/race_sim_drive_wiring_test.gd` (new), `tests/unit/race/race_sim_factory_test.gd`, `tests/unit/kart/kart_body_ground_test.gd`
+- `tools/bench_first_slice.gd`, `tools/bench_first_slice.sh` (the budget bench; replaces the planned `tools/bench_kart.gd`, which was never made), `tools/race_sim_exit_probe.gd`, `tools/native_exit_safety.sh`, `tools/core_greps.sh`
+- `docs/tech-debt-register.md`; `production/epics/core-rebuild/EPIC.md`
+- `production/qa/evidence/core-rebuild-story-012/` (first-slice-bench.md, STATE.md, run logs, close evidence)
 
 ## QA Test Cases
 
@@ -71,7 +73,10 @@
 
 **Story Type**: Integration
 **Required evidence**: the integration run named in the criteria; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-012/`
-**Status**: [ ] Not yet created
+**Status**: [x] Created
+- Tests: `tests/unit/race/race_sim_drive_wiring_test.gd` (grass 14.158 through RaceSim, same-tick wiring, held-slot events, first-tick surface 0), `tests/unit/race/race_sim_factory_test.gd`, `tests/unit/kart/kart_body_ground_test.gd`.
+- Report: `production/qa/evidence/core-rebuild-story-012/first-slice-bench.md` (12 karts, 72 us p95 spread, 65 us clustered, budget 300 us; bench DLL).
+- Close evidence (2026-12-03): `close-suites-2026-12-03.txt`, `close-fix-n2-old-build-2026-12-03.txt` and `close-fix-n2-old-code-race-2026-12-03.txt` (N2 test fails on the old code), `close-fix-n2-new-build-2026-12-03.txt` and `close-fix-n2-new-code-race-2026-12-03.txt` (passes with the fix), `close-fix-build-2026-12-03.txt`, `close-fix-check-2026-12-03.txt`, `close-fix-core_greps-2026-12-03.txt`, `close-fix-exit_safety-2026-12-03.txt`, `close-fix-unit-2026-12-03.txt` (628/628), `close-fix-regression-2026-12-03.txt` (10/10).
 
 ---
 
@@ -79,3 +84,23 @@
 
 - Depends on: `production/epics/core-rebuild/story-007-collision-benchmark.md`, `production/epics/core-rebuild/story-010-kart-body-ground-and-up.md`, `production/epics/core-rebuild/story-011-drive-state-speed-and-surfaces.md`, and `production/epics/core-rebuild/story-068-racesim-skeleton.md` (ADR-0007)
 - Unlocks: `production/epics/core-rebuild/story-013-kart-wall-slide-and-pushout.md`
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: Advisory, accepted by the owner 2026-12-03: AC-1 was measured on the bench DLL on the owner's PC, not as a debug editor build; story 024 measures again.
+**Test Evidence**: `tests/unit/race/race_sim_drive_wiring_test.gd`, `tests/unit/race/race_sim_factory_test.gd`; `production/qa/evidence/core-rebuild-story-012/first-slice-bench.md`, `close-suites-2026-12-03.txt`, `close-fix-n2-old-code-race-2026-12-03.txt`, `close-fix-n2-new-code-race-2026-12-03.txt`, `close-fix-unit-2026-12-03.txt`, `close-fix-regression-2026-12-03.txt`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW APPROVE, 2026-12-03); qa-lead QL-TEST-COVERAGE GAPS (Q1 addressed)
+Run result: N/A — RaceSim is not instantiated by the game yet (composition root is story 050)
+
+## Calls beyond the design
+- Bench route: karts are re-placed every 40 m, because steering is not written until story 016 (`tools/bench_first_slice.gd`) · kept 2026-11-24
+- Bots have a body but stay parked until story 054 (`native/src/race/race_sim.cpp`) · kept 2026-11-24
+- RaceSim's setup takes 4 optional keys: `slot_vehicles`, `config`, `surfaces`, `query` (`native/src/race/race_sim.cpp`, `create`) · kept 2026-11-24
+- A disposed collision query refuses the whole tick at `begin_tick` (`native/src/race/race_sim.cpp`, `begin_tick`) · kept 2026-11-24
+- A kart test matches a less specific error text (`tests/unit/race/race_sim_factory_test.gd`; a native fix can restore it later) · kept 2026-11-24
+- N1: after `place`, the first drive tick reads surface 0 whatever is underneath; speed is 0 then; revisit in the respawn story. Pinned by `test_first_drive_tick_after_place_reads_surface_zero_whatever_is_underneath` (`native/src/race/race_sim.cpp`, `place`) · kept 2026-12-03
+- N3: the bench's scripted inputs are tool constants (`tools/bench_first_slice.gd`) · kept 2026-12-03
+- AC-1 performance accepted: 12 karts at 72 us p95 spread and 65 us clustered against 300 us, on the bench DLL; story 024 measures again (`production/qa/evidence/core-rebuild-story-012/first-slice-bench.md`) · kept 2026-12-03
