@@ -42,6 +42,13 @@ constexpr int64_t EV_TELEPORTED = 1 << 5;
 constexpr int64_t EV_DEPENETRATED = 1 << 8;
 constexpr int64_t EV_DEPEN_GUARD = 1 << 9;
 constexpr int64_t EV_DEPEN_MOVER = 1 << 10;
+/// Local-only (bit 12; ADR-0003 reserves bit 11 for EV_UNSWEPT_OVERLAP): a sweep touched or blocked on a wall face whose horizontal
+/// normal is below WALL_NORMAL_MIN (a floor-like face on the wall layer). The kart is stopped (blocked) or takes the touch without
+/// a slide, and story 026 counts these per track (GDD E-9 and E-14: such a face should not exist on a baked track).
+constexpr int64_t EV_WALL_FACE_UNUSABLE = 1 << 12;
+/// Clearance (in wall_skin multiples) the sweep start of a resting contact is moved to from its wall, so the rest check at the start
+/// no longer reports that wall. A numeric guard of the slide, not tuning.
+constexpr double RESTING_CLEARANCE_SKINS = 2.0;
 /// Horizontal part of a wall normal below which the contact is a wall top (ADR-0003 section 6 WALL_NORMAL_MIN; a numeric guard).
 constexpr double WALL_NORMAL_MIN = 0.3;
 /// Distance (m) between the sphere centre and the contact point below which the kart counts as over a wall top (a numeric guard).
@@ -156,6 +163,8 @@ public:
 	int64_t get_depenetrated_count() const;
 	/// Wall-top guard events (since create), the subset of get_depenetrated_count() with the guard cause.
 	int64_t get_depen_guard_count() const;
+	/// Sweeps (since create) that touched or blocked on a face with |n_h| < WALL_NORMAL_MIN; each also sets EV_WALL_FACE_UNUSABLE.
+	int64_t get_unusable_face_count() const;
 	/// True when the last tick had a wall contact (blocking hit, touch or resting contact; not a guard event).
 	bool has_wall_contact() const;
 	/// Unit wall normal on the up plane of the FIRST contact of the last tick (zero without one).
@@ -186,6 +195,9 @@ private:
 		Vector3 motion;
 		double push_left = 0.0;
 		bool must_sweep = true;
+		/// Offset of the sweep start from the real sphere centre: a resting contact moves the start clear of its wall so the
+		/// cast is no longer blind (ADR-0002 probe F) and a second wall ahead is found. The kart itself is never moved by it.
+		Vector3 nudge;
 	};
 	/// What the slide helpers need to know about the sweep's hit: its unit horizontal normal, whether that normal is usable
 	/// (|n_h| >= WALL_NORMAL_MIN), and how far a moving wall moves this tick.
@@ -198,8 +210,12 @@ private:
 	};
 	/// Removes from `r_loop.motion` its into-wall part relative to the moving wall (the slide of a blocking hit and of a push-out retry).
 	static void remove_into_wall(WallLoop &r_loop, const WallContact &p_c);
-	/// started_inside with depth <= wall_skin: a resting contact. Takes the motion whole (minus its into-wall part). Always ends the loop.
-	void resolve_resting(WallLoop &r_loop, const WallContact &p_c);
+	/// Sets EV_WALL_FACE_UNUSABLE and counts the face (a sweep touched or blocked on a face with |n_h| < WALL_NORMAL_MIN).
+	void note_unusable_face();
+	/// started_inside with depth <= wall_skin: a resting contact. The motion loses its into-wall part; the sweep start is moved
+	/// RESTING_CLEARANCE_SKINS x wall_skin clear of the wall (WallLoop::nudge) and the loop sweeps the rest, so a second wall ahead
+	/// is found. Returns true when the loop ends (a face with no usable normal, or no motion left), false to sweep again.
+	bool resolve_resting(WallLoop &r_loop, const WallContact &p_c, double p_depth);
 	/// Wall-top guard: no push, no response; sets EV_DEPENETRATED | EV_DEPEN_GUARD and takes the motion whole. Always ends the loop.
 	void resolve_guard(WallLoop &r_loop);
 	/// Push-out of `p_depth` m inside what is left of the per-tick budget. Returns true when the budget is spent (loop ends, motion dropped).
@@ -252,6 +268,7 @@ private:
 	int64_t push_budget_stops = 0;
 	int64_t depenetrated_count = 0;
 	int64_t depen_guard_count = 0;
+	int64_t unusable_face_count = 0;
 	bool wall_contact = false;
 	Vector3 wall_contact_normal;
 	int64_t wall_contact_attr = dogworks::WALL_ATTR_NONE;

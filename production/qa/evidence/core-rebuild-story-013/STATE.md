@@ -11,3 +11,6 @@
 - Step 5 GREEN: rf_build2 PASS + check PASS, kart/race/collision suites (rf_suites2) result above; golden hash test included. Open: items 3,4,5,7,8,11, mutations, test gaps.
 - Cycle 2 (08:3x): item 8 + test gaps edited; backup of kart_body.cpp before edit: kart_body.cpp.c9e1faa_copy (delete not needed). Building rf_build3
 - Cycle 2 GREEN: rf_build3 + check PASS, kart/race/collision 513/513 (rf_suites3), golden hash passes, core_greps no FAIL.
+- 2026-12-03 finish pass: item7 counter+EV bit 12, mover-velocity fix in note_wall_contact, new tests added; cycle c1 building
+- c1: only item-5 pin test failed (limit cycle: 0.045 m jitter every other tick in a corner = real defect). Implementing root fix: resting contact nudges sweep start clear of wall and sweeps again (WallLoop::nudge). cycle c2
+- c2: build+check PASS, only touch-on-floor-face test failed (probe: shift +3e-5 gives a touch). Item-5 nudge fix passes its pin test.
