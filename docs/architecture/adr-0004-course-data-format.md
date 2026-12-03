@@ -13,7 +13,7 @@ Accepted (owner, 2026-11-22)
 Claude (ai-programmer, autonomous mode, owner-authorized) drafted v1 from `architecture.md`, ADR-0001, ADR-0002 and a read of the frozen code. The frozen code was read as reference only. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It fixes the seam with ADR-0005 (Course Data owns the derivation: §14 `CourseBuilder`), and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds `CourseBuildSettings` (the builder no longer depends on pipeline classes), sources for `closed` and fork/merge, and updates the record of the probes.
 - **godot-specialist:** probes ran (`prototypes/collision-spike/out/probe_adr45_*`): the `.res` round trip and cache identity are VERIFIED, with the findings recorded in Engine Compatibility. The full validation review (step 5.5) is NOT ASSESSED.
 - **technical-director (TD-ADR):** v1 CONCERNS (joint review with ADR-0005). v2 addresses every required item; the v2 re-review returned CONCERNS (narrow text edits), applied in v3; a re-review of v3 is NOT ASSESSED. `review_mode` is `full`, so both reviews are required before acceptance.
-- **Owner approval pending:** the ADR-0001 §9 amendment in §15 (tools may run the frozen game to produce reference data).
+- **Owner approval:** the ADR-0001 §9 amendment in §15 (tools may run the frozen game to produce reference data) was approved by the owner on 2026-11-22 (recorded in ADR-0001).
 - **GDD sync:** NOT ASSESSED. No system GDD exists, and this ADR cites `design/gdd/systems-index.md` rows only.
 
 Acceptance needs the owner's confirmation.
@@ -410,7 +410,7 @@ Story 023's oracle needs a course from a generator track (Castle Circuit, Dungeo
 - **One extractor:** `tools/legacy_track_export.gd` runs the frozen `TrackModel` headless and writes a neutral JSON **outside `assets/`**. Two consumers read that JSON:
   1. a `tools/` test builder that produces `TrackCollisionData` plus `CourseAuthoring` and calls `CourseBuilder` (story 023's equivalence oracle);
   2. `tools/blender/legacy_to_blend.py`, which bootstraps Castle and Dungeon `.blend` files. They then ship only through the Blender pipeline (ADR-0005).
-- **ADR-0001 §9 amendment, PENDING OWNER APPROVAL.** Proposed text: "tools under `tools/` may run or read the frozen game to produce reference data or bootstrap authoring sources; nothing under `src/` may load them, their output carries no `src/legacy` reference, and they are retired at A3." Until the owner approves it, nothing in this section may be implemented.
+- **ADR-0001 §9 amendment, APPROVED by the owner 2026-11-22** (recorded in ADR-0001). Text: "tools under `tools/` may run or read the frozen game to produce reference data or bootstrap authoring sources; nothing under `src/` may load them, their output carries no `src/legacy` reference, and they are retired at A3."
 - **Out of scope:** point-to-point (sprint) courses. `main` is always closed.
 
 ### Architecture Diagram

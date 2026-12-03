@@ -1,12 +1,12 @@
 # Story 008: Legacy track extractor and generator-baked test mesh
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-11-22
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -100,3 +100,24 @@ Changed by the story (commits `wip: ... (core-rebuild story 008)`, rounds 1-18):
 
 - Depends on: `production/epics/core-rebuild/story-006-collision-load-checks-and-mirror.md`; owner approval of the ADR-0001 §9 amendment (ADR-0004 §15)
 - Unlocks: `production/epics/core-rebuild/story-026-parity-run-rebuilt-kart.md`, `production/epics/core-rebuild/story-034-generator-course-equivalence.md`
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: Advisory, logged as tech debt by the owner 2026-12-03: (1) `tools/legacy_test_bake.gd` is 2,757 lines with seven functions over 40 lines and no REFINE_DEPTH canary (TD-013, updated; split before story 034); (2) `_zone_subtract` does not count pieces dropped at or below AREA_EPS (tools/legacy_test_bake.gd:2351) (TD-017); (3) `_cell_inset` gives no skirt to a wall just past OPEN_EPS (:1650), left to the deck-edge band gate (TD-017); (4) the hint-switch snap rule is inert (all its samples are inside the opening flare zone) and its planted negative predates round 18 (TD-018); (5) no automated extractor test, by design (re-run evidence `close-extract-determinism-2026-12-03.txt` instead); (6) ADR-0004 lines 16 and 413 still said the ADR-0001 §9 amendment was pending (fixed in this close); (7) story 065's Removed criterion omits `spline_mesh_equivalence.gd`, its allow-list and `legacy_bake_tri_dump.gd` (TD-019). Carried to story 026: mine_rail floor_drag_mult, E-25, junction walls dropped, sphere contact on doubled layers, centroid-classified triangles (7 Castle / 29 Dungeon); Dungeon has no equivalence run.
+**Test Evidence**: tests/integration/collision/generator_bake_test.gd (22/22); production/qa/evidence/core-rebuild-story-008/ (equivalence_report.md, bake_run.txt, planted negatives, close-extract-determinism-2026-12-03.txt, close-core-greps-2026-12-03.txt)
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: CONCERNS, closed and logged as tech debt by the owner 2026-12-03); qa-lead (QL-TEST-COVERAGE: GAPS, advisory)
+
+## Calls beyond the design
+- Tolerances (tools/spline_mesh_equivalence.gd:113-118, :71): height 0.05 m on held samples and the deck-edge band; wall 0.05 m along the ray with a 0.001 m probe; surface exact outside a 0.25 m band; ramp-edge band and drawbridge deck not gated · kept 2026-12-03
+- Allow-list of 2 frozen step residues, matched within 0.001 m, stale entries fail (tools/spline_mesh_equivalence_allow.json; tools/spline_mesh_equivalence.gd:52) · kept 2026-12-03
+- Samples (tools/spline_mesh_equivalence.gd:56-69): 90,000 deck plus 10,000 zone (R2 sequence), walls every 0.25 m, Castle only · kept 2026-12-03
+- Opening flare zone (tools/legacy_test_bake.gd:148-149, :2579; tools/spline_mesh_equivalence.gd:686): a wall offset change over 5 m at an opening, walls blended in 4 pieces, reported not gated · kept 2026-12-03
+- Snap rule at 5 m, inert since round 17 (tools/spline_mesh_equivalence.gd:88) · kept 2026-12-03
+- Road wall attribute is the nearest scrape_drag_mult; fences use standard (tools/legacy_test_bake.gd:743, :1077, :225) · kept 2026-12-03
+- Wall height: 2.0 m over and 0.5 m under the edge (tools/legacy_test_bake.gd:79-80) · kept 2026-12-03
+- Openings and fences (tools/legacy_test_bake.gd:85, :2585, :2669): opening walls at the widened offset; no chord clip near openings; junction walls dropped 0.05 m inside another corridor; a straddling fence keeps its off-deck part · kept 2026-12-03
+- Zone ground clipped by deck cells inset 2 mm, plus a 0.03 m skirt on walled edges (tools/legacy_test_bake.gd:102, :118, :1648, :2240-2367) · kept 2026-12-03
+- Movers (tools/legacy_test_bake.gd:40, :58-60, :183; tools/legacy_track_export.gd:32, :35): drawbridge deck as a solid mover box; portcullis as a solid grille, half-thickness at least 0.1 m; barrel and burst non-solid; cart per the frozen solid_body; keys at every 60 Hz tick, static movers 1 s with 2 keys · kept 2026-12-03
+- Floor, ramp, probe (tools/legacy_test_bake.gd:48, :89, :76, :99, :165): floor at ground_y with a 20 m margin; ramp wedge 5 mm over the deck; load probe 2 m over the main start with a 4 m drop · kept 2026-12-03
+- Meshing and check constants (tools/legacy_test_bake.gd:71-72, :128-165, :201-218; tools/spline_mesh_equivalence.gd:80-140): cells 1.5 × 2.5 m; refine 5 mm to depth 4 and 6; wall and deck-edge refine 5 mm at depth 4; owner splits past depth 4 only for edges of at least 0.25 m over a step above 0.05 m; the seam, footprint and closure probe constants · kept 2026-12-03

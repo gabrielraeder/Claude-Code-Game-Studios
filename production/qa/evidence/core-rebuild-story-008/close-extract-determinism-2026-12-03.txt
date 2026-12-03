@@ -1,0 +1,32 @@
+Story 008 close assessment 2026-12-03: extractor run twice (tools/legacy_track_export.gd --out=<scratch dir>), Godot 4.8-beta3 headless, frozen game unchanged.
+--- run 1 / run 2 output
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+EXPORTED castle_circuit -> <scratch>/x1/castle_circuit.json (801768 bytes; 4 paths, main 1145.3 m, 1 ramps, 4 pads, 4 zones, 3 hazards, 5 movers)
+EXPORTED dungeon_depths -> <scratch>/x1/dungeon_depths.json (510125 bytes; 5 paths, main 1095.6 m, 1 ramps, 3 pads, 4 zones, 4 hazards, 4 movers)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+EXPORTED castle_circuit -> <scratch>/x2/castle_circuit.json (801768 bytes; 4 paths, main 1145.3 m, 1 ramps, 4 pads, 4 zones, 3 hazards, 5 movers)
+EXPORTED dungeon_depths -> <scratch>/x2/dungeon_depths.json (510125 bytes; 5 paths, main 1095.6 m, 1 ramps, 3 pads, 4 zones, 4 hazards, 4 movers)
+run 1 exit 0; run 2 exit 0
+--- SHA-256 (run 1, run 2, build/legacy_tracks used by the round-18 bake and equivalence)
+32ff2aa3da0b28aeb7a22bde8273c03f5333637d49b713fdbf1c4c0c24d96f32 *<scratch>/x1/castle_circuit.json
+4737e35fd787ed1571e8b2a2b97ee50a7cfbab822a6c0286d016194a1537f3fa *<scratch>/x1/dungeon_depths.json
+32ff2aa3da0b28aeb7a22bde8273c03f5333637d49b713fdbf1c4c0c24d96f32 *<scratch>/x2/castle_circuit.json
+4737e35fd787ed1571e8b2a2b97ee50a7cfbab822a6c0286d016194a1537f3fa *<scratch>/x2/dungeon_depths.json
+32ff2aa3da0b28aeb7a22bde8273c03f5333637d49b713fdbf1c4c0c24d96f32 *build/legacy_tracks/castle_circuit.json
+4737e35fd787ed1571e8b2a2b97ee50a7cfbab822a6c0286d016194a1537f3fa *build/legacy_tracks/dungeon_depths.json
+--- cmp: all four pairs byte-identical (cmp exit 0)
+--- grep -c src/legacy, res:// in run 1
+castle_circuit.json src/legacy=0 res://=0
+dungeon_depths.json src/legacy=0 res://=0
+--- mover ids and key counts (key_pos = 3 floats per 60 Hz key)
+build/legacy_tracks/castle_circuit.json movers: 5
+   drawbridge_deck keys=1200 key_pos=3600
+   portcullis keys=1200 key_pos=3600
+   barrel_0 keys=600 key_pos=1800
+   barrel_1 keys=600 key_pos=1800
+   barrel_2 keys=600 key_pos=1800
+build/legacy_tracks/dungeon_depths.json movers: 4
+   burst_shore_a keys=450 key_pos=1350
+   burst_shore_b keys=450 key_pos=1350
+   burst_bridge keys=450 key_pos=1350
+   mine_cart keys=840 key_pos=2520
