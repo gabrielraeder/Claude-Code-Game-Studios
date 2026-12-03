@@ -1,0 +1,9 @@
+diff --git a/native/src/race/race_sim.cpp b/native/src/race/race_sim.cpp
+index c4b3335..914c98e 100644
+--- a/native/src/race/race_sim.cpp
++++ b/native/src/race/race_sim.cpp
+@@ -404,3 +404,3 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
+ 			// disposes the bodies built so far.
+-			sim->bodies[(size_t)s]->set_wall_attrs(walls);
++			// MUTATION: set_wall_attrs skipped
+ 			sim->drives[(size_t)s]->reset();

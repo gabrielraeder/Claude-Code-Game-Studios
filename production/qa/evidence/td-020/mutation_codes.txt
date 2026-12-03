@@ -1,0 +1,8 @@
+mutation_lines 1
+mutation_build 0
+mutation_unit 100
+restore 0
+diff_after_restore_lines 0
+rebuild 0
+recheck 0
+finished

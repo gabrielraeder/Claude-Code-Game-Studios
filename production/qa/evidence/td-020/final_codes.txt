@@ -1,0 +1,12 @@
+parse tests/unit/race/race_sim_wall_attrs_test.gd 0
+parse tests/unit/race/race_sim_drive_wiring_test.gd 0
+parse tests/unit/race/race_sim_wall_timing_test.gd 0
+parse tools/bench_first_slice.gd 0
+parse tools/race_sim_exit_probe.gd 0
+build 0
+check 0
+core_greps 0
+exit_safety 0
+unit 0
+regression 0
+finished
