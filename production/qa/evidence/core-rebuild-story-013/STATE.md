@@ -16,3 +16,4 @@
 - c2: build+check PASS, only touch-on-floor-face test failed (probe: shift +3e-5 gives a touch). Item-5 nudge fix passes its pin test.
 - 25c037c committed (fix + tests). Running mutate13.py in background (mutations.md); sources restored by the script
 - Mutations done: 17 runs (M01-M16 + M08a/b), all caught except M01 (equivalent); M04 caught after new test. c4 green 271 cases. Next: final gates (run_final.sh)
+- FINAL GATES GREEN (final2_codes.txt): check 0, core_greps 0, exit_safety 0, unit 614/614, regression 10/10 port 24690.
