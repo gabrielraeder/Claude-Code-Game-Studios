@@ -1,0 +1,17 @@
+head e5f8e4a native_tests_diff_lines 0
+parse tests/unit/drive/drive_drift_test.gd 0
+parse tests/unit/drive/drive_steer_test.gd 0
+parse tests/unit/drive/drive_fixtures.gd 0
+parse tests/unit/drive/drive_speed_test.gd 0
+parse tests/unit/kart/vehicle_data_fork_test.gd 0
+parse tests/unit/race/race_sim_drive_wiring_test.gd 0
+parse src/data/vehicle_stats.gd 0
+build 0
+check 0
+core_greps 0
+exit_safety 0
+unit 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 15ms
+Overall Summary: 739 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+finished

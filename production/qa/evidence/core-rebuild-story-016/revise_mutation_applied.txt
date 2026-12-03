@@ -1,0 +1,27 @@
+diff --git a/native/src/drive/drive_state.cpp b/native/src/drive/drive_state.cpp
+index c4c426a..3ce60cb 100644
+--- a/native/src/drive/drive_state.cpp
++++ b/native/src/drive/drive_state.cpp
+@@ -180,3 +180,3 @@ double DriveState::steer_yaw(double p_steer, double p_speed, const dd::SurfaceRo
+ 	const double sign = p_speed >= 0.0 ? 1.0 : -1.0;
+-	return p_steer * vehicle.turn_rate * low_speed * damp * sign * p_surface.steer_mult;
++	return p_steer * vehicle.turn_rate * low_speed /* MUTATION R1 */ * sign * p_surface.steer_mult;
+ }
+diff --git a/native/src/kart/vehicle_params.cpp b/native/src/kart/vehicle_params.cpp
+index a9067b3..b2a9949 100644
+--- a/native/src/kart/vehicle_params.cpp
++++ b/native/src/kart/vehicle_params.cpp
+@@ -170,3 +170,3 @@ String parse_vehicle(const Dictionary &p_packed, VehicleParams *r_out) {
+ 	// drift turning into its locked direction (AC-9 "never the opposite sign").
+-	if (!(out.drift_yaw_range < out.drift_yaw_base)) {
++	if (false /* MUTATION R2 */ && !(out.drift_yaw_range < out.drift_yaw_base)) {
+ 		return where + String(" key 'drift_yaw_range' is ") + num(out.drift_yaw_range) + ", not below 'drift_yaw_base' " + num(out.drift_yaw_base) + " (a drift must turn into its direction)";
+diff --git a/src/data/vehicle_stats.gd b/src/data/vehicle_stats.gd
+index 1a0c99f..5e2ce95 100644
+--- a/src/data/vehicle_stats.gd
++++ b/src/data/vehicle_stats.gd
+@@ -340,3 +340,3 @@ func layout_error() -> String:
+ 			return "drift_boost_times[%d] is %s, below [%d] %s (non-decreasing)" % [i, drift_boost_times[i], i - 1, drift_boost_times[i - 1]]
+-	if not (drift_yaw_range < drift_yaw_base):
++	if not (drift_yaw_range <= drift_yaw_base):  # MUTATION R3
+ 		return "drift_yaw_range is %s, not below drift_yaw_base %s (a drift must turn into its direction)" % [drift_yaw_range, drift_yaw_base]

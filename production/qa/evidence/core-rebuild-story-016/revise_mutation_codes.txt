@@ -1,0 +1,29 @@
+R1_diff_lines 2
+R1_build 0
+R1_unit 100
+R1   res://tests/unit/drive/drive_steer_test.gd > test_cart_full_steer_at_26_yaws_1_61 FAILED 7ms
+R1   res://tests/unit/drive/drive_steer_test.gd > test_cart_full_steer_at_3_yaws_1_110 FAILED 8ms
+R1   res://tests/unit/drive/drive_steer_test.gd > test_bike_full_steer_at_24_96_yaws_2_2 FAILED 7ms
+R1   res://tests/unit/drive/drive_steer_test.gd > test_cart_full_steer_on_mud_at_26_yaws_1_2075 FAILED 8ms
+R1   res://tests/unit/drive/drive_steer_test.gd > test_yaw_sign_follows_the_steer FAILED 7ms
+R1   res://tests/unit/drive/drive_steer_test.gd > test_steering_reads_this_steps_speed_after_the_speed_law FAILED 8ms
+R1 Statistics: 9 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 147ms
+R1 Overall Summary: 9 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans |
+R1_restore 0
+R2_diff_lines 2
+R2_build 0
+R2_unit 100
+R2   res://tests/unit/kart/vehicle_data_fork_test.gd > test_both_sides_reject_the_same_bad_vehicles FAILED 54ms
+R2 Statistics: 20 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 324ms
+R2 Overall Summary: 20 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+R2_restore 0
+R3_diff_lines 2
+R3_unit 100
+R3   res://tests/unit/kart/vehicle_data_fork_test.gd > test_both_sides_reject_the_same_bad_vehicles FAILED 58ms
+R3 Statistics: 20 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 333ms
+R3 Overall Summary: 20 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+R3_restore 0
+diff_after_restore_lines 0
+rebuild 0
+recheck 0
+finished

@@ -1,0 +1,267 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_fork_equals_frozen_field_by_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_fork_equals_frozen_field_by_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bike_fork_equals_frozen_field_by_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bike_fork_equals_frozen_field_by_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equality_check_is_not_vacuous[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equality_check_is_not_vacuous[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fork_files_name_no_frozen_vehicle_file[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fork_files_name_no_frozen_vehicle_file[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fork_files_are_separate_files_and_frozen_files_hold_no_new_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fork_files_are_separate_files_and_frozen_files_hold_no_new_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_fields_hold_the_gdd_values_per_vehicle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_fields_hold_the_gdd_values_per_vehicle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_fields_have_defaults_and_doc_comments[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_fields_have_defaults_and_doc_comments[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bot_push_mult_is_forked_into_kart_physics[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bot_push_mult_is_forked_into_kart_physics[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_loader_reads_only_core_files_and_accepts_them[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_loader_reads_only_core_files_and_accepts_them[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_both_sides_reject_the_same_bad_vehicles[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_both_sides_reject_the_same_bad_vehicles[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 58ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mGDScript accepted: drift yaw range equal to the base (a straight drift)[0m[38;2;173;216;230m	at 'test_both_sides_reject_the_same_bad_vehicles' in res://tests/unit/kart/vehicle_data_fork_test.gd:362[0m  [38;2;128;128;128mnative accepted: drift yaw range equal to the base (a straight drift)[0m[38;2;173;216;230m	at 'test_both_sides_reject_the_same_bad_vehicles' in res://tests/unit/kart/vehicle_data_fork_test.gd:363[0m  [38;2;128;128;128mloader accepted: drift yaw range equal to the base (a straight drift)[0m[38;2;173;216;230m	at 'test_both_sides_reject_the_same_bad_vehicles' in res://tests/unit/kart/vehicle_data_fork_test.gd:364[0m  [38;2;128;128;128mnative accepted: drift yaw range above the base (a reversed drift)[0m[38;2;173;216;230m	at 'test_both_sides_reject_the_same_bad_vehicles' in res://tests/unit/kart/vehicle_data_fork_test.gd:363[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_native_alone_rejects_what_the_packed_data_breaks[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_native_alone_rejects_what_the_packed_data_breaks[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_element_write_on_a_copy_does_not_touch_the_cached_file[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_element_write_on_a_copy_does_not_touch_the_cached_file[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_profile_and_start_boost_counts_are_pinned[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_profile_and_start_boost_counts_are_pinned[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pairing_rejects_a_wall_skin_not_below_the_radius_and_accepts_the_shipped_pair[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: KartDataLoader: user://story009_pair_vehicle.tres rejected: wall_skin 1.5 is not below the vehicle radius 1.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] load_vehicle (res://src/core/kart/kart_data_loader.gd:62)
+       [1] <anonymous lambda> (res://tests/unit/kart/vehicle_data_fork_test.gd:418)
+       [2] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [3] test_pairing_rejects_a_wall_skin_not_below_the_radius_and_accepts_the_shipped_pair (res://tests/unit/kart/vehicle_data_fork_test.gd:418)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pairing_rejects_a_wall_skin_not_below_the_radius_and_accepts_the_shipped_pair[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bot_push_mult_edges_are_checked_on_both_sides[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bot_push_mult_edges_are_checked_on_both_sides[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bot_push_mult_doc_comment_states_the_range_and_the_fork[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bot_push_mult_doc_comment_states_the_range_and_the_fork[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: KartDataLoader: user://story009_bad_vehicle.tres rejected: drift_tier_times[1] is 0.5, not after [0] 0.89999997615814 (tier times ascend)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] load_vehicle (res://src/core/kart/kart_data_loader.gd:62)
+       [1] <anonymous lambda> (res://tests/unit/kart/vehicle_data_fork_test.gd:459)
+       [2] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [3] test_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file (res://tests/unit/kart/vehicle_data_fork_test.gd:459)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: KartDataLoader: res://assets/data/core/kart_physics.tres is not a VehicleStats
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] load_vehicle (res://src/core/kart/kart_data_loader.gd:56)
+       [1] <anonymous lambda> (res://tests/unit/kart/vehicle_data_fork_test.gd:461)
+       [2] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [3] test_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file (res://tests/unit/kart/vehicle_data_fork_test.gd:461)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: KartDataLoader: res://assets/data/core/vehicles/armored_cart.tres is not a KartPhysicsConfig
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] load_config (res://src/core/kart/kart_data_loader.gd:71)
+       [1] <anonymous lambda> (res://tests/unit/kart/vehicle_data_fork_test.gd:463)
+       [2] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [3] test_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file (res://tests/unit/kart/vehicle_data_fork_test.gd:463)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: Cannot open file 'res://assets/data/core/vehicles/no_such_file.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1408)
+   GDScript backtrace (most recent call first):
+       [0] load_vehicle (res://src/core/kart/kart_data_loader.gd:54)
+       [1] <anonymous lambda> (res://tests/unit/kart/vehicle_data_fork_test.gd:465)
+       [2] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [3] test_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file (res://tests/unit/kart/vehicle_data_fork_test.gd:465)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: Failed loading resource: res://assets/data/core/vehicles/no_such_file.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_vehicle (res://src/core/kart/kart_data_loader.gd:54)
+       [1] <anonymous lambda> (res://tests/unit/kart/vehicle_data_fork_test.gd:465)
+       [2] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [3] test_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file (res://tests/unit/kart/vehicle_data_fork_test.gd:465)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: KartDataLoader: res://assets/data/core/vehicles/no_such_file.tres is not a VehicleStats
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] load_vehicle (res://src/core/kart/kart_data_loader.gd:56)
+       [1] <anonymous lambda> (res://tests/unit/kart/vehicle_data_fork_test.gd:465)
+       [2] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [3] test_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file (res://tests/unit/kart/vehicle_data_fork_test.gd:465)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_loader_returns_null_and_reports_for_a_missing_wrong_typed_or_rejected_file[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_good_vehicles_pass_both_sides[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_good_vehicles_pass_both_sides[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_loader_rejects_bad_config_on_both_sides[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_loader_rejects_bad_config_on_both_sides[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_angle_edges_are_accepted_on_both_sides[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/vehicle_data_fork_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_angle_edges_are_accepted_on_both_sides[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mvehicle_data_fork_test[0m[38;2;128;128;128m > [0m[38;2;250;235;215mfinalize()[0m  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255mstale native DLL: sources hash bde2f0de5635043c4527cd24f67aec7fc560d2ed99aa1bcb5ddbaef8243298e2 but the loaded DLL says f599c9c2745410d5ca9e100a5121e3a1bcf03cb60dd317464e5d744774d21b98; run tools/build_native.sh[0m'[0m[38;2;173;216;230m	at 'before' in res://tests/unit/kart/vehicle_data_fork_test.gd:19[0m[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 20 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 333ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 20 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (20/20)[0m
+[38;2;233;150;122mTotal execution time: 333ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_277/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_277/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
