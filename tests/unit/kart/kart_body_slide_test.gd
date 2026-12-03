@@ -421,6 +421,9 @@ func test_flush_resting_contact_has_no_push_out_and_no_event() -> void:
 	# Arrange: 0.01 m deep (below wall_skin 0.02), driving into the wall.
 	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
 	var body: KartBody = _body(Vector3(RADIUS - 0.01, 0, 0), Vector3.LEFT)
+	# Story 014: a bounce-0 wall, so the wall response's rebound (which pushes a kart off the wall) does not move the kart and the
+	# position shows the resting rule alone (no push-out).
+	body.set_wall_attrs(PackedFloat64Array([Fixtures.WALL_ATTR_ID, 1.0, 0.0]))
 	var row: PackedFloat64Array = Fixtures.intent(12.0, _grip())
 	for i in 30:
 		# Act

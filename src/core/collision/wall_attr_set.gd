@@ -23,8 +23,29 @@ const CORE_PATH: String = "res://assets/data/core/wall_attr_set.tres"
 ## not tuning.
 const MAX_ID: int = 255
 
+## Floats per row of pack_native(): id, scrape_drag_mult, bounce_mult. The native
+## KartBody.WALL_ATTR_ROW_STRIDE is the same number (a test pins both).
+const NATIVE_ROW_STRIDE: int = 3
+
 ## One entry per wall class.
 @export var attrs: Array[WallAttr] = []
+
+
+## The set in the form the native KartBody.set_wall_attrs() takes (core-rebuild story 014): one row
+## of NATIVE_ROW_STRIDE floats per attribute, in array order: id, scrape_drag_mult, bounce_mult.
+## Null attributes are skipped. Load time only (allocates); call it on a set load_checked() accepted.
+## [codeblock]
+## body.set_wall_attrs(WallAttrSet.load_checked(WallAttrSet.CORE_PATH).pack_native())
+## [/codeblock]
+func pack_native() -> PackedFloat64Array:
+	var table: PackedFloat64Array = PackedFloat64Array()
+	for a in attrs:
+		if a == null:
+			continue
+		table.append(float(a.id))
+		table.append(a.scrape_drag_mult)
+		table.append(a.bounce_mult)
+	return table
 
 
 ## The WallAttr named [param attr_name] (the <name> of a wall_<name> material), or null when the

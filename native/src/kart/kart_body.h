@@ -1,16 +1,18 @@
 #pragma once
-/// KartBody: the native kart body, ground half (core-rebuild story 010; ADR-0003 sections 2, 4 and 5, ADR-0007).
-/// Per tick it integrates the heading and speed (slope gravity, grip lerp), moves the kart, casts 2 to 4 ground rays
+/// KartBody: the native kart body (core-rebuild stories 010, 013, 014; ADR-0003 sections 2, 4 and 5, ADR-0007).
+/// Per tick it integrates the heading and speed (slope gravity, grip lerp with the wall-slide clamp), moves the kart
+/// through the wall slide loop (story 013) with the wall response on the first real contact (story 014: impact or
+/// scrape on `speed`, rebound on `velocity`, turnback on the heading; GDD 3.1.5, 4.4 to 4.8), casts 2 to 4 ground rays
 /// through the native CollisionQuery, runs one damped ride spring along up, and smooths up toward the ground normal
-/// (then rebuilds the Basis from up and heading). The wall phase is a stub (stories 013 and 014), as are air and
-/// landing (015), platforms (021), knock and contact (022). Takeoff is detected and the body then falls under its own
-/// gravity vector; nothing re-grounds it yet.
+/// (then rebuilds the Basis from up and heading). Air and landing (015), platforms (021), knock and contact (022) are
+/// stubs. Takeoff is detected and the body then falls under its own gravity vector; nothing re-grounds it yet.
 ///
 /// CALLER CONTRACT (story 012 and RaceSim): (1) a body that takes off stays airborne until story 015 adds landing, so do
 /// not wire KartBody into a race before story 015. (2) `events` accumulates: RaceSim calls `clear_events()` once per tick,
 /// before `step` (after the end-of-tick snapshot, ADR-0003 section 4 step 12). (3) The guards in `step_intent` are
 /// preconditions that RaceSim validates once at setup; they never fire in a correct run.
 
+#include "collision/collision_constants.h"
 #include "collision/collision_query.h"
 #include "collision/ground_hit.h"
 #include "collision/query_cursor.h"
@@ -27,12 +29,18 @@
 #include <godot_cpp/variant/vector3.hpp>
 
 #include <cstdint>
+#include <vector>
 
 namespace dogworks {
 namespace kart {
 
-/// Event bits kept in the body (ADR-0003 section 8 table). Bits 0 to 6 are the wire bits; this story sets two.
+/// Event bits kept in the body (ADR-0003 section 8 table). Bits 0 to 6 are the wire bits.
 constexpr int64_t EV_TOOK_OFF = 1 << 0;
+/// Wire bit 2: the tick's wall response was a scrape (a soft wall hit, a touch included). Payload: get_wall_angle().
+constexpr int64_t EV_WALL_TOUCH = 1 << 2;
+/// Wire bit 3: the tick's wall response was an impact (angle >= wall_impact_threshold_angle, cooldown clear; a hard wall hit).
+/// Exclusive with EV_WALL_TOUCH within one tick. Payload: get_wall_angle().
+constexpr int64_t EV_WALL_IMPACT = 1 << 3;
 constexpr int64_t EV_TELEPORTED = 1 << 5;
 /// Local-only event bits (ADR-0003 section 8 table; bits 8 and above never go on the wire, and the snapshot row carries none of
 /// them). EV_DEPENETRATED (bit 8) is set by every push-out AND by the wall-top guard (the GDD says the guard sets "depenetrated
@@ -63,6 +71,16 @@ constexpr double UP_ANTIPARALLEL_DOT = -0.9999;
 constexpr double HEADING_EPSILON = 1e-4;
 /// Cross product length below which up and target count as parallel (a numeric guard, not tuning).
 constexpr double UP_PARALLEL_EPSILON = 1e-12;
+/// Speed (m/s) below which the wall incidence angle divides by this instead (GDD 4.4 `max(|v|, eps)`; a numeric guard).
+constexpr double WALL_ANGLE_SPEED_EPSILON = 1e-4;
+/// Degrees within which an incidence angle counts as equal to wall_impact_threshold_angle, so a float32 velocity aimed at
+/// exactly the threshold is an impact (`>=`, GDD P5). A numeric guard: float32 vectors carry about 1e-5 degrees of error.
+constexpr double WALL_ANGLE_SNAP_DEG = 1e-4;
+/// A wall timer (wall_cooldown, wall_slide_time) at or below this after aging is 0, so 30 ticks of 1/60 s clear a 0.5 s
+/// cooldown exactly (a numeric guard against the accumulated rounding of dt, not tuning).
+constexpr double WALL_TIMER_EPSILON = 1e-9;
+/// Floats per row of the wall attribute table (`set_wall_attrs`): id, scrape_drag_mult, bounce_mult (WallAttrSet.pack_native()).
+constexpr int WALL_ATTR_ROW_STRIDE = 3;
 /// Most ground rays (MAX_PROBE_POINTS, as an int for the member arrays).
 constexpr int MAX_RAYS = 4;
 static_assert(MAX_RAYS == MAX_PROBE_POINTS, "ray arrays hold one entry per probe point");
@@ -101,6 +119,17 @@ public:
 	void place(const Vector3 &p_position, const Basis &p_basis);
 	/// GDScript: `set_gravity(gravity: Vector3) -> void`. The per-body gravity vector (default -world_up x air_gravity).
 	void set_gravity(const Vector3 &p_gravity);
+	/// GDScript: `KartBody.validate_wall_attrs(table: PackedFloat64Array) -> String`. "" when `table` (WallAttrSet.pack_native():
+	/// WALL_ATTR_ROW_STRIDE floats per attribute, id then scrape_drag_mult then bounce_mult) is usable: a whole number of rows,
+	/// every id a whole number in 0..255 and not repeated, both multipliers finite and >= 0. Otherwise the first problem.
+	/// Load time only (allocates a String on a problem).
+	static String validate_wall_attrs(const PackedFloat64Array &p_table);
+	/// GDScript: `set_wall_attrs(table: PackedFloat64Array) -> void`. Load time only (call after `create()`, before the first step).
+	/// Replaces the wall attribute table the wall response reads by the hit's `wall_attr` (ADR-0002): every id starts at the
+	/// identity (scrape drag 1, bounce 1, the WallAttr defaults) and the rows of `table` overwrite theirs. A body that is never
+	/// given a table treats every wall as the identity. Refuses (table unchanged) on an unbuilt body or a table that
+	/// `validate_wall_attrs` rejects. Writes into storage sized at `create()`; it never grows.
+	void set_wall_attrs(const PackedFloat64Array &p_table);
 	/// GDScript: `step(intent_row: PackedFloat64Array, query: CollisionQuery, t: float) -> void`. One tick at SIM_DT.
 	/// `intent_row` holds INTENT_ROW_STRIDE doubles in KartIntent order; `t` is the tick time passed to the query.
 	/// Refuses (state untouched) on an unbuilt body, a wrong row size, a non-finite value or an unbuilt query.
@@ -177,6 +206,24 @@ public:
 	int64_t get_wall_contact_attr() const;
 	/// Speed (m/s, >= 0) of the velocity into the wall before the first contact removed it (story 014's response reads it).
 	double get_wall_first_into() const;
+	/// Wall response state (story 014; ADR-0003 section 2 table). Each refuses on an unbuilt body.
+	/// Seconds left of the impact cooldown: an impact needs it at 0. Set to wall_hit_cooldown by an impact; ages by dt every
+	/// tick after the integration and before the wall phase.
+	double get_wall_cooldown() const;
+	/// Seconds left of the post-impact slide: while > 0 at the integration the grip is clamped to wall_slide_grip and the
+	/// turnback keeps running. Set to wall_impact_slide_time by an impact; ages with the cooldown.
+	double get_wall_slide_time() const;
+	/// Turnback rate (rad/s) of the last tick: lerp(wall_turnback_min_rate, wall_turnback_max_rate, clamp(angle / wall_impact_max_angle, 0, 1)),
+	/// set on a contact tick, kept while only the slide time runs, 0 on a tick with neither.
+	double get_turnback_rate() const;
+	/// Unit wall tangent on the up plane closest to the heading that the last turnback turned toward (zero before any).
+	Vector3 get_wall_tangent() const;
+	/// Incidence angle (degrees, 0 parallel, 90 head-on) of this tick's wall response; 0 on a tick without one. The payload of
+	/// EV_WALL_TOUCH and EV_WALL_IMPACT (the snapshot row has no slot for it yet).
+	double get_wall_angle() const;
+	/// Grip rate (1/s) the last grounded integration applied: intent.grip, clamped to wall_slide_grip while the slide time runs;
+	/// 0 after an airborne tick. A test seam for Kart Physics AC-5.
+	double get_applied_grip() const;
 	/// Last stepped tick (-1 before the first step).
 	int64_t get_tick() const;
 	/// GDScript: `snapshot_row() -> PackedFloat32Array`. The write_row() row as an array. Allocates: tests only.
@@ -235,8 +282,21 @@ private:
 	/// sweeps, started_inside handled inside it). Every CollisionQuery call is timed into `collision_usec`.
 	void run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, double p_dt, double p_t);
 	/// Removes from the velocity its component into the wall (unit horizontal normal `p_n`, collider velocity `p_wall_velocity`)
-	/// and records the first contact of the tick (normal, attribute, into-wall speed).
-	void note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_wall_velocity);
+	/// and records the first contact of the tick (normal, attribute, into-wall speed). The first contact of the tick that moves
+	/// into the wall (into > 0) runs the wall response first (`respond_to_wall`); its removal is scaled by the rebound factor.
+	/// `p_touch` marks a touch (fraction == 1.0), whose response is always a scrape (ADR-0003 section 5 step 4).
+	void note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_wall_velocity, bool p_touch = false);
+	/// The wall response of ADR-0003 section 5 step 3 (GDD 3.1.5, 4.4 to 4.8) for a contact with into-wall speed `p_into` > 0 and
+	/// relative velocity `p_rel`: impact or scrape on `speed`, the event, the timers and the turnback rate. Returns the rebound
+	/// factor 1 + (bump_knockback - 1) x bounce the caller scales the removal by (1 for a WALL_ATTR_NONE contact).
+	double respond_to_wall(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_rel, double p_into, bool p_touch);
+	/// Turnback rate (rad/s) for the incidence angle `p_angle_deg` (GDD 4.8).
+	double turnback_rate_for(double p_angle_deg) const;
+	/// Ages wall_cooldown and wall_slide_time by `p_dt` (to 0 at or below WALL_TIMER_EPSILON).
+	void age_wall_timers(double p_dt);
+	/// Turnback (ADR-0003 section 5 step 3): after the wall phase, turns `r_heading` about `p_up` toward the wall tangent by at most
+	/// turnback_rate x dt while touching a wall or while the slide time runs, with speed > 0. Returns true when it turned.
+	bool apply_turnback(const Vector3 &p_up, double p_dt, Vector3 &r_heading);
 	/// Casts the ground rays from the pose `p_pose` into the scratch arrays. Returns the hit count.
 	int cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t);
 
@@ -280,6 +340,23 @@ private:
 	Vector3 wall_contact_normal;
 	int64_t wall_contact_attr = dogworks::WALL_ATTR_NONE;
 	double wall_first_into = 0.0;
+	/// Wall response state (story 014). Timers in seconds, the rate in rad/s, the angle in degrees.
+	double wall_cooldown = 0.0;
+	double wall_slide_time = 0.0;
+	double turnback_rate = 0.0;
+	Vector3 wall_tangent;
+	double wall_angle = 0.0;
+	double applied_grip = 0.0;
+	/// Horizontal wall normal the turnback turns along (kept while only the slide time runs; zero before any contact).
+	Vector3 turn_normal;
+	/// Per-tick flags: the response ran; a contact with a usable attribute was touched (and its normal).
+	bool response_done = false;
+	bool turn_touch = false;
+	bool turn_from_response = false;
+	Vector3 touch_normal;
+	/// Scrape drag and bounce multipliers by wall attribute id (0..MAX_ID), sized at create(), identity until set_wall_attrs().
+	std::vector<double> wall_scrape_mult;
+	std::vector<double> wall_bounce_mult;
 	/// Microseconds in CollisionQuery calls since the last `take_collision_usec()` (the story 012 stage stamp).
 	double collision_usec = 0.0;
 	/// CollisionQuery calls in the current step (rays plus sweeps).

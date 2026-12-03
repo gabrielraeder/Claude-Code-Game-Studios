@@ -150,22 +150,140 @@ Vector3 KartBody::smooth_up(const Vector3 &p_up, const Vector3 &p_target, const 
 	return to_f(unit_d(out_up, dk::UP_PARALLEL_EPSILON, to_d(p_up)));
 }
 
-void KartBody::note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_wall_velocity) {
+void KartBody::note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_wall_velocity, bool p_touch) {
 	// Into-wall speed of the velocity relative to the wall (a mover's own velocity is not the kart's).
-	const double into = -(double)(velocity - p_wall_velocity).dot(p_n);
+	const Vector3 rel = velocity - p_wall_velocity;
+	const double into = -(double)rel.dot(p_n);
 	if (!wall_contact) {
 		wall_contact = true;
 		wall_contact_normal = p_n;
 		wall_contact_attr = p_attr;
 		wall_first_into = into > 0.0 ? into : 0.0;
 	}
+	// A contact whose attribute is known counts as touching for the turnback; WALL_ATTR_NONE may carry a synthetic normal.
+	if (p_attr != dogworks::WALL_ATTR_NONE && !turn_touch) {
+		turn_touch = true;
+		touch_normal = p_n;
+	}
+	// The wall response runs once per tick, on the first contact that moves into the wall (GDD E-2: none when into <= 0; E-6:
+	// later contacts only slide). A resting contact along a wall does not use it up, so a wall ahead still gets its response.
+	double factor = 1.0;
+	if (!response_done && into > 0.0) {
+		response_done = true;
+		factor = respond_to_wall(p_n, p_attr, rel, into, p_touch);
+	}
 	// Remove at most the kart's own speed into the wall: a mover moving into a kart at rest must not become kart velocity
-	// (that shove is knock, story 021 AC-17; GDD 3.1.6 item 3). For a static wall the two amounts are equal.
+	// (that shove is knock, story 021 AC-17; GDD 3.1.6 item 3). For a static wall the two amounts are equal. The response
+	// contact scales the removal by the rebound factor (ADR-0003 section 5: velocity -= n_h x into x factor).
 	const double own_into = -(double)velocity.dot(p_n);
 	const double removed = into < own_into ? into : own_into;
 	if (removed > 0.0) {
-		velocity += p_n * (real_t)removed;
+		velocity += p_n * (real_t)(removed * factor);
 	}
+}
+
+double KartBody::respond_to_wall(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_rel, double p_into, bool p_touch) {
+	// The attribute's multipliers (ADR-0002); WALL_ATTR_NONE and any id outside the table read the identity (the WallAttr
+	// defaults). WALL_ATTR_NONE may come from the blocked-cast fallback, whose normal is minus the motion direction: such a
+	// contact is never an impact, has no rebound beyond the removal and sets no turnback.
+	const bool known = p_attr != dogworks::WALL_ATTR_NONE;
+	const bool in_table = p_attr >= 0 && p_attr < (int64_t)wall_scrape_mult.size();
+	const double scrape = in_table ? wall_scrape_mult[(size_t)p_attr] : 1.0;
+	const double bounce = in_table ? wall_bounce_mult[(size_t)p_attr] : 1.0;
+
+	// GDD 4.4: the incidence angle of the velocity (relative to the wall, on the up plane) to the wall tangent.
+	const Vector3 flat = p_rel - up * p_rel.dot(up);
+	const double ratio = p_into / std::max((double)flat.length(), dk::WALL_ANGLE_SPEED_EPSILON);
+	double angle = Math::rad_to_deg(std::asin(std::max(0.0, std::min(1.0, ratio))));
+	const double threshold = vehicle.wall_impact_threshold_angle;
+	if (std::abs(angle - threshold) <= dk::WALL_ANGLE_SNAP_DEG) {
+		angle = threshold;
+	}
+	wall_angle = angle;
+
+	if (known && !p_touch && angle >= threshold && wall_cooldown <= 0.0) {
+		// GDD 4.5: impact loss on a ramp from wall_impact_min_angle to wall_impact_max_angle; the slide and cooldown timers.
+		const double t = std::max(0.0, std::min(1.0, (angle - vehicle.wall_impact_min_angle) / (vehicle.wall_impact_max_angle - vehicle.wall_impact_min_angle)));
+		speed *= 1.0 - vehicle.wall_impact_max_speed_loss * t;
+		wall_slide_time = vehicle.wall_impact_slide_time;
+		wall_cooldown = vehicle.wall_hit_cooldown;
+		events |= dk::EV_WALL_IMPACT;
+	} else {
+		// GDD 4.6: scrape drag; inside [wall_scrape_min_angle, wall_scrape_max_angle] the multiplier fades from
+		// wall_scrape_friction_mult (at or below the threshold) back to 1 at wall_scrape_max_angle.
+		double mult = 1.0;
+		if (angle >= vehicle.wall_scrape_min_angle && angle <= vehicle.wall_scrape_max_angle) {
+			const double fade = angle <= threshold ? 0.0 : (angle - threshold) / (vehicle.wall_scrape_max_angle - threshold);
+			mult = Math::lerp(vehicle.wall_scrape_friction_mult, 1.0, std::max(0.0, std::min(1.0, fade)));
+		}
+		speed *= 1.0 - vehicle.wall_friction_drag * mult * scrape * DogworksCore::SIM_DT;
+		events |= dk::EV_WALL_TOUCH;
+	}
+	if (!known) {
+		return 1.0;
+	}
+	// GDD 4.8 / ADR-0003 P2: the turnback rate of this contact; the turnback itself runs after the wall phase.
+	turn_from_response = true;
+	turn_normal = p_n;
+	turnback_rate = turnback_rate_for(angle);
+	// ADR-0003 P1: rebound factor 1 + (bump_knockback - 1) x bounce (bounce 1: the frozen rebound; bounce 0: removal only).
+	// A touch (section 5 step 4) lists its velocity rule as "loses its into-wall component": no rebound.
+	if (p_touch) {
+		return 1.0;
+	}
+	return 1.0 + (vehicle.bump_knockback - 1.0) * bounce;
+}
+
+double KartBody::turnback_rate_for(double p_angle_deg) const {
+	const double ratio = std::max(0.0, std::min(1.0, p_angle_deg / vehicle.wall_impact_max_angle));
+	return Math::deg_to_rad(Math::lerp(vehicle.wall_turnback_min_rate, vehicle.wall_turnback_max_rate, ratio));
+}
+
+void KartBody::age_wall_timers(double p_dt) {
+	wall_cooldown -= p_dt;
+	if (wall_cooldown <= dk::WALL_TIMER_EPSILON) {
+		wall_cooldown = 0.0;
+	}
+	wall_slide_time -= p_dt;
+	if (wall_slide_time <= dk::WALL_TIMER_EPSILON) {
+		wall_slide_time = 0.0;
+	}
+}
+
+bool KartBody::apply_turnback(const Vector3 &p_up, double p_dt, Vector3 &r_heading) {
+	// A touching tick without a response (into <= 0, e.g. resting along the wall) turns at the rate of angle 0.
+	if (turn_touch && !turn_from_response) {
+		turn_normal = touch_normal;
+		turnback_rate = turnback_rate_for(0.0);
+	}
+	if (!turn_touch && wall_slide_time <= 0.0) {
+		turnback_rate = 0.0;
+		return false;
+	}
+	if (speed <= 0.0 || turnback_rate <= 0.0) {
+		return false;
+	}
+	const V3d up_d = to_d(p_up);
+	const V3d n_d = to_d(turn_normal);
+	const V3d n_flat = added_d(n_d, scaled_d(up_d, -dot_d(n_d, up_d)));
+	if (length_d(n_flat) < dk::HEADING_EPSILON) {
+		return false;
+	}
+	// The wall tangent on the up plane closest to the heading (a head-on tie keeps up x n).
+	V3d tangent = unit_d(cross_d(up_d, n_flat), dk::HEADING_EPSILON, n_flat);
+	V3d h = to_d(r_heading);
+	if (dot_d(tangent, h) < 0.0) {
+		tangent = scaled_d(tangent, -1.0);
+	}
+	wall_tangent = to_f(tangent);
+	const double remaining = std::atan2(dot_d(cross_d(h, tangent), up_d), dot_d(h, tangent));
+	const double turn = std::min(std::abs(remaining), turnback_rate * p_dt);
+	if (!(turn > 0.0)) {
+		return false;
+	}
+	h = rotate_d(h, up_d, remaining < 0.0 ? -turn : turn);
+	r_heading = to_f(project_unit(h, up_d, to_d(last_heading)));
+	return true;
 }
 
 void KartBody::remove_into_wall(WallLoop &r_loop, const WallContact &p_c) {
@@ -254,10 +372,10 @@ bool KartBody::slide_blocked(WallLoop &r_loop, const WallContact &p_c) {
 
 bool KartBody::resolve_swept(WallLoop &r_loop, const WallContact &p_c) {
 	if (p_c.hit->fraction >= 1.0) {
-		// Touch: the full move, no slide; the velocity loses its into-wall part (the scrape response is story 014).
+		// Touch: the full move, no slide; the velocity loses its into-wall part and the response runs as a scrape.
 		position += r_loop.motion;
 		if (p_c.usable) {
-			note_wall_contact(p_c.n_h, p_c.hit->wall_attr, p_c.hit->collider_velocity);
+			note_wall_contact(p_c.n_h, p_c.hit->wall_attr, p_c.hit->collider_velocity, true);
 		} else {
 			note_unusable_face();
 		}
@@ -272,6 +390,11 @@ void KartBody::reset_wall_state() {
 	wall_contact_normal = Vector3();
 	wall_contact_attr = dogworks::WALL_ATTR_NONE;
 	wall_first_into = 0.0;
+	wall_angle = 0.0;
+	response_done = false;
+	turn_touch = false;
+	turn_from_response = false;
+	touch_normal = Vector3();
 }
 
 void KartBody::classify_hit(const WallHit &p_hit, double p_dt, WallContact &r_c) const {
@@ -369,23 +492,37 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	heading_d = project_unit(heading_d, up_d, to_d(last_heading));
 	const Vector3 heading = to_f(heading_d);
 	last_heading = heading;
-	const Basis pose(up.cross(-heading), up, -heading);
+	Basis pose(up.cross(-heading), up, -heading);
 
 	// Step 3.2 and 3.3: integrate.
 	if (grounded) {
 		const Vector3 gravity_dir = gravity.length_squared() > 0.0 ? gravity.normalized() : Vector3();
 		speed = p_intent.target_speed + vehicle.slope_gravity * (double)gravity_dir.dot(heading) * dt;
-		// The wall-slide grip clamp (wall_slide_time) joins here with story 014; story 013 only moves the kart.
-		const double blend = std::max(0.0, std::min(1.0, p_intent.grip * dt));
+		// GDD 4.2: while the post-impact slide runs, the grip is clamped to wall_slide_grip (wall physics, ADR-0003 section 3).
+		const double grip = wall_slide_time > 0.0 ? std::min(p_intent.grip, vehicle.wall_slide_grip) : p_intent.grip;
+		applied_grip = grip;
+		const double blend = std::max(0.0, std::min(1.0, grip * dt));
 		velocity = velocity + (heading * (real_t)speed - velocity) * (real_t)blend;
 		velocity -= up * velocity.dot(up);
 	} else {
 		velocity += gravity * (real_t)dt;
 		air_time += dt;
+		applied_grip = 0.0;
 	}
+	// Step 8 wall timers, aged here (between the grip clamp that read them and the wall phase that may set them): an impact's
+	// 0.25 s then clamps exactly the 15 following integrations (GDD 4.2) and a 0.5 s cooldown is clear for a hit 30 ticks
+	// later (AC-4), and the values an impact sets are what the end-of-tick snapshot reads (AC-2).
+	age_wall_timers(dt);
 	// Step 3.4: the proposed motion (knock, pending push and carry are zero until stories 022 and 021).
-	// Step 4: the wall slide loop moves the kart by it (story 013; speed loss, scrape and rebound are story 014).
+	// Step 4: the wall slide loop moves the kart by it (story 013) and runs the wall response on the first real contact (014).
 	run_wall_phase(query, velocity * (real_t)dt, dt, p_t);
+	// Turnback (ADR-0003 section 5 step 3, GDD P2): the heading turns toward the wall tangent; the rays use the turned pose.
+	Vector3 turned = heading;
+	if (apply_turnback(up, dt, turned)) {
+		heading_d = to_d(turned);
+		last_heading = turned;
+		pose = Basis(up.cross(-turned), up, -turned);
+	}
 
 	// Step 5: ground rays at the moved point (cast while airborne too: story 015 re-grounds from them).
 	ray_hits = cast_rays(query, pose, p_t);
@@ -577,6 +714,9 @@ Ref<KartBody> KartBody::create(const Dictionary &p_packed) {
 		body->hits[i].instantiate();
 	}
 	body->wall_hit.instantiate();
+	// The wall attribute table, identity (the WallAttr defaults) for every id until set_wall_attrs() fills it.
+	body->wall_scrape_mult.assign((size_t)dogworks::MAX_ID + 1, 1.0);
+	body->wall_bounce_mult.assign((size_t)dogworks::MAX_ID + 1, 1.0);
 	// The default gravity vector is -world_up x air_gravity (ADR-0003 section 2); world up is the +Y axis of the world.
 	body->gravity = Vector3(0, 1, 0) * (real_t)-body->vehicle.air_gravity;
 	body->basis = Basis();
@@ -627,6 +767,18 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	wall_contact_normal = Vector3();
 	wall_contact_attr = dogworks::WALL_ATTR_NONE;
 	wall_first_into = 0.0;
+	// A teleport clears the wall response state (timers, turnback); the attribute table is track data and is kept.
+	wall_cooldown = 0.0;
+	wall_slide_time = 0.0;
+	turnback_rate = 0.0;
+	wall_tangent = Vector3();
+	turn_normal = Vector3();
+	wall_angle = 0.0;
+	applied_grip = 0.0;
+	response_done = false;
+	turn_touch = false;
+	turn_from_response = false;
+	touch_normal = Vector3();
 	surface_id = 0;
 	support_id = 0;
 	events = dk::EV_TELEPORTED;
@@ -636,6 +788,46 @@ void KartBody::set_gravity(const Vector3 &p_gravity) {
 	ERR_FAIL_COND_MSG(!built, "KartBody.set_gravity: the object is not built (use KartBody.create)");
 	ERR_FAIL_COND_MSG(!p_gravity.is_finite(), "KartBody.set_gravity: the gravity is not finite");
 	gravity = p_gravity;
+}
+
+String KartBody::validate_wall_attrs(const PackedFloat64Array &p_table) {
+	if (p_table.size() % dk::WALL_ATTR_ROW_STRIDE != 0) {
+		return String("KartBody wall attrs: ") + String::num_int64(p_table.size()) + String(" floats is not a whole number of rows of ") + String::num_int64(dk::WALL_ATTR_ROW_STRIDE);
+	}
+	std::vector<bool> seen((size_t)dogworks::MAX_ID + 1, false);
+	for (int64_t i = 0; i < p_table.size(); i += dk::WALL_ATTR_ROW_STRIDE) {
+		const String where = String("KartBody wall attrs: row ") + String::num_int64(i / dk::WALL_ATTR_ROW_STRIDE);
+		const double id = p_table[i];
+		if (!std::isfinite(id) || id != std::floor(id) || id < 0.0 || id > (double)dogworks::MAX_ID) {
+			return where + String(" has id ") + String::num(id) + String(", not a whole number in 0..") + String::num_int64(dogworks::MAX_ID);
+		}
+		if (seen[(size_t)id]) {
+			return where + String(" repeats id ") + String::num_int64((int64_t)id);
+		}
+		seen[(size_t)id] = true;
+		const double scrape = p_table[i + 1];
+		const double bounce = p_table[i + 2];
+		if (!std::isfinite(scrape) || scrape < 0.0) {
+			return where + String(" has scrape_drag_mult ") + String::num(scrape) + String(" (must be finite and >= 0)");
+		}
+		if (!std::isfinite(bounce) || bounce < 0.0) {
+			return where + String(" has bounce_mult ") + String::num(bounce) + String(" (must be finite and >= 0)");
+		}
+	}
+	return String();
+}
+
+void KartBody::set_wall_attrs(const PackedFloat64Array &p_table) {
+	ERR_FAIL_COND_MSG(!built, "KartBody.set_wall_attrs: the object is not built (use KartBody.create)");
+	const String problem = validate_wall_attrs(p_table);
+	ERR_FAIL_COND_MSG(!problem.is_empty(), String("KartBody.set_wall_attrs: ") + problem);
+	std::fill(wall_scrape_mult.begin(), wall_scrape_mult.end(), 1.0);
+	std::fill(wall_bounce_mult.begin(), wall_bounce_mult.end(), 1.0);
+	for (int64_t i = 0; i < p_table.size(); i += dk::WALL_ATTR_ROW_STRIDE) {
+		const size_t id = (size_t)p_table[i];
+		wall_scrape_mult[id] = p_table[i + 1];
+		wall_bounce_mult[id] = p_table[i + 2];
+	}
 }
 
 void KartBody::dispose() {
@@ -679,6 +871,12 @@ bool KartBody::has_wall_contact() const { KB_GUARD("wall_contact", false); retur
 Vector3 KartBody::get_wall_contact_normal() const { KB_GUARD("wall_contact_normal", Vector3()); return wall_contact_normal; }
 int64_t KartBody::get_wall_contact_attr() const { KB_GUARD("wall_contact_attr", dogworks::WALL_ATTR_NONE); return wall_contact_attr; }
 double KartBody::get_wall_first_into() const { KB_GUARD("wall_first_into", 0.0); return wall_first_into; }
+double KartBody::get_wall_cooldown() const { KB_GUARD("wall_cooldown", 0.0); return wall_cooldown; }
+double KartBody::get_wall_slide_time() const { KB_GUARD("wall_slide_time", 0.0); return wall_slide_time; }
+double KartBody::get_turnback_rate() const { KB_GUARD("turnback_rate", 0.0); return turnback_rate; }
+Vector3 KartBody::get_wall_tangent() const { KB_GUARD("wall_tangent", Vector3()); return wall_tangent; }
+double KartBody::get_wall_angle() const { KB_GUARD("wall_angle", 0.0); return wall_angle; }
+double KartBody::get_applied_grip() const { KB_GUARD("applied_grip", 0.0); return applied_grip; }
 int64_t KartBody::get_tick() const { KB_GUARD("tick", -1); return tick; }
 
 void KartBody::clear_events() {
@@ -700,6 +898,8 @@ void KartBody::_bind_methods() {
 	ClassDB::bind_static_method(get_class_static(), D_METHOD("smooth_up", "up", "target", "heading", "alpha"), &KartBody::smooth_up);
 	ClassDB::bind_method(D_METHOD("place", "position", "basis"), &KartBody::place);
 	ClassDB::bind_method(D_METHOD("set_gravity", "gravity"), &KartBody::set_gravity);
+	ClassDB::bind_static_method(get_class_static(), D_METHOD("validate_wall_attrs", "table"), &KartBody::validate_wall_attrs);
+	ClassDB::bind_method(D_METHOD("set_wall_attrs", "table"), &KartBody::set_wall_attrs);
 	ClassDB::bind_method(D_METHOD("step", "intent_row", "query", "t"), &KartBody::step);
 	ClassDB::bind_method(D_METHOD("dispose"), &KartBody::dispose);
 	ClassDB::bind_method(D_METHOD("is_built"), &KartBody::is_built);
@@ -731,9 +931,18 @@ void KartBody::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_wall_contact_normal"), &KartBody::get_wall_contact_normal);
 	ClassDB::bind_method(D_METHOD("get_wall_contact_attr"), &KartBody::get_wall_contact_attr);
 	ClassDB::bind_method(D_METHOD("get_wall_first_into"), &KartBody::get_wall_first_into);
+	ClassDB::bind_method(D_METHOD("get_wall_cooldown"), &KartBody::get_wall_cooldown);
+	ClassDB::bind_method(D_METHOD("get_wall_slide_time"), &KartBody::get_wall_slide_time);
+	ClassDB::bind_method(D_METHOD("get_turnback_rate"), &KartBody::get_turnback_rate);
+	ClassDB::bind_method(D_METHOD("get_wall_tangent"), &KartBody::get_wall_tangent);
+	ClassDB::bind_method(D_METHOD("get_wall_angle"), &KartBody::get_wall_angle);
+	ClassDB::bind_method(D_METHOD("get_applied_grip"), &KartBody::get_applied_grip);
 	ClassDB::bind_method(D_METHOD("snapshot_row"), &KartBody::snapshot_row);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TOOK_OFF", dk::EV_TOOK_OFF);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TELEPORTED", dk::EV_TELEPORTED);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_WALL_TOUCH", dk::EV_WALL_TOUCH);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_WALL_IMPACT", dk::EV_WALL_IMPACT);
+	ClassDB::bind_integer_constant(get_class_static(), "", "WALL_ATTR_ROW_STRIDE", dk::WALL_ATTR_ROW_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_DEPENETRATED", dk::EV_DEPENETRATED);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_DEPEN_GUARD", dk::EV_DEPEN_GUARD);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_DEPEN_MOVER", dk::EV_DEPEN_MOVER);
