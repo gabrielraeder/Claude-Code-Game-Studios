@@ -43,7 +43,8 @@ extends SceneTree
 ##     triangle's level; the rest is road.
 ##   - Ramps: a wedge (trick_ramp) on top of the deck, RAMP_LIFT above it at its foot, rising to the
 ##     lip, with a lip face and side faces.
-##   - Off-road zones: their own triangles at the frozen zone heights.
+##   - Off-road zones: their own triangles at the frozen zone heights, minus the road decks at the
+##     zone's level (round 18: the frozen query gives a point on a deck the deck's height, not the zone's).
 ##   - Floor: one quad at TrackData.ground_y under everything (road id: the neutral "no surface").
 ##   - Walls: each path side at the frozen barrier (_barrier: where the frozen lateral clamp
 ##     stops a kart, which also closes turns tighter than the offset), from WALL_BELOW under the edge to
@@ -176,6 +177,12 @@ const AREA_EPS: float = 0.0001
 ## Relative area mismatch of a clip (Clipper rounds coordinates) above which the clip is taken to
 ## have made a hole; geometry, not tuning.
 const CLIP_AREA_REL: float = 0.01
+## Zone ground clipping (round 18, B2): a zone ground piece that would enclose a deck cell (a hole)
+## is halved through the cell's centre and each half clipped again, at most ZONE_HOLE_DEPTH times;
+## geometry, not tuning. The deck outline used for the clip is moved STEP_OVERLAP inward (plus
+## EDGE_SKIRT on a walled edge), so the zone ground and the deck overlap by that sliver instead of
+## meeting on a zero-width line a ray can slip through.
+const ZONE_HOLE_DEPTH: int = 4
 ## Footprint sweep (footprint_report, story 008 round 10): an independent dense lattice over every
 ## deck's frozen footprint, FOOT_ALONG m between cross-sections and at most FOOT_LAT m across,
 ## FOOT_EDGE_IN m inside the frozen deck edges (found by marching FOOT_EDGE_MARCH m out from the
@@ -496,6 +503,21 @@ class Acc:
 	var edge_fans_failed: int = 0
 	var walls_in_opening: int = 0
 	var deck_triangles: int = 0
+	## Deck cell outlines (round 18, B2): per base cell of every deck, its XZ outline (the two rows and
+	## the edge fans' frozen edge points, the outer side moved inward, see ZONE_HOLE_DEPTH), its
+	## centre-line height and its bounds. The zone ground is clipped by the cells at its level.
+	var deck_cells: Array[PackedVector2Array] = []
+	var deck_cell_y: PackedFloat32Array = PackedFloat32Array()
+	var deck_cell_rect: Array[Rect2] = []
+	var zone_tris: int = 0
+	var zone_tris_clipped: int = 0
+	var zone_hole_splits: int = 0
+	var zone_pieces_failed: int = 0
+	var zone_convex_fallback: int = 0
+	var zone_rounding: int = 0
+	## First failures of the zone clip (what and where), for the bake notes.
+	var zone_fail_info: PackedStringArray = PackedStringArray()
+	var zone_area_removed: float = 0.0
 
 
 ## State of one deck's bake (_bake_deck): the road, the roads that can own its points, and the
@@ -702,7 +724,7 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 	var n_ramp: int = acc.surf.size()
 	for zi in zones.size():
 		if not bool(zones[zi]["on_road"]):
-			_bake_zone_ground(zone_regions[zi], acc)
+			_bake_zone_ground(zone_regions[zi], acc, sep)
 	var n_zone: int = acc.surf.size()
 	_bake_floor(paths, ground_y, road_id, acc)
 	for bp in paths:
@@ -751,6 +773,8 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 		result.notes.append("emitted deck edge without its partner (watertightness): %s" % e)
 	if acc.three_owner_cells > 0:
 		result.notes.append("%d deck leaves with three owners were emitted uncut" % acc.three_owner_cells)
+	if acc.zone_pieces_failed > 0:
+		result.notes.append("%d zone ground pieces were not clipped or triangulated (round 18 zone clip): %s" % [acc.zone_pieces_failed, "; ".join(acc.zone_fail_info)])
 	if acc.fallback > 0:
 		result.notes.append("%d deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)" % acc.fallback)
 	for bp in paths:
@@ -769,6 +793,8 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 "wall_chords_clipped": acc.walls_clipped, "walls_clipped_junction": acc.walls_clipped_junction, "walls_dropped_junction": acc.walls_dropped_junction,
 		"fence_pieces_dropped": acc.fences_dropped, "fence_pieces_clipped_at_deck": acc.fences_clipped, "wall_pieces_refined": acc.wall_refined, "flare_wall_pieces": acc.flare_points, "deck_edge_fans": acc.edge_fans, "deck_edge_fan_triangles": acc.edge_fan_triangles, "deck_edge_fans_failed": acc.edge_fans_failed,
 		"wall_pieces_at_opening_offset": acc.walls_in_opening,
+		"zone_ground": {"triangles": acc.zone_tris, "clipped_by_deck": acc.zone_tris_clipped, "hole_splits": acc.zone_hole_splits,
+				"pieces_failed": acc.zone_pieces_failed, "convex_fallback": acc.zone_convex_fallback, "rounding_slivers": acc.zone_rounding, "area_removed_m2": snappedf(acc.zone_area_removed, 0.001), "deck_cells": acc.deck_cells.size()},
 		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "smooth_splits_past_refine_depth": acc.smooth_splits, "centroid_splits": acc.centroid_splits,
 		"ownership_cut_cells": acc.cut_cells, "ownership_cut_points": acc.cut_points, "fold_points": acc.fold_points, "three_owner_cells_uncut": acc.three_owner_cells,
 		"vertices_given_to_owner": acc.owner_vertices, "owner_samples_given_to_other_road": acc.owner_samples,
@@ -1500,8 +1526,13 @@ static func _bake_deck(bp: BakePath, skip: PackedVector2Array, regions: Array[Re
 				_deck_tri(c, seg, yc, t1, PackedInt32Array([prev_o[j], row_o[j], prev_o[j + 1]]), PackedInt64Array([k1, k2, k3]), 0)
 				var t2: Array[Vector3] = [prev[j + 1], row[j], row[j + 1]]
 				_deck_tri(c, seg, yc, t2, PackedInt32Array([prev_o[j + 1], row_o[j], row_o[j + 1]]), PackedInt64Array([k4, k5, k6]), 0)
-			_edge_fan(c, seg, yc, fs[a], f1, prev[0], row[0], -1, edge_cache)
-			_edge_fan(c, seg, yc, fs[a], f1, prev[m_lat], row[m_lat], 1, edge_cache)
+			var fan_l: PackedVector2Array = PackedVector2Array()
+			var fan_lf: PackedFloat32Array = PackedFloat32Array()
+			var fan_r: PackedVector2Array = PackedVector2Array()
+			var fan_rf: PackedFloat32Array = PackedFloat32Array()
+			_edge_fan(c, seg, yc, fs[a], f1, prev[0], row[0], -1, edge_cache, fan_l, fan_lf)
+			_edge_fan(c, seg, yc, fs[a], f1, prev[m_lat], row[m_lat], 1, edge_cache, fan_r, fan_rf)
+			_record_cell(bp, seg, fs[a], f1, yc, prev, row, fan_l, fan_lf, fan_r, fan_rf, acc)
 			prev = row
 			prev_o = row_o
 			prev_vi = row_vi
@@ -1514,9 +1545,10 @@ static func _bake_deck(bp: BakePath, skip: PackedVector2Array, regions: Array[Re
 ## moved STEP_OVERLAP into the cell, then the frozen edge points where _edge_fan_fs split the chord (each at
 ## its frozen support height, _sample_at; a point inside the chord is put on the chord). Nothing when the
 ## frozen edge stays within DECK_EDGE_TOL of the chord or never leaves it. Not part of the watertight
-## edge count: an overlapping skirt, like the step slivers.
+## edge count: an overlapping skirt, like the step slivers. When a fan is made, its edge points and their
+## fractions are appended to [param out_pts] / [param out_fs] (the cell outline, _record_cell).
 static func _edge_fan(c: DeckCtx, seg: int, yc: float, fa: float, fb: float, a3: Vector3, b3: Vector3, side: int,
-		cache: Dictionary) -> void:
+		cache: Dictionary, out_pts: PackedVector2Array, out_fs: PackedFloat32Array) -> void:
 	var bp: BakePath = c.bp
 	var fs: PackedFloat32Array = PackedFloat32Array()
 	_edge_fan_fs(bp, seg, fa, fb, side, 0, fs, cache)
@@ -1540,6 +1572,9 @@ static func _edge_fan(c: DeckCtx, seg: int, yc: float, fa: float, fb: float, a3:
 		verts.append(Vector3(p.x, _sample_at(c, p, seg, yc).y, p.y))
 	if not outside:
 		return
+	for i in fs.size():
+		out_pts.append(poly[i + 1])
+		out_fs.append(fs[i])
 	poly.append(b2 + shift)
 	verts.append(Vector3(b3.x + shift.x, b3.y, b3.z + shift.y))
 	var idx: PackedInt32Array = Geometry2D.triangulate_polygon(poly)
@@ -1571,6 +1606,38 @@ static func _edge_fan_fs(bp: BakePath, seg: int, fa: float, fb: float, side: int
 	_edge_fan_fs(bp, seg, fa, fm, side, depth + 1, out, cache)
 	out.append(fm)
 	_edge_fan_fs(bp, seg, fm, fb, side, depth + 1, out, cache)
+
+
+## Records the XZ outline of the base cell between rows [param prev] (at fa) and [param row] (at fb) of
+## segment [param seg] in acc.deck_cells (round 18, B2): the left row end, the left fan's edge points, the
+## left and right ends of [param row], the right fan's points back, the right end of [param prev]. Every
+## outer point is moved inward by _cell_inset. Neighbouring cells share their row ends, so the cells of a
+## deck tile it without gaps.
+static func _record_cell(bp: BakePath, seg: int, fa: float, fb: float, yc: float, prev: PackedVector3Array,
+		row: PackedVector3Array, fan_l: PackedVector2Array, fan_lf: PackedFloat32Array, fan_r: PackedVector2Array,
+		fan_rf: PackedFloat32Array, acc: Acc) -> void:
+	var m: int = prev.size() - 1
+	var poly: PackedVector2Array = PackedVector2Array()
+	poly.append(_cell_inset(bp, seg, fa, -1, Vector2(prev[0].x, prev[0].z)))
+	for i in fan_l.size():
+		poly.append(_cell_inset(bp, seg, fan_lf[i], -1, fan_l[i]))
+	poly.append(_cell_inset(bp, seg, fb, -1, Vector2(row[0].x, row[0].z)))
+	poly.append(_cell_inset(bp, seg, fb, 1, Vector2(row[m].x, row[m].z)))
+	for i in range(fan_r.size() - 1, -1, -1):
+		poly.append(_cell_inset(bp, seg, fan_rf[i], 1, fan_r[i]))
+	poly.append(_cell_inset(bp, seg, fa, 1, Vector2(prev[m].x, prev[m].z)))
+	acc.deck_cells.append(poly)
+	acc.deck_cell_y.append(yc)
+	acc.deck_cell_rect.append(_rect_of(poly))
+
+
+## Outer deck point [param p] at cross-section (seg, f), side [param side], moved inward by STEP_OVERLAP,
+## plus EDGE_SKIRT on a walled edge (where _barrier ran the deck on under the wall).
+static func _cell_inset(bp: BakePath, seg: int, f: float, side: int, p: Vector2) -> Vector2:
+	var inset: float = STEP_OVERLAP
+	if bp.wall(seg, f, side) <= bp.reach(seg, f) + OPEN_EPS:
+		inset += EDGE_SKIRT
+	return p - bp.normal(seg, f).normalized() * (float(side) * inset)
 
 
 static func _cached_edge(bp: BakePath, seg: int, f: float, side: int, cache: Dictionary) -> Vector2:
@@ -2143,14 +2210,140 @@ static func _facing_quad(acc: Acc, b0: Vector3, b1: Vector3, t0: Vector3, t1: Ve
 		acc.surf.append(sid)
 
 
-static func _bake_zone_ground(r: Region, acc: Acc) -> void:
+## Off-road zone ground: the zone's own triangles at the frozen zone heights, minus the road deck cells
+## at the zone's level (cell centre-line height within [param sep] of the zone height at the cell's
+## centre). Round 18 (B2): the frozen query gives a point on a road's deck that road's height
+## (TrackModel._to_query: support = deck height when on_deck), never the zone's, so the zone ground must
+## not cover a deck; unclipped, a zone triangle over the deck's open edge sat up to 13 cm above it.
+## Each remaining piece is triangulated and lifted onto its zone triangle's plane.
+static func _bake_zone_ground(r: Region, acc: Acc, sep: float) -> void:
+	var cells: PackedInt32Array = PackedInt32Array()
+	for i in acc.deck_cells.size():
+		var cr: Rect2 = acc.deck_cell_rect[i]
+		if not cr.intersects(r.bounds, true):
+			continue
+		if absf(acc.deck_cell_y[i] - _zone_height(r, cr.get_center())) > sep:
+			continue
+		cells.append(i)
 	for k in range(0, r.triangles.size(), 3):
 		var v: Array[Vector3] = []
+		var tri: PackedVector2Array = PackedVector2Array()
 		for e in 3:
 			var p: Vector2 = r.polygon[r.triangles[k + e]]
 			var h: float = r.vertex_heights[r.triangles[k + e]] if not r.vertex_heights.is_empty() else r.flat_height
 			v.append(Vector3(p.x, h, p.y))
-		_emit_up(acc, v[0], v[1], v[2], r.surface_id)
+			tri.append(p)
+		acc.zone_tris += 1
+		var tb: Rect2 = _rect_of(tri)
+		var pieces: Array[PackedVector2Array] = [tri]
+		for ci in cells:
+			if not acc.deck_cell_rect[ci].intersects(tb, true):
+				continue
+			var next: Array[PackedVector2Array] = []
+			for pc in pieces:
+				_zone_subtract(pc, acc.deck_cells[ci], 0, next, acc)
+			pieces = next
+		var area_tri: float = absf(_area(tri))
+		var area_left: float = 0.0
+		for pc in pieces:
+			area_left += absf(_area(pc))
+		if pieces.size() == 1 and absf(area_tri - area_left) <= AREA_EPS:
+			_emit_up(acc, v[0], v[1], v[2], r.surface_id)
+			continue
+		acc.zone_tris_clipped += 1
+		acc.zone_area_removed += area_tri - area_left
+		for pc in pieces:
+			if absf(_area(pc)) < AREA_EPS * AREA_EPS:
+				continue
+			var idx: PackedInt32Array = Geometry2D.triangulate_polygon(pc)
+			if idx.is_empty():
+				# Ear clipping refused the piece (collinear runs from the clip): its convex parts, fanned.
+				var parts: Array[PackedVector2Array] = Geometry2D.decompose_polygon_in_convex(pc)
+				var part_area: float = 0.0
+				for cp in parts:
+					part_area += absf(_area(cp))
+				if parts.is_empty() or absf(part_area - absf(_area(pc))) > maxf(AREA_EPS, CLIP_AREA_REL * absf(_area(pc))):
+					acc.zone_pieces_failed += 1
+					_zone_fail(acc, "piece not triangulated (area %.4f, %d points) near %s" % [absf(_area(pc)), pc.size(), _rect_of(pc).get_center()])
+					continue
+				acc.zone_convex_fallback += 1
+				for cp in parts:
+					for t in range(1, cp.size() - 1):
+						_emit_up(acc, _lift_snap(cp[0], v[0], v[1], v[2]), _lift_snap(cp[t], v[0], v[1], v[2]),
+								_lift_snap(cp[t + 1], v[0], v[1], v[2]), r.surface_id)
+				continue
+			for t in range(0, idx.size(), 3):
+				_emit_up(acc, _lift_snap(pc[idx[t]], v[0], v[1], v[2]), _lift_snap(pc[idx[t + 1]], v[0], v[1], v[2]),
+						_lift_snap(pc[idx[t + 2]], v[0], v[1], v[2]), r.surface_id)
+
+
+## Area centroid of [param poly] (vertex mean when the area is degenerate).
+static func _centroid(poly: PackedVector2Array) -> Vector2:
+	var a: float = _area(poly)
+	var c: Vector2 = Vector2.ZERO
+	if absf(a) < AREA_EPS * AREA_EPS:
+		for p in poly:
+			c += p
+		return c / float(maxi(1, poly.size()))
+	for i in poly.size():
+		var p0: Vector2 = poly[i]
+		var p1: Vector2 = poly[(i + 1) % poly.size()]
+		c += (p0 + p1) * p0.cross(p1)
+	return c / (6.0 * a)
+
+
+static func _zone_fail(acc: Acc, text: String) -> void:
+	if acc.zone_fail_info.size() < EDGES_LISTED:
+		acc.zone_fail_info.append(text)
+
+
+## Appends to [param out] the pieces of [param piece] outside deck cell [param cell]. A cell inside the
+## piece would leave a hole (Geometry2D returns it as an extra polygon; seen as an area mismatch); the piece
+## is then halved through the cell's centre (alternating axes) and each half clipped again, ZONE_HOLE_DEPTH
+## times at most. Past that the mismatch is Clipper rounding on a sliver: results inside the cell are
+## dropped (counted in acc.zone_pieces_failed when larger than AREA_EPS) and the rest kept.
+static func _zone_subtract(piece: PackedVector2Array, cell: PackedVector2Array, depth: int,
+		out: Array[PackedVector2Array], acc: Acc) -> void:
+	var res: Array[PackedVector2Array] = Geometry2D.clip_polygons(piece, cell)
+	if res.size() <= 1:
+		out.append_array(res)
+		return
+	# A hole shows as an area mismatch: |piece| - |piece and cell| against the sum of the |pieces|.
+	var a_in: float = 0.0
+	for ip in Geometry2D.intersect_polygons(piece, cell):
+		a_in += absf(_area(ip))
+	var a_out: float = 0.0
+	for pc in res:
+		a_out += absf(_area(pc))
+	var a_all: float = absf(_area(piece))
+	if absf(a_all - a_in - a_out) <= maxf(AREA_EPS, CLIP_AREA_REL * a_all):
+		out.append_array(res)
+		return
+	if depth >= ZONE_HOLE_DEPTH:
+		# Still mismatched after the halvings: Clipper's coordinate rounding on a sliver, not a hole (a cell
+		# cannot sit inside a piece cut through its centre). A result whose centroid lies in the cell would
+		# be the hole: it is dropped; the rest is kept.
+		acc.zone_rounding += 1
+		for pc in res:
+			if not Geometry2D.is_point_in_polygon(_centroid(pc), cell):
+				out.append(pc)
+			elif absf(_area(pc)) > AREA_EPS:
+				acc.zone_pieces_failed += 1
+				_zone_fail(acc, "hole kept out (area %.4f) near %s" % [absf(_area(pc)), _rect_of(pc).get_center()])
+		return
+	acc.zone_hole_splits += 1
+	var ctr: Vector2 = _rect_of(cell).get_center()
+	var pr: Rect2 = _rect_of(piece).grow(1.0)
+	var halves: Array[PackedVector2Array] = []
+	if depth % 2 == 0:
+		halves.append(PackedVector2Array([pr.position, Vector2(ctr.x, pr.position.y), Vector2(ctr.x, pr.end.y), Vector2(pr.position.x, pr.end.y)]))
+		halves.append(PackedVector2Array([Vector2(ctr.x, pr.position.y), Vector2(pr.end.x, pr.position.y), pr.end, Vector2(ctr.x, pr.end.y)]))
+	else:
+		halves.append(PackedVector2Array([pr.position, Vector2(pr.end.x, pr.position.y), Vector2(pr.end.x, ctr.y), Vector2(pr.position.x, ctr.y)]))
+		halves.append(PackedVector2Array([Vector2(pr.position.x, ctr.y), Vector2(pr.end.x, ctr.y), pr.end, Vector2(pr.position.x, pr.end.y)]))
+	for half in halves:
+		for hp in Geometry2D.intersect_polygons(piece, half):
+			_zone_subtract(hp, cell, depth + 1, out, acc)
 
 
 static func _bake_floor(paths: Array[BakePath], ground_y: float, road_id: int, acc: Acc) -> void:

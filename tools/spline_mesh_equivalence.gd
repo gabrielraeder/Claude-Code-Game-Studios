@@ -21,12 +21,15 @@ extends SceneTree
 ## Gated rows: the held height / surface / wall rows and the three frozen-stop wall rows. A gated
 ## failure passes only when ALLOW_PATH lists it (sample id, jump, step-line offset, reason) and it is
 ## a step-position residue that still reproduces; a listed entry that no longer reproduces FAILS.
-## Band rows and the diagnostic rows are reported, not gated. Writes the report to REPORT_PATH.
+## The deck-edge band (open edge) is gated too since round 18 (B2: the zone ground is clipped by the decks).
+## The other band rows and the diagnostic rows are reported, not gated. Writes the report to REPORT_PATH.
 ##
 ## Run (after the extractor):
-##   godot --headless --path . -s res://tools/spline_mesh_equivalence.gd [-- --plant=no-walls|snap-wall|flare-edge] [--dump=FILE]
+##   godot --headless --path . -s res://tools/spline_mesh_equivalence.gd [-- --plant=no-walls|snap-wall|flare-edge|zone-lift] [--dump=FILE]
 ## --plant=snap-wall adds a real wall across the ray of a hint-switch snap sample (the snap rule's planted
 ## negative: that sample must fail).
+## --plant=zone-lift adds back one frozen zone ground triangle over the deck's open edge, lifted to sit
+## PLANT_LIFT m above the deck at a band point (the B2 bug, planted): band samples under it must fail.
 ## --dump=FILE writes every unlisted gated failure to FILE (one line each) for triage.
 ## Exit 0 when every gated failure is allow-listed and every allow-list entry reproduces, 1
 ## otherwise, 2 when an input (track, JSON, registries, allow-list) is missing or malformed.
@@ -93,6 +96,13 @@ const PLANT_INTO_ROAD: float = 1.0
 ## Samples back from the first zone sample to the planted one (the sample right before the zone, main 25.00,
 ## is a listed frozen step and fails anyway).
 const PLANT_EDGE_BACK: int = 2
+## Planted negative of the zone clip (--plant=zone-lift, round 18): the frozen ground triangle of zone
+## PLANT_LIFT_ZONE that holds the deck point at main along PLANT_LIFT_ALONG, side +1, PLANT_LIFT_IN m inside
+## the reach (in the open-edge band), is added back lifted to sit PLANT_LIFT m above the deck there.
+const PLANT_LIFT_ZONE: String = "tourney_turf"
+const PLANT_LIFT_ALONG: float = 101.6
+const PLANT_LIFT_IN: float = 0.1
+const PLANT_LIFT: float = 0.1
 const RECHECK_STEP: float = 0.01
 const FENCE_SIDE: float = 0.01
 ## Piece length (m) of the frozen-stop rows' piecewise sweep (_piecewise_sweep).
@@ -139,6 +149,7 @@ const ROW_W: String = "wall: held"
 const ROW_OPEN: String = "wall: wall opening (truth: frozen stop)"
 const ROW_JUNCTION: String = "wall: junction (truth: frozen stop)"
 const ROW_NO_BARRIER: String = "wall: no own barrier (truth: frozen stop)"
+const ROW_BAND: String = "height: deck-edge band (open edge)"
 const ROW_FLARE: String = "wall: opening flare zone (mesh differs on purpose)"
 const ROW_KART: String = "wall: kart-radius sweep (diagnostic)"
 const ROW_WALL_AT: String = "wall: mesh vs wall_at at the sample (diagnostic)"
@@ -238,6 +249,8 @@ var _snaps: Dictionary = {}
 var _flare_samples: Array = []
 ## Sample id of the planted check.
 var _plant_id: String = ""
+## XZ outline of the planted zone-lift triangle.
+var _plant_tri: PackedVector2Array = PackedVector2Array()
 
 
 func _initialize() -> void:
@@ -281,18 +294,32 @@ func _run() -> int:
 		for f in _baked.data.wall_faces:
 			planted.append(PackedVector3Array([far, far + Vector3.RIGHT, far + Vector3.BACK]))
 		_baked.data.wall_faces = planted
+	elif plant == "zone-lift":
+		pass
 	elif plant == "snap-wall" or plant == "flare-edge":
 		# Planted negatives: a real wall across the ray of a snap sample (snap-wall), or a wall 1 m into the
 		# road on the ray of the sample just outside an opening flare zone (flare-edge).
 		pass
 	elif not plant.is_empty():
-		print("unknown --plant=%s (no-walls or snap-wall)" % plant)
+		print("unknown --plant=%s (no-walls, snap-wall, flare-edge or zone-lift)" % plant)
 		return 2
 	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(_baked.data, _surfaces, walls, Bake.PROBE_MAX_DROP)
 	if not checked.problem.is_empty():
 		print("FAIL checked_query: %s" % checked.problem)
 		return 1
 	_query = checked.query
+	if plant == "zone-lift":
+		_query.dispose()
+		var lifted: String = _plant_zone_lift(doc)
+		if not lifted.begins_with("ok"):
+			print("FAIL plant zone-lift: %s" % lifted)
+			return 2
+		print("PLANTED zone-lift: %s" % lifted)
+		checked = CollisionBootCheck.checked_query(_baked.data, _surfaces, walls, Bake.PROBE_MAX_DROP)
+		if not checked.problem.is_empty():
+			print("FAIL checked_query (planted): %s" % checked.problem)
+			return 1
+		_query = checked.query
 	if plant == "snap-wall" or plant == "flare-edge":
 		_query.dispose()
 		var p_along: float = PLANT_SNAP_ALONG
@@ -327,7 +354,7 @@ func _run() -> int:
 	var rows: Dictionary = {}
 	for spec in [
 		[ROW_H, true, HEIGHT_TOL], ["height: ramp-edge band", false, HEIGHT_TOL],
-		["height: deck-edge band (open edge)", false, HEIGHT_TOL], ["height: drawbridge deck (mover)", false, HEIGHT_TOL],
+		[ROW_BAND, true, HEIGHT_TOL], ["height: drawbridge deck (mover)", false, HEIGHT_TOL],
 		[ROW_S, true, 0.0], ["surface: boundary band", false, 0.0], ["surface: drawbridge deck (mover)", false, 0.0],
 		[ROW_W, true, WALL_TOL], [ROW_OPEN, true, WALL_TOL], [ROW_JUNCTION, true, WALL_TOL], [ROW_NO_BARRIER, true, WALL_TOL],
 		[ROW_FLARE, false, WALL_TOL], [ROW_KART, false, WALL_TOL], [ROW_WALL_AT, false, WALL_TOL],
@@ -340,10 +367,10 @@ func _run() -> int:
 	var by_source: Dictionary = {}
 	var n_deck: int = 0
 	var n_zone: int = 0
-	if plant.is_empty():
+	if plant.is_empty() or plant == "zone-lift":
 		n_deck = _deck_samples(rows, by_source)
 		n_zone = _zone_samples(rows, by_source)
-	var n_wall: int = _wall_samples(rows)
+	var n_wall: int = 0 if plant == "zone-lift" else _wall_samples(rows)
 	var gate: Dictionary = _gate(rows, allow)
 	if not dump.is_empty():
 		# Every unlisted gated failure, one per line (row | text), for offline triage.
@@ -355,10 +382,19 @@ func _run() -> int:
 	var text: String = _report(rows, by_source, n_deck, n_zone, n_wall, gate, allow)
 	_query.dispose()
 	if not plant.is_empty():
-		print("PLANTED %s: wall rows only, no report written" % plant)
-		for name in [ROW_W, ROW_OPEN, ROW_JUNCTION, ROW_NO_BARRIER]:
+		print("PLANTED %s: %s, no report written" % [plant, "height / surface rows only" if plant == "zone-lift" else "wall rows only"])
+		for name in ([ROW_H, ROW_BAND, ROW_S] if plant == "zone-lift" else [ROW_W, ROW_OPEN, ROW_JUNCTION, ROW_NO_BARRIER]):
 			var r: Row = rows[name]
 			print("  %s: %d samples, %d out of tolerance, %d misses" % [name, r.count(), r.fails, r.misses])
+		if plant == "zone-lift":
+			# The verdict: band-row failures under the planted triangle (the wall rows are not sampled, so the
+			# wall allow-list entry shows as stale and the exit is 1 in any case).
+			var under: int = 0
+			for u in gate["unlisted"]:
+				if (u[0] as Row).name == ROW_BAND and Geometry2D.is_point_in_polygon(_sample_xz(str(u[2])), _plant_tri):
+					under += 1
+					print("  under the planted triangle: %s" % u[2])
+			print("PLANTED zone-lift: %d unlisted band-row failures under the planted triangle -> the plant fails: %s" % [under, under > 0])
 		if plant == "snap-wall" or plant == "flare-edge":
 			var failed: bool = false
 			for u in gate["unlisted"]:
@@ -399,6 +435,57 @@ static func _load_allow() -> Dictionary:
 			return {"_error": "entry %s has an empty reason" % e["id"]}
 		out[str(e["id"])] = e
 	return out
+
+
+## --plant=zone-lift: adds the frozen ground triangle of zone PLANT_LIFT_ZONE holding the band point (main,
+## PLANT_LIFT_ALONG, side +1, PLANT_LIFT_IN inside the reach) back to the baked ground, lifted so it sits
+## PLANT_LIFT above the frozen deck there. Returns "ok ..." with what was planted, or the problem.
+func _plant_zone_lift(doc: Dictionary) -> String:
+	var road: TrackModel.Path = _model.main
+	var seg: int = road.segment_at(PLANT_LIFT_ALONG)
+	var t: float = (PLANT_LIFT_ALONG - road.cumulative[seg]) / (road.cumulative[seg + 1] - road.cumulative[seg])
+	var a: Vector2 = road.points[seg]
+	var b: Vector2 = road.points[(seg + 1) % road.points.size()]
+	var tan2: Vector2 = (b - a).normalized()
+	var reach: float = road.half_at(seg, t) + road.curb
+	var p: Vector2 = a.lerp(b, t) + Vector2(-tan2.y, tan2.x) * (reach - PLANT_LIFT_IN)
+	var q: TrackModel.Query = _model.query(p, -1)
+	if not q.on_deck:
+		return "band point (%.2f, %.2f) is not on the deck" % [p.x, p.y]
+	for z in doc["zones"]:
+		if str(z["id"]) != PLANT_LIFT_ZONE:
+			continue
+		var sid: int = _surfaces.type_of(StringName(str(z["kind"]))).id
+		var r: Bake.Region = Bake._zone_region(z, sid)
+		for k in range(0, r.triangles.size(), 3):
+			var tri: PackedVector2Array = PackedVector2Array([r.polygon[r.triangles[k]], r.polygon[r.triangles[k + 1]], r.polygon[r.triangles[k + 2]]])
+			if not Geometry2D.point_is_inside_triangle(p, tri[0], tri[1], tri[2]):
+				continue
+			var lift: float = q.support + PLANT_LIFT - Bake._zone_height(r, p)
+			var v: Array[Vector3] = []
+			for e in 3:
+				var h: float = r.vertex_heights[r.triangles[k + e]] if not r.vertex_heights.is_empty() else r.flat_height
+				v.append(Vector3(tri[e].x, h + lift, tri[e].y))
+			var faces: PackedVector3Array = _baked.data.ground_faces
+			Bake._facing_tri(faces, v[0], v[1], v[2], Vector3.UP)
+			_baked.data.ground_faces = faces
+			var surf: PackedInt32Array = _baked.data.surface_of_face
+			surf.append(sid)
+			_baked.data.surface_of_face = surf
+			_plant_tri = tri
+			return "ok: zone %s triangle %s lifted %+.3f m (%.2f m over the deck at (%.2f, %.2f), main along %.2f, lateral %.2f)" % [
+					PLANT_LIFT_ZONE, str(tri), lift, PLANT_LIFT, p.x, p.y, PLANT_LIFT_ALONG, q.lateral]
+	return "no %s triangle holds (%.2f, %.2f)" % [PLANT_LIFT_ZONE, p.x, p.y]
+
+
+## XZ of a height sample from its report text ("... at (x, z), path ...").
+static func _sample_xz(text: String) -> Vector2:
+	var i: int = text.find(" at (")
+	if i < 0:
+		return Vector2.INF
+	var j: int = text.find(")", i)
+	var parts: PackedStringArray = text.substr(i + 5, j - i - 5).split(",")
+	return Vector2(float(parts[0]), float(parts[1]))
 
 
 ## First tick time at which every gate is idle and fully down (progress 0).
@@ -505,7 +592,7 @@ func _sample(p: Vector2, y_ref: float, source: String, id: String, rows: Diction
 	elif ramp_d < HEIGHT_BAND:
 		hrow = "height: ramp-edge band"
 	elif open_edge:
-		hrow = "height: deck-edge band (open edge)"
+		hrow = ROW_BAND
 	var shown: String = "%s (signed %+.4f)" % [where, err] if is_finite(err) else where
 	(rows[hrow] as Row).add(err, shown, "height|%s" % id, ["height", p, y_ref, _ghit.point if hit else Vector3.INF])
 	if hrow == ROW_H:
@@ -1092,7 +1179,8 @@ func _report(rows: Dictionary, by_source: Dictionary, n_deck: int, n_zone: int, 
 	lines.append("- Surface id: must match on every held sample, i.e. every sample farther than %.2f m from a zone, pad or ramp outline. The bake clips deck triangles exactly to zone and pad outlines, so only the cross-section interpolation (lerped mitred normals vs the frozen perpendicular projection) and the ramp wedge cells can move an outline; %.2f m is a quarter of a kart width." % [SURFACE_BAND, SURFACE_BAND])
 	lines.append("- Wall offset: |mesh - truth| <= %.3f m on every sample of the four gated wall rows. The mesh wall vertices sit on the frozen offset; the chord between mitred vertices <= %.2f m apart deviates by w(1 - cos) of the half turn per sample." % [WALL_TOL, Bake.WALL_STEP])
 	lines.append("- Wall probe: a %.3f m sphere for the gated rows. It measures the wall offset along the sweep ray, not kart contact: a sphere touches a wall that runs nearly along the ray (a steep taper, or the side of a frozen notch) with its side, up to r / sin(angle) early (0.1 m: about 0.32 m at 17 degrees on the drawbridge; 0.01 m: 0.254 m at main 763.25, where a notch wall runs 8 mm from the ray), which is the probe, not the mesh. Kart contact is the non-gated kart-radius row (r = %.2f m, `%s`)." % [WALL_PROBE_RADIUS, _kart_radius, KART_STATS_PATH.trim_prefix("res://")])
-	lines.append("- Not held (band rows, reported only): samples within %.2f m of a frozen height step (ramp edges; a deck edge over an open drop), and the drawbridge deck (a rigid mover box in the mesh by design, a road-following deck in the frozen game)." % HEIGHT_BAND)
+	lines.append("- Not held (band rows, reported only): samples within %.2f m of a ramp edge (a frozen height step), and the drawbridge deck (a rigid mover box in the mesh by design, a road-following deck in the frozen game)." % HEIGHT_BAND)
+	lines.append("- **%s** (gated at the height tolerance since round 18): samples within %.2f m of a deck edge over an open drop. Round 18 (B2) fixed its cause: the off-road zone ground was baked unclipped, so where a zone polygon overlaps a deck at its open edge (main 97-104, tourney_turf) the zone's large planar triangles sat up to 0.13 m above the deck, while the frozen query gives a point on the deck the deck's height. The bake now clips the zone ground by the deck cells at its level (planted check `--plant=zone-lift`: one such triangle put back 0.10 m over the deck must fail)." % [ROW_BAND, HEIGHT_BAND])
 	lines.append("")
 	lines.append("### Wall rows: the frozen truth of each row and why")
 	lines.append("")
