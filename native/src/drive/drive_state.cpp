@@ -32,8 +32,8 @@ String dictionary_key_problem(const Dictionary &p_packed, const char *p_key) {
 }
 } // namespace
 
-// The speed law (tools/core_greps.sh scans this region: no allocation, no print, and no numeric literal other than 0
-// and 1, Driving and Drift AC-21). Every tuning value comes from the vehicle or the surface table.
+// The control law: speed, steering and drift (tools/core_greps.sh scans this region: no allocation, no print, and no
+// numeric literal other than 0 and 1, Driving and Drift AC-21). Every tuning value comes from the vehicle or the surface table.
 // PER_TICK_BEGIN
 namespace {
 /// `p_v` limited to [p_lo, p_hi]; NaN reads as 0 (no input), so a bad value never reaches the speed law.
@@ -60,7 +60,47 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 	}
 	// A non-finite or negative dt counts as no time passing (GDD E-1: dt = 0 changes nothing).
 	const double dt = (std::isfinite(p_dt) && p_dt > 0.0) ? p_dt : 0.0;
-	// The surface in force: looked up by the snapshot's id. An id the table does not hold reads as road (GDD E-16).
+	const dd::SurfaceRow &surface = surface_in_force(p_surface_id);
+	const double steer = clamp_d(p_row[rl::DRIVER_STEER], -1.0, 1.0);
+	const double throttle = clamp_d(p_row[rl::DRIVER_THROTTLE], 0.0, 1.0);
+	const double brake = clamp_d(p_row[rl::DRIVER_BRAKE], 0.0, 1.0);
+	// The drift button is a level (held while its row value is above 0; a NaN reads as released).
+	const bool drift_button = p_row[rl::DRIVER_DRIFT] > 0.0f;
+
+	// Frozen tick order (GDD 3.1.5): drift start, then the release end, both before the speed law, so a boost a release pays
+	// this step already sets this step's cap. The surface, speed and control ends are stories 017 and 018.
+	drive_events = 0;
+	try_start_drift(steer, drift_button, surface);
+	if (drifting && !drift_button) {
+		end_drift(true);
+	}
+	write_intent(steer, throttle, brake, step_speed(throttle, brake, surface, dt), surface);
+	// Charge every step while drifting, grounded or not, after the start: the start step charges too (frozen order).
+	if (drifting) {
+		charge_drift(steer, dt);
+	}
+	// One timer, counted down once per tick (GDD 3.1.6).
+	const double left = boost_time - dt;
+	boost_time = left > 0.0 ? left : 0.0;
+}
+
+void DriveState::write_intent(double p_steer, double p_throttle, double p_brake, double p_speed, const dd::SurfaceRow &p_surface) {
+	// Yaw (GDD 3.1.3): grounded and drifting, the drift yaw; grounded otherwise, the steering yaw at this step's speed (the
+	// frozen tick computes it after the speed update). In the air 0 until story 017 adds the air yaw. Grip is the drift grip
+	// while drifting, else the vehicle grip, times the surface's; 0 in the air.
+	double yaw_rate = 0.0;
+	if (snapshot.grounded) {
+		yaw_rate = drifting ? drift_yaw(p_steer) : steer_yaw(p_steer, p_speed, p_surface);
+	}
+	intent.yaw_rate = yaw_rate;
+	intent.target_speed = p_speed;
+	intent.grip = snapshot.grounded ? (drifting ? vehicle.drift_grip : vehicle.grip) * p_surface.grip_mult : 0.0;
+	intent.hop = false;
+	intent.steer = p_steer;
+	intent.throttle = p_throttle - p_brake;
+}
+
+const dd::SurfaceRow &DriveState::surface_in_force(int64_t p_surface_id) {
 	int16_t row_index = dd::NO_SURFACE_ROW;
 	if (p_surface_id >= 0 && p_surface_id <= dd::MAX_SURFACE_ID) {
 		row_index = surfaces.index_of_id[(size_t)p_surface_id];
@@ -69,97 +109,90 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 		unknown_surface_count++;
 		row_index = surfaces.index_of_id[(size_t)dd::ROAD_SURFACE_ID];
 	}
-	const dd::SurfaceRow &surface = surfaces.rows[(size_t)row_index];
+	return surfaces.rows[(size_t)row_index];
+}
 
-	const double steer = clamp_d(p_row[rl::DRIVER_STEER], -1.0, 1.0);
-	const double throttle = clamp_d(p_row[rl::DRIVER_THROTTLE], 0.0, 1.0);
-	const double brake = clamp_d(p_row[rl::DRIVER_BRAKE], 0.0, 1.0);
-	// The drift button is a level (held while its row value is above 0; a NaN reads as released).
-	const bool drift_button = p_row[rl::DRIVER_DRIFT] > 0.0f;
-
-	// Drift start and release (GDD 3.1.5, story 016), in the frozen tick order: both run before the speed law, so a boost a
-	// release pays this step already sets this step's cap. The start reads the snapshot speed (before the speed law). The
-	// steer test is made at float32 precision: the steer arrives as a float32 row value, and a float32 0.3 is a hair above
-	// the double 0.3, so a double compare would start a drift at steer 0.30 (GDD E-2: both tests are strict). The surface,
-	// speed and control ends are stories 017 and 018; control is always held until story 018 adds the spin.
-	drive_events = 0;
-	if (!drifting && snapshot.grounded && drift_button && surface.drift_allowed &&
-			std::fabs((float)steer) > (float)vehicle.drift_start_steer && snapshot.speed > vehicle.drift_min_speed) {
-		drifting = true;
-		drift_dir = steer > 0.0 ? 1 : -1;
-		drift_time = 0.0;
-		drift_tier = 0;
-		drive_events |= dd::DRIVE_EV_DRIFT_STARTED;
-		ev_started_dir = drift_dir;
+void DriveState::try_start_drift(double p_steer, bool p_button, const dd::SurfaceRow &p_surface) {
+	// GDD 3.1.5: not drifting, grounded, button held (a level, E-3), |steer| > drift_start_steer and speed >
+	// drift_min_speed (both strict, E-2), and a surface that allows drifting. The start reads the snapshot speed (before the
+	// speed law), so a reversing kart never starts one (E-27). The steer test is made at float32 precision: the steer
+	// arrives as a float32 row value, and a float32 0.3 is a hair above the double 0.3, so a double compare would start a
+	// drift at steer 0.30. Control is always held until story 018 adds the spin.
+	if (drifting || !snapshot.grounded || !p_button || !p_surface.drift_allowed) {
+		return;
 	}
-	if (drifting && !drift_button) {
-		end_drift(true);
+	if (!(std::fabs((float)p_steer) > (float)vehicle.drift_start_steer) || !(snapshot.speed > vehicle.drift_min_speed)) {
+		return;
 	}
+	drifting = true;
+	drift_dir = p_steer > 0.0 ? 1 : -1;
+	drift_time = 0.0;
+	drift_tier = 0;
+	drive_events |= dd::DRIVE_EV_DRIFT_STARTED;
+	ev_started_dir = drift_dir;
+}
 
+double DriveState::step_speed(double p_throttle, double p_brake, const dd::SurfaceRow &p_surface, double p_dt) const {
+	double speed = snapshot.speed;
+	// In the air none of the speed law runs: planar speed is kept (GDD 3.1.2). Slope gravity is the body's (AC-5).
+	if (!snapshot.grounded) {
+		return speed;
+	}
 	// Cap (GDD 4.1): a boost replaces the base term; the surface cap is lifted while boosting on a boost_ignores surface.
 	const bool boosting = boost_time > 0.0;
 	const double base_cap = boosting ? vehicle.max_speed * vehicle.boost_speed_mult : vehicle.max_speed;
-	const double surface_cap = vehicle.max_speed * surface.max_speed_frac;
-	const bool surface_capped = surface.max_speed_frac < 1.0 && !(boosting && surface.boost_ignores);
+	const double surface_cap = vehicle.max_speed * p_surface.max_speed_frac;
+	const bool surface_capped = p_surface.max_speed_frac < 1.0 && !(boosting && p_surface.boost_ignores);
 	const double cap = surface_capped && surface_cap < base_cap ? surface_cap : base_cap;
 	const bool cap_is_surface = surface_capped && cap >= surface_cap;
-
-	double speed = snapshot.speed;
-	// In the air none of the speed law runs: planar speed is kept (GDD 3.1.2). Slope gravity is the body's (AC-5).
-	if (snapshot.grounded) {
-		// Push only raises speed toward the cap and never past it; a boost pushes regardless of throttle.
-		const double push = boosting ? vehicle.accel * vehicle.boost_accel_mult : vehicle.accel * throttle;
-		if (push > 0.0 && speed < cap) {
-			const double pushed = speed + push * dt;
-			speed = pushed < cap ? pushed : cap;
-		}
-		if (brake > 0.0) {
-			speed -= (speed > 0.0 ? vehicle.brake * brake : vehicle.accel * vehicle.reverse_accel_frac * brake) * dt;
-		}
-		if (throttle <= 0.0 && brake <= 0.0 && !boosting) {
-			speed = move_toward_d(speed, 0.0, vehicle.coast_drag * dt);
-		}
-		if (speed > cap) {
-			speed = move_toward_d(speed, cap, (cap_is_surface ? surface.surface_decel : vehicle.overspeed_decel) * dt);
-		}
-		if (surface.drag > 0.0 && !(boosting && surface.boost_ignores)) {
-			speed *= std::exp(-surface.drag * dt);
-		}
-		speed = speed > -vehicle.reverse_max ? speed : -vehicle.reverse_max;
+	// Push only raises speed toward the cap and never past it; a boost pushes regardless of throttle.
+	const double push = boosting ? vehicle.accel * vehicle.boost_accel_mult : vehicle.accel * p_throttle;
+	if (push > 0.0 && speed < cap) {
+		const double pushed = speed + push * p_dt;
+		speed = pushed < cap ? pushed : cap;
 	}
-
-	// The intent. Grounded and drifting: the drift yaw (GDD 4.4), always into the locked direction while drift_yaw_range is
-	// below drift_yaw_base (GDD section 7 safe range; shipped data, not a load check yet), and no steer_mult. Not drifting, or in the air: 0 (grounded steering is not written
-	// yet; the air yaw is story 017). Grip is the drift grip while drifting, else the vehicle grip, times the surface's.
-	double yaw_rate = 0.0;
-	if (snapshot.grounded && drifting) {
-		const double dir = (double)drift_dir;
-		yaw_rate = dir * (vehicle.drift_yaw_base + vehicle.drift_yaw_range * clamp_d(steer * dir, -1.0, 1.0));
+	if (p_brake > 0.0) {
+		speed -= (speed > 0.0 ? vehicle.brake * p_brake : vehicle.accel * vehicle.reverse_accel_frac * p_brake) * p_dt;
 	}
-	intent.yaw_rate = yaw_rate;
-	intent.target_speed = speed;
-	intent.grip = snapshot.grounded ? (drifting ? vehicle.drift_grip : vehicle.grip) * surface.grip_mult : 0.0;
-	intent.hop = false;
-	intent.steer = steer;
-	intent.throttle = throttle - brake;
+	if (p_throttle <= 0.0 && p_brake <= 0.0 && !boosting) {
+		speed = move_toward_d(speed, 0.0, vehicle.coast_drag * p_dt);
+	}
+	if (speed > cap) {
+		speed = move_toward_d(speed, cap, (cap_is_surface ? p_surface.surface_decel : vehicle.overspeed_decel) * p_dt);
+	}
+	if (p_surface.drag > 0.0 && !(boosting && p_surface.boost_ignores)) {
+		speed *= std::exp(-p_surface.drag * p_dt);
+	}
+	return speed > -vehicle.reverse_max ? speed : -vehicle.reverse_max;
+}
 
-	// Charge (GDD 4.4), every step while drifting, grounded or not, after the start: the start step charges too (frozen order).
-	// The tier is the count of drift_tier_times entries reached (ascending, checked at load).
-	if (drifting) {
-		const double into = steer * (double)drift_dir;
-		drift_time += dt * (1.0 + vehicle.drift_charge_steer_bonus * (into > 0.0 ? into : 0.0));
-		int64_t tier = 0;
-		for (size_t i = 0; i < vehicle.drift_tier_times.size(); i++) {
-			if (drift_time >= vehicle.drift_tier_times[i]) {
-				tier = (int64_t)i + 1;
-			}
+double DriveState::drift_yaw(double p_steer) const {
+	// GDD 4.4: always into the locked direction, because the load check keeps drift_yaw_range below drift_yaw_base (E-4).
+	const double dir = (double)drift_dir;
+	return dir * (vehicle.drift_yaw_base + vehicle.drift_yaw_range * clamp_d(p_steer * dir, -1.0, 1.0));
+}
+
+double DriveState::steer_yaw(double p_steer, double p_speed, const dd::SurfaceRow &p_surface) const {
+	// GDD 4.3: steering ramps in to full by full_steer_speed and loses up to high_speed_steer_damp of it at max_speed; it is
+	// inverted while reversing (E-27: the damp term reads 0 there). A NaN ratio (a zero speed over a zero data value) reads 0.
+	const double low_speed = clamp_d(std::fabs(p_speed) / vehicle.full_steer_speed, 0.0, 1.0);
+	const double damp = 1.0 - vehicle.high_speed_steer_damp * clamp_d(p_speed / vehicle.max_speed, 0.0, 1.0);
+	const double sign = p_speed >= 0.0 ? 1.0 : -1.0;
+	return p_steer * vehicle.turn_rate * low_speed * damp * sign * p_surface.steer_mult;
+}
+
+void DriveState::charge_drift(double p_steer, double p_dt) {
+	// GDD 4.4: charge_rate = 1 + drift_charge_steer_bonus x max(steer x dir, 0); the tier is the count of drift_tier_times
+	// entries reached (ascending, checked at load).
+	const double into = p_steer * (double)drift_dir;
+	drift_time += p_dt * (1.0 + vehicle.drift_charge_steer_bonus * (into > 0.0 ? into : 0.0));
+	int64_t tier = 0;
+	for (size_t i = 0; i < vehicle.drift_tier_times.size(); i++) {
+		if (drift_time >= vehicle.drift_tier_times[i]) {
+			tier = (int64_t)i + 1;
 		}
-		drift_tier = tier;
 	}
-
-	// One timer, counted down once per tick (GDD 3.1.6).
-	const double left = boost_time - dt;
-	boost_time = left > 0.0 ? left : 0.0;
+	drift_tier = tier;
 }
 
 void DriveState::end_drift(bool p_pay) {

@@ -3,8 +3,8 @@
 /// Driving and Drift GDD sections 3.1.2, 3.1.6, 3.1.7 and 4). Per tick it reads the driver row, the body snapshot and the
 /// floor surface in force, runs the speed law (cap, push, brake, coast, overspeed, surface drag, reverse limit) and
 /// writes a native KartIntent. Story 016 adds the drift start, charge, tiers, release and the drift yaw and grip (GDD
-/// 3.1.3 to 3.1.5, 4.4); the drift end conditions, air yaw and air drift are story 017, hits and start 018, trick and pads 019,
-/// the slick tail 020. Grounded steering outside a drift is not written yet (yaw is 0 when not drifting). The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
+/// 3.1.3 to 3.1.5, 4.3, 4.4) and the grounded steering yaw outside a drift (GDD 4.3, owner 2026-12-03); the drift end
+/// conditions, air yaw and air drift are story 017, hits and start 018, trick and pads 019, the slick tail and rubble 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
 /// Slope gravity is not here: the body owns it (Driving and Drift AC-5).
 
 #include "drive/surface_params.h"
@@ -134,14 +134,31 @@ protected:
 	/// Binds the factory, the methods and the constants.
 	static void _bind_methods();
 
+private:
+	// Per-tick helpers of drive_native (story 016 review: no function over about 40 lines). None prints or allocates.
+	/// The surface row in force for `p_surface_id`; an id the table does not hold reads as road and is counted (GDD E-16).
+	const dogworks::drive::SurfaceRow &surface_in_force(int64_t p_surface_id);
+	/// The drift start gate (GDD 3.1.5); starts the drift and sets DRIVE_EV_DRIFT_STARTED when every test passes.
+	void try_start_drift(double p_steer, bool p_button, const dogworks::drive::SurfaceRow &p_surface);
+	/// The grounded speed law (GDD 3.1.2 steps 2 to 8, 4.1, 4.2) from the snapshot speed; returns the new speed. In the air
+	/// it returns the snapshot speed unchanged.
+	double step_speed(double p_throttle, double p_brake, const dogworks::drive::SurfaceRow &p_surface, double p_dt) const;
+	/// The drift yaw rate (GDD 4.4) for the locked direction. No steer_mult.
+	double drift_yaw(double p_steer) const;
+	/// The grounded steering yaw rate outside a drift (GDD 4.3) at speed `p_speed`, times the surface's steer_mult.
+	double steer_yaw(double p_steer, double p_speed, const dogworks::drive::SurfaceRow &p_surface) const;
+	/// Writes this step's KartIntent: yaw (drift or steering when grounded, 0 in the air), target speed `p_speed`, grip, no
+	/// hop, and the steer and throttle minus brake pass-through.
+	void write_intent(double p_steer, double p_throttle, double p_brake, double p_speed, const dogworks::drive::SurfaceRow &p_surface);
+	/// Adds this step's drift charge (GDD 4.4) and recounts the tier.
+	void charge_drift(double p_steer, double p_dt);
 	/// Ends the running drift (frozen `_end_drift`, GDD 3.1.5 "Pay"): when `p_pay` and the tier is 1 or more, boost_time =
 	/// max(boost_time, drift_boost_times[tier]); clears the drift; sets DRIVE_EV_DRIFT_ENDED with the tier and seconds paid.
-	/// Per tick: never prints, never allocates. Story 016 calls it with `p_pay` true (release); story 017 adds the no-pay ends.
+	/// Story 016 calls it with `p_pay` true (release); story 017 adds the no-pay ends.
 	void end_drift(bool p_pay);
 	/// Clears the drift fields and the drive event bits and payloads (reset, dispose).
 	void clear_drift();
 
-private:
 	/// True after a successful `create()`, false after `dispose()`.
 	bool built = false;
 	/// The vehicle values (build-time containers; per-tick code only reads them).

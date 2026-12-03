@@ -15,9 +15,11 @@ extends GdUnitTestSuite
 ##   Drift yaw (AC-9, E-4)
 ##       test_cart_drift_yaw_at_out_neutral_in_is_0_40_1_25_2_10, test_bike_drift_yaw_at_out_neutral_in_is_0_65_1_60_2_55
 ##       (each in both directions), test_drift_yaw_never_takes_the_opposite_sign_over_the_whole_steer_range
-## Plus: start rule extras (button not held, airborne E-11, a no-drift surface, reverse E-27), the release boost lifting
-## the cap on the same step, the drift grip (GDD 3.1.4), the Bike neutral tier times (GDD 4.4), event bits cleared on the next
-## step, reset, and the unbuilt refusal of each new bound method.
+## Plus: start rule extras (button not held, airborne E-11, a no-drift surface, reverse E-27 at -13 m/s, the level-triggered
+## start E-3), the release boost lifting the cap on the same step, the max-merge with a larger running boost, the drift grip
+## on road and on slick (GDD 3.1.4), the half-in charge and yaw (GDD 4.4), the Bike neutral tier times, a drift in the air
+## (charges, no ground yaw or grip, a release pays), a NaN drift button refused, event bits cleared on the next step, reset,
+## and the unbuilt refusal of each new bound method. Story 016 review (2026-12-03) added the review and QA gap tests.
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const Fixtures = preload("res://tests/unit/drive/drive_fixtures.gd")
@@ -58,8 +60,20 @@ const CART_MAX: float = 26.0
 ## Cart grips, 1/s (GDD 3.2 data): drift_grip and grip on road (grip_mult 1).
 const CART_DRIFT_GRIP: float = 2.2
 const CART_GRIP: float = 9.0
-## A reversing speed, m/s (E-27: a drift cannot start while reversing).
-const REVERSE_SPEED: float = -6.0
+## A reversing speed, m/s, whose magnitude is above drift_min_speed (E-27: a drift cannot start while reversing).
+const REVERSE_SPEED: float = -13.0
+## Half steer into the drift, and the GDD 4.4 values at it for the Cart: charge rate 1 + 0.6 x 0.5 and yaw 1.25 + 0.85 x 0.5.
+const HALF_IN: float = 0.5
+const CART_HALF_IN_RATE: float = 1.3
+const CART_HALF_IN_YAW: float = 1.675
+## The Cart charge rate fully in: 1 + drift_charge_steer_bonus 0.6 (GDD 4.4 table).
+const CART_FULL_IN_RATE: float = 1.6
+## Steps the button is held at steer 0 before the steer passes the gate (E-3).
+const HOLD_STEPS: int = 5
+## A running boost longer than every tier's pay (AC-13 shape: the longer one wins).
+const LONG_RUNNING_BOOST: float = 2.0
+## Cart drift grip on slick: drift_grip 2.2 x slick grip_mult 0.35.
+const CART_SLICK_DRIFT_GRIP: float = 0.77
 ## The text the engine reports for a refused call on an unbuilt object, per return type.
 const UNBUILT_FLOAT: String = "Condition \"!built\" is true. Returning: 0.0"
 const UNBUILT_BOOL: String = "Condition \"!built\" is true. Returning: false"
@@ -136,6 +150,15 @@ func _drifting(path: String, dir: int) -> DriveState:
 	assert_bool(state.is_drifting()).is_true()
 	assert_int(state.get_drift_dir()).is_equal(dir)
 	return state
+
+
+## Holds the running drift fully in (grounded, at [param speed]) until it reaches [param tier]; at most MAX_TICKS steps.
+func _hold_to_tier(state: DriveState, tier: int, speed: float = DRIFT_SPEED) -> void:
+	for _i in MAX_TICKS:
+		if state.get_drift_tier() >= tier:
+			break
+		_step(state, speed, float(state.get_drift_dir()), true)
+	assert_int(state.get_drift_tier()).is_equal(tier)
 
 
 func _assert_drift_yaws(path: String, yaws: Array[float]) -> void:
@@ -271,9 +294,7 @@ func test_release_at_tier_1_2_3_pays_0_7_1_1_1_6_and_drift_ended() -> void:
 	for tier in range(1, TIER_BOOSTS.size() + 1):
 		# Arrange: a Cart drift held fully in until it reaches the tier.
 		var state: DriveState = _drifting(KartDataLoader.CART_PATH, 1)
-		while state.get_drift_tier() < tier:
-			_step(state, DRIFT_SPEED, 1.0, true)
-		assert_int(state.get_drift_tier()).is_equal(tier)
+		_hold_to_tier(state, tier)
 		# Act: release.
 		_step(state, DRIFT_SPEED, 1.0, false)
 		# Assert: drift_ended(t, s) with the GDD seconds; boost_time is s after this step's own countdown (pay first, then the
@@ -316,8 +337,7 @@ func test_release_boost_lifts_the_cap_on_the_release_step() -> void:
 	# Arrange: a Cart drift at top speed held to tier 1.
 	var state: DriveState = _make(KartDataLoader.CART_PATH)
 	_step(state, CART_MAX, 1.0, true)
-	while state.get_drift_tier() < 1:
-		_step(state, CART_MAX, 1.0, true)
+	_hold_to_tier(state, 1, CART_MAX)
 	# Act: release with no throttle.
 	_step(state, CART_MAX, 1.0, false)
 	# Assert: the paid boost already pushes this step (the drift block runs before the speed law, frozen order).
@@ -393,3 +413,100 @@ func test_unbuilt_state_refuses_every_drift_accessor() -> void:
 	# Act / Assert
 	for getter in getters:
 		await assert_error(getter[0]).is_push_error(getter[1])
+
+
+# --- story 016 review and QA gaps -----------------------------------------------------------------------------------
+
+func test_held_button_starts_a_drift_on_the_step_the_steer_passes_the_gate() -> void:
+	# Arrange: the button held at steer 0 for several steps (E-3: the start is level-triggered, not a press edge).
+	var state: DriveState = _make(KartDataLoader.CART_PATH)
+	for _i in HOLD_STEPS:
+		_step(state, DRIFT_SPEED, 0.0, true)
+		assert_bool(state.is_drifting()).is_false()
+	# Act
+	_step(state, DRIFT_SPEED, 1.0, true)
+	# Assert
+	assert_bool(state.is_drifting()).is_true()
+	assert_int(state.get_drive_events()).is_equal(DriveState.DRIVE_EV_DRIFT_STARTED)
+
+
+func test_half_in_charges_at_1_3_and_yaws_at_1_675_for_the_cart() -> void:
+	# Arrange
+	var state: DriveState = _drifting(KartDataLoader.CART_PATH, 1)
+	var before_step: float = state.get_drift_time()
+	# Act
+	_step(state, DRIFT_SPEED, HALF_IN, true)
+	# Assert
+	assert_float(state.get_drift_time() - before_step).is_equal_approx(DT * CART_HALF_IN_RATE, VALUE_SLACK * DT)
+	assert_float(state.get_yaw_rate()).is_equal_approx(CART_HALF_IN_YAW, VALUE_SLACK)
+
+
+func test_drift_ended_clears_on_the_next_step() -> void:
+	# Arrange
+	var state: DriveState = _drifting(KartDataLoader.CART_PATH, 1)
+	_step(state, DRIFT_SPEED, 1.0, false)
+	assert_int(state.get_drive_events()).is_equal(DriveState.DRIVE_EV_DRIFT_ENDED)
+	# Act
+	_step(state, DRIFT_SPEED, 0.0, false)
+	# Assert: no event; the payload is kept.
+	assert_int(state.get_drive_events()).is_equal(0)
+	assert_int(state.get_drift_ended_tier()).is_equal(0)
+
+
+func test_a_drift_keeps_charging_in_the_air_with_no_ground_yaw_or_grip() -> void:
+	# Arrange
+	var state: DriveState = _drifting(KartDataLoader.CART_PATH, 1)
+	var before_step: float = state.get_drift_time()
+	# Act: an airborne step, still holding fully in.
+	_step(state, DRIFT_SPEED, 1.0, true, false)
+	# Assert: charge at the fully-in rate (1 + 0.6); intent yaw 0 (the air yaw is story 017) and grip 0 in the air.
+	assert_bool(state.is_drifting()).is_true()
+	assert_float(state.get_drift_time() - before_step).is_equal_approx(DT * CART_FULL_IN_RATE, VALUE_SLACK * DT)
+	assert_float(state.get_yaw_rate()).is_equal(0.0)
+	assert_float(state.get_grip()).is_equal(0.0)
+
+
+func test_a_release_in_the_air_pays_its_tier() -> void:
+	# Arrange
+	var state: DriveState = _drifting(KartDataLoader.CART_PATH, 1)
+	_hold_to_tier(state, 1)
+	# Act: released while airborne.
+	_step(state, DRIFT_SPEED, 1.0, false, false)
+	# Assert
+	assert_bool(state.is_drifting()).is_false()
+	assert_int(state.get_drift_ended_tier()).is_equal(1)
+	assert_float(state.get_boost_time()).is_equal_approx(TIER_BOOSTS[0], TICK_TOLERANCE)
+
+
+func test_a_release_keeps_a_larger_running_boost() -> void:
+	# Arrange: a tier-1 drift and a running boost longer than tier 3 pays.
+	var state: DriveState = _drifting(KartDataLoader.CART_PATH, 1)
+	_hold_to_tier(state, 1)
+	state.grant_boost(LONG_RUNNING_BOOST)
+	# Act
+	_step(state, DRIFT_SPEED, 1.0, false)
+	# Assert: the event reports what the tier pays; the timer keeps the larger value (max-merge, GDD 3.1.6).
+	assert_float(state.get_drift_ended_boost()).is_equal_approx(TIER_BOOSTS[0], VALUE_SLACK)
+	assert_float(state.get_boost_time()).is_equal_approx(LONG_RUNNING_BOOST - DT, EXACT_SLACK)
+
+
+func test_a_nan_drift_button_is_refused_and_the_drift_runs_on() -> void:
+	# Arrange: the bound drive() refuses a non-finite row (the native entry reads a NaN button as released; RaceSim refuses
+	# non-finite rows before it, so a NaN never reaches the drive stage from GDScript).
+	var state: DriveState = _drifting(KartDataLoader.CART_PATH, 1)
+	var row: PackedFloat32Array = _row(1.0, true)
+	row[RaceLayout.DRIVER_DRIFT] = NAN
+	# Act / Assert
+	await assert_error(func() -> void: state.drive(row, Fixtures.ROAD_ID, DT)).is_push_error("Condition \"!std::isfinite(row[i])\" is true.")
+	assert_bool(state.is_drifting()).is_true()
+
+
+func test_drift_grip_takes_the_surface_grip_mult() -> void:
+	# Arrange: a drift started on slick (drift_allowed, grip_mult 0.35).
+	var state: DriveState = _make(KartDataLoader.CART_PATH)
+	var slick: int = Fixtures.surface_id(&"slick")
+	# Act
+	_step(state, DRIFT_SPEED, 1.0, true, true, slick)
+	# Assert
+	assert_bool(state.is_drifting()).is_true()
+	assert_float(state.get_grip()).is_equal_approx(CART_SLICK_DRIFT_GRIP, VALUE_SLACK)

@@ -90,7 +90,7 @@ struct KartConfigParams {
 
 /// Checks a packed vehicle (VehicleStats.pack_native()): unknown keys, every key and Variant type, finite values and
 /// the load rules (Driving and Drift AC-23 and E-23: exactly DRIFT_TIER_COUNT ascending tier times, boost times = tiers + 1
-/// with index 0 exactly 0 and non-decreasing; Kart Physics section 7 structural ranges, the wall angle orderings included:
+/// with index 0 exactly 0 and non-decreasing; drift_yaw_range < drift_yaw_base, Driving and Drift E-4; Kart Physics section 7 structural ranges, the wall angle orderings included:
 /// 0 < wall_impact_max_angle <= WALL_ANGLE_MAX_DEG, wall_impact_min_angle < wall_impact_max_angle, and
 /// 0 <= wall_scrape_min_angle <= wall_impact_threshold_angle < wall_scrape_max_angle <= WALL_ANGLE_MAX_DEG). Returns "" when valid,
 /// otherwise a message naming the key. When `r_out` is not null it is filled from a valid packed vehicle (untouched

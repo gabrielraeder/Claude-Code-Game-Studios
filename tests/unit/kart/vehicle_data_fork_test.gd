@@ -342,6 +342,13 @@ func _bad_vehicles() -> Array[Array]:
 	s = _cart()
 	s.wall_scrape_min_angle = s.wall_impact_threshold_angle + 1.0
 	cases.append(["scrape min angle above the threshold", s, "wall_scrape_min_angle"])
+	# Story 016 (Driving and Drift E-4): drift_yaw_range must stay below drift_yaw_base, so a drift never turns the other way.
+	s = _cart()
+	s.drift_yaw_range = s.drift_yaw_base
+	cases.append(["drift yaw range equal to the base (a straight drift)", s, "drift_yaw_range"])
+	s = _cart()
+	s.drift_yaw_range = s.drift_yaw_base + 0.5
+	cases.append(["drift yaw range above the base (a reversed drift)", s, "drift_yaw_range"])
 	return cases
 
 

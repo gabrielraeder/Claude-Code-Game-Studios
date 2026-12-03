@@ -455,7 +455,8 @@ func test_intent_passes_steer_and_throttle_minus_brake_through() -> void:
 	_tick(state, CART_MAX, Fixtures.row(-0.5, 0.75, 0.25), Fixtures.ROAD_ID)
 	assert_float(state.get_steer()).is_equal(-0.5)
 	assert_float(state.get_throttle()).is_equal(0.5)
-	assert_float(state.get_yaw_rate()).is_equal(0.0)
+	# Story 016 (2026-12-03) added the grounded steering yaw: a right steer now turns right (drive_steer_test.gd pins the values).
+	assert_bool(state.get_yaw_rate() < 0.0).is_true()
 
 
 # --- data: the packed surfaces (validated natively) --------------------------------------------------------------------

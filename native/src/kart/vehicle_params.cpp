@@ -166,6 +166,11 @@ String parse_vehicle(const Dictionary &p_packed, VehicleParams *r_out) {
 			return where + String(" key 'drift_boost_times'[") + inum((int64_t)i) + "] is below [" + inum((int64_t)i - 1) + "] (non-decreasing)";
 		}
 	}
+	// Driving and Drift E-4 and section 7 (story 016, owner 2026-12-03): drift_yaw_range below drift_yaw_base keeps every
+	// drift turning into its locked direction (AC-9 "never the opposite sign").
+	if (!(out.drift_yaw_range < out.drift_yaw_base)) {
+		return where + String(" key 'drift_yaw_range' is ") + num(out.drift_yaw_range) + ", not below 'drift_yaw_base' " + num(out.drift_yaw_base) + " (a drift must turn into its direction)";
+	}
 	// Kart Physics GDD section 7 structural ranges.
 	if (!(out.radius > 0.0)) {
 		return where + String(" key 'radius' is ") + num(out.radius) + " (> 0)";

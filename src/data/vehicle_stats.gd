@@ -299,6 +299,7 @@ func pack_native() -> Dictionary:
 ## - drift_tier_times has exactly DRIFT_TIER_COUNT entries (checked after the line above, so a wrong-length
 ##   boost list is named first);
 ## - drift_boost_times[0] is exactly 0.0, every entry is >= 0 and the list is non-decreasing (Driving and Drift E-23);
+## - drift_yaw_range < drift_yaw_base, so every drift turns into its locked direction (Driving and Drift E-4, story 016);
 ## - radius, sweep_center_height, up_smoothing, air_up_smoothing and ride_max_gap are > 0; probe_lift and
 ##   ride_snap_margin are >= 0; ride_max_gap < air_takeoff_gap (Kart Physics GDD section 7; the pairing rule
 ##   wall_skin < radius is in KartDataLoader.pair_problem);
@@ -337,6 +338,8 @@ func layout_error() -> String:
 			return "drift_boost_times[%d] is %s (>= 0)" % [i, drift_boost_times[i]]
 		if drift_boost_times[i] < drift_boost_times[i - 1]:
 			return "drift_boost_times[%d] is %s, below [%d] %s (non-decreasing)" % [i, drift_boost_times[i], i - 1, drift_boost_times[i - 1]]
+	if not (drift_yaw_range < drift_yaw_base):
+		return "drift_yaw_range is %s, not below drift_yaw_base %s (a drift must turn into its direction)" % [drift_yaw_range, drift_yaw_base]
 	if not (radius > 0.0):
 		return "radius is %s (> 0)" % radius
 	if not (sweep_center_height > 0.0):

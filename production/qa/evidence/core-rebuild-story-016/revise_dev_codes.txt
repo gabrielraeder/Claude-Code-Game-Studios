@@ -1,0 +1,13 @@
+import 0
+parse tests/unit/drive/drive_drift_test.gd 0
+parse tests/unit/drive/drive_steer_test.gd 0
+parse tests/unit/kart/vehicle_data_fork_test.gd 0
+parse src/data/vehicle_stats.gd 0
+parse tests/unit/race/race_sim_drive_wiring_test.gd 0
+unit 100
+  res://tests/unit/drive/drive_speed_test.gd > test_intent_passes_steer_and_throttle_minus_brake_through FAILED 7ms
+Statistics: 44 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 953ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine FAILED 17ms
+  golden hash changed: 1714af9cda79222b64eff3edd6a6bb7181f44af823f45ae4c13bfe3e785899fc	at 'test_scripted_run_matches_the_golden_hash_of_this_machine' in res://tests/unit/race/race_sim_drive_wiring_test.gd:287
+Statistics: 34 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 773ms
+Overall Summary: 434 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
