@@ -5,7 +5,7 @@ Spline = the frozen `TrackModel` run live. Mesh = `tools/legacy_test_bake.gd` fr
 `CollisionBootCheck.checked_query` and the public `cast_ground` / `sweep_walls` API at t = 1.2000 s (every gate down).
 
 Samples: 90001 deck + 9999 zone = 100000 height / surface samples; 11328 wall samples (every 0.25 m, both sides, every path).
-Bake: {"centroid_splits":153,"clipped_triangles":1988,"collision_triangles":87299,"deck_edge_fan_triangles":1170,"deck_edge_fans":299,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93412,"unexpected":0},"deck_leaf_triangles":57371,"deck_open_edges":{"frozen_step":5238,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15948,"fence_pieces_clipped_at_deck":2,"fence_pieces_dropped":6,"flare_wall_pieces":40,"fold_points":2255,"ground_by_part":{"decks":59351,"floor":2,"ramps":402,"zones":342},"ground_triangles":60097,"movers":5,"owner_samples_given_to_other_road":39012,"ownership_cut_cells":2385,"ownership_cut_points":2429,"seam_probes":7155,"smooth_splits_past_refine_depth":1149,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":994,"wall_attr_ids":[0,1],"wall_chords_clipped":34,"wall_pieces_at_opening_offset":958,"wall_pieces_refined":2013,"wall_shapes":2,"wall_triangles":[26516,686],"wall_triangles_total":27202,"walls_clipped_junction":47,"walls_dropped_junction":2694}
+Bake: {"centroid_splits":154,"clipped_triangles":1988,"collision_triangles":87491,"deck_edge_fan_triangles":1170,"deck_edge_fans":299,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93649,"unexpected":0},"deck_leaf_triangles":57490,"deck_open_edges":{"frozen_step":5238,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15966,"fence_pieces_clipped_at_deck":2,"fence_pieces_dropped":6,"flare_wall_pieces":40,"fold_points":2309,"ground_by_part":{"decks":59438,"floor":2,"ramps":402,"zones":447},"ground_triangles":60289,"movers":5,"owner_samples_given_to_other_road":39347,"owner_splits_past_refine_depth":19,"ownership_cut_cells":2430,"ownership_cut_points":2483,"seam_probes":7290,"smooth_splits_past_refine_depth":1149,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":994,"wall_attr_ids":[0,1],"wall_chords_clipped":34,"wall_pieces_at_opening_offset":958,"wall_pieces_refined":2013,"wall_shapes":2,"wall_triangles":[26516,686],"wall_triangles_total":27202,"walls_clipped_junction":47,"walls_dropped_junction":2694,"zone_ground":{"area_removed_m2":37.466,"clipped_by_deck":110,"convex_fallback":0,"deck_cells":1580,"hole_splits":21,"pieces_failed":0,"rounding_slivers":5,"triangles":348}}
 Bake note: 7 deck triangles classified by centroid (a clip made a hole or a piece did not triangulate)
 
 ## Tolerances (set by this story)
@@ -14,7 +14,8 @@ Bake note: 7 deck triangles classified by centroid (a clip made a hole or a piec
 - Surface id: must match on every held sample, i.e. every sample farther than 0.25 m from a zone, pad or ramp outline. The bake clips deck triangles exactly to zone and pad outlines, so only the cross-section interpolation (lerped mitred normals vs the frozen perpendicular projection) and the ramp wedge cells can move an outline; 0.25 m is a quarter of a kart width.
 - Wall offset: |mesh - truth| <= 0.050 m on every sample of the four gated wall rows. The mesh wall vertices sit on the frozen offset; the chord between mitred vertices <= 0.25 m apart deviates by w(1 - cos) of the half turn per sample.
 - Wall probe: a 0.001 m sphere for the gated rows. It measures the wall offset along the sweep ray, not kart contact: a sphere touches a wall that runs nearly along the ray (a steep taper, or the side of a frozen notch) with its side, up to r / sin(angle) early (0.1 m: about 0.32 m at 17 degrees on the drawbridge; 0.01 m: 0.254 m at main 763.25, where a notch wall runs 8 mm from the ray), which is the probe, not the mesh. Kart contact is the non-gated kart-radius row (r = 1.00 m, `assets/data/core/vehicles/armored_cart.tres`).
-- Not held (band rows, reported only): samples within 0.25 m of a frozen height step (ramp edges; a deck edge over an open drop), and the drawbridge deck (a rigid mover box in the mesh by design, a road-following deck in the frozen game).
+- Not held (band rows, reported only): samples within 0.25 m of a ramp edge (a frozen height step), and the drawbridge deck (a rigid mover box in the mesh by design, a road-following deck in the frozen game).
+- **height: deck-edge band (open edge)** (gated at the height tolerance since round 18): samples within 0.25 m of a deck edge over an open drop. Round 18 (B2) fixed its cause: the off-road zone ground was baked unclipped, so where a zone polygon overlaps a deck at its open edge (main 97-104, tourney_turf) the zone's large planar triangles sat up to 0.13 m above the deck, while the frozen query gives a point on the deck the deck's height. The bake now clips the zone ground by the deck cells at its level (planted check `--plant=zone-lift`: one such triangle put back 0.10 m over the deck must fail).
 
 ### Wall rows: the frozen truth of each row and why
 
@@ -34,9 +35,9 @@ Bake note: 7 deck triangles classified by centroid (a clip made a hole or a piec
 
 | Row | Gated | Samples | Out of tolerance | Misses | Max | p99 | p99.9 | Mean |
 |---|---|---|---|---|---|---|---|---|
-| height: held | yes | 98648 | 1 | 0 | 0.1256 | 0.0043 | 0.0064 | 0.00043 |
+| height: held | yes | 98648 | 1 | 0 | 0.1256 | 0.0042 | 0.0059 | 0.00043 |
 | height: ramp-edge band | no | 71 | 0 | 0 | 0.0056 | 0.0056 | 0.0056 | 0.00249 |
-| height: deck-edge band (open edge) | no | 906 | 15 | 0 | 0.1330 | 0.0645 | 0.1330 | 0.00527 |
+| height: deck-edge band (open edge) | yes | 906 | 0 | 0 | 0.0322 | 0.0003 | 0.0322 | 0.00008 |
 | height: drawbridge deck (mover) | no | 375 | 0 | 0 | 0.0287 | 0.0285 | 0.0287 | 0.01370 |
 | surface: held | yes | 97561 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
 | surface: boundary band | no | 2064 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.00000 |
@@ -136,12 +137,12 @@ Surface rows: error 1 = id mismatch, so Max 1 means at least one mismatch and Me
 | Source | Samples | Out of tolerance | Misses | Max | p99 | Mean |
 |---|---|---|---|---|---|---|
 | deck drawbridge | 2159 | 0 | 0 | 0.0143 | 0.0097 | 0.00024 |
-| deck main | 81738 | 1 | 0 | 0.1256 | 0.0045 | 0.00051 |
+| deck main | 81738 | 1 | 0 | 0.1256 | 0.0044 | 0.00051 |
 | deck secret_passage | 1229 | 0 | 0 | 0.0018 | 0.0000 | 0.00001 |
 | deck village_lane | 4071 | 0 | 0 | 0.0039 | 0.0015 | 0.00008 |
-| zone kennel_yard | 3137 | 0 | 0 | 0.0184 | 0.0000 | 0.00005 |
-| zone moat_shallows | 3163 | 0 | 0 | 0.0000 | 0.0000 | 0.00000 |
-| zone tourney_turf | 3151 | 0 | 0 | 0.0323 | 0.0001 | 0.00004 |
+| zone kennel_yard | 3137 | 0 | 0 | 0.0001 | 0.0000 | 0.00000 |
+| zone moat_shallows | 3163 | 0 | 0 | 0.0007 | 0.0000 | 0.00000 |
+| zone tourney_turf | 3151 | 0 | 0 | 0.0009 | 0.0000 | 0.00000 |
 
 ### Worst samples per row
 
@@ -151,13 +152,13 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
   - 0.1256: [deck main#58161] deck main at (-53.30, 10.59), path -1 along 1074.83 lateral 9.10, spline 1.380 (signed +0.1256) -> frozen jump within 0.01 m: 0.1253, step-line offset 0.0022 m, change across 0.0002 m there 0.1245, leaf 1.960 m -> step-position residue
   - 0.0432: [deck main#31555] deck main at (-98.69, 159.55), path -1 along 761.33 lateral 6.39, spline 6.619 (signed +0.0432)
   - 0.0327: [deck main#19489] deck main at (119.05, 195.18), path -1 along 355.99 lateral -4.97, spline 1.408 (signed +0.0327)
-  - 0.0323: [zone tourney_turf#7675] zone tourney_turf at (39.29, 10.15), path -1 along 33.08 lateral 8.73, spline 0.117 (signed +0.0323)
   - 0.0302: [deck main#31611] deck main at (-57.42, 7.87), path -1 along 1073.79 lateral 4.21, spline 1.473 (signed +0.0302)
-  - 0.0242: [deck main#51682] deck main at (58.69, 52.40), path -1 along 100.26 lateral 8.75, spline 0.621 (signed +0.0242)
   - 0.0219: [deck main#59167] deck main at (133.92, 178.02), path -1 along 397.27 lateral -3.37, spline 4.030 (signed +0.0219)
   - 0.0209: [deck main#68754] deck main at (125.06, 171.80), path -1 along 411.02 lateral -2.61, spline 5.548 (signed +0.0209)
-  - 0.0203: [deck main#29016] deck main at (40.63, 10.61), path -1 along 34.77 lateral 8.75, spline 0.124 (signed +0.0203)
-  - 0.0201: [zone tourney_turf#7940] zone tourney_turf at (40.44, 10.52), path -1 along 34.56 lateral 8.72, spline 0.123 (signed +0.0201)
+  - 0.0176: [deck main#62899] deck main at (-64.33, 247.20), path -1 along 630.27 lateral 5.38, spline 5.132 (signed +0.0176)
+  - 0.0166: [deck main#74550] deck main at (-121.31, 183.07), path -1 along 721.54 lateral -9.70, spline 9.011 (signed +0.0166)
+  - 0.0163: [deck main#3700] deck main at (-61.64, 246.77), path -1 along 626.51 lateral 5.73, spline 4.952 (signed +0.0163)
+  - 0.0156: [deck main#25898] deck main at (127.96, 196.65), path -1 along 368.55 lateral -3.59, spline 1.762 (signed +0.0156)
 - **height: ramp-edge band**
   - 0.0056: [deck main#55057] deck main at (-20.72, 133.29), path -1 along 915.84 lateral -5.15, spline 8.473 (signed +0.0056)
   - 0.0055: [deck main#4213] deck main at (-20.04, 133.20), path -1 along 915.76 lateral -4.47, spline 8.462 (signed +0.0055)
@@ -170,16 +171,16 @@ Out-of-tolerance entries of the height and gated wall rows carry the case analys
   - 0.0054: [deck main#23587] deck main at (-18.60, 132.98), path -1 along 915.66 lateral -3.01, spline 8.445 (signed +0.0054)
   - 0.0053: [deck main#30045] deck main at (-18.11, 132.90), path -1 along 915.62 lateral -2.52, spline 8.440 (signed +0.0053)
 - **height: deck-edge band (open edge)**
-  - 0.1330: [zone tourney_turf#4588] zone tourney_turf at (58.01, 53.29), path -1 along 101.64 lateral 8.99, spline 0.622 (signed +0.1330) -> frozen jump within 0.01 m: 0.1332, step-line offset 0.0068 m, change across 0.0002 m there 0.1336, leaf 42.285 m -> step-position residue
-  - 0.1274: [deck drawbridge#850] deck drawbridge at (24.39, 113.50), path -1 along 171.76 lateral -7.45, spline 0.000 (signed +0.1274) -> frozen jump within 0.01 m: 0.0000, step-line offset none, change across 0.0002 m there 0.0000, leaf 0.862 m -> bake error (frozen smooth here)
-  - 0.1118: [deck main#67776] deck main at (58.09, 53.28), path -1 along 101.59 lateral 8.92, spline 0.628 (signed +0.1118) -> frozen jump within 0.01 m: 0.0008, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 9.230 m -> bake error (frozen smooth here)
-  - 0.0913: [zone tourney_turf#4123] zone tourney_turf at (57.52, 54.45), path -1 along 103.17 lateral 8.91, spline 0.693 (signed +0.0913) -> frozen jump within 0.01 m: 0.0008, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 42.285 m -> bake error (frozen smooth here)
-  - 0.0848: [deck main#43943] deck main at (57.86, 53.91), path -1 along 102.26 lateral 8.85, spline 0.660 (signed +0.0848) -> frozen jump within 0.01 m: 0.0008, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 9.230 m -> bake error (frozen smooth here)
-  - 0.0770: [zone tourney_turf#3156] zone tourney_turf at (58.42, 52.75), path -1 along 100.70 lateral 8.85, spline 0.616 (signed +0.0770) -> frozen jump within 0.01 m: 0.0009, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 9.230 m -> bake error (frozen smooth here)
-  - 0.0748: [deck main#49785] deck main at (59.37, 49.95), path -1 along 96.91 lateral 8.98, spline 0.597 (signed +0.0748) -> frozen jump within 0.01 m: 0.0010, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 42.285 m -> bake error (frozen smooth here)
-  - 0.0705: [deck main#25952] deck main at (59.32, 50.34), path -1 along 97.29 lateral 8.91, spline 0.604 (signed +0.0705) -> frozen jump within 0.01 m: 0.0010, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 9.230 m -> bake error (frozen smooth here)
-  - 0.0689: [deck main#36204] deck main at (57.09, 55.13), path -1 along 104.25 lateral 8.96, spline 0.737 (signed +0.0689) -> frozen jump within 0.01 m: 0.0008, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 42.285 m -> bake error (frozen smooth here)
-  - 0.0645: [zone tourney_turf#5983] zone tourney_turf at (59.48, 49.81), path -1 along 96.74 lateral 8.93, spline 0.602 (signed +0.0645) -> frozen jump within 0.01 m: 0.0010, step-line offset 0.0050 m, change across 0.0002 m there 0.0000, leaf 42.285 m -> bake error (frozen smooth here)
+  - 0.0322: [zone tourney_turf#7124] zone tourney_turf at (40.98, 11.01), path -1 along 35.52 lateral 9.00, spline 0.115 (signed +0.0322)
+  - 0.0213: [zone tourney_turf#7358] zone tourney_turf at (58.31, 27.38), path -1 along 67.02 lateral 9.00, spline 0.559 (signed +0.0213)
+  - 0.0049: [deck main#45196] deck main at (-46.84, -10.08), path -1 along 1089.15 lateral -10.04, spline 0.683 (signed -0.0049)
+  - 0.0049: [zone kennel_yard#2949] zone kennel_yard at (-26.70, -10.50), path -1 along 1109.57 lateral -10.50, spline 0.000 (signed +0.0049)
+  - 0.0008: [deck main#20110] deck main at (57.74, 54.29), path -1 along 102.92 lateral 8.79, spline 0.694 (signed -0.0008)
+  - 0.0008: [deck main#61934] deck main at (56.29, 57.11), path -1 along 106.95 lateral 8.62, spline 0.859 (signed +0.0008)
+  - 0.0005: [zone tourney_turf#2470] zone tourney_turf at (35.56, 9.26), path -1 along 28.14 lateral 8.75, spline 0.179 (signed +0.0005)
+  - 0.0004: [deck main#66430] deck main at (34.45, 9.15), path -1 along 26.76 lateral 8.83, spline 0.187 (signed +0.0004)
+  - 0.0004: [deck main#42597] deck main at (35.12, 9.19), path -1 along 27.70 lateral 8.76, spline 0.183 (signed +0.0004)
+  - 0.0003: [zone tourney_turf#6064] zone tourney_turf at (36.38, 9.55), path -1 along 29.28 lateral 8.88, spline 0.158 (signed +0.0003)
 - **height: drawbridge deck (mover)**
   - 0.0287: [deck drawbridge#934] deck drawbridge at (66.51, 136.11), path 1 along 65.10 lateral 1.15, spline 0.056 (signed -0.0287)
   - 0.0287: [deck drawbridge#114] deck drawbridge at (67.01, 134.86), path 1 along 65.14 lateral -0.19, spline 0.056 (signed -0.0287)

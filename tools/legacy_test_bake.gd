@@ -486,6 +486,9 @@ class Acc:
 	var wall_chord_joint: PackedByteArray = PackedByteArray()
 	var edge_splits: int = 0
 	var smooth_splits: int = 0
+	## Splits past REFINE_DEPTH because an edge middle (or the centroid) belongs to another road than the
+	## ends (round 18).
+	var owner_splits_deep: int = 0
 	var centroid_splits: int = 0
 	var cut_cells: int = 0
 	var cut_points: int = 0
@@ -795,7 +798,7 @@ static func bake_doc(doc: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet) 
 		"wall_pieces_at_opening_offset": acc.walls_in_opening,
 		"zone_ground": {"triangles": acc.zone_tris, "clipped_by_deck": acc.zone_tris_clipped, "hole_splits": acc.zone_hole_splits,
 				"pieces_failed": acc.zone_pieces_failed, "convex_fallback": acc.zone_convex_fallback, "rounding_slivers": acc.zone_rounding, "area_removed_m2": snappedf(acc.zone_area_removed, 0.001), "deck_cells": acc.deck_cells.size()},
-		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "smooth_splits_past_refine_depth": acc.smooth_splits, "centroid_splits": acc.centroid_splits,
+		"deck_leaf_triangles": acc.deck_triangles, "edge_splits": acc.edge_splits, "smooth_splits_past_refine_depth": acc.smooth_splits, "owner_splits_past_refine_depth": acc.owner_splits_deep, "centroid_splits": acc.centroid_splits,
 		"ownership_cut_cells": acc.cut_cells, "ownership_cut_points": acc.cut_points, "fold_points": acc.fold_points, "three_owner_cells_uncut": acc.three_owner_cells,
 		"vertices_given_to_owner": acc.owner_vertices, "owner_samples_given_to_other_road": acc.owner_samples,
 		"seam_probes": acc.seam_points.size(),
@@ -1792,17 +1795,23 @@ static func _deck_tri(c: DeckCtx, seg: int, yc: float, v: Array[Vector3], o: Pac
 				var one_owner: bool = om == o[i] and om == o[(i + 1) % 3]
 				# The quarter points too: the frozen height can bend near one end of a long edge (the
 				# segment projection clamps at t = 0 / 1 on the inside of a tight turn).
-				var decided: bool = depth < REFINE_DEPTH and (bend or (om != o[i] and om != o[(i + 1) % 3]))
+				# Round 18: an edge whose middle belongs to a third road (both ends to others) is split down to
+				# REFINE_DEPTH_SMOOTH: a straight ownership chord cannot cross another owner's region.
+				var owner_mid: bool = om != o[i] and om != o[(i + 1) % 3]
+				var decided: bool = (depth < REFINE_DEPTH and bend) or owner_mid
 				for u in ([] if decided else [0.25, 0.75]):
 					var mq: Vector2 = Vector2(lerpf(a.x, b.x, u), lerpf(a.z, b.z, u))
 					var sq: Vector2 = _sample_at(c, mq, seg, yc)
 					bend = bend or absf(sq.y - lerpf(a.y, b.y, u)) > REFINE_TOL
 					one_owner = one_owner and int(sq.x) == om
-				if (depth < REFINE_DEPTH and (bend or (om != o[i] and om != o[(i + 1) % 3]))) or (one_owner and bend):
+				if (depth < REFINE_DEPTH and bend) or owner_mid or (one_owner and bend):
 					rec = Vector4(m2.x, s.y, m2.y, s.x)
 					c.acc.edge_splits += 1
 					if depth >= REFINE_DEPTH:
-						c.acc.smooth_splits += 1
+						if owner_mid:
+							c.acc.owner_splits_deep += 1
+						else:
+							c.acc.smooth_splits += 1
 			c.split[key] = rec
 		if rec != null:
 			mids[i] = rec
@@ -1814,8 +1823,11 @@ static func _deck_tri(c: DeckCtx, seg: int, yc: float, v: Array[Vector3], o: Pac
 			var oc: int = int(s2.x)
 			var cbend: bool = absf(s2.y - (v[0].y + v[1].y + v[2].y) / 3.0) > REFINE_TOL
 			var c_one: bool = oc == o[0] and oc == o[1] and oc == o[2]
-			if (depth < REFINE_DEPTH and (cbend or (oc != o[0] and oc != o[1] and oc != o[2]))) or (c_one and cbend):
+			var c_other: bool = oc != o[0] and oc != o[1] and oc != o[2]
+			if (depth < REFINE_DEPTH and cbend) or c_other or (c_one and cbend):
 				c.acc.centroid_splits += 1
+				if depth >= REFINE_DEPTH and c_other:
+					c.acc.owner_splits_deep += 1
 				var cv: Vector3 = Vector3(c2.x, s2.y, c2.y)
 				for i in 3:
 					var fv: Array[Vector3] = [v[i], v[(i + 1) % 3], cv]
