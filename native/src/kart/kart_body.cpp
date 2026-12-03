@@ -160,7 +160,7 @@ void KartBody::note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vecto
 		wall_first_into = into > 0.0 ? into : 0.0;
 	}
 	// Remove at most the kart's own speed into the wall: a mover moving into a kart at rest must not become kart velocity
-	// (that shove is knock, story 022; GDD 3.1.6 item 3). For a static wall the two amounts are equal.
+	// (that shove is knock, story 021 AC-17; GDD 3.1.6 item 3). For a static wall the two amounts are equal.
 	const double own_into = -(double)velocity.dot(p_n);
 	const double removed = into < own_into ? into : own_into;
 	if (removed > 0.0) {
@@ -217,6 +217,9 @@ bool KartBody::push_out(WallLoop &r_loop, const WallContact &p_c, double p_depth
 	const double pushed = wanted < r_loop.push_left ? wanted : r_loop.push_left;
 	position += p_c.n_h * (real_t)pushed;
 	r_loop.push_left -= pushed;
+	// The nudge belonged to a resting contact at the old position. The next sweep starts from the true position again: a kept nudge
+	// would carry the sweep start (and so the safe point it ends at) up to 2 skins away from the sphere, into a second wall of a wedge.
+	r_loop.nudge = Vector3();
 	events |= dk::EV_DEPENETRATED | (h.collider_id != 0 ? dk::EV_DEPEN_MOVER : 0);
 	depenetrated_count++;
 	note_wall_contact(p_c.n_h, h.wall_attr, h.collider_velocity);
@@ -263,17 +266,42 @@ bool KartBody::resolve_swept(WallLoop &r_loop, const WallContact &p_c) {
 	return slide_blocked(r_loop, p_c);
 }
 
+void KartBody::reset_wall_state() {
+	wall_sweeps = 0;
+	wall_contact = false;
+	wall_contact_normal = Vector3();
+	wall_contact_attr = dogworks::WALL_ATTR_NONE;
+	wall_first_into = 0.0;
+}
+
+void KartBody::classify_hit(const WallHit &p_hit, double p_dt, WallContact &r_c) const {
+	r_c.hit = &p_hit;
+	const Vector3 n_flat = p_hit.normal - up * p_hit.normal.dot(up);
+	r_c.n_flat_len = n_flat.length();
+	r_c.n_h = r_c.n_flat_len > 0.0 ? n_flat / (real_t)r_c.n_flat_len : Vector3();
+	r_c.usable = r_c.n_flat_len >= dk::WALL_NORMAL_MIN;
+	r_c.wall_shift = p_hit.collider_velocity * (real_t)p_dt;
+}
+
+bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const Vector3 &p_from) {
+	const double depth = vehicle.radius - (double)(p_from - p_c.hit->point).dot(p_c.hit->normal);
+	if (depth <= config.wall_skin) {
+		return resolve_resting(r_loop, p_c, depth);
+	}
+	if (!p_c.usable || (p_from - p_c.hit->point).length() < dk::CONTACT_POINT_EPSILON) {
+		resolve_guard(r_loop);
+		return true;
+	}
+	return push_out(r_loop, p_c, depth);
+}
+
 void KartBody::run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, double p_dt, double p_t) {
 	const int max_sweeps = (int)config.slide_max_sweeps;
 	const Vector3 centre_offset = up * (real_t)vehicle.sweep_center_height;
 	WallLoop loop;
 	loop.motion = p_motion;
 	loop.push_left = config.max_depenetration_per_tick;
-	wall_sweeps = 0;
-	wall_contact = false;
-	wall_contact_normal = Vector3();
-	wall_contact_attr = dogworks::WALL_ATTR_NONE;
-	wall_first_into = 0.0;
+	reset_wall_state();
 	// The first sweep always runs (the rest check at `from` is unconditional, so a kart at rest is checked too), and so does the
 	// retry after a push-out; after a blocking hit the loop goes on only while motion is left.
 	while (loop.must_sweep || loop.motion.length() > dk::WALL_MOTION_EPSILON) {
@@ -295,30 +323,8 @@ void KartBody::run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, 
 			return;
 		}
 		WallContact c;
-		c.hit = wall_hit.ptr();
-		const Vector3 n_flat = c.hit->normal - up * c.hit->normal.dot(up);
-		c.n_flat_len = n_flat.length();
-		c.n_h = c.n_flat_len > 0.0 ? n_flat / (real_t)c.n_flat_len : Vector3();
-		c.usable = c.n_flat_len >= dk::WALL_NORMAL_MIN;
-		c.wall_shift = c.hit->collider_velocity * (real_t)p_dt;
-		if (!c.hit->started_inside) {
-			if (resolve_swept(loop, c)) {
-				return;
-			}
-			continue;
-		}
-		const double depth = vehicle.radius - (double)(from - c.hit->point).dot(c.hit->normal);
-		if (depth <= config.wall_skin) {
-			if (resolve_resting(loop, c, depth)) {
-				return;
-			}
-			continue;
-		}
-		if (!c.usable || (from - c.hit->point).length() < dk::CONTACT_POINT_EPSILON) {
-			resolve_guard(loop);
-			return;
-		}
-		if (push_out(loop, c, depth)) {
+		classify_hit(*wall_hit.ptr(), p_dt, c);
+		if (c.hit->started_inside ? resolve_overlap(loop, c, from) : resolve_swept(loop, c)) {
 			return;
 		}
 	}
@@ -427,18 +433,17 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		ground_normal = normal_sum.length_squared() > 0.0 ? normal_sum.normalized() : up;
 		target_up = ground_normal;
 
-		// Surface: the majority; a tie goes to the tied kind of the hit nearest the centre of mass (lowest index on equal distance).
+		// Surface: the majority; a tie goes to the lowest probe index among the tied kinds (GDD 3.1.8, E-15). The ids are stored in
+		// probe order, so the first id whose kind has the most votes is the lowest index. (The support below is the hit nearest the
+		// centre of mass: a different question.)
 		int best_votes = 0;
 		for (int i = 0; i < n; i++) {
 			best_votes = std::max(best_votes, votes_of(ids, n, ids[i]));
 		}
-		double best_dist_sq = 0.0;
-		bool have_surface = false;
 		for (int i = 0; i < n; i++) {
-			if (votes_of(ids, n, ids[i]) == best_votes && (!have_surface || plane_dist_sq[i] < best_dist_sq)) {
+			if (votes_of(ids, n, ids[i]) == best_votes) {
 				surface_id = ids[i];
-				best_dist_sq = plane_dist_sq[i];
-				have_surface = true;
+				break;
 			}
 		}
 		support_id = hits[nearest]->collider_id;
@@ -474,6 +479,8 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 				ride_velocity = std::min(ride_velocity, target_rate);
 			}
 			position += up * (real_t)(offset - gap);
+			// ride_offset is write-only inside the step: the spring input is the gap re-measured from the rays every tick, and the
+			// position (not this field) carries the result. The field is the published offset (tests and visual consumers read it).
 			ride_offset = offset;
 		}
 	}

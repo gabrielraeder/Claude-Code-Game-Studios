@@ -224,6 +224,13 @@ private:
 	bool resolve_swept(WallLoop &r_loop, const WallContact &p_c);
 	/// Blocking hit: advance to the contact less wall_skin, then slide the remainder along the wall. Returns true when the loop ends.
 	bool slide_blocked(WallLoop &r_loop, const WallContact &p_c);
+	/// Zeroes the wall-phase read seams (sweep count and first-contact record) at the start of a tick's wall phase.
+	void reset_wall_state();
+	/// Fills `r_c` from a sweep hit: the unit horizontal normal on the up plane, its length, whether it is usable and the moving-wall shift.
+	void classify_hit(const WallHit &p_hit, double p_dt, WallContact &r_c) const;
+	/// A sweep that started inside a wall (the cast from `p_from` was blind): resting contact, wall-top guard or push-out by depth.
+	/// Returns true when the loop ends.
+	bool resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const Vector3 &p_from);
 	/// Step 4 (ADR-0003 sections 5 and 6): moves `position` by `p_motion` through the wall slide loop (at most slide_max_sweeps
 	/// sweeps, started_inside handled inside it). Every CollisionQuery call is timed into `collision_usec`.
 	void run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, double p_dt, double p_t);

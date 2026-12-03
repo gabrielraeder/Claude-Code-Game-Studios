@@ -205,8 +205,12 @@ n = **raw** rest normal, `n_h` = n projected onto the up plane, r = sweep radius
 
 0. **Resting contact (checked first; owner decision 2026-11-24):** if the depth `d` (step 2) is at most
    `wall_skin`, the contact is a resting touch (story 004 decision, 2026-11-22): no push-out, no
-   `depenetrated` event. The into-wall part of the motion is removed when `|n_h| ≥ WALL_NORMAL_MIN`, and
-   the rest of the motion is taken whole. A flush touch on a wall top therefore counts no guard event.
+   `depenetrated` event. The into-wall part of the motion is removed when `|n_h| ≥ WALL_NORMAL_MIN`.
+   The rest of the motion is **not** taken whole (owner decision 2026-12-03, story 013 close): the cast is
+   blind from an overlapped start, so a second wall ahead would be entered. The sweep start is moved
+   `2 × wall_skin` clear of the resting wall (the kart itself is not moved) and the rest of the motion is
+   swept again, inside the 3-sweep cap. That start offset is cleared after any push-out, so the sweep that
+   follows a push-out starts from the true position. A flush touch on a wall top counts no guard event.
 1. **Wall-top guard (checked after resting):** if `|n_h| < WALL_NORMAL_MIN` (0.3, a named const) or
    `|c − p| < CONTACT_POINT_EPSILON` (1e-4 m): no horizontal push-out and no wall response this sweep;
    set `depenetrated` with the guard cause; continue with the remaining motion. The ground cast or Fall
@@ -881,3 +885,4 @@ driving-and-drift.md AC-P1/AC-P2, not repeated here)
 |---|---|---|
 | 2026-11-22 | First draft, reverse-documented from `src/legacy` at `59614ff` against ADR-0003 v3 | game-designer (orchestrated run) |
 | 2026-11-24 | §3.1.6: resting contact checked before the wall-top guard; one push-out budget per tick. §3.1.8: feed-forward confirmed (stable ray set, 0 when it changes). Owner decisions from story 010 and 013 reviews | owner |
+| 2026-12-03 | §3.1.6 step 0 resting re-sweep (owner, story 013 close) | owner |

@@ -1,12 +1,12 @@
 # Story 013: KartBody wall slide loop and push-out
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-11-24
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -46,7 +46,7 @@
 - **Decided 2026-11-24 (owner, GDD 3.1.6):** resting (depth <= `wall_skin`) is checked before the wall-top guard; one push-out budget per tick is shared by all walls and a budget stop drops the rest of that tick's motion.
 - **Resting contact and a second wall (review item 5).** The cast is blind from an overlapped start, so a resting contact first took the motion whole and a second wall ahead was entered by up to one tick of motion (0.43 m at 26 m/s), then pushed out next tick, a 6 cm jitter every other tick in a corner. Fixed at the root: a resting contact moves the sweep start `RESTING_CLEARANCE_SKINS` (2) x `wall_skin` clear of its wall (`WallLoop::nudge`, the kart itself is not moved) and sweeps the remaining motion again, inside the 3-sweep cap. Pinned by `test_resting_on_wall_a_while_driving_into_wall_b_stops_at_wall_b`.
 - **Faces with |n_h| < 0.3 that a sweep touches or blocks (review item 7).** The kart is stopped (blocked) or takes the touch with no slide; the sweep sets the local event bit `EV_WALL_FACE_UNUSABLE` (bit 12) and counts it (`get_unusable_face_count()`), so story 026 can report them per track. Such a face should not exist on a baked track (GDD E-9 and E-14: floor-like faces belong on the ground layer; `track_check` is the gate). This is the E-11/E-14 note for the unusable-face case; the GDD itself was not edited.
-- **Mover shove.** A mover moving into a kart at rest never becomes kart velocity (GDD 3.1.6 item 3: that shove is knock, story 022): the velocity removal takes at most the kart's own speed into the wall.
+- **Mover shove.** A mover moving into a kart at rest never becomes kart velocity (GDD 3.1.6 item 3: that shove is knock, story 021 (AC-17)): the velocity removal takes at most the kart's own speed into the wall.
 - `speed` is not reduced near walls until story 014 (TD-015).
 
 ---
@@ -62,10 +62,13 @@
 ## Files
 
 - `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (wall slide loop, push-out, wall-top guard, resting contact, counters and event bits; the code is native, not `src/core/kart/kart_body.gd` as first planned)
-- `tests/unit/kart/kart_body_slide_test.gd` (new: AC-6, AC-7, AC-8, the owner-decision boundaries, movers, floor-like faces, determinism)
-- `tests/unit/race/race_sim_wall_timing_test.gd` (new: collision stage is strictly below the body stage with walls in play)
+- `tests/unit/kart/kart_body_slide_test.gd`, `.uid` (new: AC-6, AC-7, AC-8, the owner-decision boundaries, movers, floor-like faces, determinism; close pass 2026-12-03 adds the acute-wedge nudge test and the `CONTACT_POINT_EPSILON` guard test)
+- `tests/unit/race/race_sim_wall_timing_test.gd`, `.uid` (new: collision stage is strictly below the body stage with walls in play)
 - `tests/unit/kart/kart_fixtures.gd` (wall fixture helpers appended)
-- Evidence: `production/qa/evidence/core-rebuild-story-013/` (run logs, `mutations.md`, `measured.txt`)
+- `tests/unit/kart/kart_body_ground_test.gd` (close pass: shared with story 010, see its Files)
+- `docs/tech-debt-register.md` (TD-015, speed near walls)
+- `design/gdd/kart-physics.md` (3.1.6 step 0 resting re-sweep, Version History row 2026-12-03) and `docs/architecture/adr-0003-kart-physics-model.md` (section 8 bit 12 row and amendment line, 2026-12-03)
+- Evidence: `production/qa/evidence/core-rebuild-story-013/` (run logs, `mutations.md` with M17 to M19, `measured.txt`, `close-fix-*-2026-12-03.txt`, `run_close_fix.sh`, `regression_close_fix/`)
 
 ---
 
@@ -79,7 +82,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/kart/kart_body_slide_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created: `tests/unit/kart/kart_body_slide_test.gd` (36 cases, all three criteria) and `tests/unit/race/race_sim_wall_timing_test.gd`; passing (full `tests/unit` 623/623 on 2026-12-03, regression 10/10). Mutations: `production/qa/evidence/core-rebuild-story-013/mutations.md` (19 breaks; M01 is an equivalent mutant, the rest are caught).
 
 ---
 
@@ -87,3 +90,28 @@
 
 - Depends on: `production/epics/core-rebuild/story-012-first-slice-budget.md`
 - Unlocks: `production/epics/core-rebuild/story-014-kart-wall-response.md`
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 3/3 passing (Kart Physics AC-6, AC-7, AC-8)
+**Deviations**: advisory only, still open: speed is not reduced near walls until story 014 (TD-015). The `run_wall_phase` split, the nudge clear, the guard test, the cap mutation and the doc fixes of the owner decision of 2026-12-03 are done.
+**Test Evidence**: `tests/unit/kart/kart_body_slide_test.gd`, `tests/unit/race/race_sim_wall_timing_test.gd`; gates in `production/qa/evidence/core-rebuild-story-013/close-fix-*-2026-12-03.txt`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW CONCERNS, revised 2026-12-03); qa-lead QL-TEST-COVERAGE GAPS (addressed)
+
+## Calls beyond the design
+- One 0.25 m push-out budget per tick, shared by all walls (`WallLoop::push_left`, `kart_body.cpp` `push_out`) · kept 2026-11-24
+- Resting is checked before the guard (`resolve_overlap`, `kart_body.cpp`) · kept 2026-11-24
+- The into-wall velocity is removed on every contact, with the speed left to story 014 (`note_wall_contact`; TD-015) · kept 2026-11-24
+- Sloped push-out depth is divided by |n_flat| (`push_out`) · kept 2026-11-24
+- `WALL_ATTR_NONE` is passed through to story 014 (`get_wall_contact_attr`) · kept 2026-11-24
+- `EV_DEPENETRATED` is always set together with its cause bit (`push_out`, `resolve_guard`) · kept 2026-11-24
+- The resting nudge re-sweep (`WallLoop::nudge`, `resolve_resting`; GDD 3.1.6 step 0 amended) · kept 2026-12-03
+- No further sweep at or below `WALL_MOTION_EPSILON` (`run_wall_phase`, `resolve_resting`) · kept 2026-12-03
+- `EV_WALL_FACE_UNUSABLE`, local bit 12 (`kart_body.h`; ADR-0003 section 8 row added) · kept 2026-12-03
+- The mover-velocity clamp: a mover's shove never becomes kart velocity, the knock is story 021 (AC-17) (`note_wall_contact`) · kept 2026-12-03
+- The `get_unusable_face_count` accessor (`kart_body.cpp`) · kept 2026-12-03
+- Test constants `TOUCH_MARGIN` 3e-5 and `MOVER_WALL_ATTR` 17 (`kart_body_slide_test.gd`) · kept 2026-12-03
+- M01 as an equivalent mutant (`mutations.md`) · kept 2026-12-03
+- The guard takes the remaining motion unswept (`resolve_guard`) · kept 2026-12-03
+- Unusable faces, blocked or touch (`slide_blocked`, `resolve_swept`) · kept 2026-12-03
+- `wall_cap_hits` counts only when motion is left (`run_wall_phase`) · kept 2026-12-03

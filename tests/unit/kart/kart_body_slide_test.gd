@@ -35,6 +35,8 @@ const WEDGE_HALF_ANGLE: float = 20.0
 const WEDGE_SPEED: float = 60.0
 const WEDGE_START_DISTANCE: float = 3.5
 const WEDGE_LENGTH: float = 30.0
+## Distance (m) in front of the wall plane at which the sphere centre is inside CONTACT_POINT_EPSILON (1e-4) of the face.
+const CENTRE_ON_FACE_X: float = 5e-5
 const DETERMINISM_TICKS: int = 240
 const SLIDE_TICKS: int = 120
 
@@ -386,11 +388,31 @@ func test_wall_top_guard_at_rest_has_no_horizontal_push() -> void:
 	var query: CollisionQuery = _query(_wall_top())
 	var body: KartBody = _body(Vector3(3, 0, -2))
 	body.step(_rest_row(), query, T)
-	# Assert: a division by n . n_h (n_h is zero here) would give NaN: the position is finite and did not move sideways.
+	# Assert: a push-out here would divide by n . n_h = 0, which gives +inf (capped at the push budget) along the zero vector n_h: no
+	# NaN, but the guard must not reach it. The position is finite, did not move sideways, and no budget stop was counted.
 	assert_bool(body.get_position().is_finite()).is_true()
+	assert_int(body.get_push_budget_stops()).is_equal(0)
 	assert_float(body.get_position().x).is_equal_approx(3.0, POS_TOL)
 	assert_float(body.get_position().z).is_equal_approx(-2.0, POS_TOL)
 	assert_int(body.get_events() & KartBody.EV_DEPEN_GUARD).is_not_equal(0)
+
+
+func test_sphere_centre_within_the_contact_epsilon_of_the_face_is_a_guard_event_with_no_push() -> void:
+	# Arrange: the centre (height 1) is 5e-5 m in front of the plane of the wall x = 0, inside its extent: the contact point is within
+	# CONTACT_POINT_EPSILON (1e-4) of the centre, so there is no usable push direction although the face normal is usable
+	# (n_h = +X, depth about the radius). (Exactly on the plane the query reports an unusable normal, which would hide this branch.)
+	var query: CollisionQuery = _query(Fixtures.ground_with_x_wall())
+	var body: KartBody = _body(Vector3(CENTRE_ON_FACE_X, 0, 0))
+	# Act
+	body.step(_rest_row(), query, T)
+	# Assert: the guard bit and count are set, nothing moved horizontally, and the face counts as a depenetration without a budget stop.
+	assert_int(body.get_depen_guard_count()).is_equal(1)
+	assert_int(body.get_depenetrated_count()).is_equal(1)
+	assert_int(body.get_events() & KartBody.EV_DEPEN_GUARD).is_not_equal(0)
+	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_not_equal(0)
+	assert_float(body.get_position().x).is_equal_approx(CENTRE_ON_FACE_X, 1e-6)
+	assert_float(body.get_position().z).is_equal_approx(0.0, POS_TOL)
+	assert_int(body.get_push_budget_stops()).is_equal(0)
 
 
 # --- resting contact, sliding, determinism ----------------------------------------------------------------------------
@@ -569,6 +591,42 @@ func test_resting_on_wall_a_while_driving_into_wall_b_stops_at_wall_b() -> void:
 	assert_int(body.get_depenetrated_count()).is_equal(0)
 
 
+## Signed depth (m) of the sphere inside each wall of the acute wedge (positive is inside): x is wall A, y is wall B. Wall A runs along
+## (sin a, cos a) and faces (-cos a, sin a); wall B is its mirror in x.
+func _wedge_depths(pos: Vector3) -> Vector2:
+	var a: float = deg_to_rad(WEDGE_HALF_ANGLE)
+	return Vector2(RADIUS - (-pos.x * cos(a) + pos.z * sin(a)), RADIUS - (pos.x * cos(a) + pos.z * sin(a)))
+
+
+## The position in the wedge that is [param depth_a] inside wall A and [param gap_b] clear of wall B.
+func _wedge_pose(depth_a: float, gap_b: float) -> Vector3:
+	var a: float = deg_to_rad(WEDGE_HALF_ANGLE)
+	var dist_a: float = RADIUS - depth_a
+	var dist_b: float = RADIUS + gap_b
+	return Vector3((dist_b - dist_a) / (2.0 * cos(a)), 0.0, (dist_a + dist_b) / (2.0 * sin(a)))
+
+
+func test_resting_on_wall_a_then_pushed_out_of_wall_b_never_ends_inside_a_wall_by_more_than_the_skin() -> void:
+	# Arrange: in the acute wedge the kart rests 0.01 m inside wall A (depth below wall_skin) and is 0.005 m clear of wall B, driving
+	# toward the apex. The resting contact moves the sweep start 2 skins clear of A, which puts that start inside B: B is pushed out of,
+	# and the push-out must also drop the nudge, or the sweep after it starts (and stops) up to 5 cm from the real sphere.
+	var query: CollisionQuery = _query(_wedge())
+	var body: KartBody = _body(_wedge_pose(0.01, 0.005))
+	var row: PackedFloat64Array = Fixtures.intent(12.0, _grip())
+	# Act
+	body.step(row, query, T)
+	# Assert: a push-out happened, and the sphere ends no deeper than the skin in either wall (a kept nudge left it 5.5 cm inside A).
+	var depths: Vector2 = _wedge_depths(body.get_position())
+	assert_int(body.get_depenetrated_count()).is_greater(0)
+	assert_float(depths.x).override_failure_message("depth in A %f" % depths.x).is_less_equal(WALL_SKIN + POS_TOL)
+	assert_float(depths.y).override_failure_message("depth in B %f" % depths.y).is_less_equal(WALL_SKIN + POS_TOL)
+	assert_int(body.get_wall_sweeps()).is_less_equal(3)
+	# The next tick has nothing to push out of.
+	body.clear_events()
+	body.step(row, query, T)
+	assert_int(body.get_events() & KartBody.EV_DEPENETRATED).is_equal(0)
+
+
 # --- item 7: faces with |n_h| < 0.3 that a sweep touches or blocks -----------------------------------------------------------
 
 ## A wall-layer plane h * (x - shift) + v * y = 0 with unit normal (h, v, 0), v = sqrt(1 - h^2): a floor-like face when h is small.
@@ -674,7 +732,7 @@ func test_static_wall_push_out_has_no_mover_cause() -> void:
 
 func test_mover_moving_into_a_kart_at_rest_does_not_become_kart_velocity() -> void:
 	# Arrange: a box sliding +X at 5 m/s (at T = 0 its face is at x = 0) with the kart 0.3 inside it. The shove belongs to knock
-	# (story 022), never to the kart's own velocity (GDD 3.1.6 item 3).
+	# (story 021 AC-17), never to the kart's own velocity (GDD 3.1.6 item 3).
 	var box: MoverDef = CollisionFixtures.slide_box(1, Vector3(-2, 2, 0), Vector3(2, 2, 50))
 	var query: CollisionQuery = _query(_ground_with_mover(box))
 	var body: KartBody = _body(Vector3(RADIUS - DEPTH, 0, 0))
@@ -697,7 +755,7 @@ func test_kart_driving_into_a_still_mover_loses_its_into_wall_velocity() -> void
 		body.step(row, query, T)
 	# Assert: stopped against the mover's face, never inside it.
 	assert_float(body.get_position().x).is_greater_equal(RADIUS - 0.05)
-	assert_float(body.get_velocity().x).is_greater_equal(-1.0)
+	assert_float(body.get_velocity().x).is_greater_equal(-1e-4)
 
 
 # --- determinism across place() ---------------------------------------------------------------------------------------------
@@ -750,3 +808,4 @@ func test_wall_accessors_return_neutral_values_on_an_unbuilt_body() -> void:
 	assert_bool(body.has_wall_contact()).is_false()
 	assert_vector(body.get_wall_contact_normal()).is_equal(Vector3.ZERO)
 	assert_float(body.get_wall_first_into()).is_equal(0.0)
+

@@ -22,7 +22,7 @@ const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
 const CollisionFixtures = preload("res://tests/unit/collision/collision_fixtures.gd")
 
-## Tick time passed to the query: no movers in these fixtures.
+## Tick time passed to the query (the mover tests of the feed-forward pass their own).
 const T: float = 0.0
 ## Seconds per tick (GDScript keeps its own copy; the native one is DogworksCore.SIM_DT).
 const DT: float = 1.0 / 60.0
@@ -62,6 +62,25 @@ const CARRY_YAW_DEGREES: float = 45.0
 const ID_A: int = 7
 const ID_B: int = 42
 const ID_C: int = 3
+## Ride spring ceiling of the GDD (AC-10: never above 0.3 m), independent of the data value.
+const RIDE_CEILING: float = 0.3
+## The feed-forward clamp of the cart (m/s); the test checks the data value against it.
+const TARGET_CLAMP: float = 30.0
+## Rising platform of the feed-forward tests: centre height of the box, its half extents, and the rise speeds (m/s).
+const PLATFORM_Y: float = 18.0
+const PLATFORM_HALF: Vector3 = Vector3(20.0, 2.0, 20.0)
+const CLAMP_RISE_SPEED: float = 36.0
+const SAME_SET_RISE_SPEED: float = 20.0
+## Ride velocity (m/s) after tick 2 of the clamp test with the target clamped to 30 m/s (29.475 unclamped).
+const CLAMPED_RIDE_VELOCITY: float = 25.275
+## The platform slides in +X while it rises, so the right-hand probes (x = 0.75) join the hits between tick 1 and tick 2.
+const SLIDE_SPEED: float = 5.0
+const PLATFORM_EDGE_START: float = 0.71
+## Kart gap (m) above the platform at the start of the clamp test, and the tolerance of the ride velocity checks (m/s).
+const CLAMP_START_GAP: float = 0.3
+const RIDE_VELOCITY_TOLERANCE: float = 0.05
+## Heading flat length (m) of the near-degenerate pose: above HEADING_EPSILON (1e-4), so place() accepts it.
+const NEAR_PARALLEL_FLAT: float = 2e-4
 ## Ticks of the determinism run.
 const DETERMINISM_TICKS: int = 600
 
@@ -168,14 +187,17 @@ func test_ride_spring_settles_after_a_02_m_drop_at_rest() -> void:
 	var body: KartBody = pair[0]
 	var row: PackedFloat64Array = Fixtures.intent(0.0, _grip(KartDataLoader.CART_PATH))
 	var max_gap: float = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH).ride_max_gap
+	assert_float(max_gap).is_equal(RIDE_CEILING)
 	var reached_floor: bool = false
 	# Act
 	for tick in 60:
 		body.step(row, pair[1], T)
 		var gap: float = body.get_position().y
 		# Assert: never below the floor, never above the ceiling, and the offset is the gap.
-		assert_float(gap).override_failure_message("tick %d" % (tick + 1)).is_between(-POSITION_TOLERANCE, max_gap + POSITION_TOLERANCE)
+		assert_float(gap).override_failure_message("tick %d" % (tick + 1)).is_between(-POSITION_TOLERANCE, RIDE_CEILING + POSITION_TOLERANCE)
 		assert_float(body.get_ride_offset()).is_equal_approx(gap, POSITION_TOLERANCE)
+		# AC-10: the offset itself is never below 0 and never above the GDD ceiling of 0.3 (not only the data value), every tick.
+		assert_float(body.get_ride_offset()).override_failure_message("tick %d" % (tick + 1)).is_between(0.0, RIDE_CEILING)
 		if tick == 0:
 			assert_float(body.get_ride_offset()).is_equal_approx(DROP_TICK_1, DROP_PIN_TOLERANCE)
 		if tick == 1:
@@ -469,10 +491,10 @@ func test_two_identical_runs_end_in_bit_equal_state() -> void:
 
 # --- Surface id, support, rays --------------------------------------------------------------------------------------------
 
-func _quadrant_step(path: String, ids: Array[int]) -> KartBody:
+func _quadrant_step(path: String, ids: Array[int], at: Vector3 = Vector3.ZERO) -> KartBody:
 	var query: CollisionQuery = _build_query(Fixtures.quadrant_ground(ids))
 	var body: KartBody = _body(path)
-	body.place(Vector3.ZERO, Basis())
+	body.place(at, Basis())
 	body.step(Fixtures.intent(0.0, 0.0), query, T)
 	return body
 
@@ -486,13 +508,25 @@ func test_surface_id_is_the_three_to_one_majority() -> void:
 	assert_int(body.get_ray_hit_count()).is_equal(4)
 
 
-func test_surface_id_tie_goes_to_the_probe_nearest_the_centre_of_mass() -> void:
-	# Arrange / Act: a 2-2 tie; the front probes (z = -0.7) are nearer the origin than the rear ones (z = 0.75).
+func test_surface_id_tie_goes_to_the_lowest_probe_index() -> void:
+	# Arrange / Act: a 2-2 tie with the kart centred (probe order: front-left, front-right, rear-left, rear-right).
 	var front_a: KartBody = _quadrant_step(KartDataLoader.CART_PATH, [ID_A, ID_A, ID_B, ID_B])
 	var front_b: KartBody = _quadrant_step(KartDataLoader.CART_PATH, [ID_B, ID_B, ID_A, ID_A])
 	# Assert
 	assert_int(front_a.get_surface_id()).is_equal(ID_A)
 	assert_int(front_b.get_surface_id()).is_equal(ID_B)
+
+
+func test_surface_id_tie_ignores_which_probe_is_nearest_the_centre_of_mass() -> void:
+	# Arrange / Act: the kart sits 0.3 m right of centre, so the front-right probe (index 1) is the hit nearest the centre of mass while
+	# the front-left probe (index 0) is the lowest index. The 2-2 tie belongs to the lowest index (GDD 3.1.8, E-15), not the nearest hit.
+	var at: Vector3 = Vector3(0.3, 0.0, 0.0)
+	var low_a: KartBody = _quadrant_step(KartDataLoader.CART_PATH, [ID_A, ID_B, ID_A, ID_B], at)
+	var low_b: KartBody = _quadrant_step(KartDataLoader.CART_PATH, [ID_B, ID_A, ID_B, ID_A], at)
+	# Assert
+	assert_int(low_a.get_ray_hit_count()).is_equal(4)
+	assert_int(low_a.get_surface_id()).is_equal(ID_A)
+	assert_int(low_b.get_surface_id()).is_equal(ID_B)
 
 
 func test_bike_two_ray_tie_goes_to_the_front_probe() -> void:
@@ -549,6 +583,89 @@ func test_no_stale_hit_is_reused_after_a_miss() -> void:
 	# Assert: one ray hit, and the surface is what that ray read, not the three stale ID_A hits.
 	assert_int(body.get_ray_hit_count()).is_equal(1)
 	assert_int(body.get_surface_id()).is_equal(ID_B)
+
+
+# --- Feed-forward of the ride spring (GDD 3.1.8 step 6) -------------------------------------------------------------------
+
+## Ground that is flat at y = 0 plus a BOX mover (id 1, surface 0) whose top is PLATFORM_Y + 2 at t = 0 and rises by [param rise] m/s
+## and slides by [param slide] m/s in +X; its right edge is at x = [param edge] at t = 0. The flat ground is far out of the rays' reach.
+func _rising_platform(rise: float, slide: float, edge: float) -> CollisionQuery:
+	var start: Vector3 = Vector3(edge - PLATFORM_HALF.x, PLATFORM_Y, 0.0)
+	var box: MoverDef = CollisionFixtures.mover(1, MoverDef.Shape.BOX, 2.0, [0.0, 1.0],
+			[start, start + Vector3(slide, rise, 0.0)], [CollisionFixtures.ROT_IDENTITY, CollisionFixtures.ROT_IDENTITY])
+	box.half_extents = PLATFORM_HALF
+	box.wall_attr_id = 17
+	var data: TrackCollisionData = Fixtures.flat_ground()
+	data.movers = [box]
+	return _build_query(data)
+
+
+func test_feed_forward_is_clamped_to_ride_max_target_speed() -> void:
+	# Arrange: the platform rises 36 m/s (0.6 m per tick), faster than the 30 m/s clamp. The kart starts 0.3 m above it, so after
+	# tick 1 it still hovers near 0.2 m and its rays (0.5 m above the probe points) still reach the platform top at tick 2.
+	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH)
+	assert_float(stats.ride_max_target_speed).is_equal(TARGET_CLAMP)
+	var query: CollisionQuery = _rising_platform(CLAMP_RISE_SPEED, 0.0, PLATFORM_HALF.x)
+	var body: KartBody = _body(KartDataLoader.CART_PATH)
+	var top: float = PLATFORM_Y + PLATFORM_HALF.y
+	body.place(Vector3(0, top + CLAMP_START_GAP, 0), Basis())
+	var row: PackedFloat64Array = Fixtures.intent(0.0, 0.0)
+	# Act
+	body.step(row, query, 0.0)
+	body.step(row, query, DT)
+	# Assert: the plane rose 0.6 m along up (36 m/s unclamped) and is still hit. Tick 1 left the velocity at -4.5 and the gap at 0.225, so
+	# tick 2 gives -4.5 + (900 x 0.375 + 42 x (target + 4.5)) / 60: 25.275 with the target clamped to 30, 29.475 with the raw 36.
+	assert_int(body.get_ray_hit_count()).is_equal(4)
+	assert_bool(body.is_grounded()).is_true()
+	assert_float(body.get_ride_velocity()).is_equal_approx(CLAMPED_RIDE_VELOCITY, RIDE_VELOCITY_TOLERANCE)
+
+
+func test_feed_forward_follows_a_rising_plane_when_the_ray_set_is_unchanged() -> void:
+	# Arrange: the same platform at 20 m/s (below the clamp) under a kart that stays over it with all four rays.
+	var query: CollisionQuery = _rising_platform(SAME_SET_RISE_SPEED, 0.0, PLATFORM_HALF.x)
+	var body: KartBody = _body(KartDataLoader.CART_PATH)
+	body.place(Vector3(0, PLATFORM_Y + PLATFORM_HALF.y, 0), Basis())
+	var row: PackedFloat64Array = Fixtures.intent(0.0, 0.0)
+	# Act
+	body.step(row, query, 0.0)
+	body.step(row, query, DT)
+	# Assert: the rate is the plane's own rise speed (the kart is sunk, so the velocity is the target).
+	assert_int(body.get_ray_hit_count()).is_equal(4)
+	assert_float(body.get_ride_velocity()).is_equal_approx(SAME_SET_RISE_SPEED, RIDE_VELOCITY_TOLERANCE)
+
+
+func test_feed_forward_is_zero_on_a_tick_where_the_set_of_hit_rays_changes() -> void:
+	# Arrange: the platform rises 20 m/s and slides +X at 5 m/s; its right edge starts 0.04 m left of the right probes (x = 0.75), so
+	# tick 1 hits with the two left probes only and tick 2 with all four. The contact mean would read as a jump of 20 m/s.
+	var query: CollisionQuery = _rising_platform(SAME_SET_RISE_SPEED, SLIDE_SPEED, PLATFORM_EDGE_START)
+	var body: KartBody = _body(KartDataLoader.CART_PATH)
+	body.place(Vector3(0, PLATFORM_Y + PLATFORM_HALF.y, 0), Basis())
+	var row: PackedFloat64Array = Fixtures.intent(0.0, 0.0)
+	# Act
+	body.step(row, query, 0.0)
+	var first_hits: int = body.get_ray_hit_count()
+	body.step(row, query, DT)
+	# Assert: the set changed (2 then 4) and the target rate stayed 0: the velocity is the spring's 900 x 0.333 / 60 = 5 m/s, not 20.
+	assert_int(first_hits).is_equal(2)
+	assert_int(body.get_ray_hit_count()).is_equal(4)
+	assert_float(body.get_ride_velocity()).is_equal_approx(5.0, RIDE_VELOCITY_TOLERANCE)
+
+
+# --- E-20: a heading nearly parallel to up -----------------------------------------------------------------------------------
+
+func test_pose_with_a_heading_just_above_the_epsilon_keeps_its_heading() -> void:
+	# Arrange: the heading is up plus 2e-4 m of +Z: its projection on the up plane is above HEADING_EPSILON, so place() accepts it. (A heading
+	# that projects to nothing is refused by place(); the step's last_heading fallback guards drift and cannot be reached from the API.)
+	var query: CollisionQuery = _build_query(Fixtures.flat_ground())
+	var body: KartBody = _body(KartDataLoader.CART_PATH)
+	body.place(Vector3.ZERO, Basis(Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, -1, -NEAR_PARALLEL_FLAT)))
+	# Act
+	for tick in 5:
+		body.step(Fixtures.intent(0.0, 0.0), query, T)
+		# Assert
+		assert_bool(_is_finite_basis(body.get_basis())).override_failure_message("tick %d" % tick).is_true()
+		assert_float(_max_basis_error(body.get_basis())).override_failure_message("tick %d" % tick).is_less(ORTHONORMAL_TOLERANCE)
+		assert_vector(body.get_heading()).is_equal_approx(Vector3(0, 0, 1), Vector3.ONE * ORTHONORMAL_TOLERANCE)
 
 
 func test_snapshot_row_carries_pose_speed_and_tick() -> void:
