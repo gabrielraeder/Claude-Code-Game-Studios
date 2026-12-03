@@ -2,8 +2,9 @@
 /// DriveState: the native drive stage of one kart (core-rebuild story 011; ADR-0003 section 3 as amended by ADR-0007,
 /// Driving and Drift GDD sections 3.1.2, 3.1.6, 3.1.7 and 4). Per tick it reads the driver row, the body snapshot and the
 /// floor surface in force, runs the speed law (cap, push, brake, coast, overspeed, surface drag, reverse limit) and
-/// writes a native KartIntent. Steering, drift, hits, start and trick belong to stories 016 to 020; the slick tail is
-/// story 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
+/// writes a native KartIntent. Story 016 adds the drift start, charge, tiers, release and the drift yaw and grip (GDD
+/// 3.1.3 to 3.1.5, 4.4); the drift end conditions, air yaw and air drift are story 017, hits and start 018, trick and pads 019,
+/// the slick tail 020. Grounded steering outside a drift is not written yet (yaw is 0 when not drifting). The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
 /// Slope gravity is not here: the body owns it (Driving and Drift AC-5).
 
 #include "drive/surface_params.h"
@@ -26,6 +27,14 @@ namespace drive {
 
 /// Floats in the bound intent row returned by `get_intent_row()`: the KartIntent fields in declaration order.
 constexpr int INTENT_ROW_STRIDE = 6;
+
+/// Drive event bits (`DriveState.get_drive_events()`), the native form of the frozen `drift_started` / `drift_ended`
+/// signals (GDD 3.1.5). Local to DriveState: not the KartSnapshot event bits of ADR-0003 section 8, and never on the wire.
+/// Each `drive()` step clears them first, so they hold the events of the last step only.
+/// A drift started this step. Payload: `get_drift_started_dir()` (+1 left, -1 right).
+constexpr int64_t DRIVE_EV_DRIFT_STARTED = 1 << 0;
+/// A drift ended this step. Payload: `get_drift_ended_tier()` (0 to 3) and `get_drift_ended_boost()` (seconds paid, 0 at tier 0).
+constexpr int64_t DRIVE_EV_DRIFT_ENDED = 1 << 1;
 
 /// What the drive stage reads from the body snapshot (ADR-0003 section 3: Driving reads KartSnapshot only).
 struct DriveSnapshot {
@@ -73,7 +82,8 @@ public:
 	/// GDScript: `grant_boost(seconds: float) -> void`. boost_time = max(boost_time, seconds) (GDD 3.1.6, every source
 	/// merges by max). Drift, start, trick and pad sources call it in stories 016 to 019.
 	void grant_boost(double p_seconds);
-	/// GDScript: `reset() -> void`. Clears boost, the snapshot and the intent (race start and respawn, GDD 3.2). The unknown
+	/// GDScript: `reset() -> void`. Clears boost, the drift, the drive events, the snapshot and the intent (race start and
+	/// respawn, GDD 3.2). The unknown
 	/// surface counter is a debug count over the whole race: it survives a reset.
 	void reset();
 	/// GDScript: `clear_unknown_surface_count() -> void`. Sets the unknown surface counter to 0 (tests and debug tools).
@@ -101,12 +111,35 @@ public:
 	int64_t get_unknown_surface_count() const;
 	/// GDScript: `get_intent_row() -> PackedFloat64Array`. The KartIntent fields in declaration order. Allocates: tests only.
 	PackedFloat64Array get_intent_row() const;
+	/// True while a drift runs (after this step's start and release).
+	bool is_drifting() const;
+	/// The locked drift direction: +1 left, -1 right, 0 when not drifting.
+	int64_t get_drift_dir() const;
+	/// Charge seconds of the running drift (GDD 4.4: real seconds times the charge rate), 0 when not drifting.
+	double get_drift_time() const;
+	/// Tier of the running drift, 0 to 3: the count of drift_tier_times entries the charge has reached.
+	int64_t get_drift_tier() const;
+	/// The DRIVE_EV_* bits of the last `drive()` step.
+	int64_t get_drive_events() const;
+	/// DRIVE_EV_DRIFT_STARTED payload: the direction of the drift that started (+1 or -1). Kept until the next start or reset.
+	int64_t get_drift_started_dir() const;
+	/// DRIVE_EV_DRIFT_ENDED payload: the tier the drift paid (0 when it paid nothing). Kept until the next end or reset.
+	int64_t get_drift_ended_tier() const;
+	/// DRIVE_EV_DRIFT_ENDED payload: the boost seconds the drift paid (drift_boost_times[tier], 0.0 at tier 0).
+	double get_drift_ended_boost() const;
 
 	DriveState() = default;
 
 protected:
 	/// Binds the factory, the methods and the constants.
 	static void _bind_methods();
+
+	/// Ends the running drift (frozen `_end_drift`, GDD 3.1.5 "Pay"): when `p_pay` and the tier is 1 or more, boost_time =
+	/// max(boost_time, drift_boost_times[tier]); clears the drift; sets DRIVE_EV_DRIFT_ENDED with the tier and seconds paid.
+	/// Per tick: never prints, never allocates. Story 016 calls it with `p_pay` true (release); story 017 adds the no-pay ends.
+	void end_drift(bool p_pay);
+	/// Clears the drift fields and the drive event bits and payloads (reset, dispose).
+	void clear_drift();
 
 private:
 	/// True after a successful `create()`, false after `dispose()`.
@@ -121,6 +154,17 @@ private:
 	double boost_time = 0.0;
 	/// Count of unknown surface ids read as road.
 	int64_t unknown_surface_count = 0;
+	/// Drift state (GDD 3.2, ADR-0003 section 3): running, locked direction (+1 left, -1 right, 0 when not drifting),
+	/// charge seconds and tier.
+	bool drifting = false;
+	int64_t drift_dir = 0;
+	double drift_time = 0.0;
+	int64_t drift_tier = 0;
+	/// DRIVE_EV_* bits of the last step, and their payloads.
+	int64_t drive_events = 0;
+	int64_t ev_started_dir = 0;
+	int64_t ev_ended_tier = 0;
+	double ev_ended_boost = 0.0;
 	/// The last intent.
 	dogworks::kart::KartIntent intent;
 };

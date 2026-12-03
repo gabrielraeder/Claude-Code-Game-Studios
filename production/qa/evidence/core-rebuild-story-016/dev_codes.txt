@@ -1,0 +1,6 @@
+import 0
+parse 0
+unit 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 15ms
+Overall Summary: 256 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
