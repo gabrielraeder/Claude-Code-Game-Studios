@@ -60,11 +60,15 @@ public:
 	/// GDScript: `RaceSim.validate_packed(setup: Dictionary) -> String`. "" when valid, else one message naming the key.
 	/// Keys: `schema_version` (int, 1), `slot_count` (int, 1..32), `slot_roles` (PackedInt32Array of slot_count roles:
 	/// 0 local, 1 bot, 2 remote), `seeds` (PackedInt64Array, 1..64 per-consumer seeds) and `event_capacity` (int, 1..4096).
-	/// Body setup (story 012), optional but all four keys together or none: `slot_vehicles` (an untyped Array, not a typed Array[Dictionary], of `slot_count` entries: a
+	/// Body setup (story 012), optional but all five keys together or none: `slot_vehicles` (an untyped Array, not a typed Array[Dictionary], of `slot_count` entries: a
 	/// `VehicleStats.pack_native()` Dictionary for every local and bot slot, null for a remote slot), `config`
-	/// (`KartPhysicsConfig.pack_native()`), `surfaces` (`SurfaceSet.pack_native()`) and `query` (a built CollisionQuery,
+	/// (`KartPhysicsConfig.pack_native()`), `surfaces` (`SurfaceSet.pack_native()`), `walls` (`WallAttrSet.pack_native()`,
+	/// a PackedFloat64Array: the course wall attribute table, TD-020) and `query` (a built CollisionQuery,
 	/// kept by reference and not owned: the caller disposes it after `dispose()` of this object). Every packed part is
-	/// validated by the KartBody and DriveState validators and the problem names the slot. Without the four keys no body
+	/// validated by the KartBody and DriveState validators and the problem names the slot. `walls` is checked by
+	/// `KartBody.validate_wall_attrs` ("setup.walls: ...") and against every slot's vehicle by the per-vehicle E-24 check of
+	/// `KartBody.set_wall_attrs` ("setup.slot_vehicles[i]: setup.walls: ..."), so `create()` refuses before it builds anything; it
+	/// then gives the table to every body with `set_wall_attrs`. Without the five keys no body
 	/// exists and the stage hooks only count their calls (the skeleton of story 068).
 	/// Unknown keys are refused. Load time only (allocates).
 	static String validate_packed(const Dictionary &p_packed);

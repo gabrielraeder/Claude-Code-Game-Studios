@@ -29,7 +29,7 @@ func _init() -> void:
 	_held_sim = RaceSim.create({
 		"schema_version": RaceLayout.SETUP_SCHEMA_VERSION, "slot_count": SLOTS, "slot_roles": roles, "seeds": PackedInt64Array([1]),
 		"event_capacity": 4, "slot_vehicles": vehicles, "config": KartDataLoader.load_config().pack_native(),
-		"surfaces": packed["surfaces"], "query": _held_query,
+		"surfaces": packed["surfaces"], "walls": WallAttrSet.load_checked(WallAttrSet.CORE_PATH).pack_native(), "query": _held_query,
 	})
 	var rows: PackedFloat32Array = PackedFloat32Array()
 	rows.resize(SLOTS * RaceLayout.DRIVER_STRIDE)

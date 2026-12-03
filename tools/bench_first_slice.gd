@@ -140,7 +140,8 @@ func _initialize() -> void:
 	_sim = RaceSim.create({
 		"schema_version": RaceLayout.SETUP_SCHEMA_VERSION, "slot_count": KARTS, "slot_roles": roles,
 		"seeds": PackedInt64Array([SEED]), "event_capacity": EVENT_CAPACITY,
-		"slot_vehicles": vehicles, "config": config.pack_native(), "surfaces": surfaces.pack_native(), "query": _query,
+		"slot_vehicles": vehicles, "config": config.pack_native(), "surfaces": surfaces.pack_native(), "walls": walls.pack_native(),
+		"query": _query,
 	})
 	if _sim == null:
 		printerr("[bench] RaceSim.create failed")

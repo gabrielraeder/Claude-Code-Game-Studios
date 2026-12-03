@@ -42,6 +42,7 @@ func test_collision_time_with_walls_is_positive_and_strictly_below_the_body_stag
 	setup["slot_vehicles"] = [packed["vehicle"]]
 	setup["config"] = KartDataLoader.load_config().pack_native()
 	setup["surfaces"] = packed["surfaces"]
+	setup["walls"] = walls.pack_native()
 	setup["query"] = checked.query
 	var sim: RaceSim = RaceSim.create(setup)
 	assert_object(sim).is_not_null()

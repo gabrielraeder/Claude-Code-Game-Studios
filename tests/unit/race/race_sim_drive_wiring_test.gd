@@ -76,7 +76,7 @@ func _query(surface_id: int) -> CollisionQuery:
 	return checked.query
 
 
-## The body setup of [param roles]: the cart for every non-remote slot, the core config and surface set, [param query].
+## The body setup of [param roles]: the cart for every non-remote slot, the core config, surface set and wall table (TD-020), [param query].
 func _body_setup(roles: PackedInt32Array, query: CollisionQuery) -> Dictionary:
 	var setup: Dictionary = setup_for(roles)
 	var vehicles: Array = []
@@ -86,6 +86,7 @@ func _body_setup(roles: PackedInt32Array, query: CollisionQuery) -> Dictionary:
 	setup["slot_vehicles"] = vehicles
 	setup["config"] = KartDataLoader.load_config().pack_native()
 	setup["surfaces"] = packed["surfaces"]
+	setup["walls"] = WallAttrSet.load_checked(WallAttrSet.CORE_PATH).pack_native()
 	setup["query"] = query
 	return setup
 
@@ -534,7 +535,7 @@ func test_unknown_surface_counter_counts_through_race_sim_and_survives_place(do_
 
 func test_setup_with_some_body_keys_but_not_all_is_refused() -> void:
 	var query: CollisionQuery = _query(DriveFixtures.ROAD_ID)
-	for key: String in ["slot_vehicles", "config", "surfaces", "query"]:
+	for key: String in ["slot_vehicles", "config", "surfaces", "walls", "query"]:
 		var setup: Dictionary = _body_setup(PackedInt32Array([0]), query)
 		setup.erase(key)
 		assert_str(RaceSim.validate_packed(setup)).contains("setup.%s" % key)

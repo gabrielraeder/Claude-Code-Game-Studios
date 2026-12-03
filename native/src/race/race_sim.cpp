@@ -77,9 +77,11 @@ Dictionary drive_packed(const Variant &p_vehicle, const Variant &p_surfaces) {
 }
 
 /// "" when the optional body keys of `p_packed` are absent or all valid, otherwise one message naming the key or the slot.
+/// The wall table (`walls`, TD-020) is checked whole by KartBody::validate_wall_attrs and against every slot's vehicle by the
+/// per-vehicle E-24 check set_wall_attrs runs, so create() never meets a set_wall_attrs refusal after it has built a body.
 /// `p_roles` are the already validated slot roles. Load time only.
 String body_setup_problem(const Dictionary &p_packed, const PackedInt32Array &p_roles) {
-	const bool any = p_packed.has("slot_vehicles") || p_packed.has("config") || p_packed.has("surfaces") || p_packed.has("query");
+	const bool any = p_packed.has("slot_vehicles") || p_packed.has("config") || p_packed.has("surfaces") || p_packed.has("walls") || p_packed.has("query");
 	if (!any) {
 		return String();
 	}
@@ -91,10 +93,13 @@ String body_setup_problem(const Dictionary &p_packed, const PackedInt32Array &p_
 		problem = check_key(p_packed, "surfaces", Variant::DICTIONARY);
 	}
 	if (problem.is_empty()) {
+		problem = check_key(p_packed, "walls", Variant::PACKED_FLOAT64_ARRAY);
+	}
+	if (problem.is_empty()) {
 		problem = check_key(p_packed, "query", Variant::OBJECT);
 	}
 	if (!problem.is_empty()) {
-		return problem + " (the body keys slot_vehicles, config, surfaces and query come together)";
+		return problem + " (the body keys slot_vehicles, config, surfaces, walls and query come together)";
 	}
 	const Variant query_value = p_packed.get("query", Variant());
 	Object *query_object = query_value.get_validated_object();
@@ -105,6 +110,11 @@ String body_setup_problem(const Dictionary &p_packed, const PackedInt32Array &p_
 	const Array vehicles = p_packed.get("slot_vehicles", Variant());
 	if (vehicles.size() != p_roles.size()) {
 		return String("setup.slot_vehicles: needs one entry per slot (") + String::num_int64(p_roles.size()) + "), got " + String::num_int64(vehicles.size());
+	}
+	const PackedFloat64Array walls = p_packed.get("walls", Variant());
+	problem = KartBody::validate_wall_attrs(walls);
+	if (!problem.is_empty()) {
+		return String("setup.walls: ") + problem;
 	}
 	const Variant config = p_packed.get("config", Variant());
 	const Variant surfaces = p_packed.get("surfaces", Variant());
@@ -123,6 +133,15 @@ String body_setup_problem(const Dictionary &p_packed, const PackedInt32Array &p_
 		problem = KartBody::validate_packed(body_packed(vehicle, config));
 		if (problem.is_empty()) {
 			problem = DriveState::validate_packed(drive_packed(vehicle, surfaces));
+		}
+		if (problem.is_empty()) {
+			// The vehicle is valid here (KartBody::validate_packed parsed it), so parse_vehicle fills `params`.
+			dk::VehicleParams params;
+			dk::parse_vehicle(vehicle, &params);
+			problem = KartBody::scrape_factor_problem_for(params, walls);
+			if (!problem.is_empty()) {
+				problem = String("setup.walls: ") + problem;
+			}
 		}
 		if (!problem.is_empty()) {
 			return where + problem;
@@ -272,7 +291,7 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 	for (int64_t i = 0; i < keys.size(); i++) {
 		const Variant key = keys[i];
 		const String name = key.get_type() == Variant::STRING || key.get_type() == Variant::STRING_NAME ? String(key) : String();
-		if (name != "schema_version" && name != "slot_count" && name != "slot_roles" && name != "seeds" && name != "event_capacity" && name != "slot_vehicles" && name != "config" && name != "surfaces" && name != "query") {
+		if (name != "schema_version" && name != "slot_count" && name != "slot_roles" && name != "seeds" && name != "event_capacity" && name != "slot_vehicles" && name != "config" && name != "surfaces" && name != "walls" && name != "query") {
 			return String("setup: unknown key ") + String(key);
 		}
 	}
@@ -365,6 +384,7 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 		const Array vehicles = p_packed.get("slot_vehicles", Variant());
 		const Variant config = p_packed.get("config", Variant());
 		const Variant surfaces = p_packed.get("surfaces", Variant());
+		const PackedFloat64Array walls = p_packed.get("walls", Variant());
 		const Variant query_value = p_packed.get("query", Variant());
 		Object *query_object = query_value.get_validated_object();
 		sim->query = Ref<CollisionQuery>(Object::cast_to<CollisionQuery>(query_object));
@@ -379,6 +399,10 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 			sim->bodies[(size_t)s] = KartBody::create(body_packed(vehicle, config));
 			sim->drives[(size_t)s] = DriveState::create(drive_packed(vehicle, surfaces));
 			ERR_FAIL_COND_V_MSG(sim->bodies[(size_t)s].is_null() || sim->drives[(size_t)s].is_null(), Ref<RaceSim>(), "RaceSim.create: a slot's body or drive state could not be built");
+			// The course wall table (TD-020). validate_packed already ran the checks set_wall_attrs runs (the table and this
+			// slot's E-24), so this cannot refuse; the sim is not yet registered or built if it ever did, and its destructor
+			// disposes the bodies built so far.
+			sim->bodies[(size_t)s]->set_wall_attrs(walls);
 			sim->drives[(size_t)s]->reset();
 		}
 		sim->with_bodies = true;

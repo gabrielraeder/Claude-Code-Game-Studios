@@ -823,10 +823,14 @@ String KartBody::validate_wall_attrs(const PackedFloat64Array &p_table) {
 }
 
 String KartBody::scrape_factor_problem(const PackedFloat64Array &p_table) const {
-	const double worst_angle_mult = std::max(1.0, vehicle.wall_scrape_friction_mult);
+	return scrape_factor_problem_for(vehicle, p_table);
+}
+
+String KartBody::scrape_factor_problem_for(const dk::VehicleParams &p_vehicle, const PackedFloat64Array &p_table) {
+	const double worst_angle_mult = std::max(1.0, p_vehicle.wall_scrape_friction_mult);
 	for (int64_t i = 0; i < p_table.size(); i += dk::WALL_ATTR_ROW_STRIDE) {
 		const double scrape = p_table[i + 1];
-		if (vehicle.wall_friction_drag * worst_angle_mult * scrape >= (double)DogworksCore::SIM_HZ) {
+		if (p_vehicle.wall_friction_drag * worst_angle_mult * scrape >= (double)DogworksCore::SIM_HZ) {
 			return String("KartBody wall attrs: row ") + String::num_int64(i / dk::WALL_ATTR_ROW_STRIDE) + String(" has scrape_drag_mult ") + String::num(scrape) + String(", which makes this vehicle's scrape speed factor <= 0 (Track Collision E-24)");
 		}
 	}

@@ -135,6 +135,12 @@ public:
 	/// every id a whole number in 0..255 and not repeated, both multipliers finite and >= 0, and scrape_drag_mult below
 	/// WALL_SCRAPE_DRAG_MULT_LIMIT (Track Collision E-24). Otherwise the first problem. Load time only (allocates a String on a problem).
 	static String validate_wall_attrs(const PackedFloat64Array &p_table);
+	/// "" when every row of the table `p_table` (already accepted by `validate_wall_attrs`) keeps the GDD 4.2 scrape factor of
+	/// the vehicle `p_vehicle` above 0, otherwise the first row's problem (Track Collision E-24 per vehicle: wall_friction_drag x
+	/// max(1, wall_scrape_friction_mult) x scrape_drag_mult >= SIM_HZ). Not bound. The check `set_wall_attrs` runs on its own
+	/// vehicle; `RaceSim` runs it per slot while it validates its setup, so `RaceSim.create` refuses before it builds anything
+	/// (TD-020). Load time only (allocates a String on a problem).
+	static String scrape_factor_problem_for(const dogworks::kart::VehicleParams &p_vehicle, const PackedFloat64Array &p_table);
 	/// GDScript: `set_wall_attrs(table: PackedFloat64Array) -> void`. Load time only (call after `create()`, before the first step).
 	/// Replaces the wall attribute table the wall response reads by the hit's `wall_attr` (ADR-0002): every id starts at the
 	/// identity (scrape drag 1, bounce 1, the WallAttr defaults) and the rows of `table` overwrite theirs. A body that is never
