@@ -174,3 +174,35 @@ static func ground_with_x_wall() -> TrackCollisionData:
 	var faces: PackedVector3Array = PackedVector3Array()
 	append_wall(faces, Vector3(0, 0, -WALL_HALF_LENGTH), Vector3(0, 0, WALL_HALF_LENGTH), Vector3(0, WALL_HEIGHT, 0), Vector3.RIGHT)
 	return ground_with_wall_shapes([faces])
+
+
+## Story 015: a flat run-up at y = 0 for z in [0, HALF_SIZE], a ramp over z in [-[param length], 0] rising along -Z by
+## [param degrees], then flat ground at y = 0 again past the lip (z < -length): a kart heading -Z climbs the ramp and leaves
+## it at the lip, [param length] x tan(degrees) m above the landing ground.
+static func ramp_lip_ground(degrees: float, length: float) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	var rise: float = tan(deg_to_rad(degrees))
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, 0.0, HALF_SIZE, 0.0, 0.0, 0.0)
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, -length, 0.0, 0.0, -rise, 0.0)
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, -HALF_SIZE, -length, 0.0, 0.0, 0.0)
+	var data: TrackCollisionData = _data(faces, ids)
+	data.probe_point = Vector3(0.0, PROBE_HEIGHT, 1.0)
+	return data
+
+
+## Story 015: a deck [param height] m high for z < 0 carrying surface [param deck_id], and ground at y = 0 for z > 0 carrying
+## [param low_id]: a ledge a kart heading +Z drives off (both ids must be in CollisionFixtures.non_contiguous_registry()).
+static func ledge_ground(height: float, deck_id: int, low_id: int) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, -HALF_SIZE, 0.0, 0.0, 0.0, height)
+	_append_quad(faces, ids, -HALF_SIZE, HALF_SIZE, 0.0, HALF_SIZE, 0.0, 0.0, 0.0)
+	ids[0] = deck_id
+	ids[1] = deck_id
+	ids[2] = low_id
+	ids[3] = low_id
+	var data: TrackCollisionData = _data(faces, ids)
+	data.probe_point = Vector3(0.0, height + PROBE_HEIGHT, -1.0)
+	data.probe_surface_id = deck_id
+	return data

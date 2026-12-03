@@ -477,6 +477,141 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
 	return valid;
 }
 
+void KartBody::measure_contact(GroundContact &r_c) const {
+	Vector3 mean_point;
+	Vector3 normal_sum;
+	double mean_height = 0.0;
+	int64_t ids[dk::MAX_RAYS];
+	double plane_dist_sq[dk::MAX_RAYS];
+	int n = 0;
+	int mask = 0;
+	int nearest = -1;
+	double nearest_dist_sq = 0.0;
+	for (int i = 0; i < (int)vehicle.ground_probe_points.size(); i++) {
+		if (!hit_valid[i]) {
+			continue;
+		}
+		const GroundHit &hit = *hits[i].ptr();
+		const Vector3 offset = hit.point - position;
+		const Vector3 planar = offset - up * offset.dot(up);
+		mean_point += hit.point;
+		normal_sum += hit.normal;
+		mean_height += (double)offset.dot(up);
+		mask |= 1 << i;
+		ids[n] = hit.surface_id;
+		plane_dist_sq[n] = planar.length_squared();
+		// Support: the hit nearest the centre of mass, ties to the lower probe index (strict less keeps the first).
+		if (nearest < 0 || plane_dist_sq[n] < nearest_dist_sq) {
+			nearest = i;
+			nearest_dist_sq = plane_dist_sq[n];
+		}
+		n++;
+	}
+	mean_point /= (real_t)n;
+	mean_height /= (double)n;
+	r_c.mean_point = mean_point;
+	r_c.normal = normal_sum.length_squared() > 0.0 ? normal_sum.normalized() : up;
+	r_c.gap = -mean_height;
+	r_c.mask = mask;
+
+	// Surface: the majority; a tie goes to the lowest probe index among the tied kinds (GDD 3.1.8, E-15). The ids are stored in
+	// probe order, so the first id whose kind has the most votes is the lowest index. (The support is the hit nearest the
+	// centre of mass: a different question.)
+	int best_votes = 0;
+	for (int i = 0; i < n; i++) {
+		best_votes = std::max(best_votes, votes_of(ids, n, ids[i]));
+	}
+	for (int i = 0; i < n; i++) {
+		if (votes_of(ids, n, ids[i]) == best_votes) {
+			r_c.surface = ids[i];
+			break;
+		}
+	}
+	r_c.support = hits[nearest]->collider_id;
+	r_c.support_velocity = hits[nearest]->collider_velocity;
+}
+
+void KartBody::commit_contact(const GroundContact &p_c) {
+	ground_normal = p_c.normal;
+	surface_id = p_c.surface;
+	support_id = p_c.support;
+	support_velocity = p_c.support_velocity;
+}
+
+void KartBody::ride_spring(const GroundContact &p_c, double p_dt) {
+	// Feed-forward: the change of the contact height along up since last tick over the SAME rays (a changed ray set would read
+	// as a jump of the plane), clamped (frozen _ride_surface; the mesh form is "[inferred - confirm]").
+	double target_rate = 0.0;
+	if (has_prev_contact && p_c.mask == prev_hit_mask) {
+		target_rate = (double)(p_c.mean_point - prev_contact_point).dot(up) / p_dt;
+		target_rate = std::max(-vehicle.ride_max_target_speed, std::min(vehicle.ride_max_target_speed, target_rate));
+	}
+	prev_contact_point = p_c.mean_point;
+	prev_hit_mask = p_c.mask;
+	has_prev_contact = true;
+	const double gap = p_c.gap;
+	const double accel = vehicle.ride_spring * (0.0 - gap) + vehicle.ride_damping * (target_rate - ride_velocity);
+	ride_velocity += accel * p_dt;
+	double offset = gap + ride_velocity * p_dt;
+	if (offset < 0.0) {
+		offset = 0.0;
+		ride_velocity = std::max(ride_velocity, target_rate);
+	} else if (offset > vehicle.ride_max_gap) {
+		offset = vehicle.ride_max_gap;
+		ride_velocity = std::min(ride_velocity, target_rate);
+	}
+	position += up * (real_t)(offset - gap);
+	// ride_offset is write-only inside the step: the spring input is the gap re-measured from the rays every tick, and the
+	// position (not this field) carries the result. The field is the published offset (tests and visual consumers read it).
+	ride_offset = offset;
+}
+
+void KartBody::take_off() {
+	grounded = false;
+	air_time = 0.0;
+	hop_airborne = false;
+	events |= dk::EV_TOOK_OFF;
+	has_prev_contact = false;
+	prev_hit_mask = 0;
+	// The kart keeps its velocity (GDD 3.1.9): the spring's rate along up is part of the motion it leaves with, so it is folded
+	// into the velocity once (a hop's hop_speed leaves this way). The support velocity fold on a mover is story 021.
+	velocity += up * (real_t)ride_velocity;
+}
+
+void KartBody::hop_take_off(const GroundContact &p_c, double p_dt) {
+	// ADR-0003 section 3 (GDD P9 decided): ride_velocity = hop_speed and the kart takes off at once. For this tick only the
+	// ride_max_gap ceiling is skipped (the floor at 0 stays); from the next tick the air path and the landing apply.
+	ride_velocity = vehicle.hop_speed;
+	const double offset = std::max(0.0, p_c.gap + ride_velocity * p_dt);
+	position += up * (real_t)(offset - p_c.gap);
+	ride_offset = offset;
+	take_off();
+	hop_airborne = true;
+	events |= dk::EV_HOP_AIRBORNE;
+}
+
+void KartBody::land(const GroundContact &p_c) {
+	// Snap to the plane (not swept: an overlap it makes resolves next tick as started_inside, ADR-0003 section 4 step 6).
+	position += up * (real_t)(-p_c.gap);
+	ride_offset = 0.0;
+	ride_velocity = 0.0;
+	// Impact: the into-ground speed relative to the support, along the new up (the landing contact normal).
+	const Vector3 new_up = ground_normal;
+	land_impact = std::max(0.0, -(double)(velocity - support_velocity).dot(new_up));
+	// The up-plane part of the support velocity is subtracted on a mover by story 021. The along-up part goes; speed is taken
+	// from this velocity after the basis rebuild (step_intent).
+	velocity -= new_up * velocity.dot(new_up);
+	land_airtime = air_time;
+	land_hop_airborne = hop_airborne;
+	air_time = 0.0;
+	hop_airborne = false;
+	grounded = true;
+	events |= dk::EV_LANDED;
+	prev_contact_point = p_c.mean_point;
+	prev_hit_mask = p_c.mask;
+	has_prev_contact = true;
+}
+
 // The guards in step_intent are preconditions: RaceSim validates the query, the cursor and the finite intent at setup, so in a
 // correct run they never fire. They are not debug-only (the same input behaves the same in every build).
 void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQuery> &p_query, double p_t) {
@@ -526,106 +661,42 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		pose = Basis(up.cross(-turned), up, -turned);
 	}
 
-	// Step 5: ground rays at the moved point (cast while airborne too: story 015 re-grounds from them).
+	// Step 5: ground rays at the moved point (cast while airborne too: the landing test reads them).
 	ray_hits = cast_rays(query, pose, p_t);
 	Vector3 target_up = up;
 	double up_rate = vehicle.up_smoothing;
-	if (grounded && ray_hits == 0) {
-		// No ray hits: a grounded kart takes off (landing is story 015).
-		grounded = false;
-		air_time = 0.0;
-		events |= dk::EV_TOOK_OFF;
-		has_prev_contact = false;
-		prev_hit_mask = 0;
+	bool landed_now = false;
+	if (ray_hits > 0) {
+		GroundContact contact;
+		measure_contact(contact);
+		if (grounded) {
+			commit_contact(contact);
+			target_up = ground_normal;
+			// Step 6: the takeoff test on the gap above the contact plane, then the hop (an explicit takeoff, ADR-0003 section 3,
+			// GDD P9), otherwise the damped spring along up. A takeoff by gap wins over a hop pressed on the same tick.
+			if (contact.gap > vehicle.air_takeoff_gap) {
+				take_off();
+			} else if (p_intent.hop && vehicle.hop_speed > 0.0) {
+				hop_take_off(contact, dt);
+			} else {
+				ride_spring(contact, dt);
+			}
+		} else if (contact.gap <= dk::LANDING_GAP_EPSILON) {
+			// Landing (ADR-0003 section 5): airborne and the gap reached 0 or less (within LANDING_GAP_EPSILON). The contact (surface, support, normal) is taken
+			// on this tick, so a landing on mud reads mud at once (Track Collision AC-5).
+			commit_contact(contact);
+			target_up = ground_normal;
+			land(contact);
+			landed_now = true;
+		}
+		// Airborne with the gap still above 0: surface, support and ground normal are kept (the surface of the last ground).
 	} else if (grounded) {
-		Vector3 mean_point;
-		Vector3 normal_sum;
-		double mean_height = 0.0;
-		int64_t ids[dk::MAX_RAYS];
-		double plane_dist_sq[dk::MAX_RAYS];
-		int n = 0;
-		int mask = 0;
-		int nearest = -1;
-		double nearest_dist_sq = 0.0;
-		for (int i = 0; i < (int)vehicle.ground_probe_points.size(); i++) {
-			if (!hit_valid[i]) {
-				continue;
-			}
-			const GroundHit &hit = *hits[i].ptr();
-			const Vector3 offset = hit.point - position;
-			const Vector3 planar = offset - up * offset.dot(up);
-			mean_point += hit.point;
-			normal_sum += hit.normal;
-			mean_height += (double)offset.dot(up);
-			mask |= 1 << i;
-			ids[n] = hit.surface_id;
-			plane_dist_sq[n] = planar.length_squared();
-			// Support: the hit nearest the centre of mass, ties to the lower probe index (strict less keeps the first).
-			if (nearest < 0 || plane_dist_sq[n] < nearest_dist_sq) {
-				nearest = i;
-				nearest_dist_sq = plane_dist_sq[n];
-			}
-			n++;
-		}
-		mean_point /= (real_t)n;
-		mean_height /= (double)n;
-		ground_normal = normal_sum.length_squared() > 0.0 ? normal_sum.normalized() : up;
-		target_up = ground_normal;
-
-		// Surface: the majority; a tie goes to the lowest probe index among the tied kinds (GDD 3.1.8, E-15). The ids are stored in
-		// probe order, so the first id whose kind has the most votes is the lowest index. (The support below is the hit nearest the
-		// centre of mass: a different question.)
-		int best_votes = 0;
-		for (int i = 0; i < n; i++) {
-			best_votes = std::max(best_votes, votes_of(ids, n, ids[i]));
-		}
-		for (int i = 0; i < n; i++) {
-			if (votes_of(ids, n, ids[i]) == best_votes) {
-				surface_id = ids[i];
-				break;
-			}
-		}
-		support_id = hits[nearest]->collider_id;
-		support_velocity = hits[nearest]->collider_velocity;
-
-		// Step 6: gap above the contact plane, then the takeoff test and the damped spring along up.
-		const double gap = -mean_height;
-		if (gap > vehicle.air_takeoff_gap) {
-			grounded = false;
-			air_time = 0.0;
-			events |= dk::EV_TOOK_OFF;
-			has_prev_contact = false;
-			prev_hit_mask = 0;
-		} else {
-			// Feed-forward: the change of the contact height along up since last tick over the SAME rays (a changed ray set
-			// would read as a jump of the plane), clamped (frozen _ride_surface; the mesh form is "[inferred - confirm]").
-			double target_rate = 0.0;
-			if (has_prev_contact && mask == prev_hit_mask) {
-				target_rate = (double)(mean_point - prev_contact_point).dot(up) / dt;
-				target_rate = std::max(-vehicle.ride_max_target_speed, std::min(vehicle.ride_max_target_speed, target_rate));
-			}
-			prev_contact_point = mean_point;
-			prev_hit_mask = mask;
-			has_prev_contact = true;
-			const double accel = vehicle.ride_spring * (0.0 - gap) + vehicle.ride_damping * (target_rate - ride_velocity);
-			ride_velocity += accel * dt;
-			double offset = gap + ride_velocity * dt;
-			if (offset < 0.0) {
-				offset = 0.0;
-				ride_velocity = std::max(ride_velocity, target_rate);
-			} else if (offset > vehicle.ride_max_gap) {
-				offset = vehicle.ride_max_gap;
-				ride_velocity = std::min(ride_velocity, target_rate);
-			}
-			position += up * (real_t)(offset - gap);
-			// ride_offset is write-only inside the step: the spring input is the gap re-measured from the rays every tick, and the
-			// position (not this field) carries the result. The field is the published offset (tests and visual consumers read it).
-			ride_offset = offset;
-		}
+		// No ray hits (GDD E-13): a grounded kart takes off. A hop pressed on this tick does nothing more.
+		take_off();
 	}
 	if (!grounded) {
 		// Airborne (from before this tick or taking off now): up eases toward -gravity at the air rate; surface, support and
-		// ground normal stay as they were until story 015 re-grounds the body. No gravity means no target: up stays.
+		// ground normal stay as they were. No gravity means no target: up stays.
 		up_rate = vehicle.air_up_smoothing;
 		target_up = gravity.length_squared() > 0.0 ? -gravity.normalized() : up;
 	}
@@ -639,6 +710,11 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	const Vector3 flat_heading = to_f(project_unit(carried_heading_d, to_d(up), to_d(last_heading)));
 	last_heading = flat_heading;
 	basis = Basis(up.cross(-flat_heading), up, -flat_heading);
+	if (landed_now) {
+		// Landing, last part: `speed` is taken after the along-up removal (land()), from the heading the tick publishes, so the
+		// snapshot's speed equals velocity . heading exactly (Kart Physics AC-11).
+		speed = (double)velocity.dot(flat_heading);
+	}
 
 	// Step 8 (timers, knock decay) has nothing to decay yet. Step 9: the tick counter.
 	tick += 1;
@@ -757,6 +833,10 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	ride_offset = 0.0;
 	ride_velocity = 0.0;
 	air_time = 0.0;
+	hop_airborne = false;
+	land_airtime = 0.0;
+	land_impact = 0.0;
+	land_hop_airborne = false;
 	grounded = true;
 	has_prev_contact = false;
 	prev_hit_mask = 0;
@@ -901,10 +981,19 @@ Vector3 KartBody::get_wall_tangent() const { KB_GUARD("wall_tangent", Vector3())
 double KartBody::get_wall_angle() const { KB_GUARD("wall_angle", 0.0); return wall_angle; }
 double KartBody::get_applied_grip() const { KB_GUARD("applied_grip", 0.0); return applied_grip; }
 int64_t KartBody::get_tick() const { KB_GUARD("tick", -1); return tick; }
+double KartBody::get_air_time() const { KB_GUARD("air_time", 0.0); return air_time; }
+bool KartBody::is_hop_airborne() const { KB_GUARD("hop_airborne", false); return hop_airborne; }
+double KartBody::get_land_airtime() const { KB_GUARD("land_airtime", 0.0); return land_airtime; }
+double KartBody::get_land_impact() const { KB_GUARD("land_impact", 0.0); return land_impact; }
+bool KartBody::get_land_hop_airborne() const { KB_GUARD("land_hop_airborne", false); return land_hop_airborne; }
 
 void KartBody::clear_events() {
 	ERR_FAIL_COND_MSG(!built, "KartBody.clear_events: the object is not built (use KartBody.create)");
 	events = 0;
+	// The landing payload goes with its bit (ADR-0003 section 8): cleared together.
+	land_airtime = 0.0;
+	land_impact = 0.0;
+	land_hop_airborne = false;
 }
 
 PackedFloat32Array KartBody::snapshot_row() const {
@@ -960,8 +1049,15 @@ void KartBody::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_wall_tangent"), &KartBody::get_wall_tangent);
 	ClassDB::bind_method(D_METHOD("get_wall_angle"), &KartBody::get_wall_angle);
 	ClassDB::bind_method(D_METHOD("get_applied_grip"), &KartBody::get_applied_grip);
+	ClassDB::bind_method(D_METHOD("get_air_time"), &KartBody::get_air_time);
+	ClassDB::bind_method(D_METHOD("is_hop_airborne"), &KartBody::is_hop_airborne);
+	ClassDB::bind_method(D_METHOD("get_land_airtime"), &KartBody::get_land_airtime);
+	ClassDB::bind_method(D_METHOD("get_land_impact"), &KartBody::get_land_impact);
+	ClassDB::bind_method(D_METHOD("get_land_hop_airborne"), &KartBody::get_land_hop_airborne);
 	ClassDB::bind_method(D_METHOD("snapshot_row"), &KartBody::snapshot_row);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TOOK_OFF", dk::EV_TOOK_OFF);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_LANDED", dk::EV_LANDED);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_HOP_AIRBORNE", dk::EV_HOP_AIRBORNE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TELEPORTED", dk::EV_TELEPORTED);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_WALL_TOUCH", dk::EV_WALL_TOUCH);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_WALL_IMPACT", dk::EV_WALL_IMPACT);

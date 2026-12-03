@@ -4,13 +4,13 @@
 /// through the wall slide loop (story 013) with the wall response on the first real contact (story 014: impact or
 /// scrape on `speed`, rebound on `velocity`, turnback on the heading; GDD 3.1.5, 4.4 to 4.8), casts 2 to 4 ground rays
 /// through the native CollisionQuery, runs one damped ride spring along up, and smooths up toward the ground normal
-/// (then rebuilds the Basis from up and heading). Air and landing (015), platforms (021), knock and contact (022) are
-/// stubs. Takeoff is detected and the body then falls under its own gravity vector; nothing re-grounds it yet.
+/// (then rebuilds the Basis from up and heading). Story 015: takeoff (no ray hit, or the gap above air_takeoff_gap), the hop
+/// as an explicit takeoff (hop_speed > 0), ballistic air under the body's gravity vector, and the landing (gap <= 0: snap,
+/// impact, along-up removal, speed) with EV_LANDED and its payload. Platforms (021), knock and contact (022) are stubs.
 ///
-/// CALLER CONTRACT (story 012 and RaceSim): (1) a body that takes off stays airborne until story 015 adds landing, so do
-/// not wire KartBody into a race before story 015. (2) `events` accumulates: RaceSim calls `clear_events()` once per tick,
-/// before `step` (after the end-of-tick snapshot, ADR-0003 section 4 step 12). (3) The guards in `step_intent` are
-/// preconditions that RaceSim validates once at setup; they never fire in a correct run.
+/// CALLER CONTRACT (story 012 and RaceSim): (1) `events` accumulates: RaceSim calls `clear_events()` once per tick, before
+/// `step` (after the end-of-tick snapshot, ADR-0003 section 4 step 12); the landing payload clears with it. (2) The guards in
+/// `step_intent` are preconditions that RaceSim validates once at setup; they never fire in a correct run.
 
 #include "collision/collision_constants.h"
 #include "collision/collision_query.h"
@@ -35,13 +35,19 @@ namespace dogworks {
 namespace kart {
 
 /// Event bits kept in the body (ADR-0003 section 8 table). Bits 0 to 6 are the wire bits.
+/// Wire bit 0: the kart left the ground this tick (no ray hit, the gap above air_takeoff_gap, or a hop).
 constexpr int64_t EV_TOOK_OFF = 1 << 0;
+/// Wire bit 1: the kart landed this tick. Payload: get_land_airtime(), get_land_impact(), get_land_hop_airborne() (the
+/// snapshot row has no slots for them).
+constexpr int64_t EV_LANDED = 1 << 1;
 /// Wire bit 2: the tick's wall response was a scrape (a soft wall hit, a touch included). Payload: get_wall_angle().
 constexpr int64_t EV_WALL_TOUCH = 1 << 2;
 /// Wire bit 3: the tick's wall response was an impact (angle >= wall_impact_threshold_angle, cooldown clear; a hard wall hit).
 /// Exclusive with EV_WALL_TOUCH within one tick. Payload: get_wall_angle().
 constexpr int64_t EV_WALL_IMPACT = 1 << 3;
 constexpr int64_t EV_TELEPORTED = 1 << 5;
+/// Wire bit 6: the takeoff of this tick was a hop (ADR-0003 section 3, GDD P9); mirrors hop_airborne.
+constexpr int64_t EV_HOP_AIRBORNE = 1 << 6;
 /// Local-only event bits (ADR-0003 section 8 table; bits 8 and above never go on the wire, and the snapshot row carries none of
 /// them). EV_DEPENETRATED (bit 8) is set by every push-out AND by the wall-top guard (the GDD says the guard sets "depenetrated
 /// with the guard cause"); EV_DEPEN_GUARD (bit 9) adds the guard cause; EV_DEPEN_MOVER (bit 10) adds the cause "a mover overlapped
@@ -92,6 +98,11 @@ constexpr double REBOUND_FACTOR_MAX = 2.0;
 /// the GDD's stated bound; `set_wall_attrs` also checks the body's own vehicle exactly (`scrape_factor_problem`). The GDD
 /// rule as a number, not tuning: WallAttrSet.SCRAPE_DRAG_MULT_LIMIT holds the same value (a test pins both).
 constexpr double WALL_SCRAPE_DRAG_MULT_LIMIT = 75.0;
+/// Gap (m) above the contact plane at or below which an airborne kart lands (ADR-0003 section 5: "the gap reaches 0 or less").
+/// A touchdown that is exact in real arithmetic must land on that tick: float32 positions leave about 1.5e-8 m in the AC-11
+/// flight, which would delay the landing by a tick and add one tick of gravity to the impact. 0.1 mm, below anything visible;
+/// a numeric guard, not tuning.
+constexpr double LANDING_GAP_EPSILON = 1e-4;
 /// Most ground rays (MAX_PROBE_POINTS, as an int for the member arrays).
 constexpr int MAX_RAYS = 4;
 static_assert(MAX_RAYS == MAX_PROBE_POINTS, "ray arrays hold one entry per probe point");
@@ -245,6 +256,17 @@ public:
 	double get_applied_grip() const;
 	/// Last stepped tick (-1 before the first step).
 	int64_t get_tick() const;
+	/// Air state and landing payload (story 015; ADR-0003 sections 2 and 8). Each refuses on an unbuilt body.
+	/// Seconds since the takeoff while airborne (counts every airborne integration, the landing tick included); 0 on the ground.
+	double get_air_time() const;
+	/// True while the flight was started by a hop (EV_HOP_AIRBORNE); false on the ground and after any other takeoff.
+	bool is_hop_airborne() const;
+	/// EV_LANDED payload: the air time of the flight that ended (s). Kept until clear_events() or place().
+	double get_land_airtime() const;
+	/// EV_LANDED payload: the into-ground speed (m/s, >= 0) relative to the support along the landing contact normal.
+	double get_land_impact() const;
+	/// EV_LANDED payload: hop_airborne of the flight that ended (a hop-only flight never counts as trick airtime).
+	bool get_land_hop_airborne() const;
 	/// GDScript: `snapshot_row() -> PackedFloat32Array`. The write_row() row as an array. Allocates: tests only.
 	PackedFloat32Array snapshot_row() const;
 
@@ -321,6 +343,31 @@ private:
 	/// Turnback (ADR-0003 section 5 step 3): after the wall phase, turns `r_heading` about `p_up` toward the wall tangent by at most
 	/// turnback_rate x dt while touching a wall or while the slide time runs, with speed > 0. Returns true when it turned.
 	bool apply_turnback(const Vector3 &p_up, double p_dt, Vector3 &r_heading);
+	/// The contact of the tick's valid ground hits (ADR-0003 section 5): mean hit point, contact normal, gap above the plane along
+	/// up, majority surface, support (the hit nearest the centre of mass) and the mask of the rays that hit.
+	struct GroundContact {
+		Vector3 mean_point;
+		Vector3 normal;
+		double gap = 0.0;
+		int64_t surface = 0;
+		int64_t support = 0;
+		Vector3 support_velocity;
+		int mask = 0;
+	};
+	/// Measures the contact of the valid hits into `r_c`. Needs at least one valid hit. Changes no state.
+	void measure_contact(GroundContact &r_c) const;
+	/// Takes the contact as the ground state: ground normal, surface id, support id and support velocity.
+	void commit_contact(const GroundContact &p_c);
+	/// Step 6 grounded: the damped ride spring along up with the feed-forward, clamped to [0, ride_max_gap].
+	void ride_spring(const GroundContact &p_c, double p_dt);
+	/// Takeoff (ADR-0003 section 5): airborne, air time 0, EV_TOOK_OFF, the spring rate folded into the velocity along up.
+	void take_off();
+	/// The hop (ADR-0003 section 3): ride_velocity = hop_speed, the spring move without the ceiling clamp, then take_off() with
+	/// hop_airborne and EV_HOP_AIRBORNE.
+	void hop_take_off(const GroundContact &p_c, double p_dt);
+	/// Landing (ADR-0003 section 5): snap to the plane, impact, along-up removal, EV_LANDED with its payload. The caller has
+	/// committed the contact and takes `speed` after the basis rebuild.
+	void land(const GroundContact &p_c);
 	/// Casts the ground rays from the pose `p_pose` into the scratch arrays. Returns the hit count.
 	int cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t);
 
@@ -348,6 +395,12 @@ private:
 	double ride_offset = 0.0;
 	double ride_velocity = 0.0;
 	double air_time = 0.0;
+	/// This flight was started by a hop alone (ADR-0003 section 2); never counts as trick airtime.
+	bool hop_airborne = false;
+	/// EV_LANDED payload (ADR-0003 section 8), cleared with the event bits.
+	double land_airtime = 0.0;
+	double land_impact = 0.0;
+	bool land_hop_airborne = false;
 	bool grounded = true;
 	int64_t surface_id = 0;
 	int64_t support_id = 0;
