@@ -289,11 +289,10 @@ func _scrape_limit_error(path: String, scrape: float) -> String:
 	return "WallAttrSet.load_checked: %s attribute grinder has scrape_drag_mult %s, outside [0, %s) (Track Collision E-24: the scrape speed factor would be <= 0)" % [path, scrape, WallAttrSet.SCRAPE_DRAG_MULT_LIMIT]
 
 
-func test_wall_attr_set_scrape_limit_is_the_gdd_e24_bound_and_matches_native() -> void:
-	# Assert: 75 = 1 / (0.8 x 1 x 1/60); the native table check refuses at the same value and accepts just below it.
+func test_wall_attr_set_scrape_limit_is_the_gdd_e24_bound() -> void:
+	# Assert: 75 = 1 / (0.8 x 1 x 1/60). The native side is pinned to this constant in kart_body_wall_response_test.gd
+	# (test_validate_wall_attrs_refuses_scrape_at_or_above_the_e24_limit; this suite names no native class).
 	assert_float(WallAttrSet.SCRAPE_DRAG_MULT_LIMIT).is_equal(SCRAPE_AT_LIMIT)
-	assert_str(KartBody.validate_wall_attrs(PackedFloat64Array([1.0, SCRAPE_AT_LIMIT, 1.0]))).contains("scrape_drag_mult")
-	assert_str(KartBody.validate_wall_attrs(PackedFloat64Array([1.0, SCRAPE_BELOW_LIMIT, 1.0]))).is_empty()
 
 
 func test_wall_attr_set_load_checked_accepts_scrape_just_below_the_limit() -> void:
