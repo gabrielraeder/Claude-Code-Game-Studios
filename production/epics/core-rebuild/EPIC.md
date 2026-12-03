@@ -34,7 +34,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 14 | 011 | DriveState speed, cap and floor surfaces | Logic | Complete | ADR-0003 |
 | 15 | 012 | First-slice budget: KartBody + drive() vs 0.3 ms | Integration | Complete | ADR-0003 |
 | 16 | 013 | KartBody wall slide loop and push-out | Logic | Complete | ADR-0003, ADR-0002 |
-| 17 | 014 | KartBody wall response: impact, scrape, rebound, turnback | Logic | In Progress | ADR-0003, ADR-0002 |
+| 17 | 014 | KartBody wall response: impact, scrape, rebound, turnback | Logic | Complete | ADR-0003, ADR-0002 |
 | 18 | 015 | KartBody air: takeoff, landing and hop | Logic | Ready | ADR-0003, ADR-0002 |
 | 19 | 016 | DriveState drift start, charge, tiers and release | Logic | Ready | ADR-0003 |
 | 20 | 017 | DriveState drift end conditions, air drift and boost merge | Logic | Ready | ADR-0003 |

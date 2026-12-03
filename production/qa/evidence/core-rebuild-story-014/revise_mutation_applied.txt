@@ -1,0 +1,4 @@
+M1 clamp removed: 1
+M2 E-24 table check off: 1
+M3 E-24 vehicle check off: 1
+M4 max angle > 0 off: 1

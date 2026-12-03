@@ -1,0 +1,12 @@
+mutation_build 0
+mutation_kart_body_wall_response_test 100
+mutation_vehicle_data_fork_test 100
+mutation_surface_and_wall_registries_test 100
+restored_clean 0
+build 0
+check 0
+core_greps 1
+exit_safety 0
+unit 0
+regression 1
+finished

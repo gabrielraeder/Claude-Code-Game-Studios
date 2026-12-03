@@ -1,7 +1,7 @@
 # Story 014: KartBody wall response: impact, scrape, rebound, turnback
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
@@ -54,10 +54,13 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/core/kart/kart_body.gd` (wall response)
+- `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (wall response, rebound clamp, E-24 checks)
+- `native/src/kart/vehicle_params.h`, `native/src/kart/vehicle_params.cpp`, `native/src/kart/kart_data_check.h` (wall angle load checks)
+- `src/core/collision/wall_attr.gd`, `src/core/collision/wall_attr_set.gd` (pack_native, E-24 refusal, bounce check)
+- `src/data/vehicle_stats.gd` (wall angle load checks)
 - `tests/unit/kart/kart_body_wall_response_test.gd` (new)
+- `tests/unit/kart/kart_body_slide_test.gd`, `tests/unit/kart/vehicle_data_fork_test.gd`, `tests/unit/collision/surface_and_wall_registries_test.gd`
+- `tests/unit/collision/fixtures/wall_attr_set_scrape_{below,at,above}_limit.tres` (new)
 
 ---
 
@@ -71,7 +74,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/kart/kart_body_wall_response_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (2026-12-03)
 
 ---
 
@@ -79,3 +82,29 @@
 
 - Depends on: `production/epics/core-rebuild/story-013-kart-wall-slide-and-pushout.md`
 - Unlocks: `production/epics/core-rebuild/story-015-kart-air-takeoff-landing-hop.md`, `production/epics/core-rebuild/story-022-kart-contact-local.md`
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: Advisory: (1) RaceSim does not pass the course WallAttrSet yet, so races use identity walls; rough walls are proven at unit level only (TD-020); (2) GDD and ADR text drift (P1/P2 still "open", Track Collision §4.3 bounce formula, AC-9 "behind a flag") fixed in c215d5d with the owner's C5 = B decision (rebound factor clamped to [1, 2], E-24 refused at load); (3) the wall timers age between steps 3 and 4, not at step 8 (ADR-0003 §4 amended 2026-12-03). TD-015 resolved by this story.
+**Test Evidence**: tests/unit/kart/kart_body_wall_response_test.gd (43 tests), plus kart_body_slide_test.gd, vehicle_data_fork_test.gd and surface_and_wall_registries_test.gd additions; production/qa/evidence/core-rebuild-story-014/ (revise_final_codes.txt: parse, check, core_greps, exit_safety, unit 680/680, regression all PASS, golden unchanged; mutations `>=`→`>`, clamp, both E-24 checks and the max-angle check all killed). Commits 4e87145, c215d5d, dd7f8fa, 34de594.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: CONCERNS, all three should-fix items revised 2026-12-03 on the owner's yes); qa-lead (QL-TEST-COVERAGE: GAPS, gaps 1-7 and 9 closed, gap 8 closed by the C5 decision); engine check by godot-gdextension-specialist: no problems (its divide-by-zero note closed by the wall angle load checks)
+
+## Calls beyond the design
+- New API `KartBody.set_wall_attrs` / static `validate_wall_attrs` fed by `WallAttrSet.pack_native()` (native/src/kart/kart_body.cpp, src/core/collision/wall_attr_set.gd); RaceSim wiring is TD-020 · kept 2026-12-03
+- Unknown id or `WALL_ATTR_NONE` reads the identity attribute; a `WALL_ATTR_NONE` contact is a scrape with no impact, rebound or turnback (kart_body.cpp) · kept 2026-12-03
+- The response runs once per tick, on the first contact moving into the wall (`v_into > 0`); a resting contact does not use it up (kart_body.cpp; GDD §3.1.5 and ADR-0003 §5 amended) · kept 2026-12-03
+- Incidence angle from the velocity relative to the wall, flattened onto the up plane (kart_body.cpp) · kept 2026-12-03
+- Named guards `WALL_ANGLE_SPEED_EPSILON` 1e-4 m/s, `WALL_ANGLE_SNAP_DEG` 1e-4°, `WALL_TIMER_EPSILON` 1e-9 s (kart_body.h) · kept 2026-12-03
+- Wall timers age after the grip clamp reads them and before the wall phase (kart_body.cpp; ADR-0003 §4 amended) · kept 2026-12-03
+- A touch (fraction 1.0) is a scrape with no rebound (kart_body.cpp) · kept 2026-12-03
+- Rebound also applies to resting and push-out contacts; story 013's flush-resting test moved to a bounce-0 table, with a bounce-1 companion test (kart_body_slide_test.gd) · kept 2026-12-03
+- `EV_WALL_TOUCH` (bit 2) and `EV_WALL_IMPACT` (bit 3) are exclusive in a tick; `wall_angle` only through `get_wall_angle()` (kart_body.h) · kept 2026-12-03
+- Turnback: a resting touch turns at the 0° rate (30°/s); a head-on tie turns toward up × n; heading turned after the wall phase; only the rate resets, the tangent keeps its last value; an airborne kart can still turn during slide time (story 015 note) (kart_body.cpp) · kept 2026-12-03
+- `place()` clears all wall response state but keeps the attribute table (kart_body.cpp) · kept 2026-12-03
+- Applied grip reads 0 after an airborne tick (kart_body.cpp) · kept 2026-12-03
+- Rebound factor clamp bounds as named rule constants `REBOUND_FACTOR_MIN/MAX` (kart_body.h:87-88) · kept 2026-12-03
+- E-24: the table check uses the GDD bound 75 (`WALL_SCRAPE_DRAG_MULT_LIMIT`, `WallAttrSet.SCRAPE_DRAG_MULT_LIMIT`); `set_wall_attrs` also checks the exact per-vehicle bound `drag × max(1, wall_scrape_friction_mult) × W ≥ SIM_HZ` (kart_body.cpp:825) · kept 2026-12-03
+- `WallAttrSet.load_checked` also refuses a non-finite or negative `bounce_mult` (wall_attr_set.gd:113) · kept 2026-12-03
+- Vehicle wall angles capped at `WALL_ANGLE_MAX_DEG` = 90 (vehicle_params.h:38, vehicle_stats.gd:238) · kept 2026-12-03
+- Test thresholds `FADE_REST_TICKS` = 20 and `ALONG_WALL_MIN` = 1.0 m (kart_body_wall_response_test.gd:97, :115) · kept 2026-12-03
