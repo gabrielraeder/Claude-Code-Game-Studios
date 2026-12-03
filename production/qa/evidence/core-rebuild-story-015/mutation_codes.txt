@@ -1,0 +1,26 @@
+M1_diff_lines 2
+M1_build 0
+M1_unit 100
+M1   res://tests/unit/kart/kart_body_air_test.gd > test_launched_5_m_s_along_up_lands_after_0_5_s_with_impact_5 FAILED 6ms
+M1   res://tests/unit/kart/kart_body_air_test.gd > test_speed_after_a_landing_on_a_slope_is_velocity_dot_heading FAILED 7ms
+M1   res://tests/unit/kart/kart_body_air_test.gd > test_speed_after_a_driving_hop_is_velocity_dot_heading FAILED 7ms
+M1 Statistics: 14 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 212ms
+M1_restore 0
+M2_diff_lines 2
+M2_build 0
+M2_unit 100
+M2   res://tests/unit/kart/kart_body_air_test.gd > test_speed_after_a_landing_on_a_slope_is_velocity_dot_heading FAILED 6ms
+M2   res://tests/unit/kart/kart_body_air_test.gd > test_ramp_lip_at_26_m_s_takes_off_and_the_landing_reports_airtime_and_impact FAILED 7ms
+M2   res://tests/unit/kart/kart_body_air_test.gd > test_airborne_kart_keeps_its_surface_and_lands_on_mud_on_that_tick FAILED 7ms
+M2 Statistics: 14 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 217ms
+M2_restore 0
+M3_diff_lines 2
+M3_build 0
+M3_unit 100
+M3   res://tests/unit/kart/kart_body_air_test.gd > test_hop_takes_off_on_the_same_tick_past_the_ride_clamp_with_both_event_bits FAILED 8ms
+M3 Statistics: 14 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 212ms
+M3_restore 0
+diff_after_restore_lines 0
+rebuild 0
+recheck 0
+finished

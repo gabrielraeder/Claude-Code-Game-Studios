@@ -1,0 +1,27 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index 5925caf..e0b2b30 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -602,3 +602,3 @@ void KartBody::land(const GroundContact &p_c) {
+ 	// from this velocity after the basis rebuild (step_intent).
+-	velocity -= new_up * velocity.dot(new_up);
++	// MUTATION M1: along-up removal skipped
+ 	land_airtime = air_time;
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index 5925caf..085fbb8 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -686,3 +686,3 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
+ 			// on this tick, so a landing on mud reads mud at once (Track Collision AC-5).
+-			commit_contact(contact);
++			// MUTATION M2: landing contact not taken
+ 			target_up = ground_normal;
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index 5925caf..53aaffc 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -584,3 +584,3 @@ void KartBody::hop_take_off(const GroundContact &p_c, double p_dt) {
+ 	ride_velocity = vehicle.hop_speed;
+-	const double offset = std::max(0.0, p_c.gap + ride_velocity * p_dt);
++	const double offset = std::min(vehicle.ride_max_gap, std::max(0.0, p_c.gap + ride_velocity * p_dt)); // MUTATION M3
+ 	position += up * (real_t)(offset - p_c.gap);
