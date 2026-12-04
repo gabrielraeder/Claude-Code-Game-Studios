@@ -101,11 +101,12 @@ public:
 	void set_snapshot(double p_speed, bool p_grounded, const Vector3 &p_up);
 	/// GDScript: `drive(input_row: PackedFloat32Array, surface_id: int, dt: float) -> void`. One drive step: the driver row
 	/// (race_layout.h DRIVER_*: steer, throttle, brake, drift, hop, item use), the surface id of the snapshot and the tick
-	/// length. Writes the KartIntent read by the accessors below. Refuses (state untouched) on an unbuilt object, a wrong
+	/// length. While airborne the caller passes the last ground surface id (GDD 3.1.7: the body keeps it); the slick tail
+	/// counts down or restarts on whatever id is passed, grounded or not. Writes the KartIntent read by the accessors below. Refuses (state untouched) on an unbuilt object, a wrong
 	/// row size, a non-finite row value or dt, or a negative dt. dt = 0 changes no timer and no speed (GDD E-1).
 	void drive(const PackedFloat32Array &p_input_row, int64_t p_surface_id, double p_dt);
 	/// Native entry used by RaceSim (story 012): the same step on a row of DRIVER_STRIDE floats. Not bound. The caller
-	/// guarantees the row holds DRIVER_STRIDE floats; a NaN row value reads as 0 and a non-finite or negative dt as 0 (no
+	/// guarantees the row holds DRIVER_STRIDE floats and passes the last ground surface id while airborne (as `drive`); a NaN row value reads as 0 and a non-finite or negative dt as 0 (no
 	/// time passes). On an unbuilt or disposed object it does nothing. It never prints and never allocates.
 	void drive_native(const float *p_row, int64_t p_surface_id, double p_dt);
 	/// GDScript: `grant_boost(seconds: float) -> void`. boost_time = max(boost_time, seconds) (GDD 3.1.6, every source
@@ -155,10 +156,10 @@ public:
 	/// finite values (a NaN airtime never pays). On an unbuilt or disposed object they do nothing; never print or allocate.
 	void take_air_events_native(bool p_took_off, bool p_landed, double p_airtime, double p_impact, bool p_hop_airborne);
 	void take_pad_native(bool p_grounded, bool p_on_pad, double p_seconds);
-	/// GDScript: `reset() -> void`. Clears boost, the drift, the drive events, the spin, stall, slowdown and hit immunity
-	/// timers, the start level, the slick tail (TD-004, E-14), the rubble phase, the snapshot and the intent (race start and
-	/// respawn, GDD 3.2). The unknown
-	/// surface counter is a debug count over the whole race: it survives a reset.
+	/// GDScript: `reset() -> void`. The race start and respawn event (GDD 3.2). Clears boost, the drift and the drive
+	/// events, the spin, stall, slowdown and hit immunity timers, the start level, the trick and pad state, the slick tail
+	/// (TD-004, E-14), the rubble phase, the air yaw state, the snapshot and the intent. The unknown surface and surface
+	/// drift end counters are debug counts over the whole race: they survive a reset.
 	void reset();
 	/// GDScript: `clear_unknown_surface_count() -> void`. Sets the unknown surface counter to 0 (tests and debug tools).
 	void clear_unknown_surface_count();
@@ -246,6 +247,7 @@ private:
 	/// The surface row in force this step (GDD 3.1.7, TD-004; frozen `_update_surface`): a surface that is not neutral is in
 	/// force and sets the slick tail (tail_time > 0) or clears it (tail_time = 0); on a neutral surface (road, boost_pad,
 	/// trick_ramp, an unknown id) the tail counts down by `p_dt` and the tailed surface stays in force while it is above 0.
+	/// It reads only the id passed, grounded or not: in the air the caller passes the last ground id (GDD 3.1.7).
 	const dogworks::drive::SurfaceRow &surface_in_force(int64_t p_surface_id, double p_dt);
 	/// The drift start gate (GDD 3.1.5); starts the drift and sets DRIVE_EV_DRIFT_STARTED when every test passes.
 	void try_start_drift(double p_steer, bool p_button, const dogworks::drive::SurfaceRow &p_surface);

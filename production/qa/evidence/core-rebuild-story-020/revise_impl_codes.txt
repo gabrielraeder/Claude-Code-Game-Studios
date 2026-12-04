@@ -1,0 +1,8 @@
+head ca1dd55 native_diff_lines 58
+build 0
+check 0
+parse 0
+unit 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+Overall Summary: 226 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+finished

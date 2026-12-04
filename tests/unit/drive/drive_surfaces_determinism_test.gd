@@ -9,17 +9,25 @@ extends GdUnitTestSuite
 ##       test_slick_then_respawn_leaves_no_tail (E-14),
 ##       test_slick_to_a_neutral_surface_keeps_the_tail_counting (E-15: boost_pad, trick_ramp; E-16: an unknown id),
 ##       test_slick_to_a_pad_then_road_counts_one_tail, test_dt_0_steps_do_not_count_the_tail_down (E-1)
+##       (review revise) test_slick_to_road_tail_is_exactly_35_road_ticks (frozen parity pin),
+##       test_back_on_slick_restarts_the_tail_at_tail_time, test_slick_to_a_tailed_surface_takes_that_surface_and_its_tail,
+##       test_airborne_on_the_road_id_counts_the_tail_down, test_airborne_on_the_slick_id_keeps_the_tail_full,
+##       test_a_refused_step_leaves_the_tail_and_the_phase_untouched
 ##   Rubble (Driving and Drift AC-20, GDD 4.11, E-28)
 ##       test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance,
 ##       test_two_rubble_runs_give_bit_identical_yaw_sequences,
 ##       test_a_standing_kart_on_rubble_gets_no_wobble_and_its_phase_holds (E-28),
 ##       test_the_wobble_adds_to_the_steering_yaw, test_the_air_yaw_seed_never_holds_the_wobble (story 017 note),
 ##       test_in_the_air_and_at_dt_0_the_phase_holds, test_reset_clears_the_rubble_phase
+##       (review revise) test_the_wobble_phase_follows_the_target_speed_not_the_snapshot,
+##       test_reversing_on_rubble_wobbles_with_the_speed_magnitude, test_the_phase_holds_across_road_and_resumes_on_rubble,
+##       test_the_wobble_adds_to_the_drift_yaw
 ##   Boundary grep (Driving and Drift AC-21): tools/core_greps.sh rules "no numeric tuning literal in the native drive
 ##       per-tick region" and "native/src/drive names no CollisionQuery, KartBody or src/legacy"; their negative cases
 ##       are in tools/native_negative_checks.sh (greps_drive_*). Not a gdUnit test: unit tests do no file I/O.
 ##   Determinism (Driving and Drift AC-22)
-##       test_two_runs_of_one_input_sequence_give_bit_identical_intent_streams (two objects and a reset replay)
+##       test_two_runs_of_one_input_sequence_give_bit_identical_intent_streams (two objects and a reset replay; rows
+##       compared as bytes, so -0.0 vs 0.0 or a NaN would show)
 ## Plus the refusals of the two new bound getters.
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
@@ -28,8 +36,23 @@ const Fixtures = preload("res://tests/unit/drive/drive_fixtures.gd")
 const DT: float = Fixtures.DT
 ## Ticks on the slick before leaving it (any count of 1 or more: the tail restarts every slick tick).
 const SLICK_TICKS: int = 10
-## Upper bound on the ticks a tail can last in a test (0.6 s is 36 ticks; any bound well above works).
+## Upper bound on the ticks a tail can last in a test (a 0.6 s tail is 35 road ticks; any bound well above works).
 const MAX_TAIL_TICKS: int = 120
+## Boundary value (frozen parity pin, review revise): road ticks that keep slick grip after a slick. The tail counts
+## 0.6 - 1/60 per tick in double; the 36th subtraction reaches 0 or below, so 35 road ticks keep the slick in force.
+const FROZEN_SLICK_TAIL_TICKS: int = 35
+## A tail_time for a mud fixture (not GDD data: a tailed surface other than slick), s, and the road ticks it keeps mud in
+## force (0.3 - 18/60 in repeated double subtraction is still just above 0; the 19th reaches 0).
+const TAILED_MUD_TAIL: float = 0.3
+const TAILED_MUD_TICKS: int = 18
+## Airborne ticks of the tail-in-the-air tests (any count under 35 works).
+const AIR_TAIL_TICKS: int = 20
+## Road ticks between two slick visits in the restart test (any count under 35 works).
+const BETWEEN_SLICKS_TICKS: int = 10
+## Snapshot speeds, m/s, of the target-speed and reversing wobble tests (review revise; not GDD numbers): one under the
+## rubble cap with the throttle held, so the law raises it, and one reversing and coasting.
+const UNDER_CAP_SPEED: float = 9.0
+const REVERSE_SPEED: float = -3.0
 ## Steps of dt = 0 in the E-1 tests (any count works).
 const ZERO_DT_STEPS: int = 5
 ## Grounded rubble steps of the amplitude test: enough samples for the sine to reach close to its peak.
@@ -119,6 +142,23 @@ func _tail_ticks(state: DriveState, surface: int) -> int:
 	return MAX_TAIL_TICKS
 
 
+## The core Cart packed set with several columns of [param kind] changed ([param columns]: NATIVE_ROW_KEYS key -> value).
+func _packed_with(kind: StringName, columns: Dictionary) -> Dictionary:
+	var result: Dictionary = Fixtures.packed(KartDataLoader.CART_PATH)
+	var ids: PackedInt32Array = result["surfaces"]["ids"]
+	var rows: PackedFloat64Array = result["surfaces"]["rows"]
+	var at: int = ids.find(_type(kind).id)
+	for key in columns:
+		rows[at * SurfaceType.NATIVE_ROW_KEYS.size() + SurfaceType.NATIVE_ROW_KEYS.find(key)] = columns[key]
+	result["surfaces"]["rows"] = rows
+	return result
+
+
+## The phase step of one tick at [param speed] on [param kind] (GDD 4.11: TAU x bump_cycles_per_m x |v| x dt).
+func _phase_step(kind: StringName, speed: float) -> float:
+	return TAU * _type(kind).bump_cycles_per_m * absf(speed) * DT
+
+
 ## The Cart's rubble cap, m/s (GDD 4.1: max_speed x rubble max_speed_frac = 15.6).
 func _rubble_cap() -> float:
 	return _cart().max_speed * _type(&"rubble").max_speed_frac
@@ -173,7 +213,7 @@ func test_slick_to_a_neutral_surface_keeps_the_tail_counting() -> void:
 	var reference: DriveState = _make()
 	_on_slick(reference)
 	var road_ticks: int = _tail_ticks(reference, Fixtures.ROAD_ID)
-	for surface in [Fixtures.surface_id(&"boost_pad"), Fixtures.surface_id(&"trick_ramp"), Fixtures.UNKNOWN_ID]:
+	for surface in [Fixtures.surface_id(&"boost_pad"), Fixtures.surface_id(&"trick_ramp"), Fixtures.UNKNOWN_ID, -1, DriveState.MAX_SURFACE_ID + 1]:
 		var state: DriveState = _make()
 		_on_slick(state)
 		# Act
@@ -212,6 +252,88 @@ func test_dt_0_steps_do_not_count_the_tail_down() -> void:
 	assert_float(state.get_grip()).is_equal_approx(_grip_on(&"slick"), EXACT_SLACK)
 
 
+func test_slick_to_road_tail_is_exactly_35_road_ticks() -> void:
+	# Arrange
+	var state: DriveState = _make()
+	_on_slick(state)
+	# Act / Assert: the frozen parity count (the owner question on "0.6 s +/- 1 tick" is recorded by the coordinator).
+	assert_int(_tail_ticks(state, Fixtures.ROAD_ID)).is_equal(FROZEN_SLICK_TAIL_TICKS)
+
+
+func test_back_on_slick_restarts_the_tail_at_tail_time() -> void:
+	# Arrange: a slick, part of its tail on road.
+	var state: DriveState = _make()
+	_on_slick(state)
+	for i in BETWEEN_SLICKS_TICKS:
+		_step(state, Fixtures.ROAD_ID)
+	assert_float(state.get_surface_tail_time()).is_less(_type(&"slick").tail_time)
+	# Act: one tick back on the slick.
+	_step(state, Fixtures.surface_id(&"slick"))
+	# Assert: the tail is full again (restarted every slick tick, not only on entry), then a whole tail on road.
+	assert_float(state.get_surface_tail_time()).is_equal(_type(&"slick").tail_time)
+	assert_int(_tail_ticks(state, Fixtures.ROAD_ID)).is_equal(FROZEN_SLICK_TAIL_TICKS)
+
+
+func test_slick_to_a_tailed_surface_takes_that_surface_and_its_tail() -> void:
+	# Arrange: mud given a tail (a fixture: the core set has only the slick tailed).
+	var state: DriveState = _make(Fixtures.packed_with_column(KartDataLoader.CART_PATH, &"mud", "tail_time", TAILED_MUD_TAIL))
+	var mud: int = Fixtures.surface_id(&"mud")
+	_on_slick(state)
+	# Act: one mud tick.
+	_step(state, mud)
+	# Assert: mud is in force with its own tail...
+	assert_float(state.get_grip()).is_equal_approx(_grip_on(&"mud"), EXACT_SLACK)
+	assert_float(state.get_surface_tail_time()).is_equal(TAILED_MUD_TAIL)
+	# ...and on road the mud, not the slick, stays in force for its tail.
+	for i in TAILED_MUD_TICKS:
+		_step(state, Fixtures.ROAD_ID)
+		assert_float(state.get_grip()).override_failure_message("road tick %d" % i).is_equal_approx(_grip_on(&"mud"), EXACT_SLACK)
+	_step(state, Fixtures.ROAD_ID)
+	assert_float(state.get_grip()).is_equal_approx(_grip_on(&"road"), EXACT_SLACK)
+
+
+func test_airborne_on_the_road_id_counts_the_tail_down() -> void:
+	# Arrange: the tail counts on whatever id is passed, grounded or not (pins the current pass-through; the caller passes
+	# the last ground id in the air, GDD 3.1.7).
+	var state: DriveState = _make()
+	_on_slick(state)
+	var expected: float = _type(&"slick").tail_time
+	# Act
+	for i in AIR_TAIL_TICKS:
+		_step(state, Fixtures.ROAD_ID, Fixtures.SPEED_BETWEEN_CAPS, DT, 0.0, false)
+		expected = maxf(expected - DT, 0.0)
+	# Assert: counted down in the air, and the rest of the tail on the ground.
+	assert_float(state.get_surface_tail_time()).is_equal(expected)
+	assert_int(_tail_ticks(state, Fixtures.ROAD_ID)).is_equal(FROZEN_SLICK_TAIL_TICKS - AIR_TAIL_TICKS)
+
+
+func test_airborne_on_the_slick_id_keeps_the_tail_full() -> void:
+	# Arrange
+	var state: DriveState = _make()
+	_on_slick(state)
+	# Act: airborne with the last ground id, the slick.
+	for i in AIR_TAIL_TICKS:
+		_step(state, Fixtures.surface_id(&"slick"), Fixtures.SPEED_BETWEEN_CAPS, DT, 0.0, false)
+	# Assert: still full, then a whole tail on road.
+	assert_float(state.get_surface_tail_time()).is_equal(_type(&"slick").tail_time)
+	assert_int(_tail_ticks(state, Fixtures.ROAD_ID)).is_equal(FROZEN_SLICK_TAIL_TICKS)
+
+
+func test_a_refused_step_leaves_the_tail_and_the_phase_untouched() -> void:
+	# Arrange: a phase from rubble, then a full tail from slick.
+	var state: DriveState = _make()
+	_step(state, Fixtures.surface_id(&"rubble"), _rubble_cap())
+	_step(state, Fixtures.surface_id(&"slick"))
+	var phase: float = state.get_surface_phase()
+	assert_float(phase).is_greater(0.0)
+	# Act / Assert: a negative and a NaN dt are refused (story 011 pins the messages; drive_native's own dt clamp is not
+	# reachable from GDScript: RaceSim passes SIM_DT).
+	await assert_error(func() -> void: state.drive(Fixtures.row(0.0, 1.0, 0.0), Fixtures.ROAD_ID, -DT)).is_push_error("Condition \"!std::isfinite(p_dt) || p_dt < 0.0\" is true.")
+	await assert_error(func() -> void: state.drive(Fixtures.row(0.0, 1.0, 0.0), Fixtures.ROAD_ID, NAN)).is_push_error("Condition \"!std::isfinite(p_dt) || p_dt < 0.0\" is true.")
+	assert_float(state.get_surface_tail_time()).is_equal(_type(&"slick").tail_time)
+	assert_float(state.get_surface_phase()).is_equal(phase)
+
+
 # --- AC-20: the rubble wobble ----------------------------------------------------------------------------------------
 
 func test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance() -> void:
@@ -229,6 +351,9 @@ func test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_d
 		assert_float(state.get_surface_phase()).is_equal_approx(expected_phase, EXACT_SLACK)
 		assert_float(state.get_yaw_rate()).is_equal_approx(rubble.bump_yaw * sin(expected_phase), EXACT_SLACK)
 		peak = maxf(peak, absf(state.get_yaw_rate()))
+	# Assert (review LP5): the phase is exactly TAU x cycles_per_m x the distance driven, bit for bit, so one wobble period
+	# is exactly 1 / bump_cycles_per_m metres of driving.
+	assert_float(state.get_surface_phase()).is_equal(expected_phase)
 	# Assert: the amplitude is bump_yaw (1.1 rad/s): never above it, and reached within the slack.
 	assert_float(peak).is_less_equal(rubble.bump_yaw)
 	assert_float(peak).is_greater_equal(rubble.bump_yaw * (1.0 - AMPLITUDE_SLACK))
@@ -249,7 +374,7 @@ func test_two_rubble_runs_give_bit_identical_yaw_sequences() -> void:
 	var second: PackedFloat64Array = _rubble_run(_make())
 	# Assert: equal bit for bit, and the run really wobbled.
 	assert_int(first.size()).is_equal(RUBBLE_TICKS)
-	assert_bool(first == second).is_true()
+	assert_bool(first.to_byte_array() == second.to_byte_array()).override_failure_message("yaw sequences differ: %s vs %s" % [first, second]).is_true()
 	var moved: bool = false
 	for yaw in first:
 		moved = moved or yaw != 0.0
@@ -333,6 +458,66 @@ func test_reset_clears_the_rubble_phase() -> void:
 	assert_float(state.get_surface_phase()).is_equal(0.0)
 
 
+func test_the_wobble_phase_follows_the_target_speed_not_the_snapshot() -> void:
+	# Arrange: under the rubble cap with the throttle held, the law raises the speed above the snapshot.
+	var state: DriveState = _make()
+	# Act
+	_step(state, Fixtures.surface_id(&"rubble"), UNDER_CAP_SPEED)
+	# Assert: the phase steps by this tick's target speed, not the snapshot speed.
+	assert_float(absf(state.get_target_speed() - UNDER_CAP_SPEED)).is_greater(EXACT_SLACK)
+	assert_float(state.get_surface_phase()).is_equal_approx(_phase_step(&"rubble", state.get_target_speed()), EXACT_SLACK)
+	assert_float(absf(state.get_surface_phase() - _phase_step(&"rubble", UNDER_CAP_SPEED))).is_greater(EXACT_SLACK)
+
+
+func test_reversing_on_rubble_wobbles_with_the_speed_magnitude() -> void:
+	# Arrange
+	var state: DriveState = _make()
+	var rubble: SurfaceType = _type(&"rubble")
+	# Act: reversing, coasting, no steer.
+	state.set_snapshot(REVERSE_SPEED, true, Vector3.UP)
+	state.drive(Fixtures.row(0.0, 0.0, 0.0), rubble.id, DT)
+	# Assert: the phase advances by |v| (distance), and the yaw is the wobble.
+	assert_float(state.get_target_speed()).is_less(0.0)
+	var phase: float = _phase_step(&"rubble", state.get_target_speed())
+	assert_float(state.get_surface_phase()).is_equal_approx(phase, EXACT_SLACK)
+	assert_float(state.get_yaw_rate()).is_equal_approx(rubble.bump_yaw * sin(phase), EXACT_SLACK)
+
+
+func test_the_phase_holds_across_road_and_resumes_on_rubble() -> void:
+	# Arrange
+	var state: DriveState = _make()
+	var rubble: int = Fixtures.surface_id(&"rubble")
+	for i in SLICK_TICKS:
+		_step(state, rubble, _rubble_cap())
+	var phase: float = state.get_surface_phase()
+	# Act: road ticks, then rubble again.
+	for i in SLICK_TICKS:
+		_step(state, Fixtures.ROAD_ID, _rubble_cap())
+		# Assert: no wobble on road, and the phase is kept.
+		assert_float(state.get_yaw_rate()).is_equal(0.0)
+		assert_float(state.get_surface_phase()).is_equal(phase)
+	_step(state, rubble, _rubble_cap())
+	assert_float(state.get_surface_phase()).is_equal_approx(phase + _phase_step(&"rubble", state.get_target_speed()), EXACT_SLACK)
+
+
+func test_the_wobble_adds_to_the_drift_yaw() -> void:
+	# Arrange: rubble that allows drifting (a fixture), and the same with bump_yaw 0.
+	var state: DriveState = _make(_packed_with(&"rubble", {"drift_allowed": 1.0}))
+	var flat: DriveState = _make(_packed_with(&"rubble", {"drift_allowed": 1.0, "bump_yaw": 0.0}))
+	var rubble: SurfaceType = _type(&"rubble")
+	var row: PackedFloat32Array = Fixtures.row(1.0, 1.0, 0.0)
+	row[RaceLayout.DRIVER_DRIFT] = 1.0
+	for i in SLICK_TICKS:
+		# Act: drifting at the rubble cap, steer full in.
+		for drive_state in [state, flat]:
+			drive_state.set_snapshot(_rubble_cap(), true, Vector3.UP)
+			drive_state.drive(row, rubble.id, DT)
+		# Assert: both drift, and the wobble is added on top of the drift yaw.
+		assert_bool(state.is_drifting()).is_true()
+		assert_bool(flat.is_drifting()).is_true()
+		assert_float(state.get_yaw_rate() - flat.get_yaw_rate()).is_equal_approx(rubble.bump_yaw * sin(state.get_surface_phase()), EXACT_SLACK)
+
+
 # --- AC-22: determinism ----------------------------------------------------------------------------------------------
 
 ## The intent rows of one scripted stream that runs every drive rule: steering, the drift button, every surface kind in
@@ -384,8 +569,11 @@ func test_two_runs_of_one_input_sequence_give_bit_identical_intent_streams() -> 
 	# Assert: every KartIntent field of every tick equal, bit for bit.
 	assert_int(stream_a.size()).is_equal(STREAM_TICKS)
 	for i in STREAM_TICKS:
-		assert_bool(stream_b[i] == stream_a[i]).override_failure_message("tick %d: %s vs %s" % [i, stream_b[i], stream_a[i]]).is_true()
-		assert_bool(stream_c[i] == stream_a[i]).override_failure_message("replay tick %d: %s vs %s" % [i, stream_c[i], stream_a[i]]).is_true()
+		var row_a: PackedFloat64Array = stream_a[i]
+		var row_b: PackedFloat64Array = stream_b[i]
+		var row_c: PackedFloat64Array = stream_c[i]
+		assert_bool(row_b.to_byte_array() == row_a.to_byte_array()).override_failure_message("tick %d: %s vs %s" % [i, row_b, row_a]).is_true()
+		assert_bool(row_c.to_byte_array() == row_a.to_byte_array()).override_failure_message("replay tick %d: %s vs %s" % [i, row_c, row_a]).is_true()
 	# The stream really ran the story's rules: rubble moved the phase, and the drift sections drifted.
 	assert_float(phase_a).is_greater(0.0)
 	assert_int(drift_ticks).is_greater(0)

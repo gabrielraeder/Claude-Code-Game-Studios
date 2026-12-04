@@ -46,6 +46,11 @@ inline constexpr const char *SURFACE_ROW_KEYS[SURFACE_ROW_STRIDE] = {
 
 /// One surface kind's handling values (look and sound fields belong to presentation and are not packed).
 struct SurfaceRow {
+	/// No floor effect of its own (road, boost_pad, trick_ramp): the frozen "no surface" branch of DriveState's surface in
+	/// force (GDD 3.1.7). A running slick tail counts down on a neutral row, and a neutral row's own tail_time is ignored.
+	/// DriveState applies the rubble wobble on any row in force whose bump_yaw is above 0. SurfaceSet.load_checked rejects a
+	/// neutral type whose tail_time, bump_yaw or bump_cycles_per_m (or any other NEUTRAL_FIELDS value) is not the default;
+	/// parse_surfaces does not repeat that check, so a packed set must come from a load_checked SurfaceSet.
 	bool neutral = false;
 	double max_speed_frac = 1.0;
 	double drag = 0.0;
