@@ -1,0 +1,26 @@
+head 5fd909e uncommitted_in_changed_files 0
+parse res://src/networking/clock_sync.gd 0
+parse res://tests/unit/networking/clock_sync_test.gd 0
+build_native_check 0
+core_greps 0
+unit 0
+clock_sync measured sweep +/-15 ms each way: 59 / 60 under 5 ms by 8 s; 49 / 60 stay under from 8 s to 30 s; median settle 1.850037 s
+clock_sync measured sweep +/-30 ms each way (not asserted): 53 / 60 under 5 ms by 8 s; 14 / 60 stay under from 8 s to 30 s; median settle 21.717101 s
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 15ms
+Overall Summary: 1063 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+golden constant 1
+regression 0
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT PASS (10/10 checks) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-045/followup_final_regression)
+finished
