@@ -5,7 +5,9 @@
 /// writes a native KartIntent. Story 016 adds the drift start, charge, tiers, release and the drift yaw and grip (GDD
 /// 3.1.3 to 3.1.5, 4.3, 4.4) and the grounded steering yaw outside a drift (GDD 4.3, owner 2026-12-03). Story 017 adds the
 /// drift end conditions (the surface end with its `surface_drift_ends` counter, the end speed), the air yaw (GDD 4.8) and the
-/// air drift (GDD 3.1.5, AC-10 to AC-13); hits and start are 018, trick and pads 019, the slick tail and rubble 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
+/// air drift (GDD 3.1.5, AC-10 to AC-13). Story 018 adds the control gating (GDD 3.1.1: spin and stall), the spin hit, the hit
+/// slowdown profiles, the hit immunity timer and the race start level (GDD 3.1.8, 3.1.9, 4.9, 4.10, AC-14 to AC-16); trick and
+/// pads are 019, the slick tail and rubble 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
 /// Slope gravity is not here: the body owns it (Driving and Drift AC-5).
 
 #include "drive/surface_params.h"
@@ -31,7 +33,8 @@ constexpr int INTENT_ROW_STRIDE = 6;
 
 /// Drive event bits (`DriveState.get_drive_events()`), the native form of the frozen `drift_started` / `drift_ended`
 /// signals (GDD 3.1.5). Local to DriveState: not the KartSnapshot event bits of ADR-0003 section 8, and never on the wire.
-/// Each `drive()` step clears them first, so they hold the events of the last step only.
+/// Each `drive()` step clears them first, so they hold the events of the last step only. A `hit()` that ends a drift sets
+/// DRIVE_EV_DRIFT_ENDED (tier 0) at once, outside a step; the next `drive()` clears it like any other bit (story 018).
 /// A drift started this step. Payload: `get_drift_started_dir()` (+1 left, -1 right).
 constexpr int64_t DRIVE_EV_DRIFT_STARTED = 1 << 0;
 /// A drift ended this step. Payload: `get_drift_ended_tier()` (0 to 3) and `get_drift_ended_boost()` (seconds paid, 0 at tier 0).
@@ -45,6 +48,15 @@ struct DriveSnapshot {
 	bool grounded = true;
 	/// The body's up vector. Carried for the later steering and bank rules; the speed law never reads it (AC-5).
 	godot::Vector3 up = godot::Vector3(0, 1, 0);
+};
+
+/// One step's driver controls after the control gating of GDD 3.1.1 (story 018): steer, throttle and brake read 0 while
+/// spinning, the throttle reads 0 while stalled. The drift button is a level, read as is.
+struct DriveControls {
+	double steer = 0.0;
+	double throttle = 0.0;
+	double brake = 0.0;
+	bool drift = false;
 };
 
 } // namespace drive
@@ -83,8 +95,30 @@ public:
 	/// GDScript: `grant_boost(seconds: float) -> void`. boost_time = max(boost_time, seconds) (GDD 3.1.6, every source
 	/// merges by max). Drift, start, trick and pad sources call it in stories 016 to 019.
 	void grant_boost(double p_seconds);
-	/// GDScript: `reset() -> void`. Clears boost, the drift, the drive events, the snapshot and the intent (race start and
-	/// respawn, GDD 3.2). The unknown
+	/// GDScript: `hit() -> bool`. The spin hit (GDD 3.1.8, E-7, E-8; frozen `hit`): false and nothing changes while already
+	/// spinning; otherwise spin_time = VehicleStats.spin_time, a running drift ends with no boost (DRIVE_EV_DRIFT_ENDED, tier
+	/// 0), boost_time = 0, and true. While spinning there is no control (GDD 3.1.1) and spin drag applies (GDD 4.9). It does
+	/// not start the hit immunity: the hit source checks and starts that (GDD 3.1.8). Callers: story 053 (items), hazards.
+	bool hit();
+	/// GDScript: `apply_hit_slowdown(index: int) -> void`. Starts hit slowdown profile `index` (0 light, 1 medium, 2 heavy;
+	/// GDD 3.1.8, 4.10): for its duration, grounded speed above min_speed_frac x max_speed falls at decel_frac x max_speed
+	/// m/s^2, never below that floor. A new profile replaces a running one. An index outside the profiles is ignored (E-25).
+	void apply_hit_slowdown(int64_t p_index);
+	/// GDScript: `apply_start(level: int, stalled: bool) -> void`. The race start result decided at GO (GDD 3.1.9; frozen
+	/// `apply_start`): a level 1 to 3 merges start_boost_times[level] into boost_time by max; level 0 grants nothing; a level
+	/// outside start_boost_times is ignored and not recorded (E-24). `stalled` sets stall_time = start_stall_time (E-30).
+	void apply_start(int64_t p_level, bool p_stalled);
+	/// GDScript: `start_hit_immunity() -> void`. Sets the hit immunity timer to VehicleStats.hit_immunity_time (frozen
+	/// `start_hit_immunity`). Driving keeps and counts the timer; the hit source checks it (GDD 3.1.8).
+	void start_hit_immunity();
+	/// Native entries of the four calls above (story 018), for RaceSim and the item stage (story 053). Not bound. Same rules;
+	/// on an unbuilt or disposed object they do nothing (hit_native returns false). They never print and never allocate.
+	bool hit_native();
+	void apply_hit_slowdown_native(int64_t p_index);
+	void apply_start_native(int64_t p_level, bool p_stalled);
+	void start_hit_immunity_native();
+	/// GDScript: `reset() -> void`. Clears boost, the drift, the drive events, the spin, stall, slowdown and hit immunity
+	/// timers, the start level, the snapshot and the intent (race start and respawn, GDD 3.2). The unknown
 	/// surface counter is a debug count over the whole race: it survives a reset.
 	void reset();
 	/// GDScript: `clear_unknown_surface_count() -> void`. Sets the unknown surface counter to 0 (tests and debug tools).
@@ -133,6 +167,20 @@ public:
 	int64_t get_drift_ended_tier() const;
 	/// DRIVE_EV_DRIFT_ENDED payload: the boost seconds the drift paid (drift_boost_times[tier], 0.0 at tier 0).
 	double get_drift_ended_boost() const;
+	/// Seconds of spin left (after this tick's countdown); no control while above 0 (GDD 3.1.1).
+	double get_spin_time() const;
+	/// Seconds of start stall left (after this tick's countdown); the throttle reads 0 while above 0 (GDD 3.1.1).
+	double get_stall_time() const;
+	/// Seconds of the running hit slowdown left (counted on grounded steps only, as the frozen `_update_speed`).
+	double get_slowdown_time() const;
+	/// Index of the running hit slowdown profile, -1 when none runs.
+	int64_t get_slowdown_profile() const;
+	/// Seconds of hit immunity left (after this tick's countdown).
+	double get_hit_immunity_time() const;
+	/// True while the hit immunity timer is above 0 (frozen `is_hit_immune`).
+	bool is_hit_immune() const;
+	/// The start level the last `apply_start` recorded (0 to 3; 0 after a reset). For logs and the HUD.
+	int64_t get_start_boost_level() const;
 
 	DriveState() = default;
 
@@ -146,11 +194,22 @@ private:
 	const dogworks::drive::SurfaceRow &surface_in_force(int64_t p_surface_id);
 	/// The drift start gate (GDD 3.1.5); starts the drift and sets DRIVE_EV_DRIFT_STARTED when every test passes.
 	void try_start_drift(double p_steer, bool p_button, const dogworks::drive::SurfaceRow &p_surface);
-	/// The grounded speed law (GDD 3.1.2 steps 2 to 8, 4.1, 4.2) from the snapshot speed; returns the new speed. In the air
-	/// it returns the snapshot speed unchanged.
+	/// The driver row after the control gating (GDD 3.1.1): steer, throttle and brake 0 while spinning, throttle 0 while
+	/// stalled, each clamped to its range (a NaN reads 0).
+	dogworks::drive::DriveControls read_controls(const float *p_row) const;
+	/// True while not spinning (GDD 3.1.1 control; frozen `can_drive` without the sink, which is Fall and Respawn's).
+	bool in_control() const { return spin_time <= 0.0; }
+	/// The grounded speed law (GDD 3.1.2 steps 2 to 9, 4.1, 4.2, spin drag 4.9) from the snapshot speed; returns the new
+	/// speed. In the air it returns the snapshot speed unchanged.
 	double step_speed(double p_throttle, double p_brake, const dogworks::drive::SurfaceRow &p_surface, double p_dt) const;
-	/// The drift ends of GDD 3.1.5 that pay: the button released, or the snapshot speed below drift_min_speed x
-	/// drift_end_speed_frac (strict, GDD 4.6, E-6). The surface end (no pay) runs before the start in drive_native.
+	/// The hit slowdown (GDD 3.1.2 step 10, 4.10) on this step's speed, grounded steps only: speed above the profile floor
+	/// drops at the profile rate, never below the floor (E-26: already below, no change); the profile timer counts down here.
+	double step_slowdown(double p_speed, double p_dt);
+	/// Counts every per-tick timer down by `p_dt` once, floored at 0: boost, spin, stall, hit immunity (frozen tick end).
+	void count_down_timers(double p_dt);
+	/// The drift ends of GDD 3.1.5 that pay: the button released, the snapshot speed below drift_min_speed x
+	/// drift_end_speed_frac (strict, GDD 4.6, E-6), or control lost (frozen; unreachable while `hit()` is the only spin
+	/// source, since it ends the drift itself). The surface end (no pay) runs before the start in drive_native.
 	void end_drift_if_released_or_slow(bool p_button);
 	/// This step's yaw rate: the drift or steering yaw when grounded (kept as the last ground yaw), the air yaw otherwise.
 	double step_yaw(double p_steer, double p_speed, const dogworks::drive::SurfaceRow &p_surface, double p_dt);
@@ -169,12 +228,14 @@ private:
 	void charge_drift(double p_steer, double p_dt);
 	/// Ends the running drift (frozen `_end_drift`, GDD 3.1.5 "Pay"): when `p_pay` and the tier is 1 or more, boost_time =
 	/// max(boost_time, drift_boost_times[tier]); clears the drift; sets DRIVE_EV_DRIFT_ENDED with the tier and seconds paid.
-	/// `p_pay` true for the release and the end speed, false for the surface end (story 017; the hit end is story 018).
+	/// `p_pay` true for the release and the end speed, false for the surface end (story 017) and the hit (story 018).
 	void end_drift(bool p_pay);
 	/// Clears the drift fields and the drive event bits and payloads (reset, dispose).
 	void clear_drift();
 	/// Clears the air yaw state: no air yaw, no last ground yaw, grounded (reset, dispose; frozen `reset_to`).
 	void clear_air();
+	/// Clears the hit and start state: spin, stall, slowdown, hit immunity, start level (reset, dispose; frozen `reset_to`).
+	void clear_hits();
 
 	/// True after a successful `create()`, false after `dispose()`.
 	bool built = false;
@@ -201,6 +262,14 @@ private:
 	int64_t drift_dir = 0;
 	double drift_time = 0.0;
 	int64_t drift_tier = 0;
+	/// Hit and start state (GDD 3.2, story 018): spin, stall, slowdown and hit immunity seconds left, the running slowdown
+	/// profile index (-1 when none) and the recorded start level.
+	double spin_time = 0.0;
+	double stall_time = 0.0;
+	double slow_time = 0.0;
+	int64_t slow_profile = -1;
+	double hit_immunity_time = 0.0;
+	int64_t start_boost_level = 0;
 	/// DRIVE_EV_* bits of the last step, and their payloads.
 	int64_t drive_events = 0;
 	int64_t ev_started_dir = 0;

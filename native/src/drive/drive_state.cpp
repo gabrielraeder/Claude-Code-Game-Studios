@@ -51,6 +51,12 @@ double move_toward_d(double p_from, double p_to, double p_delta) {
 	}
 	return p_from < p_to ? p_from + p_delta : p_from - p_delta;
 }
+
+/// `p_time` counted down by `p_dt`, floored at 0 (every DriveState timer).
+double count_down_d(double p_time, double p_dt) {
+	const double left = p_time - p_dt;
+	return left > 0.0 ? left : 0.0;
+}
 } // namespace
 
 void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p_dt) {
@@ -61,40 +67,123 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 	// A non-finite or negative dt counts as no time passing (GDD E-1: dt = 0 changes nothing).
 	const double dt = (std::isfinite(p_dt) && p_dt > 0.0) ? p_dt : 0.0;
 	const dd::SurfaceRow &surface = surface_in_force(p_surface_id);
-	const double steer = clamp_d(p_row[rl::DRIVER_STEER], -1.0, 1.0);
-	const double throttle = clamp_d(p_row[rl::DRIVER_THROTTLE], 0.0, 1.0);
-	const double brake = clamp_d(p_row[rl::DRIVER_BRAKE], 0.0, 1.0);
-	// The drift button is a level (held while its row value is above 0; a NaN reads as released).
-	const bool drift_button = p_row[rl::DRIVER_DRIFT] > 0.0f;
+	// Control (GDD 3.1.1) is read at the start of the step, before this step's countdown (frozen order).
+	const dd::DriveControls in = read_controls(p_row);
 
-	// Frozen tick order (GDD 3.1.5): the surface end (no pay), the drift start, then the paying ends (release, end speed), all
-	// before the speed law, so a boost an end pays this step already sets this step's cap. The surface end runs on every
-	// step, grounded or not: in the air the body keeps the last ground surface (GDD 3.1.7), so a drift held into a jump ends
-	// on the first grounded step on mud (E-10). The control-lost end and the hit end are story 018.
+	// Frozen tick order (GDD 3.1.5): the surface end (no pay), the drift start, then the paying ends (release, end speed,
+	// control lost), all before the speed law, so a boost an end pays this step already sets this step's cap. The surface
+	// end runs on every step, grounded or not: in the air the body keeps the last ground surface (GDD 3.1.7), so a drift
+	// held into a jump ends on the first grounded step on mud (E-10). The hit end runs in hit() itself (story 018).
 	drive_events = 0;
 	if (drifting && !surface.drift_allowed) {
 		surface_drift_ends++;
 		end_drift(false);
 	}
-	try_start_drift(steer, drift_button, surface);
-	end_drift_if_released_or_slow(drift_button);
-	const double speed = step_speed(throttle, brake, surface, dt);
-	write_intent(step_yaw(steer, speed, surface, dt), steer, throttle, brake, speed, surface);
+	try_start_drift(in.steer, in.drift, surface);
+	end_drift_if_released_or_slow(in.drift);
+	const double speed = step_slowdown(step_speed(in.throttle, in.brake, surface, dt), dt);
+	write_intent(step_yaw(in.steer, speed, surface, dt), in.steer, in.throttle, in.brake, speed, surface);
 	// Charge every step while drifting, grounded or not, after the start: the start step charges too (frozen order).
 	if (drifting) {
-		charge_drift(steer, dt);
+		charge_drift(in.steer, dt);
 	}
-	// One timer, counted down once per tick (GDD 3.1.6).
-	const double left = boost_time - dt;
-	boost_time = left > 0.0 ? left : 0.0;
+	count_down_timers(dt);
 	was_grounded = snapshot.grounded;
+}
+
+dd::DriveControls DriveState::read_controls(const float *p_row) const {
+	// GDD 3.1.1: without control (spinning) steer, throttle and brake read 0; while stalled the throttle reads 0 and steer
+	// and brake still work. The drift button is a level (held while its row value is above 0; a NaN reads as released),
+	// read whatever the control: only the drift start tests control (frozen tick).
+	const bool control = in_control();
+	dd::DriveControls in;
+	in.steer = control ? clamp_d(p_row[rl::DRIVER_STEER], -1.0, 1.0) : 0.0;
+	in.throttle = control && stall_time <= 0.0 ? clamp_d(p_row[rl::DRIVER_THROTTLE], 0.0, 1.0) : 0.0;
+	in.brake = control ? clamp_d(p_row[rl::DRIVER_BRAKE], 0.0, 1.0) : 0.0;
+	in.drift = p_row[rl::DRIVER_DRIFT] > 0.0f;
+	return in;
+}
+
+void DriveState::count_down_timers(double p_dt) {
+	// One countdown per tick for each timer (GDD 3.1.6 boost; frozen tick end for spin, stall and hit immunity). The
+	// slowdown timer counts in step_slowdown, on grounded steps only.
+	boost_time = count_down_d(boost_time, p_dt);
+	spin_time = count_down_d(spin_time, p_dt);
+	stall_time = count_down_d(stall_time, p_dt);
+	hit_immunity_time = count_down_d(hit_immunity_time, p_dt);
 }
 
 void DriveState::end_drift_if_released_or_slow(bool p_button) {
 	// GDD 3.1.5 end 2 and 4.6: the end speed test is strict and reads the snapshot speed (before the speed law, as the
-	// frozen tick does), grounded or not. Dropping below the end speed pays the tier (E-6).
-	if (drifting && (!p_button || snapshot.speed < vehicle.drift_min_speed * vehicle.drift_end_speed_frac)) {
+	// frozen tick does), grounded or not. Dropping below the end speed pays the tier (E-6). Control lost pays too (frozen
+	// tick); hit() ends the drift without pay before any step sees the spin, so that branch does not fire today.
+	if (drifting && (!p_button || snapshot.speed < vehicle.drift_min_speed * vehicle.drift_end_speed_frac || !in_control())) {
 		end_drift(true);
+	}
+}
+
+double DriveState::step_slowdown(double p_speed, double p_dt) {
+	// GDD 3.1.2 step 10, 4.10 (frozen `_update_speed`, so grounded only: the profile timer does not run in the air).
+	if (!snapshot.grounded || slow_profile < 0 || slow_time <= 0.0) {
+		return p_speed;
+	}
+	const dk::HitSlowdownRow &row = vehicle.hit_slowdown_profiles[(size_t)slow_profile];
+	const double floor_speed = row.min_speed_frac * vehicle.max_speed;
+	double speed = p_speed;
+	if (speed > floor_speed) {
+		const double slowed = speed - row.decel_frac * vehicle.max_speed * p_dt;
+		speed = slowed > floor_speed ? slowed : floor_speed;
+	}
+	slow_time = count_down_d(slow_time, p_dt);
+	if (slow_time <= 0.0) {
+		slow_profile = -1;
+	}
+	return speed;
+}
+
+bool DriveState::hit_native() {
+	// GDD 3.1.8, E-7, E-8 (frozen `hit`): ignored while spinning (the spin timer is not restarted).
+	if (!built || spin_time > 0.0) {
+		return false;
+	}
+	spin_time = vehicle.spin_time;
+	if (drifting) {
+		end_drift(false);
+	}
+	boost_time = 0.0;
+	return true;
+}
+
+void DriveState::apply_hit_slowdown_native(int64_t p_index) {
+	// GDD 3.1.8, E-25: an index outside the profiles is ignored; a new profile replaces a running one (frozen).
+	if (!built || p_index < 0 || (size_t)p_index >= vehicle.hit_slowdown_profiles.size()) {
+		return;
+	}
+	slow_profile = p_index;
+	slow_time = vehicle.hit_slowdown_profiles[(size_t)p_index].duration;
+}
+
+void DriveState::apply_start_native(int64_t p_level, bool p_stalled) {
+	// GDD 3.1.9, E-24, E-30 (frozen `apply_start`): level 1 to 3 merges by max; level 0 grants nothing; a level outside
+	// start_boost_times is ignored and not recorded. The stall is independent of the level.
+	if (!built) {
+		return;
+	}
+	if (p_level >= 0 && (size_t)p_level < vehicle.start_boost_times.size()) {
+		start_boost_level = p_level;
+		const double seconds = vehicle.start_boost_times[(size_t)p_level];
+		if (p_level > 0 && seconds > boost_time) {
+			boost_time = seconds;
+		}
+	}
+	if (p_stalled) {
+		stall_time = vehicle.start_stall_time;
+	}
+}
+
+void DriveState::start_hit_immunity_native() {
+	if (built) {
+		hit_immunity_time = vehicle.hit_immunity_time;
 	}
 }
 
@@ -145,8 +234,8 @@ void DriveState::try_start_drift(double p_steer, bool p_button, const dd::Surfac
 	// drift_min_speed (both strict, E-2), and a surface that allows drifting. The start reads the snapshot speed (before the
 	// speed law), so a reversing kart never starts one (E-27). The steer test is made at float32 precision: the steer
 	// arrives as a float32 row value, and a float32 0.3 is a hair above the double 0.3, so a double compare would start a
-	// drift at steer 0.30. Control is always held until story 018 adds the spin.
-	if (drifting || !snapshot.grounded || !p_button || !p_surface.drift_allowed) {
+	// drift at steer 0.30. No drift starts without control (GDD 3.1.1; frozen `control and ...`).
+	if (drifting || !in_control() || !snapshot.grounded || !p_button || !p_surface.drift_allowed) {
 		return;
 	}
 	if (!(std::fabs((float)p_steer) > (float)vehicle.drift_start_steer) || !(snapshot.speed > vehicle.drift_min_speed)) {
@@ -191,7 +280,12 @@ double DriveState::step_speed(double p_throttle, double p_brake, const dd::Surfa
 	if (p_surface.drag > 0.0 && !(boosting && p_surface.boost_ignores)) {
 		speed *= std::exp(-p_surface.drag * p_dt);
 	}
-	return speed > -vehicle.reverse_max ? speed : -vehicle.reverse_max;
+	speed = speed > -vehicle.reverse_max ? speed : -vehicle.reverse_max;
+	// Spin drag (GDD 3.1.2 step 9, 4.9), after the reverse limit as in the frozen `_update_speed`.
+	if (spin_time > 0.0) {
+		speed *= std::exp(-vehicle.spin_drag * p_dt);
+	}
+	return speed;
 }
 
 double DriveState::drift_yaw(double p_steer) const {
@@ -316,11 +410,32 @@ void DriveState::grant_boost(double p_seconds) {
 	boost_time = p_seconds > boost_time ? p_seconds : boost_time;
 }
 
+bool DriveState::hit() {
+	ERR_FAIL_COND_V_MSG(!built, false, "DriveState.hit: the object is not built (use DriveState.create)");
+	return hit_native();
+}
+
+void DriveState::apply_hit_slowdown(int64_t p_index) {
+	ERR_FAIL_COND_MSG(!built, "DriveState.apply_hit_slowdown: the object is not built (use DriveState.create)");
+	apply_hit_slowdown_native(p_index);
+}
+
+void DriveState::apply_start(int64_t p_level, bool p_stalled) {
+	ERR_FAIL_COND_MSG(!built, "DriveState.apply_start: the object is not built (use DriveState.create)");
+	apply_start_native(p_level, p_stalled);
+}
+
+void DriveState::start_hit_immunity() {
+	ERR_FAIL_COND_MSG(!built, "DriveState.start_hit_immunity: the object is not built (use DriveState.create)");
+	start_hit_immunity_native();
+}
+
 void DriveState::reset() {
 	ERR_FAIL_COND_MSG(!built, "DriveState.reset: the object is not built (use DriveState.create)");
 	boost_time = 0.0;
 	clear_drift();
 	clear_air();
+	clear_hits();
 	snapshot = dd::DriveSnapshot();
 	intent.reset();
 }
@@ -342,6 +457,15 @@ void DriveState::clear_air() {
 	was_grounded = true;
 }
 
+void DriveState::clear_hits() {
+	spin_time = 0.0;
+	stall_time = 0.0;
+	slow_time = 0.0;
+	slow_profile = -1;
+	hit_immunity_time = 0.0;
+	start_boost_level = 0;
+}
+
 void DriveState::clear_surface_drift_ends() {
 	ERR_FAIL_COND_MSG(!built, "DriveState.clear_surface_drift_ends: the object is not built (use DriveState.create)");
 	surface_drift_ends = 0;
@@ -359,6 +483,7 @@ void DriveState::dispose() {
 	built = false;
 	clear_drift();
 	clear_air();
+	clear_hits();
 	vehicle = dk::VehicleParams();
 	surfaces = dd::SurfaceTable();
 }
@@ -395,6 +520,13 @@ int64_t DriveState::get_drive_events() const { DS_GUARD("get_drive_events", 0); 
 int64_t DriveState::get_drift_started_dir() const { DS_GUARD("get_drift_started_dir", 0); return ev_started_dir; }
 int64_t DriveState::get_drift_ended_tier() const { DS_GUARD("get_drift_ended_tier", 0); return ev_ended_tier; }
 double DriveState::get_drift_ended_boost() const { DS_GUARD("get_drift_ended_boost", 0.0); return ev_ended_boost; }
+double DriveState::get_spin_time() const { DS_GUARD("get_spin_time", 0.0); return spin_time; }
+double DriveState::get_stall_time() const { DS_GUARD("get_stall_time", 0.0); return stall_time; }
+double DriveState::get_slowdown_time() const { DS_GUARD("get_slowdown_time", 0.0); return slow_time; }
+int64_t DriveState::get_slowdown_profile() const { DS_GUARD("get_slowdown_profile", -1); return slow_profile; }
+double DriveState::get_hit_immunity_time() const { DS_GUARD("get_hit_immunity_time", 0.0); return hit_immunity_time; }
+bool DriveState::is_hit_immune() const { DS_GUARD("is_hit_immune", false); return hit_immunity_time > 0.0; }
+int64_t DriveState::get_start_boost_level() const { DS_GUARD("get_start_boost_level", 0); return start_boost_level; }
 
 #undef DS_GUARD
 
@@ -405,6 +537,10 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_snapshot", "speed", "grounded", "up"), &DriveState::set_snapshot);
 	ClassDB::bind_method(D_METHOD("drive", "input_row", "surface_id", "dt"), &DriveState::drive);
 	ClassDB::bind_method(D_METHOD("grant_boost", "seconds"), &DriveState::grant_boost);
+	ClassDB::bind_method(D_METHOD("hit"), &DriveState::hit);
+	ClassDB::bind_method(D_METHOD("apply_hit_slowdown", "index"), &DriveState::apply_hit_slowdown);
+	ClassDB::bind_method(D_METHOD("apply_start", "level", "stalled"), &DriveState::apply_start);
+	ClassDB::bind_method(D_METHOD("start_hit_immunity"), &DriveState::start_hit_immunity);
 	ClassDB::bind_method(D_METHOD("reset"), &DriveState::reset);
 	ClassDB::bind_method(D_METHOD("clear_unknown_surface_count"), &DriveState::clear_unknown_surface_count);
 	ClassDB::bind_method(D_METHOD("clear_surface_drift_ends"), &DriveState::clear_surface_drift_ends);
@@ -428,6 +564,13 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_drift_started_dir"), &DriveState::get_drift_started_dir);
 	ClassDB::bind_method(D_METHOD("get_drift_ended_tier"), &DriveState::get_drift_ended_tier);
 	ClassDB::bind_method(D_METHOD("get_drift_ended_boost"), &DriveState::get_drift_ended_boost);
+	ClassDB::bind_method(D_METHOD("get_spin_time"), &DriveState::get_spin_time);
+	ClassDB::bind_method(D_METHOD("get_stall_time"), &DriveState::get_stall_time);
+	ClassDB::bind_method(D_METHOD("get_slowdown_time"), &DriveState::get_slowdown_time);
+	ClassDB::bind_method(D_METHOD("get_slowdown_profile"), &DriveState::get_slowdown_profile);
+	ClassDB::bind_method(D_METHOD("get_hit_immunity_time"), &DriveState::get_hit_immunity_time);
+	ClassDB::bind_method(D_METHOD("is_hit_immune"), &DriveState::is_hit_immune);
+	ClassDB::bind_method(D_METHOD("get_start_boost_level"), &DriveState::get_start_boost_level);
 	ClassDB::bind_integer_constant(get_class_static(), "", "INTENT_ROW_STRIDE", dd::INTENT_ROW_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVER_STRIDE", rl::DRIVER_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "SURFACE_ROW_STRIDE", dd::SURFACE_ROW_STRIDE);
