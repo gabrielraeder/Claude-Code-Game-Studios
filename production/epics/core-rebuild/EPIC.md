@@ -45,7 +45,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 25 | 022 | Kart contact solver: local pairs and broadphase | Logic | Ready | ADR-0003 |
 | 26 | 023 | Kart contact solver: remote karts, events, merge and freeze | Logic | Ready | ADR-0003 |
 | 27 | 024 | Kart determinism, boundary greps and contact budget | Integration | Ready | ADR-0003 |
-| 28 | 025 | Parity harness: trace pilot and frozen-kart noise floor | Integration | Ready | ADR-0003, ADR-0001 |
+| 28 | 025 | Parity harness: trace pilot and frozen-kart noise floor | Integration | In Progress | ADR-0003, ADR-0001 |
 | 29 | 026 | Parity run: rebuilt kart against the golden traces | Integration | Ready | ADR-0003, ADR-0004 |
 | 30 | 027 | Checkpoint A1: owner drift and feel sign-off | Visual/Feel | Ready | ADR-0003, ADR-0002 |
 | 31 | 028 | CourseData schema, tuning, build settings and mirror | Logic | Complete | ADR-0004 |
