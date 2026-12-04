@@ -85,6 +85,75 @@ V3d rotate_d(const V3d &p_v, const V3d &p_k, double p_angle) {
 	return added_d(added_d(scaled_d(p_v, c), scaled_d(cross_d(p_k, p_v), s)), scaled_d(p_k, dot_d(p_k, p_v) * (1.0 - c)));
 }
 
+/// A 3x3 matrix in double (rows, as Basis::rows), for the platform pose delta: the carry is composed in double so 600 ticks
+/// on a rotating platform keep the radius (Kart Physics AC-16) without float32 drift.
+struct M3d {
+	double m[3][3] = { { 1.0, 0.0, 0.0 }, { 0.0, 1.0, 0.0 }, { 0.0, 0.0, 1.0 } };
+};
+
+M3d to_m3d(const Basis &p_b) {
+	M3d r;
+	for (int i = 0; i < 3; i++) {
+		for (int j = 0; j < 3; j++) {
+			r.m[i][j] = p_b.rows[i][j];
+		}
+	}
+	return r;
+}
+
+V3d mul_d(const M3d &p_a, const V3d &p_v) {
+	return V3d{ p_a.m[0][0] * p_v.x + p_a.m[0][1] * p_v.y + p_a.m[0][2] * p_v.z,
+		p_a.m[1][0] * p_v.x + p_a.m[1][1] * p_v.y + p_a.m[1][2] * p_v.z,
+		p_a.m[2][0] * p_v.x + p_a.m[2][1] * p_v.y + p_a.m[2][2] * p_v.z };
+}
+
+M3d mul_m(const M3d &p_a, const M3d &p_b) {
+	M3d r;
+	for (int i = 0; i < 3; i++) {
+		for (int j = 0; j < 3; j++) {
+			r.m[i][j] = p_a.m[i][0] * p_b.m[0][j] + p_a.m[i][1] * p_b.m[1][j] + p_a.m[i][2] * p_b.m[2][j];
+		}
+	}
+	return r;
+}
+
+/// The true inverse (not the transpose): a float32 mover basis is orthonormal only to about 1e-7, and with the true inverse the
+/// per-tick deltas telescope, so their product is exactly pose(t_n) x pose(t_0)^-1 and no scale error compounds. A singular
+/// matrix (never a mover rotation) gives the identity.
+M3d inverse_m(const M3d &p_a) {
+	const double(&a)[3][3] = p_a.m;
+	const double c00 = a[1][1] * a[2][2] - a[1][2] * a[2][1];
+	const double c01 = a[1][2] * a[2][0] - a[1][0] * a[2][2];
+	const double c02 = a[1][0] * a[2][1] - a[1][1] * a[2][0];
+	const double det = a[0][0] * c00 + a[0][1] * c01 + a[0][2] * c02;
+	M3d r;
+	if (det == 0.0) {
+		return r;
+	}
+	const double k = 1.0 / det;
+	r.m[0][0] = c00 * k;
+	r.m[0][1] = (a[0][2] * a[2][1] - a[0][1] * a[2][2]) * k;
+	r.m[0][2] = (a[0][1] * a[1][2] - a[0][2] * a[1][1]) * k;
+	r.m[1][0] = c01 * k;
+	r.m[1][1] = (a[0][0] * a[2][2] - a[0][2] * a[2][0]) * k;
+	r.m[1][2] = (a[0][2] * a[1][0] - a[0][0] * a[1][2]) * k;
+	r.m[2][0] = c02 * k;
+	r.m[2][1] = (a[0][1] * a[2][0] - a[0][0] * a[2][1]) * k;
+	r.m[2][2] = (a[0][0] * a[1][1] - a[0][1] * a[1][0]) * k;
+	return r;
+}
+
+/// The rigid pose delta D of a platform between two ticks: D x p = rot x (p - from) + to.
+struct PoseDelta {
+	M3d rot;
+	V3d from;
+	V3d to;
+};
+
+V3d delta_point(const PoseDelta &p_d, const V3d &p_p) {
+	return added_d(mul_d(p_d.rot, added_d(p_p, scaled_d(p_d.from, -1.0))), p_d.to);
+}
+
 /// `p_v` minus its component along the unit `p_up`, as a unit vector; `p_fallback` when the projection is shorter than HEADING_EPSILON.
 V3d project_unit(const V3d &p_v, const V3d &p_up, const V3d &p_fallback) {
 	const V3d flat = added_d(p_v, scaled_d(p_up, -dot_d(p_v, p_up)));
@@ -128,6 +197,9 @@ struct CollisionStamp {
 			sink(r_sink), start(now_usec()) {
 		r_calls++;
 	}
+	/// Times without counting: the platform carry's mover_pose calls are collision time but neither a ray nor a sweep.
+	explicit CollisionStamp(double &r_sink) :
+			sink(r_sink), start(now_usec()) {}
 	~CollisionStamp() { sink += now_usec() - start; }
 	CollisionStamp(const CollisionStamp &) = delete;
 	CollisionStamp &operator=(const CollisionStamp &) = delete;
@@ -342,6 +414,15 @@ bool KartBody::push_out(WallLoop &r_loop, const WallContact &p_c, double p_depth
 	r_loop.nudge = Vector3();
 	events |= dk::EV_DEPENETRATED | (h.collider_id != 0 ? dk::EV_DEPEN_MOVER : 0);
 	depenetrated_count++;
+	if (h.collider_id != 0) {
+		// A mover that moved into the kart (ADR-0003 section 6, GDD 3.1.6 item 3, story 021 AC-17): the into-kart part of its
+		// velocity along n_h is a shove, added to knock (capped), never to velocity (note_wall_contact removes at most the
+		// kart's own into-wall speed).
+		const double shove = (double)h.collider_velocity.dot(p_c.n_h);
+		if (shove > 0.0) {
+			add_knock(p_c.n_h * (real_t)shove);
+		}
+	}
 	note_wall_contact(p_c.n_h, h.wall_attr, h.collider_velocity);
 	if (wanted > pushed) {
 		// The budget is spent: the kart may still overlap and the next tick continues; the motion is dropped.
@@ -574,8 +655,13 @@ void KartBody::take_off() {
 	has_prev_contact = false;
 	prev_hit_mask = 0;
 	// The kart keeps its velocity (GDD 3.1.9): the spring's rate along up is part of the motion it leaves with, so it is folded
-	// into the velocity once (a hop's hop_speed leaves this way). The support velocity fold on a mover is story 021.
+	// into the velocity once (a hop's hop_speed leaves this way).
 	velocity += up * (real_t)ride_velocity;
+	// Leaving a mover (GDD 3.1.9, E-18; ADR-0003 section 9): its point velocity at the contact is folded into the velocity once;
+	// the carry stops with `grounded`, so it is never counted twice. Static ground (support 0) has none and adds nothing.
+	if (support_id != 0) {
+		velocity += support_velocity;
+	}
 }
 
 void KartBody::hop_take_off(const GroundContact &p_c, double p_dt) {
@@ -598,8 +684,11 @@ void KartBody::land(const GroundContact &p_c) {
 	// Impact: the into-ground speed relative to the support, along the new up (the landing contact normal).
 	const Vector3 new_up = ground_normal;
 	land_impact = std::max(0.0, -(double)(velocity - support_velocity).dot(new_up));
-	// The up-plane part of the support velocity is subtracted on a mover by story 021. The along-up part goes; speed is taken
-	// from this velocity after the basis rebuild (step_intent).
+	// On a mover (GDD 3.1.9, E-17): the up-plane part of the support velocity is taken out (velocity is relative to the support,
+	// and the carry resumes next tick), then the along-up part goes; speed is taken from this velocity after the basis rebuild.
+	if (support_id != 0) {
+		velocity -= support_velocity - new_up * support_velocity.dot(new_up);
+	}
 	velocity -= new_up * velocity.dot(new_up);
 	land_airtime = air_time;
 	land_hop_airborne = hop_airborne;
@@ -610,6 +699,37 @@ void KartBody::land(const GroundContact &p_c) {
 	prev_contact_point = p_c.mean_point;
 	prev_hit_mask = p_c.mask;
 	has_prev_contact = true;
+}
+
+void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r_heading) {
+	Transform3D before;
+	Transform3D now;
+	{
+		// The earlier pose first, so the query's pose cache is left at `p_t` for the sweeps and rays of this tick.
+		CollisionStamp stamp(collision_usec);
+		before = p_query.mover_pose(support_id, p_t - DogworksCore::SIM_DT);
+		now = p_query.mover_pose(support_id, p_t);
+	}
+	PoseDelta d;
+	d.rot = mul_m(to_m3d(now.basis), inverse_m(to_m3d(before.basis)));
+	d.from = to_d(before.origin);
+	d.to = to_d(now.origin);
+	const V3d pos = to_d(position);
+	carry = to_f(added_d(delta_point(d, pos), scaled_d(pos, -1.0)));
+	r_heading = to_f(mul_d(d.rot, to_d(r_heading)));
+	last_heading = to_f(mul_d(d.rot, to_d(last_heading)));
+	velocity = to_f(mul_d(d.rot, to_d(velocity)));
+	if (has_prev_contact) {
+		prev_contact_point = to_f(delta_point(d, to_d(prev_contact_point)));
+	}
+}
+
+void KartBody::add_knock(const Vector3 &p_shove) {
+	knock += p_shove;
+	const double len = knock.length();
+	if (len > vehicle.bump_knock_max) {
+		knock *= (real_t)(vehicle.bump_knock_max / len);
+	}
 }
 
 // The guards in step_intent are preconditions: RaceSim validates the query, the cursor and the finite intent at setup, so in a
@@ -623,8 +743,15 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	CollisionQuery &query = *p_query.ptr();
 	const V3d up_d = to_d(up);
 
+	// Step 3.4 carry first (story 021, ADR-0003 section 9): on a mover the pose delta turns the heading and the velocity before
+	// the yaw and the grip use them, so both stay fixed relative to the platform.
+	Vector3 start_heading = -basis.get_column(2);
+	carry = Vector3();
+	if (grounded && support_id != 0) {
+		carry_on_platform(query, p_t, start_heading);
+	}
 	// Step 3.1: rotate the heading about up by yaw_rate x dt.
-	V3d heading_d = project_unit(to_d(-basis.get_column(2)), up_d, to_d(last_heading));
+	V3d heading_d = project_unit(to_d(start_heading), up_d, to_d(last_heading));
 	heading_d = rotate_d(heading_d, up_d, p_intent.yaw_rate * dt);
 	heading_d = project_unit(heading_d, up_d, to_d(last_heading));
 	const Vector3 heading = to_f(heading_d);
@@ -650,9 +777,17 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	// 0.25 s then clamps exactly the 15 following integrations (GDD 4.2) and a 0.5 s cooldown is clear for a hit 30 ticks
 	// later (AC-4), and the values an impact sets are what the end-of-tick snapshot reads (AC-2).
 	age_wall_timers(dt);
-	// Step 3.4: the proposed motion (knock, pending push and carry are zero until stories 022 and 021).
+	// Step 3.4: the proposed motion (velocity + knock) x dt + pending_push + carry (pending_push is story 022). Knock and carry
+	// are added only when present, so a run without them computes exactly what it did before (signed zeros included).
 	// Step 4: the wall slide loop moves the kart by it (story 013) and runs the wall response on the first real contact (014).
-	run_wall_phase(query, velocity * (real_t)dt, dt, p_t);
+	Vector3 motion = velocity * (real_t)dt;
+	if (knock != Vector3()) {
+		motion += knock * (real_t)dt;
+	}
+	if (carry != Vector3()) {
+		motion += carry;
+	}
+	run_wall_phase(query, motion, dt, p_t);
 	// Turnback (ADR-0003 section 5 step 3, GDD P2): the heading turns toward the wall tangent; the rays use the turned pose.
 	Vector3 turned = heading;
 	if (apply_turnback(up, dt, turned)) {
@@ -716,7 +851,10 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		speed = (double)velocity.dot(flat_heading);
 	}
 
-	// Step 8 (timers, knock decay) has nothing to decay yet. Step 9: the tick counter.
+	// Step 8: knock decay (GDD 4.13; the wall timers aged after the integration). Step 9: the tick counter.
+	if (knock != Vector3()) {
+		knock *= (real_t)std::exp(-vehicle.bump_knock_decay * dt);
+	}
 	tick += 1;
 }
 
@@ -829,6 +967,8 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	ground_normal = up;
 	velocity = Vector3();
 	support_velocity = Vector3();
+	knock = Vector3();
+	carry = Vector3();
 	speed = 0.0;
 	ride_offset = 0.0;
 	ride_velocity = 0.0;
@@ -960,6 +1100,9 @@ double KartBody::get_ride_velocity() const { KB_GUARD("ride_velocity", 0.0); ret
 bool KartBody::is_grounded() const { KB_GUARD("grounded", false); return grounded; }
 int64_t KartBody::get_surface_id() const { KB_GUARD("surface_id", 0); return surface_id; }
 int64_t KartBody::get_support_id() const { KB_GUARD("support_id", 0); return support_id; }
+Vector3 KartBody::get_support_velocity() const { KB_GUARD("support_velocity", Vector3()); return support_velocity; }
+Vector3 KartBody::get_knock() const { KB_GUARD("knock", Vector3()); return knock; }
+Vector3 KartBody::get_carry() const { KB_GUARD("carry", Vector3()); return carry; }
 Vector3 KartBody::get_ground_normal() const { KB_GUARD("ground_normal", Vector3()); return ground_normal; }
 int64_t KartBody::get_events() const { KB_GUARD("events", 0); return events; }
 int64_t KartBody::get_ray_hit_count() const { KB_GUARD("ray_hit_count", 0); return ray_hits; }
@@ -1027,6 +1170,9 @@ void KartBody::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("is_grounded"), &KartBody::is_grounded);
 	ClassDB::bind_method(D_METHOD("get_surface_id"), &KartBody::get_surface_id);
 	ClassDB::bind_method(D_METHOD("get_support_id"), &KartBody::get_support_id);
+	ClassDB::bind_method(D_METHOD("get_support_velocity"), &KartBody::get_support_velocity);
+	ClassDB::bind_method(D_METHOD("get_knock"), &KartBody::get_knock);
+	ClassDB::bind_method(D_METHOD("get_carry"), &KartBody::get_carry);
 	ClassDB::bind_method(D_METHOD("get_ground_normal"), &KartBody::get_ground_normal);
 	ClassDB::bind_method(D_METHOD("get_events"), &KartBody::get_events);
 	ClassDB::bind_method(D_METHOD("clear_events"), &KartBody::clear_events);

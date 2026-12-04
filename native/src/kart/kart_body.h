@@ -6,7 +6,11 @@
 /// through the native CollisionQuery, runs one damped ride spring along up, and smooths up toward the ground normal
 /// (then rebuilds the Basis from up and heading). Story 015: takeoff (no ray hit, or the gap above air_takeoff_gap), the hop
 /// as an explicit takeoff (hop_speed > 0), ballistic air under the body's gravity vector, and the landing (gap <= 0: snap,
-/// impact, along-up removal, speed) with EV_LANDED and its payload. Platforms (021), knock and contact (022) are stubs.
+/// impact, along-up removal, speed) with EV_LANDED and its payload. Story 021 (ADR-0003 sections 6 and 9, GDD 3.1.6, 3.1.7 and
+/// 3.1.12): a kart grounded on a mover is carried by the mover's pose delta (position inside the swept motion; heading, velocity
+/// and the feed-forward contact point turned by it), the support velocity is folded into `velocity` once at takeoff and its
+/// up-plane part taken out at a landing, and a mover moving into the kart shoves it through `knock` (capped at bump_knock_max,
+/// added to the motion, decayed at step 8). Kart-vs-kart contact (022) is a stub.
 ///
 /// CALLER CONTRACT (story 012 and RaceSim): (1) `events` accumulates: RaceSim calls `clear_events()` once per tick, before
 /// `step` (after the end-of-tick snapshot, ADR-0003 section 4 step 12); the landing payload clears with it. (2) The guards in
@@ -192,6 +196,13 @@ public:
 	int64_t get_surface_id() const;
 	/// Collider id of the support (0 static ground, otherwise a mover id).
 	int64_t get_support_id() const;
+	/// Point velocity of the support at the contact (zero on static ground); kept while airborne (story 021).
+	Vector3 get_support_velocity() const;
+	/// Bump knock and mover shove on the up plane (m/s; ADR-0003 section 2). Added to the motion every tick, decayed by
+	/// exp(-bump_knock_decay x dt) at step 8, length capped at bump_knock_max whenever it is added to (story 021: the mover shove).
+	Vector3 get_knock() const;
+	/// Displacement (m) the platform carry added to the last tick's motion (zero when the tick started off a mover). A test seam.
+	Vector3 get_carry() const;
 	/// The contact normal of the last tick with a hit (the up target).
 	Vector3 get_ground_normal() const;
 	/// Event bits since the last `clear_events()` (EV_* constants).
@@ -370,6 +381,15 @@ private:
 	void land(const GroundContact &p_c);
 	/// Casts the ground rays from the pose `p_pose` into the scratch arrays. Returns the hit count.
 	int cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t);
+	/// Platform carry (story 021; ADR-0003 section 9, GDD 3.1.12). Called at the start of a step of a kart grounded on a mover
+	/// (support_id != 0): with D = mover_pose(support, t) x mover_pose(support, t - SIM_DT)^-1, evaluated in double, it stores
+	/// D x position - position in `carry` (the caller adds it to the swept motion), and turns `r_heading`, `last_heading`,
+	/// `velocity` and the feed-forward's previous contact point by D (the contact point is a point on the platform, so the
+	/// ride spring reads the plane's motion relative to the carried kart). Precondition: `support_id` is a mover of `p_query`
+	/// (it came from that query's ground hit).
+	void carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r_heading);
+	/// Adds `p_shove` to `knock` and caps its length at bump_knock_max (GDD 3.1.7, 4.13).
+	void add_knock(const Vector3 &p_shove);
 
 	bool built = false;
 	dogworks::kart::VehicleParams vehicle;
@@ -387,6 +407,10 @@ private:
 	Vector3 ground_normal = Vector3(0, 1, 0);
 	Vector3 last_heading = Vector3(0, 0, -1);
 	Vector3 support_velocity;
+	/// Bump knock and mover shove (story 021), on the up plane.
+	Vector3 knock;
+	/// Platform carry displacement of the current tick (zero off a mover).
+	Vector3 carry;
 	Vector3 prev_contact_point;
 	bool has_prev_contact = false;
 	/// Bit i set when ray i hit last tick (the feed-forward compares the same ray set only).

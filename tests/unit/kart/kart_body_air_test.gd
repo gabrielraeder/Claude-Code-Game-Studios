@@ -48,6 +48,14 @@ const INSTANT_GRIP: float = 60.0
 ## Dropping platform: centre height of the box and its half extents (the flat ground at y = 0 is out of the rays' reach).
 const PLATFORM_Y: float = 18.0
 const PLATFORM_HALF: Vector3 = Vector3(20.0, 2.0, 20.0)
+## Story 021 (platform carry, ADR-0003 section 9): a kart grounded on a mover is carried by its pose delta over (t - DT, t), so
+## a mover can no longer move relative to a kart riding it. The moving-plane fixtures here therefore do one tick's motion during
+## (0, MOVE_END_T) and then hold still, and their second tick runs at MOVED_TICK_T: the carry window (DT, 2 DT) sees a still
+## platform while the plane has moved by one tick's worth since the tick-1 contact (the same relative motion as before).
+const MOVE_END_T: float = DT / 2.0
+const MOVED_TICK_T: float = 2.0 * DT
+## Key time (s) after which the moving-plane fixtures stay still until their loop period.
+const HOLD_KEY_T: float = 1.0
 ## AC-14: the ramp (degrees and length, m), the speed at the lip, and the start of the run-up (m in +Z).
 const RAMP_DEGREES: float = 10.0
 const RAMP_LENGTH: float = 15.0
@@ -119,11 +127,13 @@ func _hop_intent(target_speed: float, grip: float) -> PackedFloat64Array:
 	return row
 
 
-## A flat ground plus a BOX platform (id 1) whose top is at PLATFORM_Y + 2 at t = 0 and sinks [param drop_per_tick] m per tick.
+## A flat ground plus a BOX platform (id 1) whose top is at PLATFORM_Y + 2 at t = 0 and sinks [param drop_per_tick] m during
+## (0, MOVE_END_T), then holds still (see MOVED_TICK_T).
 func _dropping_platform(drop_per_tick: float) -> CollisionQuery:
 	var start: Vector3 = Vector3(0.0, PLATFORM_Y, 0.0)
-	var box: MoverDef = CollisionFixtures.mover(1, MoverDef.Shape.BOX, 2.0, [0.0, 1.0],
-			[start, start - Vector3(0.0, drop_per_tick / DT, 0.0)], [CollisionFixtures.ROT_IDENTITY, CollisionFixtures.ROT_IDENTITY])
+	var dropped: Vector3 = start - Vector3(0.0, drop_per_tick, 0.0)
+	var box: MoverDef = CollisionFixtures.mover(1, MoverDef.Shape.BOX, 2.0, [0.0, MOVE_END_T, HOLD_KEY_T], [start, dropped, dropped],
+			[CollisionFixtures.ROT_IDENTITY, CollisionFixtures.ROT_IDENTITY, CollisionFixtures.ROT_IDENTITY])
 	box.half_extents = PLATFORM_HALF
 	box.wall_attr_id = 17
 	var data: TrackCollisionData = Fixtures.flat_ground()
@@ -166,9 +176,9 @@ func test_drop_of_0_46_m_in_one_tick_takes_off_and_0_44_m_does_not() -> void:
 		body.step(row, query, 0.0)
 		assert_bool(body.is_grounded()).is_true()
 		assert_int(body.get_events() & KartBody.EV_TOOK_OFF).is_equal(0)
-		# Act: the platform drops by `drop` in one tick.
+		# Act: the platform has dropped by `drop` since the last tick's contact (the carry window sees it still: MOVED_TICK_T).
 		body.clear_events()
-		body.step(row, query, DT)
+		body.step(row, query, MOVED_TICK_T)
 		# Assert: above the 0.45 m takeoff gap the kart takes off; below it the spring holds it (clamped to 0.3 m).
 		assert_int(body.get_ray_hit_count()).is_equal(4)
 		var took_off: bool = drop > TAKEOFF_GAP

@@ -69,6 +69,14 @@ const TARGET_CLAMP: float = 30.0
 ## Rising platform of the feed-forward tests: centre height of the box, its half extents, and the rise speeds (m/s).
 const PLATFORM_Y: float = 18.0
 const PLATFORM_HALF: Vector3 = Vector3(20.0, 2.0, 20.0)
+## Story 021 (platform carry, ADR-0003 section 9): a kart grounded on a mover is carried by its pose delta over (t - DT, t), so
+## a mover can no longer move relative to a kart riding it. The moving-plane fixtures here therefore do one tick's motion during
+## (0, MOVE_END_T) and then hold still, and their second tick runs at MOVED_TICK_T: the carry window (DT, 2 DT) sees a still
+## platform while the plane has moved by one tick's worth since the tick-1 contact (the same relative motion as before).
+const MOVE_END_T: float = DT / 2.0
+const MOVED_TICK_T: float = 2.0 * DT
+## Key time (s) after which the moving-plane fixtures stay still until their loop period.
+const HOLD_KEY_T: float = 1.0
 const CLAMP_RISE_SPEED: float = 36.0
 const SAME_SET_RISE_SPEED: float = 20.0
 ## Ride velocity (m/s) after tick 2 of the clamp test with the target clamped to 30 m/s (29.475 unclamped).
@@ -587,12 +595,14 @@ func test_no_stale_hit_is_reused_after_a_miss() -> void:
 
 # --- Feed-forward of the ride spring (GDD 3.1.8 step 6) -------------------------------------------------------------------
 
-## Ground that is flat at y = 0 plus a BOX mover (id 1, surface 0) whose top is PLATFORM_Y + 2 at t = 0 and rises by [param rise] m/s
-## and slides by [param slide] m/s in +X; its right edge is at x = [param edge] at t = 0. The flat ground is far out of the rays' reach.
+## Ground that is flat at y = 0 plus a BOX mover (id 1, surface 0) whose top is PLATFORM_Y + 2 at t = 0 and moves one tick's worth of
+## [param rise] m/s up and [param slide] m/s in +X during (0, MOVE_END_T), then holds still (see MOVED_TICK_T); its right edge is at
+## x = [param edge] at t = 0. The flat ground is far out of the rays' reach.
 func _rising_platform(rise: float, slide: float, edge: float) -> CollisionQuery:
 	var start: Vector3 = Vector3(edge - PLATFORM_HALF.x, PLATFORM_Y, 0.0)
-	var box: MoverDef = CollisionFixtures.mover(1, MoverDef.Shape.BOX, 2.0, [0.0, 1.0],
-			[start, start + Vector3(slide, rise, 0.0)], [CollisionFixtures.ROT_IDENTITY, CollisionFixtures.ROT_IDENTITY])
+	var moved: Vector3 = start + Vector3(slide, rise, 0.0) * DT
+	var box: MoverDef = CollisionFixtures.mover(1, MoverDef.Shape.BOX, 2.0, [0.0, MOVE_END_T, HOLD_KEY_T], [start, moved, moved],
+			[CollisionFixtures.ROT_IDENTITY, CollisionFixtures.ROT_IDENTITY, CollisionFixtures.ROT_IDENTITY])
 	box.half_extents = PLATFORM_HALF
 	box.wall_attr_id = 17
 	var data: TrackCollisionData = Fixtures.flat_ground()
@@ -612,7 +622,7 @@ func test_feed_forward_is_clamped_to_ride_max_target_speed() -> void:
 	var row: PackedFloat64Array = Fixtures.intent(0.0, 0.0)
 	# Act
 	body.step(row, query, 0.0)
-	body.step(row, query, DT)
+	body.step(row, query, MOVED_TICK_T)
 	# Assert: the plane rose 0.6 m along up (36 m/s unclamped) and is still hit. Tick 1 left the velocity at -4.5 and the gap at 0.225, so
 	# tick 2 gives -4.5 + (900 x 0.375 + 42 x (target + 4.5)) / 60: 25.275 with the target clamped to 30, 29.475 with the raw 36.
 	assert_int(body.get_ray_hit_count()).is_equal(4)
@@ -628,7 +638,7 @@ func test_feed_forward_follows_a_rising_plane_when_the_ray_set_is_unchanged() ->
 	var row: PackedFloat64Array = Fixtures.intent(0.0, 0.0)
 	# Act
 	body.step(row, query, 0.0)
-	body.step(row, query, DT)
+	body.step(row, query, MOVED_TICK_T)
 	# Assert: the rate is the plane's own rise speed (the kart is sunk, so the velocity is the target).
 	assert_int(body.get_ray_hit_count()).is_equal(4)
 	assert_float(body.get_ride_velocity()).is_equal_approx(SAME_SET_RISE_SPEED, RIDE_VELOCITY_TOLERANCE)
@@ -644,7 +654,7 @@ func test_feed_forward_is_zero_on_a_tick_where_the_set_of_hit_rays_changes() -> 
 	# Act
 	body.step(row, query, 0.0)
 	var first_hits: int = body.get_ray_hit_count()
-	body.step(row, query, DT)
+	body.step(row, query, MOVED_TICK_T)
 	# Assert: the set changed (2 then 4) and the target rate stayed 0: the velocity is the spring's 900 x 0.333 / 60 = 5 m/s, not 20.
 	assert_int(first_hits).is_equal(2)
 	assert_int(body.get_ray_hit_count()).is_equal(4)
