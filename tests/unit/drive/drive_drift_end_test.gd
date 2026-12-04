@@ -16,6 +16,10 @@ extends GdUnitTestSuite
 ##       test_running_1_2_then_tier_3_release_gives_1_6_not_2_8, test_running_2_0_then_tier_3_release_keeps_2_0,
 ##       test_speed_end_merges_by_max
 ## Plus: dt = 0 in the air leaves the air yaw (E-1), a reset clears the air yaw, and the unbuilt refusal of the new bound methods.
+## Coverage gaps (owner-approved follow-up, 2026-12-03): test_release_onto_mud_on_one_step_ends_with_no_pay,
+## test_speed_8_39_onto_mud_on_one_step_ends_with_no_pay (the surface end runs first), test_steering_takeoff_seeds_the_air_yaw_from_the_ground_yaw,
+## test_every_no_drift_surface_ends_a_drift_with_no_pay (grass, sand, mud, rubble, E-9), test_speed_end_at_tier_0_pays_nothing,
+## test_bike_air_drift_outputs_the_air_yaw_per_step (AC-12 for the Bike).
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const Fixtures = preload("res://tests/unit/drive/drive_fixtures.gd")
@@ -54,6 +58,14 @@ const CART_FULL_IN_DRIFT_YAW: float = 2.10
 ## Airborne steps of the air drift test. At steer 0 the Cart air yaw falls from 1.5 by 0.05 per step and equals the neutral
 ## drift yaw 1.25 at step 5, so the test stops at 4 steps, where every step's value differs from the drift yaw.
 const AIR_STEPS: int = 4
+## GDD 4.3 / story 016: the Cart steering yaw at full steer and 3 m/s, and the speed (the YAW_TOLERANCE of drive_steer_test.gd).
+const CART_SLOW: float = 3.0
+const CART_SLOW_YAW: float = 1.110
+const YAW_TOLERANCE: float = 0.001
+## The Cart air yaw one airborne step after a 1.110 ground yaw, at steer 0: 1.110 - air_yaw_accel 3.0 x dt (GDD 4.8).
+const CART_SLOW_AIR_YAW: float = 1.060
+## The core surfaces with drift_allowed = false (GDD 3.1.5 end 1, E-9).
+const NO_DRIFT_KINDS: Array[StringName] = [&"grass", &"sand", &"mud", &"rubble"]
 ## Ticks a tier or air yaw run may take before the test gives up.
 const MAX_TICKS: int = 400
 ## The text the engine reports for a refused call on an unbuilt object.
@@ -351,3 +363,88 @@ func test_unbuilt_state_refuses_the_surface_drift_end_methods() -> void:
 	# Act / Assert
 	await assert_error(func() -> void: state.get_surface_drift_ends()).is_push_error(UNBUILT_INT)
 	await assert_error(func() -> void: state.clear_surface_drift_ends()).is_push_error(UNBUILT)
+
+
+# --- coverage gaps (owner-approved follow-up, 2026-12-03) -----------------------------------------------------------
+
+func test_release_onto_mud_on_one_step_ends_with_no_pay() -> void:
+	# Arrange: a tier-2 drift on road.
+	var state: DriveState = _drift_to_tier(KartDataLoader.CART_PATH, 1, 2)
+	# Act: the button released on the very step the kart enters mud.
+	_step(state, DRIFT_SPEED, 1.0, false, true, Fixtures.surface_id(&"mud"))
+	# Assert: the surface end runs first (GDD 3.1.5 end order), so the release never pays.
+	_assert_ended(state, 0, 0.0)
+	assert_float(state.get_boost_time()).is_equal(0.0)
+	assert_int(state.get_surface_drift_ends()).is_equal(1)
+
+
+func test_speed_8_39_onto_mud_on_one_step_ends_with_no_pay() -> void:
+	# Arrange
+	var state: DriveState = _drift_to_tier(KartDataLoader.CART_PATH, 1, 2)
+	# Act: below the end speed on the very step the kart enters mud, the button held.
+	_step(state, AC10_SPEED, 1.0, true, true, Fixtures.surface_id(&"mud"))
+	# Assert: the surface end wins over the paying speed end.
+	_assert_ended(state, 0, 0.0)
+	assert_float(state.get_boost_time()).is_equal(0.0)
+	assert_int(state.get_surface_drift_ends()).is_equal(1)
+
+
+func test_steering_takeoff_seeds_the_air_yaw_from_the_ground_yaw() -> void:
+	# Arrange: no drift; Cart full steer on the ground, one coast step down to 3 m/s (the drive_steer_test.gd setup).
+	var state: DriveState = _make(KartDataLoader.CART_PATH)
+	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH)
+	_step(state, CART_SLOW + stats.coast_drag * DT, 1.0, false)
+	var ground_yaw: float = state.get_yaw_rate()
+	assert_float(ground_yaw).is_equal_approx(CART_SLOW_YAW, YAW_TOLERANCE)
+	# Act: one airborne step at steer 0.
+	_step(state, CART_SLOW, 0.0, false, false)
+	# Assert: GDD 4.8: clamp(ground yaw, +/- air_yaw_max), then toward 0 by air_yaw_accel x dt.
+	var seed: float = clampf(ground_yaw, -stats.air_yaw_max, stats.air_yaw_max)
+	assert_float(state.get_yaw_rate()).is_equal_approx(move_toward(seed, 0.0, stats.air_yaw_accel * DT), VALUE_SLACK)
+	assert_float(state.get_yaw_rate()).is_equal_approx(CART_SLOW_AIR_YAW, YAW_TOLERANCE)
+
+
+func test_every_no_drift_surface_ends_a_drift_with_no_pay() -> void:
+	for k in NO_DRIFT_KINDS.size():
+		# Arrange: a tier-1 drift on road (a paying end would show as boost).
+		var kind: StringName = NO_DRIFT_KINDS[k]
+		var state: DriveState = _drift_to_tier(KartDataLoader.CART_PATH, 1, 1)
+		# Act
+		_step(state, DRIFT_SPEED, 1.0, true, true, Fixtures.surface_id(kind))
+		# Assert (E-9)
+		assert_bool(state.is_drifting()).override_failure_message("%s did not end the drift" % kind).is_false()
+		_assert_ended(state, 0, 0.0)
+		assert_float(state.get_boost_time()).override_failure_message("%s paid a boost" % kind).is_equal(0.0)
+		assert_int(state.get_surface_drift_ends()).is_equal(1)
+
+
+func test_speed_end_at_tier_0_pays_nothing() -> void:
+	# Arrange: a drift on its start step (tier 0) and a running boost.
+	var state: DriveState = _drift_to_tier(KartDataLoader.CART_PATH, -1, 0)
+	state.grant_boost(SHORT_RUNNING_BOOST)
+	# Act: below the end speed, the button held.
+	_step(state, AC10_SPEED, -1.0, true)
+	# Assert: drift_ended(0, 0.0); only this step's countdown on the running boost; not a surface end.
+	_assert_ended(state, 0, 0.0)
+	assert_float(state.get_boost_time()).is_equal_approx(SHORT_RUNNING_BOOST - DT, EXACT_SLACK)
+	assert_int(state.get_surface_drift_ends()).is_equal(0)
+
+
+func test_bike_air_drift_outputs_the_air_yaw_per_step() -> void:
+	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.BIKE_PATH)
+	for dir in [1, -1]:
+		# Arrange: a Bike drift fully in on the ground (drift yaw 2.55 x dir).
+		var state: DriveState = _drift_to_tier(KartDataLoader.BIKE_PATH, dir, 0)
+		var air: float = clampf(state.get_yaw_rate(), -stats.air_yaw_max, stats.air_yaw_max)
+		var neutral_drift_yaw: float = dir * stats.drift_yaw_base
+		for k in range(1, AIR_STEPS + 1):
+			var before_charge: float = state.get_drift_time()
+			# Act: airborne, the button held, steer neutral.
+			_step(state, DRIFT_SPEED, 0.0, true, false)
+			# Assert: GDD 4.8 per step (the takeoff seed is the ground drift yaw clamped to +/- air_yaw_max); not the neutral
+			# drift yaw; the drift still charges at rate 1.
+			air = move_toward(air, 0.0, stats.air_yaw_accel * DT)
+			assert_float(state.get_yaw_rate()).override_failure_message("Bike dir %d air step %d: yaw %.6f, expected %.6f" % [dir, k, state.get_yaw_rate(), air]).is_equal_approx(air, VALUE_SLACK)
+			assert_float(absf(state.get_yaw_rate() - neutral_drift_yaw)).is_greater(VALUE_SLACK)
+			assert_bool(state.is_drifting()).is_true()
+			assert_float(state.get_drift_time() - before_charge).is_equal_approx(DT, VALUE_SLACK * DT)
