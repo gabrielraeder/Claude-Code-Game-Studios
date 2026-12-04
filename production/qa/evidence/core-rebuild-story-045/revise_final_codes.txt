@@ -1,0 +1,56 @@
+head 07fd13f story_files_diff_lines 0
+parse src/networking/clock_sync.gd 0
+parse tests/unit/networking/clock_sync_test.gd 0
+core_greps 0
+unit 0
+clock_sync measured seed 45001 first |err| < 5 ms at 0.133 s, worst after 0.546 ms, samples 31
+  res://tests/unit/networking/clock_sync_test.gd > test_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s PASSED 7ms
+clock_sync measured sweep +/-15 ms each way: 59 / 60 under 5 ms by 8 s; 49 / 60 stay under from <= 8 s to 30 s; median settle 1.850037 s
+clock_sync measured sweep +/-30 ms each way: 53 / 60 under 5 ms by 8 s; 14 / 60 stay under from <= 8 s to 30 s; median settle 21.717101 s
+  res://tests/unit/networking/clock_sync_test.gd > test_converges_seed_sweep_median_link_settles_within_8s PASSED 235ms
+  res://tests/unit/networking/clock_sync_test.gd > test_min_rtt_filter_takes_the_least_queued_sample_not_the_average PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_min_rtt_sample_leaves_the_estimate_after_window_newer_samples PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_equal_rtt_prefers_the_newer_sample PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_first_sample_sets_the_offset_exactly PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_first_sample_far_from_zero_sets_directly_without_a_snap_or_slew PASSED 4ms
+  res://tests/unit/networking/clock_sync_test.gd > test_first_sample_on_the_seeded_link_equals_its_own_ntp_offset PASSED 4ms
+  res://tests/unit/networking/clock_sync_test.gd > test_before_any_sample_time_is_local_and_step_does_nothing PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_impossible_samples_are_refused_and_change_nothing PASSED 5ms
+clock_sync measured monotonic run: least per-frame advance 0.01633365999999 s of 0.016667 ; final err -0.00000366000005
+  res://tests/unit/networking/clock_sync_test.gd > test_race_time_never_decreases_under_slew_over_a_long_seeded_run PASSED 13ms
+  res://tests/unit/networking/clock_sync_test.gd > test_half_second_step_snaps_in_one_step_forward_and_back PASSED 5ms
+clock_sync measured snap at 11.633566 s for a step at 10.0 s; final err 0.00039848
+  res://tests/unit/networking/clock_sync_test.gd > test_seeded_link_half_second_step_snaps_once_within_a_window_span PASSED 7ms
+  res://tests/unit/networking/clock_sync_test.gd > test_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5s PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_error_at_the_deadband_is_left_alone_and_just_past_it_slews PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_negative_or_non_finite_dt_slews_nothing PASSED 5ms
+clock_sync measured 20 ms first pong: err[0] 0.02 first |err| < 5 ms at 0.866684 s, worst after 0.0049997
+  res://tests/unit/networking/clock_sync_test.gd > test_converges_from_a_first_pong_20ms_off_on_the_seeded_link PASSED 7ms
+  res://tests/unit/networking/clock_sync_test.gd > test_min_rtt_choice_ignores_host_processing_time PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_equal_rtt_after_wrap_prefers_the_newer_sample PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_window_of_one_follows_the_newest_sample_whatever_its_rtt PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_sanitise_valid_parameters_unchanged_and_no_error PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each PASSED 10ms
+  res://tests/unit/networking/clock_sync_test.gd > test_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error PASSED 10ms
+  res://tests/unit/networking/clock_sync_test.gd > test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error PASSED 12ms
+  res://tests/unit/networking/clock_sync_test.gd > test_sanitise_window_below_1_becomes_1_with_one_error PASSED 6ms
+  res://tests/unit/networking/clock_sync_test.gd > test_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_corrected_in_release PASSED 7ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 18ms
+Overall Summary: 993 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 1
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+FAIL native_negative (the guards fail on what they guard) (exit 1, 5 FAIL/NOT RUN case(s), see native_negative.txt)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT FAIL: 1 check(s) failed (10/10: native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-045/revise_final_regression)
+finished
+note: regression 1 = native_negative only (bench_swap, check_fails_while_bench_lock_exists, bench_restore, check_passes_after_restore: "stale DLL, source hash differs"). During this run another agent had uncommitted edits in native/src/drive/drive_state.cpp/.h and tools/native_negative_checks.sh (git status at 07:17-07:30); story 045 touches no native file. Re-run alone at 07:31 (head d15e03d, native edits committed by then): PASS, exit 0 (revise_rerun_native_negative.txt, revise_rerun_native_negative_state.txt). The other 9 checks passed, item_net first time; trace compare vs golden PASS; unit golden hash PASSED; full unit 993 cases, 0 failures.
