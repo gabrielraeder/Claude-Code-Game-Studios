@@ -172,8 +172,8 @@ func test_finish_round_trips_f64_time_exactly_with_edges() -> void:
 	assert_bool(NetEventCodec.decode(_finish(FINISH_SLOT, FINISH_TIME), ev)).is_true()
 	assert_int(ev.kind).is_equal(NetEventCodec.Kind.FINISH)
 	assert_int(ev.slot).is_equal(FINISH_SLOT)
-	assert_bool(ev.finish_time == FINISH_TIME).override_failure_message("f64 not exact: %s" % String.num(ev.finish_time, 17)) \
-			.is_true()
+	var what: String = "f64 not exact: %s" % String.num(ev.finish_time, 17)
+	assert_bool(ev.finish_time == FINISH_TIME).override_failure_message(what).is_true()
 	assert_bool(NetEventCodec.decode(_finish(U8_TOP, FINISH_TIME_LARGE), ev)).is_true()
 	assert_int(ev.slot).is_equal(U8_TOP)
 	assert_float(ev.finish_time).is_equal(FINISH_TIME_LARGE)

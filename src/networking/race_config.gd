@@ -2,8 +2,8 @@ class_name RaceConfig
 extends RefCounted
 ## Race handshake config, protocol VERSION 10 (ADR-0006 section 6; core-rebuild story 044). The host sends it reliably
 ## on channel 0 before a race; each client loads the track package, checks it with [method check_package] and replies
-## `race_ready(code)`. It carries the track identity (track_key, source_sha256, bake_key), the mirror flag, the race seed,
-## laps, go_tick and the slot table, which is the only source of ownership ([method owner_of]).
+## `race_ready(code)`. It carries the track identity (track_key, source_sha256, bake_key), the mirror flag, the race
+## seed, laps, go_tick and the slot table, which is the only source of ownership ([method owner_of]).
 ##
 ## Wire layout, little-endian, exactly [method encoded_size] bytes (L = track_key length, n = slot count):
 ## [codeblock]
