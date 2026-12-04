@@ -1,0 +1,10 @@
+parse 0
+unit 100
+  res://tests/unit/course/course_builder_routes_test.gd > test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length FAILED 203ms
+Statistics: 1 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 289ms
+ERROR: Failed loading resource: res://assets/data/core/vehicles/no_such_file.tres.
+  res://tests/unit/networking/net_event_codec_test.gd > test_each_kind_encodes_to_its_golden_bytes PASSED 5ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 18ms
+Overall Summary: 1116 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+core_greps 0
+finished

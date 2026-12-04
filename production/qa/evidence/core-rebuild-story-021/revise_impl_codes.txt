@@ -1,0 +1,25 @@
+build 0
+check 0
+parse 0
+unit 100
+  res://tests/unit/kart/kart_body_platform_test.gd > test_kart_driving_on_a_turning_disc_keeps_its_velocity_relative_to_the_disc FAILED 6ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_tilted_platform_never_shoves_the_kart_it_carries FAILED 9ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_driving_off_an_edge_with_ground_in_reach_keeps_the_platform_velocity FAILED 408ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_driving_off_an_edge_with_nothing_in_reach_keeps_the_platform_velocity FAILED 9ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_takeoff_from_a_turning_disc_folds_its_point_velocity FAILED 8ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_a_carried_tick_at_t_0_does_not_jump FAILED 8ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_no_carry_while_airborne_after_a_hop FAILED 8ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_platform_that_stops_leaves_no_drift FAILED 8ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_tilted_spinning_disc_stays_put_on_it FAILED 9ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_shove_takes_only_the_into_kart_component FAILED 9ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_mover_moving_away_pushes_out_without_a_shove FAILED 9ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_three_fast_shoves_keep_knock_at_the_cap FAILED 9ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_knock_in_the_air_moves_and_decays FAILED 9ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_hop_off_a_vertically_moving_platform_folds_its_vertical_velocity FAILED 11ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_landing_impact_is_relative_to_a_vertically_moving_platform FAILED 11ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_landing_on_another_platform_is_relative_to_it FAILED 9ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_landing_on_static_ground_keeps_the_platform_velocity FAILED 404ms
+  res://tests/unit/kart/kart_body_platform_test.gd > test_place_after_carried_ticks_clears_the_support FAILED 8ms
+Statistics: 32 test cases | 16 errors | 72 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 379ms
+LP8_OBSERVATION worst_radius_drift_m=0.000521660 worst_local_drift_m=0.000677600 grounded=true support=1
+Overall Summary: 194 test cases | 16 errors | 72 failures | 0 flaky | 0 skipped | 0 orphans |

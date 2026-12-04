@@ -1,0 +1,1 @@
+R3|test_rising_edge_under_an_overhanging_kart_never_depenetrates_it|s/^\t\tif \(up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT\) \{/\t\tif (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT && !p_c.usable) { \/\/ MUTATION R3/m

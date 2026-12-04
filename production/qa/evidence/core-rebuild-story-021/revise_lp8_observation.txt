@@ -1,0 +1,44 @@
+LP8 observation (story 021 revise; not a gate): AC-16 disc (radius 10, 1 rad/s) centred at (800, 10, 0), cart parked 5 m from the axis, 600 ticks, grip 60.
+Measured by a temporary probe suite run with the kart suites (revise_impl3_unit.txt); the probe source follows. Nothing was loosened.
+LP8_OBSERVATION worst_radius_drift_m=0.000521660 worst_local_drift_m=0.000677600 grounded=true support=1
+--- probe source ---
+extends GdUnitTestSuite
+## TEMPORARY story 021 LP8 observation probe (not committed): the AC-16 disc centred 800 m out; prints the measured drift.
+
+const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
+const CollisionFixtures = preload("res://tests/unit/collision/collision_fixtures.gd")
+const FAR: Vector3 = Vector3(800.0, 10.0, 0.0)
+
+
+func test_lp8_far_disc_radius_drift_observation() -> void:
+	var step_angle: float = TAU / 4
+	var key_t: Array[float] = []
+	var key_pos: Array[Vector3] = []
+	var key_rot: Array[Vector4] = []
+	for k in 4:
+		key_t.append(k * step_angle)
+		key_pos.append(FAR)
+		key_rot.append(CollisionFixtures.rot_key(Vector3.UP, k * step_angle))
+	var disc: MoverDef = CollisionFixtures.mover(1, MoverDef.Shape.CYLINDER, TAU, key_t, key_pos, key_rot)
+	disc.radius = 10.0
+	disc.half_height = 0.5
+	disc.wall_attr_id = 17
+	var data: TrackCollisionData = Fixtures.flat_ground()
+	data.movers = [disc]
+	var checked: CollisionBootCheck.CheckedQuery = Fixtures.checked(data)
+	var query: CollisionQuery = checked.query
+	var body: KartBody = KartBody.create(Fixtures.packed(KartDataLoader.CART_PATH))
+	var at: Vector3 = FAR + Vector3(5.0, 0.5, 0.0)
+	body.place(at, Basis())
+	var worst_r: float = 0.0
+	var worst_local: float = 0.0
+	var local0: Vector3 = query.mover_pose(1, 0.0).affine_inverse() * at
+	for tick in 600:
+		var t: float = tick / 60.0
+		body.step(PackedFloat64Array([0.0, 0.0, 60.0, 0.0, 0.0, 0.0]), query, t)
+		var p: Vector3 = body.get_position()
+		worst_r = maxf(worst_r, absf(Vector2(p.x - FAR.x, p.z - FAR.z).length() - 5.0))
+		worst_local = maxf(worst_local, (query.mover_pose(1, t).affine_inverse() * p - local0).length())
+	print("LP8_OBSERVATION worst_radius_drift_m=%.9f worst_local_drift_m=%.9f grounded=%s support=%d" % [worst_r, worst_local, body.is_grounded(), body.get_support_id()])
+	body.dispose()
+	query.dispose()

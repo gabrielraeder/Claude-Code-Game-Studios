@@ -1,0 +1,96 @@
+R1_diff_lines 2
+R1_build 0
+R1_unit 100
+R1   res://tests/unit/kart/kart_body_platform_test.gd > test_lift_never_depenetrates_or_shoves_the_kart_it_carries FAILED 9ms
+R1   res://tests/unit/kart/kart_body_platform_test.gd > test_tilted_platform_never_shoves_the_kart_it_carries FAILED 8ms
+R1 Statistics: 32 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 436ms
+R1 KILLED_BY_INTENDED test_lift_never_depenetrates_or_shoves_the_kart_it_carries
+R1_restore 0
+R2_diff_lines 2
+R2_build 0
+R2_unit 100
+R2   res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_sinking_platform_has_no_face_events FAILED 6ms
+R2 Statistics: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 437ms
+R2 KILLED_BY_INTENDED test_parked_on_a_sinking_platform_has_no_face_events
+R2_restore 0
+R3_diff_lines 2
+R3_build 0
+R3_unit 0
+R3 NOT_KILLED_BY_INTENDED test_tilted_platform_never_shoves_the_kart_it_carries
+R3_restore 0
+R4_diff_lines 4
+R4_build 0
+R4_unit 100
+R4   res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_sinking_platform_has_no_face_events FAILED 7ms
+R4   res://tests/unit/kart/kart_body_platform_test.gd > test_lift_never_depenetrates_or_shoves_the_kart_it_carries FAILED 11ms
+R4   res://tests/unit/kart/kart_body_platform_test.gd > test_tilted_platform_never_shoves_the_kart_it_carries FAILED 7ms
+R4 Statistics: 32 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 452ms
+R4 NOT_KILLED_BY_INTENDED test_kart_driving_on_a_moving_platform_stops_at_a_static_wall
+R4_restore 0
+R5_diff_lines 2
+R5_build 0
+R5_unit 100
+R5   res://tests/unit/kart/kart_body_platform_test.gd > test_driving_off_an_edge_with_ground_in_reach_keeps_the_platform_velocity FAILED 8ms
+R5 Statistics: 32 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 648ms
+R5 KILLED_BY_INTENDED test_driving_off_an_edge_with_ground_in_reach_keeps_the_platform_velocity
+R5_restore 0
+R6_diff_lines 2
+R6_build 0
+R6_unit 100
+R6   res://tests/unit/kart/kart_body_platform_test.gd > test_driving_off_an_edge_with_ground_in_reach_keeps_the_platform_velocity FAILED 8ms
+R6 Statistics: 32 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 505ms
+R6 KILLED_BY_INTENDED test_driving_off_an_edge_with_ground_in_reach_keeps_the_platform_velocity
+R6_restore 0
+R7_diff_lines 2
+R7_build 0
+R7_unit 100
+R7   res://tests/unit/kart/kart_body_platform_test.gd > test_a_carried_tick_at_t_0_does_not_jump FAILED 7ms
+R7 Statistics: 32 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 423ms
+R7 KILLED_BY_INTENDED test_a_carried_tick_at_t_0_does_not_jump
+R7_restore 0
+R8_diff_lines 4
+R8_build 0
+R8_unit 100
+R8   res://tests/unit/kart/kart_body_platform_test.gd > test_platform_that_stops_leaves_no_drift FAILED 8ms
+R8 Statistics: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 429ms
+R8 KILLED_BY_INTENDED test_platform_that_stops_leaves_no_drift
+R8_restore 0
+R9_diff_lines 2
+R9_build 0
+R9_unit 100
+R9   res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_tilted_spinning_disc_stays_put_on_it FAILED 6ms
+R9 Statistics: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 426ms
+R9 KILLED_BY_INTENDED test_parked_on_a_tilted_spinning_disc_stays_put_on_it
+R9_restore 0
+R10_diff_lines 2
+R10_build 0
+R10_unit 100
+R10   res://tests/unit/kart/kart_body_platform_test.gd > test_shove_takes_only_the_into_kart_component FAILED 7ms
+R10 Statistics: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 447ms
+R10 KILLED_BY_INTENDED test_shove_takes_only_the_into_kart_component
+R10_restore 0
+R11_diff_lines 3
+R11_build 0
+R11_unit 100
+R11   res://tests/unit/kart/kart_body_platform_test.gd > test_three_fast_shoves_keep_knock_at_the_cap FAILED 7ms
+R11 Statistics: 32 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 429ms
+R11 KILLED_BY_INTENDED test_three_fast_shoves_keep_knock_at_the_cap
+R11_restore 0
+R12_diff_lines 2
+R12_build 0
+R12_unit 100
+R12   res://tests/unit/kart/kart_body_platform_test.gd > test_landing_impact_is_relative_to_a_vertically_moving_platform FAILED 9ms
+R12 Statistics: 32 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 445ms
+R12 KILLED_BY_INTENDED test_landing_impact_is_relative_to_a_vertically_moving_platform
+R12_restore 0
+R13_diff_lines 2
+R13_build 0
+R13_unit 100
+R13   res://tests/unit/kart/kart_body_platform_test.gd > test_knock_in_the_air_moves_and_decays FAILED 9ms
+R13 Statistics: 32 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 500ms
+R13 KILLED_BY_INTENDED test_knock_in_the_air_moves_and_decays
+R13_restore 0
+diff_after_restore_lines 0
+rebuild 0
+recheck 0
+finished

@@ -1,0 +1,4 @@
+parse 0
+unit 0
+LP8_OBSERVATION worst_radius_drift_m=0.000521660 worst_local_drift_m=0.000677600 grounded=true support=1
+Overall Summary: 194 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |

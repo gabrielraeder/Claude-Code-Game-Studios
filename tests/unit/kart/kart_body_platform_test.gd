@@ -442,12 +442,15 @@ func test_unbuilt_body_refuses_the_platform_accessors() -> void:
 const OTHER_PLATFORM_ID: int = 2
 ## F1: the static wall faces +Z at z = WALL_Z, from y = 0 up WALL_TOP m, x in [-WALL_HALF_X, WALL_HALF_X].
 const WALL_Z: float = -5.0
-const WALL_TOP: float = 20.0
+const WALL_TOP: float = 50.0
 const WALL_HALF_X: float = 50.0
 ## F1: the drive toward the wall (m/s), the platform's approach (m/s), the run (ticks) and how far inside the wall's skin the
 ## kart's sphere may end (m).
 const WALL_DRIVE_SPEED: float = 10.0
 const WALL_APPROACH_SPEED: float = 3.0
+## F1: both wall platforms also rise at this speed (m/s): 0.067 m per tick, more than the 0.04 m start lift, so the platform top
+## overlaps the sphere at the sweep start (the overlap that made the slide loop skip the walls before the fix).
+const WALL_LIFT_SPEED: float = 4.0
 const WALL_RUN_TICKS: int = 180
 const WALL_TOLERANCE: float = 0.05
 ## F2: lift speeds (m/s): 2 (below the 0.04 m start lift) and 4 (above it: the support overlap path runs); the tilted platform
@@ -457,7 +460,7 @@ const WALL_TOLERANCE: float = 0.05
 const LIFT_SPEEDS: Array[float] = [2.0, 4.0]
 const TILT_DEGREES: float = 35.0
 const TILT_START_GAP: float = 0.25
-const TILT_SLIDE_SPEED: float = 12.0
+const TILT_SLIDE_SPEED: float = 30.0
 const LIFT_TICKS: int = 60
 ## F3: the platform drops to static ground this far below its top: within the rays' reach (0.75 m below a probe) and out of it.
 const DROP_IN_REACH: float = 0.6
@@ -556,8 +559,8 @@ func _until(body: KartBody, query: CollisionQuery, row: PackedFloat64Array, firs
 # F1 ---------------------------------------------------------------------------------------------------------------------
 
 func test_kart_driving_on_a_moving_platform_stops_at_a_static_wall() -> void:
-	# Arrange: a box sliding +X at 6 m/s; a static wall 5 m ahead (-Z) of a cart driving -Z at 10 m/s on it.
-	var query: CollisionQuery = _query_of([_box(PLATFORM_ID, BOX_START, BOX_HALF, Vector3(PLATFORM_SPEED, 0, 0))], true)
+	# Arrange: a box sliding +X at 6 m/s and rising 4 m/s; a static wall 5 m ahead (-Z) of a cart driving -Z at 10 m/s on it.
+	var query: CollisionQuery = _query_of([_box(PLATFORM_ID, BOX_START, BOX_HALF, Vector3(PLATFORM_SPEED, WALL_LIFT_SPEED, 0))], true)
 	var body: KartBody = _body()
 	body.place(BOX_START + Vector3(0.0, BOX_HALF.y, 0.0), Basis())
 	var touched: bool = false
@@ -572,8 +575,8 @@ func test_kart_driving_on_a_moving_platform_stops_at_a_static_wall() -> void:
 
 
 func test_platform_carrying_a_parked_kart_into_a_wall_stops_it_there() -> void:
-	# Arrange: the box approaches the wall (-Z) at 3 m/s with a parked cart on it.
-	var query: CollisionQuery = _query_of([_box(PLATFORM_ID, BOX_START, BOX_HALF, Vector3(0, 0, -WALL_APPROACH_SPEED))], true)
+	# Arrange: the box approaches the wall (-Z) at 3 m/s, rising 4 m/s, with a parked cart on it.
+	var query: CollisionQuery = _query_of([_box(PLATFORM_ID, BOX_START, BOX_HALF, Vector3(0, WALL_LIFT_SPEED, -WALL_APPROACH_SPEED))], true)
 	var body: KartBody = _body()
 	body.place(BOX_START + Vector3(0.0, BOX_HALF.y, 0.0), Basis())
 	# Act: 3 s, so the platform carries the kart 9 m: past the wall 5 m away without it.
@@ -628,10 +631,12 @@ func test_lift_never_depenetrates_or_shoves_the_kart_it_carries() -> void:
 
 
 func test_tilted_platform_never_shoves_the_kart_it_carries() -> void:
-	# Arrange: a box tilted 35 degrees about +X (top normal (0, cos, sin): |n_h| 0.57 for a level kart) sliding +Z at 12 m/s, so
-	# its top rises into the kart, placed level just above it, by about 0.14 m per tick while the kart's up still lags it.
+	# Arrange: a box tilted 35 degrees about +X (top normal (0, cos, sin): |n_h| 0.57 for a level kart) sliding +Z at 30 m/s, so
+	# its top rises into the kart, placed level just above it, by about 0.35 m on the first carried tick, while the kart's up
+	# still lags it (|n_h| about 0.46 relative to it: a usable wall normal, which before the fix pushed out and shoved).
 	var tilt: Quaternion = Quaternion(Vector3.RIGHT, deg_to_rad(TILT_DEGREES))
 	var query: CollisionQuery = _query_of([_box(PLATFORM_ID, BOX_START, BOX_HALF, Vector3(0, 0, TILT_SLIDE_SPEED), tilt)])
+	assert_float(TILT_SLIDE_SPEED * DT * tan(deg_to_rad(TILT_DEGREES))).is_greater(TILT_START_GAP)
 	var body: KartBody = _body()
 	body.place(BOX_START + tilt * Vector3(0.0, BOX_HALF.y, 0.0) + Vector3(0.0, TILT_START_GAP, 0.0), Basis())
 	var events: int = 0
@@ -972,3 +977,29 @@ func test_place_after_carried_ticks_clears_the_support() -> void:
 	assert_vector(body.get_carry()).is_equal(Vector3.ZERO)
 	assert_vector(body.get_support_velocity()).is_equal(Vector3.ZERO)
 	assert_int(body.get_support_id()).is_equal(0)
+
+
+## F2 (usable normal): the cart overhangs the box's +X edge by EDGE_OVERHANG (its left probes still on the box) while the box
+## rises EDGE_LIFT_SPEED: the rising edge overlaps the sphere with a diagonal normal (|n_h| about 0.56, n . up about 0.83),
+## a usable wall normal, deeper than the wall skin.
+const EDGE_OVERHANG: float = 0.5
+const EDGE_LIFT_SPEED: float = 18.0
+const EDGE_LIFT_TICKS: int = 30
+
+
+func test_rising_edge_under_an_overhanging_kart_never_depenetrates_it() -> void:
+	# Arrange
+	var query: CollisionQuery = _query_of([_box(PLATFORM_ID, BOX_START, BOX_HALF, Vector3(0, EDGE_LIFT_SPEED, 0))])
+	var body: KartBody = _body()
+	body.place(BOX_START + Vector3(BOX_HALF.x + EDGE_OVERHANG, BOX_HALF.y, 0.0), Basis())
+	var events: int = 0
+	# Act
+	for tick in EDGE_LIFT_TICKS:
+		body.clear_events()
+		body.step(Fixtures.intent(0.0, INSTANT_GRIP), query, tick * DT)
+		events |= body.get_events()
+	# Assert: carried up on its own platform's edge with no push-out, event, counter or shove.
+	assert_int(body.get_support_id()).is_equal(PLATFORM_ID)
+	assert_int(events & (KartBody.EV_DEPENETRATED | KartBody.EV_DEPEN_MOVER | KartBody.EV_DEPEN_GUARD)).is_equal(0)
+	assert_int(body.get_depenetrated_count()).is_equal(0)
+	assert_vector(body.get_knock()).is_equal(Vector3.ZERO)

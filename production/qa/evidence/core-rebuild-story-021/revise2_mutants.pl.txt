@@ -1,0 +1,3 @@
+R1|test_lift_never_depenetrates_or_shoves_the_kart_it_carries|s/^\tif \(carried_id != 0 && p_c\.hit->collider_id == carried_id\) \{/\tif (false) { \/\/ MUTATION R1: no support exclusion/m
+R3|test_tilted_platform_never_shoves_the_kart_it_carries|s/^\t\tif \(up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT\) \{/\t\tif (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT && !p_c.usable) { \/\/ MUTATION R3/m
+R4|test_kart_driving_on_a_moving_platform_stops_at_a_static_wall|s/^\tif \(carried_id != 0 && p_c\.hit->collider_id == carried_id\) \{/\tif (false) { \/\/ MUTATION R4a/m; s/^\t\tloop\.lift = up \* \(real_t\)\(dk::RESTING_CLEARANCE_SKINS \* config\.wall_skin\);/\t\t\/\/ MUTATION R4b/m

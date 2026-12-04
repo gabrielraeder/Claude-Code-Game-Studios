@@ -1,0 +1,28 @@
+R1_diff_lines 2
+R1_build 0
+R1_unit 100
+R1   res://tests/unit/kart/kart_body_platform_test.gd > test_platform_carrying_a_parked_kart_into_a_wall_stops_it_there FAILED 10ms
+R1   res://tests/unit/kart/kart_body_platform_test.gd > test_lift_never_depenetrates_or_shoves_the_kart_it_carries FAILED 14ms
+R1   res://tests/unit/kart/kart_body_platform_test.gd > test_tilted_platform_never_shoves_the_kart_it_carries FAILED 11ms
+R1 Statistics: 32 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 914ms
+R1 KILLED_BY_INTENDED test_lift_never_depenetrates_or_shoves_the_kart_it_carries
+R1_restore 0
+R3_diff_lines 2
+R3_build 0
+R3_unit 0
+R3 NOT_KILLED_BY_INTENDED test_tilted_platform_never_shoves_the_kart_it_carries
+R3_restore 0
+R4_diff_lines 4
+R4_build 0
+R4_unit 100
+R4   res://tests/unit/kart/kart_body_platform_test.gd > test_kart_driving_on_a_moving_platform_stops_at_a_static_wall FAILED 12ms
+R4   res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_sinking_platform_has_no_face_events FAILED 9ms
+R4   res://tests/unit/kart/kart_body_platform_test.gd > test_lift_never_depenetrates_or_shoves_the_kart_it_carries FAILED 16ms
+R4   res://tests/unit/kart/kart_body_platform_test.gd > test_tilted_platform_never_shoves_the_kart_it_carries FAILED 12ms
+R4 Statistics: 32 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 670ms
+R4 KILLED_BY_INTENDED test_kart_driving_on_a_moving_platform_stops_at_a_static_wall
+R4_restore 0
+diff_after_restore_lines 0
+rebuild 0
+recheck 0
+finished

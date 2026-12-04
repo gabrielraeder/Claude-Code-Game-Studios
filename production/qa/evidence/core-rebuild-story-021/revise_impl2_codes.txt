@@ -1,0 +1,8 @@
+build 0
+check 0
+parse 0
+unit 100
+  res://tests/unit/kart/kart_body_platform_test.gd > test_driving_off_an_edge_with_ground_in_reach_keeps_the_platform_velocity FAILED 8ms
+Statistics: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 426ms
+LP8_OBSERVATION worst_radius_drift_m=0.000521660 worst_local_drift_m=0.000677600 grounded=true support=1
+Overall Summary: 194 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |

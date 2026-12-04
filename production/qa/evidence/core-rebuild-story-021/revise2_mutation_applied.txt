@@ -1,0 +1,32 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..8e906c7 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -502,3 +502,3 @@ bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const V
+ 	// on it (no push-out, guard, event, counter, response or shove). A side of the support is resolved like any wall.
+-	if (carried_id != 0 && p_c.hit->collider_id == carried_id) {
++	if (false) { // MUTATION R1: no support exclusion
+ 		const double up_dot = (double)p_c.hit->normal.dot(up);
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..9d3208b 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -504,3 +504,3 @@ bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const V
+ 		const double up_dot = (double)p_c.hit->normal.dot(up);
+-		if (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT) {
++		if (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT && !p_c.usable) { // MUTATION R3
+ 			lift_off_support(r_loop, p_c, p_from, up_dot);
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..d0cabe1 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -502,3 +502,3 @@ bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const V
+ 	// on it (no push-out, guard, event, counter, response or shove). A side of the support is resolved like any wall.
+-	if (carried_id != 0 && p_c.hit->collider_id == carried_id) {
++	if (false) { // MUTATION R4a
+ 		const double up_dot = (double)p_c.hit->normal.dot(up);
+@@ -529,3 +529,3 @@ void KartBody::run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion,
+ 	if (carried_id != 0) {
+-		loop.lift = up * (real_t)(dk::RESTING_CLEARANCE_SKINS * config.wall_skin);
++		// MUTATION R4b
+ 	}

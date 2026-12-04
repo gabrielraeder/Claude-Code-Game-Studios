@@ -1,0 +1,13 @@
+R1|test_lift_never_depenetrates_or_shoves_the_kart_it_carries|s/^\tif \(carried_id != 0 && p_c\.hit->collider_id == carried_id\) \{/\tif (false) { \/\/ MUTATION R1: no support exclusion/m
+R2|test_parked_on_a_sinking_platform_has_no_face_events|s/^\t\tloop\.lift = up \* \(real_t\)\(dk::RESTING_CLEARANCE_SKINS \* config\.wall_skin\);/\t\t\/\/ MUTATION R2: no start lift on a carried tick/m
+R3|test_rising_edge_under_an_overhanging_kart_never_depenetrates_it|s/^\t\tif \(up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT\) \{/\t\tif (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT && !p_c.usable) { \/\/ MUTATION R3/m
+R4|test_kart_driving_on_a_moving_platform_stops_at_a_static_wall|s/^\tif \(carried_id != 0 && p_c\.hit->collider_id == carried_id\) \{/\tif (false) { \/\/ MUTATION R4a/m; s/^\t\tloop\.lift = up \* \(real_t\)\(dk::RESTING_CLEARANCE_SKINS \* config\.wall_skin\);/\t\t\/\/ MUTATION R4b/m
+R5|test_driving_off_an_edge_with_ground_in_reach_keeps_the_platform_velocity|s/^\tvelocity \+= p_query\.mover_point_velocity\(carried_id, p_t, position\);/\tvelocity += p_query.mover_point_velocity(support_id, p_t, position); \/\/ MUTATION R5/m
+R6|test_driving_off_an_edge_with_ground_in_reach_keeps_the_platform_velocity|s/^\t\t\tif \(support_id != carried_id\) \{/\t\t\tif (false) { \/\/ MUTATION R6: no fold at a grounded switch/m
+R7|test_a_carried_tick_at_t_0_does_not_jump|s/^\tif \(carried_id != 0 && p_t >= DogworksCore::SIM_DT\) \{/\tif (carried_id != 0) { \/\/ MUTATION R7/m
+R8|test_platform_that_stops_leaves_no_drift|s/^\t\tbefore = p_query\.mover_pose\(support_id, p_t - DogworksCore::SIM_DT\);\n\t\tnow = p_query\.mover_pose\(support_id, p_t\);/\t\tbefore = p_query.mover_pose(support_id, p_t); \/\/ MUTATION R8\n\t\tnow = p_query.mover_pose(support_id, p_t + DogworksCore::SIM_DT);/m
+R9|test_parked_on_a_tilted_spinning_disc_stays_put_on_it|s/^\td\.rot = mul_m\(to_m3d\(now\.basis\), inverse_m\(to_m3d\(before\.basis\)\)\);/\td.rot = mul_m(inverse_m(to_m3d(before.basis)), to_m3d(now.basis)); \/\/ MUTATION R9/m
+R10|test_shove_takes_only_the_into_kart_component|s/^\t\t\tadd_knock\(p_c\.n_h \* \(real_t\)shove\);/\t\t\tadd_knock(h.collider_velocity); \/\/ MUTATION R10/m
+R11|test_three_fast_shoves_keep_knock_at_the_cap|s/^\tknock \+= p_shove;/\tknock += p_shove.limit_length((real_t)vehicle.bump_knock_max); \/\/ MUTATION R11\n\treturn;/m
+R12|test_landing_impact_is_relative_to_a_vertically_moving_platform|s/^\tland_impact = std::max\(0\.0, -\(double\)\(velocity - support_velocity\)\.dot\(new_up\)\);/\tland_impact = std::max(0.0, -(double)velocity.dot(new_up)); \/\/ MUTATION R12/m
+R13|test_knock_in_the_air_moves_and_decays|s/^\tif \(knock != Vector3\(\)\) \{\n\t\tmotion \+= knock/\tif (grounded && knock != Vector3()) { \/\/ MUTATION R13\n\t\tmotion += knock/m

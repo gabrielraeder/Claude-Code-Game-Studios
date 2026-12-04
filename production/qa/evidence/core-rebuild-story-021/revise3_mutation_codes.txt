@@ -1,0 +1,11 @@
+R3_diff_lines 2
+R3_build 0
+R3_unit 100
+R3   res://tests/unit/kart/kart_body_platform_test.gd > test_rising_edge_under_an_overhanging_kart_never_depenetrates_it FAILED 9ms
+R3 Statistics: 33 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 583ms
+R3 KILLED_BY_INTENDED test_rising_edge_under_an_overhanging_kart_never_depenetrates_it
+R3_restore 0
+diff_after_restore_lines 0
+rebuild 0
+recheck 0
+finished

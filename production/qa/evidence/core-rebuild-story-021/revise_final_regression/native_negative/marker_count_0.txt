@@ -1,0 +1,6 @@
+SH a7ad1524adabb91cb2a6eaa884ee8d7d451c073504b696fe4d4578d092fde1b3
+PASS no bench.lock
+FAIL debug: found 0 build markers in addons/dogworks_core/bin/dogworks_core.windows.template_debug.x86_64.dll (need exactly 1)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK FAIL (1)

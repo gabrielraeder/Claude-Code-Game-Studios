@@ -1,0 +1,30 @@
+head de7a85b native_kart_tests_diff_lines 0
+parse tests/unit/kart/kart_body_platform_test.gd 0
+parse tests/unit/kart/kart_body_air_test.gd 0
+parse tests/unit/kart/kart_body_ground_test.gd 0
+build 0
+check 0
+core_greps 1
+exit_safety 0
+unit 100
+  res://tests/unit/course/course_builder_routes_test.gd > test_sectors_and_fallback_are_baked FAILED 158ms
+Statistics: 25 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 32s 970ms
+ERROR: Failed loading resource: res://assets/data/core/vehicles/no_such_file.tres.
+  res://tests/unit/networking/net_event_codec_test.gd > test_each_kind_encodes_to_its_golden_bytes PASSED 6ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 17ms
+Overall Summary: 1131 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT PASS (10/10 checks) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-021/revise_final_regression)
+finished

@@ -1,0 +1,9 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..9d3208b 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -504,3 +504,3 @@ bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const V
+ 		const double up_dot = (double)p_c.hit->normal.dot(up);
+-		if (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT) {
++		if (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT && !p_c.usable) { // MUTATION R3
+ 			lift_off_support(r_loop, p_c, p_from, up_dot);

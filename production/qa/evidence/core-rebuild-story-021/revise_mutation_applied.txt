@@ -1,0 +1,125 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..8e906c7 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -502,3 +502,3 @@ bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const V
+ 	// on it (no push-out, guard, event, counter, response or shove). A side of the support is resolved like any wall.
+-	if (carried_id != 0 && p_c.hit->collider_id == carried_id) {
++	if (false) { // MUTATION R1: no support exclusion
+ 		const double up_dot = (double)p_c.hit->normal.dot(up);
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..229ec46 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -529,3 +529,3 @@ void KartBody::run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion,
+ 	if (carried_id != 0) {
+-		loop.lift = up * (real_t)(dk::RESTING_CLEARANCE_SKINS * config.wall_skin);
++		// MUTATION R2: no start lift on a carried tick
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..9d3208b 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -504,3 +504,3 @@ bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const V
+ 		const double up_dot = (double)p_c.hit->normal.dot(up);
+-		if (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT) {
++		if (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT && !p_c.usable) { // MUTATION R3
+ 			lift_off_support(r_loop, p_c, p_from, up_dot);
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..d0cabe1 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -502,3 +502,3 @@ bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const V
+ 	// on it (no push-out, guard, event, counter, response or shove). A side of the support is resolved like any wall.
+-	if (carried_id != 0 && p_c.hit->collider_id == carried_id) {
++	if (false) { // MUTATION R4a
+ 		const double up_dot = (double)p_c.hit->normal.dot(up);
+@@ -529,3 +529,3 @@ void KartBody::run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion,
+ 	if (carried_id != 0) {
+-		loop.lift = up * (real_t)(dk::RESTING_CLEARANCE_SKINS * config.wall_skin);
++		// MUTATION R4b
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..2f54667 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -677,3 +677,3 @@ void KartBody::leave_support(CollisionQuery &p_query, double p_t) {
+ 	CollisionStamp stamp(collision_usec);
+-	velocity += p_query.mover_point_velocity(carried_id, p_t, position);
++	velocity += p_query.mover_point_velocity(support_id, p_t, position); // MUTATION R5
+ }
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..1d51465 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -844,3 +844,3 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
+ 			// so a kart whose support passes to the ground below an edge before the takeoff keeps the platform's motion.
+-			if (support_id != carried_id) {
++			if (false) { // MUTATION R6: no fold at a grounded switch
+ 				leave_support(query, p_t);
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..44d811d 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -782,3 +782,3 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
+ 	// to the loop's end.
+-	if (carried_id != 0 && p_t >= DogworksCore::SIM_DT) {
++	if (carried_id != 0) { // MUTATION R7
+ 		carry_on_platform(query, p_t, start_heading);
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..31c136e 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -738,4 +738,4 @@ void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r
+ 		CollisionStamp stamp(collision_usec);
+-		before = p_query.mover_pose(support_id, p_t - DogworksCore::SIM_DT);
+-		now = p_query.mover_pose(support_id, p_t);
++		before = p_query.mover_pose(support_id, p_t); // MUTATION R8
++		now = p_query.mover_pose(support_id, p_t + DogworksCore::SIM_DT);
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..0c66fcf 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -742,3 +742,3 @@ void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r
+ 	PoseDelta d;
+-	d.rot = mul_m(to_m3d(now.basis), inverse_m(to_m3d(before.basis)));
++	d.rot = mul_m(inverse_m(to_m3d(before.basis)), to_m3d(now.basis)); // MUTATION R9
+ 	d.from = to_d(before.origin);
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..faa43db 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -422,3 +422,3 @@ bool KartBody::push_out(WallLoop &r_loop, const WallContact &p_c, double p_depth
+ 		if (shove > 0.0) {
+-			add_knock(p_c.n_h * (real_t)shove);
++			add_knock(h.collider_velocity); // MUTATION R10
+ 		}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..7d7182f 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -756,3 +756,4 @@ void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r
+ void KartBody::add_knock(const Vector3 &p_shove) {
+-	knock += p_shove;
++	knock += p_shove.limit_length((real_t)vehicle.bump_knock_max); // MUTATION R11
++	return;
+ 	const double len = knock.length();
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..01ed4f9 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -714,3 +714,3 @@ void KartBody::land(const GroundContact &p_c) {
+ 	const Vector3 new_up = ground_normal;
+-	land_impact = std::max(0.0, -(double)(velocity - support_velocity).dot(new_up));
++	land_impact = std::max(0.0, -(double)velocity.dot(new_up)); // MUTATION R12
+ 	// On a mover (GDD 3.1.9, E-17): the up-plane part of the support velocity is taken out (velocity is relative to the support,
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index ea03ed7..4cd5118 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -816,3 +816,3 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
+ 	Vector3 motion = velocity * (real_t)dt;
+-	if (knock != Vector3()) {
++	if (grounded && knock != Vector3()) { // MUTATION R13
+ 		motion += knock * (real_t)dt;
