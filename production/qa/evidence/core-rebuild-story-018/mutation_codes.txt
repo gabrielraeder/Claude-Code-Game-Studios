@@ -1,0 +1,41 @@
+hit_pays_the_drift APPLY_FAILED
+stall_lets_throttle_through build 0
+stall_lets_throttle_through unit 100
+stall_lets_throttle_through   res://tests/unit/drive/drive_hits_start_test.gd > test_stall_ignores_the_throttle_for_1_0_s_and_steer_still_works FAILED 9ms
+stall_lets_throttle_through   res://tests/unit/drive/drive_hits_start_test.gd > test_brake_works_during_a_stall FAILED 7ms
+stall_lets_throttle_through Statistics: 22 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 336ms
+stall_lets_throttle_through Overall Summary: 22 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+slowdown_has_no_floor build 0
+slowdown_has_no_floor unit 100
+slowdown_has_no_floor   res://tests/unit/drive/drive_hits_start_test.gd > test_the_heavy_slowdown_stops_at_its_floor FAILED 7ms
+slowdown_has_no_floor Statistics: 22 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 320ms
+slowdown_has_no_floor Overall Summary: 22 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+second_hit_restarts_spin build 0
+second_hit_restarts_spin unit 100
+second_hit_restarts_spin   res://tests/unit/drive/drive_hits_start_test.gd > test_a_second_hit_during_the_spin_returns_false_and_keeps_the_timer FAILED 6ms
+second_hit_restarts_spin Statistics: 22 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 323ms
+second_hit_restarts_spin Overall Summary: 22 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+steer_passes_while_spinning build 0
+steer_passes_while_spinning unit 100
+steer_passes_while_spinning   res://tests/unit/drive/drive_hits_start_test.gd > test_no_control_for_1_1_s_cart_and_1_25_s_bike_then_control_returns FAILED 9ms
+steer_passes_while_spinning   res://tests/unit/drive/drive_hits_start_test.gd > test_brake_reads_0_while_spinning FAILED 6ms
+steer_passes_while_spinning Statistics: 22 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 332ms
+steer_passes_while_spinning Overall Summary: 22 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans |
+start_ignores_max_merge build 0
+start_ignores_max_merge unit 100
+start_ignores_max_merge   res://tests/unit/drive/drive_hits_start_test.gd > test_start_boost_merges_by_max FAILED 7ms
+start_ignores_max_merge Statistics: 22 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 320ms
+start_ignores_max_merge Overall Summary: 22 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+restored_diff_lines 0
+rebuild 0
+recheck 0
+finished
+hit_pays_the_drift build 0
+hit_pays_the_drift unit 100
+hit_pays_the_drift   res://tests/unit/drive/drive_hits_start_test.gd > test_hit_during_a_tier_3_drift_pays_nothing_and_zeroes_the_boost FAILED 13ms
+hit_pays_the_drift Statistics: 22 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 358ms
+hit_pays_the_drift Overall Summary: 22 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+restored_diff_lines 0
+rebuild 0
+recheck 0
+finished

@@ -1,0 +1,369 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_during_a_tier_3_drift_pays_nothing_and_zeroes_the_boost[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_during_a_tier_3_drift_pays_nothing_and_zeroes_the_boost[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_control_for_1_1_s_cart_and_1_25_s_bike_then_control_returns[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_control_for_1_1_s_cart_and_1_25_s_bike_then_control_returns[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_second_hit_during_the_spin_returns_false_and_keeps_the_timer[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_second_hit_during_the_spin_returns_false_and_keeps_the_timer[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_hit_after_the_spin_ends_spins_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_hit_after_the_spin_ends_spins_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_brake_reads_0_while_spinning[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_brake_reads_0_while_spinning[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spin_drag_applies_on_top_of_coast[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spin_drag_applies_on_top_of_coast[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_while_not_drifting_sends_no_drift_event[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_while_not_drifting_sends_no_drift_event[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_profile_2_from_26_never_below_7_235_and_ends_after_0_6_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_profile_2_from_26_never_below_7_235_and_ends_after_0_6_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_heavy_slowdown_stops_at_its_floor[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_heavy_slowdown_stops_at_its_floor[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 7ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.002898[0m
+ in range between
+ [38;2;30;144;255m7.234772[0m <> [38;2;30;144;255m7.234792[0m[0m[38;2;173;216;230m	at 'test_the_heavy_slowdown_stops_at_its_floor' in res://tests/unit/drive/drive_hits_start_test.gd:293[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting to be greater than or equal:[0m
+ [38;2;30;144;255m7.234782[0m but was [38;2;30;144;255m7.002898[0m[0m[38;2;173;216;230m	at 'test_the_heavy_slowdown_stops_at_its_floor' in res://tests/unit/drive/drive_hits_start_test.gd:294[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_out_of_range_profile_is_ignored[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_out_of_range_profile_is_ignored[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_slowdown_below_its_floor_changes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_slowdown_below_its_floor_changes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_slowdown_timer_does_not_run_in_the_air[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_slowdown_timer_does_not_run_in_the_air[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_start_level_3_gives_boost_2_0[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_start_level_3_gives_boost_2_0[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_start_boost_merges_by_max[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_start_boost_merges_by_max[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stall_ignores_the_throttle_for_1_0_s_and_steer_still_works[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stall_ignores_the_throttle_for_1_0_s_and_steer_still_works[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_brake_works_during_a_stall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_brake_works_during_a_stall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_start_level_4_0_and_negative_grant_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_start_level_4_0_and_negative_grant_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_out_of_range_level_still_applies_a_stall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_out_of_range_level_still_applies_a_stall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_immunity_runs_its_time_and_hit_does_not_start_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_immunity_runs_its_time_and_hit_does_not_start_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_spin_stall_slowdown_immunity_and_start_level[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_spin_stall_slowdown_immunity_and_start_level[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dt_0_leaves_every_hit_and_start_timer[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dt_0_leaves_every_hit_and_start_timer[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_every_hit_and_start_method[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: DriveState.apply_hit_slowdown: the object is not built (use DriveState.create)
+   at: godot::DriveState::apply_hit_slowdown (src\drive\drive_state.cpp:419)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:481)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:497)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.apply_start: the object is not built (use DriveState.create)
+   at: godot::DriveState::apply_start (src\drive\drive_state.cpp:424)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:482)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:497)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.start_hit_immunity: the object is not built (use DriveState.create)
+   at: godot::DriveState::start_hit_immunity (src\drive\drive_state.cpp:429)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:483)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:497)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.hit: the object is not built (use DriveState.create)
+   at: godot::DriveState::hit (src\drive\drive_state.cpp:414)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:486)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:499)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_spin_time: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_spin_time (src\drive\drive_state.cpp:523)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:487)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:499)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_stall_time: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_stall_time (src\drive\drive_state.cpp:524)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:488)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:499)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_slowdown_time: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_slowdown_time (src\drive\drive_state.cpp:525)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:489)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:499)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_slowdown_profile: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_slowdown_profile (src\drive\drive_state.cpp:526)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:490)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:499)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_hit_immunity_time: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_hit_immunity_time (src\drive\drive_state.cpp:527)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:491)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:499)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.is_hit_immune: the object is not built (use DriveState.create)
+   at: godot::DriveState::is_hit_immune (src\drive\drive_state.cpp:528)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:492)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:499)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_start_boost_level: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_start_boost_level (src\drive\drive_state.cpp:529)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_hits_start_test.gd:493)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_hit_and_start_method (res://tests/unit/drive/drive_hits_start_test.gd:499)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/drive/drive_hits_start_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_every_hit_and_start_method[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 22 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 320ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 22 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (22/22)[0m
+[38;2;233;150;122mTotal execution time: 320ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_301/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_301/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
