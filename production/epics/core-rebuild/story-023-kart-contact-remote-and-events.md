@@ -39,6 +39,7 @@
 
 - Bump victim timeline per ADR-0003 v4/v2 notes (bump tick on the victim's timeline).
 - Remote poses come from a stub view here; story 046 builds the real `RemoteKartView`.
+- From story 022 (owner decision 2026-12-04): local contacts must also go through max-merge (GDD 4.16, AC-23). Today `KartBody::take_bump` (`kart_body.cpp`) adds knock on every contact tick, inside the cooldown too, so two karts that stay touching add knock each tick up to the 16 / 22 cap; the frozen `_take_bump` added only when the new magnitude was larger. Revise `test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss` (`tests/unit/kart/kart_contact_local_test.gd`) to the max-merge rule, with a mutant. `pending_push` stays uncapped (owner decision).
 
 ---
 
