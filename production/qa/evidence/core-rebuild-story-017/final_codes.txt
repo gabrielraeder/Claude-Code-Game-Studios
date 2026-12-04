@@ -1,0 +1,16 @@
+head 743fb45 native_tests_diff_lines 0
+parse tests/unit/drive/drive_drift_end_test.gd 0
+parse tests/unit/drive/drive_drift_test.gd 0
+parse tests/unit/drive/drive_steer_test.gd 0
+parse tests/unit/drive/drive_fixtures.gd 0
+parse tests/unit/drive/drive_speed_test.gd 0
+parse tests/unit/race/race_sim_drive_wiring_test.gd 0
+build 0
+check 0
+core_greps 0
+exit_safety 0
+unit 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 21ms
+Overall Summary: 756 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+finished

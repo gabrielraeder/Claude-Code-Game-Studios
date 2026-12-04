@@ -1,0 +1,48 @@
+surface_end_pays changed_lines 1
+surface_end_pays_build 0
+surface_end_pays_unit 100
+  surface_end_pays:   res://tests/unit/drive/drive_drift_end_test.gd > test_drift_onto_mud_ends_with_no_boost_and_surface_drift_ends_1 FAILED 9ms
+  surface_end_pays:   res://tests/unit/drive/drive_drift_end_test.gd > test_surface_end_leaves_a_running_boost_unchanged FAILED 8ms
+  surface_end_pays:   res://tests/unit/drive/drive_drift_end_test.gd > test_drift_held_into_a_jump_ends_on_the_first_grounded_step_on_mud FAILED 8ms
+  surface_end_pays: Statistics: 17 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 259ms
+  surface_end_pays: Overall Summary: 17 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |
+merge_adds changed_lines 1
+merge_adds_build 0
+merge_adds_unit 100
+  merge_adds:   res://tests/unit/drive/drive_drift_end_test.gd > test_running_1_2_then_tier_3_release_gives_1_6_not_2_8 FAILED 6ms
+  merge_adds:   res://tests/unit/drive/drive_drift_end_test.gd > test_running_2_0_then_tier_3_release_keeps_2_0 FAILED 7ms
+  merge_adds:   res://tests/unit/drive/drive_drift_end_test.gd > test_speed_end_merges_by_max FAILED 7ms
+  merge_adds: Statistics: 17 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 255ms
+  merge_adds: Overall Summary: 17 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+end_speed_le changed_lines 1
+end_speed_le_build 0
+end_speed_le_unit 100
+  end_speed_le:   res://tests/unit/drive/drive_drift_end_test.gd > test_drift_at_exactly_the_end_speed_continues FAILED 11ms
+  end_speed_le: Statistics: 17 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 252ms
+  end_speed_le: Overall Summary: 17 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+air_drift_uses_drift_yaw changed_lines 1
+air_drift_uses_drift_yaw_build 0
+air_drift_uses_drift_yaw_unit 100
+  air_drift_uses_drift_yaw:   res://tests/unit/drive/drive_drift_end_test.gd > test_air_drift_keeps_charging_and_outputs_the_air_yaw_not_the_drift_yaw FAILED 11ms
+  air_drift_uses_drift_yaw:   res://tests/unit/drive/drive_drift_end_test.gd > test_reset_clears_the_air_yaw FAILED 6ms
+  air_drift_uses_drift_yaw: Statistics: 17 test cases | 0 errors | 17 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 269ms
+  air_drift_uses_drift_yaw: Overall Summary: 17 test cases | 0 errors | 17 failures | 0 flaky | 0 skipped | 0 orphans |
+no_surface_counter changed_lines 0
+no_surface_counter_build 0
+no_surface_counter_unit 100
+  no_surface_counter:   res://tests/unit/drive/drive_drift_end_test.gd > test_drift_onto_mud_ends_with_no_boost_and_surface_drift_ends_1 FAILED 9ms
+  no_surface_counter:   res://tests/unit/drive/drive_drift_end_test.gd > test_a_second_surface_end_counts_2_and_reset_keeps_it FAILED 9ms
+  no_surface_counter:   res://tests/unit/drive/drive_drift_end_test.gd > test_drift_held_into_a_jump_ends_on_the_first_grounded_step_on_mud FAILED 10ms
+  no_surface_counter: Statistics: 17 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 290ms
+  no_surface_counter: Overall Summary: 17 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+no_takeoff_seed changed_lines 1
+no_takeoff_seed_build 0
+no_takeoff_seed_unit 100
+  no_takeoff_seed:   res://tests/unit/drive/drive_drift_end_test.gd > test_air_drift_keeps_charging_and_outputs_the_air_yaw_not_the_drift_yaw FAILED 11ms
+  no_takeoff_seed:   res://tests/unit/drive/drive_drift_end_test.gd > test_reset_clears_the_air_yaw FAILED 7ms
+  no_takeoff_seed: Statistics: 17 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 265ms
+  no_takeoff_seed: Overall Summary: 17 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |
+clean_diff_lines 0
+restore_build 0
+restore_check 0
+finished
