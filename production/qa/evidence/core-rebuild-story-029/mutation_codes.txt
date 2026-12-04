@@ -1,0 +1,26 @@
+lift_full_height exit 100 CAUGHT
+      res://tests/unit/course/course_builder_gates_test.gd > test_lifted_pose_raises_a_tilted_gate_half_its_height_along_its_up FAILED 5ms
+    Statistics: 1 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 46ms
+    Overall Summary: 1 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+missing_input_is_pass exit 100 CAUGHT
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_zero_width_and_on_a_duplicate_index FAILED 5ms
+    Statistics: 13 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 159ms
+    Overall Summary: 13 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+key_agreement_skipped exit 100 CAUGHT
+      res://tests/unit/course/course_builder_gates_test.gd > test_disagreeing_kk_key_in_a_group_fails FAILED 5ms
+    Statistics: 8 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 116ms
+    Overall Summary: 8 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+default_next_no_wrap exit 100 CAUGHT
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_next_follows_kk_index_and_wraps_last_to_first FAILED 6ms
+    Statistics: 3 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 68ms
+    Overall Summary: 3 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+coverage_ignores_gate_key exit 100 CAUGHT
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 6ms
+    Statistics: 2 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 56ms
+    Overall Summary: 2 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+default_respawn_ahead exit 100 CAUGHT
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 6ms
+    Statistics: 2 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 57ms
+    Overall Summary: 2 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+builder diff lines after restore: 0
+finished

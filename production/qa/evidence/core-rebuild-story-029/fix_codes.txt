@@ -1,0 +1,13 @@
+head bf7f6b0 tools_diff_lines 0
+core_greps 0
+regression 0
+PASS native_check (tools/build_native.sh --check)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS native_negative greps_course_legacy_preload (exit 1, output matches 'FAIL no src/legacy/ reference under src/core/course/')
+PASS native_negative greps_course_and_ai_comment_only_pass (exit 0, output matches 'PASS no CollisionQuery reference under src/ai/ .*scanned: src/ai')
+PASS native_negative greps_course_pipeline_limits (exit 1, output matches 'FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/')
+PASS native_negative greps_course_pipeline_preload (exit 1, output matches 'FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/')
+PASS native_negative greps_course_pipeline_comment_only_pass (exit 0, output matches 'PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/')
+PASS native_negative greps_course_pipeline_no_dir_fails (exit 1, output matches 'FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/ .*none of the dirs exist')
+finished

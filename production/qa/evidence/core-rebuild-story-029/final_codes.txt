@@ -1,0 +1,31 @@
+head 27cc863 course_diff_lines 0
+parse src/core/course/course_builder.gd 0
+parse src/core/course/course_authoring.gd 0
+parse src/core/course/course_build_result.gd 0
+parse src/core/course/course_check_line.gd 0
+parse tests/unit/course/course_builder_gates_test.gd 0
+parse tests/unit/course/course_builder_fixtures.gd 0
+native_check 0
+core_greps 0
+unit 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+Overall Summary: 993 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 1
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+FAIL native_negative (the guards fail on what they guard) (exit 1, 1 FAIL/NOT RUN case(s), see native_negative.txt)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+production/qa/evidence/core-rebuild-story-029/final_regression/native_negative.txt:FAIL native_negative greps_course_pipeline_limits (exit 0, wanted 1; pattern 'FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/'; see /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-029/final_regression/native_negative/greps_course_pipeline_limits.txt)
+production/qa/evidence/core-rebuild-story-029/final_regression/native_negative.txt:PASS native_negative greps_course_pipeline_preload (exit 1, output matches 'FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/')
+production/qa/evidence/core-rebuild-story-029/final_regression/native_negative.txt:PASS native_negative greps_course_pipeline_comment_only_pass (exit 0, output matches 'PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/')
+production/qa/evidence/core-rebuild-story-029/final_regression/native_negative.txt:PASS native_negative greps_course_pipeline_no_dir_fails (exit 1, output matches 'FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/ .*none of the dirs exist')
+production/qa/evidence/core-rebuild-story-029/final_core_greps.txt:PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/ (ADR-0004 section 14, story 029) (scanned: src/core/course)
+finished
