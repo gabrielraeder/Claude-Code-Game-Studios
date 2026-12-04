@@ -21,111 +21,111 @@ have no effect in the test!
 [38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
 [38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 127ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 146ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_restarts_at_gate_0_so_along_equals_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_restarts_at_gate_0_so_along_equals_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 96ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_restarts_at_gate_0_so_along_equals_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_branch_fork_merge_and_s_main_are_interpolated[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_branch_fork_merge_and_s_main_are_interpolated[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 96ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_branch_fork_merge_and_s_main_are_interpolated[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 97ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 164ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 167ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_ramp_spans_come_from_surface_kinds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_ramp_spans_come_from_surface_kinds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 96ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_ramp_spans_come_from_surface_kinds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 98ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_span_follows_the_surface_kind_not_the_id[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_span_follows_the_surface_kind_not_the_id[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 100ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_span_follows_the_surface_kind_not_the_id[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 96ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_spans_come_from_hazard_areas[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_spans_come_from_hazard_areas[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 117ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_spans_come_from_hazard_areas[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 118ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lateral_scan_tables_edges_open_edge_and_wall_opening[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lateral_scan_tables_edges_open_edge_and_wall_opening[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 110ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lateral_scan_tables_edges_open_edge_and_wall_opening[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 117ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_each_unusable_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_each_unusable_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_when_a_fork_is_beyond_the_tolerance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_when_a_fork_is_beyond_the_tolerance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 117ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_when_a_fork_is_beyond_the_tolerance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 98ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_a_fork_cycle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_a_fork_cycle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_a_fork_cycle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_areas_fails_on_each_unusable_area[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_areas_fails_on_each_unusable_area[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_areas_fails_on_each_unusable_area[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_passes_on_the_legal_courses[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_passes_on_the_legal_courses[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 246ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_passes_on_the_legal_courses[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 232ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_each_rule[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_each_rule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 971ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_each_rule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 917ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_an_unreachable_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_an_unreachable_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 186ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_an_unreachable_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 191ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_default_wraps_and_passes_progress_and_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_default_wraps_and_passes_progress_and_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 189ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_default_wraps_and_passes_progress_and_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 187ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_progress_fails_on_a_respawn_ahead_of_its_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_progress_fails_on_a_respawn_ahead_of_its_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_progress_fails_on_a_respawn_ahead_of_its_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 96ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_line_fails_on_a_respawn_across_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_line_fails_on_a_respawn_across_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 464ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 476ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 490ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 458ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 274ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 272ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_without_a_main_fallback[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_without_a_main_fallback[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 97ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_without_a_main_fallback[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 93ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_fails_beyond_the_limit_on_a_drop_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_fails_beyond_the_limit_on_a_drop_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 435ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_fails_beyond_the_limit_on_a_drop_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 364ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_limit_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_limit_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 182ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_limit_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 187ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sectors_and_fallback_are_baked[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sectors_and_fallback_are_baked[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_a_pose_past_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_a_pose_past_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_a_pose_past_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 93ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_ground_fails_off_the_ground[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_ground_fails_off_the_ground[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 184ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_ground_fails_off_the_ground[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 182ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_uses_the_bump_capsule[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_uses_the_bump_capsule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 540ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_uses_the_bump_capsule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 577ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_margin_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_margin_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 189ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_margin_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 202ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_boundary_and_angle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_boundary_and_angle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 274ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_boundary_and_angle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 285ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_an_unusable_vehicle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_an_unusable_vehicle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_an_unusable_vehicle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_inputs_are_not_assessed_never_pass[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_inputs_are_not_assessed_never_pass[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 276ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_inputs_are_not_assessed_never_pass[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 485ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_new_line_passes_on_the_legal_shortcut[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_new_line_passes_on_the_legal_shortcut[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 199ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_new_line_passes_on_the_legal_shortcut[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 418ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_warns_when_a_cpu_route_leaves_main_road[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_warns_when_a_cpu_route_leaves_main_road[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 266ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_warns_when_a_cpu_route_leaves_main_road[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 452ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_off_a_vertex_has_s_exactly_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_off_a_vertex_has_s_exactly_zero[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 1s 494ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_off_a_vertex_has_s_exactly_zero[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 3s 258ms[0m
   [38;2;0;206;209m[1m[4mReport:[0m
-  [38;2;128;128;128mfraction 0.1 lateral 0.3: 0.00000006534658[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1036[0m  [38;2;128;128;128mfraction 0.1 lateral -0.45: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+  [38;2;128;128;128mfraction 0.1 lateral 0.3: 0.00000006534658[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1040[0m  [38;2;128;128;128mfraction 0.1 lateral -0.45: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
 PASS input_query a CollisionQuery was passed
 PASS input_settings valid
 PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
@@ -149,151 +149,7 @@ PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their 
 PASS grid_behind 12 grid pose(s) behind gate 0
 PASS grid_ground 12 grid pose(s) on road ground
 PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.37 lateral 0.0: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 56.928 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.37 lateral 0.3: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 56.936 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.37 lateral -0.45: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 56.917 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.37 lateral 1.1: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 56.957 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.5 lateral 0.0: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 54.890 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.5 lateral 0.3: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 54.890 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.5 lateral -0.45: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS first_corner 1 first corner(s), each at least 47.048 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1037[0m  [38;2;128;128;128mfraction 0.37 lateral 0.0: 0.00000018686245[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1040[0m  [38;2;128;128;128mfraction 0.37 lateral 1.1: 0.00000002406254[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1040[0m  [38;2;128;128;128mfraction 0.5 lateral 0.0: 0.00000047454103[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1040[0m  [38;2;128;128;128mfraction 0.5 lateral 0.3: 0.00000001140195[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1040[0m  [38;2;128;128;128mfraction 0.5 lateral -0.45: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
 PASS input_query a CollisionQuery was passed
 PASS input_settings valid
 PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
@@ -317,79 +173,7 @@ PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their 
 PASS grid_behind 12 grid pose(s) behind gate 0
 PASS grid_ground 12 grid pose(s) on road ground
 PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 54.890 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.5 lateral 1.1: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 54.890 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.83 lateral 0.0: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 49.714 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.83 lateral 0.3: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 49.695 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.83 lateral -0.45: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS first_corner 1 first corner(s), each at least 47.048 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1037[0m  [38;2;128;128;128mfraction 0.83 lateral 0.3: 0.00000006193318[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1040[0m  [38;2;128;128;128mfraction 0.83 lateral -0.45: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
 PASS input_query a CollisionQuery was passed
 PASS input_settings valid
 PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
@@ -413,76 +197,52 @@ PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their 
 PASS grid_behind 12 grid pose(s) behind gate 0
 PASS grid_ground 12 grid pose(s) on road ground
 PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 49.743 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m  [38;2;128;128;128mfraction 0.83 lateral 1.1: PASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
-PASS input_query a CollisionQuery was passed
-PASS input_settings valid
-PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
-PASS gate_fields 11 gate(s)
-PASS next_links 12 link(s)
-PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
-PASS group_order groups never decrease along a link
-PASS key_agreement 8 group(s) agree
-PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
-PASS gate_sectors 12 sector(s) within 0.010 m
-PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
-PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
-PASS areas 0 area(s)
-PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
-PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
-PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
-PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
-PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
-PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
-PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
-PASS grid_behind 12 grid pose(s) behind gate 0
-PASS grid_ground 12 grid pose(s) on road ground
-PASS grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
-FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 49.643 m, under 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1033[0m[38;2;128;128;128m[0m
+PASS first_corner 1 first corner(s), each at least 47.048 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1037[0m  [38;2;128;128;128mfraction 0.83 lateral 1.1: 0.00000082697659[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1040[0m[38;2;128;128;128m[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_is_not_assessed_with_an_unknown_kk_next[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_is_not_assessed_with_an_unknown_kk_next[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 102ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_is_not_assessed_with_an_unknown_kk_next[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 194ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_second_group_0_gate_may_use_a_respawn_behind_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_second_group_0_gate_may_use_a_respawn_behind_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 183ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_second_group_0_gate_may_use_a_respawn_behind_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 354ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_allows_a_branch_respawn_past_the_speed_check[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_allows_a_branch_respawn_past_the_speed_check[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 284ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_allows_a_branch_respawn_past_the_speed_check[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 532ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_clearance_is_inflated_by_the_kart_radius[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_clearance_is_inflated_by_the_kart_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 733ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_clearance_is_inflated_by_the_kart_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 628ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_reaches_the_kart_radius[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_reaches_the_kart_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 365ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_reaches_the_kart_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 906ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_clearance_margin_and_rotation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_clearance_margin_and_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 277ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_clearance_margin_and_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 704ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_cross_route_and_open_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_cross_route_and_open_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 456ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_cross_route_and_open_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 100ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fallback_wraps_to_the_last_main_respawn[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fallback_wraps_to_the_last_main_respawn[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 100ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fallback_wraps_to_the_last_main_respawn[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 210ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_each_clause_alone[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_each_clause_alone[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 296ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_each_clause_alone[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 550ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_two_links_out_and_its_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_two_links_out_and_its_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 196ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_two_links_out_and_its_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 354ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_each_unusable_entry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_each_unusable_entry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 205ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_each_unusable_entry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 370ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_context_takes_the_largest_vehicle_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_context_takes_the_largest_vehicle_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 110ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_context_takes_the_largest_vehicle_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 187ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_rejects_a_scan_range_under_the_spacing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_rejects_a_scan_range_under_the_spacing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_rejects_a_scan_range_under_the_spacing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_defaults_and_the_shipped_tres_hold_the_owner_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
-  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_defaults_and_the_shipped_tres_hold_the_owner_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_defaults_and_the_shipped_tres_hold_the_owner_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
 [38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_names_each_new_field_when_unusable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_names_each_new_field_when_unusable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
@@ -490,14 +250,18 @@ FAIL first_corner gate 1 turns 45.0 deg from gate 0 at s 49.643 m, under 60.000 
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_first_corner_angle_range_is_open_and_margin_may_be_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
   [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_first_corner_angle_range_is_open_and_margin_may_be_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
 [38;2;128;128;128m[0m
-[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 52 test cases | 0 errors | 14 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 12s 55ms[0m
+  [38;2;250;235;215mcourse_builder_routes_test[0m[38;2;128;128;128m > [0m[38;2;250;235;215mfinalize()[0m  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255mstale native DLL: sources hash 0500b951aad329621e58ea05508066312927439261d0683a6c295a9fb42779eb but the loaded DLL says 37ae6fa441a0ff67a69c77a604c8159fc8bde341693387a504ea5b03c8705edd; run tools/build_native.sh[0m'[0m[38;2;173;216;230m	at 'before' in res://tests/unit/course/course_builder_routes_test.gd:172[0m[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 52 test cases | 0 errors | 11 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 18s 145ms[0m
 [38;2;128;128;128m[0m
 [38;2;128;128;128m[0m
-[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 52 test cases | 0 errors | 14 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 52 test cases | 0 errors | 11 failures | 0 flaky | 0 skipped | 0 orphans |[0m
 [38;2;233;150;122mExecuted test suites: (1/1)[0m
 [38;2;233;150;122mExecuted test cases : (52/52)[0m
-[38;2;233;150;122mTotal execution time: 12s 55ms[0m
-[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_811/results.xml[0m
-[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_811/index.html[0m
+[38;2;233;150;122mTotal execution time: 18s 145ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_825/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_825/index.html[0m
 [38;2;178;34;34mExit code: 100[0m
 Run dispose test resources

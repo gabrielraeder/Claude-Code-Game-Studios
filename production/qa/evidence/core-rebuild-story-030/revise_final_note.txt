@@ -1,0 +1,17 @@
+Story 030 revise final gates (2026-12-04, HEAD 617e984; story 030 code unchanged since 4a0a219).
+
+STALE-DLL ABORT, not a story 030 failure. Another agent has uncommitted native sources in the tree
+(native/src/kart/kart_body.cpp/.h, native/src/race/race_sim.cpp/.h, new native/src/kart/kart_contact_solver.*),
+so the DLL's source hash (37ae6fa4...) differs from the sources (0500b951...). Per the brief, native was not built.
+
+- parse: all 7 story files exit 0.
+- build_native.sh --check: exit 1, stale DLL (debug, release, bench), see revise_final_native_check.txt.
+- core_greps: exit 0.
+- tests/unit: 1151 cases, 38 failures. 36 are the native guard in before() refusing the stale DLL (one per guarded
+  suite, including course_builder_routes_test). The other 2 are the native tests that check the real build:
+  native_hash_parity_test > test_guard_accepts_the_real_build and native_toolchain_test >
+  test_boot_check_refuses_when_ticks_per_second_differs_from_sim_hz. The golden-hash test
+  (race_sim_drive_wiring_test) PASSED on the loaded DLL.
+- regression.sh: native_check FAIL, "stale or missing native DLL, nothing else ran".
+- The course suites last passed on this story code in r9 (123 cases, 0 failures, fresh DLL at that time).
+Re-run revise_final_run.sh after the owner of the native edits rebuilds the DLL.

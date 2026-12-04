@@ -1,0 +1,59 @@
+head 617e984 course_diff_lines 0
+parse src/core/course/course_builder.gd 0
+parse src/core/course/course_build_context.gd 0
+parse src/core/course/course_build_settings.gd 0
+parse src/core/collision/mover_def.gd 0
+parse tests/unit/course/course_builder_gates_test.gd 0
+parse tests/unit/course/course_builder_fixtures.gd 0
+parse tests/unit/course/course_builder_routes_test.gd 0
+native_check 1
+core_greps 0
+unit 100
+Statistics: 39 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 424ms
+Statistics: 59 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 655ms
+Statistics: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 135ms
+Statistics: 8 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 199ms
+Statistics: 13 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 30ms
+Statistics: 30 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 444ms
+Statistics: 21 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 293ms
+Statistics: 25 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 381ms
+Statistics: 25 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 375ms
+Statistics: 1 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 150ms
+Statistics: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 9s 896ms
+Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 27s 264ms
+Statistics: 23 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 579ms
+Statistics: 30 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 716ms
+Statistics: 34 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 922ms
+Statistics: 44 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 128ms
+Statistics: 9 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 220ms
+Statistics: 25 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 174ms
+Statistics: 22 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 468ms
+Statistics: 14 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 324ms
+Statistics: 37 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 566ms
+Statistics: 34 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 727ms
+Statistics: 37 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 148ms
+Statistics: 43 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 979ms
+Statistics: 10 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 246ms
+Statistics: 20 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 620ms
+  res://tests/unit/native/native_hash_parity_test.gd > test_guard_accepts_the_real_build FAILED 27ms
+Statistics: 9 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 18s 299ms
+  res://tests/unit/native/native_toolchain_test.gd > test_boot_check_refuses_when_ticks_per_second_differs_from_sim_hz FAILED 29ms
+Statistics: 3 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 116ms
+Statistics: 4 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 95ms
+Statistics: 21 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 413ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 27ms
+Statistics: 39 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 588ms
+Statistics: 75 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 228ms
+Statistics: 10 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 403ms
+Statistics: 49 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 951ms
+Statistics: 6 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 216ms
+Statistics: 1 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 69ms
+Overall Summary: 1151 test cases | 0 errors | 38 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 1
+FAIL native_check (tools/build_native.sh --check) (exit 1, see native_check.txt)
+production/qa/evidence/core-rebuild-story-030/revise_final_core_greps.txt:PASS no Dictionary query forms in native/ (ADR-0002, story 067) (scanned: native/src)
+production/qa/evidence/core-rebuild-story-030/revise_final_core_greps.txt:PASS CollisionQuery is constructed only in collision_query.cpp (story 067) (scanned: native/src)
+production/qa/evidence/core-rebuild-story-030/revise_final_core_greps.txt:PASS no allocation, *_create( or String/Variant/Dictionary in native per-tick regions (story 067) (5 file(s) with a region)
+production/qa/evidence/core-rebuild-story-030/revise_final_core_greps.txt:PASS mover keys (key_pos) are read only inside the collision code (story 067)
+production/qa/evidence/core-rebuild-story-030/revise_final_core_greps.txt:PASS no class_name under src/ or tests/ matches a native class name (story 067) (class list from register_types.cpp: 10 names)
+finished

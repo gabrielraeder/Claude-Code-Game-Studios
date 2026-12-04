@@ -1,0 +1,17 @@
+head 4a0a219 diff_lines_before 0
+wrap_s_no_snap | src/core/course/course_builder.gd | test_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_off_a_vertex_has_s_exactly_zero FAILED 1s 471ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line FAILED 5ms
+    Statistics: 52 test cases | 0 errors | 13 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 703ms
+    Overall Summary: 52 test cases | 0 errors | 13 failures | 0 flaky | 0 skipped | 0 orphans |
+wrap_s_no_low_snap | src/core/course/course_builder.gd | test_gate_0_off_a_vertex_has_s_exactly_zero | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_off_a_vertex_has_s_exactly_zero FAILED 1s 451ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line FAILED 4ms
+    Statistics: 52 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 12s 32ms
+    Overall Summary: 52 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |
+s_of_without_wrap_s | src/core/course/course_builder.gd | test_gate_0_off_a_vertex_has_s_exactly_zero | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_off_a_vertex_has_s_exactly_zero FAILED 3s 258ms
+    Statistics: 52 test cases | 0 errors | 11 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 18s 145ms
+    Overall Summary: 52 test cases | 0 errors | 11 failures | 0 flaky | 0 skipped | 0 orphans |
+diff lines after restore: 0
+finished
