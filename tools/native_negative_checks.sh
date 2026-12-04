@@ -199,15 +199,9 @@ case_run greps_no_course_dir_fails 1 "FAIL no src/legacy/ reference under src/co
 # Story 029 (ADR-0004 section 14): a TrackImportLimits name and a src/pipeline/ preload in src/core/course/ each FAIL the boundary
 # rule; comment-only mentions pass; a tree without src/core/course/ FAILS it.
 for t in course_limits course_pipeline course_pipeline_comment; do mkdir -p "$G/$t"; cp -R "$G/real_call/." "$G/$t/"; done
-printf 'extends RefCounted
-var limits: TrackImportLimits = null
-' > "$G/course_limits/src/core/course/plant.gd"
-printf 'extends RefCounted
-const B = preload("res://src/pipeline/track_baker.gd")
-' > "$G/course_pipeline/src/core/course/plant.gd"
-printf 'extends RefCounted
-## never TrackImportLimits, never src/pipeline/: a comment only
-' > "$G/course_pipeline_comment/src/core/course/comment.gd"
+printf 'extends RefCounted\nvar limits: TrackImportLimits = null\n' > "$G/course_limits/src/core/course/plant.gd"
+printf 'extends RefCounted\nconst B = preload("res://src/pipeline/track_baker.gd")\n' > "$G/course_pipeline/src/core/course/plant.gd"
+printf 'extends RefCounted\n## never TrackImportLimits, never src/pipeline/: a comment only\n' > "$G/course_pipeline_comment/src/core/course/comment.gd"
 case_run greps_course_pipeline_limits 1 "FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_limits"
 case_run greps_course_pipeline_preload 1 "FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_pipeline"
 case_run greps_course_pipeline_comment_only_pass 0 "PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_pipeline_comment"
