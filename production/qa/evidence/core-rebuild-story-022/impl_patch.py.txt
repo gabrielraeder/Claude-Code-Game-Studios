@@ -1,0 +1,223 @@
+import sys
+root = sys.argv[1]
+
+def patch(rel, pairs):
+    p = root + "/" + rel
+    s = open(p, encoding="utf-8", newline="").read()
+    for old, new in pairs:
+        n = s.count(old)
+        if n != 1:
+            raise SystemExit("%s: anchor found %d times: %r" % (rel, n, old[:80]))
+        s = s.replace(old, new)
+    open(p, "w", encoding="utf-8", newline="").write(s)
+
+KH = "native/src/kart/kart_body.h"
+patch(KH, [
+    ("\tvoid write_row(float *p_row) const;\n",
+     "\tvoid write_row(float *p_row) const;\n"
+     "\n"
+     "\t// ---- Kart-vs-kart contact (story 022; ADR-0003 section 7). Not bound: KartContactSolver and RaceSim call them. Per tick. ----\n"
+     "\n"
+     "\t/// The vehicle values the contact solver reads (bump_*).\n"
+     "\tconst dogworks::kart::VehicleParams &vehicle_params() const { return vehicle; }\n"
+     "\t/// The global config values (broadphase_margin, bot_push_mult) RaceSim gives the contact solver at create().\n"
+     "\tconst dogworks::kart::KartConfigParams &config_params() const { return config; }\n"
+     "\t/// Pre-contact pose for the solver: position, up and heading (minus basis z) after the body step.\n"
+     "\tVector3 contact_position() const { return position; }\n"
+     "\tVector3 contact_up() const { return up; }\n"
+     "\tVector3 contact_heading() const { return -basis.get_column(2); }\n"
+     "\t/// Total world velocity for the closing speed (GDD 3.1.11, 4.14): velocity + knock, plus support_velocity while grounded\n"
+     "\t/// (velocity is then relative to the support; story 021 carry-over, owner 2026-12-04). support_velocity is zero on static ground.\n"
+     "\tVector3 contact_velocity() const;\n"
+     "\t/// Adds a separation share to `pending_push` (GDD 4.15): swept with the next tick's motion, never written to position.\n"
+     "\tvoid add_pending_push(const Vector3 &p_push);\n"
+     "\t/// A bump (GDD 3.1.7, 4.14; frozen _take_bump): adds `p_knock` to knock (capped at bump_knock_max) and, when the bump\n"
+     "\t/// cooldown is clear, applies speed *= 1 - bump_speed_loss x `p_strength` and restarts the cooldown. True when the speed loss ran\n"
+     "\t/// (the `bumped` bit).\n"
+     "\tbool take_bump(const Vector3 &p_knock, double p_strength);\n"
+     "\t/// Test seam for RaceSim.debug_set_contact_state: overwrites position, velocity, speed and support_velocity between the body\n"
+     "\t/// step and the contact stage. Never called by the production tick.\n"
+     "\tvoid set_contact_state(const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity);\n"
+     "\t/// GDScript: `get_pending_push() -> Vector3`. Separation (m) waiting for the next step's motion (story 022); cleared by the step.\n"
+     "\tVector3 get_pending_push() const;\n"
+     "\t/// GDScript: `get_bump_cooldown() -> float`. Seconds left before a bump's speed loss can run again (bump_cooldown, story 022).\n"
+     "\tdouble get_bump_cooldown() const;\n"),
+    ("\t/// Platform carry displacement of the current tick (zero off a mover).\n\tVector3 carry;\n",
+     "\t/// Platform carry displacement of the current tick (zero off a mover).\n\tVector3 carry;\n"
+     "\t/// Kart-vs-kart separation (story 022) swept with the next tick's motion, then cleared. Never written to position.\n"
+     "\tVector3 pending_push;\n"
+     "\t/// Seconds left of bump_cooldown (story 022): the speed loss and the bumped bit wait for it to reach 0.\n"
+     "\tdouble bump_timer = 0.0;\n"),
+])
+
+KC = "native/src/kart/kart_body.cpp"
+patch(KC, [
+    ("\tconst Vector3 rel = velocity - p_wall_velocity;\n",
+     "\t// Story 022 (021 carry-over, owner 2026-12-04): while carried, `velocity` is relative to the platform, so the response reads the\n"
+     "\t// world-frame velocity (velocity + support_velocity): a kart on a ferry hitting a quay. Off a mover it is `velocity` itself.\n"
+     "\tconst Vector3 rel = (carried_id != 0 && !left_carried ? velocity + support_velocity : velocity) - p_wall_velocity;\n"),
+    ("\tif (removed > 0.0) {\n\t\tvelocity += p_n * (real_t)(removed * factor);\n\t}\n",
+     "\tif (removed > 0.0) {\n\t\tvelocity += p_n * (real_t)(removed * factor);\n\t}\n"
+     "\t// GDD 3.1.5 item 5 (story 021 carry-over): the knock component driving into the wall is removed on every wall contact, so a\n"
+     "\t// shove toward a wall does not keep pressing the kart into it (n points out of the wall: into = -knock . n).\n"
+     "\tconst double knock_into = -(double)knock.dot(p_n);\n"
+     "\tif (knock_into > 0.0) {\n\t\tknock += p_n * (real_t)knock_into;\n\t}\n"),
+    ("\tage_wall_timers(dt);\n",
+     "\tage_wall_timers(dt);\n"
+     "\t// Story 022: the bump cooldown ages with the wall timers. A numeric guard snaps the float remainder of 18 x (1/60) to zero.\n"
+     "\tif (bump_timer > 0.0) {\n"
+     "\t\tconstexpr double BUMP_TIMER_EPSILON = 1e-9;\n"
+     "\t\tbump_timer = bump_timer - dt > BUMP_TIMER_EPSILON ? bump_timer - dt : 0.0;\n"
+     "\t}\n"),
+    ("\tif (carry != Vector3()) {\n\t\tmotion += carry;\n\t}\n\trun_wall_phase(query, motion, dt, p_t);\n",
+     "\t// Story 022: the separation from last tick's contact is swept with this motion (never written to position), then cleared.\n"
+     "\tif (pending_push != Vector3()) {\n\t\tmotion += pending_push;\n\t\tpending_push = Vector3();\n\t}\n"
+     "\tif (carry != Vector3()) {\n\t\tmotion += carry;\n\t}\n\trun_wall_phase(query, motion, dt, p_t);\n"),
+    ("(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), 0.0f, 0.0f, (float)tick,",
+     "(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), (float)knock.length(), 0.0f, (float)tick,"),
+    ("\tknock = Vector3();\n\tcarry = Vector3();\n\tcarried_id = 0;\n",
+     "\tknock = Vector3();\n\tcarry = Vector3();\n\tpending_push = Vector3();\n\tbump_timer = 0.0;\n\tcarried_id = 0;\n"),
+    ("void KartBody::add_knock(const Vector3 &p_shove) {\n",
+     "Vector3 KartBody::contact_velocity() const {\n"
+     "\tconst Vector3 total = velocity + knock;\n"
+     "\treturn grounded ? total + support_velocity : total;\n"
+     "}\n\n"
+     "void KartBody::add_pending_push(const Vector3 &p_push) {\n"
+     "\tpending_push += p_push;\n"
+     "}\n\n"
+     "bool KartBody::take_bump(const Vector3 &p_knock, double p_strength) {\n"
+     "\tadd_knock(p_knock);\n"
+     "\tif (bump_timer > 0.0) {\n\t\treturn false;\n\t}\n"
+     "\tspeed *= 1.0 - vehicle.bump_speed_loss * p_strength;\n"
+     "\tbump_timer = vehicle.bump_cooldown;\n"
+     "\treturn true;\n"
+     "}\n\n"
+     "void KartBody::set_contact_state(const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity) {\n"
+     "\tposition = p_position;\n\tvelocity = p_velocity;\n\tspeed = p_speed;\n\tsupport_velocity = p_support_velocity;\n"
+     "}\n\n"
+     "void KartBody::add_knock(const Vector3 &p_shove) {\n"),
+    ("Vector3 KartBody::get_carry() const { KB_GUARD(\"carry\", Vector3()); return carry; }\n",
+     "Vector3 KartBody::get_carry() const { KB_GUARD(\"carry\", Vector3()); return carry; }\n"
+     "Vector3 KartBody::get_pending_push() const { KB_GUARD(\"pending_push\", Vector3()); return pending_push; }\n"
+     "double KartBody::get_bump_cooldown() const { KB_GUARD(\"bump_cooldown\", 0.0); return bump_timer; }\n"),
+    ("\tClassDB::bind_method(D_METHOD(\"get_carry\"), &KartBody::get_carry);\n",
+     "\tClassDB::bind_method(D_METHOD(\"get_carry\"), &KartBody::get_carry);\n"
+     "\tClassDB::bind_method(D_METHOD(\"get_pending_push\"), &KartBody::get_pending_push);\n"
+     "\tClassDB::bind_method(D_METHOD(\"get_bump_cooldown\"), &KartBody::get_bump_cooldown);\n"),
+])
+
+RH = "native/src/race/race_sim.h"
+patch(RH, [
+    ("#include \"kart/kart_body.h\"\n", "#include \"kart/kart_body.h\"\n#include \"kart/kart_contact_solver.h\"\n"),
+    ("\tRef<DriveState> debug_drive(int64_t p_slot) const;\n",
+     "\tRef<DriveState> debug_drive(int64_t p_slot) const;\n"
+     "\t/// GDScript: `debug_set_contact_state(slot: int, position: Vector3, velocity: Vector3, speed: float, support_velocity: Vector3) -> void`.\n"
+     "\t/// Between `set_remote` and `step_contact` only: overwrites the body's pre-contact position, velocity, speed and support\n"
+     "\t/// velocity (story 022 contact tests: exact geometry and closing speeds). Refuses a slot with no body.\n"
+     "\tvoid debug_set_contact_state(int64_t p_slot, const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity);\n"
+     "\t/// GDScript: `debug_set_broadphase(enabled: bool) -> void`. false: the contact stage tests every pair (brute force, AC-25).\n"
+     "\tvoid debug_set_broadphase(bool p_enabled);\n"
+     "\t/// GDScript: `debug_set_lap_length(length: float) -> void`. Lap length (m) the broadphase wraps at; 0 = no wrap (no course yet).\n"
+     "\tvoid debug_set_lap_length(double p_length);\n"
+     "\t/// GDScript: `debug_contact_window() -> float`. The broadphase window W_bp (m, GDD 4.17).\n"
+     "\tdouble debug_contact_window() const;\n"
+     "\t/// GDScript: `debug_contact_candidates() -> int`. Pairs the last contact stage tested after the broadphase.\n"
+     "\tint64_t debug_contact_candidates() const;\n"
+     "\t/// GDScript: `debug_contact_hits() -> int`. Pairs the last contact stage found touching.\n"
+     "\tint64_t debug_contact_hits() const;\n"),
+    ("\t\tbool contact_eligible = false;\n",
+     "\t\tbool contact_eligible = false;\n"
+     "\t\t/// A bump's speed loss ran in this tick's contact stage (SNAP_FLAG_BUMPED, story 022); cleared after the snapshot.\n"
+     "\t\tbool bumped = false;\n"),
+    ("\tdouble usec_scratch[dogworks::race::STAGE_COUNT] = {};\n",
+     "\tdouble usec_scratch[dogworks::race::STAGE_COUNT] = {};\n"
+     "\t/// Kart-vs-kart contact (story 022), configured at create() when the setup has bodies.\n"
+     "\tdogworks::kart::KartContactSolver contact;\n"),
+])
+
+RC = "native/src/race/race_sim.cpp"
+patch(RC, [
+    ("namespace dk = dogworks::kart;\n",
+     "namespace dk = dogworks::kart;\n\nstatic_assert(rl::MAX_SLOTS <= dk::CONTACT_MAX_KARTS, \"the contact solver holds every slot\");\n"),
+    ("\tClassDB::bind_method(D_METHOD(\"debug_drive\", \"slot\"), &RaceSim::debug_drive);\n",
+     "\tClassDB::bind_method(D_METHOD(\"debug_drive\", \"slot\"), &RaceSim::debug_drive);\n"
+     "\tClassDB::bind_method(D_METHOD(\"debug_set_contact_state\", \"slot\", \"position\", \"velocity\", \"speed\", \"support_velocity\"), &RaceSim::debug_set_contact_state);\n"
+     "\tClassDB::bind_method(D_METHOD(\"debug_set_broadphase\", \"enabled\"), &RaceSim::debug_set_broadphase);\n"
+     "\tClassDB::bind_method(D_METHOD(\"debug_set_lap_length\", \"length\"), &RaceSim::debug_set_lap_length);\n"
+     "\tClassDB::bind_method(D_METHOD(\"debug_contact_window\"), &RaceSim::debug_contact_window);\n"
+     "\tClassDB::bind_method(D_METHOD(\"debug_contact_candidates\"), &RaceSim::debug_contact_candidates);\n"
+     "\tClassDB::bind_method(D_METHOD(\"debug_contact_hits\"), &RaceSim::debug_contact_hits);\n"),
+    ("\t\tsim->with_bodies = true;\n",
+     "\t\t// Story 022: the contact solver's window (GDD 4.17, max over the race's bodies) and bot_push_mult (the config is shared).\n"
+     "\t\tdouble reach = 0.0;\n"
+     "\t\tconst KartBody *any_body = nullptr;\n"
+     "\t\tfor (int64_t s = 0; s < sim->slot_count_; s++) {\n"
+     "\t\t\tif (sim->bodies[(size_t)s].is_valid()) {\n"
+     "\t\t\t\tconst dk::VehicleParams &v = sim->bodies[(size_t)s]->vehicle_params();\n"
+     "\t\t\t\treach = std::max(reach, v.bump_half_length + v.bump_radius);\n"
+     "\t\t\t\tany_body = sim->bodies[(size_t)s].ptr();\n"
+     "\t\t\t}\n"
+     "\t\t}\n"
+     "\t\tif (any_body != nullptr) {\n"
+     "\t\t\tsim->contact.configure(reach, any_body->config_params().broadphase_margin, any_body->config_params().bot_push_mult);\n"
+     "\t\t}\n"
+     "\t\tsim->with_bodies = true;\n"),
+    ("\tp_row[rl::SNAP_KNOCK] = 0.0f;\n",
+     "\t// Story 022 (owner decision 2026-12-04 asked for the slot to carry knock): |knock| in m/s, after contact.\n"
+     "\tp_row[rl::SNAP_KNOCK] = with_bodies && roles[(size_t)p_slot] != rl::ROLE_REMOTE ? (float)bodies[(size_t)p_slot]->get_knock().length() : 0.0f;\n"),
+    ("\tflags |= st.contact_eligible ? rl::SNAP_FLAG_CONTACT_ELIGIBLE : 0;\n",
+     "\tflags |= st.contact_eligible ? rl::SNAP_FLAG_CONTACT_ELIGIBLE : 0;\n\tflags |= st.bumped ? rl::SNAP_FLAG_BUMPED : 0;\n"),
+    ("\t\tslots[(size_t)s].teleported_pending = false;\n",
+     "\t\tslots[(size_t)s].teleported_pending = false;\n\t\tslots[(size_t)s].bumped = false;\n"),
+    ("void RaceSim::hook_contact() {}\n",
+     "void RaceSim::hook_contact() {\n"
+     "\tif (!with_bodies) {\n\t\treturn;\n\t}\n"
+     "\t// Story 022: local and bot karts stepped this tick (remote karts are story 023; held karts sit out). The pre-contact snapshot\n"
+     "\t// is the body state after stage 4; the broadphase key is the CourseProgress distance of record.\n"
+     "\tcontact.begin();\n"
+     "\tfor (int64_t s = 0; s < slot_count_; s++) {\n"
+     "\t\tif (slot_is_stepped(s)) {\n"
+     "\t\t\tcontact.capture(s, *bodies[(size_t)s].ptr(), slots[(size_t)s].prog[rl::PROG_DISTANCE], roles[(size_t)s] == rl::ROLE_BOT);\n"
+     "\t\t}\n"
+     "\t}\n"
+     "\tconst uint64_t bumped = contact.resolve(bodies.data());\n"
+     "\tfor (int64_t s = 0; s < slot_count_; s++) {\n"
+     "\t\tif (((bumped >> s) & 1) != 0) {\n"
+     "\t\t\tslots[(size_t)s].speed = (float)bodies[(size_t)s]->get_speed();\n"
+     "\t\t\tslots[(size_t)s].bumped = true;\n"
+     "\t\t}\n"
+     "\t}\n"
+     "}\n"),
+    ("Ref<DriveState> RaceSim::debug_drive(int64_t p_slot) const {\n",
+     "void RaceSim::debug_set_contact_state(int64_t p_slot, const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity) {\n"
+     "\tERR_FAIL_COND_MSG(!built, \"RaceSim.debug_set_contact_state: the object is not built\");\n"
+     "\tERR_FAIL_COND_MSG(phase != 5, \"RaceSim.debug_set_contact_state: allowed only between set_remote and step_contact\");\n"
+     "\tERR_FAIL_INDEX_MSG(p_slot, slot_count_, \"RaceSim.debug_set_contact_state: slot out of range\");\n"
+     "\tERR_FAIL_COND_MSG(!with_bodies || bodies[(size_t)p_slot].is_null(), \"RaceSim.debug_set_contact_state: the slot has no body\");\n"
+     "\tbodies[(size_t)p_slot]->set_contact_state(p_position, p_velocity, p_speed, p_support_velocity);\n"
+     "\tSlotState &st = slots[(size_t)p_slot];\n"
+     "\tst.position = p_position;\n\tst.velocity = p_velocity;\n\tst.speed = (float)p_speed;\n"
+     "}\n\n"
+     "void RaceSim::debug_set_broadphase(bool p_enabled) {\n"
+     "\tERR_FAIL_COND_MSG(!built, \"RaceSim.debug_set_broadphase: the object is not built\");\n"
+     "\tcontact.set_broadphase(p_enabled);\n"
+     "}\n\n"
+     "void RaceSim::debug_set_lap_length(double p_length) {\n"
+     "\tERR_FAIL_COND_MSG(!built, \"RaceSim.debug_set_lap_length: the object is not built\");\n"
+     "\tcontact.set_lap_length(p_length);\n"
+     "}\n\n"
+     "double RaceSim::debug_contact_window() const {\n"
+     "\tERR_FAIL_COND_V_MSG(!built, 0.0, \"RaceSim.debug_contact_window: the object is not built\");\n"
+     "\treturn contact.window();\n"
+     "}\n\n"
+     "int64_t RaceSim::debug_contact_candidates() const {\n"
+     "\tERR_FAIL_COND_V_MSG(!built, 0, \"RaceSim.debug_contact_candidates: the object is not built\");\n"
+     "\treturn contact.candidates();\n"
+     "}\n\n"
+     "int64_t RaceSim::debug_contact_hits() const {\n"
+     "\tERR_FAIL_COND_V_MSG(!built, 0, \"RaceSim.debug_contact_hits: the object is not built\");\n"
+     "\treturn contact.hits();\n"
+     "}\n\n"
+     "Ref<DriveState> RaceSim::debug_drive(int64_t p_slot) const {\n"),
+])
+print("patched")

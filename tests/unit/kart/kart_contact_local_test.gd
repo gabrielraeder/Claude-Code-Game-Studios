@@ -10,6 +10,7 @@ extends "res://tests/unit/race/race_suite_base.gd"
 ##   Mixed pair (AC-19): test_cart_vs_bike_side_contact_speed_shares_and_own_restitution,
 ##       test_vertical_gate_uses_the_smaller_max_height_diff
 ##   Weights and vertical gate (AC-20, AC-21): test_human_cart_vs_bot_cart_human_takes_0_259,
+##       test_bot_cart_in_the_lower_slot_still_gives_the_human_0_259,
 ##       test_bot_vs_bot_take_half_each, test_karts_1_19_m_apart_along_up_touch, test_karts_1_21_m_apart_along_up_never_touch
 ##   Broadphase (AC-25): test_window_is_4_7_with_a_cart_and_4_5_bikes_only,
 ##       test_broadphase_finds_the_same_pairs_as_brute_force_over_12_karts, test_broadphase_wraps_at_the_lap_end,
@@ -294,6 +295,20 @@ func test_human_cart_vs_bot_cart_human_takes_0_259(do_skip := not ClassDB.class_
 	var overlap: float = 2.0 * _stats(KartDataLoader.CART_PATH).bump_radius - SIDE_GAP
 	assert_float(_push_share(sim, 0, overlap)).is_equal_approx(HUMAN_SHARE, AC_TOLERANCE)
 	assert_float(_push_share(sim, 1, overlap)).is_equal_approx(1.0 - HUMAN_SHARE, AC_TOLERANCE)
+	_finish(sim)
+
+
+## The bot in the lower slot: the weight rule is symmetric in slot order (a bot's weight is scaled whichever side of the pair it is).
+func test_bot_cart_in_the_lower_slot_still_gives_the_human_0_259(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_contact_state"), skip_reason := NO_SEAMS) -> void:
+	# Arrange: slot 0 is the bot, slot 1 the human.
+	var sim: RaceSim = _make(PackedInt32Array([RaceLayout.ROLE_BOT, RaceLayout.ROLE_LOCAL]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)], [Vector3.FORWARD, Vector3.FORWARD], [Vector3.ZERO, Vector3.LEFT * SIDE_CLOSING])
+	# Act
+	sim.step_contact()
+	# Assert
+	var overlap: float = 2.0 * _stats(KartDataLoader.CART_PATH).bump_radius - SIDE_GAP
+	assert_float(_push_share(sim, 1, overlap)).is_equal_approx(HUMAN_SHARE, AC_TOLERANCE)
+	assert_float(_push_share(sim, 0, overlap)).is_equal_approx(1.0 - HUMAN_SHARE, AC_TOLERANCE)
 	_finish(sim)
 
 

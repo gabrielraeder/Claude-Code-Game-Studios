@@ -1,0 +1,60 @@
+"""Story 022 mutation pass. Run from the repo root while holding the godot lock. Each mutant: one replacement in one native file,
+build, run the named suites with gdUnit --continue, record failing tests, restore. Ends with a rebuild and --check of the real tree."""
+import re, subprocess, sys, os
+EV = "production/qa/evidence/core-rebuild-story-022/mutation"
+G = "C:/Godot/Godot_v4.8-beta3_win64_console.exe"
+SOL = "native/src/kart/kart_contact_solver.cpp"
+KB = "native/src/kart/kart_body.cpp"
+RS = "native/src/race/race_sim.cpp"
+T = "res://tests/unit/kart/kart_contact_local_test.gd"
+GROUND = "res://tests/unit/kart/kart_body_ground_test.gd"
+M = [
+ ("M1", SOL, "const double gate = std::min(a.max_height_diff, b.max_height_diff);", "const double gate = a.max_height_diff;", "test_vertical_gate_uses_the_smaller_max_height_diff", [T]),
+ ("M2", SOL, "if (std::abs(h) > gate) {", "if (std::abs(h) > gate + 0.05) {", "test_karts_1_21_m_apart_along_up_never_touch", [T]),
+ ("M3", SOL, "a.push_mult * (a.bot && !b.bot ? bot_push_mult : 1.0)", "a.push_mult * 1.0", "test_bot_cart_in_the_lower_slot_still_gives_the_human_0_259", [T]),
+ ("M4", SOL, "b.push_mult * (b.bot && !a.bot ? bot_push_mult : 1.0)", "b.push_mult * (b.bot ? bot_push_mult : 1.0)", "test_bot_vs_bot_take_half_each", [T]),
+ ("M5", SOL, "(1.0 - share_a) * (1.0 + b.restitution)", "(1.0 - share_a) * (1.0 + a.restitution)", "test_cart_vs_bike_side_contact_speed_shares_and_own_restitution", [T]),
+ ("M6", SOL, "lap_length > 0.0 && ka.key + lap_length - kb.key <= window_", "false", "test_broadphase_wraps_at_the_lap_end", [T]),
+ ("M7", SOL, "!broadphase || !ka.key_valid || !kb.key_valid || ", "!broadphase || ", "test_kart_with_invalid_progress_tests_against_all", [T]),
+ ("M8", SOL, "kb.key - ka.key <= window_) {", "kb.key - ka.key <= window_ * 0.25) {", "test_broadphase_finds_the_same_pairs_as_brute_force_over_12_karts", [T]),
+ ("M9", KB, "return grounded ? total + support_velocity : total;", "return total;", "test_closing_speed_adds_support_velocity", [T]),
+ ("M10", KB, "if (knock_into > 0.0) {", "if (knock_into > 1e30) {", "test_knock_into_a_wall_is_removed", [T]),
+ ("M11", KB, "(carried_id != 0 && !left_carried ? velocity + support_velocity : velocity) - p_wall_velocity", "velocity - p_wall_velocity", "test_wall_response_uses_world_velocity_while_carried", [T]),
+ ("M12", KB, "\t\tmotion += pending_push;\n", "\t\t(void)0;\n", "test_pending_push_moves_the_kart_on_the_next_tick_only", [T]),
+ ("M13", KB, "\tif (bump_timer > 0.0) {\n\t\treturn false;", "\tif (false) {\n\t\treturn false;", "test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss", [T]),
+ ("M14", RS, "(float)bodies[(size_t)p_slot]->get_knock().length() : 0.0f;", "0.0f : 0.0f;", "test_snapshot_after_contact_carries_knock_speed_and_bumped", [T]),
+ ("M15", RS, "flags |= st.bumped ? rl::SNAP_FLAG_BUMPED : 0;", "flags |= 0;", "test_snapshot_after_contact_carries_knock_speed_and_bumped", [T]),
+ ("M16", KB, "speed *= 1.0 - vehicle.bump_speed_loss * p_strength;", "speed *= 1.0;", "test_head_on_carts_at_20_m_s_take_knock_16_and_speed_x_0_90", [T]),
+ ("M17", RS, "\t\t\tslots[(size_t)s].speed = (float)bodies[(size_t)s]->get_speed();\n", "", "test_snapshot_after_contact_carries_knock_speed_and_bumped", [T]),
+ ("M18", SOL, "const double share_a = wb / std::max(", "const double share_a = wa / std::max(", "test_cart_vs_bike_side_contact_speed_shares_and_own_restitution", [T]),
+ ("M19", SOL, "body_a.add_pending_push(n * (real_t)(overlap * share_a));", "body_a.add_pending_push(n * (real_t)(overlap * 0.5));", "test_cart_vs_bike_side_contact_speed_shares_and_own_restitution", [T]),
+ ("TD024", KB, "(float)surface_id, (float)events,", "(float)events, (float)surface_id,", "kart_body_ground_test surface-id test", [GROUND]),
+]
+only = sys.argv[1:]
+os.makedirs(EV, exist_ok=True)
+summary = open(EV + "/summary.txt", "a", encoding="utf-8")
+def run(cmd, out):
+    with open(out, "w", encoding="utf-8") as f:
+        return subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT, shell=True)
+for mid, path, old, new, killer, suites in M:
+    if only and mid not in only:
+        continue
+    orig = open(path, encoding="utf-8", newline="").read()
+    if orig.count(old) != 1:
+        summary.write("%s ANCHOR_COUNT=%d (not applied)\n" % (mid, orig.count(old))); summary.flush(); continue
+    try:
+        open(path, "w", encoding="utf-8", newline="").write(orig.replace(old, new))
+        b = run("bash tools/build_native.sh", "%s/%s_build.txt" % (EV, mid))
+        if b != 0:
+            summary.write("%s BUILD_FAILED exit=%d\n" % (mid, b)); summary.flush(); continue
+        args = " ".join("-a " + s for s in suites)
+        u = run('%s --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd %s --continue --ignoreHeadlessMode' % (G, args), "%s/%s_unit.txt" % (EV, mid))
+        txt = re.sub(r"\x1b\[[0-9;]*m", "", open("%s/%s_unit.txt" % (EV, mid), encoding="utf-8", errors="replace").read())
+        failed = sorted(set(re.findall(r"> (test_\w+)\S* FAILED", txt)))
+        verdict = "KILLED" if failed else "SURVIVED"
+        summary.write("%s %s exit=%d intended=%s failed=%s\n" % (mid, verdict, u, killer, ",".join(failed))); summary.flush()
+    finally:
+        open(path, "w", encoding="utf-8", newline="").write(orig)
+r = run("bash tools/build_native.sh", EV + "/rebuild.txt")
+c = run("bash tools/build_native.sh --check", EV + "/recheck.txt")
+summary.write("RESTORED rebuild=%d check=%d\n" % (r, c)); summary.close()
