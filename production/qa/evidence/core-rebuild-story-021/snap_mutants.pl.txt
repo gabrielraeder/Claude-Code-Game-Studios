@@ -1,0 +1,2 @@
+S1|test_knock_decays_to_exactly_zero_below_the_snap_speed|s/\t\tif \(\(double\)knock\.length\(\) < dk::KNOCK_SNAP_SPEED\) \{/\t\tif (false) { \/\/ MUTATION S1 no snap/
+S2|test_knock_decays_to_exactly_zero_below_the_snap_speed|s/\(double\)knock\.length\(\) < dk::KNOCK_SNAP_SPEED\)/(double)knock.length() < 10.0 * dk::KNOCK_SNAP_SPEED \/* MUTATION S2 threshold x10 *\/)/

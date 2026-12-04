@@ -408,6 +408,54 @@ func test_knock_moves_the_kart_and_decays_after_the_shove() -> void:
 		assert_vector(body.get_velocity()).is_equal(Vector3.ZERO)
 
 
+## Owner decision 2026-12-04 (story 021 follow-up): knock reaches exactly zero. kart_body.h KNOCK_SNAP_SPEED (m/s), the
+## numeric guard below which the decayed knock snaps to zero; a boundary value, so the exact number is the point.
+const KNOCK_SNAP_SPEED: float = 1e-3
+## Ticks the shoved kart is stepped on flat ground: 20 s, far past the snap (about 97 ticks from the cart's cap).
+const SETTLE_TICKS: int = 1200
+
+
+func test_knock_decays_to_exactly_zero_below_the_snap_speed() -> void:
+	# Arrange: the 30 m/s shove on tick 0 (knock at the cart's cap, then one decay); then plain flat ground, parked.
+	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH)
+	var shove_query: CollisionQuery = _shoving_box(FAST_SHOVE, stats.radius)
+	var flat: CollisionQuery = _build_query(Fixtures.flat_ground())
+	var body: KartBody = _body()
+	body.place(Vector3.ZERO, Basis())
+	var row: PackedFloat64Array = Fixtures.intent(0.0, INSTANT_GRIP)
+	body.step(row, shove_query, 0.0)
+	var decay: float = exp(-stats.bump_knock_decay * DT)
+	# The first tick whose decayed knock (cap x decay^(tick + 1)) falls below the snap speed.
+	var expected_zero_tick: int = 1
+	while stats.bump_knock_max * pow(decay, expected_zero_tick + 1) >= KNOCK_SNAP_SPEED:
+		expected_zero_tick += 1
+	# Act
+	var zero_tick: int = -1
+	var came_back_tick: int = -1
+	var smallest_non_zero: float = INF
+	var last_non_zero: float = 0.0
+	for tick in range(1, SETTLE_TICKS + 1):
+		body.step(row, flat, tick * DT)
+		var knock: Vector3 = body.get_knock()
+		if knock == Vector3.ZERO:
+			if zero_tick < 0:
+				zero_tick = tick
+		else:
+			if zero_tick >= 0 and came_back_tick < 0:
+				came_back_tick = tick
+			smallest_non_zero = minf(smallest_non_zero, knock.length())
+			last_non_zero = knock.length()
+	# Assert: knock reached exactly zero and stayed there, after being non-zero for a while, on the tick its decay first fell
+	# below the snap speed; while non-zero it never sat below the snap speed, and the snap did not fire earlier (the last
+	# non-zero knock, decayed once more, is below it).
+	assert_vector(body.get_knock()).is_equal(Vector3.ZERO)
+	assert_int(came_back_tick).is_equal(-1)
+	assert_int(zero_tick).is_equal(expected_zero_tick)
+	assert_float(smallest_non_zero).is_greater_equal(KNOCK_SNAP_SPEED)
+	assert_float(last_non_zero * decay).is_less(KNOCK_SNAP_SPEED)
+	assert_vector(body.get_velocity()).is_equal(Vector3.ZERO)
+
+
 # --- place, refusals -------------------------------------------------------------------------------------------------------
 
 func test_place_clears_knock_and_carry() -> void:

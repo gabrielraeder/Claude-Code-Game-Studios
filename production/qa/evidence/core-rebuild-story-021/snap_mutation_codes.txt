@@ -1,0 +1,18 @@
+S1_diff_lines 2
+S1_build 0
+S1_unit 100
+S1   res://tests/unit/kart/kart_body_platform_test.gd > test_knock_decays_to_exactly_zero_below_the_snap_speed FAILED 9ms
+S1 Statistics: 34 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 463ms
+S1 KILLED_BY_INTENDED test_knock_decays_to_exactly_zero_below_the_snap_speed
+S1_restore 0
+S2_diff_lines 2
+S2_build 0
+S2_unit 100
+S2   res://tests/unit/kart/kart_body_platform_test.gd > test_knock_decays_to_exactly_zero_below_the_snap_speed FAILED 9ms
+S2 Statistics: 34 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 456ms
+S2 KILLED_BY_INTENDED test_knock_decays_to_exactly_zero_below_the_snap_speed
+S2_restore 0
+restored_equals_fix 0 (0 = identical)
+rebuild 0
+recheck 0
+finished

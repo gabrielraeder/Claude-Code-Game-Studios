@@ -113,6 +113,10 @@ constexpr double SUPPORT_TOP_MIN_UP_DOT = 0.3;
 /// |det| at or below which a mover basis counts as singular in the carry's inverse (the delta is then the identity;
 /// a mover rotation has det 1). A numeric guard, not tuning.
 constexpr double POSE_DET_EPSILON = 1e-12;
+/// Knock length (m/s) below which the decayed knock snaps to exactly zero at step 8 (owner decision 2026-12-04, story 021
+/// follow-up): float32 decay alone stalls at the smallest subnormal and never reaches zero. 1 mm/s moves the kart about
+/// 0.017 mm a tick, below anything visible. A numeric guard, not a tuning value.
+constexpr double KNOCK_SNAP_SPEED = 1e-3;
 /// Most ground rays (MAX_PROBE_POINTS, as an int for the member arrays).
 constexpr int MAX_RAYS = 4;
 static_assert(MAX_RAYS == MAX_PROBE_POINTS, "ray arrays hold one entry per probe point");
@@ -205,7 +209,8 @@ public:
 	/// Point velocity of the support at the contact (zero on static ground); kept while airborne (story 021).
 	Vector3 get_support_velocity() const;
 	/// Bump knock and mover shove on the up plane (m/s; ADR-0003 section 2). Added to the motion every tick, decayed by
-	/// exp(-bump_knock_decay x dt) at step 8, length capped at bump_knock_max whenever it is added to (story 021: the mover shove).
+	/// exp(-bump_knock_decay x dt) at step 8 and snapped to exactly zero there once its length is below KNOCK_SNAP_SPEED,
+	/// length capped at bump_knock_max whenever it is added to (story 021: the mover shove).
 	Vector3 get_knock() const;
 	/// Displacement (m) the platform carry added to the last tick's motion (zero when the tick started off a mover). A test seam.
 	Vector3 get_carry() const;

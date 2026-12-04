@@ -1,0 +1,6 @@
+build 0
+check 0
+unit_kart 0
+  res://tests/unit/kart/kart_body_platform_test.gd > test_knock_decays_to_exactly_zero_below_the_snap_speed PASSED 9ms
+Overall Summary: 195 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+finished

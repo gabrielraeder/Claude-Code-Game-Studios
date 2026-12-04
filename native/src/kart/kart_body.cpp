@@ -889,9 +889,13 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		speed = (double)velocity.dot(flat_heading);
 	}
 
-	// Step 8: knock decay (GDD 4.13; the wall timers aged after the integration). Step 9: the tick counter.
+	// Step 8: knock decay (GDD 4.13; the wall timers aged after the integration), then the snap to exactly zero below
+	// KNOCK_SNAP_SPEED (owner decision 2026-12-04, story 021 follow-up). Step 9: the tick counter.
 	if (knock != Vector3()) {
 		knock *= (real_t)std::exp(-vehicle.bump_knock_decay * dt);
+		if ((double)knock.length() < dk::KNOCK_SNAP_SPEED) {
+			knock = Vector3();
+		}
 	}
 	tick += 1;
 }

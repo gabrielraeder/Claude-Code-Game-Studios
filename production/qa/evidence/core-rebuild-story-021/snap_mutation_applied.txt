@@ -1,0 +1,14 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/kart_body.cpp.snapfix	2026-12-04 13:28:20.337076300 -0300
++++ native/src/kart/kart_body.cpp	2026-12-04 13:28:20.365083100 -0300
+@@ -895,3 +895,3 @@
+ 		knock *= (real_t)std::exp(-vehicle.bump_knock_decay * dt);
+-		if ((double)knock.length() < dk::KNOCK_SNAP_SPEED) {
++		if (false) { // MUTATION S1 no snap
+ 			knock = Vector3();
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/kart_body.cpp.snapfix	2026-12-04 13:28:20.337076300 -0300
++++ native/src/kart/kart_body.cpp	2026-12-04 13:28:59.520166400 -0300
+@@ -895,3 +895,3 @@
+ 		knock *= (real_t)std::exp(-vehicle.bump_knock_decay * dt);
+-		if ((double)knock.length() < dk::KNOCK_SNAP_SPEED) {
++		if ((double)knock.length() < 10.0 * dk::KNOCK_SNAP_SPEED /* MUTATION S2 threshold x10 */) {
+ 			knock = Vector3();
