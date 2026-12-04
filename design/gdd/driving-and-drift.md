@@ -470,7 +470,7 @@ yaw_rate  = steer × turn_rate × low_speed × damp × sign(v) × steer_mult
 ```
 Examples, full steer on road: Cart at 26.0 m/s: 2.3 × 1 × 0.7 = **1.61 rad/s** (turn radius
 26 / 1.61 ≈ 16.1 m); Cart at 3 m/s: 2.3 × 0.5 × (1 − 0.3 × 3/26) = **1.110 rad/s**; Bike at 24.96 m/s:
-2.75 × 0.8 = **2.2 rad/s** (radius ≈ 11.3 m). Cart on mud at 26 m/s: 1.61 × 0.75 = 1.21 rad/s.
+2.75 × 0.8 = **2.2 rad/s** (radius ≈ 11.3 m). Cart on mud at 26 m/s: 1.61 × 0.75 = **1.2075 rad/s** (corrected 2026-12-03, story 016; was printed 1.21).
 
 ### 4.4 Drift yaw and charge
 
