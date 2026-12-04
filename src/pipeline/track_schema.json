@@ -1,0 +1,127 @@
+{
+	"doc": {
+		"file": "The kk_* custom-property schema of the Blender track pipeline (ADR-0005 section 2). Single source: tools/blender/track_schema.py (the exporter side) and src/pipeline/track_schema.gd (the Godot import side) both read this file. Core-rebuild story 036.",
+		"schema": "SCHEMA: the kk_schema int a track empty must carry. Bump it on any breaking change here; the import refuses a file whose kk_schema differs (I2).",
+		"curve_expand_spacing_m": "Exporter only: a Blender route curve is expanded into route_point empties this far apart (m). It only sets how densely authored points are generated; CourseBuilder re-samples at CourseBuildSettings.sample_spacing_m (ADR-0004 section 14). Provisional.",
+		"loop_pos_m": "Exporter only: a mover's first and last sampled positions may differ by this much (m) before the loop-closure check fails (ADR-0005 section 2, Movers). Provisional.",
+		"loop_rot_deg": "Exporter only: a mover's first and last sampled rotations may differ by this much (degrees) before the loop-closure check fails. Provisional.",
+		"value_types": "int and float are numbers (glTF delivers ints as float, G1; an int must be integral); int_list is a string of comma-separated ints (kk_next).",
+		"types": "Per kk_type: count_min and count_max (-1 = no maximum) of empties, required and optional keys with their value types, defaults of optional keys, required keys by shape (shape_key), and keys only the exporter may write (exporter_written; an author-set value fails)."
+	},
+	"schema": 1,
+	"curve_expand_spacing_m": 1.0,
+	"loop_pos_m": 0.001,
+	"loop_rot_deg": 0.1,
+	"value_types": ["bool", "float", "int", "int_list", "string"],
+	"layers": ["course", "ground", "visual", "walls"],
+	"common_keys": {
+		"kk_layer": "string",
+		"kk_type": "string"
+	},
+	"patterns": {
+		"material": "^(surf|wall)_[a-z0-9_]+$",
+		"kk_track_id": "^[a-z0-9_]+$",
+		"kk_route": "^[a-z0-9_]+$"
+	},
+	"enums": {
+		"kk_route_kind": ["branch", "cpu", "cut", "item", "main"],
+		"kk_area": ["cannon_trigger", "fall_boundary", "hazard_speed_gated", "hazard_static"],
+		"kk_area_shape": ["box", "cylinder"],
+		"kk_shape": ["box", "capsule", "cylinder"],
+		"kk_hint_lane_hold": ["left", "right"]
+	},
+	"types": {
+		"track": {
+			"count_min": 1,
+			"count_max": 1,
+			"required": {"kk_schema": "int", "kk_track_id": "string"},
+			"optional": {"kk_render_collision": "bool"},
+			"defaults": {"kk_render_collision": false}
+		},
+		"probe": {
+			"count_min": 1,
+			"count_max": 1,
+			"required": {"kk_surface": "string"},
+			"optional": {}
+		},
+		"checkpoint": {
+			"count_min": 3,
+			"count_max": -1,
+			"required": {"kk_index": "int", "kk_group": "int", "kk_width": "float", "kk_height": "float"},
+			"optional": {"kk_next": "int_list", "kk_key": "bool", "kk_respawn": "int"},
+			"defaults": {"kk_key": false}
+		},
+		"respawn": {
+			"count_min": 1,
+			"count_max": -1,
+			"required": {"kk_index": "int"},
+			"optional": {}
+		},
+		"grid": {
+			"count_min": 12,
+			"count_max": 12,
+			"required": {"kk_slot": "int"},
+			"optional": {}
+		},
+		"item_box": {
+			"count_min": 0,
+			"count_max": -1,
+			"required": {"kk_index": "int"},
+			"optional": {}
+		},
+		"route_point": {
+			"count_min": 0,
+			"count_max": -1,
+			"required": {"kk_route_kind": "string", "kk_route": "string", "kk_index": "int"},
+			"optional": {
+				"kk_closed": "bool", "kk_branch_type": "string", "kk_min_speed": "float", "kk_min_boost": "float",
+				"kk_lanes": "int", "kk_hint_no_drift": "bool", "kk_hint_speed_cap": "float",
+				"kk_hint_lane_hold": "string", "kk_hint_item_hold": "bool"
+			},
+			"defaults": {"kk_closed": false}
+		},
+		"route_header": {
+			"count_min": 0,
+			"count_max": -1,
+			"required": {"kk_route": "string"},
+			"optional": {
+				"kk_closed": "bool", "kk_branch_type": "string", "kk_min_speed": "float", "kk_min_boost": "float",
+				"kk_lanes": "int"
+			},
+			"defaults": {"kk_closed": false}
+		},
+		"area": {
+			"count_min": 0,
+			"count_max": -1,
+			"required": {"kk_area": "string"},
+			"optional": {
+				"kk_area_shape": "string", "kk_size_x": "float", "kk_size_y": "float", "kk_size_z": "float",
+				"kk_radius": "float", "kk_height": "float", "kk_min_speed": "float", "kk_cannon_id": "int",
+				"kk_hazard_id": "int"
+			},
+			"defaults": {"kk_area_shape": "box"},
+			"shape_key": "kk_area_shape",
+			"required_by_shape": {
+				"box": ["kk_size_x", "kk_size_y", "kk_size_z"],
+				"cylinder": ["kk_radius", "kk_height"]
+			}
+		},
+		"mover": {
+			"count_min": 0,
+			"count_max": -1,
+			"required": {"kk_mover_id": "int", "kk_shape": "string"},
+			"optional": {
+				"kk_solid": "bool", "kk_size_x": "float", "kk_size_y": "float", "kk_size_z": "float",
+				"kk_radius": "float", "kk_height": "float"
+			},
+			"defaults": {"kk_solid": true},
+			"shape_key": "kk_shape",
+			"required_by_shape": {
+				"box": ["kk_size_x", "kk_size_y", "kk_size_z"],
+				"capsule": ["kk_radius", "kk_height"],
+				"cylinder": ["kk_radius", "kk_height"]
+			},
+			"exporter_written": {"kk_keys": "string", "kk_period": "float"}
+		}
+	}
+}

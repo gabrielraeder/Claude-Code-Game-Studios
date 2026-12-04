@@ -13,6 +13,10 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 enabled=PackedStringArray("res://addons/dogworks_core/plugin.cfg")
 
+[filesystem]
+
+import/blender/enabled=false
+
 [physics]
 
 common/physics_ticks_per_second=60

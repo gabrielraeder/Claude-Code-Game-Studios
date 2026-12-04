@@ -186,3 +186,7 @@ native/godot-cpp/
 native/.venv/
 native/api/
 native/obj/
+
+# === Track pipeline (ADR-0005 section 6; core-rebuild story 036) ===
+# The baked TrackPackage is a build product of `godot --headless --import`; never committed.
+*.track.res

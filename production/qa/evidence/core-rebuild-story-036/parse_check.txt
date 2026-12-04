@@ -1,0 +1,16 @@
+== src/pipeline/track_import_limits.gd exit=0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/pipeline/track_import_limits.gd
+== src/pipeline/track_schema.gd exit=0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/pipeline/track_schema.gd
+== tools/track_import_preset.gd exit=0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/track_import_preset.gd
+== tests/integration/pipeline/pipeline_pins_test.gd exit=0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/pipeline/pipeline_pins_test.gd

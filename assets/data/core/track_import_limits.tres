@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TrackImportLimits" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pipeline/track_import_limits.gd" id="1_limits"]
+
+[resource]
+script = ExtResource("1_limits")
+collision_tris_fail = 160000
+collision_tris_warn = 120000
+min_extent_m = 10.0
+degenerate_area_m2 = 1e-06
+wall_route_max_dist_m = 30.0
+wall_route_max_dy_m = 5.0
+wall_flat_normal_y = 0.5
+probe_max_drop_m = 2.0
+visual_gap_max_m = 0.1
+identity_tol = 1e-05
+pose_scale_tol = 0.0001
+int_integral_tol = 1e-06
+mover_key_pos_tol_m = 0.001
+mover_key_rot_tol_deg = 0.1
