@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CourseTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/course/course_tuning.gd" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+progress_rate_cap = 1.95
+progress_slack = 0.03
+offcourse_search_interval_ticks = 8
+wrong_way_distance = 10.0
+wrong_way_clear = 5.0
+lost_distance = 4.0
+locate_window_m = 20.0

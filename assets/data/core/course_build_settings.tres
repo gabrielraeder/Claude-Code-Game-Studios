@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CourseBuildSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/course/course_build_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+sample_spacing_m = 1.0
+fork_merge_tolerance_m = 1.0
+lateral_scan_range_m = 30.0
+ground_cast_up_m = 2.0
+ground_cast_down_m = 10.0
+gate_sector_tolerance_m = 0.01

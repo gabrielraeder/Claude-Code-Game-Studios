@@ -347,5 +347,16 @@ if [ ! -d native/src/drive ]; then echo "FAIL $ref_rule (native/src/drive is mis
 	if [ -z "$hits" ]; then echo "PASS $ref_rule"; else echo "FAIL $ref_rule"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 fi
 
+# Story 028 (ADR-0004 Validation Criteria "Grep", Implementation Guidelines): Course Data never references the frozen
+# game, and CPU Racers never call CollisionQuery (bots read only routes and baked tables, ADR-0004 section 7). Comment
+# lines are skipped (rule_absent). A directory that does not exist yet has nothing to scan: src/ai/ appears with the
+# rebuilt bots, and until then the bot rule PASSes naming the absence (the src/legacy/ rule above does the same).
+rule_absent "no src/legacy/ reference under src/core/course/ (ADR-0004, story 028)" 'src/legacy/' "" src/core/course
+if [ -d src/ai ]; then
+	rule_absent "no CollisionQuery reference under src/ai/ (ADR-0004, story 028)" '\bCollisionQuery\b' "" src/ai
+else
+	echo "PASS no CollisionQuery reference under src/ai/ (ADR-0004, story 028) (src/ai/ does not exist yet: no bot code to scan)"
+fi
+
 if [ $fails != 0 ]; then exit 1; fi
 exit 0
