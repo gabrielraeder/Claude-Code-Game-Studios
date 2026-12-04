@@ -5,20 +5,22 @@ extends RefCounted
 ## `synced_session = local_usec / 1e6 + offset_applied`; race time is `synced_session - race_epoch` (the caller's, story
 ## 050). This class is pure: every time is passed in, nothing here reads a clock.
 ##
-## Samples. The client stamps a ping with `t0` (local, microseconds). The host's pong carries `t1` (host receive time) and
-## `t2` (host send time), both host session seconds. When the pong arrives at local `t3` (microseconds):
+## Samples. The client stamps a ping with `t0` (local, microseconds). The host's pong carries `t1` (host receive time)
+## and `t2` (host send time), both host session seconds. When the pong arrives at local `t3` (microseconds):
 ## `rtt = (t3 - t0) - (t2 - t1)` and `offset_i = ((t1 - t0) + (t2 - t3)) / 2`, so the host's processing delay drops out.
 ## The estimate is the offset of the minimum-RTT sample among the last `sample_window` accepted samples (on an RTT tie,
 ## the newer sample). The first accepted sample sets the applied offset directly.
 ##
 ## Applying ([method step], once per frame with the real frame `dt`), with `err = estimate - offset_applied`:
-## `|err| <= deadband` no change; `|err| > snap_threshold` snap (offset_applied = estimate, [method snap_count] goes up);
-## otherwise slew by `clamp(err, -slew_rate * dt, +slew_rate * dt)`. With `slew_rate < 1` the synced time never runs
-## backwards except on a snap. What a snap means for the tick (catch-up, resync, epoch bump) is RaceClock's (story 050).
+## `|err| <= deadband` no change; `|err| > snap_threshold` snap (offset_applied = estimate, [method snap_count] goes
+## up); otherwise slew by `clamp(err, -slew_rate * dt, +slew_rate * dt)`. With `slew_rate < 1` the synced time never
+## runs backwards except on a snap. What a snap means for the tick (catch-up, resync, epoch bump) is RaceClock's
+## (story 050).
 ##
 ## Parameters. ADR-0006 puts them in `NetConfig` (`clock_sample_window` 16, `clock_deadband` 0.002 s,
 ## `clock_slew_rate` 0.02 s/s, `clock_snap_threshold` 0.25 s). Those fields do not exist yet (NetConfig's additive fork
-## is story 047), so the values are constructor arguments and the caller passes them from data; nothing is a literal here.
+## is story 047), so the values are constructor arguments and the caller passes them from data; nothing is a literal
+## here.
 ##
 ## Allocation: [method add_sample], [method step] and [method synced_session_time] allocate nothing; the sample ring is
 ## sized once in [method _init]. Threads: single-thread only (the main thread, where networking runs).
@@ -37,7 +39,8 @@ extends RefCounted
 ##
 ## Usage (client):
 ## [codeblock]
-## var clock := ClockSync.new(cfg.clock_sample_window, cfg.clock_deadband, cfg.clock_slew_rate, cfg.clock_snap_threshold)
+## var clock := ClockSync.new(cfg.clock_sample_window, cfg.clock_deadband, cfg.clock_slew_rate,
+##         cfg.clock_snap_threshold)
 ## # on each pong:
 ## if not clock.add_sample(pong_t0_usec, pong_t1, pong_t2, Time.get_ticks_usec()):
 ##     anomalies.note_bad_pong()                  # rate-limited by the caller
@@ -48,8 +51,8 @@ extends RefCounted
 
 ## Microseconds per second: unit conversion, not tuning.
 const USEC_PER_SEC: float = 1000000.0
-## Highest slew rate the constructor accepts, s/s. A safety cap, not tuning: at 1 s/s or more the synced time could stand
-## still or run backwards under slew. The tuned value (0.02) lives in data.
+## Highest slew rate the constructor accepts, s/s. A safety cap, not tuning: at 1 s/s or more the synced time could
+## stand still or run backwards under slew. The tuned value (0.02) lives in data.
 const MAX_SLEW_RATE: float = 0.99
 
 ## Estimate minus applied offset, seconds, as of the last [method add_sample] or [method step]. 0 before any sample.
@@ -115,10 +118,11 @@ static func sanitise_parameters(sample_window: int, deadband: float, slew_rate: 
 	return PackedFloat64Array([float(window), band, rate, snap])
 
 
-## Adds one ping/pong sample. t0_usec and t3_usec are local microseconds (send and receive); t1_host and t2_host are host
-## session seconds (receive and send). Returns false, and changes nothing, when the sample is impossible: a non-finite
-## host time, t3 before t0, t2 before t1, or a negative RTT. That is all it checks: matching t0 to a ping this client
-## sent, and counting refusals, are the pong handler's. The first accepted sample sets the applied offset exactly.
+## Adds one ping/pong sample. t0_usec and t3_usec are local microseconds (send and receive); t1_host and t2_host are
+## host session seconds (receive and send). Returns false, and changes nothing, when the sample is impossible: a
+## non-finite host time, t3 before t0, t2 before t1, or a negative RTT. That is all it checks: matching t0 to a ping
+## this client sent, and counting refusals, are the pong handler's. The first accepted sample sets the applied offset
+## exactly.
 ## [codeblock]
 ## clock.add_sample(1_000_000, 5.125, 5.25, 1_250_000)   # rtt 0.125 s, offset 4.0625 s
 ## [/codeblock]
@@ -145,9 +149,9 @@ func add_sample(t0_usec: int, t1_host: float, t2_host: float, t3_usec: int) -> b
 
 
 ## Moves the applied offset toward the estimate for a frame of dt seconds of real elapsed time (not scaled by
-## `Engine.time_scale`); call it before the frame's [method synced_session_time] reads: no change inside the deadband, a snap above
-## the snap threshold, a slew of at most slew_rate * dt otherwise. A negative or non-finite dt slews nothing. Does
-## nothing before the first sample.
+## `Engine.time_scale`); call it before the frame's [method synced_session_time] reads: no change inside the deadband,
+## a snap above the snap threshold, a slew of at most slew_rate * dt otherwise. A negative or non-finite dt slews
+## nothing. Does nothing before the first sample.
 ## [codeblock]
 ## func _process(dt: float) -> void:
 ##     clock.step(dt)
