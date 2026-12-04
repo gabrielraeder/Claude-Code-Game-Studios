@@ -3,24 +3,26 @@ extends SceneTree
 ## Driving & Drift AC-P1). REGRESSION TOOL (ADR-0001: tools/ may run src/legacy/, src/ never may):
 ## it runs the frozen main scene unchanged, exactly like tools/capture_traces.gd, but swaps the
 ## local kart's driver for one that asks tools/parity/trace_pilot.gd for each tick's input, and
-## records a trace in the golden format (same header, same number text) plus a meta JSON with the
-## track's checkpoint distances.
+## records a trace in the golden format (same header, same number text) plus a meta JSON. The
+## adapter contract (what any adapter, this one or story 026's, must do) is in tools/parity/README.md.
 ##
 ## Run (headless, one physics tick per frame):
 ##   godot --headless --fixed-fps 60 --path . -s res://tools/parity/frozen_kart_adapter.gd -- \
 ##       --golden=G.csv --golden-log=G.log --trace-out=OUT.csv --meta-out=OUT.meta.json \
 ##       [--config=res://tools/parity/parity_config.json] <game args as in tools/capture_all_traces.sh>
-## Exit 1 when no row was recorded, 2 on bad arguments.
+## Exit 2 on bad arguments; no file is written when no row was recorded.
 
 const Pilot := preload("res://tools/parity/trace_pilot.gd")
 const Capture := preload("res://tools/capture_traces.gd")
 const DEFAULT_CONFIG: String = "res://tools/parity/parity_config.json"
+const PILOT_SCRIPT: String = "res://tools/parity/trace_pilot.gd"
 
 var _main: Node
 var _pilot: RefCounted
 var _driver: PilotDriver
 var _trace_out: String = ""
 var _meta_out: String = ""
+var _config_path: String = DEFAULT_CONFIG
 var _rows: PackedStringArray = PackedStringArray()
 var _ticks: int = 0
 var _meta: Dictionary = {}
@@ -35,15 +37,14 @@ class PilotDriver extends KartDriver:
 	## Fills [param input] from the pilot's command for the frozen kart's current state.
 	func drive(input: KartInput, sim: KartSim, _track: TrackModel, _dt: float) -> void:
 		var st: VehicleStats = sim.stats
-		pilot.set("drift_map", Vector2(st.drift_yaw_base, st.drift_yaw_range))
 		# The frozen grounded yaw rate per unit steer (src/legacy/vehicle/kart_sim.gd tick, not drifting).
 		var low_speed: float = clampf(absf(sim.speed) / st.full_steer_speed, 0.0, 1.0)
 		var damp: float = 1.0 - st.high_speed_steer_damp * clampf(sim.speed / st.max_speed, 0.0, 1.0)
-		pilot.set("turn_rate_per_steer", st.turn_rate * low_speed * damp)
-		var cmd: Dictionary = pilot.call("command", {
+		pilot.set_vehicle_model(Vector2(st.drift_yaw_base, st.drift_yaw_range), st.turn_rate * low_speed * damp)
+		var cmd: Dictionary = pilot.command({
 			"x": sim.position.x, "z": sim.position.y, "height": sim.height, "yaw": sim.yaw,
-			"speed": sim.speed, "drifting": sim.drifting, "drift_dir": sim.drift_dir, "grounded": sim.grounded,
-			"drift_tier": sim.drift_tier,
+			"speed": sim.speed, "drifting": sim.drifting, "drift_dir": sim.drift_dir,
+			"grounded": sim.grounded, "drift_tier": sim.drift_tier,
 		}, time_to_go)
 		input.throttle = float(cmd["throttle"])
 		input.brake = float(cmd["brake"])
@@ -60,10 +61,20 @@ class TickHook extends Node:
 		on_tick.call()
 
 
+## SHA-1 (hex) of a file's bytes, or "" when it cannot be read.
+static func file_sha1(path: String) -> String:
+	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(path)
+	if bytes.is_empty():
+		return ""
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA1)
+	ctx.update(bytes)
+	return ctx.finish().hex_encode()
+
+
 func _initialize() -> void:
 	var golden: String = ""
 	var golden_log: String = ""
-	var config_path: String = DEFAULT_CONFIG
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--golden="):
 			golden = a.substr("--golden=".length())
@@ -74,46 +85,53 @@ func _initialize() -> void:
 		elif a.begins_with("--meta-out="):
 			_meta_out = a.substr("--meta-out=".length())
 		elif a.begins_with("--config="):
-			config_path = a.substr("--config=".length())
+			_config_path = a.substr("--config=".length())
 	if golden == "" or golden_log == "" or _trace_out == "" or _meta_out == "":
 		printerr("[parity] ERROR: give --golden, --golden-log, --trace-out and --meta-out after --")
 		quit(2)
 		return
-	var config: Variant = JSON.parse_string(FileAccess.get_file_as_string(config_path))
-	if not config is Dictionary:
-		printerr("[parity] ERROR: cannot read the config %s" % config_path)
+	if not _start_pilot(golden, golden_log):
 		quit(2)
 		return
-	_pilot = Pilot.new()
-	var err: String = _pilot.setup(Pilot.parse_trace_csv(FileAccess.get_file_as_string(golden)),
-			Pilot.parse_takeoff_times(FileAccess.get_file_as_string(golden_log)), config.get("pilot", {}))
-	if err != "":
-		printerr("[parity] ERROR: golden %s: %s" % [golden, err])
-		quit(2)
-		return
-	print("[parity] pilot: %d drift cues, %d takeoffs, path %.1f m from %s" % [
-			_pilot.drift_cues.size(), _pilot.takeoff_d.size(), _pilot.path_length(), golden])
-	_driver = PilotDriver.new()
-	_driver.pilot = _pilot
 	var packed: PackedScene = load(str(ProjectSettings.get_setting("application/run/main_scene", ""))) as PackedScene
 	if packed == null:
 		printerr("[parity] ERROR: cannot load the main scene")
 		quit(2)
 		return
 	_main = packed.instantiate()
-	var swap := TickHook.new()
-	swap.process_physics_priority = -Capture.RECORDER_PRIORITY
-	swap.process_mode = Node.PROCESS_MODE_ALWAYS
-	swap.on_tick = _swap_driver
-	root.add_child(swap)
-	var rec := TickHook.new()
-	rec.process_physics_priority = Capture.RECORDER_PRIORITY
-	rec.process_mode = Node.PROCESS_MODE_ALWAYS
-	rec.on_tick = _record
-	root.add_child(rec)
+	_hook(-Capture.RECORDER_PRIORITY, _swap_driver)
+	_hook(Capture.RECORDER_PRIORITY, _record)
 	root.add_child(_main)
 	current_scene = _main
 	_rows.append(Capture.TRACE_HEADER)
+
+
+# Reads the config and the golden files into a new pilot; false (after printing why) on failure.
+func _start_pilot(golden: String, golden_log: String) -> bool:
+	var config: Variant = JSON.parse_string(FileAccess.get_file_as_string(_config_path))
+	if not config is Dictionary:
+		printerr("[parity] ERROR: cannot read the config %s" % _config_path)
+		return false
+	_pilot = Pilot.new()
+	var err: String = _pilot.setup(Pilot.parse_trace_csv(FileAccess.get_file_as_string(golden)),
+			Pilot.parse_takeoff_times(FileAccess.get_file_as_string(golden_log)), config.get("pilot", {}))
+	if err != "":
+		printerr("[parity] ERROR: golden %s: %s" % [golden, err])
+		return false
+	print("[parity] pilot: %d drift cues, %d takeoffs, path %.1f m from %s" % [
+			_pilot.drift_cues.size(), _pilot.takeoff_d.size(), _pilot.path_length(), golden])
+	_driver = PilotDriver.new()
+	_driver.pilot = _pilot
+	return true
+
+
+# Adds a node calling [param fn] every physics tick at [param priority] (before or after the game).
+func _hook(priority: int, fn: Callable) -> void:
+	var hook := TickHook.new()
+	hook.process_physics_priority = priority
+	hook.process_mode = Node.PROCESS_MODE_ALWAYS
+	hook.on_tick = fn
+	root.add_child(hook)
 
 
 # Before the game's nodes each tick: the local kart is driven by the pilot.
@@ -170,6 +188,9 @@ func _finalize() -> void:
 	if _rows.size() <= 1:
 		printerr("[parity] ERROR: no row recorded; nothing written to %s" % _trace_out)
 		return
+	_meta["pilot"] = _pilot.compensation()
+	_meta["config_warnings"] = Array(_pilot.config_warnings)
+	_meta["sha1"] = {"trace_pilot.gd": file_sha1(PILOT_SCRIPT), "parity_config.json": file_sha1(_config_path)}
 	_store(_trace_out, "\n".join(_rows) + "\n")
 	_store(_meta_out, JSON.stringify(_meta, "  ", true) + "\n")
 	print("[parity] wrote %d ticks -> %s" % [_ticks, _trace_out])
