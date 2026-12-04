@@ -19,8 +19,8 @@ var lines: Array[CourseCheckLine] = []
 func ok() -> bool:
 	if lines.is_empty():
 		return false
-	for line in lines:
-		if line.verdict == CourseCheckLine.Verdict.FAIL or line.verdict == CourseCheckLine.Verdict.NOT_ASSESSED:
+	for check in lines:
+		if check.verdict == CourseCheckLine.Verdict.FAIL or check.verdict == CourseCheckLine.Verdict.NOT_ASSESSED:
 			return false
 	return true
 

@@ -40,6 +40,18 @@ const SHORT_RESPAWN: int = 20
 const SHORTCUT_GATE_RESPAWN: Array[int] = [0, 0, 1, 1, 2, 2, 3, 3, 1, 1, 1]
 ## The ring() fixture's kk_index step (non-contiguous indices).
 const RING_INDEX_STEP: int = 10
+## permuted_ring(): gate kk_index PERMUTED_FROM is renamed PERMUTED_TO; PERMUTED_LAP is the lap order by kk_index.
+const PERMUTED_FROM: int = 20
+const PERMUTED_TO: int = 65
+const PERMUTED_LAP: Array[int] = [0, 10, 65, 30, 40, 50, 60, 70]
+## Expected permuted_ring() tables, by position after the kk_index sort (0, 10, 30, 40, 50, 60, 65, 70).
+const PERMUTED_NEXT: Array[int] = [1, 6, 3, 4, 5, 7, 2, 0]
+const PERMUTED_PREV: Array[int] = [7, 0, 6, 2, 3, 4, 1, 5]
+const PERMUTED_GROUP: Array[int] = [0, 1, 3, 4, 5, 6, 2, 7]
+const PERMUTED_KEY: Array[int] = [1, 0, 0, 1, 0, 1, 1, 0]
+const PERMUTED_RESPAWN: Array[int] = [0, 0, 1, 2, 2, 3, 1, 3]
+## Main-polyline vertex of each permuted_ring() position (gate_s = vertex x chord).
+const PERMUTED_VERTEX: Array[int] = [0, 4, 12, 16, 20, 24, 8, 28]
 
 
 ## The point at [param vertex] of a MAIN_POINTS-gon of [param radius] at ROAD_Y.
@@ -92,6 +104,42 @@ static func shortcut() -> CourseAuthoring:
 				GATE_WIDTH, GATE_HEIGHT, PackedInt32Array(), SHORT_INDICES[k] == SHORT_KEY_INDEX, SHORT_RESPAWN)
 		if k == SHORT_INDICES.size() - 1:
 			g.next = PackedInt32Array([6])
+	return a
+
+
+## ring() with gate kk_index 20 renamed 65 and every kk_next authored by kk_index around the circle
+## (0 > 10 > 65 > 30 > ... > 70 > 0), so kk_index order is not the lap order; [param reversed] reverses the
+## authored gate array.
+static func permuted_ring(reversed: bool) -> CourseAuthoring:
+	var a: CourseAuthoring = ring()
+	gate(a, PERMUTED_FROM).index = PERMUTED_TO
+	for k in PERMUTED_LAP.size():
+		gate(a, PERMUTED_LAP[k]).next = PackedInt32Array([PERMUTED_LAP[(k + 1) % PERMUTED_LAP.size()]])
+	if reversed:
+		a.gates.reverse()
+	return a
+
+
+## [param a] with its main route's points rotated so they start at vertex [param by] (the line is then mid-route).
+static func rotate_main(a: CourseAuthoring, by: int) -> CourseAuthoring:
+	var pts: PackedVector3Array = PackedVector3Array()
+	for j in MAIN_POINTS:
+		pts.append(vertex_point(R_MAIN, (j + by) % MAIN_POINTS))
+	a.routes[0].points = pts
+	return a
+
+
+## [param count] gates evenly round the R_MAIN circle (gate k: kk_index k, group k, only gate 0 a key, default
+## links), the main polyline and one respawn on the line.
+static func big_ring(count: int) -> CourseAuthoring:
+	var a: CourseAuthoring = CourseAuthoring.new()
+	for k in count:
+		var ang: float = k * TAU / count
+		var at: Vector3 = Vector3(R_MAIN * cos(ang), ROAD_Y, R_MAIN * sin(ang))
+		a.add_gate(Transform3D(Basis.looking_at(Vector3(-sin(ang), 0.0, cos(ang)), Vector3.UP), at), k, k,
+				GATE_WIDTH, GATE_HEIGHT, PackedInt32Array(), k == 0)
+	a.add_route(&"main", CourseRoute.KIND_MAIN, main_points())
+	a.add_respawn(vertex_pose(R_MAIN, 0), 0)
 	return a
 
 

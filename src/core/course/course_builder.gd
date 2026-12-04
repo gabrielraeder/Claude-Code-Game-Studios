@@ -12,6 +12,10 @@ extends RefCounted
 ## polyline, and the per-gate respawn (default: the nearest respawn behind the gate). Every check emits one
 ## CourseCheckLine, in CHECK_ORDER; a check whose input is missing is NOT_ASSESSED, never PASS. Story 030 adds
 ## routes, spans, and the structure, respawn and grid invariants.
+##
+## Structure: build() only sequences the checks and assembles the CourseData. Each check is one private _check_*
+## method that returns its line and writes what it derives into the per-call BuildState, which the later checks
+## and _assemble() read.
 ## [codeblock]
 ## var result: CourseBuildResult = CourseBuilder.new().build(authoring, query, settings)
 ## if result.ok():
@@ -27,10 +31,11 @@ const CHECK_INPUT_AUTHORING: StringName = &"input_authoring"
 const CHECK_INPUT_QUERY: StringName = &"input_query"
 ## Check: CourseBuildSettings was passed and CourseBuildSettings.validate() is empty.
 const CHECK_INPUT_SETTINGS: StringName = &"input_settings"
-## Check: every gate has kk_index >= 0 and unique, group >= 0, finite width and height > 0, a finite pose with
-## an invertible basis (ADR-0004 section 3; GDD 3.1.1).
+## Check: every gate has kk_index >= 0 and unique, group >= 0, finite width and height > 0, and a finite pose
+## whose basis is invertible, conformal and not mirrored (ADR-0004 section 3; GDD 3.1.1; ADR-0001 section 2).
 const CHECK_GATE_FIELDS: StringName = &"gate_fields"
-## Check: every kk_next names an existing gate, not the gate itself, and not twice (ADR-0004 section 13).
+## Check: every next link, authored or default, names an existing gate, not the gate itself, and not twice
+## (ADR-0004 section 13).
 const CHECK_NEXT_LINKS: StringName = &"next_links"
 ## Check: respawn kk_index values are unique and >= 0, and every kk_respawn names one (ADR-0004 section 14).
 const CHECK_RESPAWN_LINKS: StringName = &"respawn_links"
@@ -52,7 +57,8 @@ const CHECK_ORDER: Array[StringName] = [
 	CHECK_RESPAWN_LINKS, CHECK_GROUP_ORDER, CHECK_KEY_AGREEMENT, CHECK_KEY_COVERAGE, CHECK_GATE_SECTORS,
 	CHECK_RESPAWN_DEFAULT,
 ]
-## How many offenders a message names before "and N more". A report format value, not tuning.
+## How many offenders a message names before "and N more"; the key walk also keeps at most MAX_LISTED + 1
+## distinct key sequences per gate (enough to tell PASS from FAIL). A report format value, not tuning.
 const MAX_LISTED: int = 5
 
 const _PASS: CourseCheckLine.Verdict = CourseCheckLine.Verdict.PASS
@@ -60,8 +66,54 @@ const _NA: CourseCheckLine.Verdict = CourseCheckLine.Verdict.NOT_ASSESSED
 const _FAIL: CourseCheckLine.Verdict = CourseCheckLine.Verdict.FAIL
 
 
-## Walks the gate link graph for CHECK_KEY_COVERAGE: per gate, every distinct sequence of key groups crossed
-## from it to the next group-0 gate, each with one example path. Built per build() call.
+## What one build() call's checks share: the inputs, the sorted gates and respawns, and what each check derives
+## for the later checks and for _assemble(). Made per call; nothing survives it.
+class BuildState extends RefCounted:
+	## The authoring being baked.
+	var authoring: CourseAuthoring = null
+	## The settings passed in (may be null).
+	var settings: CourseBuildSettings = null
+	## settings is non-null and CourseBuildSettings.validate() is empty.
+	var settings_ok: bool = false
+	## The gates sorted by kk_index; equal indices keep their authored order; null entries last.
+	var gates: Array[CourseAuthoring.Gate] = []
+	## Null gate entries seen by gate_fields.
+	var null_gates: int = 0
+	## Every kk_index is >= 0 and unique.
+	var index_ok: bool = false
+	## Every gate pose is finite with an invertible basis (its origin is usable).
+	var poses_ok: bool = false
+	## gate_fields passed.
+	var fields_ok: bool = false
+	## Per gate: next-link gate positions, in authored order (complete only when links_ok).
+	var links: Array[PackedInt32Array] = []
+	## next_links passed.
+	var links_ok: bool = false
+	## The respawns sorted by kk_index; equal indices keep their authored order; null entries last.
+	var respawns: Array[CourseAuthoring.Respawn] = []
+	## No respawn entry is null, every respawn kk_index is >= 0 and unique, every pose is finite.
+	var respawn_map_ok: bool = false
+	## Per gate: respawn position (named or default), -1 while unresolved.
+	var gate_respawn: PackedInt32Array = PackedInt32Array()
+	## Per gate: group id.
+	var group_ids: PackedInt32Array = PackedInt32Array()
+	## Per gate: 1 when a key gate, else 0.
+	var gate_key: PackedInt32Array = PackedInt32Array()
+	## Key group ids (groups other than 0 with a key gate), sorted.
+	var key_groups: PackedInt32Array = PackedInt32Array()
+	## Per gate: the lifted pose.
+	var xform: Array[Transform3D] = []
+	## Per gate: half width and half height (m).
+	var half: PackedVector2Array = PackedVector2Array()
+	## Length (m) of the main polyline.
+	var lap_length: float = 0.0
+	## Per gate: lap-reference distance (m); filled only when respawn_default is assessed.
+	var gate_s: PackedFloat32Array = PackedFloat32Array()
+
+
+## Walks the gate link graph for CHECK_KEY_COVERAGE: per gate, the distinct sequences of key groups crossed from
+## it to the next group-0 gate (at most MAX_LISTED + 1), each with one example path. Iterative (an explicit stack),
+## so no call-depth limit applies. Made per build() call.
 class KeyWalk extends RefCounted:
 	## Per gate: next-link gate positions.
 	var links: Array[PackedInt32Array] = []
@@ -76,33 +128,57 @@ class KeyWalk extends RefCounted:
 	## A gate on a link cycle that never reaches group 0, or -1.
 	var cycle_gate: int = -1
 
-	## Sequences from gate [param g] (inclusive) to the next group-0 gate.
-	func walk(g: int) -> Dictionary:
-		if state[g] == 2:
-			return memo[g]
-		if state[g] == 1:
-			if cycle_gate < 0:
-				cycle_gate = g
-			return {}
-		state[g] = 1
+	## Sequences from gate [param root] (inclusive) to the next group-0 gate. A gate reached again while it is
+	## still on the walk is a cycle: it is recorded in cycle_gate and contributes no sequence.
+	func walk(root: int) -> Dictionary:
+		if state[root] == 2:
+			return memo[root]
+		var stack: PackedInt32Array = PackedInt32Array([root])
+		var next_link: PackedInt32Array = PackedInt32Array([0])
+		state[root] = 1
+		while not stack.is_empty():
+			var top: int = stack.size() - 1
+			var g: int = stack[top]
+			var li: int = next_link[top]
+			if li < links[g].size():
+				next_link[top] = li + 1
+				var nx: int = links[g][li]
+				if group[nx] == CourseData.LAP_GROUP or state[nx] == 2:
+					continue
+				if state[nx] == 1:
+					if cycle_gate < 0:
+						cycle_gate = nx
+					continue
+				state[nx] = 1
+				stack.append(nx)
+				next_link.append(0)
+			else:
+				memo[g] = _combine(g)
+				state[g] = 2
+				stack.resize(top)
+				next_link.resize(top)
+		return memo[root]
+
+	## The sequences of gate [param g] once every next gate is done (or on the walk: a cycle, no sequence).
+	func _combine(g: int) -> Dictionary:
 		var own: String = str(group[g]) if key[g] == 1 and group[g] != CourseData.LAP_GROUP else ""
 		var out: Dictionary = {}
 		for n in links[g]:
 			if group[n] == CourseData.LAP_GROUP:
 				_put(out, own, "", PackedInt32Array([g, n]))
 				continue
-			var sub: Dictionary = walk(n)
+			if state[n] != 2:
+				continue
+			var sub: Dictionary = memo[n]
 			for seq in sub:
 				var path: PackedInt32Array = PackedInt32Array([g])
 				path.append_array(sub[seq])
 				_put(out, own, seq, path)
-		state[g] = 2
-		memo[g] = out
 		return out
 
 	func _put(out: Dictionary, head: String, tail: String, path: PackedInt32Array) -> void:
 		var seq: String = head if tail.is_empty() else (tail if head.is_empty() else head + "," + tail)
-		if not out.has(seq):
+		if not out.has(seq) and out.size() <= CourseBuilder.MAX_LISTED:
 			out[seq] = path
 
 
@@ -112,280 +188,32 @@ class KeyWalk extends RefCounted:
 ## tables, key_groups and respawn_pose).
 func build(authoring: CourseAuthoring, query: CollisionQuery, settings: CourseBuildSettings) -> CourseBuildResult:
 	var result: CourseBuildResult = CourseBuildResult.new()
-	var lines: Array[CourseCheckLine] = result.lines
-
-	# --- inputs ---
-	if authoring == null:
-		_add(lines, CHECK_INPUT_AUTHORING, _NA, "no CourseAuthoring was passed")
-	else:
-		_add(lines, CHECK_INPUT_AUTHORING, _PASS, "%d gate(s), %d route(s), %d respawn(s)"
-				% [authoring.gates.size(), authoring.routes.size(), authoring.respawns.size()])
-	if query == null:
-		_add(lines, CHECK_INPUT_QUERY, _NA, "no CollisionQuery was passed")
-	else:
-		_add(lines, CHECK_INPUT_QUERY, _PASS, "a CollisionQuery was passed")
-	var settings_ok: bool = false
-	if settings == null:
-		_add(lines, CHECK_INPUT_SETTINGS, _NA, "no CourseBuildSettings was passed")
-	else:
-		var problems: PackedStringArray = settings.validate()
-		settings_ok = problems.is_empty()
-		_add(lines, CHECK_INPUT_SETTINGS, _PASS if settings_ok else _FAIL,
-				"valid" if settings_ok else "; ".join(problems))
-
+	var st: BuildState = BuildState.new()
+	st.authoring = authoring
+	st.settings = settings
+	result.lines.append(_check_input_authoring(st))
+	result.lines.append(_check_input_query(query))
+	result.lines.append(_check_input_settings(st))
 	if authoring == null or authoring.gates.is_empty():
-		var why: String = "no CourseAuthoring was passed" if authoring == null else "no gate is authored"
-		for id in CHECK_ORDER.slice(CHECK_ORDER.find(CHECK_GATE_FIELDS)):
-			_add(lines, id, _NA, why)
+		_not_assessed_from(result.lines, CHECK_GATE_FIELDS,
+				"no CourseAuthoring was passed" if authoring == null else "no gate is authored")
 		return result
-
-	# --- gate fields ---
-	var gates: Array[CourseAuthoring.Gate] = _sorted_gates(authoring.gates)
-	var n: int = gates.size()
-	var problems_g: PackedStringArray = PackedStringArray()
-	var null_gates: int = 0
-	var seen: Dictionary = {}
-	var index_ok: bool = true
-	var poses_ok: bool = true
-	for g in gates:
-		if g == null:
-			null_gates += 1
-			continue
-		if g.index < 0 or seen.has(g.index):
-			index_ok = false
-			problems_g.append("gate kk_index %d is negative or not unique" % g.index)
-		seen[g.index] = true
-		if g.group < 0:
-			problems_g.append("gate %d: group %d is negative" % [g.index, g.group])
-		if not (is_finite(g.width) and g.width > 0.0 and is_finite(g.height) and g.height > 0.0):
-			problems_g.append("gate %d: width %s and height %s must be finite and > 0" % [g.index, g.width, g.height])
-		if not (g.pose.is_finite() and not is_zero_approx(g.pose.basis.determinant())):
-			poses_ok = false
-			problems_g.append("gate %d: the pose is not finite or its basis is not invertible" % g.index)
-	if null_gates > 0:
-		var why_null: String = "%d gate entr(ies) are null" % null_gates
-		_add(lines, CHECK_GATE_FIELDS, _FAIL, why_null)
-		for id in CHECK_ORDER.slice(CHECK_ORDER.find(CHECK_NEXT_LINKS)):
-			_add(lines, id, _NA, "gate_fields failed: " + why_null)
+	st.gates = _sorted_gates(authoring.gates)
+	st.respawns = _sorted_respawns(authoring.respawns)
+	var fields: CourseCheckLine = _check_gate_fields(st)
+	result.lines.append(fields)
+	if st.null_gates > 0:
+		_not_assessed_from(result.lines, CHECK_NEXT_LINKS, "gate_fields failed: " + fields.message)
 		return result
-	var fields_ok: bool = problems_g.is_empty()
-	_add(lines, CHECK_GATE_FIELDS, _PASS if fields_ok else _FAIL,
-			"%d gate(s)" % n if fields_ok else _listed(problems_g))
-
-	# --- next links (default: the next position, the last wrapping to the first) ---
-	var links: Array[PackedInt32Array] = []
-	var links_ok: bool = false
-	if not index_ok:
-		_add(lines, CHECK_NEXT_LINKS, _NA, "gate kk_index values are not unique (gate_fields)")
-	else:
-		var pos_of: Dictionary = {}
-		for i in n:
-			pos_of[gates[i].index] = i
-		var problems_n: PackedStringArray = PackedStringArray()
-		for i in n:
-			var out: PackedInt32Array = PackedInt32Array()
-			if gates[i].next.is_empty():
-				out.append((i + 1) % n)
-			for target in gates[i].next:
-				if not pos_of.has(target):
-					problems_n.append("gate %d: next %d is not a gate" % [gates[i].index, target])
-				elif target == gates[i].index:
-					problems_n.append("gate %d: next links to itself" % target)
-				elif out.has(pos_of[target]):
-					problems_n.append("gate %d: next %d is listed twice" % [gates[i].index, target])
-				else:
-					out.append(pos_of[target])
-			links.append(out)
-		links_ok = problems_n.is_empty()
-		_add(lines, CHECK_NEXT_LINKS, _PASS if links_ok else _FAIL,
-				"%d link(s)" % _link_count(links) if links_ok else _listed(problems_n))
-
-	# --- respawn links ---
-	var respawns: Array[CourseAuthoring.Respawn] = _sorted_respawns(authoring.respawns)
-	var gate_respawn: PackedInt32Array = PackedInt32Array()
-	gate_respawn.resize(n)
-	gate_respawn.fill(-1)
-	var respawn_map_ok: bool = true
-	var problems_r: PackedStringArray = PackedStringArray()
-	var rpos_of: Dictionary = {}
-	for k in respawns.size():
-		var r: CourseAuthoring.Respawn = respawns[k]
-		if r == null or r.index < 0 or rpos_of.has(r.index) or not r.pose.is_finite():
-			respawn_map_ok = false
-			problems_r.append("respawn entry %d is null, or its kk_index %d is negative or not unique, or its pose is not finite"
-					% [k, -1 if r == null else r.index])
-			continue
-		rpos_of[r.index] = k
-	var named: int = 0
-	for i in n:
-		if gates[i].respawn == CourseAuthoring.NONE:
-			continue
-		named += 1
-		if rpos_of.has(gates[i].respawn):
-			gate_respawn[i] = rpos_of[gates[i].respawn]
-		else:
-			problems_r.append("gate %d: kk_respawn %d is not a respawn" % [gates[i].index, gates[i].respawn])
-	_add(lines, CHECK_RESPAWN_LINKS, _PASS if problems_r.is_empty() else _FAIL,
-			"%d gate(s) name a respawn, %d respawn(s)" % [named, respawns.size()] if problems_r.is_empty() else _listed(problems_r))
-
-	# --- group order ---
-	if not links_ok:
-		_add(lines, CHECK_GROUP_ORDER, _NA, "the next links are not usable (gate_fields / next_links)")
-	else:
-		var problems_o: PackedStringArray = PackedStringArray()
-		for a in n:
-			for b in links[a]:
-				if gates[b].group != CourseData.LAP_GROUP and gates[b].group < gates[a].group:
-					problems_o.append("link %d > %d goes from group %d down to group %d"
-							% [gates[a].index, gates[b].index, gates[a].group, gates[b].group])
-		_add(lines, CHECK_GROUP_ORDER, _PASS if problems_o.is_empty() else _FAIL,
-				"groups never decrease along a link" if problems_o.is_empty() else _listed(problems_o))
-
-	# --- key agreement ---
-	var first_of_group: Dictionary = {}
-	var problems_k: PackedStringArray = PackedStringArray()
-	for i in n:
-		var grp: int = gates[i].group
-		if not first_of_group.has(grp):
-			first_of_group[grp] = i
-		elif gates[first_of_group[grp]].key != gates[i].key:
-			problems_k.append("group %d: gate %d is key %s, gate %d is key %s" % [grp, gates[first_of_group[grp]].index,
-					gates[first_of_group[grp]].key, gates[i].index, gates[i].key])
-	_add(lines, CHECK_KEY_AGREEMENT, _PASS if problems_k.is_empty() else _FAIL,
-			"%d group(s) agree" % first_of_group.size() if problems_k.is_empty() else _listed(problems_k))
-
-	# --- key groups and coverage ---
-	var gate_key: PackedInt32Array = PackedInt32Array()
-	var group_ids: PackedInt32Array = PackedInt32Array()
-	var key_set: Dictionary = {}
-	for g in gates:
-		gate_key.append(1 if g.key else 0)
-		group_ids.append(g.group)
-		if g.key and g.group != CourseData.LAP_GROUP:
-			key_set[g.group] = true
-	var key_groups: PackedInt32Array = PackedInt32Array(key_set.keys())
-	key_groups.sort()
-	var starts: PackedInt32Array = PackedInt32Array()
-	for i in n:
-		if gates[i].group == CourseData.LAP_GROUP:
-			starts.append(i)
-	if not links_ok:
-		_add(lines, CHECK_KEY_COVERAGE, _NA, "the next links are not usable (gate_fields / next_links)")
-	elif starts.is_empty():
-		_add(lines, CHECK_KEY_COVERAGE, _NA, "no gate is in group 0, so no lap path starts")
-	else:
-		_add_key_coverage(lines, gates, links, group_ids, gate_key, key_groups, starts)
-
-	# --- gate sectors ---
-	var xform: Array[Transform3D] = []
-	var half: PackedVector2Array = PackedVector2Array()
-	for g in gates:
-		xform.append(lifted_pose(g.pose, g.height))
-		half.append(Vector2(g.width / 2.0, g.height / 2.0))
-	if not links_ok or not fields_ok:
-		_add(lines, CHECK_GATE_SECTORS, _NA, "the gates or links are not usable (gate_fields / next_links)")
-	elif not settings_ok:
-		_add(lines, CHECK_GATE_SECTORS, _NA, "no valid CourseBuildSettings (gate_sector_tolerance_m)")
-	else:
-		var tol: float = settings.gate_sector_tolerance_m
-		var problems_s: PackedStringArray = PackedStringArray()
-		for a in n:
-			var fa: Vector3 = -xform[a].basis.z.normalized()
-			for b in links[a]:
-				var fb: Vector3 = -xform[b].basis.z.normalized()
-				var front: float = INF
-				for c in _corners(xform[b], half[b]):
-					front = minf(front, (c - xform[a].origin).dot(fa))
-				var back: float = -INF
-				for c in _corners(xform[a], half[a]):
-					back = maxf(back, (c - xform[b].origin).dot(fb))
-				if front < -tol:
-					problems_s.append("sector %d > %d: a corner of gate %d lies %.3f m behind gate %d's plane"
-							% [gates[a].index, gates[b].index, gates[b].index, -front, gates[a].index])
-				if back > tol:
-					problems_s.append("sector %d > %d: a corner of gate %d lies %.3f m in front of gate %d's plane"
-							% [gates[a].index, gates[b].index, gates[a].index, back, gates[b].index])
-		_add(lines, CHECK_GATE_SECTORS, _PASS if problems_s.is_empty() else _FAIL,
-				"%d sector(s) within %.3f m" % [_link_count(links), tol] if problems_s.is_empty() else _listed(problems_s))
-
-	# --- gate_s, lap_length and the default respawn ---
-	var main_points: PackedVector3Array = PackedVector3Array()
-	for r in authoring.routes:
-		if r != null and r.kind == CourseRoute.KIND_MAIN:
-			main_points = r.points
-			break
-	var lap_length: float = _closed_length(main_points)
-	var gate_s: PackedFloat32Array = PackedFloat32Array()
-	var respawn_s: PackedFloat64Array = PackedFloat64Array()
-	var main_ok: bool = main_points.size() >= 2 and is_finite(lap_length) and lap_length > 0.0
-	if not main_ok:
-		_add(lines, CHECK_RESPAWN_DEFAULT, _NA, "no main route with a finite length > 0, so gate_s is unknown")
-	elif not poses_ok:
-		_add(lines, CHECK_RESPAWN_DEFAULT, _NA, "a gate pose is not usable (gate_fields)")
-	elif respawns.is_empty():
-		_add(lines, CHECK_RESPAWN_DEFAULT, _NA, "no respawn is authored")
-	elif not respawn_map_ok:
-		_add(lines, CHECK_RESPAWN_DEFAULT, _NA, "the respawns are not usable (respawn_links)")
-	else:
-		var origin_along: float = _closed_along(main_points, gates[0].pose.origin)
-		var gate_s64: PackedFloat64Array = PackedFloat64Array()
-		for g in gates:
-			gate_s64.append(fposmod(_closed_along(main_points, g.pose.origin) - origin_along, lap_length))
-		for v in gate_s64:
-			gate_s.append(v)
-		for r in respawns:
-			respawn_s.append(fposmod(_closed_along(main_points, r.pose.origin) - origin_along, lap_length))
-		var problems_d: PackedStringArray = PackedStringArray()
-		var defaulted: int = 0
-		for i in n:
-			if gates[i].respawn != CourseAuthoring.NONE:
-				continue
-			defaulted += 1
-			var best: int = -1
-			for k in respawn_s.size():
-				if respawn_s[k] <= gate_s64[i] and (best < 0 or respawn_s[k] > respawn_s[best]):
-					best = k
-			gate_respawn[i] = best
-			if best < 0:
-				problems_d.append("gate %d (s %.3f m): no respawn has s <= the gate's s; author kk_respawn"
-						% [gates[i].index, gate_s64[i]])
-		_add(lines, CHECK_RESPAWN_DEFAULT, _PASS if problems_d.is_empty() else _FAIL,
-				"%d gate(s) take the nearest respawn behind them" % defaulted if problems_d.is_empty() else _listed(problems_d))
-
-	if not result.ok():
-		return result
-	var course: CourseData = CourseData.new()
-	course.lap_length = lap_length
-	course.gate_xform = xform
-	course.gate_half = half
-	course.gate_group = group_ids
-	course.gate_s = gate_s
-	course.gate_respawn = gate_respawn
-	course.gate_key = gate_key
-	course.key_groups = key_groups
-	var next_start: PackedInt32Array = PackedInt32Array([0])
-	var next_flat: PackedInt32Array = PackedInt32Array()
-	var prevs: Array[PackedInt32Array] = []
-	prevs.resize(n)
-	for a in n:
-		next_flat.append_array(links[a])
-		next_start.append(next_flat.size())
-		for b in links[a]:
-			prevs[b].append(a)
-	var prev_start: PackedInt32Array = PackedInt32Array([0])
-	var prev_flat: PackedInt32Array = PackedInt32Array()
-	for b in n:
-		prev_flat.append_array(prevs[b])
-		prev_start.append(prev_flat.size())
-	course.gate_next_start = next_start
-	course.gate_next = next_flat
-	course.gate_prev_start = prev_start
-	course.gate_prev = prev_flat
-	var respawn_pose: Array[Transform3D] = []
-	for r in respawns:
-		respawn_pose.append(r.pose)
-	course.respawn_pose = respawn_pose
-	result.course = course
+	result.lines.append(_check_next_links(st))
+	result.lines.append(_check_respawn_links(st))
+	result.lines.append(_check_group_order(st))
+	result.lines.append(_check_key_agreement(st))
+	result.lines.append(_check_key_coverage(st))
+	result.lines.append(_check_gate_sectors(st))
+	result.lines.append(_check_respawn_default(st))
+	if result.ok():
+		result.course = _assemble(st)
 	return result
 
 
@@ -397,6 +225,345 @@ func build(authoring: CourseAuthoring, query: CollisionQuery, settings: CourseBu
 ## [/codeblock]
 static func lifted_pose(pose: Transform3D, height: float) -> Transform3D:
 	return Transform3D(pose.basis, pose.origin + pose.basis.y.normalized() * (height / 2.0))
+
+
+## The lap-reference distance of [param along] on a closed main polyline of [param lap_length] whose line lies at
+## [param origin_along]: fposmod of the difference, in [0, lap_length). An fposmod result that rounds up to
+## lap_length itself (a difference just below 0) is the line, 0.0.
+## [codeblock]
+## CourseBuilder.wrap_s(10.0, 30.0, 100.0)  # 80.0
+## [/codeblock]
+static func wrap_s(along: float, origin_along: float, lap_length: float) -> float:
+	var s: float = fposmod(along - origin_along, lap_length)
+	if s >= lap_length:
+		s = 0.0
+	return s
+
+
+# --- checks: each returns its line and writes what it derives into st ---------------------------------------
+
+func _check_input_authoring(st: BuildState) -> CourseCheckLine:
+	if st.authoring == null:
+		return CourseCheckLine.make(CHECK_INPUT_AUTHORING, _NA, "no CourseAuthoring was passed")
+	return CourseCheckLine.make(CHECK_INPUT_AUTHORING, _PASS, "%d gate(s), %d route(s), %d respawn(s)"
+			% [st.authoring.gates.size(), st.authoring.routes.size(), st.authoring.respawns.size()])
+
+
+func _check_input_query(query: CollisionQuery) -> CourseCheckLine:
+	if query == null:
+		return CourseCheckLine.make(CHECK_INPUT_QUERY, _NA, "no CollisionQuery was passed")
+	return CourseCheckLine.make(CHECK_INPUT_QUERY, _PASS, "a CollisionQuery was passed")
+
+
+func _check_input_settings(st: BuildState) -> CourseCheckLine:
+	if st.settings == null:
+		return CourseCheckLine.make(CHECK_INPUT_SETTINGS, _NA, "no CourseBuildSettings was passed")
+	var problems: PackedStringArray = st.settings.validate()
+	st.settings_ok = problems.is_empty()
+	return CourseCheckLine.make(CHECK_INPUT_SETTINGS, _PASS if st.settings_ok else _FAIL,
+			"valid" if st.settings_ok else "; ".join(problems))
+
+
+func _check_gate_fields(st: BuildState) -> CourseCheckLine:
+	var problems: PackedStringArray = PackedStringArray()
+	var seen: Dictionary = {}
+	st.index_ok = true
+	st.poses_ok = true
+	for g in st.gates:
+		if g == null:
+			st.null_gates += 1
+			continue
+		if g.index < 0 or seen.has(g.index):
+			st.index_ok = false
+			problems.append("gate kk_index %d is negative or not unique" % g.index)
+		seen[g.index] = true
+		if g.group < 0:
+			problems.append("gate %d: group %d is negative" % [g.index, g.group])
+		if not (is_finite(g.width) and g.width > 0.0 and is_finite(g.height) and g.height > 0.0):
+			problems.append("gate %d: width %s and height %s must be finite and > 0" % [g.index, g.width, g.height])
+		if not (g.pose.is_finite() and not is_zero_approx(g.pose.basis.determinant())):
+			st.poses_ok = false
+			problems.append("gate %d: the pose is not finite or its basis is not invertible" % g.index)
+		elif not g.pose.basis.is_conformal():
+			problems.append("gate %d: the basis is not conformal (its axes are not orthogonal or not of equal length)"
+					% g.index)
+		elif g.pose.basis.determinant() <= 0.0:
+			problems.append("gate %d: the basis is mirrored (determinant <= 0)" % g.index)
+	if st.null_gates > 0:
+		return CourseCheckLine.make(CHECK_GATE_FIELDS, _FAIL, "%d gate entr(ies) are null" % st.null_gates)
+	st.fields_ok = problems.is_empty()
+	return CourseCheckLine.make(CHECK_GATE_FIELDS, _PASS if st.fields_ok else _FAIL,
+			"%d gate(s)" % st.gates.size() if st.fields_ok else _listed(problems))
+
+
+## Next links by position; an empty kk_next is the default, the next position, the last wrapping to the first.
+func _check_next_links(st: BuildState) -> CourseCheckLine:
+	if not st.index_ok:
+		return CourseCheckLine.make(CHECK_NEXT_LINKS, _NA, "gate kk_index values are not unique (gate_fields)")
+	var gates: Array[CourseAuthoring.Gate] = st.gates
+	var n: int = gates.size()
+	var pos_of: Dictionary = {}
+	for i in n:
+		pos_of[gates[i].index] = i
+	var problems: PackedStringArray = PackedStringArray()
+	for i in n:
+		var out: PackedInt32Array = PackedInt32Array()
+		if gates[i].next.is_empty():
+			var d: int = (i + 1) % n
+			if d == i:
+				problems.append("gate %d: next links to itself" % gates[i].index)
+			else:
+				out.append(d)
+		for target in gates[i].next:
+			if not pos_of.has(target):
+				problems.append("gate %d: next %d is not a gate" % [gates[i].index, target])
+			elif target == gates[i].index:
+				problems.append("gate %d: next links to itself" % target)
+			else:
+				var p: int = pos_of[target]
+				if out.has(p):
+					problems.append("gate %d: next %d is listed twice" % [gates[i].index, target])
+				else:
+					out.append(p)
+		st.links.append(out)
+	st.links_ok = problems.is_empty()
+	return CourseCheckLine.make(CHECK_NEXT_LINKS, _PASS if st.links_ok else _FAIL,
+			"%d link(s)" % _link_count(st.links) if st.links_ok else _listed(problems))
+
+
+func _check_respawn_links(st: BuildState) -> CourseCheckLine:
+	var gates: Array[CourseAuthoring.Gate] = st.gates
+	st.gate_respawn.resize(gates.size())
+	st.gate_respawn.fill(-1)
+	st.respawn_map_ok = true
+	var problems: PackedStringArray = PackedStringArray()
+	var rpos_of: Dictionary = {}
+	for k in st.respawns.size():
+		var r: CourseAuthoring.Respawn = st.respawns[k]
+		if r == null or r.index < 0 or rpos_of.has(r.index) or not r.pose.is_finite():
+			st.respawn_map_ok = false
+			problems.append("respawn entry %d is null, or its kk_index %d is negative or not unique, or its pose is not finite"
+					% [k, -1 if r == null else r.index])
+			continue
+		rpos_of[r.index] = k
+	var named: int = 0
+	for i in gates.size():
+		if gates[i].respawn == CourseAuthoring.NONE:
+			continue
+		named += 1
+		if rpos_of.has(gates[i].respawn):
+			var p: int = rpos_of[gates[i].respawn]
+			st.gate_respawn[i] = p
+		else:
+			problems.append("gate %d: kk_respawn %d is not a respawn" % [gates[i].index, gates[i].respawn])
+	return CourseCheckLine.make(CHECK_RESPAWN_LINKS, _PASS if problems.is_empty() else _FAIL,
+			"%d gate(s) name a respawn, %d respawn(s)" % [named, st.respawns.size()] if problems.is_empty() else _listed(problems))
+
+
+func _check_group_order(st: BuildState) -> CourseCheckLine:
+	if not st.links_ok:
+		return CourseCheckLine.make(CHECK_GROUP_ORDER, _NA, "the next links are not usable (gate_fields / next_links)")
+	var gates: Array[CourseAuthoring.Gate] = st.gates
+	var problems: PackedStringArray = PackedStringArray()
+	for a in gates.size():
+		for b in st.links[a]:
+			if gates[b].group != CourseData.LAP_GROUP and gates[b].group < gates[a].group:
+				problems.append("link %d > %d goes from group %d down to group %d"
+						% [gates[a].index, gates[b].index, gates[a].group, gates[b].group])
+	return CourseCheckLine.make(CHECK_GROUP_ORDER, _PASS if problems.is_empty() else _FAIL,
+			"groups never decrease along a link" if problems.is_empty() else _listed(problems))
+
+
+func _check_key_agreement(st: BuildState) -> CourseCheckLine:
+	var gates: Array[CourseAuthoring.Gate] = st.gates
+	var first_of_group: Dictionary = {}
+	var problems: PackedStringArray = PackedStringArray()
+	for i in gates.size():
+		var grp: int = gates[i].group
+		if not first_of_group.has(grp):
+			first_of_group[grp] = i
+			continue
+		var first: int = first_of_group[grp]
+		if gates[first].key != gates[i].key:
+			problems.append("group %d: gate %d is key %s, gate %d is key %s"
+					% [grp, gates[first].index, gates[first].key, gates[i].index, gates[i].key])
+	return CourseCheckLine.make(CHECK_KEY_AGREEMENT, _PASS if problems.is_empty() else _FAIL,
+			"%d group(s) agree" % first_of_group.size() if problems.is_empty() else _listed(problems))
+
+
+## Derives gate_key, group_ids and key_groups, then walks every lap path from each group-0 gate and compares the
+## key groups it crosses (per gate key flag, in path order) with key_groups.
+func _check_key_coverage(st: BuildState) -> CourseCheckLine:
+	var gates: Array[CourseAuthoring.Gate] = st.gates
+	var key_set: Dictionary = {}
+	var starts: PackedInt32Array = PackedInt32Array()
+	for i in gates.size():
+		st.gate_key.append(1 if gates[i].key else 0)
+		st.group_ids.append(gates[i].group)
+		if gates[i].key and gates[i].group != CourseData.LAP_GROUP:
+			key_set[gates[i].group] = true
+		if gates[i].group == CourseData.LAP_GROUP:
+			starts.append(i)
+	st.key_groups = PackedInt32Array(key_set.keys())
+	st.key_groups.sort()
+	if not st.links_ok:
+		return CourseCheckLine.make(CHECK_KEY_COVERAGE, _NA, "the next links are not usable (gate_fields / next_links)")
+	if starts.is_empty():
+		return CourseCheckLine.make(CHECK_KEY_COVERAGE, _NA, "no gate is in group 0, so no lap path starts")
+	var walk: KeyWalk = KeyWalk.new()
+	walk.links = st.links
+	walk.group = st.group_ids
+	walk.key = st.gate_key
+	walk.state.resize(gates.size())
+	walk.memo.resize(gates.size())
+	var expected_parts: PackedStringArray = PackedStringArray()
+	for k in st.key_groups:
+		expected_parts.append(str(k))
+	var expected: String = ",".join(expected_parts)
+	var problems: PackedStringArray = PackedStringArray()
+	var distinct_sequences: int = 0
+	for z in starts:
+		for nx in st.links[z]:
+			var found: Dictionary = {}
+			if st.group_ids[nx] == CourseData.LAP_GROUP:
+				found[""] = PackedInt32Array([nx])
+			else:
+				found = walk.walk(nx)
+			for seq in found:
+				distinct_sequences += 1
+				if seq != expected:
+					var names: PackedStringArray = PackedStringArray([str(gates[z].index)])
+					for p in found[seq]:
+						names.append(str(gates[p].index))
+					problems.append("path %s crosses key groups [%s], expected [%s]"
+							% [" > ".join(names), seq.replace(",", ", "), expected.replace(",", ", ")])
+	if walk.cycle_gate >= 0:
+		problems.append("link cycle through gate %d not passing through group 0" % gates[walk.cycle_gate].index)
+	return CourseCheckLine.make(CHECK_KEY_COVERAGE, _PASS if problems.is_empty() else _FAIL,
+			"every lap path (%d distinct key sequence(s)) crosses key groups [%s] once each"
+			% [distinct_sequences, expected.replace(",", ", ")] if problems.is_empty() else _listed(problems))
+
+
+## Lifts every gate (ADR-0004 section 3), then checks the sector rule on every link.
+func _check_gate_sectors(st: BuildState) -> CourseCheckLine:
+	var gates: Array[CourseAuthoring.Gate] = st.gates
+	for g in gates:
+		st.xform.append(lifted_pose(g.pose, g.height))
+		st.half.append(Vector2(g.width / 2.0, g.height / 2.0))
+	if not st.links_ok or not st.fields_ok:
+		return CourseCheckLine.make(CHECK_GATE_SECTORS, _NA, "the gates or links are not usable (gate_fields / next_links)")
+	if not st.settings_ok:
+		return CourseCheckLine.make(CHECK_GATE_SECTORS, _NA, "no valid CourseBuildSettings (gate_sector_tolerance_m)")
+	var tol: float = st.settings.gate_sector_tolerance_m
+	var problems: PackedStringArray = PackedStringArray()
+	for a in gates.size():
+		var fa: Vector3 = -st.xform[a].basis.z.normalized()
+		for b in st.links[a]:
+			var fb: Vector3 = -st.xform[b].basis.z.normalized()
+			var front: float = INF
+			for c in _corners(st.xform[b], st.half[b]):
+				front = minf(front, (c - st.xform[a].origin).dot(fa))
+			var back: float = -INF
+			for c in _corners(st.xform[a], st.half[a]):
+				back = maxf(back, (c - st.xform[b].origin).dot(fb))
+			if front < -tol:
+				problems.append("sector %d > %d: a corner of gate %d lies %.3f m behind gate %d's plane"
+						% [gates[a].index, gates[b].index, gates[b].index, -front, gates[a].index])
+			if back > tol:
+				problems.append("sector %d > %d: a corner of gate %d lies %.3f m in front of gate %d's plane"
+						% [gates[a].index, gates[b].index, gates[a].index, back, gates[b].index])
+	return CourseCheckLine.make(CHECK_GATE_SECTORS, _PASS if problems.is_empty() else _FAIL,
+			"%d sector(s) within %.3f m" % [_link_count(st.links), tol] if problems.is_empty() else _listed(problems))
+
+
+## Measures lap_length and gate_s on the main polyline (the first route of kind main), then gives every gate
+## without kk_respawn the respawn with the largest s <= its gate_s (ties: the lowest respawn position).
+func _check_respawn_default(st: BuildState) -> CourseCheckLine:
+	var gates: Array[CourseAuthoring.Gate] = st.gates
+	var main_points: PackedVector3Array = PackedVector3Array()
+	for r in st.authoring.routes:
+		if r != null and r.kind == CourseRoute.KIND_MAIN:
+			main_points = r.points
+			break
+	st.lap_length = _closed_length(main_points)
+	if not (main_points.size() >= 2 and is_finite(st.lap_length) and st.lap_length > 0.0):
+		return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _NA, "no main route with a finite length > 0, so gate_s is unknown")
+	if not st.poses_ok:
+		return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _NA, "a gate pose is not usable (gate_fields)")
+	if st.respawns.is_empty():
+		return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _NA, "no respawn is authored")
+	if not st.respawn_map_ok:
+		return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _NA, "the respawns are not usable (respawn_links)")
+	var origin_along: float = _closed_along(main_points, gates[0].pose.origin)
+	var gate_s64: PackedFloat64Array = PackedFloat64Array()
+	for g in gates:
+		gate_s64.append(wrap_s(_closed_along(main_points, g.pose.origin), origin_along, st.lap_length))
+	for v in gate_s64:
+		st.gate_s.append(v)
+	var respawn_s: PackedFloat64Array = PackedFloat64Array()
+	for r in st.respawns:
+		respawn_s.append(wrap_s(_closed_along(main_points, r.pose.origin), origin_along, st.lap_length))
+	var problems: PackedStringArray = PackedStringArray()
+	var defaulted: int = 0
+	for i in gates.size():
+		if gates[i].respawn != CourseAuthoring.NONE:
+			continue
+		defaulted += 1
+		var best: int = -1
+		for k in respawn_s.size():
+			if respawn_s[k] <= gate_s64[i] and (best < 0 or respawn_s[k] > respawn_s[best]):
+				best = k
+		st.gate_respawn[i] = best
+		if best < 0:
+			problems.append("gate %d (s %.3f m): no respawn has s <= the gate's s; author kk_respawn"
+					% [gates[i].index, gate_s64[i]])
+	return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _PASS if problems.is_empty() else _FAIL,
+			"%d gate(s) take the nearest respawn behind them" % defaulted if problems.is_empty() else _listed(problems))
+
+
+# --- assembly and helpers ------------------------------------------------------------------------------------
+
+## The CourseData of a build whose every line passed: the gate tables in CSR form, key groups and respawn poses.
+func _assemble(st: BuildState) -> CourseData:
+	var n: int = st.gates.size()
+	var course: CourseData = CourseData.new()
+	course.lap_length = st.lap_length
+	course.gate_xform = st.xform
+	course.gate_half = st.half
+	course.gate_group = st.group_ids
+	course.gate_s = st.gate_s
+	course.gate_respawn = st.gate_respawn
+	course.gate_key = st.gate_key
+	course.key_groups = st.key_groups
+	var next_start: PackedInt32Array = PackedInt32Array([0])
+	var next_flat: PackedInt32Array = PackedInt32Array()
+	var prevs: Array[PackedInt32Array] = []
+	prevs.resize(n)
+	for a in n:
+		next_flat.append_array(st.links[a])
+		next_start.append(next_flat.size())
+		for b in st.links[a]:
+			prevs[b].append(a)
+	var prev_start: PackedInt32Array = PackedInt32Array([0])
+	var prev_flat: PackedInt32Array = PackedInt32Array()
+	for b in n:
+		prev_flat.append_array(prevs[b])
+		prev_start.append(prev_flat.size())
+	course.gate_next_start = next_start
+	course.gate_next = next_flat
+	course.gate_prev_start = prev_start
+	course.gate_prev = prev_flat
+	var respawn_pose: Array[Transform3D] = []
+	for r in st.respawns:
+		respawn_pose.append(r.pose)
+	course.respawn_pose = respawn_pose
+	return course
+
+
+## Appends a NOT_ASSESSED line with [param why] for every id of CHECK_ORDER from [param first] on.
+static func _not_assessed_from(lines: Array[CourseCheckLine], first: StringName, why: String) -> void:
+	for id in CHECK_ORDER.slice(CHECK_ORDER.find(first)):
+		lines.append(CourseCheckLine.make(id, _NA, why))
 
 
 ## Along (m) of the point of the closed polyline [param points] nearest to [param p] by 3D distance, measured from
@@ -436,48 +603,6 @@ static func _corners(xf: Transform3D, h: Vector2) -> PackedVector3Array:
 	var u: Vector3 = xf.basis.y.normalized() * h.y
 	var o: Vector3 = xf.origin
 	return PackedVector3Array([o - r - u, o + r - u, o + r + u, o - r + u])
-
-
-## Emits CHECK_KEY_COVERAGE: walks every lap path from each group-0 gate in [param starts] and compares the key
-## groups it crosses (per gate key flag, in path order) with [param key_groups].
-func _add_key_coverage(lines: Array[CourseCheckLine], gates: Array[CourseAuthoring.Gate], links: Array[PackedInt32Array],
-		group_ids: PackedInt32Array, gate_key: PackedInt32Array, key_groups: PackedInt32Array, starts: PackedInt32Array) -> void:
-	var walk: KeyWalk = KeyWalk.new()
-	walk.links = links
-	walk.group = group_ids
-	walk.key = gate_key
-	walk.state.resize(gates.size())
-	walk.memo.resize(gates.size())
-	var expected_parts: PackedStringArray = PackedStringArray()
-	for k in key_groups:
-		expected_parts.append(str(k))
-	var expected: String = ",".join(expected_parts)
-	var problems: PackedStringArray = PackedStringArray()
-	var paths: int = 0
-	for z in starts:
-		for nx in links[z]:
-			var found: Dictionary = {}
-			if group_ids[nx] == CourseData.LAP_GROUP:
-				found[""] = PackedInt32Array([nx])
-			else:
-				found = walk.walk(nx)
-			for seq in found:
-				paths += 1
-				if seq != expected:
-					var names: PackedStringArray = PackedStringArray([str(gates[z].index)])
-					for p in found[seq]:
-						names.append(str(gates[p].index))
-					problems.append("path %s crosses key groups [%s], expected [%s]"
-							% [" > ".join(names), seq.replace(",", ", "), expected.replace(",", ", ")])
-	if walk.cycle_gate >= 0:
-		problems.append("a link cycle through gate %d never reaches group 0" % gates[walk.cycle_gate].index)
-	_add(lines, CHECK_KEY_COVERAGE, _PASS if problems.is_empty() else _FAIL,
-			"every lap path (%d distinct key sequence(s)) crosses key groups [%s] once each" % [paths, expected.replace(",", ", ")]
-			if problems.is_empty() else _listed(problems))
-
-
-static func _add(lines: Array[CourseCheckLine], id: StringName, v: CourseCheckLine.Verdict, msg: String) -> void:
-	lines.append(CourseCheckLine.make(id, v, msg))
 
 
 ## The first MAX_LISTED of [param items] joined by "; ", then "and N more".
