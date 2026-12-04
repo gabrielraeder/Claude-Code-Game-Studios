@@ -34,7 +34,9 @@ constexpr int INTENT_ROW_STRIDE = 6;
 /// Drive event bits (`DriveState.get_drive_events()`), the native form of the frozen `drift_started` / `drift_ended`
 /// signals (GDD 3.1.5). Local to DriveState: not the KartSnapshot event bits of ADR-0003 section 8, and never on the wire.
 /// Each `drive()` step clears them first, so they hold the events of the last step only. A `hit()` that ends a drift sets
-/// DRIVE_EV_DRIFT_ENDED (tier 0) at once, outside a step; the next `drive()` clears it like any other bit (story 018).
+/// DRIVE_EV_DRIFT_ENDED (tier 0, 0.0 s) at once, outside a step, and also holds it as pending: the next `drive()` clears the
+/// bits, then ORs the pending bits back in and clears them, so that step still reports the hit's end; the step after does
+/// not (story 018 review LP1). A reset clears the pending bits.
 /// A drift started this step. Payload: `get_drift_started_dir()` (+1 left, -1 right).
 constexpr int64_t DRIVE_EV_DRIFT_STARTED = 1 << 0;
 /// A drift ended this step. Payload: `get_drift_ended_tier()` (0 to 3) and `get_drift_ended_boost()` (seconds paid, 0 at tier 0).
@@ -102,7 +104,8 @@ public:
 	bool hit();
 	/// GDScript: `apply_hit_slowdown(index: int) -> void`. Starts hit slowdown profile `index` (0 light, 1 medium, 2 heavy;
 	/// GDD 3.1.8, 4.10): for its duration, grounded speed above min_speed_frac x max_speed falls at decel_frac x max_speed
-	/// m/s^2, never below that floor. A new profile replaces a running one. An index outside the profiles is ignored (E-25).
+	/// m/s^2, never below that floor. A new profile replaces a running one; a profile whose duration is 0 stops a running one
+	/// and leaves none (profile reads -1). An index outside the profiles is ignored (E-25).
 	void apply_hit_slowdown(int64_t p_index);
 	/// GDScript: `apply_start(level: int, stalled: bool) -> void`. The race start result decided at GO (GDD 3.1.9; frozen
 	/// `apply_start`): a level 1 to 3 merges start_boost_times[level] into boost_time by max; level 0 grants nothing; a level
@@ -264,6 +267,8 @@ private:
 	int64_t drift_tier = 0;
 	/// Hit and start state (GDD 3.2, story 018): spin, stall, slowdown and hit immunity seconds left, the running slowdown
 	/// profile index (-1 when none) and the recorded start level.
+	/// DRIVE_EV_* bits raised outside a step (a hit's drift end), published by the next drive() step (story 018 review LP1).
+	int64_t pending_events = 0;
 	double spin_time = 0.0;
 	double stall_time = 0.0;
 	double slow_time = 0.0;

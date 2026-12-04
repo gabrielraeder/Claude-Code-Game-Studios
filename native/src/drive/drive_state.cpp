@@ -74,7 +74,9 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 	// control lost), all before the speed law, so a boost an end pays this step already sets this step's cap. The surface
 	// end runs on every step, grounded or not: in the air the body keeps the last ground surface (GDD 3.1.7), so a drift
 	// held into a jump ends on the first grounded step on mud (E-10). The hit end runs in hit() itself (story 018).
-	drive_events = 0;
+	// Clear the last step's events, then publish the ones a hit() raised since (story 018 review LP1).
+	drive_events = pending_events;
+	pending_events = 0;
 	if (drifting && !surface.drift_allowed) {
 		surface_drift_ends++;
 		end_drift(false);
@@ -117,7 +119,11 @@ void DriveState::end_drift_if_released_or_slow(bool p_button) {
 	// GDD 3.1.5 end 2 and 4.6: the end speed test is strict and reads the snapshot speed (before the speed law, as the
 	// frozen tick does), grounded or not. Dropping below the end speed pays the tier (E-6). Control lost pays too (frozen
 	// tick); hit() ends the drift without pay before any step sees the spin, so that branch does not fire today.
-	if (drifting && (!p_button || snapshot.speed < vehicle.drift_min_speed * vehicle.drift_end_speed_frac || !in_control())) {
+	if (!drifting) {
+		return;
+	}
+	const bool slow = snapshot.speed < vehicle.drift_min_speed * vehicle.drift_end_speed_frac;
+	if (!p_button || slow || !in_control()) {
 		end_drift(true);
 	}
 }
@@ -149,18 +155,23 @@ bool DriveState::hit_native() {
 	spin_time = vehicle.spin_time;
 	if (drifting) {
 		end_drift(false);
+		// Story 018 review (LP1): the end happens outside a step, so it is also held as pending and published by the next
+		// drive() step, whose event clear would otherwise drop it. The payload (tier 0, 0.0 s) is set by end_drift.
+		pending_events |= dd::DRIVE_EV_DRIFT_ENDED;
 	}
 	boost_time = 0.0;
 	return true;
 }
 
 void DriveState::apply_hit_slowdown_native(int64_t p_index) {
-	// GDD 3.1.8, E-25: an index outside the profiles is ignored; a new profile replaces a running one (frozen).
+	// GDD 3.1.8, E-25: an index outside the profiles is ignored; a new profile replaces a running one (frozen). A profile
+	// with no duration replaces it too (frozen: the timer is set to 0) but leaves no running profile (story 018 review LP2).
 	if (!built || p_index < 0 || (size_t)p_index >= vehicle.hit_slowdown_profiles.size()) {
 		return;
 	}
-	slow_profile = p_index;
-	slow_time = vehicle.hit_slowdown_profiles[(size_t)p_index].duration;
+	const double duration = vehicle.hit_slowdown_profiles[(size_t)p_index].duration;
+	slow_time = duration > 0.0 ? duration : 0.0;
+	slow_profile = duration > 0.0 ? p_index : -1;
 }
 
 void DriveState::apply_start_native(int64_t p_level, bool p_stalled) {
@@ -234,7 +245,8 @@ void DriveState::try_start_drift(double p_steer, bool p_button, const dd::Surfac
 	// drift_min_speed (both strict, E-2), and a surface that allows drifting. The start reads the snapshot speed (before the
 	// speed law), so a reversing kart never starts one (E-27). The steer test is made at float32 precision: the steer
 	// arrives as a float32 row value, and a float32 0.3 is a hair above the double 0.3, so a double compare would start a
-	// drift at steer 0.30. No drift starts without control (GDD 3.1.1; frozen `control and ...`).
+	// drift at steer 0.30. No drift starts without control (GDD 3.1.1; frozen `control and ...`). The control test is
+	// defensive: without control the steer reads 0, which already fails the steer test (story 018 review LP4).
 	if (drifting || !in_control() || !snapshot.grounded || !p_button || !p_surface.drift_allowed) {
 		return;
 	}
@@ -458,6 +470,7 @@ void DriveState::clear_air() {
 }
 
 void DriveState::clear_hits() {
+	pending_events = 0;
 	spin_time = 0.0;
 	stall_time = 0.0;
 	slow_time = 0.0;
