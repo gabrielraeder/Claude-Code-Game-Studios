@@ -1,12 +1,12 @@
 # Story 022: Kart contact solver: local pairs and broadphase
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-04
 
 ## Context
 
@@ -28,10 +28,10 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Head-on.** Two local Carts head-on at 20 m/s each: knock magnitude 16.0 each (capped), speed × 0.90 (Kart Physics AC-18).
-- [ ] **Mixed pair.** Cart vs Bike side contact closing at 8 m/s, both local: Cart speed × 0.92, Bike × 0.68; Cart takes 0.318 and Bike 0.682 of the separation in `pending_push`; no `position` write during contact; the pair is resolved once, each kart's knock uses its own `bump_restitution`, the vertical gate uses the smaller `bump_max_height_diff` (Kart Physics AC-19; ADR-0003).
-- [ ] **Weights and vertical gate.** Human Cart vs bot Cart: the human takes 0.259 of the separation (`bot_push_mult`); bot vs bot 0.5; karts 1.19 m apart along up touch, 1.21 m apart never touch (Kart Physics AC-20, AC-21).
-- [ ] **Broadphase.** The window is 4.7 m with a Cart in the race, and it finds the same pairs as brute force over a 12-kart race (zero misses) (Kart Physics AC-25).
+- [x] **Head-on.** Two local Carts head-on at 20 m/s each: knock magnitude 16.0 each (capped), speed × 0.90 (Kart Physics AC-18).
+- [x] **Mixed pair.** Cart vs Bike side contact closing at 8 m/s, both local: Cart speed × 0.92, Bike × 0.68; Cart takes 0.318 and Bike 0.682 of the separation in `pending_push`; no `position` write during contact; the pair is resolved once, each kart's knock uses its own `bump_restitution`, the vertical gate uses the smaller `bump_max_height_diff` (Kart Physics AC-19; ADR-0003).
+- [x] **Weights and vertical gate.** Human Cart vs bot Cart: the human takes 0.259 of the separation (`bot_push_mult`); bot vs bot 0.5; karts 1.19 m apart along up touch, 1.21 m apart never touch (Kart Physics AC-20, AC-21).
+- [x] **Broadphase.** The window is 4.7 m with a Cart in the race, and it finds the same pairs as brute force over a 12-kart race (zero misses) (Kart Physics AC-25).
 
 ---
 
@@ -56,12 +56,17 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Changed by `/dev-story` (core-rebuild story 022). The planned `src/core/kart/kart_contact_solver.gd` became native per ADR-0007 (stage 6, `RaceSim::step_contact`).*
 
-- `src/core/kart/kart_contact_solver.gd` (new)
-- `tests/unit/kart/kart_contact_local_test.gd` (new)
-
----
+- `native/src/kart/kart_contact_solver.h` (new)
+- `native/src/kart/kart_contact_solver.cpp` (new)
+- `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (pending_push, take_bump, bump cooldown, contact reads, world-frame wall response while carried, knock into wall removed, |knock| in the row)
+- `native/src/race/race_sim.h`, `native/src/race/race_sim.cpp` (contact stage, SNAP_KNOCK, SNAP_FLAG_BUMPED, debug contact seams, unbound contact_knock/contact_speed)
+- `native/src/race/race_layout.h` (snapshot slot comments)
+- `native/src/kart/vehicle_params.cpp` (bump value ranges refused at load)
+- `tests/unit/kart/kart_contact_local_test.gd` (new, 40 tests)
+- `tests/unit/race/race_sim_factory_test.gd` (unbuilt refusal cases for the new seams)
+- `production/qa/evidence/core-rebuild-story-022/` (gates, mutation pass)
 
 ## QA Test Cases
 
@@ -73,7 +78,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/kart/kart_contact_local_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (2026-12-04)
 
 ---
 
@@ -81,3 +86,27 @@
 
 - Depends on: `production/epics/core-rebuild/story-014-kart-wall-response.md`
 - Unlocks: `production/epics/core-rebuild/story-023-kart-contact-remote-and-events.md`
+
+## Completion Notes
+**Completed**: 2026-12-04
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: Advisory (owner decisions 2026-12-04): (1) E-22 normal fallback follows the GDD: centres offset on kart i's up plane, then kart i's right; `CONTACT_NORMAL_EPSILON` 1e-4 per the GDD; (2) lap length and `self_crossing` stay unwired until story 050 (comment at `contact.configure`); story 050 also cross-checks the broadphase by brute force on the real course and checks PROG_DISTANCE is per lap; (3) local contacts move to max-merge in story 023, and `pending_push` stays uncapped (a test shows it cannot pass a wall); (4) the planned GDScript `kart_contact_solver.gd` became native per ADR-0007; (5) release-DLL stage timing not measured (debug p95 2.2 µs against 200 µs).
+**Test Evidence**: tests/unit/kart/kart_contact_local_test.gd (40 tests); production/qa/evidence/core-rebuild-story-022/ (final: unit 1224/0, regression 10/10 in revise_final_regression, golden and TD-024 prefix hash unchanged; mutants 20/20 first pass, 17/17 review batch, each killed by a named test). Commits 7aa56bc, 3027518, 4da850e, f5ae1c5.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: CONCERNS, fixed in 4da850e); qa-lead (QL-TEST-COVERAGE: GAPS, closed in 4da850e); engine check by godot-gdextension-specialist (findings fixed in 4da850e)
+
+## Calls beyond the design
+- `SNAP_KNOCK` carries |knock| in m/s after contact (`race_layout.h`, `kart_body.cpp`) · kept 2026-12-04
+- The vertical gate is measured along the lower slot's up; equal to the gate counts as touching (`kart_contact_solver.cpp`) · kept 2026-12-04
+- Each kart uses its own `bump_full_impact_speed` and `bump_restitution` (`kart_contact_solver.cpp`) · kept 2026-12-04
+- Knock still applies inside the 18-tick bump cooldown; the cooldown gates only speed loss and the bumped bit (`kart_contact_solver.cpp`, `kart_body.cpp`) · kept 2026-12-04
+- Speed loss scales `speed`, not the velocity vector (`kart_body.cpp` `take_bump`) · kept 2026-12-04
+- Held karts skip contact (`kart_contact_solver.cpp`) · kept 2026-12-04
+- Closing velocity = velocity + knock + support velocity when grounded, through one shared `KartBody::frame_velocity()` also used by the wall response (`kart_body.h`) · kept 2026-12-04
+- The knock component into a wall is removed on every wall contact, `WALL_ATTR_NONE` included (`kart_body.cpp`) · kept 2026-12-04
+- While carried, the wall response uses world-frame velocity (`kart_body.cpp`) · kept 2026-12-04
+- Next-tick motion order: velocity·dt + knock·dt + pending_push + carry (`kart_body.cpp`) · kept 2026-12-04
+- `bump_timer` ages in `step_intent` with the wall timers and snaps to zero under `dk::BUMP_TIMER_EPSILON` (`kart_body.cpp`) · kept 2026-12-04
+- Broadphase key is course distance; a non-finite key is tested against every kart; the window is inclusive (`<=`) (`kart_contact_solver.cpp`) · kept 2026-12-04
+- Bump values outside the GDD §7 ranges are refused at load; the deck-clearance bound on `bump_max_height_diff` waits for course data (`vehicle_params.cpp`) · kept 2026-12-04
+- The 0.2 ms budget is asserted by a unit test on the debug DLL (`test_contact_stage_p95_for_12_karts_is_within_budget`) · kept 2026-12-04
+- Test choices: the cooldown test counts the kart's own leftover knock; the permuted-pack test compares knocks and pushes only; the pack is keyed by physical kart, not slot (`kart_contact_local_test.gd`) · kept 2026-12-04

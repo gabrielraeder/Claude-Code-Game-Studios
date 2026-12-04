@@ -42,7 +42,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 22 | 019 | DriveState trick boost and pads | Logic | Complete | ADR-0003 |
 | 23 | 020 | DriveState surface transitions, rubble, determinism and boundary | Logic | Complete | ADR-0003 |
 | 24 | 021 | KartBody moving platforms | Logic | Complete | ADR-0003, ADR-0002 |
-| 25 | 022 | Kart contact solver: local pairs and broadphase | Logic | In Progress | ADR-0003 |
+| 25 | 022 | Kart contact solver: local pairs and broadphase | Logic | Complete | ADR-0003 |
 | 26 | 023 | Kart contact solver: remote karts, events, merge and freeze | Logic | Ready | ADR-0003 |
 | 27 | 024 | Kart determinism, boundary greps and contact budget | Integration | Ready | ADR-0003 |
 | 28 | 025 | Parity harness: trace pilot and frozen-kart noise floor | Integration | In Progress | ADR-0003, ADR-0001 |
@@ -56,7 +56,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 36 | 033 | Race ranking, progress determinism and benchmark | Integration | Ready | ADR-0004 |
 | 37 | 034 | Generator-course equivalence oracle | Integration | Ready | ADR-0004 |
 | 38 | 035 | Mesh track_check | Integration | Ready | ADR-0004, ADR-0005, ADR-0003 |
-| 39 | 036 | Track pipeline pins, limits and schema | Integration | Ready | ADR-0005 |
+| 39 | 036 | Track pipeline pins, limits and schema | Integration | In Progress | ADR-0005 |
 | 40 | 037 | Blender exporter and fixture .glb files | Integration | Ready | ADR-0005, ADR-0001 |
 | 41 | 038 | Post-import checks I1-I8 | Logic | Ready | ADR-0005 |
 | 42 | 039 | Post-import checks I9-I16 and TrackPackage bake | Logic | Ready | ADR-0005, ADR-0002, ADR-0004 |
