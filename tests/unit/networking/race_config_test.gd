@@ -27,6 +27,13 @@ const FIXTURE_BYTES: int = 2 + 49 + 143 + 3 * 8
 const LARGEST_BYTES: int = 656
 const CONTROL_MESSAGE_LIMIT: int = 1024
 const OLD_VERSION: int = 9
+const TWO_EDGE_CHARS: String = " ~"
+## Bytes just outside the accepted ranges: below space; "/" ":" "`" around the hex digits and letters.
+const KEY_BYTE_BELOW: int = 0x1F
+const HEX_NEIGHBOURS: Array[int] = [0x2F, 0x3A, 0x60]
+const HEX_NEIGHBOUR_CHARS: Array[String] = ["/", ":", "`"]
+const SLOT_COUNT_PAST: int = 33
+const SHORT_TAIL_BYTES: int = 100
 
 
 func _row(v: Array) -> RaceSlot:
@@ -142,6 +149,13 @@ func test_check_package_source_mismatch_is_2_even_when_bake_key_also_differs() -
 	assert_int(c.check_package(true, "", "")).is_equal(RaceConfig.ReadyCode.SOURCE_MISMATCH)
 
 
+func test_check_package_empty_source_is_a_source_mismatch_even_against_an_empty_config() -> void:
+	var c: RaceConfig = RaceConfig.new()
+	assert_int(c.check_package(true, "", "")).is_equal(RaceConfig.ReadyCode.SOURCE_MISMATCH)
+	assert_int(c.check_package(true, "", BAKE_KEY)).is_equal(RaceConfig.ReadyCode.SOURCE_MISMATCH)
+	assert_int(_config(false, SEED).check_package(true, "", BAKE_KEY)).is_equal(RaceConfig.ReadyCode.SOURCE_MISMATCH)
+
+
 func test_check_package_bake_mismatch_is_3_when_only_bake_key_differs() -> void:
 	assert_int(_config(false, SEED).check_package(true, SOURCE_SHA, OTHER_BAKE_KEY)).is_equal(3)
 	assert_int(RaceConfig.ReadyCode.BAKE_MISMATCH).is_equal(3)
@@ -181,6 +195,8 @@ func test_encode_refuses_invalid_fields_with_empty_bytes() -> void:
 		func(c: RaceConfig) -> void: c.go_tick = -1,
 		func(c: RaceConfig) -> void: c.go_tick = U32_TOP + 1,
 		func(c: RaceConfig) -> void: c.version = U8_TOP + 1,
+		func(c: RaceConfig) -> void: c.version = -1,
+		func(c: RaceConfig) -> void: c.slots[2].owner_peer = CLIENT_PEER,
 		func(c: RaceConfig) -> void: c.slots[1].slot = 0,
 		func(c: RaceConfig) -> void: c.slots[1].slot = MAX_SLOTS,
 		func(c: RaceConfig) -> void: c.slots[1].owner_peer = 0,
@@ -244,3 +260,70 @@ func test_decode_refuses_out_of_range_bytes() -> void:
 	var big_owner: PackedByteArray = good.duplicate()
 	big_owner.encode_u32(row1 + RaceConfig.OFF_ROW_OWNER, PEER_TOP + 1)
 	assert_object(RaceConfig.decode(big_owner)).is_null()
+
+
+func test_a_newer_version_encodes_but_decode_refuses_it() -> void:
+	var c: RaceConfig = _config(false, SEED)
+	c.version = SnapshotCodec.VERSION + 1
+	var bytes: PackedByteArray = c.encode()
+	assert_int(bytes.size()).is_equal(FIXTURE_BYTES)
+	assert_object(RaceConfig.decode(bytes)).is_null()
+
+
+func test_decode_refuses_a_zero_key_length_with_an_otherwise_consistent_length() -> void:
+	var c: RaceConfig = _config(false, SEED)
+	c.track_key = TRACK_KEY_ONE_CHAR
+	var bytes: PackedByteArray = c.encode()
+	assert_object(RaceConfig.decode(bytes)).is_not_null()
+	var b: PackedByteArray = PackedByteArray([SnapshotCodec.VERSION, 0]) + bytes.slice(3)
+	assert_int(b.size()).is_equal(RaceConfig.encoded_size(0, SLOT_ROWS.size()))
+	assert_object(RaceConfig.decode(b)).is_null()
+
+
+func test_character_range_edges_on_track_key_and_hashes() -> void:
+	var c: RaceConfig = _config(false, SEED)
+	c.track_key = TWO_EDGE_CHARS
+	var d: RaceConfig = RaceConfig.decode(c.encode())
+	assert_object(d).is_not_null()
+	assert_str(d.track_key).is_equal(TWO_EDGE_CHARS)
+	var good: PackedByteArray = _config(false, SEED).encode()
+	var low: PackedByteArray = good.duplicate()
+	low.encode_u8(RaceConfig.HEAD_SIZE, KEY_BYTE_BELOW)
+	assert_object(RaceConfig.decode(low)).is_null()
+	var at: int = RaceConfig.HEAD_SIZE + TRACK_KEY.length()
+	for v: int in HEX_NEIGHBOURS:
+		for off: int in [at + RaceConfig.OFF_SOURCE, at + RaceConfig.OFF_BAKE]:
+			var b: PackedByteArray = good.duplicate()
+			b.encode_u8(off, v)
+			assert_object(RaceConfig.decode(b)).override_failure_message("offset %d value %d" % [off, v]).is_null()
+	for ch: String in HEX_NEIGHBOUR_CHARS:
+		var e: RaceConfig = _config(false, SEED)
+		e.source_sha256 = ch + SOURCE_SHA.substr(1)
+		assert_int(e.encode().size()).override_failure_message("source %s" % ch).is_equal(0)
+		e = _config(false, SEED)
+		e.bake_key = ch + BAKE_KEY.substr(1)
+		assert_int(e.encode().size()).override_failure_message("bake %s" % ch).is_equal(0)
+
+
+func test_bot_rows_must_be_owned_by_the_host_on_encode_and_decode() -> void:
+	var c: RaceConfig = _config(false, SEED)
+	c.slots[1].is_bot = true
+	assert_int(c.encode().size()).is_equal(0)
+	var good: PackedByteArray = _config(false, SEED).encode()
+	var row1: int = RaceConfig.HEAD_SIZE + TRACK_KEY.length() + RaceConfig.BODY_SIZE + RaceConfig.SLOT_ROW_SIZE
+	var b: PackedByteArray = good.duplicate()
+	b.encode_u8(row1 + RaceConfig.OFF_ROW_BOT, 1)
+	assert_object(RaceConfig.decode(b)).is_null()
+
+
+func test_decode_refuses_slot_count_33_and_key_length_255_on_a_short_buffer() -> void:
+	var c: RaceConfig = _config(false, SEED)
+	c.slots.clear()
+	var b: PackedByteArray = c.encode()
+	var at: int = RaceConfig.HEAD_SIZE + TRACK_KEY.length()
+	b.encode_u8(at + RaceConfig.OFF_SLOT_COUNT, SLOT_COUNT_PAST)
+	b.resize(RaceConfig.encoded_size(TRACK_KEY.length(), SLOT_COUNT_PAST))
+	assert_object(RaceConfig.decode(b)).is_null()
+	var short: PackedByteArray = PackedByteArray([SnapshotCodec.VERSION, U8_TOP])
+	short.resize(RaceConfig.HEAD_SIZE + SHORT_TAIL_BYTES)
+	assert_object(RaceConfig.decode(short)).is_null()
