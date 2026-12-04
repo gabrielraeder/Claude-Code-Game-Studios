@@ -16,7 +16,8 @@
     "search_back": 600,
     "search_ahead": 240,
     "throttle_cues": [],
-    "release_lead_s": 0.016667
+    "release_lead_s": 0.016667,
+    "tier_hold_ticks": 2.0
   },
   "tolerances": {
     "lap_time": {

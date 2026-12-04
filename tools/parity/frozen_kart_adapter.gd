@@ -43,6 +43,7 @@ class PilotDriver extends KartDriver:
 		var cmd: Dictionary = pilot.call("command", {
 			"x": sim.position.x, "z": sim.position.y, "height": sim.height, "yaw": sim.yaw,
 			"speed": sim.speed, "drifting": sim.drifting, "drift_dir": sim.drift_dir, "grounded": sim.grounded,
+			"drift_tier": sim.drift_tier,
 		}, time_to_go)
 		input.throttle = float(cmd["throttle"])
 		input.brake = float(cmd["brake"])

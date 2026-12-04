@@ -1,0 +1,8 @@
+M1 pilot drift cue keyed by race_time, not path distance: exit 100, KILLED by test_pilot_cues_ignore_race_time_and_track_s; failing tests: test_pilot_cues_ignore_race_time_and_track_s, test_pilot_drift_cue_follows_golden_path_distance_not_call_order, test_pilot_steers_back_toward_golden_path
+M2 pilot drift cue keyed one tick late (row i): exit 100, KILLED by test_pilot_drift_cue_follows_golden_path_distance_not_call_order; failing tests: test_pilot_cues_ignore_race_time_and_track_s, test_pilot_drift_cue_follows_golden_path_distance_not_call_order
+M3 pilot hop never pressed: exit 100, KILLED by test_pilot_hop_pressed_by_distance_before_golden_takeoff; failing tests: test_pilot_hop_pressed_by_distance_before_golden_takeoff
+M4 pilot steering sign flipped: exit 100, KILLED by test_pilot_steers_back_toward_golden_path; failing tests: test_pilot_steers_back_toward_golden_path
+M5 report floor aggregated with min over traces, not max: exit 100, KILLED by test_report_flags_lap_time_over_two_percent; failing tests: test_report_flags_drift_boost_tier_change, test_report_flags_extra_takeoff_and_stuck_interval, test_report_flags_lap_time_over_two_percent, test_report_flags_top_speed_over_one_percent
+M6 report ignores top speed: exit 100, KILLED by test_report_flags_top_speed_over_one_percent; failing tests: test_report_flags_top_speed_over_one_percent
+M7 report tolerance boundary inclusive (floor == tolerance counts as above): exit 100, KILLED by test_report_flags_drift_boost_tier_change; failing tests: test_report_flags_drift_boost_tier_change
+M8 report never counts a stuck interval: exit 100, KILLED by test_report_flags_extra_takeoff_and_stuck_interval; failing tests: test_report_flags_extra_takeoff_and_stuck_interval

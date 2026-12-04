@@ -11,7 +11,8 @@ extends RefCounted
 ## Adapter contract (the same pilot drives the frozen KartSim here and the rebuilt kart in story
 ## 026). Each tick an adapter calls [method command] with the kart's state BEFORE the tick:
 ##   state: { x: float, z: float, height: float, yaw: float (rad, 0 = -Z forward, + = left),
-##            speed: float (m/s), drifting: bool, drift_dir: int (-1, 0, +1), grounded: bool (optional) }
+##            speed: float (m/s), drifting: bool, drift_dir: int (-1, 0, +1), grounded: bool (optional),
+##            drift_tier: int (optional, enables the tier guard) }
 ##   time_to_go: seconds until GO during the start countdown, 0 once racing
 ## and applies the returned command { throttle: float, brake: float, steer: float (-1..1, + = left),
 ## drift: bool } to its kart. It sets [member drift_map] to its vehicle's drift yaw (base, range) and
@@ -19,7 +20,7 @@ extends RefCounted
 ## No class_name: tools load it with preload, so the global class cache is not touched.
 
 ## Columns of the golden trace the pilot needs (tools/capture_traces.gd TRACE_HEADER names).
-const NEEDED_COLUMNS: PackedStringArray = ["kart", "x", "z", "height", "yaw", "drifting", "drift_dir", "race_time"]
+const NEEDED_COLUMNS: PackedStringArray = ["kart", "x", "z", "height", "yaw", "drifting", "drift_dir", "drift_tier", "race_time"]
 ## Consecutive golden points closer than this (metres) are one point (the held countdown ticks).
 const SAME_POINT_EPS: float = 0.000001
 
@@ -45,6 +46,9 @@ var tick_s: float = 0.016667
 ## whose post-tick position reaches the golden release point, so a drift is never held past it (a
 ## tick held too long can reach the next tier the golden drift never paid).
 var release_lead_s: float = 0.016667
+## Tier guard: a drifting kart whose drift tier (state drift_tier) is still below the tier the golden
+## drift was released at keeps holding up to this many ticks of travel past the release point.
+var tier_hold_ticks: float = 2.0
 ## The hop (drift press for the trick) starts this far (metres of golden path) before a golden
 ## takeoff, and the drift button is released for hop_release_m before that.
 var hop_lead_m: float = 4.0
@@ -66,6 +70,8 @@ var turn_rate_per_steer: float = 0.0
 
 ## Drift cues: [d_on, d_off, dir] in golden-path metres, the button held on [d_on, d_off).
 var drift_cues: Array[Vector3] = []
+## Golden drift tier at each drift cue's release (the tier it paid), same order as drift_cues.
+var drift_cue_tier: PackedInt32Array = PackedInt32Array()
 ## Golden-path distance of the kart state just before each golden takeoff.
 var takeoff_d: PackedFloat64Array = PackedFloat64Array()
 ## Throttle cues: [d_from, d_to, throttle, brake] (from the config; empty = default everywhere).
@@ -121,7 +127,7 @@ static func parse_takeoff_times(log_text: String) -> PackedFloat64Array:
 func setup(rows: Array[Dictionary], takeoff_times: PackedFloat64Array, config: Dictionary) -> String:
 	if rows.size() < 2:
 		return "golden trace has fewer than 2 rows"
-	for key in ["yaw_lead_s", "cross_gain", "min_speed", "steer_gain", "yaw_rate_gain", "drift_rate_gain", "tick_s", "release_lead_s", "hop_lead_m", "hop_release_m",
+	for key in ["yaw_lead_s", "cross_gain", "min_speed", "steer_gain", "yaw_rate_gain", "drift_rate_gain", "tick_s", "release_lead_s", "tier_hold_ticks", "hop_lead_m", "hop_release_m",
 			"start_press_time_to_go", "default_throttle", "default_brake"]:
 		if config.has(key):
 			set(key, float(config[key]))
@@ -152,6 +158,7 @@ func setup(rows: Array[Dictionary], takeoff_times: PackedFloat64Array, config: D
 		return "golden trace never moves"
 	# A cue is keyed to the state BEFORE the golden tick that changed: row i-1's distance.
 	drift_cues.clear()
+	drift_cue_tier.clear()
 	var on_at: float = -1.0
 	var dir: int = 0
 	for i in range(1, rows.size()):
@@ -162,9 +169,11 @@ func setup(rows: Array[Dictionary], takeoff_times: PackedFloat64Array, config: D
 			dir = int(rows[i]["drift_dir"])
 		elif was and not now and on_at >= 0.0:
 			drift_cues.append(Vector3(on_at, row_d[i - 1], dir))
+			drift_cue_tier.append(int(rows[i - 1].get("drift_tier", 0)))
 			on_at = -1.0
 	if on_at >= 0.0:
 		drift_cues.append(Vector3(on_at, total + 1.0, dir))
+		drift_cue_tier.append(0)
 	takeoff_d.clear()
 	for t in takeoff_times:
 		for i in range(1, rows.size()):
@@ -289,8 +298,13 @@ func command(state: Dictionary, time_to_go: float) -> Dictionary:
 		cmd["steer"] = clampf(diff * steer_gain, -1.0, 1.0)
 	var cue_dir: int = 0
 	var de: float = d + maxf(speed, 0.0) * release_lead_s
-	for c in drift_cues:
-		if dc >= c.x and de < c.y:
+	var tier: int = int(state.get("drift_tier", -1))
+	for ci in drift_cues.size():
+		var c: Vector3 = drift_cues[ci]
+		var held: bool = dc >= c.x and de < c.y
+		if not held and drifting and tier >= 0 and tier < drift_cue_tier[ci] and dc >= c.x 				and dc < c.y + maxf(speed, 0.0) * tick_s * tier_hold_ticks:
+			held = true  # tier guard: the golden drift paid a higher tier than the kart has yet
+		if held:
 			cue_dir = int(c.z)
 			break
 	if cue_dir != 0:
