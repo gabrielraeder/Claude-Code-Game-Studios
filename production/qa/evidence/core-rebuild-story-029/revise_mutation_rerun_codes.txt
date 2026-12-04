@@ -1,0 +1,12 @@
+walk_cap_zero | test_key_coverage_passes_on_the_legal_shortcut_fixture | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_passes_on_the_legal_shortcut_fixture FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_with_one_shortcut_gate_key_removed FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_when_a_path_crosses_a_key_group_twice FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_keeps_at_most_max_listed_plus_one_sequences FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 476ms
+    Overall Summary: 45 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+builder diff lines after restore: 0
+parse test 0
+course_suites 0
+Overall Summary: 71 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+finished

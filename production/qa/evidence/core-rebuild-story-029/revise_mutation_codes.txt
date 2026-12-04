@@ -1,0 +1,252 @@
+head a36e1c9 builder_diff_lines_before 0
+lift_full_height | test_lifted_pose_raises_a_tilted_gate_half_its_height_along_its_up | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_lifted_pose_raises_a_tilted_gate_half_its_height_along_its_up FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 6ms
+    Statistics: 45 test cases | 0 errors | 23 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 501ms
+    Overall Summary: 45 test cases | 0 errors | 23 failures | 0 flaky | 0 skipped | 0 orphans |
+missing_input_is_pass | test_null_authoring_is_not_assessed_everywhere | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_zero_width_and_on_a_duplicate_index FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_each_disjunct FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_a_non_conformal_basis FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_a_null_gate_and_the_rest_is_not_assessed FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_next_links_fails_on_an_unknown_self_or_repeated_next FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_single_gate_course_fails_next_links FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_links_fails_on_an_unknown_kk_respawn FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_links_fails_on_an_unusable_respawn_entry FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_input_settings_fails_on_invalid_settings_and_sectors_are_not_assessed FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_null_authoring_is_not_assessed_everywhere FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_no_gates_is_not_assessed_for_every_gate_line FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_null_query_is_not_assessed_and_refuses_the_course FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_null_settings_is_not_assessed_for_settings_and_sectors FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_no_main_route_or_no_respawn_is_not_assessed_for_respawn_default FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_unusable_main_route_is_not_assessed_for_respawn_default FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_no_group_zero_gate_is_not_assessed_for_key_coverage FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 57 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 561ms
+    Overall Summary: 45 test cases | 0 errors | 57 failures | 0 flaky | 0 skipped | 0 orphans |
+key_agreement_skipped | test_disagreeing_kk_key_in_a_group_fails | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_disagreeing_kk_key_in_a_group_fails FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 481ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+default_next_no_wrap | test_default_next_follows_kk_index_and_wraps_last_to_first | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_next_follows_kk_index_and_wraps_last_to_first FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_handles_a_ring_deeper_than_the_call_stack FAILED 17ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_no_group_zero_gate_is_not_assessed_for_key_coverage FAILED 4ms
+    Statistics: 45 test cases | 1 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 476ms
+    Overall Summary: 45 test cases | 1 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+coverage_ignores_gate_key | test_key_coverage_passes_on_the_legal_shortcut_fixture | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_next_follows_kk_index_and_wraps_last_to_first FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_authored_next_keeps_order_and_prev_links_are_derived FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_respawn_is_the_nearest_respawn_behind_the_gate FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_tie_picks_the_lowest_respawn_position FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_is_zero_at_the_line_and_grows_along_main FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_shortcut_gate_s_is_the_projection_onto_main FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_is_deterministic FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_passes_on_the_legal_shortcut_fixture FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_with_one_shortcut_gate_key_removed FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_when_a_path_crosses_a_key_group_twice FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_handles_a_ring_deeper_than_the_call_stack FAILED 34ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_every_line_is_emitted_once_in_check_order FAILED 5ms
+    Statistics: 45 test cases | 11 errors | 16 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 557ms
+    Overall Summary: 45 test cases | 11 errors | 16 failures | 0 flaky | 0 skipped | 0 orphans |
+default_respawn_ahead | test_default_respawn_is_the_nearest_respawn_behind_the_gate | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_next_follows_kk_index_and_wraps_last_to_first FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_authored_next_keeps_order_and_prev_links_are_derived FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_respawn_is_the_nearest_respawn_behind_the_gate FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_tie_picks_the_lowest_respawn_position FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_is_zero_at_the_line_and_grows_along_main FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_shortcut_gate_s_is_the_projection_onto_main FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_is_deterministic FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_passes_on_the_legal_shortcut_fixture FAILED 8ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_handles_a_ring_deeper_than_the_call_stack FAILED 25ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_every_line_is_emitted_once_in_check_order FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_default_fails_when_no_respawn_is_behind_a_gate FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_unusable_main_route_is_not_assessed_for_respawn_default FAILED 5ms
+    Statistics: 45 test cases | 11 errors | 11 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 547ms
+    Overall Summary: 45 test cases | 11 errors | 11 failures | 0 flaky | 0 skipped | 0 orphans |
+respawn_tie_strict | test_default_respawn_is_the_nearest_respawn_behind_the_gate | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_next_follows_kk_index_and_wraps_last_to_first FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_authored_next_keeps_order_and_prev_links_are_derived FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_respawn_is_the_nearest_respawn_behind_the_gate FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_tie_picks_the_lowest_respawn_position FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_is_zero_at_the_line_and_grows_along_main FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_shortcut_gate_s_is_the_projection_onto_main FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_is_deterministic FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_passes_on_the_legal_shortcut_fixture FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_handles_a_ring_deeper_than_the_call_stack FAILED 22ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_every_line_is_emitted_once_in_check_order FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_unusable_main_route_is_not_assessed_for_respawn_default FAILED 5ms
+    Statistics: 45 test cases | 11 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 527ms
+    Overall Summary: 45 test cases | 11 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |
+tie_takes_highest_position | test_respawn_tie_picks_the_lowest_respawn_position | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_tie_picks_the_lowest_respawn_position FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 467ms
+    Overall Summary: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+wrap_guard_removed | test_wrap_s_maps_a_result_rounded_to_lap_length_to_zero | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_wrap_s_maps_a_result_rounded_to_lap_length_to_zero FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 493ms
+    Overall Summary: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+no_fposmod | test_gate_s_wraps_when_main_starts_past_the_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_wrap_s_maps_a_result_rounded_to_lap_length_to_zero FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 491ms
+    Overall Summary: 45 test cases | 0 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans |
+s_not_relative_to_line | test_gate_s_wraps_when_main_starts_past_the_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line FAILED 6ms
+    Statistics: 45 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 474ms
+    Overall Summary: 45 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans |
+sector_front_ignores_tolerance | test_gate_sector_tolerance_boundary | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_sector_tolerance_boundary FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 478ms
+    Overall Summary: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+sector_back_ignores_tolerance | test_gate_sector_tolerance_boundary | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_sector_tolerance_boundary FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 475ms
+    Overall Summary: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+sector_front_check_removed | test_gate_sectors_fails_on_a_reversed_gate | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_sectors_fails_on_a_reversed_gate FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_sector_tolerance_boundary FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 468ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+sector_back_check_removed | test_gate_sectors_fails_on_a_reversed_gate | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_sectors_fails_on_a_reversed_gate FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_sector_tolerance_boundary FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 469ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+gate_sort_descending | test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_next_follows_kk_index_and_wraps_last_to_first FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_authored_next_keeps_order_and_prev_links_are_derived FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_respawn_is_the_nearest_respawn_behind_the_gate FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_tie_picks_the_lowest_respawn_position FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_is_zero_at_the_line_and_grows_along_main FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_shortcut_gate_s_is_the_projection_onto_main FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_is_deterministic FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_disagreeing_kk_key_in_a_group_fails FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_passes_on_the_legal_shortcut_fixture FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_with_one_shortcut_gate_key_removed FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_when_a_path_crosses_a_key_group_twice FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_on_a_direct_line_to_line_link FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_on_a_link_cycle_that_never_reaches_the_line FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_handles_a_ring_deeper_than_the_call_stack FAILED 28ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_every_line_is_emitted_once_in_check_order FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_listed_messages_cap_at_max_listed FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_group_order_fails_when_a_link_goes_down_a_group FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_sectors_fails_on_a_reversed_gate FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_sector_tolerance_boundary FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_default_fails_when_no_respawn_is_behind_a_gate FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_unusable_main_route_is_not_assessed_for_respawn_default FAILED 6ms
+    Statistics: 45 test cases | 11 errors | 30 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 578ms
+    Overall Summary: 45 test cases | 11 errors | 30 failures | 0 flaky | 0 skipped | 0 orphans |
+respawn_sort_descending | test_default_respawn_is_the_nearest_respawn_behind_the_gate | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_respawn_is_the_nearest_respawn_behind_the_gate FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_tie_picks_the_lowest_respawn_position FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_links_fails_on_an_unusable_respawn_entry FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 481ms
+    Overall Summary: 45 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans |
+listed_cap_off_by_one | test_listed_messages_cap_at_max_listed | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_listed_messages_cap_at_max_listed FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 459ms
+    Overall Summary: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+group_order_no_lap_exception | test_every_line_is_emitted_once_in_check_order | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_next_follows_kk_index_and_wraps_last_to_first FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_authored_next_keeps_order_and_prev_links_are_derived FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_default_respawn_is_the_nearest_respawn_behind_the_gate FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_tie_picks_the_lowest_respawn_position FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_is_zero_at_the_line_and_grows_along_main FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line FAILED 7ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_shortcut_gate_s_is_the_projection_onto_main FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_build_is_deterministic FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_passes_on_the_legal_shortcut_fixture FAILED 6ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_when_a_path_crosses_a_key_group_twice FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_on_a_direct_line_to_line_link FAILED 5ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_handles_a_ring_deeper_than_the_call_stack FAILED 22ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_every_line_is_emitted_once_in_check_order FAILED 4ms
+    Statistics: 45 test cases | 11 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 526ms
+    Overall Summary: 45 test cases | 11 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans |
+group_order_flags_equal_groups | test_key_coverage_fails_when_a_path_crosses_a_key_group_twice | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_when_a_path_crosses_a_key_group_twice FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 458ms
+    Overall Summary: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+conformal_check_removed | test_gate_fields_fails_on_a_non_conformal_basis | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_a_non_conformal_basis FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 461ms
+    Overall Summary: 45 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+mirrored_check_removed | test_gate_fields_fails_on_a_mirrored_basis | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_a_mirrored_basis FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 464ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+poses_ok_kept_on_nan | test_gate_fields_fails_on_each_disjunct | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_each_disjunct FAILED 6ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 470ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+height_unchecked | test_gate_fields_fails_on_each_disjunct | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_each_disjunct FAILED 6ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 467ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+group_negative_unchecked | test_gate_fields_fails_on_each_disjunct | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_each_disjunct FAILED 6ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 468ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+index_negative_unchecked | test_gate_fields_fails_on_each_disjunct | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_each_disjunct FAILED 6ms
+    Statistics: 45 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 470ms
+    Overall Summary: 45 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+default_self_link_unchecked | test_single_gate_course_fails_next_links | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_single_gate_course_fails_next_links FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 470ms
+    Overall Summary: 45 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+explicit_self_link_unchecked | test_next_links_fails_on_an_unknown_self_or_repeated_next | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_next_links_fails_on_an_unknown_self_or_repeated_next FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 472ms
+    Overall Summary: 45 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+cycle_not_recorded | test_key_coverage_fails_on_a_link_cycle_that_never_reaches_the_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_on_a_link_cycle_that_never_reaches_the_line FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 469ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+walk_cap_removed | test_key_walk_keeps_at_most_max_listed_plus_one_sequences | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_keeps_at_most_max_listed_plus_one_sequences FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 466ms
+    Overall Summary: 45 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+walk_cap_zero | test_key_coverage_passes_on_the_legal_shortcut_fixture | exit 100 | CAUGHT_ELSEWHERE
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_with_one_shortcut_gate_key_removed FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_when_a_path_crosses_a_key_group_twice FAILED 4ms
+      res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_keeps_at_most_max_listed_plus_one_sequences FAILED 4ms
+    Statistics: 45 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 468ms
+    Overall Summary: 45 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+unknown_respawn_accepted | test_respawn_links_fails_on_an_unknown_kk_respawn | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_links_fails_on_an_unknown_kk_respawn FAILED 10ms
+    Statistics: 45 test cases | 3 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 477ms
+    Overall Summary: 45 test cases | 3 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+respawn_pose_unchecked | test_respawn_links_fails_on_an_unusable_respawn_entry | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_respawn_links_fails_on_an_unusable_respawn_entry FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 474ms
+    Overall Summary: 45 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+main_kind_ignored | test_unusable_main_route_is_not_assessed_for_respawn_default | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_unusable_main_route_is_not_assessed_for_respawn_default FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 475ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+null_route_not_skipped | test_unusable_main_route_is_not_assessed_for_respawn_default | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_unusable_main_route_is_not_assessed_for_respawn_default FAILED 11ms
+    Statistics: 45 test cases | 3 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 517ms
+    Overall Summary: 45 test cases | 3 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+lap_length_finite_unchecked | test_unusable_main_route_is_not_assessed_for_respawn_default | exit 100 | KILLED
+      res://tests/unit/course/course_builder_gates_test.gd > test_unusable_main_route_is_not_assessed_for_respawn_default FAILED 5ms
+    Statistics: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 583ms
+    Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+builder diff lines after restore: 0
+finished

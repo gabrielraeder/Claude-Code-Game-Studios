@@ -1,0 +1,8 @@
+# Story 029 review item 12: the boundary rule against three plants, with the real regex and with each \b dropped.
+# grep exit 1 = no match (the rule PASSES); exit 0 = match (the rule would FAIL).
+both (var x: MyTrackImportLimitsX = null): real_regex_exit 1; no_leading_b_exit 1; no_trailing_b_exit 1; no_b_exit 0
+  core_greps: PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/ (ADR-0004 section 14, story 029) (scanned: src/core/course)
+lead (var x: MyTrackImportLimits = null): real_regex_exit 1; no_leading_b_exit 0; no_trailing_b_exit 1; no_b_exit 0
+  core_greps: PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/ (ADR-0004 section 14, story 029) (scanned: src/core/course)
+trail (var x: TrackImportLimitsX = null): real_regex_exit 1; no_leading_b_exit 1; no_trailing_b_exit 0; no_b_exit 0
+  core_greps: PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/ (ADR-0004 section 14, story 029) (scanned: src/core/course)
