@@ -107,6 +107,12 @@ constexpr double WALL_SCRAPE_DRAG_MULT_LIMIT = 75.0;
 /// flight, which would delay the landing by a tick and add one tick of gravity to the impact. 0.1 mm, below anything visible;
 /// a numeric guard, not tuning.
 constexpr double LANDING_GAP_EPSILON = 1e-4;
+/// Smallest up component (dot of the contact normal with up) of an overlap with the carried support that counts as its top
+/// (flat or tilted) rather than its side (story 021 revise F1/F2). A numeric guard (about 72 degrees from up), not tuning.
+constexpr double SUPPORT_TOP_MIN_UP_DOT = 0.3;
+/// |det| at or below which a mover basis counts as singular in the carry's inverse (the delta is then the identity;
+/// a mover rotation has det 1). A numeric guard, not tuning.
+constexpr double POSE_DET_EPSILON = 1e-12;
 /// Most ground rays (MAX_PROBE_POINTS, as an int for the member arrays).
 constexpr int MAX_RAYS = 4;
 static_assert(MAX_RAYS == MAX_PROBE_POINTS, "ray arrays hold one entry per probe point");
@@ -297,6 +303,9 @@ private:
 		/// Offset of the sweep start from the real sphere centre: a resting contact moves the start clear of its wall so the
 		/// cast is no longer blind (ADR-0002 probe F) and a second wall ahead is found. The kart itself is never moved by it.
 		Vector3 nudge;
+		/// Offset of the sweep start along up off the carried support (story 021 revise F1): RESTING_CLEARANCE_SKINS x wall_skin from
+		/// the start of a carried tick, raised further by an overlap with the support's top. Unlike `nudge`, a push-out keeps it.
+		Vector3 lift;
 	};
 	/// What the slide helpers need to know about the sweep's hit: its unit horizontal normal, whether that normal is usable
 	/// (|n_h| >= WALL_NORMAL_MIN), and how far a moving wall moves this tick.
@@ -317,6 +326,10 @@ private:
 	bool resolve_resting(WallLoop &r_loop, const WallContact &p_c, double p_depth);
 	/// Wall-top guard: no push, no response; sets EV_DEPENETRATED | EV_DEPEN_GUARD and takes the motion whole. Always ends the loop.
 	void resolve_guard(WallLoop &r_loop);
+	/// An overlap with the carried support's top (story 021 revise F1/F2; ADR-0003 section 9: a platform cannot carry the kart
+	/// through a wall): a resting contact with the kart's own platform. No push-out, no event, no counter, no response, no shove;
+	/// the sweep start is lifted clear of it along up and the motion is swept again (inside the slide_max_sweeps cap).
+	void lift_off_support(WallLoop &r_loop, const WallContact &p_c, const Vector3 &p_from, double p_up_dot);
 	/// Push-out of `p_depth` m inside what is left of the per-tick budget. Returns true when the budget is spent (loop ends, motion dropped).
 	bool push_out(WallLoop &r_loop, const WallContact &p_c, double p_depth);
 	/// A swept hit (touch or blocking). Returns true when the loop ends, false to sweep the remaining motion.
@@ -371,11 +384,16 @@ private:
 	void commit_contact(const GroundContact &p_c);
 	/// Step 6 grounded: the damped ride spring along up with the feed-forward, clamped to [0, ride_max_gap].
 	void ride_spring(const GroundContact &p_c, double p_dt);
-	/// Takeoff (ADR-0003 section 5): airborne, air time 0, EV_TOOK_OFF, the spring rate folded into the velocity along up.
-	void take_off();
+	/// Takeoff (ADR-0003 section 5): airborne, air time 0, EV_TOOK_OFF, the spring rate folded into the velocity along up, and
+	/// `leave_support` (the carried mover's velocity, once).
+	void take_off(CollisionQuery &p_query, double p_t);
 	/// The hop (ADR-0003 section 3): ride_velocity = hop_speed, the spring move without the ceiling clamp, then take_off() with
 	/// hop_airborne and EV_HOP_AIRBORNE.
-	void hop_take_off(const GroundContact &p_c, double p_dt);
+	void hop_take_off(const GroundContact &p_c, double p_dt, CollisionQuery &p_query, double p_t);
+	/// Leaving the carried mover (GDD E-18, ADR-0003 section 9; story 021 revise F3): on a tick that started carried, folds the
+	/// mover's point velocity at `position` (mover_point_velocity(carried_id, t, position), exact for a turning mover) into
+	/// `velocity` once per tick. Called at a takeoff and when the grounded support switches away from the carried mover.
+	void leave_support(CollisionQuery &p_query, double p_t);
 	/// Landing (ADR-0003 section 5): snap to the plane, impact, along-up removal, EV_LANDED with its payload. The caller has
 	/// committed the contact and takes `speed` after the basis rebuild.
 	void land(const GroundContact &p_c);
@@ -411,6 +429,10 @@ private:
 	Vector3 knock;
 	/// Platform carry displacement of the current tick (zero off a mover).
 	Vector3 carry;
+	/// Mover the current tick started grounded on (0 when it started airborne or on static ground); set at the start of the step.
+	int64_t carried_id = 0;
+	/// The carried mover's velocity has been folded into `velocity` this tick (leave_support runs once per tick).
+	bool left_carried = false;
 	Vector3 prev_contact_point;
 	bool has_prev_contact = false;
 	/// Bit i set when ray i hit last tick (the feed-forward compares the same ray set only).

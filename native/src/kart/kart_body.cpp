@@ -119,7 +119,7 @@ M3d mul_m(const M3d &p_a, const M3d &p_b) {
 
 /// The true inverse (not the transpose): a float32 mover basis is orthonormal only to about 1e-7, and with the true inverse the
 /// per-tick deltas telescope, so their product is exactly pose(t_n) x pose(t_0)^-1 and no scale error compounds. A singular
-/// matrix (never a mover rotation) gives the identity.
+/// matrix (|det| <= POSE_DET_EPSILON; never a mover rotation) gives the identity.
 M3d inverse_m(const M3d &p_a) {
 	const double(&a)[3][3] = p_a.m;
 	const double c00 = a[1][1] * a[2][2] - a[1][2] * a[2][1];
@@ -127,7 +127,7 @@ M3d inverse_m(const M3d &p_a) {
 	const double c02 = a[1][0] * a[2][1] - a[1][1] * a[2][0];
 	const double det = a[0][0] * c00 + a[0][1] * c01 + a[0][2] * c02;
 	M3d r;
-	if (det == 0.0) {
+	if (!(std::abs(det) > dk::POSE_DET_EPSILON)) {
 		return r;
 	}
 	const double k = 1.0 / det;
@@ -489,7 +489,24 @@ void KartBody::classify_hit(const WallHit &p_hit, double p_dt, WallContact &r_c)
 	r_c.wall_shift = p_hit.collider_velocity * (real_t)p_dt;
 }
 
+void KartBody::lift_off_support(WallLoop &r_loop, const WallContact &p_c, const Vector3 &p_from, double p_up_dot) {
+	// Lifting the start by s along up clears s x (n . up) along the contact normal: enough for the depth plus the clearance.
+	const double depth = vehicle.radius - (double)(p_from - p_c.hit->point).dot(p_c.hit->normal);
+	const double shift = (std::max(depth, 0.0) + dk::RESTING_CLEARANCE_SKINS * config.wall_skin) / p_up_dot;
+	r_loop.lift += up * (real_t)shift;
+	r_loop.must_sweep = true;
+}
+
 bool KartBody::resolve_overlap(WallLoop &r_loop, const WallContact &p_c, const Vector3 &p_from) {
+	// The carried support first (story 021 revise F1/F2): its top is the kart's own platform, never a wall, so no depth test runs
+	// on it (no push-out, guard, event, counter, response or shove). A side of the support is resolved like any wall.
+	if (carried_id != 0 && p_c.hit->collider_id == carried_id) {
+		const double up_dot = (double)p_c.hit->normal.dot(up);
+		if (up_dot >= dk::SUPPORT_TOP_MIN_UP_DOT) {
+			lift_off_support(r_loop, p_c, p_from, up_dot);
+			return false;
+		}
+	}
 	const double depth = vehicle.radius - (double)(p_from - p_c.hit->point).dot(p_c.hit->normal);
 	if (depth <= config.wall_skin) {
 		return resolve_resting(r_loop, p_c, depth);
@@ -507,6 +524,11 @@ void KartBody::run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, 
 	WallLoop loop;
 	loop.motion = p_motion;
 	loop.push_left = config.max_depenetration_per_tick;
+	// A carried tick sweeps from RESTING_CLEARANCE_SKINS x wall_skin above the platform (story 021 revise F1): the support moves
+	// exactly with the carry, so it never blocks the carried motion, and the cast is not blind to the walls (ADR-0002 probe F).
+	if (carried_id != 0) {
+		loop.lift = up * (real_t)(dk::RESTING_CLEARANCE_SKINS * config.wall_skin);
+	}
 	reset_wall_state();
 	// The first sweep always runs (the rest check at `from` is unconditional, so a kart at rest is checked too), and so does the
 	// retry after a push-out; after a blocking hit the loop goes on only while motion is left.
@@ -517,7 +539,7 @@ void KartBody::run_wall_phase(CollisionQuery &p_query, const Vector3 &p_motion, 
 			return;
 		}
 		loop.must_sweep = false;
-		const Vector3 from = position + centre_offset + loop.nudge;
+		const Vector3 from = position + centre_offset + loop.nudge + loop.lift;
 		wall_sweeps++;
 		bool hit = false;
 		{
@@ -647,7 +669,16 @@ void KartBody::ride_spring(const GroundContact &p_c, double p_dt) {
 	ride_offset = offset;
 }
 
-void KartBody::take_off() {
+void KartBody::leave_support(CollisionQuery &p_query, double p_t) {
+	if (carried_id == 0 || left_carried) {
+		return;
+	}
+	left_carried = true;
+	CollisionStamp stamp(collision_usec);
+	velocity += p_query.mover_point_velocity(carried_id, p_t, position);
+}
+
+void KartBody::take_off(CollisionQuery &p_query, double p_t) {
 	grounded = false;
 	air_time = 0.0;
 	hop_airborne = false;
@@ -657,21 +688,19 @@ void KartBody::take_off() {
 	// The kart keeps its velocity (GDD 3.1.9): the spring's rate along up is part of the motion it leaves with, so it is folded
 	// into the velocity once (a hop's hop_speed leaves this way).
 	velocity += up * (real_t)ride_velocity;
-	// Leaving a mover (GDD 3.1.9, E-18; ADR-0003 section 9): its point velocity at the contact is folded into the velocity once;
-	// the carry stops with `grounded`, so it is never counted twice. Static ground (support 0) has none and adds nothing.
-	if (support_id != 0) {
-		velocity += support_velocity;
-	}
+	// Leaving a mover (GDD 3.1.9, E-18; ADR-0003 section 9): the carried mover's point velocity is folded in once (the carry stops
+	// with `grounded`, so it is never counted twice). Not carried (static ground, or a mover only reached this tick): nothing.
+	leave_support(p_query, p_t);
 }
 
-void KartBody::hop_take_off(const GroundContact &p_c, double p_dt) {
+void KartBody::hop_take_off(const GroundContact &p_c, double p_dt, CollisionQuery &p_query, double p_t) {
 	// ADR-0003 section 3 (GDD P9 decided): ride_velocity = hop_speed and the kart takes off at once. For this tick only the
 	// ride_max_gap ceiling is skipped (the floor at 0 stays); from the next tick the air path and the landing apply.
 	ride_velocity = vehicle.hop_speed;
 	const double offset = std::max(0.0, p_c.gap + ride_velocity * p_dt);
 	position += up * (real_t)(offset - p_c.gap);
 	ride_offset = offset;
-	take_off();
+	take_off(p_query, p_t);
 	hop_airborne = true;
 	events |= dk::EV_HOP_AIRBORNE;
 }
@@ -747,7 +776,11 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	// the yaw and the grip use them, so both stay fixed relative to the platform.
 	Vector3 start_heading = -basis.get_column(2);
 	carry = Vector3();
-	if (grounded && support_id != 0) {
+	carried_id = grounded ? support_id : 0;
+	left_carried = false;
+	// No carry for a tick before SIM_DT (story 021 revise F4): its window would start before t = 0, which the pose curve wraps
+	// to the loop's end.
+	if (carried_id != 0 && p_t >= DogworksCore::SIM_DT) {
 		carry_on_platform(query, p_t, start_heading);
 	}
 	// Step 3.1: rotate the heading about up by yaw_rate x dt.
@@ -807,12 +840,17 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		if (grounded) {
 			commit_contact(contact);
 			target_up = ground_normal;
+			// A grounded support switch away from the carried mover (story 021 revise F3; GDD E-18): its velocity is folded in once,
+			// so a kart whose support passes to the ground below an edge before the takeoff keeps the platform's motion.
+			if (support_id != carried_id) {
+				leave_support(query, p_t);
+			}
 			// Step 6: the takeoff test on the gap above the contact plane, then the hop (an explicit takeoff, ADR-0003 section 3,
 			// GDD P9), otherwise the damped spring along up. A takeoff by gap wins over a hop pressed on the same tick.
 			if (contact.gap > vehicle.air_takeoff_gap) {
-				take_off();
+				take_off(query, p_t);
 			} else if (p_intent.hop && vehicle.hop_speed > 0.0) {
-				hop_take_off(contact, dt);
+				hop_take_off(contact, dt, query, p_t);
 			} else {
 				ride_spring(contact, dt);
 			}
@@ -827,7 +865,7 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		// Airborne with the gap still above 0: surface, support and ground normal are kept (the surface of the last ground).
 	} else if (grounded) {
 		// No ray hits (GDD E-13): a grounded kart takes off. A hop pressed on this tick does nothing more.
-		take_off();
+		take_off(query, p_t);
 	}
 	if (!grounded) {
 		// Airborne (from before this tick or taking off now): up eases toward -gravity at the air rate; surface, support and
@@ -969,6 +1007,8 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	support_velocity = Vector3();
 	knock = Vector3();
 	carry = Vector3();
+	carried_id = 0;
+	left_carried = false;
 	speed = 0.0;
 	ride_offset = 0.0;
 	ride_velocity = 0.0;
