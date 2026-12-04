@@ -1,0 +1,34 @@
+head 1bcfd27 native_tests_diff_lines 0
+parse tests/unit/drive/drive_surfaces_determinism_test.gd 0
+parse tests/unit/drive/drive_trick_pads_test.gd 0
+parse tests/unit/drive/drive_hits_start_test.gd 0
+parse tests/unit/drive/drive_drift_end_test.gd 0
+parse tests/unit/drive/drive_drift_test.gd 0
+parse tests/unit/drive/drive_steer_test.gd 0
+parse tests/unit/drive/drive_speed_test.gd 0
+parse tests/unit/drive/drive_fixtures.gd 0
+parse tests/unit/race/race_sim_drive_wiring_test.gd 0
+build 0
+check 0
+core_greps 0
+exit_safety 0
+unit 100
+  res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 7ms
+Statistics: 2 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 68ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 17ms
+Overall Summary: 999 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT PASS (10/10 checks) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-020/final_regression)
+finished
