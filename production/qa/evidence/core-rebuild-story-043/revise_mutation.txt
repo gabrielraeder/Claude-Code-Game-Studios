@@ -1,0 +1,26 @@
+head 8529bfc source_diff_lines_before 0
+mutant drop_odd_lsb_term exit 100 killed
+  test_half_rounds_to_nearest_even_not_toward_zero FAILED 4ms
+Statistics: 29 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 727ms
+Overall Summary: 29 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_half_clamp exit 100 killed
+  test_half_70000_encodes_as_65504_not_inf FAILED 5ms
+Statistics: 29 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 721ms
+Overall Summary: 29 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_encoder_dropped_negate exit 100 killed
+  test_rotation_ten_thousand_seeded_quaternions_within_0_28_deg_with_w_non_negative FAILED 33ms
+  test_rotation_adversarial_corners_within_0_28_deg_with_w_non_negative FAILED 33ms
+  test_rotation_named_cases_including_w_zero_and_negative_w_input FAILED 4ms
+Statistics: 29 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 708ms
+Overall Summary: 29 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant position_wrap_mask exit 100 killed
+  test_position_grid_with_both_edges_and_2000_round_trips_within_0_123_mm FAILED 84ms
+  test_position_out_of_range_clamps_and_sets_position_clamped FAILED 5ms
+Statistics: 29 test cases | 0 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 750ms
+Overall Summary: 29 test cases | 0 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_header_count_check exit 100 killed
+  test_write_header_count_outside_u8_returns_minus_one_and_writes_nothing FAILED 5ms
+Statistics: 29 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 713ms
+Overall Summary: 29 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+restored diff lines 0
+finished
