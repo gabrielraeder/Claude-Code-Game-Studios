@@ -1,8 +1,10 @@
 extends GdUnitTestSuite
 ## Core-rebuild story 029: CourseBuilder gates, key groups and defaults (ADR-0004 sections 3, 9, 13, 14 and
 ## Validation Criteria "Builder tests"; design/gdd/course-data.md 3.1.1-3.1.4, E5, E7, AC3). Fixture courses are
-## built in code (course_builder_fixtures.gd); the CollisionQuery is built from collision_fixtures.gd. No file
-## I/O, no randomness. Values below that are hand-derived from the fixture geometry say how in a comment.
+## built in code (course_builder_fixtures.gd); the CollisionQuery and CourseBuildContext too. No file I/O, no
+## randomness. Values below that are hand-derived from the fixture geometry say how in a comment.
+## Story 030 (owner decision 2026-12-04): the fixtures are complete legal courses, gate 0's default respawn
+## wraps to the last respawn of the lap, and a shortcut gate's gate_s is s_main on its branch route.
 ##
 ## Story acceptance criteria -> tests:
 ##   AC 1  Gate lift and defaults
@@ -16,7 +18,7 @@ extends GdUnitTestSuite
 ##         test_gate_s_is_zero_at_the_line_and_grows_along_main,
 ##         test_gate_s_wraps_when_main_starts_past_the_line,
 ##         test_wrap_s_maps_a_result_rounded_to_lap_length_to_zero,
-##         test_shortcut_gate_s_is_the_projection_onto_main,
+##         test_shortcut_gate_s_is_s_main_on_its_branch_route,
 ##         test_build_is_deterministic
 ##   AC 2  Key groups
 ##         test_disagreeing_kk_key_in_a_group_fails,
@@ -58,7 +60,6 @@ extends GdUnitTestSuite
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const BF = preload("res://tests/unit/course/course_builder_fixtures.gd")
-const CollisionFixtures = preload("res://tests/unit/collision/collision_fixtures.gd")
 const CourseBuilderScript = preload("res://src/core/course/course_builder.gd")
 
 const PASS: CourseCheckLine.Verdict = CourseCheckLine.Verdict.PASS
@@ -69,9 +70,9 @@ const LIFT_ORIGIN: Vector3 = Vector3(2.0, 1.0, -5.0)
 const LIFT_HEIGHT: float = 4.0
 const LIFT_UP: Vector3 = Vector3(0.0, 0.6, 0.8)
 const LIFT_CENTRE: Vector3 = Vector3(2.0, 2.2, -3.4)
-## Sector-tolerance boundary: gate 3 (135 degrees) widened to 110 m reaches radius -5, a corner 5 x sin(45 deg)
-## = 3.536 m behind gate 2's plane and in front of gate 4's.
-const WIDE_GATE_WIDTH: float = 110.0
+## Sector-tolerance boundary: gate 3 (135 degrees) widened to 2 x (R_MAIN 80 + 5) = 170 m reaches radius -5, a
+## corner 5 x sin(45 deg) = 3.536 m behind gate 2's plane and in front of gate 4's.
+const WIDE_GATE_WIDTH: float = 170.0
 const TOL_PASS: float = 3.6
 const TOL_FAIL: float = 3.5
 ## wrap_s boundary: -1e-14 m below the line is under half an ulp of 300 m, so fposmod rounds up to exactly 300.
@@ -80,13 +81,15 @@ const WRAP_BELOW: float = 1e-14
 ## Respawn added for the tie case: kk_index 15 on vertex 8, the same s as kk_index 20.
 const TIE_RESPAWN_INDEX: int = 15
 const TIE_RESPAWN_VERTEX: int = 8
-const TIE_GATE_RESPAWN: Array[int] = [0, 0, 1, 1, 3, 3, 4, 4, 2, 2, 2]
+## Gate 0 wraps to the last respawn of the lap (kk 40, position 4 here).
+const TIE_GATE_RESPAWN: Array[int] = [4, 0, 1, 1, 3, 3, 4, 4, 2, 2, 2]
 ## Big ring: more gates than GDScript's default debug/settings/gdscript/max_call_stack (1024).
 const BIG_RING_GATES: int = 1200
 const DEFAULT_MAX_CALL_STACK: int = 1024
 
 var _query: CollisionQuery = null
 var _settings: CourseBuildSettings = null
+var _context: CourseBuildContext = null
 
 
 func before() -> void:
@@ -94,8 +97,9 @@ func before() -> void:
 
 
 func before_test() -> void:
-	_query = CollisionQuery.create(CollisionFixtures.quadrant_ground([0, 0, 0, 0]).pack_native())
+	_query = BF.query(BF.ground())
 	_settings = CourseBuildSettings.new()
+	_context = BF.context()
 
 
 func after_test() -> void:
@@ -107,7 +111,7 @@ func after_test() -> void:
 # --- helpers ------------------------------------------------------------------------------------
 
 func _build(a: CourseAuthoring) -> CourseBuildResult:
-	return CourseBuilder.new().build(a, _query, _settings)
+	return CourseBuilder.new().build(a, _query, _settings, _context)
 
 
 func _verdict(result: CourseBuildResult, id: StringName) -> CourseCheckLine.Verdict:
@@ -263,14 +267,20 @@ func test_wrap_s_maps_a_result_rounded_to_lap_length_to_zero() -> void:
 	assert_float(CourseBuilder.wrap_s(10.0, 30.0, 100.0)).is_equal(80.0)
 
 
-func test_shortcut_gate_s_is_the_projection_onto_main() -> void:
-	# A shortcut gate at radius R_SHORT on vertex v projects onto a main chord next to vertex v, at
-	# (R_MAIN - R_SHORT) x sin(PI / MAIN_POINTS) from the vertex (the chord leans inward by half the central angle).
+func test_shortcut_gate_s_is_s_main_on_its_branch_route() -> void:
+	# Story 030 replaces story 029's provisional projection (ADR-0004 section 3): a shortcut gate lies on the branch
+	# route (fork at main vertex 8, merge at main vertex 24), so gate_s = s_fork + along / length x (s_merge -
+	# s_fork), along being the branch polyline length up to the gate's vertex.
 	var c: CourseData = _build(BF.shortcut()).course
-	var offset: float = (BF.R_MAIN - BF.R_SHORT) * sin(PI / BF.MAIN_POINTS)
+	var pts: PackedVector3Array = BF.short_points()
+	var cum: PackedFloat64Array = PackedFloat64Array([0.0])
+	for j in range(1, pts.size()):
+		cum.append(cum[j - 1] + pts[j - 1].distance_to(pts[j]))
+	var s_fork: float = _chord() * BF.SHORT_FORK_VERTEX
+	var s_merge: float = _chord() * BF.SHORT_MERGE_VERTEX
 	for k in BF.SHORT_INDICES.size():
-		var at_vertex: float = _chord() * BF.SHORT_VERTICES[k]
-		assert_float(absf(c.gate_s[BF.SHORT_INDICES[k]] - at_vertex)).is_equal_approx(offset, 1e-3)
+		var want: float = s_fork + cum[k + 1] / cum[pts.size() - 1] * (s_merge - s_fork)
+		assert_float(c.gate_s[BF.SHORT_INDICES[k]]).is_equal_approx(want, 1e-3)
 
 
 func test_build_is_deterministic() -> void:
@@ -554,8 +564,9 @@ func test_respawn_default_fails_when_no_respawn_is_behind_a_gate() -> void:
 	assert_int(on_line).is_greater_equal(0)
 	a.respawns.remove_at(on_line)
 	var result: CourseBuildResult = _build(a)
-	_expect(result, CourseBuilder.CHECK_RESPAWN_DEFAULT, FAIL, "gate 0 (s 0.000 m): no respawn has s <= the gate's s")
-	assert_str(result.line(CourseBuilder.CHECK_RESPAWN_DEFAULT).message).contains("gate 1 ")
+	# Gate 0 wraps to the last respawn of the lap (story 030), so gate 1 is the first gate with none behind it.
+	_expect(result, CourseBuilder.CHECK_RESPAWN_DEFAULT, FAIL, "gate 1 (s %.3f m): no respawn has s <= the gate's s" % (_chord() * 4))
+	assert_str(result.line(CourseBuilder.CHECK_RESPAWN_DEFAULT).message).not_contains("gate 0 ")
 	assert_object(result.course).is_null()
 
 

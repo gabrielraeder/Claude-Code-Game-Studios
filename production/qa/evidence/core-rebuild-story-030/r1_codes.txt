@@ -1,0 +1,9 @@
+parse src/core/course/course_builder.gd 0
+parse src/core/course/course_build_context.gd 0
+parse src/core/course/course_build_settings.gd 0
+parse tests/unit/course/course_builder_fixtures.gd 0
+parse tests/unit/course/course_builder_gates_test.gd 0
+parse tests/unit/course/course_builder_routes_test.gd 0
+course 0
+Overall Summary: 74 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+finished
