@@ -7,7 +7,8 @@ extends GdUnitTestSuite
 ## numbers, so every lerp and extrapolation result below is exact in float32 and float64. Rotations are compared with
 ## is_equal_approx (slerp is not exact).
 
-## ADR-0006 "Sync parameters" values (NetConfig has no contact_extrapolation_max yet; story 047), passed to the constructor.
+## ADR-0006 "Sync parameters" values (NetConfig fields; contact_extrapolation_max since story 047), passed to the
+## constructor.
 const BUFFER_SIZE: int = 40
 const MAX_EXTRAPOLATION: float = 0.25
 const CONTACT_EXTRAPOLATION_MAX: float = 0.1

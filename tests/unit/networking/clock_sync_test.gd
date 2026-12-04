@@ -17,7 +17,7 @@ extends GdUnitTestSuite
 ## the end of the 30 s run. The median settle time is printed, not asserted. Measured counts:
 ## production/qa/evidence/core-rebuild-story-045/ac1_sweep_counts.txt (59/60 and 49/60 when the owner chose the bars).
 
-## ADR-0006 "Sync parameters" values (NetConfig has no clock_* fields yet; story 047), passed to the constructor.
+## ADR-0006 "Sync parameters" values (the same as NetConfig's clock_* fields since story 047), passed to the constructor.
 const WINDOW: int = 16
 const DEADBAND: float = 0.002
 const SLEW_RATE: float = 0.02

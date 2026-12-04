@@ -17,9 +17,9 @@ extends RefCounted
 ## runs backwards except on a snap. What a snap means for the tick (catch-up, resync, epoch bump) is RaceClock's
 ## (story 050).
 ##
-## Parameters. ADR-0006 puts them in `NetConfig` (`clock_sample_window` 16, `clock_deadband` 0.002 s,
-## `clock_slew_rate` 0.02 s/s, `clock_snap_threshold` 0.25 s). Those fields do not exist yet (NetConfig's additive fork
-## is story 047), so the values are constructor arguments and the caller passes them from data; nothing is a literal
+## Parameters. They live in `NetConfig` (`clock_sample_window` 16, `clock_deadband` 0.002 s, `clock_slew_rate`
+## 0.02 s/s, `clock_snap_threshold` 0.25 s; ADR-0006 section 7, added in story 047). [method from_config] builds a
+## ClockSync from them; the constructor takes the values themselves, so tests can pass stand-ins. Nothing is a literal
 ## here.
 ##
 ## Allocation: [method add_sample], [method step] and [method synced_session_time] allocate nothing; the sample ring is
@@ -39,8 +39,7 @@ extends RefCounted
 ##
 ## Usage (client):
 ## [codeblock]
-## var clock := ClockSync.new(cfg.clock_sample_window, cfg.clock_deadband, cfg.clock_slew_rate,
-##         cfg.clock_snap_threshold)
+## var clock := ClockSync.from_config(cfg)          # cfg: the core NetConfig (assets/data/core/net_config.tres)
 ## # on each pong:
 ## if not clock.add_sample(pong_t0_usec, pong_t1, pong_t2, Time.get_ticks_usec()):
 ##     anomalies.note_bad_pong()                  # rate-limited by the caller
@@ -92,6 +91,16 @@ func _init(sample_window: int, deadband: float, slew_rate: float, snap_threshold
 	_snap_threshold = p[3]
 	_rtt.resize(_window)
 	_offset.resize(_window)
+
+
+## Builds a ClockSync from cfg's `clock_sample_window`, `clock_deadband`, `clock_slew_rate` and
+## `clock_snap_threshold` (the constructor checks and corrects them as usual). `clock_min_samples` is not a ClockSync
+## parameter: the caller compares it with [method sample_count] before `race_ready`.
+## [codeblock]
+## var clock := ClockSync.from_config(load("res://assets/data/core/net_config.tres") as NetConfig)
+## [/codeblock]
+static func from_config(cfg: NetConfig) -> ClockSync:
+	return ClockSync.new(cfg.clock_sample_window, cfg.clock_deadband, cfg.clock_slew_rate, cfg.clock_snap_threshold)
 
 
 ## Returns `[sample_window, deadband, slew_rate, snap_threshold]` corrected to usable values, with one push_error per

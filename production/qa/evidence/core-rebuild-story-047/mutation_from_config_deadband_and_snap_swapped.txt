@@ -1,0 +1,597 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_sequence_gives_no_prediction_error_sample_and_one_teleport_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_sequence_gives_no_prediction_error_sample_and_one_teleport_count[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_with_the_flagged_record_lost_is_still_one_teleport_and_no_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_with_the_flagged_record_lost_is_still_one_teleport_and_no_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_record_is_a_teleport_with_no_previous_record[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_record_is_a_teleport_with_no_previous_record[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_30m_jump_gives_one_rate_limited_unflagged_jump_anomaly_and_an_error_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_30m_jump_gives_one_rate_limited_unflagged_jump_anomaly_and_an_error_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_jump_lines_are_one_per_interval_with_the_count_since_the_last_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_jump_lines_are_one_per_interval_with_the_count_since_the_last_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_jump_exactly_at_teleport_jump_speed_is_not_an_anomaly_and_2_pow_minus_10_past_it_is[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_jump_exactly_at_teleport_jump_speed_is_not_an_anomaly_and_2_pow_minus_10_past_it_is[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_the_maximum_over_peers_plus_one_send_interval[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_the_maximum_over_peers_plus_one_send_interval[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_takes_each_peers_average_plus_two_deviations[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_takes_each_peers_average_plus_two_deviations[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_clamped_to_its_bounds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_clamped_to_its_bounds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_net_config_new_fields_default_to_the_adr_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_net_config_new_fields_default_to_the_adr_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_net_config_is_the_frozen_config_field_for_field_plus_the_new_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_net_config_is_the_frozen_config_field_for_field_plus_the_new_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_tres_writes_every_new_field_and_the_frozen_tres_none[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_tres_writes_every_new_field_and_the_frozen_tres_none[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shipped_core_tres_clock_fields_equal_the_adr_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shipped_core_tres_clock_fields_equal_the_adr_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_the_window_from_clock_sample_window[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Assertion failed: ClockSync: need 0 <= deadband <= snap_threshold
+   at: ClockSync._init (res://src/networking/clock_sync.gd:85)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/clock_sync.gd:85)
+       [1] from_config (res://src/networking/clock_sync.gd:103)
+       [2] test_from_config_takes_the_window_from_clock_sample_window (res://tests/unit/networking/net_metrics_test.gd:370)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Assertion failed: ClockSync: need 0 <= deadband <= snap_threshold
+   at: ClockSync._init (res://src/networking/clock_sync.gd:85)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/clock_sync.gd:85)
+       [1] from_config (res://src/networking/clock_sync.gd:103)
+       [2] test_from_config_takes_the_window_from_clock_sample_window (res://tests/unit/networking/net_metrics_test.gd:371)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_the_window_from_clock_sample_window (res://tests/unit/networking/net_metrics_test.gd:374)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_the_window_from_clock_sample_window (res://tests/unit/networking/net_metrics_test.gd:375)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_the_window_from_clock_sample_window (res://tests/unit/networking/net_metrics_test.gd:374)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_the_window_from_clock_sample_window (res://tests/unit/networking/net_metrics_test.gd:375)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_the_window_from_clock_sample_window[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 16ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mAssertion failed: ClockSync: need 0 <= deadband <= snap_threshold[0m'[0m[38;2;173;216;230m	at '_init' in res://src/networking/clock_sync.gd:85
+	at 'from_config' in res://src/networking/clock_sync.gd:103
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:370[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mAssertion failed: ClockSync: need 0 <= deadband <= snap_threshold[0m'[0m[38;2;173;216;230m	at '_init' in res://src/networking/clock_sync.gd:85
+	at 'from_config' in res://src/networking/clock_sync.gd:103
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:371[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:374[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:375[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:374[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:375[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:374[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:375[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:374[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:375[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.125000[0m
+ but was
+ [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:377[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.000000[0m
+ but was
+ [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_from_config_takes_the_window_from_clock_sample_window' in res://tests/unit/networking/net_metrics_test.gd:378[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Assertion failed: ClockSync: need 0 <= deadband <= snap_threshold
+   at: ClockSync._init (res://src/networking/clock_sync.gd:85)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/clock_sync.gd:85)
+       [1] from_config (res://src/networking/clock_sync.gd:103)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:388)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:389)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:390)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Assertion failed: ClockSync: need 0 <= deadband <= snap_threshold
+   at: ClockSync._init (res://src/networking/clock_sync.gd:85)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/clock_sync.gd:85)
+       [1] from_config (res://src/networking/clock_sync.gd:103)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:394)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:395)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:396)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Assertion failed: ClockSync: need 0 <= deadband <= snap_threshold
+   at: ClockSync._init (res://src/networking/clock_sync.gd:85)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/clock_sync.gd:85)
+       [1] from_config (res://src/networking/clock_sync.gd:103)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:401)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:402)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config (res://tests/unit/networking/net_metrics_test.gd:403)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 20ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mAssertion failed: ClockSync: need 0 <= deadband <= snap_threshold[0m'[0m[38;2;173;216;230m	at '_init' in res://src/networking/clock_sync.gd:85
+	at 'from_config' in res://src/networking/clock_sync.gd:103
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:388[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:389[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:390[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mAssertion failed: ClockSync: need 0 <= deadband <= snap_threshold[0m'[0m[38;2;173;216;230m	at '_init' in res://src/networking/clock_sync.gd:85
+	at 'from_config' in res://src/networking/clock_sync.gd:103
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:394[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:395[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:396[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mAssertion failed: ClockSync: need 0 <= deadband <= snap_threshold[0m'[0m[38;2;173;216;230m	at '_init' in res://src/networking/clock_sync.gd:85
+	at 'from_config' in res://src/networking/clock_sync.gd:103
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:401[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:402[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:403[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:389[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:390[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.000000[0m
+ but was
+ [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:392[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:395[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:396[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.007813[0m
+ but was
+ [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:398[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:402[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:403[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.375000[0m
+ but was
+ [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:405[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config' in res://tests/unit/networking/net_metrics_test.gd:406[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_frame_counts_posed_frames_and_extrapolated_ones[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_frame_counts_posed_frames_and_extrapolated_ones[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_rtt_first_sample_sets_then_smooths_and_keeps_the_max[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_rtt_first_sample_sets_then_smooths_and_keeps_the_max[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_clock_copies_error_and_offset_and_decode_failures_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Assertion failed: ClockSync: need 0 <= deadband <= snap_threshold
+   at: ClockSync._init (res://src/networking/clock_sync.gd:85)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/clock_sync.gd:85)
+       [1] from_config (res://src/networking/clock_sync.gd:103)
+       [2] test_record_clock_copies_error_and_offset_and_decode_failures_count (res://tests/unit/networking/net_metrics_test.gd:441)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_record_clock_copies_error_and_offset_and_decode_failures_count (res://tests/unit/networking/net_metrics_test.gd:442)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Out of bounds set index '0' (on base: 'PackedFloat64Array')
+   at: ClockSync.add_sample (res://src/networking/clock_sync.gd:148)
+   GDScript backtrace (most recent call first):
+       [0] add_sample (res://src/networking/clock_sync.gd:148)
+       [1] _clock_sample (res://tests/unit/networking/net_metrics_test.gd:362)
+       [2] test_record_clock_copies_error_and_offset_and_decode_failures_count (res://tests/unit/networking/net_metrics_test.gd:443)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_clock_copies_error_and_offset_and_decode_failures_count[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 10ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mAssertion failed: ClockSync: need 0 <= deadband <= snap_threshold[0m'[0m[38;2;173;216;230m	at '_init' in res://src/networking/clock_sync.gd:85
+	at 'from_config' in res://src/networking/clock_sync.gd:103
+	at 'test_record_clock_copies_error_and_offset_and_decode_failures_count' in res://tests/unit/networking/net_metrics_test.gd:441[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_record_clock_copies_error_and_offset_and_decode_failures_count' in res://tests/unit/networking/net_metrics_test.gd:442[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds set index '0' (on base: 'PackedFloat64Array')[0m'[0m[38;2;173;216;230m	at 'add_sample' in res://src/networking/clock_sync.gd:148
+	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_record_clock_copies_error_and_offset_and_decode_failures_count' in res://tests/unit/networking/net_metrics_test.gd:443[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_record_clock_copies_error_and_offset_and_decode_failures_count' in res://tests/unit/networking/net_metrics_test.gd:442[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at '_clock_sample' in res://tests/unit/networking/net_metrics_test.gd:362
+	at 'test_record_clock_copies_error_and_offset_and_decode_failures_count' in res://tests/unit/networking/net_metrics_test.gd:443[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.125000[0m
+ but was
+ [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_record_clock_copies_error_and_offset_and_decode_failures_count' in res://tests/unit/networking/net_metrics_test.gd:448[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.000000[0m
+ but was
+ [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_record_clock_copies_error_and_offset_and_decode_failures_count' in res://tests/unit/networking/net_metrics_test.gd:449[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 18 test cases | 18 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 277ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 18 test cases | 18 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (18/18)[0m
+[38;2;233;150;122mTotal execution time: 277ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_629/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_629/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

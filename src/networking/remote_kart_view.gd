@@ -51,9 +51,9 @@ extends RefCounted
 ## gives the same answer.
 ##
 ## Parameters. ADR-0006 "Sync parameters" puts them in `NetConfig` (`snapshot_buffer_size` 40, `max_extrapolation`
-## 0.25 s, `contact_extrapolation_max` 0.1 s). `contact_extrapolation_max` does not exist yet (story 047), so all three
-## are constructor arguments the caller passes from data; nothing is a literal here. `tick_dt` is SIM_DT (ADR-0001), passed
-## in so tests can use a dyadic stand-in.
+## 0.25 s, `contact_extrapolation_max` 0.1 s; the last added in story 047). All three are constructor arguments the
+## caller passes from that data, so tests can pass stand-ins; nothing is a literal here. `tick_dt` is SIM_DT
+## (ADR-0001), passed in so tests can use a dyadic stand-in.
 ##
 ## Allocation: [method push], [method sample], [method lap_at] and [method contact_eligible] allocate nothing; the ring and
 ## its records are built once in [method _init]. Threads: single-thread only (the main thread, where networking runs).

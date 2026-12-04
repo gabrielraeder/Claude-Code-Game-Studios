@@ -1,12 +1,12 @@
 # Story 047: NetMetrics (TD-010) and NetConfig fork
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-04
 
 ## Context
 
@@ -32,6 +32,7 @@
 - [ ] **Anomaly.** An unflagged 30 m jump produces one rate-limited `unflagged_jump` anomaly (ADR-0006 Validation 6).
 - [ ] **View delay.** `view_delay` equals the maximum over peers (ADR-0006 Validation 6).
 - [ ] **NetConfig.** The new fields, including `contact_extrapolation_max`, are added additively with defaults and `##` comments, and `assets/data/core/net_config.tres` is forked from `assets/data/net/net_config.tres` with the new values; the frozen game is unchanged (ADR-0006 Migration Plan step 3).
+- [ ] **Clock fields and factory.** NetConfig carries `clock_sample_window` 16, `clock_min_samples` 4, `clock_deadband` 0.002, `clock_slew_rate` 0.02, `clock_snap_threshold` 0.25, `catch_up_ticks_max` 3 and `resync_ticks` 30 (ADR-0006 §7 values); `ClockSync.from_config(cfg)` builds a ClockSync from them, and a test asserts the shipped `.tres` defaults equal these values (owner decision 2026-12-04, from story 045's review).
 
 ---
 

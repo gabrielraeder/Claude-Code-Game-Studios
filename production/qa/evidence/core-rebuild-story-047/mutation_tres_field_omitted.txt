@@ -1,0 +1,89 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_sequence_gives_no_prediction_error_sample_and_one_teleport_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_sequence_gives_no_prediction_error_sample_and_one_teleport_count[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_with_the_flagged_record_lost_is_still_one_teleport_and_no_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_with_the_flagged_record_lost_is_still_one_teleport_and_no_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_record_is_a_teleport_with_no_previous_record[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_record_is_a_teleport_with_no_previous_record[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_30m_jump_gives_one_rate_limited_unflagged_jump_anomaly_and_an_error_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_30m_jump_gives_one_rate_limited_unflagged_jump_anomaly_and_an_error_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_jump_lines_are_one_per_interval_with_the_count_since_the_last_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_jump_lines_are_one_per_interval_with_the_count_since_the_last_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_jump_exactly_at_teleport_jump_speed_is_not_an_anomaly_and_2_pow_minus_10_past_it_is[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_jump_exactly_at_teleport_jump_speed_is_not_an_anomaly_and_2_pow_minus_10_past_it_is[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_the_maximum_over_peers_plus_one_send_interval[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_the_maximum_over_peers_plus_one_send_interval[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_takes_each_peers_average_plus_two_deviations[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_takes_each_peers_average_plus_two_deviations[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_clamped_to_its_bounds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_clamped_to_its_bounds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_net_config_new_fields_default_to_the_adr_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_net_config_new_fields_default_to_the_adr_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_net_config_is_the_frozen_config_field_for_field_plus_the_new_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_net_config_is_the_frozen_config_field_for_field_plus_the_new_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_tres_writes_every_new_field_and_the_frozen_tres_none[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_tres_writes_every_new_field_and_the_frozen_tres_none[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mcore lacks resync_ticks[0m[38;2;173;216;230m	at 'test_core_tres_writes_every_new_field_and_the_frozen_tres_none' in res://tests/unit/networking/net_metrics_test.gd:339[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shipped_core_tres_clock_fields_equal_the_adr_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shipped_core_tres_clock_fields_equal_the_adr_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_the_window_from_clock_sample_window[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_the_window_from_clock_sample_window[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_frame_counts_posed_frames_and_extrapolated_ones[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_frame_counts_posed_frames_and_extrapolated_ones[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_rtt_first_sample_sets_then_smooths_and_keeps_the_max[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_rtt_first_sample_sets_then_smooths_and_keeps_the_max[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_clock_copies_error_and_offset_and_decode_failures_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_clock_copies_error_and_offset_and_decode_failures_count[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 18 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 201ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 18 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (18/18)[0m
+[38;2;233;150;122mTotal execution time: 201ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_632/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_632/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

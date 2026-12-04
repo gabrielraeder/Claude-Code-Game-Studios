@@ -2,7 +2,8 @@ class_name NetConfig
 extends Resource
 ## Network tuning data (story 002). Every number the sync design depends on lives here, not
 ## in code: send rate, view-delay bounds, extrapolation cap, clock sync, ranking debounce,
-## start grid. Loaded from assets/data/net/net_config.tres and injected into Main.
+## start grid. The frozen game loads assets/data/net/net_config.tres and injects it into Main; the new core loads
+## assets/data/core/net_config.tres, which adds the core rebuild fields at the end (story 047).
 
 ## UDP port the host listens on and clients join.
 @export var port: int = 24680
@@ -61,3 +62,27 @@ extends Resource
 @export var bot_push_mult: float = 0.35
 ## Push-apart passes per tick after bumps (clusters of karts need more than one pass).
 @export var contact_passes: int = 3
+
+# --- Core rebuild fields (ADR-0006 Migration Plan step 3; core-rebuild story 047). Added additively: the frozen game
+# (src/legacy/, assets/data/net/net_config.tres) never reads them; the new core loads assets/data/core/net_config.tres.
+
+## Seconds a remote kart may run past its newest record (extrapolated) or be held on a record (before the oldest, or
+## for a teleport) and still take part in contact; past it the drawn pose could bump falsely. 0.1 s is three lost sends
+## at 30 Hz (ADR-0003 v4, ADR-0006 section 8; the HELD cap is the owner's decision of 2026-12-04).
+@export var contact_extrapolation_max: float = 0.1
+## Ping/pong samples ClockSync's minimum-RTT filter spans: 16, about 8 s at ping_interval 0.5 s (ADR-0006 section 7).
+@export var clock_sample_window: int = 16
+## Accepted clock samples a client needs before it may reply race_ready OK (ADR-0006 sections 6 and 7).
+@export var clock_min_samples: int = 4
+## Clock error, seconds, that ClockSync leaves alone (no slew).
+@export var clock_deadband: float = 0.002
+## Seconds of clock offset change per second of real time while slewing (a 50 ms error closes in 2.5 s). Must stay
+## below 1, or race time could stand still or run backwards.
+@export var clock_slew_rate: float = 0.02
+## Clock error, seconds, above which ClockSync snaps the offset instead of slewing.
+@export var clock_snap_threshold: float = 0.25
+## Most sim ticks run in one physics frame while catching up with the target tick (ADR-0001 section 5).
+@export var catch_up_ticks_max: int = 3
+## Ticks still behind the target after catch-up at which the local tick jumps to the target (30 = 0.5 s; ADR-0001
+## section 5).
+@export var resync_ticks: int = 30

@@ -1,0 +1,10 @@
+Story 047 gates, run on the UNCOMMITTED story 047 working tree over HEAD 413bb3e (the story 047 commit was refused by the
+permission system; nothing of story 047 is committed). Failures from other agents' files, recorded and not fixed:
+- core_greps exit 1, two rules, both on story 030 (course line) files:
+  - "native suites call the shared hash helper": tests/unit/course/course_builder_fixtures.gd;
+  - "mover keys (key_pos) are read only inside the collision code (story 067)": src/core/course/course_builder.gd:1512-1513.
+- regression: core_greps (the same two rules) and native_negative classdb_fed_greps_on_the_real_tree_pass (the same
+  core_greps run on the real tree) FAIL. The other 8 checks PASS, including item_net, net_stress and the trace compare
+  against the golden set.
+Story 047's own results: parse 7/7 OK, build_native --check 0, full unit 1109 cases 0 failures (golden hash test
+PASSED, GOLDEN_RUN_SHA256 1714af9c... unchanged), frozen files (src/legacy, assets/data/net) diff 0 lines.
