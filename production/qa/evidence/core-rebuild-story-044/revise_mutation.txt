@@ -1,0 +1,43 @@
+head c815806
+mutant bake_before_source exit 100 killed
+race_config_test.gd > test_check_package_source_mismatch_is_2_even_when_bake_key_also_differs FAILED 4ms
+Statistics: 7 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 88ms
+Overall Summary: 71 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant empty_source_matches exit 100 killed
+race_config_test.gd > test_check_package_empty_source_is_a_source_mismatch_even_against_an_empty_config FAILED 5ms
+Statistics: 8 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 96ms
+Overall Summary: 72 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant bump_owner_victim exit 100 killed
+net_event_codec_test.gd > test_owner_slot_is_from_slot_for_bump_not_to_slot FAILED 5ms
+Statistics: 8 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 93ms
+Overall Summary: 73 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant size_less_than exit 100 killed
+net_event_codec_test.gd > test_empty_short_or_long_buffers_are_refused_for_every_kind FAILED 5ms
+Statistics: 12 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 140ms
+Overall Summary: 77 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_slot_range exit 100 killed
+net_event_codec_test.gd > test_encode_refuses_out_of_range_fields_and_wrong_buffer_sizes_and_writes_nothing FAILED 5ms
+Statistics: 14 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 155ms
+Overall Summary: 79 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant swap_item_seq_tick exit 100 killed
+net_event_codec_test.gd > test_each_kind_encodes_to_its_golden_bytes FAILED 4ms
+Statistics: 16 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 172ms
+Overall Summary: 81 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant version_less_than exit 100 killed
+race_config_test.gd > test_a_newer_version_encodes_but_decode_refuses_it FAILED 4ms
+Statistics: 15 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 156ms
+Overall Summary: 79 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant bot_any_owner exit 100 killed
+race_config_test.gd > test_encode_refuses_invalid_fields_with_empty_bytes FAILED 5ms
+Statistics: 12 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 128ms
+Overall Summary: 76 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant mirror_dropped exit 100 killed
+race_config_test.gd > test_round_trip_is_exact_for_track_identity_mirror_seed_and_slots FAILED 5ms
+Statistics: 1 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 33ms
+Overall Summary: 65 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant seed_u32 exit 100 killed
+race_config_test.gd > test_round_trip_seed_edges_zero_max_min_and_minus_one FAILED 4ms
+Statistics: 3 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 50ms
+Overall Summary: 67 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+restored diff lines 0
+finished

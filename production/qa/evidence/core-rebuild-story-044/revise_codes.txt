@@ -1,0 +1,53 @@
+head c815806 story_files_diff_lines 0
+parse src/networking/net_event.gd 0
+parse src/networking/race_slot.gd 0
+parse src/networking/net_event_codec.gd 0
+parse src/networking/race_config.gd 0
+parse tests/unit/networking/net_event_codec_test.gd 0
+parse tests/unit/networking/race_config_test.gd 0
+check 0
+core_greps 0
+unit 100
+  res://tests/unit/course/course_builder_gates_test.gd > test_lifted_pose_raises_a_tilted_gate_half_its_height_along_its_up FAILED 5ms
+Statistics: 1 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 59ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_sizes_match_the_adr_table_and_unknown_kinds_have_none PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_kind_of_reads_each_kind_byte_first PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_bump_round_trips_every_field PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_bump_round_trips_edge_values_and_clamps_f16_overflow PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_item_hit_round_trips_every_field_with_both_blocked_values_and_edges PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_hazard_hit_round_trips_every_field_with_edges PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_finish_round_trips_f64_time_exactly_with_edges PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_owner_slot_is_from_slot_for_bump_not_to_slot PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_owner_slot_is_victim_for_item_hit PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_owner_slot_is_slot_for_hazard_hit_and_finish PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_owner_slot_and_kind_of_return_minus_one_for_unknown_kinds PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_empty_short_or_long_buffers_are_refused_for_every_kind PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_decode_refuses_non_finite_floats_and_bad_blocked_and_leaves_out_untouched PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_encode_refuses_out_of_range_fields_and_wrong_buffer_sizes_and_writes_nothing PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_each_encoder_refuses_a_buffer_one_byte_short_or_long_and_leaves_it_zero PASSED 4ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_each_kind_encodes_to_its_golden_bytes PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_decode_refuses_slot_fields_of_32_and_255_for_every_kind PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_a_second_decode_keeps_the_other_kinds_fields PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_round_trip_is_exact_for_track_identity_mirror_seed_and_slots PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_round_trip_mirror_false_and_true_both_survive PASSED 4ms
+  res://tests/unit/networking/race_config_test.gd > test_round_trip_seed_edges_zero_max_min_and_minus_one PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_round_trip_field_edges_and_the_largest_config_stays_under_1_kb PASSED 6ms
+  res://tests/unit/networking/race_config_test.gd > test_check_package_ok_when_source_and_bake_match PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_check_package_track_missing_is_1_whatever_the_hashes PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_check_package_source_mismatch_is_2_even_when_bake_key_also_differs PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_check_package_empty_source_is_a_source_mismatch_even_against_an_empty_config PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_check_package_bake_mismatch_is_3_when_only_bake_key_differs PASSED 4ms
+  res://tests/unit/networking/race_config_test.gd > test_check_package_works_on_a_decoded_config PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_owner_of_returns_the_slot_owner_or_minus_one PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_encode_refuses_invalid_fields_with_empty_bytes PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_decode_refuses_wrong_version_and_wrong_lengths PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_decode_refuses_out_of_range_bytes PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_a_newer_version_encodes_but_decode_refuses_it PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_decode_refuses_a_zero_key_length_with_an_otherwise_consistent_length PASSED 4ms
+  res://tests/unit/networking/race_config_test.gd > test_character_range_edges_on_track_key_and_hashes PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_bot_rows_must_be_owned_by_the_host_on_encode_and_decode PASSED 5ms
+  res://tests/unit/networking/race_config_test.gd > test_decode_refuses_slot_count_33_and_key_length_255_on_a_short_buffer PASSED 4ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 15ms
+Overall Summary: 933 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 1
+finished
