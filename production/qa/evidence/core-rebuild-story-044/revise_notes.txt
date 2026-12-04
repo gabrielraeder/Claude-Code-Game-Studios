@@ -1,0 +1,14 @@
+Story 044 review-revision gate run (revise_run.sh at HEAD c815806; story 044 revisions are commit 555f94c).
+
+Story 044 results: parse 0 for all 6 story files; build --check 0; core_greps 0; 37/37 story 044 tests PASSED;
+golden hash test (race_sim_drive_wiring_test) PASSED; regression 9/10 with every network check (item_net, net_stress, bump)
+and the trace compare vs golden passing. Mutation: 10/10 mutants killed, restored diff 0 (revise_mutation.txt).
+
+Failures not owned by story 044 (no story 044 file is involved; not fixed here):
+- unit 100: tests/unit/course/course_builder_gates_test.gd > test_lifted_pose_raises_a_tilted_gate_half_its_height_along_its_up
+  FAILED (933 cases, 1 failure). src/core/course/course_builder.gd had an uncommitted change at the time (story 029 in progress).
+- regression 1: native_negative failure owned by story 029 (in progress), not 044. Case greps_course_pipeline_limits
+  (exit 0, wanted 1), the story 029 case added in c815806.
+
+revise_rerun.sh (untracked, not committed) was started to re-run those two parts once the course tree was clean; it was stopped in
+its wait loop at the coordinator's instruction before it took the lock, so it produced no results.
