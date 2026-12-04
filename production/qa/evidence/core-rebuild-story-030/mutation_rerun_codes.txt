@@ -1,0 +1,11 @@
+head cd1eeb1 builder_diff_lines_before 0
+reachability_removed | test_structure_fails_on_an_unreachable_gate | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_structure_fails_on_an_unreachable_gate FAILED 207ms
+    Statistics: 36 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 6s 692ms
+    Overall Summary: 36 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+closed_route_not_unwrapped | test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing FAILED 167ms
+    Statistics: 36 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 6s 591ms
+    Overall Summary: 36 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+builder diff lines after restore: 0
+finished

@@ -10,7 +10,9 @@ MUTANTS = [
 		"test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length"),
 	("branch_s_not_interpolated", "return s_fork + (along / length) * (s_merge - s_fork) if length > 0.0 else s_fork",
 		"return s_fork", "test_branch_fork_merge_and_s_main_are_interpolated"),
-	("closed_route_not_unwrapped", "offset += lap", "offset += 0.0",
+	# closed_route_not_unwrapped ("offset += lap" -> "offset += 0.0") SURVIVED in the first run: an equivalent mutant
+	# (the while loop re-unwraps every sample against prev), replaced by the unwrap loop itself.
+	("closed_route_not_unwrapped", "while v < prev - lap / 2.0:", "while false:",
 		"test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing"),
 	("pad_from_id_not_kind", "if t.kind == KIND_BOOST_PAD and pad_ref[s] < 0:", "if t.id == 7 and pad_ref[s] < 0:",
 		"test_pad_span_follows_the_surface_kind_not_the_id"),
@@ -18,7 +20,7 @@ MUTANTS = [
 	("fork_tolerance_doubled", "var tol: float = st.settings.fork_merge_tolerance_m", "var tol: float = st.settings.fork_merge_tolerance_m * 2.0",
 		"test_routes_fails_when_a_fork_is_beyond_the_tolerance"),
 	# AC 2: structure
-	("reachability_removed", "		if not off.is_empty():\n", "		if false:\n", "test_structure_fails_on_an_unreachable_gate"),
+	("reachability_removed", "if not off.is_empty():", "if false:", "test_structure_fails_on_an_unreachable_gate"),
 	("grid_count_unchecked", "if grid.size() != CourseData.GRID_SLOTS:", "if grid.size() > CourseData.GRID_SLOTS:",
 		"test_structure_fails_on_each_rule"),
 	# AC 3: respawn invariants
