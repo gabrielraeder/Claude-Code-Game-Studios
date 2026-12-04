@@ -1,12 +1,12 @@
 # Story 030: CourseBuilder: routes, spans, respawn and grid checks
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-04
 
 ## Context
 
@@ -37,6 +37,9 @@
 
 ## Implementation Notes
 
+- Owner decision 2026-12-04: add four `##`-commented fields to `CourseBuildSettings` and `assets/data/core/course_build_settings.tres`: `respawn_drop_max_m` 40.0, `first_corner_min_m` 60.0, `first_corner_angle_deg` 15.0, `grid_spacing_margin_m` 0.5. The largest kart radius comes from vehicle data, passed in, never a literal.
+- Owner decision 2026-12-04 (story 029 review): the structure line also FAILs gates no lap path reaches (reachability). Gate 0's default respawn is the last respawn of the lap (wrap), since no respawn can sit behind the line.
+
 - Lateral wall sweeps derive `WALL_OPENING` / `OPEN_EDGE` (no wall `opening` field, ADR-0002 v5.1).
 
 ---
@@ -51,10 +54,17 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Changed by the story (2026-12-04).*
 
-- `src/core/course/course_builder.gd` (routes, spans, invariants)
-- `tests/unit/course/course_builder_routes_test.gd` (new)
+- `src/core/course/course_builder.gd` (routes, spans, s_main, respawn and grid invariants, sectors and fallback; BUILDER_VERSION 2)
+- `src/core/course/course_build_context.gd` (new: the SurfaceSet, vehicles and movers passed to `build()`, ADR-0004 v3.2)
+- `src/core/course/course_build_settings.gd` and `assets/data/core/course_build_settings.tres` (the four owner fields)
+- `tests/unit/course/course_builder_fixtures.gd` and `tests/unit/course/course_builder_gates_test.gd` (complete legal courses, owner decision 2026-12-04)
+- `docs/architecture/adr-0004-course-data-format.md` (v3.2 amendment, §14 signature)
+- `src/core/collision/mover_def.gd` (new `sweeps_point(p, r)`; the mover sweep moved here for the key_pos rule)
+- `tests/unit/course/course_builder_routes_test.gd` (new, 36 tests)
+- `production/epics/core-rebuild/story-052-castle-features-and-hazards.md`, `story-053-castle-items.md` (one note each)
+- Evidence: `production/qa/evidence/core-rebuild-story-030/`
 
 ---
 
@@ -68,7 +78,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/course/course_builder_routes_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (2026-12-04)
 
 ---
 

@@ -38,6 +38,7 @@
 ## Implementation Notes
 
 - O(1) amortised sector cursor; no per-call scan of a whole route (`architecture.md` rule).
+- From story 030 (2026-12-04): measure a point's distance outside a sector per plane, `max(0, -d_a) + max(0, d_b)` (the builder's `_sector_of`), not from `t = d_a / (d_a - d_b)`, which goes negative past both planes of non-parallel gates. The ADR-0004 test "respawning at gate 0's wrapped respawn changes neither progress nor lap" has its runtime half here (story 030 covered the builder half).
 
 ---
 
