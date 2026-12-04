@@ -42,7 +42,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 22 | 019 | DriveState trick boost and pads | Logic | Complete | ADR-0003 |
 | 23 | 020 | DriveState surface transitions, rubble, determinism and boundary | Logic | Complete | ADR-0003 |
 | 24 | 021 | KartBody moving platforms | Logic | Complete | ADR-0003, ADR-0002 |
-| 25 | 022 | Kart contact solver: local pairs and broadphase | Logic | Ready | ADR-0003 |
+| 25 | 022 | Kart contact solver: local pairs and broadphase | Logic | In Progress | ADR-0003 |
 | 26 | 023 | Kart contact solver: remote karts, events, merge and freeze | Logic | Ready | ADR-0003 |
 | 27 | 024 | Kart determinism, boundary greps and contact budget | Integration | Ready | ADR-0003 |
 | 28 | 025 | Parity harness: trace pilot and frozen-kart noise floor | Integration | In Progress | ADR-0003, ADR-0001 |
@@ -50,7 +50,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 30 | 027 | Checkpoint A1: owner drift and feel sign-off | Visual/Feel | Ready | ADR-0003, ADR-0002 |
 | 31 | 028 | CourseData schema, tuning, build settings and mirror | Logic | Complete | ADR-0004 |
 | 32 | 029 | CourseBuilder: gates, key groups and defaults | Logic | Complete | ADR-0004 |
-| 33 | 030 | CourseBuilder: routes, spans, respawn and grid checks | Logic | In Progress | ADR-0004 |
+| 33 | 030 | CourseBuilder: routes, spans, respawn and grid checks | Logic | Complete | ADR-0004 |
 | 34 | 031 | CourseProgress sector cursor, smoothing, wrong way and off course | Logic | Ready | ADR-0004 |
 | 35 | 032 | CourseProgress lap rule, respawn and grid | Logic | Ready | ADR-0004 |
 | 36 | 033 | Race ranking, progress determinism and benchmark | Integration | Ready | ADR-0004 |
