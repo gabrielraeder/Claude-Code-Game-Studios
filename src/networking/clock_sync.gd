@@ -100,6 +100,7 @@ func _init(sample_window: int, deadband: float, slew_rate: float, snap_threshold
 ## var clock := ClockSync.from_config(load("res://assets/data/core/net_config.tres") as NetConfig)
 ## [/codeblock]
 static func from_config(cfg: NetConfig) -> ClockSync:
+	assert(cfg != null, "ClockSync.from_config: cfg is required")
 	return ClockSync.new(cfg.clock_sample_window, cfg.clock_deadband, cfg.clock_slew_rate, cfg.clock_snap_threshold)
 
 

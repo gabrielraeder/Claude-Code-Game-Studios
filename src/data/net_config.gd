@@ -86,3 +86,10 @@ extends Resource
 ## Ticks still behind the target after catch-up at which the local tick jumps to the target (30 = 0.5 s; ADR-0001
 ## section 5).
 @export var resync_ticks: int = 30
+## Speed, m/s, above which a remote kart's move between two records with the same teleport epoch is logged as an
+## unflagged_jump anomaly (NetMetrics; ADR-0006 section 9). Anomaly detection only, never gameplay: well above the top
+## boosted speed (> 1.5 x).
+@export var teleport_jump_speed: float = 120.0
+## Seconds between two log lines of one NetMetrics anomaly kind; each line carries the count since the last one
+## (ADR-0006 section 9).
+@export var anomaly_log_interval: float = 1.0

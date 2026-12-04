@@ -25,10 +25,9 @@ extends RefCounted
 ## of that kind, or by [method flush_anomaly_log] once the interval has passed. Lines go to the injected `log_line`
 ## Callable (print when none is given).
 ##
-## Parameters. `send_hz`, `view_delay_min`, `view_delay_max`, `view_delay_smoothing` and `rtt_smoothing` come from the
-## injected [NetConfig]. `teleport_jump_speed` (ADR-0006: 120 m/s) and `anomaly_log_interval` (1 s) are constructor
-## arguments the caller passes from data: story 047's NetConfig field list does not include them, so where they live is
-## an open owner item. `tick_dt` is SIM_DT, passed in so tests can use a dyadic stand-in.
+## Parameters. `send_hz`, `view_delay_min`, `view_delay_max`, `view_delay_smoothing`, `rtt_smoothing`,
+## `teleport_jump_speed` (120 m/s) and `anomaly_log_interval` (1 s) are read from the injected [NetConfig] when used, so a
+## tuned value applies at once. `tick_dt` is SIM_DT, passed in so tests can use a dyadic stand-in.
 ##
 ## Not here (later stories): byte counting at the send sites and per RPC (story 048, NetLink), and the CSV net log and
 ## `[net-summary]` port (composition root).
@@ -39,7 +38,7 @@ extends RefCounted
 ##
 ## Usage:
 ## [codeblock]
-## var metrics := NetMetrics.new(cfg, NativeBootCheck.SIM_DT, teleport_jump_speed, anomaly_log_interval)
+## var metrics := NetMetrics.new(cfg, NativeBootCheck.SIM_DT)   # cfg: assets/data/core/net_config.tres
 ## # per decoded record, after the view accepted it:
 ## if view.push(rec):
 ##     metrics.record_prediction(prev[rec.slot], rec, view.last_push_teleported, now)
@@ -49,8 +48,8 @@ extends RefCounted
 
 ## Anomaly kind: a record with the same epoch as the one before moved faster than `teleport_jump_speed`.
 const UNFLAGGED_JUMP: StringName = &"unflagged_jump"
-## The "2 * late_dev" of ADR-0006 section 8's view-delay formula: a margin of two deviations. A formula constant of the
-## ADR, not a NetConfig field (story 047's field list is closed).
+## The "2 * late_dev" of ADR-0006 section 8's view-delay formula: a margin of two deviations. Part of the ADR's
+## formula, kept in code with it (not a NetConfig field).
 const LATE_DEV_MARGIN: float = 2.0
 
 ## Seconds remote karts are drawn behind synced race time: the maximum over peers (see the class doc).
@@ -77,8 +76,6 @@ var decode_failures: int = 0
 
 var _cfg: NetConfig
 var _tick_dt: float = 0.0
-var _teleport_jump_speed: float = 0.0
-var _anomaly_log_interval: float = 0.0
 var _log_line: Callable
 ## Per source peer: smoothed lateness and its deviation, seconds.
 var _late_avg: Dictionary[int, float] = {}
@@ -90,22 +87,16 @@ var _anomaly_last_line: Dictionary[StringName, float] = {}
 var _has_rtt: bool = false
 
 
-## cfg: the core NetConfig. tick_dt: seconds per sim tick (SIM_DT). teleport_jump_speed: m/s above which a same-epoch
-## move is an unflagged jump. anomaly_log_interval: seconds between two lines of one anomaly kind. log_line: receives
-## each anomaly line (print when not valid); it must not hold this object strongly (RefCounted cycle).
+## cfg: the core NetConfig (every tuning value, see the class doc). tick_dt: seconds per sim tick (SIM_DT). log_line:
+## receives each anomaly line (print when not valid); it must not hold this object strongly (RefCounted cycle).
 ## [codeblock]
-## var metrics := NetMetrics.new(cfg, NativeBootCheck.SIM_DT, jump_speed, log_interval)
+## var metrics := NetMetrics.new(cfg, NativeBootCheck.SIM_DT)
 ## [/codeblock]
-func _init(cfg: NetConfig, tick_dt: float, teleport_jump_speed: float, anomaly_log_interval: float,
-		log_line: Callable = Callable()) -> void:
+func _init(cfg: NetConfig, tick_dt: float, log_line: Callable = Callable()) -> void:
 	assert(cfg != null, "NetMetrics: cfg is required")
 	assert(tick_dt > 0.0, "NetMetrics: tick_dt must be positive")
-	assert(teleport_jump_speed > 0.0 and anomaly_log_interval >= 0.0,
-			"NetMetrics: need teleport_jump_speed > 0 and anomaly_log_interval >= 0")
 	_cfg = cfg
 	_tick_dt = tick_dt
-	_teleport_jump_speed = teleport_jump_speed
-	_anomaly_log_interval = anomaly_log_interval
 	_log_line = log_line
 	_update_view_delay()
 
@@ -159,7 +150,7 @@ func record_prediction(a: NetKartRecord, b: NetKartRecord, b_teleported: bool, n
 	prediction_samples += 1
 	prediction_error_sum += err
 	prediction_error_max = maxf(prediction_error_max, err)
-	if (b.position - a.position).length() > _teleport_jump_speed * dt:
+	if (b.position - a.position).length() > _cfg.teleport_jump_speed * dt:
 		note_anomaly(UNFLAGGED_JUMP, now)
 
 
@@ -255,7 +246,7 @@ func anomaly_count(kind: StringName) -> int:
 
 
 func _maybe_log(kind: StringName, now: float) -> bool:
-	if _anomaly_last_line.has(kind) and now - _anomaly_last_line[kind] < _anomaly_log_interval:
+	if _anomaly_last_line.has(kind) and now - _anomaly_last_line[kind] < _cfg.anomaly_log_interval:
 		return false
 	var line: String = "[net-anomaly] %s count=%d" % [kind, _anomaly_unlogged[kind]]
 	_anomaly_last_line[kind] = now

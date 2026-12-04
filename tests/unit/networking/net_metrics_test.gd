@@ -9,9 +9,14 @@ extends GdUnitTestSuite
 ## Times are injected; nothing reads a clock or the network. The NetConfig block loads the two shipped .tres files: the
 ## criterion is about those files.
 
-## ADR-0006 section 9 values, passed to the constructor (story 047's NetConfig field list does not include them).
+## ADR-0006 section 9 values (the NetConfig defaults), set on the test config explicitly.
 const TELEPORT_JUMP_SPEED: float = 120.0
 const ANOMALY_LOG_INTERVAL: float = 1.0
+## Non-default stand-ins that show NetMetrics reads the two fields from its config: 64 m/s makes the jump threshold
+## over 1/32 s exactly 2 m, so a 3 m move (under the ADR's 3.75 m) is a jump; a 0.5 s log interval.
+const CFG_JUMP_SPEED: float = 64.0
+const CFG_LOG_INTERVAL: float = 0.5
+const JUMP_3M: Vector3 = Vector3(3.0, 0.0, 0.0)
 ## Dyadic stand-ins (see the header).
 const TICK_DT: float = 0.015625
 const SEND_HZ: float = 32.0
@@ -66,11 +71,14 @@ const ADR_CLOCK_SLEW_RATE: float = 0.02
 const ADR_CLOCK_SNAP_THRESHOLD: float = 0.25
 const ADR_CATCH_UP_TICKS_MAX: int = 3
 const ADR_RESYNC_TICKS: int = 30
+const ADR_TELEPORT_JUMP_SPEED: float = 120.0
+const ADR_ANOMALY_LOG_INTERVAL: float = 1.0
 ## Existing fields the new core relies on (story 047 brief: confirm they are in the core config).
 const ADR_SNAPSHOT_BUFFER_SIZE: int = 40
 const ADR_MAX_EXTRAPOLATION: float = 0.25
 const NEW_FIELDS: Array[String] = ["contact_extrapolation_max", "clock_sample_window", "clock_min_samples",
-		"clock_deadband", "clock_slew_rate", "clock_snap_threshold", "catch_up_ticks_max", "resync_ticks"]
+		"clock_deadband", "clock_slew_rate", "clock_snap_threshold", "catch_up_ticks_max", "resync_ticks",
+		"teleport_jump_speed", "anomaly_log_interval"]
 
 ## ClockSync.from_config fixtures: dyadic, distinct values so a swapped field shows.
 const CLOCK_BASE: float = 2.0
@@ -79,9 +87,20 @@ const RTT_CLEAN_USEC: int = 125000
 const RTT_QUEUED_USEC: int = 250000
 const CFG_DEADBAND: float = 0.0625
 const CFG_SLEW_RATE: float = 0.5
-const CFG_SNAP_THRESHOLD: float = 0.25
-const CFG_SNAP_ERR: float = 0.375
+## Snap threshold 0.5 (default 0.25): an error of 0.375 slews here (it would snap at the default), 0.625 snaps.
+const CFG_SNAP_THRESHOLD: float = 0.5
+const CFG_SLEW_ERR: float = 0.375
+const CFG_SNAP_ERR: float = 0.625
 const CLOCK_DT: float = 0.015625
+
+## A record far off its prediction but slow (G2): a at 0 with 200 m/s, b 1/32 s later at 0.25 m; predicted 6.25 m, so
+## the error is 6 m while the move (0.25 m) is far under the 3.75 m jump threshold.
+const VEL_FAST: Vector3 = Vector3(200.0, 0.0, 0.0)
+const POS_SLOW_B: Vector3 = Vector3(0.25, 0.0, 0.0)
+const ERR_FAST: float = 6.0
+## A lateness below zero (the clock reads a record as early): -1/64 s, so the only peer's term plus 1/32 s is 1/64 s.
+const LATE_NEGATIVE: float = -0.015625
+const DELAY_FROM_NEGATIVE: float = 0.015625
 
 ## RTT samples (seconds) for the smoothing check: first sets, second is lerped by rtt_smoothing 0.25.
 const RTT_1: float = 0.125
@@ -94,12 +113,13 @@ func _cfg() -> NetConfig:
 	cfg.send_hz = SEND_HZ
 	cfg.view_delay_smoothing = SMOOTHING
 	cfg.rtt_smoothing = SMOOTHING
+	cfg.teleport_jump_speed = TELEPORT_JUMP_SPEED
+	cfg.anomaly_log_interval = ANOMALY_LOG_INTERVAL
 	return cfg
 
 
 func _metrics(lines: Array[String] = []) -> NetMetrics:
-	return NetMetrics.new(_cfg(), TICK_DT, TELEPORT_JUMP_SPEED, ANOMALY_LOG_INTERVAL,
-			func(line: String) -> void: lines.append(line))
+	return NetMetrics.new(_cfg(), TICK_DT, func(line: String) -> void: lines.append(line))
 
 
 func _rec(tick: int, epoch: int, pos: Vector3, vel: Vector3) -> NetKartRecord:
@@ -205,7 +225,16 @@ func test_unflagged_30m_jump_gives_one_rate_limited_unflagged_jump_anomaly_and_a
 	assert_array(lines).is_equal(["[net-anomaly] unflagged_jump count=1"])
 	assert_int(m.prediction_samples).is_equal(1)
 	assert_float(m.prediction_error_max).is_equal(JUMP_30M.x)
+	assert_float(m.prediction_error_average()).is_equal(JUMP_30M.x)
 	assert_int(m.teleports).is_equal(1)
+	# A steady record after the jump (error 0) keeps the largest error and halves the average
+	var steady := _rec(T64 + 4, 0, JUMP_30M, Vector3.ZERO)
+	assert_bool(v.push(steady)).is_true()
+	m.record_prediction(records[1], steady, v.last_push_teleported, NOW_0)
+	assert_int(m.prediction_samples).is_equal(2)
+	assert_float(m.prediction_error_max).is_equal(JUMP_30M.x)
+	assert_float(m.prediction_error_average()).is_equal(JUMP_30M.x / 2.0)
+	assert_int(m.anomaly_count(NetMetrics.UNFLAGGED_JUMP)).is_equal(1)
 
 
 func test_unflagged_jump_lines_are_one_per_interval_with_the_count_since_the_last_line() -> void:
@@ -306,6 +335,8 @@ func test_net_config_new_fields_default_to_the_adr_values() -> void:
 	assert_float(cfg.clock_snap_threshold).is_equal(ADR_CLOCK_SNAP_THRESHOLD)
 	assert_int(cfg.catch_up_ticks_max).is_equal(ADR_CATCH_UP_TICKS_MAX)
 	assert_int(cfg.resync_ticks).is_equal(ADR_RESYNC_TICKS)
+	assert_float(cfg.teleport_jump_speed).is_equal(ADR_TELEPORT_JUMP_SPEED)
+	assert_float(cfg.anomaly_log_interval).is_equal(ADR_ANOMALY_LOG_INTERVAL)
 
 
 func test_core_net_config_is_the_frozen_config_field_for_field_plus_the_new_values() -> void:
@@ -354,6 +385,8 @@ func test_shipped_core_tres_clock_fields_equal_the_adr_values() -> void:
 	assert_float(core.clock_snap_threshold).is_equal(ADR_CLOCK_SNAP_THRESHOLD)
 	assert_int(core.catch_up_ticks_max).is_equal(ADR_CATCH_UP_TICKS_MAX)
 	assert_int(core.resync_ticks).is_equal(ADR_RESYNC_TICKS)
+	assert_float(core.teleport_jump_speed).is_equal(ADR_TELEPORT_JUMP_SPEED)
+	assert_float(core.anomaly_log_interval).is_equal(ADR_ANOMALY_LOG_INTERVAL)
 
 
 ## Adds a sample with RTT rtt_usec and offset exactly `offset` (t0 = 0, t1 = t2, symmetric path).
@@ -379,8 +412,12 @@ func test_from_config_takes_the_window_from_clock_sample_window() -> void:
 
 
 func test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config() -> void:
-	# Arrange: distinct dyadic values, so a swapped field changes a result
+	# Arrange: distinct dyadic values, each different from its default, so a swapped or ignored field changes a result
 	var cfg := NetConfig.new()
+	var defaults := NetConfig.new()
+	assert_float(CFG_DEADBAND).is_not_equal(defaults.clock_deadband)
+	assert_float(CFG_SLEW_RATE).is_not_equal(defaults.clock_slew_rate)
+	assert_float(CFG_SNAP_THRESHOLD).is_not_equal(defaults.clock_snap_threshold)
 	cfg.clock_deadband = CFG_DEADBAND
 	cfg.clock_slew_rate = CFG_SLEW_RATE
 	cfg.clock_snap_threshold = CFG_SNAP_THRESHOLD
@@ -393,7 +430,7 @@ func test_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_confi
 	# an error between deadband and snap threshold slews by slew_rate * dt
 	var slew: ClockSync = ClockSync.from_config(cfg)
 	_clock_sample(slew, CLOCK_BASE, RTT_CLEAN_USEC)
-	_clock_sample(slew, CLOCK_BASE + CLOCK_DELTA, RTT_CLEAN_USEC)
+	_clock_sample(slew, CLOCK_BASE + CFG_SLEW_ERR, RTT_CLEAN_USEC)
 	slew.step(CLOCK_DT)
 	assert_float(slew.offset_applied()).is_equal(CLOCK_BASE + CFG_SLEW_RATE * CLOCK_DT)
 	assert_int(slew.snap_count()).is_equal(0)
@@ -450,3 +487,108 @@ func test_record_clock_copies_error_and_offset_and_decode_failures_count() -> vo
 	assert_int(m.decode_failures).is_equal(1)
 	assert_float(m.prediction_error_average()).is_equal(0.0)
 	assert_float(m.extrapolated_percent()).is_equal(0.0)
+
+
+# --- Review revisions (story 047 revise: LP F1, F4, F6; QL G2, G4, G5, low) -------------------------------------------
+
+func test_jump_speed_and_log_interval_are_read_from_the_config() -> void:
+	# Arrange: non-default values on the config (F1)
+	var lines: Array[String] = []
+	var cfg := _cfg()
+	cfg.teleport_jump_speed = CFG_JUMP_SPEED
+	cfg.anomaly_log_interval = CFG_LOG_INTERVAL
+	assert_float(CFG_JUMP_SPEED).is_not_equal(NetConfig.new().teleport_jump_speed)
+	assert_float(CFG_LOG_INTERVAL).is_not_equal(NetConfig.new().anomaly_log_interval)
+	var m := NetMetrics.new(cfg, TICK_DT, func(line: String) -> void: lines.append(line))
+	var a := _rec(T64, 0, Vector3.ZERO, Vector3.ZERO)
+	var b := _rec(T64 + 2, 0, JUMP_3M, Vector3.ZERO)
+	# Act: a 3 m move in 1/32 s (96 m/s) twice, half a second apart
+	m.record_prediction(a, b, false, NOW_0)
+	m.record_prediction(a, b, false, NOW_HALF)
+	# Assert: both are jumps at 64 m/s, and the second gets its own line at a 0.5 s interval
+	assert_int(m.anomaly_count(NetMetrics.UNFLAGGED_JUMP)).is_equal(2)
+	assert_array(lines).is_equal(["[net-anomaly] unflagged_jump count=1", "[net-anomaly] unflagged_jump count=1"])
+
+
+func test_record_far_off_its_prediction_but_slow_is_an_error_not_an_unflagged_jump() -> void:
+	# Arrange (QL G2)
+	var m := _metrics()
+	var a := _rec(T64, 0, Vector3.ZERO, VEL_FAST)
+	var b := _rec(T64 + 2, 0, POS_SLOW_B, Vector3.ZERO)
+	# Act
+	m.record_prediction(a, b, false, NOW_0)
+	# Assert: the jump test reads the move, not the prediction error
+	assert_int(m.anomaly_count(NetMetrics.UNFLAGGED_JUMP)).is_equal(0)
+	assert_float(m.prediction_error_max).is_equal(ERR_FAST)
+	assert_int(m.prediction_samples).is_equal(1)
+
+
+func test_anomaly_kinds_are_rate_limited_separately() -> void:
+	# Arrange (QL G4)
+	var lines: Array[String] = []
+	var m := _metrics(lines)
+	# Act / Assert: kind b half a second after kind a still gets its own line
+	assert_bool(m.note_anomaly(&"a", NOW_0)).is_true()
+	assert_bool(m.note_anomaly(&"b", NOW_HALF)).is_true()
+	assert_array(lines).is_equal(["[net-anomaly] a count=1", "[net-anomaly] b count=1"])
+	assert_int(m.anomaly_count(&"a")).is_equal(1)
+	assert_int(m.anomaly_count(&"b")).is_equal(1)
+
+
+func test_same_tick_or_missing_previous_record_records_nothing_when_not_teleported() -> void:
+	# Arrange (QL G5): b at a's own tick 30 m away, and b with no previous record, neither teleported
+	var m := _metrics()
+	var a := _rec(T64, 0, Vector3.ZERO, Vector3.ZERO)
+	var b := _rec(T64, 0, JUMP_30M, Vector3.ZERO)
+	# Act
+	m.record_prediction(a, b, false, NOW_0)
+	m.record_prediction(null, b, false, NOW_0)
+	# Assert
+	assert_int(m.prediction_samples).is_equal(0)
+	assert_int(m.anomaly_count(NetMetrics.UNFLAGGED_JUMP)).is_equal(0)
+	assert_int(m.teleports).is_equal(0)
+
+
+func test_view_delay_with_send_hz_0_adds_no_send_interval() -> void:
+	# Arrange (QL low): a zero send rate must not divide by zero
+	var cfg := _cfg()
+	cfg.send_hz = 0.0
+	var m := NetMetrics.new(cfg, TICK_DT)
+	# Act
+	m.record_arrival(PEER_A, LATE_HIGH)
+	# Assert
+	assert_float(m.view_delay).is_equal(LATE_HIGH)
+
+
+func test_view_delay_of_a_single_peer_below_zero_is_its_own_value_not_zero() -> void:
+	# Arrange (QL low): no lower clamp, so the maximum over one peer must be that peer's value, not 0
+	var cfg := _cfg()
+	cfg.view_delay_min = 0.0
+	var m := NetMetrics.new(cfg, TICK_DT)
+	# Act
+	m.record_arrival(PEER_A, LATE_NEGATIVE)
+	# Assert
+	assert_float(m.view_delay).is_equal(DELAY_FROM_NEGATIVE)
+
+
+func test_forget_unknown_peer_and_flush_with_nothing_pending_change_nothing() -> void:
+	# Arrange (LP F4)
+	var lines: Array[String] = []
+	var m := _metrics(lines)
+	m.record_arrival(PEER_A, LATE_HIGH)
+	# Act / Assert: forgetting a peer never seen keeps the view delay
+	m.forget_peer(PEER_C)
+	assert_float(m.view_delay).is_equal(LATE_HIGH + SEND_INTERVAL)
+	# a flush with no kind, and with a kind whose count was already written, writes nothing
+	assert_int(m.flush_anomaly_log(NOW_0)).is_equal(0)
+	m.note_anomaly(NetMetrics.UNFLAGGED_JUMP, NOW_0)
+	assert_int(m.flush_anomaly_log(NOW_2)).is_equal(0)
+	assert_int(lines.size()).is_equal(1)
+
+
+func test_from_config_with_no_config_stops_at_the_assert() -> void:
+	# Arrange / Act / Assert (LP F6): debug builds stop at the assert; release builds strip asserts, so nothing to check
+	if not OS.is_debug_build():
+		return
+	await assert_error(func() -> void: ClockSync.from_config(null)).is_runtime_error(
+			"Assertion failed: ClockSync.from_config: cfg is required")

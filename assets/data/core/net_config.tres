@@ -38,3 +38,5 @@ clock_slew_rate = 0.02
 clock_snap_threshold = 0.25
 catch_up_ticks_max = 3
 resync_ticks = 30
+teleport_jump_speed = 120.0
+anomaly_log_interval = 1.0
