@@ -1,7 +1,7 @@
 # Story 047: NetMetrics (TD-010) and NetConfig fork
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: In Review
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
@@ -52,14 +52,15 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
 - `src/networking/net_metrics.gd` (new)
-- `src/data/net_config.gd` (additive)
-- `assets/data/core/net_config.tres` (new)
-- `tests/unit/networking/net_metrics_test.gd` (new)
-
----
+- `src/data/net_config.gd` (10 additive fields: 8 clock/catch-up/contact fields plus teleport_jump_speed and anomaly_log_interval)
+- `assets/data/core/net_config.tres` (new; frozen `assets/data/net/net_config.tres` unchanged)
+- `src/networking/clock_sync.gd` (`from_config`)
+- `src/networking/remote_kart_view.gd` (doc header only)
+- `tests/unit/networking/net_metrics_test.gd` (new, 26 tests)
+- `tests/unit/networking/clock_sync_test.gd`, `tests/unit/networking/remote_kart_view_test.gd` (doc headers only)
+- `docs/architecture/adr-0006-network-snapshot-3d.md` (v2.3 note)
+- Evidence: `production/qa/evidence/core-rebuild-story-047/`
 
 ## QA Test Cases
 
@@ -71,7 +72,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/networking/net_metrics_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (2026-12-04)
 
 ---
 

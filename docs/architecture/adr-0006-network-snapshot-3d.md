@@ -8,7 +8,7 @@ Accepted (owner, 2026-11-22)
 
 ## Last Verified
 2026-11-22. v2 checks this ADR against ADR-0003 v4 and the godot-specialist probes on 4.8-beta3 (V1, V2, V3 and V5 verified; V4 still open).
-2026-12-04 (v2.2): Key Interfaces checked against the built `src/networking/` classes (stories 043-046).
+2026-12-04 (v2.2): Key Interfaces checked against the built `src/networking/` classes (stories 043-046). 2026-12-04 (v2.3): `NetMetrics` and `ClockSync.from_config` checked against the built classes (story 047).
 
 ## Decision Makers
 - **v1:** drafted by Claude (network-programmer subagent).
@@ -16,6 +16,7 @@ Accepted (owner, 2026-11-22)
   - **TD-ADR v1 (CONCERNS):** ownership per event kind, the view delay over two hops, the semantics of the remote `events` byte, OQ-5, the stale-bump drop, contact eligibility, and small fixes;
   - **godot-specialist probes** on 4.8-beta3: `prototypes/collision-spike/out/probe_adr6_codec.txt`, `probe_adr6_net.txt` and `probe_adr6_net2.txt`.
 - **v2.2 (2026-12-04):** owner-approved alignment with stories 043-047 (built and reviewed code). See the v2.2 note at the end; status unchanged.
+- **v2.3 (2026-12-04):** owner-approved alignment with story 047 (NetMetrics built, two NetConfig fields added). See the v2.3 note at the end; status unchanged.
 - **Decided provisionally (coordinator, v2):** OQ-1, OQ-2 and OQ-7 still need the owner's decision. OQ-4 is to be revisited before room codes (ADR-0008) open play to strangers.
 - **Acceptance** needs the owner's confirmation.
 
@@ -367,8 +368,8 @@ V3 verified what that means: clients see only peer 1, so every client message go
 | `race_ready_timeout` (**new**) | 10 s | 3-60 | track load time on the minimum PC (not measured) |
 | `race_epoch_lead` (**new**) | 1.0 s | ≥ 2 × rtt_max + 0.2 | `race_go` must arrive before race time 0 |
 | `max_tick_skew` (**new**) | 120 ticks | 30-600 | 2 s, far beyond any real lateness |
-| `teleport_jump_speed` (**new**) | 120 m/s | > 1.5 × top boosted speed | anomaly detection only |
-| `anomaly_log_interval` (**new**) | 1.0 s | 0.5-10 | rate limit |
+| `teleport_jump_speed` (new; in NetConfig since v2.3) | 120 m/s | > 1.5 × top boosted speed | anomaly detection only |
+| `anomaly_log_interval` (new; in NetConfig since v2.3) | 1.0 s | 0.5-10 | rate limit |
 
 - **Kept for the frozen game, never read by the new core:** `clock_correct_threshold` and `clock_correct_rate`. Their meaning is unchanged.
 - **Not applicable to an owner-authoritative model.** These are stated so nobody adds them:
@@ -495,8 +496,9 @@ func check_package(found: bool, pkg_source_sha256: String, pkg_bake_key: String)
 func owner_of(slot: int) -> int                                ## owner_peer, -1 if no row; the only source of ownership
 
 class_name ClockSync extends RefCounted          ## pure; times injected for tests
-## Parameters are constructor arguments until NetConfig has the clock_* fields (story 047 adds from_config).
+## v2.3: from_config builds one from NetConfig's clock_* fields (story 047); _init stays for tests.
 func _init(sample_window: int, deadband: float, slew_rate: float, snap_threshold: float) -> void
+static func from_config(cfg: NetConfig) -> ClockSync   ## asserts cfg; clock_sample_window, clock_deadband, clock_slew_rate, clock_snap_threshold
 static func sanitise_parameters(sample_window: int, deadband: float, slew_rate: float,
         snap_threshold: float) -> PackedFloat64Array   ## release-build correction, one push_error per changed value
 func add_sample(t0_usec: int, t1_host: float, t2_host: float, t3_usec: int) -> bool   ## false = impossible sample, unchanged; first accepted sets offset_applied
@@ -539,15 +541,22 @@ func view_for_slot(slot: int) -> RemoteKartView  ## PRESENTATION samples, telepo
 func mark_stale(slot: int) -> bool
 func clear() -> void                             ## on race_go
 
-class_name NetMetrics extends RefCounted
-var view_delay: float; var rtt: float
-func record_arrival(owner_peer: int, lateness: float) -> void  ## per-peer avg/dev; view_delay = max over peers
-func record_prediction(a: NetKartRecord, b: NetKartRecord, b_teleported: bool) -> void   ## skips teleports (TD-010)
-func record_frame(state: int) -> void
+class_name NetMetrics extends RefCounted        ## v2.3: built signatures (story 047)
+func _init(cfg: NetConfig, tick_dt: float, log_line: Callable = Callable()) -> void   ## reads teleport_jump_speed and anomaly_log_interval from cfg at use; log_line defaults to print
+var view_delay: float; var rtt: float; var rtt_max: float
+func record_arrival(owner_peer: int, lateness: float) -> void  ## per-peer avg/dev (first arrival sets avg, dev 0); view_delay = max over peers
+func forget_peer(owner_peer: int) -> void        ## a peer that left no longer sets view_delay (call on peer_left)
+func record_prediction(a: NetKartRecord, b: NetKartRecord, b_teleported: bool, now: float) -> void   ## skips teleports (TD-010); now drives the anomaly rate limit
+func prediction_error_average() -> float
+func record_frame(state: int) -> void            ## counts INTERPOLATED, HELD, EXTRAPOLATED
+func extrapolated_percent() -> float
 func record_rtt(sample: float) -> void
-func record_bytes(tier: int, payload_bytes: int, outgoing: bool) -> void   ## + 41 B per datagram; called at send sites / per RPC
-func anomaly(kind: StringName) -> void                                     ## rate-limited log
-func close_window() -> Dictionary
+func record_clock(clock: ClockSync) -> void
+func note_decode_failure() -> void
+func note_anomaly(kind: StringName, now: float) -> bool   ## true = a line was logged; at most one per kind per anomaly_log_interval
+func flush_anomaly_log(now: float) -> int        ## writes the counts still suppressed (call at race end)
+func anomaly_count(kind: StringName) -> int
+## Still to come (story 048): record_bytes at the NetLink send sites, close_window / the CSV and [net-summary] port.
 
 class_name NetLink extends Node                  ## the only Node; owns SceneMultiplayer, RPCs, routing
 signal handshake_failed(host_version: int)
@@ -847,3 +856,9 @@ Status unchanged (Accepted). These edits bring the text in line with code that i
   - pending-OR timing: events of records overwritten before a consumer sampled them are reported together, at the newest overwritten record's time;
   - HELD is contact-eligible only up to `contact_extrapolation_max` (owner decision on the story 046 review question);
   - remote karts use all-pairs contact at A2, the ADR-0003 §7 fallback, until the native remote row carries `distance`.
+
+## v2.3 note (owner-approved alignment with story 047, 2026-12-04)
+Status unchanged (Accepted). The wire format and VERSION 10 are unchanged.
+- **NetConfig:** `teleport_jump_speed` (120 m/s) and `anomaly_log_interval` (1 s) are NetConfig fields (core `net_config.tres`), as the Sync parameters table planned; `NetMetrics` reads them from the config at use (owner decision on the story 047 review).
+- **Key Interfaces:** `NetMetrics` now shows the built class: `record_prediction` takes a 4th `now` argument (the rate limit needs it, the class reads no clock); `forget_peer`, `note_anomaly -> bool`, `flush_anomaly_log` and an injected `log_line` Callable are added. `record_bytes` and `close_window` are still to come in story 048. `ClockSync.from_config(cfg)` replaces "constructor args until story 047".
+- `race_ready_timeout`, `race_epoch_lead` and `max_tick_skew` (§7) are not in NetConfig yet; story 048 confirms them with the owner.
