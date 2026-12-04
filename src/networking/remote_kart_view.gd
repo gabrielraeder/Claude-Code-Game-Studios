@@ -39,11 +39,16 @@ extends RefCounted
 ## before a consumer reached it is kept as a pending OR for that consumer and reported at its first sample at or after the
 ## newest such record's time, so a full ring loses no event (its report can come later than the older ones' times).
 ##
-## Contact eligibility ([method contact_eligible]): not EMPTY, not STALE, and [member extrapolated_for] not past
-## `contact_extrapolation_max` (ADR-0003 v4, ADR-0006 section 8). It reads [member extrapolated_for], so it answers for
-## the last [method sample] call only: call it right after that sample, with the state it returned. HELD (before the
-## oldest record, or holding a until a teleported b) is eligible, with no cap on how old the held record is.
-## Remote karts never run collision queries.
+## Contact eligibility ([method contact_eligible]): not EMPTY, not STALE, [member extrapolated_for] not past
+## `contact_extrapolation_max` (ADR-0003 v4, ADR-0006 section 8), and [member held_for] not past the same cap (owner
+## decision 2026-12-04). It reads both members, so it answers for the last [method sample] call only: call it right after
+## that sample, with the state it returned. Remote karts never run collision queries.
+##
+## Hold age. [member held_for] is the time between the sample time t and the time of the record a HELD sample shows:
+## `oldest.t - t` before the oldest record, `t - a.t` while holding a until a teleported b; 0 for every other state.
+## It is the span over which the drawn pose is not where the kart was at t, the HELD counterpart of
+## [member extrapolated_for]. It depends on t and the buffer only, not on when the hold began, so the same call always
+## gives the same answer.
 ##
 ## Parameters. ADR-0006 "Sync parameters" puts them in `NetConfig` (`snapshot_buffer_size` 40, `max_extrapolation`
 ## 0.25 s, `contact_extrapolation_max` 0.1 s). `contact_extrapolation_max` does not exist yet (story 047), so all three
@@ -83,6 +88,9 @@ const MIN_BUFFER_SIZE: int = 2
 
 ## Seconds past the newest record at the last [method sample] (uncapped); 0 when interpolating, holding or EMPTY.
 var extrapolated_for: float = 0.0
+## Hold age at the last [method sample], seconds: the time between t and the held record's time when the state was HELD
+## (see the class doc, "Hold age"); 0 otherwise. [method contact_eligible] caps it at contact_extrapolation_max.
+var held_for: float = 0.0
 ## True when the last [method sample] passed a teleported record not yet reported to that consumer.
 var teleported: bool = false
 ## True when the last accepted [method push] was a teleport (first record since construction or [method clear], or an
@@ -173,13 +181,14 @@ func push(rec: NetKartRecord) -> bool:
 
 ## Samples the kart at time t (seconds, already minus view_delay) for consumer into out (preallocated), as the class doc
 ## describes, and returns the [enum SampleState], or [constant REFUSED] for an unknown consumer or a non-finite t. Sets
-## [member extrapolated_for] and [member teleported]; out.events is the once-only OR for this consumer. out.basis is
-## rebuilt from out.rotation.
+## [member extrapolated_for], [member held_for] and [member teleported]; out.events is the once-only OR for this consumer.
+## out.basis is rebuilt from out.rotation.
 ## [codeblock]
 ## var state: int = view.sample(tick * SIM_DT - view_delay, RemoteKartView.Consumer.SIM, scratch)
 ## [/codeblock]
 func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 	extrapolated_for = 0.0
+	held_for = 0.0
 	teleported = false
 	if consumer < 0 or consumer >= CONSUMER_COUNT or not is_finite(t):
 		return REFUSED
@@ -194,6 +203,7 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 	_copy(a, out)
 	if t < ta:
 		state = SampleState.HELD
+		held_for = ta - t
 	elif ia == _newest_index():
 		if t > ta:
 			extrapolated_for = t - ta
@@ -203,6 +213,7 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 		var ib: int = (ia + 1) % _capacity
 		if _ring_teleported[ib] == 1:
 			state = SampleState.HELD
+			held_for = t - ta
 		else:
 			var b: NetKartRecord = _ring[ib]
 			_interpolate(a, b, (t - ta) / (float(b.tick) * _tick_dt - ta), out)
@@ -214,8 +225,9 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 
 
 ## Whether the kart may take part in contact, for the state the last [method sample] returned: not EMPTY, not STALE, not
-## [constant REFUSED], and [member extrapolated_for] not past contact_extrapolation_max. It pairs with the last sample
-## only (it reads [member extrapolated_for]); HELD is eligible with no age cap (owner decision pending, story 046 review).
+## [constant REFUSED], [member extrapolated_for] not past contact_extrapolation_max, and [member held_for] not past it
+## either (a HELD kart is eligible while its hold age is at most the cap, owner decision 2026-12-04). It pairs with the
+## last sample only (it reads both members).
 ## [codeblock]
 ## var state: int = view.sample(t, RemoteKartView.Consumer.SIM, scratch)
 ## if view.contact_eligible(state):
@@ -224,7 +236,7 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 func contact_eligible(state: int) -> bool:
 	if state == SampleState.EMPTY or state == SampleState.STALE or state == REFUSED:
 		return false
-	return extrapolated_for <= _contact_extrapolation_max
+	return extrapolated_for <= _contact_extrapolation_max and held_for <= _contact_extrapolation_max
 
 
 ## Completed laps at time t: the lap of the record the sample at t takes its discrete fields from (the oldest before the
@@ -277,6 +289,7 @@ func clear() -> void:
 	_epoch_baseline = 0
 	_stale = false
 	extrapolated_for = 0.0
+	held_for = 0.0
 	teleported = false
 	last_push_teleported = false
 	for c: int in CONSUMER_COUNT:

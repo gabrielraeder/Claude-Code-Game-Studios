@@ -258,10 +258,11 @@ func test_before_oldest_holds_oldest_and_bad_calls_are_refused() -> void:
 	var out := NetKartRecord.new()
 	# Act
 	var state: int = v.sample(_t(T64) - EXTRAP_SHORT, SIM, out)
-	# Assert
+	# Assert: held 0.125 s before the oldest, past the 0.1 s cap on HELD (owner decision 2026-12-04), so ineligible
 	assert_int(state).is_equal(RemoteKartView.SampleState.HELD)
 	assert_vector(out.position).is_equal(POS_A)
-	assert_bool(v.contact_eligible(state)).is_true()
+	assert_float(v.held_for).is_equal(EXTRAP_SHORT)
+	assert_bool(v.contact_eligible(state)).is_false()
 	assert_int(v.sample(NAN, SIM, out)).is_equal(RemoteKartView.REFUSED)
 	assert_int(v.sample(_t(T64), RemoteKartView.CONSUMER_COUNT, out)).is_equal(RemoteKartView.REFUSED)
 	assert_bool(v.contact_eligible(RemoteKartView.REFUSED)).is_false()
@@ -916,3 +917,84 @@ func test_set_with_a_bad_or_repeated_slot_is_not_valid() -> void:
 	assert_int(_make_set(unordered).remote_count()).is_equal(1)
 	assert_bool(_make_set(unordered).is_valid()).is_false()
 	assert_bool(_make_set(good).is_valid()).is_true()
+
+
+# --- Follow-up (owner decision 2026-12-04): HELD contact eligibility capped at contact_extrapolation_max ------------
+# Hold age (RemoteKartView.held_for) is the time between t and the held record's time. Records sit at tick 0 (time 0),
+# so the age is exactly CONTACT_EXTRAPOLATION_MAX at the boundary sample and CONTACT_EXTRAPOLATION_MAX + 2^-10 past it.
+
+## Tick of a teleported record after a tick-0 record: 0.25 s, later than every hold sample below.
+const T_JUMP: int = 16
+
+
+func test_held_before_oldest_is_eligible_at_exactly_the_cap_and_not_2_pow_minus_10_past_it() -> void:
+	# Arrange
+	var v := _view()
+	assert_bool(v.push(_rec(0, 0, POS_A, VEL_A))).is_true()
+	var out := NetKartRecord.new()
+	# Act / Assert: exactly at the cap
+	var state: int = v.sample(-CONTACT_EXTRAPOLATION_MAX, SIM, out)
+	assert_int(state).is_equal(RemoteKartView.SampleState.HELD)
+	assert_float(v.held_for).is_equal(CONTACT_EXTRAPOLATION_MAX)
+	assert_float(v.extrapolated_for).is_equal(0.0)
+	assert_bool(v.contact_eligible(state)).is_true()
+	# 2^-10 s past the cap
+	state = v.sample(-(CONTACT_EXTRAPOLATION_MAX + MARGIN), SIM, out)
+	assert_int(state).is_equal(RemoteKartView.SampleState.HELD)
+	assert_float(v.held_for).is_greater(CONTACT_EXTRAPOLATION_MAX)
+	assert_bool(v.contact_eligible(state)).is_false()
+
+
+func test_held_for_a_teleport_is_eligible_at_exactly_the_cap_and_not_2_pow_minus_10_past_it() -> void:
+	# Arrange: a at time 0, then a teleported b at 0.25 s; a is held until b.t
+	var v := _view()
+	assert_bool(v.push(_rec(0, 0, POS_A, VEL_A))).is_true()
+	assert_bool(v.push(_rec(T_JUMP, 1, POS_FAR, VEL_A))).is_true()
+	var out := NetKartRecord.new()
+	# Act / Assert: exactly at the cap
+	var state: int = v.sample(CONTACT_EXTRAPOLATION_MAX, SIM, out)
+	assert_int(state).is_equal(RemoteKartView.SampleState.HELD)
+	assert_vector(out.position).is_equal(POS_A)
+	assert_float(v.held_for).is_equal(CONTACT_EXTRAPOLATION_MAX)
+	assert_bool(v.contact_eligible(state)).is_true()
+	# 2^-10 s past the cap
+	state = v.sample(CONTACT_EXTRAPOLATION_MAX + MARGIN, SIM, out)
+	assert_int(state).is_equal(RemoteKartView.SampleState.HELD)
+	assert_float(v.held_for).is_greater(CONTACT_EXTRAPOLATION_MAX)
+	assert_bool(v.contact_eligible(state)).is_false()
+
+
+func test_contact_eligibility_returns_when_the_hold_ends_and_clear_resets_the_hold_age() -> void:
+	# Arrange: held past the cap for a teleport
+	var v := _view()
+	v.push(_rec(0, 0, POS_A, VEL_A))
+	v.push(_rec(T_JUMP, 1, POS_FAR, VEL_A))
+	var out := NetKartRecord.new()
+	var state: int = v.sample(CONTACT_EXTRAPOLATION_MAX + MARGIN, SIM, out)
+	assert_bool(v.contact_eligible(state)).is_false()
+	# Act: at b.t the sample is b
+	state = v.sample(_t(T_JUMP), SIM, out)
+	# Assert
+	assert_int(state).is_equal(RemoteKartView.SampleState.INTERPOLATED)
+	assert_float(v.held_for).is_equal(0.0)
+	assert_bool(v.contact_eligible(state)).is_true()
+	# clear() zeroes the hold age too
+	v.sample(CONTACT_EXTRAPOLATION_MAX + MARGIN, PRES, out)
+	v.clear()
+	assert_float(v.held_for).is_equal(0.0)
+
+
+func test_set_mask_drops_a_kart_held_past_the_cap() -> void:
+	# Arrange: slot 2 held exactly at the cap before its oldest record, slot 5 held 2^-10 s past it
+	var s := _make_set()
+	s.push(_rec(0, 0, POS_A, VEL_A, 0, 2))
+	s.push(_rec(0, 0, POS_A, VEL_A, 0, 5))
+	var rows := _rows(s)
+	var states := _states(s)
+	# Act
+	var at_cap: int = s.sample_into_packed(-CONTACT_EXTRAPOLATION_MAX, SIM, rows, states)
+	var past_cap: int = s.sample_into_packed(-(CONTACT_EXTRAPOLATION_MAX + MARGIN), SIM, rows, states)
+	# Assert
+	assert_int(states[1]).is_equal(RemoteKartView.SampleState.HELD)
+	assert_int(at_cap).is_equal((1 << 2) | (1 << 5))
+	assert_int(past_cap).is_equal(0)
