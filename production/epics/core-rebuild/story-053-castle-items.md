@@ -40,6 +40,7 @@
 ## Implementation Notes
 
 - Read the frozen `item_manager.gd` as reference only; `ItemDef` / `ItemSet` are shared data in `src/data/`.
+- Story 030 left `CourseData.box_route` and `box_along` unbaked (empty); this story fills them in `CourseBuilder` (owner decision 2026-12-04).
 
 ---
 

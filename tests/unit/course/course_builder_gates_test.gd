@@ -97,7 +97,7 @@ func before() -> void:
 
 
 func before_test() -> void:
-	_query = BF.query(BF.ground())
+	_query = CollisionQuery.create(BF.ground().pack_native())
 	_settings = CourseBuildSettings.new()
 	_context = BF.context()
 

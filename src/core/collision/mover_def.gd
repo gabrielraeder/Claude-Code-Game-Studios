@@ -103,6 +103,57 @@ func layout_error() -> String:
 	return _key_error()
 
 
+## True when this mover comes within [param r] (m) of [param p] at some time of its period (core-rebuild
+## story 030: CourseBuilder's respawn_clear check). The pose curve (piecewise linear position, shortest-path
+## slerp rotation, looped from the last key back to the first) is sampled so consecutive poses move at most
+## [param r] at the shape's bounding radius, the keys included; at each pose the point's distance to the shape
+## is compared with [param r]. Solid or not makes no difference. Assumes layout_error() is empty. Load time only
+## (bake); reads only, safe from any thread.
+## [codeblock]
+## if mover.sweeps_point(respawn.origin, kart_radius):
+##     problems.append("respawn inside mover %d's swept volume" % mover.id)
+## [/codeblock]
+func sweeps_point(p: Vector3, r: float) -> bool:
+	var n: int = key_t.size()
+	var bound: float = _bound_radius()
+	for k in n:
+		var p0: Vector3 = key_pos[k]
+		var p1: Vector3 = key_pos[(k + 1) % n]
+		var k0: Vector4 = key_rot[k]
+		var k1: Vector4 = key_rot[(k + 1) % n]
+		var q0: Quaternion = Quaternion(k0.x, k0.y, k0.z, k0.w).normalized()
+		var q1: Quaternion = Quaternion(k1.x, k1.y, k1.z, k1.w).normalized()
+		var steps: int = maxi(1, ceili(maxf(p0.distance_to(p1), q0.angle_to(q1) * bound) / r))
+		for i in steps + 1:
+			var u: float = float(i) / steps
+			var local: Vector3 = Basis(q0.slerp(q1, u)).inverse() * (p - p0.lerp(p1, u))
+			if _shape_distance(local) <= r:
+				return true
+	return false
+
+
+## Radius (m) of a sphere about the pose origin that holds the shape.
+func _bound_radius() -> float:
+	if shape == Shape.BOX:
+		return half_extents.length()
+	if shape == Shape.CAPSULE:
+		return radius + half_height
+	return Vector2(radius, half_height).length()
+
+
+## Signed distance (m) from mover-local [param local] to the shape (negative inside; capsule and cylinder axes
+## along local +Y).
+func _shape_distance(local: Vector3) -> float:
+	if shape == Shape.BOX:
+		var q: Vector3 = local.abs() - half_extents
+		return Vector3(maxf(q.x, 0.0), maxf(q.y, 0.0), maxf(q.z, 0.0)).length() + minf(maxf(q.x, maxf(q.y, q.z)), 0.0)
+	if shape == Shape.CAPSULE:
+		return (local - Vector3(0.0, clampf(local.y, -half_height, half_height), 0.0)).length() - radius
+	var radial: float = Vector2(local.x, local.z).length() - radius
+	var axial: float = absf(local.y) - half_height
+	return Vector2(maxf(radial, 0.0), maxf(axial, 0.0)).length() + minf(maxf(radial, axial), 0.0)
+
+
 ## A NEW MoverDef: this mover reflected through the plane x = 0 (ADR-0001 section 7, ADR-0002
 ## "Mirror"; story 005 LP review; called by TrackCollisionData.mirrored()). Every pose basis B
 ## becomes M.B.M with M = diag(-1, 1, 1), so the mirrored pose is still a rotation and its sense

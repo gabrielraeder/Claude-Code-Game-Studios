@@ -9,7 +9,8 @@ extends RefCounted
 ## Story 030 (owner decision 2026-12-04): every course is complete and legal: the main route is closed, 12 grid
 ## poses stand behind gate 0, the shortcut has its branch route, R_MAIN is 80 m so the first corner (gate 1,
 ## 45 degrees, 4 chords = 62.7 m) is past the 60 m rule, and ground() is a road plane wide enough for every
-## lateral scan. context() and query() give the CourseBuildContext and CollisionQuery the builder needs.
+## lateral scan. context() gives the CourseBuildContext the builder needs; the suites build the query from ground()
+## themselves (a file naming a native class must call the native guard in before(), tools/core_greps.sh).
 ## [codeblock]
 ## const BF = preload("res://tests/unit/course/course_builder_fixtures.gd")
 ## var a: CourseAuthoring = BF.shortcut()
@@ -302,8 +303,3 @@ static func add_wall(data: TrackCollisionData, from: Vector3, to: Vector3, heigh
 	var ids: PackedInt32Array = data.wall_attr_ids
 	ids.append(0)
 	data.wall_attr_ids = ids
-
-
-## The CollisionQuery of [param data] (the caller disposes it).
-static func query(data: TrackCollisionData) -> CollisionQuery:
-	return CollisionQuery.create(data.pack_native())

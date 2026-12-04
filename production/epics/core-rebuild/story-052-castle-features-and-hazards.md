@@ -40,6 +40,7 @@
 ## Implementation Notes
 
 - The hazard's collision cost is counted in the collision row, not here (`architecture.md`).
+- Story 030 left `CourseData.area_xform`, `area_half`, `area_kind`, `area_param` and `area_ref` unbaked (empty); this story fills them in `CourseBuilder` (owner decision 2026-12-04).
 
 ---
 

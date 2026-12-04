@@ -1056,7 +1056,7 @@ func _check_respawn_clear(st: BuildState) -> CourseCheckLine:
 			if _is_hazard(a) and _area_contains(a, p):
 				problems.append("respawn %d is inside hazard area %d (%s)" % [r.index, k, a.kind])
 		for m in st.context.movers:
-			if _mover_sweeps_point(m, p, st.r_max):
+			if m.sweeps_point(p, st.r_max):
 				problems.append("respawn %d is inside mover %d's swept volume (within %.3f m)" % [r.index, m.id, st.r_max])
 	return CourseCheckLine.make(CHECK_RESPAWN_CLEAR, _PASS if problems.is_empty() else _FAIL,
 			"%d respawn(s) clear of %d area(s) and %d mover(s)" % [st.respawns.size(), st.authoring.areas.size(), st.context.movers.size()]
@@ -1502,50 +1502,6 @@ static func _area_contains(a: CourseAuthoring.Area, p: Vector3) -> bool:
 	return Vector2(local.x, local.z).length() <= a.radius and local.y >= 0.0 and local.y <= 2.0 * a.half_height
 
 
-## Mover [param m] comes within [param r] of [param p] during its period: its pose curve (piecewise linear
-## position, shortest-path slerp rotation, looped) sampled so consecutive poses move at most r at the shape's
-## bound, at the keys included.
-static func _mover_sweeps_point(m: MoverDef, p: Vector3, r: float) -> bool:
-	var n: int = m.key_t.size()
-	var bound: float = _mover_bound(m)
-	for k in n:
-		var p0: Vector3 = m.key_pos[k]
-		var p1: Vector3 = m.key_pos[(k + 1) % n]
-		var k0: Vector4 = m.key_rot[k]
-		var k1: Vector4 = m.key_rot[(k + 1) % n]
-		var q0: Quaternion = Quaternion(k0.x, k0.y, k0.z, k0.w).normalized()
-		var q1: Quaternion = Quaternion(k1.x, k1.y, k1.z, k1.w).normalized()
-		var steps: int = maxi(1, ceili(maxf(p0.distance_to(p1), q0.angle_to(q1) * bound) / r))
-		for i in steps + 1:
-			var u: float = float(i) / steps
-			var local: Vector3 = Basis(q0.slerp(q1, u)).inverse() * (p - p0.lerp(p1, u))
-			if _shape_distance(m, local) <= r:
-				return true
-	return false
-
-
-## Radius (m) of a sphere about the pose origin that holds mover [param m]'s shape.
-static func _mover_bound(m: MoverDef) -> float:
-	if m.shape == MoverDef.Shape.BOX:
-		return m.half_extents.length()
-	if m.shape == MoverDef.Shape.CAPSULE:
-		return m.radius + m.half_height
-	return Vector2(m.radius, m.half_height).length()
-
-
-## Signed distance (m) from mover-local [param local] to mover [param m]'s shape (negative inside; capsule and
-## cylinder axes along local +Y).
-static func _shape_distance(m: MoverDef, local: Vector3) -> float:
-	if m.shape == MoverDef.Shape.BOX:
-		var q: Vector3 = local.abs() - m.half_extents
-		return Vector3(maxf(q.x, 0.0), maxf(q.y, 0.0), maxf(q.z, 0.0)).length() + minf(maxf(q.x, maxf(q.y, q.z)), 0.0)
-	if m.shape == MoverDef.Shape.CAPSULE:
-		return (local - Vector3(0.0, clampf(local.y, -m.half_height, m.half_height), 0.0)).length() - m.radius
-	var radial: float = Vector2(local.x, local.z).length() - m.radius
-	var axial: float = absf(local.y) - m.half_height
-	return Vector2(maxf(radial, 0.0), maxf(axial, 0.0)).length() + minf(maxf(radial, axial), 0.0)
-
-
 ## Samples [param geo] every sample_spacing_m (the last sample at its length) into a CourseRoute: position,
 ## tangent (the segment direction flattened against up), up (the ground normal under the sample, world up on a
 ## miss), s_main, and per side a lateral scan (ground casts every sample_spacing_m out to lateral_scan_range_m,
@@ -1791,7 +1747,9 @@ func _runs_to_spans(spans: Array, alongs: PackedFloat64Array, key: PackedInt32Ar
 			hi = maxf(hi, lat_hi.get(id, -INF))
 		var value: float = fixed_value
 		if kind == CourseRoute.SPAN_RAMP:
-			value = (ramp_top[e] - ramp_top[s]).dot(out.up[s])
+			# Measured along the approach road's up (the sample before the run): the run's own samples carry the
+			# ramp's surface normal, along which the rise does not show.
+			value = (ramp_top[e] - ramp_top[s]).dot(out.up[maxi(s - 1, 0)])
 		spans.append([alongs[s], alongs[e], lo, hi, value, kind, key[s], side])
 		s = e + 1
 
@@ -1911,17 +1869,16 @@ func _sector_of(st: BuildState, p: Vector3) -> Vector2i:
 			var db: float = (p - xb.origin).dot(-xb.basis.z.normalized())
 			if is_zero_approx(da - db):
 				continue
-			var t: float = da / (da - db)
-			var tc: float = clampf(t, 0.0, 1.0)
+			# The distance beyond [0, 1] in metres is measured per plane (behind a, past b): with gates that are not
+			# parallel, a point past both planes gives da - db < 0 and a negative t, which is not "behind a".
+			var denom: float = da - db
+			var tc: float = clampf(da / denom, 0.0, 1.0) if denom > 0.0 else (1.0 if db > 0.0 else 0.0)
 			var o: Vector3 = xa.origin.lerp(xb.origin, tc)
 			var right: Vector3 = xa.basis.x.normalized().lerp(xb.basis.x.normalized(), tc).normalized()
 			var up: Vector3 = xa.basis.y.normalized().lerp(xb.basis.y.normalized(), tc).normalized()
 			var h: Vector2 = st.half[a].lerp(st.half[b], tc)
 			var outside: float = maxf(0.0, absf((p - o).dot(right)) - h.x) + maxf(0.0, absf((p - o).dot(up)) - h.y)
-			if t < 0.0:
-				outside += -da
-			elif t > 1.0:
-				outside += db
+			outside += maxf(0.0, -da) + maxf(0.0, db)
 			if outside < best_out:
 				best_out = outside
 				best = Vector2i(a, k)

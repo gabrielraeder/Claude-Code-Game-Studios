@@ -1,0 +1,12 @@
+parse src/core/course/course_builder.gd 0
+parse src/core/course/course_build_context.gd 0
+parse src/core/course/course_build_settings.gd 0
+parse tests/unit/course/course_builder_fixtures.gd 0
+parse tests/unit/course/course_builder_gates_test.gd 0
+parse tests/unit/course/course_builder_routes_test.gd 0
+course 100
+  res://tests/unit/course/course_builder_routes_test.gd > test_pad_and_ramp_spans_come_from_surface_kinds FAILED 100ms
+  res://tests/unit/course/course_builder_routes_test.gd > test_sectors_and_fallback_are_baked FAILED 97ms
+Statistics: 36 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 6s 845ms
+Overall Summary: 107 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+finished

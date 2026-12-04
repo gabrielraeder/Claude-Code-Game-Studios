@@ -7,10 +7,10 @@ Accepted (owner, 2026-11-22)
 2026-11-22
 
 ## Last Verified
-2026-11-22; v3.1 text checked against `src/core/course/` on 2026-12-04
+2026-11-22; v3.1 text checked against `src/core/course/` on 2026-12-04; v3.2 §14 signature checked against `src/core/course/course_builder.gd` and `course_build_context.gd` on 2026-12-04
 
 ## Decision Makers
-Claude (ai-programmer, autonomous mode, owner-authorized) drafted v1 from `architecture.md`, ADR-0001, ADR-0002 and a read of the frozen code. The frozen code was read as reference only. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It fixes the seam with ADR-0005 (Course Data owns the derivation: §14 `CourseBuilder`), and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds `CourseBuildSettings` (the builder no longer depends on pipeline classes), sources for `closed` and fork/merge, and updates the record of the probes. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-030 (built and reviewed code); status unchanged. It changes: the default `next` link (§3), authored poses in the Godot frame (§3), key coverage, respawn ties, gate 0's wrapped default respawn and reachability (§3, §9, §13; gate 0's respawn is an amendment, §9), the `CourseCheckLine` shape (§14) and `grid_pose` → `grid_pose_at` (Key Interfaces, ADR-0007 keeps-list, diagram).
+Claude (ai-programmer, autonomous mode, owner-authorized) drafted v1 from `architecture.md`, ADR-0001, ADR-0002 and a read of the frozen code. The frozen code was read as reference only. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It fixes the seam with ADR-0005 (Course Data owns the derivation: §14 `CourseBuilder`), and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds `CourseBuildSettings` (the builder no longer depends on pipeline classes), sources for `closed` and fork/merge, and updates the record of the probes. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-030 (built and reviewed code); status unchanged. It changes: the default `next` link (§3), authored poses in the Godot frame (§3), key coverage, respawn ties, gate 0's wrapped default respawn and reachability (§3, §9, §13; gate 0's respawn is an amendment, §9), the `CourseCheckLine` shape (§14) and `grid_pose` → `grid_pose_at` (Key Interfaces, ADR-0007 keeps-list, diagram). **v3.2 (2026-12-04)** is an owner-approved amendment from story 030; status unchanged. `build()` takes an optional fourth argument, a `CourseBuildContext` (the `SurfaceSet`, the vehicles for the largest kart radius, the mover definitions), and `CourseBuildSettings` gains the four story-030 fields (§14).
 - **godot-specialist:** probes ran (`prototypes/collision-spike/out/probe_adr45_*`): the `.res` round trip and cache identity are VERIFIED, with the findings recorded in Engine Compatibility. The full validation review (step 5.5) is NOT ASSESSED.
 - **technical-director (TD-ADR):** v1 CONCERNS (joint review with ADR-0005). v2 addresses every required item; the v2 re-review returned CONCERNS (narrow text edits), applied in v3; a re-review of v3 is NOT ASSESSED. `review_mode` is `full`, so both reviews are required before acceptance.
 - **Owner approval:** the ADR-0001 §9 amendment in §15 (tools may run the frozen game to produce reference data) was approved by the owner on 2026-11-22 (recorded in ADR-0001).
@@ -100,7 +100,7 @@ The frozen game answers every "where" question from one spline (`TrackModel`): d
 5. **Grid poses** (exactly 12).
 6. **Areas:** oriented boxes in the style of KMP AREA entries (§14).
 
-`CourseData` is produced only by `CourseBuilder.build(authoring, query)` (§14). No other code fills its fields.
+`CourseData` is produced only by `CourseBuilder.build(authoring, query, settings, context)` (§14). No other code fills its fields.
 
 Large per-element data is stored as **packed arrays (structure of arrays)**, not as one sub-resource per gate or per sample, because per-tick reads of packed arrays are cheaper in GDScript. Code lives in `src/core/course/`, with one `class_name` per file.
 
@@ -397,14 +397,18 @@ Course Data owns the derivation. ADR-0005 owns only the Blender-side parse.
 
 **`CourseBuilder`** (`@tool`, `RefCounted`, `src/core/course/course_builder.gd`):
 ```gdscript
-func build(authoring: CourseAuthoring, query: CollisionQuery, settings: CourseBuildSettings) -> CourseBuildResult
+func build(authoring: CourseAuthoring, query: CollisionQuery, settings: CourseBuildSettings,
+		context: CourseBuildContext = null) -> CourseBuildResult
+# CourseBuildContext (v3.2): surfaces: SurfaceSet; vehicles: Array[VehicleStats]; movers: Array[MoverDef];
+#   movers_given: bool (true when the mover list was passed, even empty); largest_kart_radius() -> float
 # CourseBuildResult: course: CourseData (null unless ok), lines: Array[CourseCheckLine], ok()
 # CourseCheckLine (v3.1): ADR-0005's TrackCheckLine shape without blender_positions:
 #   enum Verdict { PASS, WARN, NOT_ASSESSED, FAIL }; check_id: StringName; verdict: Verdict; message: String
 ```
+- **Amended v3.2 (2026-12-04), the build context.** Surface kinds (PAD, RAMP, road ground), the largest kart radius (respawn footprint, grid spacing) and the movers' swept volumes are not in `CourseAuthoring` or the `CollisionQuery`, so the caller passes them in a `CourseBuildContext` (`@tool`, `RefCounted`, `src/core/course/course_build_context.gd`). The kart radius is `VehicleStats.radius` of the largest vehicle passed. A missing context, or a missing piece of it, makes every line that needs it NOT_ASSESSED, never PASS; an unusable entry (a null surface, a radius not finite and > 0, a mover whose layout is not valid) FAILs the `input_context` line.
 - It is **pure** (no file I/O, no state between calls) and deterministic (sorted by index, then id).
 - It does everything §2-§13 call "the bake": the gate lift (§3), defaults for `next` and `respawn`, key groups, sector assignment, route sampling and tables, spans (`PAD` and `RAMP` from surface kinds, `HAZARD` from areas), respawn and grid invariants, and every check of §13 as a PASS / WARN / FAIL / NOT_ASSESSED line.
-- **`CourseBuildSettings`** (`@tool Resource`, `src/core/course/`, instance `assets/data/core/course_build_settings.tres`) holds what the builder needs: `sample_spacing_m`, `fork_merge_tolerance_m`, the lateral scan range and ground-cast limits, and the gate-sector tolerances. `CourseBuilder.BUILDER_VERSION` (a `const`) is bumped on any output change. **The builder never references `TrackImportLimits` or any `src/pipeline/` class.** The pipeline loads the settings and passes them in; where a pipeline threshold and a builder threshold coincide, the pipeline fills the builder's field from `TrackImportLimits`.
+- **`CourseBuildSettings`** (`@tool Resource`, `src/core/course/`, instance `assets/data/core/course_build_settings.tres`) holds what the builder needs: `sample_spacing_m`, `fork_merge_tolerance_m`, the lateral scan range and ground-cast limits, the gate-sector tolerances, and (v3.2, story 030) `respawn_drop_max_m`, `first_corner_min_m`, `first_corner_angle_deg` and `grid_spacing_margin_m`. `CourseBuilder.BUILDER_VERSION` (a `const`) is bumped on any output change. **The builder never references `TrackImportLimits` or any `src/pipeline/` class.** The pipeline loads the settings and passes them in; where a pipeline threshold and a builder threshold coincide, the pipeline fills the builder's field from `TrackImportLimits`.
 - **Spacing is one baked setting, `sample_spacing_m`,** read by the builder and used for `CourseRoute.spacing` and for ADR-0005's wall check I9 (so ADR-0005 has no separate sampling spacing). The Blender exporter is Python and reads `track_schema.json`, not a `.tres`; it expands curves with its own `curve_expand_spacing_m` from that JSON. That only sets how densely authored points are generated, and the builder re-samples at `sample_spacing_m`.
 - It lives in the core because it needs `CollisionQuery` and must be unit-tested without Blender or the editor (`tests/unit/course/`).
 - A route authored as a Blender curve is expanded into points by ADR-0005's exporter before it reaches the builder. An optional auto-gate generator (a gate every N m along `main`, authored gates overriding) is also an exporter feature that produces `CourseAuthoring` gates.
@@ -484,7 +488,7 @@ class_name CourseRoute extends Resource        # §2 table
 class_name CourseGate extends RefCounted       # xform, half, group, s, next links (tools and tests)
 class_name CourseTuning extends Resource       # §2 tuning fields, each @export with a ## comment
 @tool class_name CourseAuthoring extends RefCounted   # §14 neutral authoring description
-@tool class_name CourseBuilder extends RefCounted     # §14 build(authoring, query, settings) -> CourseBuildResult; const BUILDER_VERSION
+@tool class_name CourseBuilder extends RefCounted     # §14 build(authoring, query, settings, context) -> CourseBuildResult (v3.2); const BUILDER_VERSION
 @tool class_name CourseBuildSettings extends Resource # §14 builder settings, owned by Course Data
 ```
 
