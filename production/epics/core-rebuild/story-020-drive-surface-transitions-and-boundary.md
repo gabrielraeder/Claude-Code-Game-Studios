@@ -38,6 +38,7 @@
 ## Implementation Notes
 
 - Rubble phase uses distance, not time or a random stream.
+- From story 017 (2026-12-03): add the rubble wobble to the yaw AFTER `step_yaw` stores `ground_yaw_rate` (frozen order), so the air-yaw takeoff seed never includes the wobble.
 
 ---
 

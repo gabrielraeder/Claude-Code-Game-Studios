@@ -1,12 +1,12 @@
 # Story 017: DriveState drift end conditions, air drift and boost merge
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-03
 
 ## Context
 
@@ -28,10 +28,10 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Speed end.** Drift at tier 2 with speed set to 8.39 -> drift ends and pays 1.1 s (Driving & Drift AC-10).
-- [ ] **Surface end.** Drift onto mud -> drift ends with no boost and `surface_drift_ends` = 1 (Driving & Drift AC-11).
-- [ ] **Air drift.** Drift held with `grounded = false` keeps charging and outputs the air yaw rate, not the drift yaw (Driving & Drift AC-12).
-- [ ] **Max-merge.** `boost_time` 1.2 then a tier-3 release -> 1.6, not 2.8 (Driving & Drift AC-13).
+- [x] **Speed end.** Drift at tier 2 with speed set to 8.39 -> drift ends and pays 1.1 s (Driving & Drift AC-10).
+- [x] **Surface end.** Drift onto mud -> drift ends with no boost and `surface_drift_ends` = 1 (Driving & Drift AC-11).
+- [x] **Air drift.** Drift held with `grounded = false` keeps charging and outputs the air yaw rate, not the drift yaw (Driving & Drift AC-12).
+- [x] **Max-merge.** `boost_time` 1.2 then a tier-3 release -> 1.6, not 2.8 (Driving & Drift AC-13).
 
 ---
 
@@ -51,10 +51,9 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/gameplay/driving/drive_state.gd` (drift end)
-- `tests/unit/driving/drive_drift_end_test.gd` (new)
+- `native/src/drive/drive_state.h`, `native/src/drive/drive_state.cpp` (surface and speed ends, air yaw, surface_drift_ends counter)
+- `tests/unit/drive/drive_drift_end_test.gd` (new)
+- `tests/unit/drive/drive_drift_test.gd`, `tests/unit/drive/drive_steer_test.gd` (story 016 air placeholders replaced)
 
 ---
 
@@ -67,8 +66,8 @@
 ## Test Evidence
 
 **Story Type**: Logic
-**Required evidence**: `tests/unit/driving/drive_drift_end_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Required evidence**: `tests/unit/drive/drive_drift_end_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
+**Status**: [x] Created and passing (2026-12-03)
 
 ---
 
@@ -76,3 +75,18 @@
 
 - Depends on: `production/epics/core-rebuild/story-016-drive-drift-tiers.md`
 - Unlocks: `production/epics/core-rebuild/story-018-drive-hits-slowdown-start.md`
+
+## Completion Notes
+**Completed**: 2026-12-03
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: Advisory: (1) `surface_drift_ends` survives `reset()`, so race start must call `clear_surface_drift_ends()` (TD-023); (2) the surface end in the air relies on KartBody keeping the last ground surface while airborne (covered by kart_body_air_test); (3) story 020's rubble wobble must be added after `step_yaw` stores `ground_yaw_rate` (note added to story 020); (4) driving GDD §8 test path updated to `tests/unit/drive/`; (5) story 016's air placeholder asserts replaced with GDD §4.8 values.
+**Test Evidence**: tests/unit/drive/drive_drift_end_test.gd (23 tests); production/qa/evidence/core-rebuild-story-017/ (final_codes.txt: parse, build, check, core_greps, exit_safety all 0, unit 756/756, regression 10/10; mutation_codes.txt: 6 mutations all caught; gaps_codes.txt: unit 762/762 after the coverage-gap tests; golden unchanged). Commits 743fb45, bf5c3c4, d422a31.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: APPROVE, advisories recorded above); qa-lead (QL-TEST-COVERAGE: GAPS, gaps 1-5 closed in d422a31); engine check by godot-gdextension-specialist: no problems
+
+## Calls beyond the design
+- Test file under `tests/unit/drive/` (native DriveState), not the story's original `tests/unit/driving/` path · kept 2026-12-03
+- `surface_drift_ends` is a DriveState member with `get_surface_drift_ends()` / `clear_surface_drift_ends()` and survives `reset()` (drive_state.h:127) · kept 2026-12-03
+- The surface drift end runs first on every step, airborne included, pays nothing and counts one (drive_state.cpp:75) · kept 2026-12-03
+- The end-speed check (strict `<` against `drift_min_speed × drift_end_speed_frac`) runs in the air too and reads the snapshot speed before the speed law · kept 2026-12-03
+- Takeoff detected through `was_grounded` on the first airborne step; the air yaw seed is the last ground yaw (drift or steering), clamped to ±`air_yaw_max` (drive_state.cpp:90, :114) · kept 2026-12-03
+- `reset()` and `dispose()` clear the air yaw and last ground yaw and set grounded to true (`clear_air()`) · kept 2026-12-03

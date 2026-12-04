@@ -665,7 +665,7 @@ All knobs live in data (`assets/data/core/…` on the new core), never as litera
 
 ## 8. Acceptance Criteria
 
-Functional criteria are gdUnit4 unit tests in `tests/unit/driving/` against `DriveState.drive()`
+Functional criteria are gdUnit4 unit tests in `tests/unit/drive/` (the native DriveState in `native/src/drive/`, ADR-0007; path updated 2026-12-03) against `DriveState.drive()`
 with the forked Cart and Bike data, a stub `KartSnapshot`, and `dt = 1/60`, unless stated. "± 1 tick"
 allows float accumulation.
 

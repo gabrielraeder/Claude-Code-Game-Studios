@@ -37,7 +37,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 17 | 014 | KartBody wall response: impact, scrape, rebound, turnback | Logic | Complete | ADR-0003, ADR-0002 |
 | 18 | 015 | KartBody air: takeoff, landing and hop | Logic | Complete | ADR-0003, ADR-0002 |
 | 19 | 016 | DriveState drift start, charge, tiers and release | Logic | Complete | ADR-0003 |
-| 20 | 017 | DriveState drift end conditions, air drift and boost merge | Logic | Ready | ADR-0003 |
+| 20 | 017 | DriveState drift end conditions, air drift and boost merge | Logic | Complete | ADR-0003 |
 | 21 | 018 | DriveState hits, slowdown profiles and start boost | Logic | Ready | ADR-0003 |
 | 22 | 019 | DriveState trick boost and pads | Logic | Ready | ADR-0003 |
 | 23 | 020 | DriveState surface transitions, rubble, determinism and boundary | Logic | Ready | ADR-0003 |
