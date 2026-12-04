@@ -1,0 +1,2 @@
+core_greps 0
+regression(native_negative core_greps) 0

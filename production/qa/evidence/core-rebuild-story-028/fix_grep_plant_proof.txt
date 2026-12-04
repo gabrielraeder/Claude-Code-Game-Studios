@@ -1,0 +1,8 @@
+== after fix, planted again
+FAIL no src/legacy/ reference under src/core/course/ (ADR-0004, story 028) (1 lines; scanned: src/core/course)
+  src/core/course/plant_legacy.gd:2:const L = preload("res://src/legacy/track/track_model.gd")
+FAIL no CollisionQuery reference under src/ai/ (ADR-0004, story 028) (1 lines; scanned: src/ai)
+  src/ai/plant_query.gd:2:var q: CollisionQuery = null
+== plants removed
+PASS no src/legacy/ reference under src/core/course/ (ADR-0004, story 028) (scanned: src/core/course)
+PASS no CollisionQuery reference under src/ai/ (ADR-0004, story 028) (scanned: src/ai)

@@ -1,0 +1,11 @@
+mutant skip_half_swap:  1 file changed, 1 insertion(+), 1 deletion(-)
+mutant skip_half_swap unit 100
+  res://tests/unit/course/course_data_schema_test.gd > test_mirrored_maps_every_course_route_field FAILED 6ms
+Statistics: 12 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 132ms
+Overall Summary: 12 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant skip_edge_nibble_swap:  1 file changed, 1 insertion(+), 1 deletion(-)
+mutant skip_edge_nibble_swap unit 100
+  res://tests/unit/course/course_data_schema_test.gd > test_mirrored_edge_flags_swap_nibbles_and_keep_high_bits FAILED 5ms
+Statistics: 13 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 142ms
+Overall Summary: 13 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+restored: clean diff on src/core/course

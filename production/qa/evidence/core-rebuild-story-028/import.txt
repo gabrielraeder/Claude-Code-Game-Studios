@@ -1,0 +1,33 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Inicialização do Projeto (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Escaneando estrutura de arquivos...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Carregando nomes de classe globais...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verificando GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Criando scripts autoload...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Inicializando plugins...[39m[0m
+ERROR: dogworks_core: stale native DLL: sources hash c4a3293d14695d2020a56d3b671e9ec11854f5089a31089699f0bc0b80004846 but the loaded DLL says 185c26ab46b9a0167533c7c4f3b75c51a553790026be5da5bc32b7e4b5ee1a4d; run tools/build_native.sh
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dogworks_core/plugin.gd:13)
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Iniciando escaneamento de arquivos...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registrando classes globais... (10 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | CourseBuildSettings[39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | CourseData[39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | CourseGate[39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | CourseRoute[39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | CourseTuning[39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | RouteLocation[39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | RouteSample[39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Carregando editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Carregando layout do editor...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Carregando abas...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
