@@ -1,0 +1,6 @@
+SH 83b8020eb0bec7e5dc3a56a6a1f3226aa72130b243908640f0ecd6e3a5b18119
+PASS no bench.lock
+FAIL debug: marker target is 'bench' in addons/dogworks_core/bin/dogworks_core.windows.template_debug.x86_64.dll (expected 'debug'); a bench DLL is in the debug slot, run tools/build_native.sh --restore
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK FAIL (1)

@@ -1,0 +1,14 @@
+head 768bfe3 native_diff_lines 0
+parse 0
+before unit 0
+before Statistics: 25 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 5s 839ms
+ql_m9 build 0
+ql_m9_wobble_only_when_steering unit 100
+ql_m9_wobble_only_when_steering Statistics: 25 test cases | 0 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 869ms
+ql_m9_wobble_only_when_steering test_the_wobble_adds_to_the_drift_yaw FAILED 71ms
+restored_diff_lines 0
+restore build 0
+restore check 0
+after unit 0
+after Statistics: 25 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 4s 830ms
+finished

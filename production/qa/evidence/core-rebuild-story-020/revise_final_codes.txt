@@ -1,0 +1,33 @@
+head 768bfe3 native_tests_diff_lines 0
+parse tests/unit/drive/drive_surfaces_determinism_test.gd 0
+parse tests/unit/drive/drive_trick_pads_test.gd 0
+parse tests/unit/drive/drive_hits_start_test.gd 0
+parse tests/unit/drive/drive_drift_end_test.gd 0
+parse tests/unit/drive/drive_drift_test.gd 0
+parse tests/unit/drive/drive_steer_test.gd 0
+parse tests/unit/drive/drive_speed_test.gd 0
+parse tests/unit/drive/drive_fixtures.gd 0
+parse tests/unit/race/race_sim_drive_wiring_test.gd 0
+build 0
+check 0
+core_greps 0
+exit_safety 0
+unit 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 17ms
+Overall Summary: 1052 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 1
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+FAIL item_net_test (host + 2 clients, 1 lap) (exit 0, script errors 0, 1/2 clients agree on hits, 3/3 .hits files with a hit)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT FAIL: 1 check(s) failed (10/10: native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-020/revise_final_regression)
+item_net rerun 0
+finished
