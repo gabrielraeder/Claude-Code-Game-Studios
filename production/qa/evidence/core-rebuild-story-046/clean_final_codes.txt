@@ -1,0 +1,65 @@
+head 1bcfd27 story_files_diff_lines 0
+parse src/networking/remote_kart_view.gd 0
+parse src/networking/remote_kart_set.gd 0
+parse tests/unit/networking/remote_kart_view_test.gd 0
+check 0
+core_greps 0
+unit 100
+  res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height FAILED 7ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_interpolation_midpoint_lerps_position_velocity_and_slerps_rotation PASSED 6ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_extrapolation_runs_along_velocity_then_stops_at_max_extrapolation PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_contact_eligibility_drops_past_contact_extrapolation_max PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_stale_view_reports_stale_is_ineligible_and_stops_at_the_cap PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_empty_view_reports_empty_and_is_ineligible PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_before_oldest_holds_oldest_and_bad_calls_are_refused PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_epoch_change_holds_then_snaps PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_epoch_change_snaps_when_the_flagged_record_was_dropped PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_first_record_is_a_teleport PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_clear_resets_the_epoch_baselines PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_events_are_reported_once_to_each_consumer PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_one_sample_passing_three_records_reports_their_or_once PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_sample_time_going_back_reports_nothing_twice PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_record_arriving_after_its_time_is_reported_at_the_next_sample PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_records_overwritten_before_sampling_are_still_reported_once PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_duplicate_tick_is_ignored PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_older_tick_is_ignored_and_leaves_the_epoch_baseline PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_record_for_another_slot_is_refused PASSED 6ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_writes_set_remote_rows_in_slot_order PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_mask_drops_stale_empty_and_over_extrapolated_karts PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_sim_and_presentation_cursors_are_independent PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_refuses_bad_buffers_and_unknown_slots PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_clear_resets_every_view PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_interpolation_at_quarter_point_uses_elapsed_fraction PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_wrapped_ring_interpolates_and_extrapolates_across_the_seam PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_contact_eligible_at_exactly_contact_extrapolation_max PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_epoch_wrap_from_seven_to_zero_is_a_teleport PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_last_push_teleported_follows_accepted_pushes_only PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_pending_or_reports_at_the_newest_overwritten_records_time PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_overwritten_record_already_reported_is_not_reported_again PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_contact_eligibility_returns_when_records_resume PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_negative_consumer_is_refused_by_view_and_set PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_refuses_oversize_buffers_and_a_refused_call_writes_nothing PASSED 6ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_empty_row_after_clear_is_zero PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_empty_sample_clears_stale_out_events PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_clear_resets_the_pending_or PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_stale_view_with_no_records_is_empty_and_ineligible PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_push_refuses_a_rotation_that_is_not_unit_length PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_push_refuses_a_rotation_that_is_not_finite PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_with_a_bad_or_repeated_slot_is_not_valid PASSED 12ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+Overall Summary: 999 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT PASS (10/10 checks) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-046/clean_final_regression)
+finished
