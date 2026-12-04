@@ -196,6 +196,22 @@ case_run greps_ai_collision_query 1 "FAIL no CollisionQuery reference under src/
 case_run greps_native_ai_collision_query 1 "FAIL no CollisionQuery reference under native/src/ai/" bash tools/core_greps.sh "$G/native_ai_query"
 case_run greps_course_and_ai_comment_only_pass 0 "PASS no CollisionQuery reference under src/ai/ .*scanned: src/ai" bash tools/core_greps.sh "$G/course_comment_only"
 case_run greps_no_course_dir_fails 1 "FAIL no src/legacy/ reference under src/core/course/ .*none of the dirs exist" bash tools/core_greps.sh "$G/no_course"
+# Story 029 (ADR-0004 section 14): a TrackImportLimits name and a src/pipeline/ preload in src/core/course/ each FAIL the boundary
+# rule; comment-only mentions pass; a tree without src/core/course/ FAILS it.
+for t in course_limits course_pipeline course_pipeline_comment; do mkdir -p "$G/$t"; cp -R "$G/real_call/." "$G/$t/"; done
+printf 'extends RefCounted
+var limits: TrackImportLimits = null
+' > "$G/course_limits/src/core/course/plant.gd"
+printf 'extends RefCounted
+const B = preload("res://src/pipeline/track_baker.gd")
+' > "$G/course_pipeline/src/core/course/plant.gd"
+printf 'extends RefCounted
+## never TrackImportLimits, never src/pipeline/: a comment only
+' > "$G/course_pipeline_comment/src/core/course/comment.gd"
+case_run greps_course_pipeline_limits 1 "FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_limits"
+case_run greps_course_pipeline_preload 1 "FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_pipeline"
+case_run greps_course_pipeline_comment_only_pass 0 "PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_pipeline_comment"
+case_run greps_course_pipeline_no_dir_fails 1 "FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/ .*none of the dirs exist" bash tools/core_greps.sh "$G/no_course"
 # Story 011 (AC-21): a tuning literal in the drive per-tick region, and a KartBody name in native/src/drive, each FAIL the drive rules.
 mkdir -p "$G/drive_literal" "$G/drive_name"
 cp -R "$G/real_call/." "$G/drive_literal/" && cp -R "$G/real_call/." "$G/drive_name/"

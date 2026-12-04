@@ -352,6 +352,9 @@ fi
 # lines are skipped. The course rule FAILS when src/core/course/ is missing (rule_absent: it checked nothing). The bot rules
 # PASS naming the absence while src/ai/ and native/src/ai/ do not exist yet.
 rule_absent "no src/legacy/ reference under src/core/course/ (ADR-0004, story 028)" 'src/legacy/' "" src/core/course
+# Story 029 (ADR-0004 section 14): CourseBuilder and the course scripts never reference TrackImportLimits or any src/pipeline/
+# class; the pipeline loads CourseBuildSettings and passes it in. FAILS when src/core/course/ is missing (rule_absent).
+rule_absent "no TrackImportLimits or src/pipeline/ reference under src/core/course/ (ADR-0004 section 14, story 029)" 	'TrackImportLimits|src/pipeline/' "" src/core/course
 # TODO(story 054, rebuilt bots): once src/ai/ exists, drop this PASS-when-absent branch so a missing folder FAILS.
 if [ -d src/ai ]; then
 	rule_absent "no CollisionQuery reference under src/ai/ (ADR-0004, story 028)" '\bCollisionQuery\b' "" src/ai
