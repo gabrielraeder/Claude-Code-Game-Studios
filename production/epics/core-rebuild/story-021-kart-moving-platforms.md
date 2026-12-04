@@ -1,12 +1,12 @@
 # Story 021: KartBody moving platforms
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Review
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-04
 
 ## Context
 
@@ -52,12 +52,10 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/core/kart/kart_body.gd` (platform carry)
-- `tests/unit/kart/kart_body_platform_test.gd` (new)
-
----
+- `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (platform carry by pose delta, support fold at takeoff and on leaving a carried mover, mover shove into knock, support exclusion and start lift while carried; get_knock, get_carry, get_support_velocity)
+- `tests/unit/kart/kart_body_platform_test.gd` (new, 33 tests)
+- `tests/unit/kart/kart_body_ground_test.gd`, `tests/unit/kart/kart_body_air_test.gd` (4 tests from stories 010/015 re-fixtured: the platform moves during (0, DT/2), then holds; asserted numbers unchanged; owner decision pending)
+- Evidence: `production/qa/evidence/core-rebuild-story-021/`
 
 ## QA Test Cases
 
@@ -69,7 +67,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/kart/kart_body_platform_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (2026-12-04)
 
 ---
 
