@@ -30,9 +30,9 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Pilot.** A trace-following pilot steers along each golden trace's `x, z, height` path and replays the golden `drifting` / `drift_dir` and throttle timing by distance travelled along the golden trace's own path, neither by time nor by `CourseProgress.s` (ADR-0003 Validation Criteria).
+- [ ] **Pilot.** A trace-following pilot steers along each golden trace's `x, z, height` path, using the golden yaw as its heading target with yaw-rate feed-forward. It replays the golden `drifting` / `drift_dir`, hop and throttle timing by distance travelled along the golden trace's own path, neither by time nor by `CourseProgress.s`. It may read the golden `drift_tier` paid at each release (tier guard). The countdown start press is keyed to the countdown's `time_to_go`. Every compensation is counted in `meta.json` and printed by the report (ADR-0003 Validation Criteria; wording amended by owner decision 2026-12-04, from the story's LP review).
 - [ ] **Noise floor.** The pilot runs the frozen kart (`src/legacy/`, through the regression tools ADR-0001 allows) on the 4 solo traces (Cart and Bike, Castle Circuit and Dungeon Depths), and the self-error of every gated metric is reported: lap time, per-checkpoint sector splits, top speed, drift boosts per tier per lap, takeoff/landing/lap counts, wall-stuck intervals (Driving & Drift AC-P1).
-- [ ] **Tolerances above the floor.** Every tolerance of Driving & Drift AC-P2 sits above the measured self-error; where one does not, the harness is fixed before any rebuild run counts, and the report says which (ADR-0003 noise-floor rule).
+- [ ] **Tolerances above the floor.** Every tolerance of Driving & Drift AC-P2 is at least `headroom_ratio` (2.0, owner decision 2026-12-04) times the measured self-error; where one does not, the harness is fixed before any rebuild run counts, and the report says which (ADR-0003 noise-floor rule).
 - [ ] **Repeatable.** Two frozen-kart harness runs give identical metric reports (`production/qa/evidence/core-rebuild-story-025/`).
 
 ---
