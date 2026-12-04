@@ -1,0 +1,1062 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'main_route' in base 'Nil'.
+   at: test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length (res://tests/unit/course/course_builder_routes_test.gd:343)
+   GDScript backtrace (most recent call first):
+       [0] test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length (res://tests/unit/course/course_builder_routes_test.gd:343)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 96ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'main_route' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length' in res://tests/unit/course/course_builder_routes_test.gd:343[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length' in res://tests/unit/course/course_builder_routes_test.gd:342[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_restarts_at_gate_0_so_along_equals_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'main_route' in base 'Nil'.
+   at: test_main_restarts_at_gate_0_so_along_equals_s (res://tests/unit/course/course_builder_routes_test.gd:367)
+   GDScript backtrace (most recent call first):
+       [0] test_main_restarts_at_gate_0_so_along_equals_s (res://tests/unit/course/course_builder_routes_test.gd:367)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_restarts_at_gate_0_so_along_equals_s[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 100ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'main_route' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_main_restarts_at_gate_0_so_along_equals_s' in res://tests/unit/course/course_builder_routes_test.gd:367[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_main_restarts_at_gate_0_so_along_equals_s' in res://tests/unit/course/course_builder_routes_test.gd:366[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_branch_fork_merge_and_s_main_are_interpolated[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'routes' on a base object of type 'Nil'.
+   at: _route (res://tests/unit/course/course_builder_routes_test.gd:319)
+   GDScript backtrace (most recent call first):
+       [0] _route (res://tests/unit/course/course_builder_routes_test.gd:319)
+       [1] test_branch_fork_merge_and_s_main_are_interpolated (res://tests/unit/course/course_builder_routes_test.gd:380)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'kind' on a base object of type 'Nil'.
+   at: test_branch_fork_merge_and_s_main_are_interpolated (res://tests/unit/course/course_builder_routes_test.gd:381)
+   GDScript backtrace (most recent call first):
+       [0] test_branch_fork_merge_and_s_main_are_interpolated (res://tests/unit/course/course_builder_routes_test.gd:381)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_branch_fork_merge_and_s_main_are_interpolated[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 100ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'routes' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at '_route' in res://tests/unit/course/course_builder_routes_test.gd:319
+	at 'test_branch_fork_merge_and_s_main_are_interpolated' in res://tests/unit/course/course_builder_routes_test.gd:380[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'kind' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_branch_fork_merge_and_s_main_are_interpolated' in res://tests/unit/course/course_builder_routes_test.gd:381[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_branch_fork_merge_and_s_main_are_interpolated' in res://tests/unit/course/course_builder_routes_test.gd:379[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'routes' on a base object of type 'Nil'.
+   at: _route (res://tests/unit/course/course_builder_routes_test.gd:319)
+   GDScript backtrace (most recent call first):
+       [0] _route (res://tests/unit/course/course_builder_routes_test.gd:319)
+       [1] test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing (res://tests/unit/course/course_builder_routes_test.gd:404)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'lap_length' on a base object of type 'Nil'.
+   at: test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing (res://tests/unit/course/course_builder_routes_test.gd:405)
+   GDScript backtrace (most recent call first):
+       [0] test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing (res://tests/unit/course/course_builder_routes_test.gd:405)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 168ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'routes' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at '_route' in res://tests/unit/course/course_builder_routes_test.gd:319
+	at 'test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing' in res://tests/unit/course/course_builder_routes_test.gd:404[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'lap_length' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing' in res://tests/unit/course/course_builder_routes_test.gd:405[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 3 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 3 route(s), 1178 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing' in res://tests/unit/course/course_builder_routes_test.gd:403[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_ramp_spans_come_from_surface_kinds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'main_route' in base 'Nil'.
+   at: test_pad_and_ramp_spans_come_from_surface_kinds (res://tests/unit/course/course_builder_routes_test.gd:419)
+   GDScript backtrace (most recent call first):
+       [0] test_pad_and_ramp_spans_come_from_surface_kinds (res://tests/unit/course/course_builder_routes_test.gd:419)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_ramp_spans_come_from_surface_kinds[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 98ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'main_route' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_pad_and_ramp_spans_come_from_surface_kinds' in res://tests/unit/course/course_builder_routes_test.gd:419[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 2 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_pad_and_ramp_spans_come_from_surface_kinds' in res://tests/unit/course/course_builder_routes_test.gd:418[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_span_follows_the_surface_kind_not_the_id[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'main_route' in base 'Nil'.
+   at: test_pad_span_follows_the_surface_kind_not_the_id (res://tests/unit/course/course_builder_routes_test.gd:454)
+   GDScript backtrace (most recent call first):
+       [0] test_pad_span_follows_the_surface_kind_not_the_id (res://tests/unit/course/course_builder_routes_test.gd:454)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_span_follows_the_surface_kind_not_the_id[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 98ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'main_route' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_pad_span_follows_the_surface_kind_not_the_id' in res://tests/unit/course/course_builder_routes_test.gd:454[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 1 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_pad_span_follows_the_surface_kind_not_the_id' in res://tests/unit/course/course_builder_routes_test.gd:453[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_spans_come_from_hazard_areas[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'main_route' in base 'Nil'.
+   at: test_hazard_spans_come_from_hazard_areas (res://tests/unit/course/course_builder_routes_test.gd:475)
+   GDScript backtrace (most recent call first):
+       [0] test_hazard_spans_come_from_hazard_areas (res://tests/unit/course/course_builder_routes_test.gd:475)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_spans_come_from_hazard_areas[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 119ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'main_route' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_hazard_spans_come_from_hazard_areas' in res://tests/unit/course/course_builder_routes_test.gd:475[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 3 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 2 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 3 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_hazard_spans_come_from_hazard_areas' in res://tests/unit/course/course_builder_routes_test.gd:474[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lateral_scan_tables_edges_open_edge_and_wall_opening[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'routes' on a base object of type 'Nil'.
+   at: _route (res://tests/unit/course/course_builder_routes_test.gd:319)
+   GDScript backtrace (most recent call first):
+       [0] _route (res://tests/unit/course/course_builder_routes_test.gd:319)
+       [1] test_lateral_scan_tables_edges_open_edge_and_wall_opening (res://tests/unit/course/course_builder_routes_test.gd:495)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'half_left' on a base object of type 'Nil'.
+   at: test_lateral_scan_tables_edges_open_edge_and_wall_opening (res://tests/unit/course/course_builder_routes_test.gd:498)
+   GDScript backtrace (most recent call first):
+       [0] test_lateral_scan_tables_edges_open_edge_and_wall_opening (res://tests/unit/course/course_builder_routes_test.gd:498)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lateral_scan_tables_edges_open_edge_and_wall_opening[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 111ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'routes' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at '_route' in res://tests/unit/course/course_builder_routes_test.gd:319
+	at 'test_lateral_scan_tables_edges_open_edge_and_wall_opening' in res://tests/unit/course/course_builder_routes_test.gd:495[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'half_left' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_lateral_scan_tables_edges_open_edge_and_wall_opening' in res://tests/unit/course/course_builder_routes_test.gd:498[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 3 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+WARN routes 3 route(s), 876 sample(s) every 1.000 m, 2 span(s); route strip sample 0 lies 284.343 m from main at its s_main, past main's 30.000 m half width
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_lateral_scan_tables_edges_open_edge_and_wall_opening' in res://tests/unit/course/course_builder_routes_test.gd:494[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_each_unusable_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_each_unusable_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_when_a_fork_is_beyond_the_tolerance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_when_a_fork_is_beyond_the_tolerance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 98ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_a_fork_cycle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_a_fork_cycle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_areas_fails_on_each_unusable_area[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_areas_fails_on_each_unusable_area[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_passes_on_the_legal_courses[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'grid_pose' on a base object of type 'Nil'.
+   at: test_structure_passes_on_the_legal_courses (res://tests/unit/course/course_builder_routes_test.gd:612)
+   GDScript backtrace (most recent call first):
+       [0] test_structure_passes_on_the_legal_courses (res://tests/unit/course/course_builder_routes_test.gd:612)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_passes_on_the_legal_courses[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 75ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'grid_pose' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_structure_passes_on_the_legal_courses' in res://tests/unit/course/course_builder_routes_test.gd:612[0m  [38;2;128;128;128mPASS input_authoring 8 gate(s), 1 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 8 gate(s)
+PASS next_links 8 link(s)
+PASS respawn_links 0 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 8 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 1 route(s), 503 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 8 gate(s): no respawn is ahead of its gate
+PASS respawn_line 8 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_structure_passes_on_the_legal_courses' in res://tests/unit/course/course_builder_routes_test.gd:611[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_each_rule[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_each_rule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 890ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_an_unreachable_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_an_unreachable_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 188ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_default_wraps_and_passes_progress_and_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'gate_respawn' on a base object of type 'Nil'.
+   at: test_gate_0_default_wraps_and_passes_progress_and_line (res://tests/unit/course/course_builder_routes_test.gd:684)
+   GDScript backtrace (most recent call first):
+       [0] test_gate_0_default_wraps_and_passes_progress_and_line (res://tests/unit/course/course_builder_routes_test.gd:684)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_default_wraps_and_passes_progress_and_line[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 100ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gate_respawn' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_gate_0_default_wraps_and_passes_progress_and_line' in res://tests/unit/course/course_builder_routes_test.gd:684[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_default_wraps_and_passes_progress_and_line' in res://tests/unit/course/course_builder_routes_test.gd:682[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_progress_fails_on_a_respawn_ahead_of_its_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_progress_fails_on_a_respawn_ahead_of_its_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 97ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_line_fails_on_a_respawn_across_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_line_fails_on_a_respawn_across_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 104ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 472ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 475ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'respawn_fallback' on a base object of type 'Nil'.
+   at: test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up (res://tests/unit/course/course_builder_routes_test.gd:786)
+   GDScript backtrace (most recent call first):
+       [0] test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up (res://tests/unit/course/course_builder_routes_test.gd:786)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 280ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'respawn_fallback' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up' in res://tests/unit/course/course_builder_routes_test.gd:786[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 5 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 5 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 5 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 5 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up' in res://tests/unit/course/course_builder_routes_test.gd:778[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_without_a_main_fallback[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_without_a_main_fallback[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_fails_beyond_the_limit_on_a_drop_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'main_route' in base 'Nil'.
+   at: _dense_holed_main (res://tests/unit/course/course_builder_routes_test.gd:848)
+   GDScript backtrace (most recent call first):
+       [0] _dense_holed_main (res://tests/unit/course/course_builder_routes_test.gd:848)
+       [1] test_respawn_drop_fails_beyond_the_limit_on_a_drop_route (res://tests/unit/course/course_builder_routes_test.gd:808)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid call. Nonexistent function 'span_count' in base 'Nil'.
+   at: _spans_of (res://tests/unit/course/course_builder_routes_test.gd:327)
+   GDScript backtrace (most recent call first):
+       [0] _spans_of (res://tests/unit/course/course_builder_routes_test.gd:327)
+       [1] test_respawn_drop_fails_beyond_the_limit_on_a_drop_route (res://tests/unit/course/course_builder_routes_test.gd:808)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_fails_beyond_the_limit_on_a_drop_route[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 374ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'main_route' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at '_dense_holed_main' in res://tests/unit/course/course_builder_routes_test.gd:848
+	at 'test_respawn_drop_fails_beyond_the_limit_on_a_drop_route' in res://tests/unit/course/course_builder_routes_test.gd:808[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'span_count' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at '_spans_of' in res://tests/unit/course/course_builder_routes_test.gd:327
+	at 'test_respawn_drop_fails_beyond_the_limit_on_a_drop_route' in res://tests/unit/course/course_builder_routes_test.gd:808[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 9 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 9 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 1 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 9 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 9 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 8 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at '_dense_holed_main' in res://tests/unit/course/course_builder_routes_test.gd:847
+	at 'test_respawn_drop_fails_beyond_the_limit_on_a_drop_route' in res://tests/unit/course/course_builder_routes_test.gd:808[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting to be greater than:[0m
+ [38;2;30;144;255m0[0m but was [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_respawn_drop_fails_beyond_the_limit_on_a_drop_route' in res://tests/unit/course/course_builder_routes_test.gd:809[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_limit_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_limit_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 309ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sectors_and_fallback_are_baked[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'respawn_sector_gate' on a base object of type 'Nil'.
+   at: test_sectors_and_fallback_are_baked (res://tests/unit/course/course_builder_routes_test.gd:834)
+   GDScript backtrace (most recent call first):
+       [0] test_sectors_and_fallback_are_baked (res://tests/unit/course/course_builder_routes_test.gd:834)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sectors_and_fallback_are_baked[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 147ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'respawn_sector_gate' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_sectors_and_fallback_are_baked' in res://tests/unit/course/course_builder_routes_test.gd:834[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_sectors_and_fallback_are_baked' in res://tests/unit/course/course_builder_routes_test.gd:831[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_a_pose_past_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_a_pose_past_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 100ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_ground_fails_off_the_ground[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_ground_fails_off_the_ground[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 240ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_uses_the_bump_capsule[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_uses_the_bump_capsule[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 794ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mgrid_spacing: FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 5.500 m along or 4.500 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 5.500 m along or 4.500 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 5.500 m along or 4.500 m across); grid slots 0 and 6 are 24.380 m apart along slot 0's heading and 3.685 m across (need 5.500 m along or 4.500 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 5.500 m along or 4.500 m across); and 34 more[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:193
+	at 'test_grid_spacing_uses_the_bump_capsule' in res://tests/unit/course/course_builder_routes_test.gd:886[0m  [38;2;128;128;128mgrid_spacing: FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 7.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 7.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 7.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 7.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 7.200 m along or 2.200 m across); and 24 more[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:193
+	at 'test_grid_spacing_uses_the_bump_capsule' in res://tests/unit/course/course_builder_routes_test.gd:895[0m  [38;2;128;128;128mgrid_spacing: FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:193
+	at 'test_grid_spacing_uses_the_bump_capsule' in res://tests/unit/course/course_builder_routes_test.gd:899[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_margin_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_margin_boundary[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 297ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mgrid_spacing: FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 5.900 m along or 4.900 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 5.900 m along or 4.900 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 5.900 m along or 4.900 m across); grid slots 0 and 6 are 24.380 m apart along slot 0's heading and 3.685 m across (need 5.900 m along or 4.900 m across); grid slots 1 and 2 are 8.236 m apart along slot 1's heading and 4.588 m across (need 5.900 m along or 4.900 m across); and 39 more[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:193
+	at 'test_grid_spacing_margin_boundary' in res://tests/unit/course/course_builder_routes_test.gd:907[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_boundary_and_angle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_boundary_and_angle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 276ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_an_unusable_vehicle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_an_unusable_vehicle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_inputs_are_not_assessed_never_pass[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_inputs_are_not_assessed_never_pass[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 295ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_new_line_passes_on_the_legal_shortcut[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'routes' on a base object of type 'Nil'.
+   at: test_every_new_line_passes_on_the_legal_shortcut (res://tests/unit/course/course_builder_routes_test.gd:987)
+   GDScript backtrace (most recent call first):
+       [0] test_every_new_line_passes_on_the_legal_shortcut (res://tests/unit/course/course_builder_routes_test.gd:987)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_new_line_passes_on_the_legal_shortcut[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 102ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'routes' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_every_new_line_passes_on_the_legal_shortcut' in res://tests/unit/course/course_builder_routes_test.gd:987[0m  [38;2;128;128;128mgrid_spacing: FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:193
+	at 'test_every_new_line_passes_on_the_legal_shortcut' in res://tests/unit/course/course_builder_routes_test.gd:984[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_warns_when_a_cpu_route_leaves_main_road[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_warns_when_a_cpu_route_leaves_main_road[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 270ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_routes_warns_when_a_cpu_route_leaves_main_road' in res://tests/unit/course/course_builder_routes_test.gd:1008[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_off_a_vertex_has_s_exactly_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'gate_s' on a base object of type 'Nil'.
+   at: test_gate_0_off_a_vertex_has_s_exactly_zero (res://tests/unit/course/course_builder_routes_test.gd:1025)
+   GDScript backtrace (most recent call first):
+       [0] test_gate_0_off_a_vertex_has_s_exactly_zero (res://tests/unit/course/course_builder_routes_test.gd:1025)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_off_a_vertex_has_s_exactly_zero[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 98ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gate_s' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1025[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_gate_0_off_a_vertex_has_s_exactly_zero' in res://tests/unit/course/course_builder_routes_test.gd:1024[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_is_not_assessed_with_an_unknown_kk_next[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_is_not_assessed_with_an_unknown_kk_next[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_second_group_0_gate_may_use_a_respawn_behind_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_second_group_0_gate_may_use_a_respawn_behind_the_line[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 186ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mPASS input_authoring 12 gate(s), 2 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 12 gate(s)
+PASS next_links 14 link(s)
+PASS respawn_links 4 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (2 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 14 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 12 gate(s): no respawn is ahead of its gate
+PASS respawn_line 12 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_second_group_0_gate_may_use_a_respawn_behind_the_line' in res://tests/unit/course/course_builder_routes_test.gd:1051[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_allows_a_branch_respawn_past_the_speed_check[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_allows_a_branch_respawn_past_the_speed_check[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 287ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_clearance_is_inflated_by_the_kart_radius[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_clearance_is_inflated_by_the_kart_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 738ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_reaches_the_kart_radius[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_reaches_the_kart_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 399ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_clearance_margin_and_rotation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_clearance_margin_and_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 296ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_cross_route_and_open_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_cross_route_and_open_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 463ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fallback_wraps_to_the_last_main_respawn[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'respawn_fallback' on a base object of type 'Nil'.
+   at: test_fallback_wraps_to_the_last_main_respawn (res://tests/unit/course/course_builder_routes_test.gd:1203)
+   GDScript backtrace (most recent call first):
+       [0] test_fallback_wraps_to_the_last_main_respawn (res://tests/unit/course/course_builder_routes_test.gd:1203)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fallback_wraps_to_the_last_main_respawn[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 102ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'respawn_fallback' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_fallback_wraps_to_the_last_main_respawn' in res://tests/unit/course/course_builder_routes_test.gd:1203[0m  [38;2;128;128;128mPASS input_authoring 11 gate(s), 3 route(s), 4 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 4 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 0 mover(s)
+PASS gate_fields 11 gate(s)
+PASS next_links 12 link(s)
+PASS respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 8 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+PASS gate_sectors 12 sector(s) within 0.010 m
+PASS respawn_default 8 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 3 route(s), 715 sample(s) every 1.000 m, 0 span(s)
+PASS respawn_progress 11 gate(s): no respawn is ahead of its gate
+PASS respawn_line 11 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 4 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+FAIL grid_spacing grid slots 0 and 1 are 0.000 m apart along slot 0's heading and 5.000 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 2 are 8.236 m apart along slot 0's heading and 0.412 m across (need 3.200 m along or 2.200 m across); grid slots 0 and 4 are 16.390 m apart along slot 0's heading and 1.645 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 3 are 7.737 m apart along slot 1's heading and 0.387 m across (need 3.200 m along or 2.200 m across); grid slots 1 and 5 are 15.397 m apart along slot 1's heading and 1.545 m across (need 3.200 m along or 2.200 m across); and 24 more
+PASS first_corner 1 first corner(s), each at least 60.000 m after the line[0m[38;2;173;216;230m	at 'test_fallback_wraps_to_the_last_main_respawn' in res://tests/unit/course/course_builder_routes_test.gd:1201[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_each_clause_alone[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_each_clause_alone[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 337ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_two_links_out_and_its_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_two_links_out_and_its_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 193ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_each_unusable_entry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_each_unusable_entry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 192ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_context_takes_the_largest_vehicle_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_context_takes_the_largest_vehicle_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 97ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_rejects_a_scan_range_under_the_spacing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_rejects_a_scan_range_under_the_spacing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_defaults_and_the_shipped_tres_hold_the_owner_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_defaults_and_the_shipped_tres_hold_the_owner_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_names_each_new_field_when_unusable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_names_each_new_field_when_unusable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_first_corner_angle_range_is_open_and_margin_may_be_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_first_corner_angle_range_is_open_and_margin_may_be_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 52 test cases | 20 errors | 23 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 10s 907ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 52 test cases | 20 errors | 23 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (52/52)[0m
+[38;2;233;150;122mTotal execution time: 10s 907ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_783/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_783/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

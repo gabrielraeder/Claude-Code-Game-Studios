@@ -1,0 +1,307 @@
+head 8a051b8 diff_lines_before 0
+sampling_one_short | src/core/course/course_builder.gd | test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length FAILED 133ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_branch_fork_merge_and_s_main_are_interpolated FAILED 94ms
+    Statistics: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 227ms
+    Overall Summary: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+branch_s_not_interpolated | src/core/course/course_builder.gd | test_branch_fork_merge_and_s_main_are_interpolated | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_branch_fork_merge_and_s_main_are_interpolated FAILED 102ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_sectors_and_fallback_are_baked FAILED 101ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_cross_route_and_open_route FAILED 506ms
+    Statistics: 52 test cases | 1 errors | 173 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 412ms
+    Overall Summary: 52 test cases | 1 errors | 173 failures | 0 flaky | 0 skipped | 0 orphans |
+closed_route_not_unwrapped | src/core/course/course_builder.gd | test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing FAILED 162ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 661ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+pad_from_id_not_kind | src/core/course/course_builder.gd | test_pad_span_follows_the_surface_kind_not_the_id | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_pad_span_follows_the_surface_kind_not_the_id FAILED 96ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 403ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+ramp_lip_along_ramp_normal | src/core/course/course_builder.gd | test_pad_and_ramp_spans_come_from_surface_kinds | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_pad_and_ramp_spans_come_from_surface_kinds FAILED 95ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 624ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+fork_tolerance_doubled | src/core/course/course_builder.gd | test_routes_fails_when_a_fork_is_beyond_the_tolerance | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_routes_fails_when_a_fork_is_beyond_the_tolerance FAILED 180ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 695ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+reachability_removed | src/core/course/course_builder.gd | test_structure_fails_on_an_unreachable_gate | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_structure_fails_on_an_unreachable_gate FAILED 185ms
+    Statistics: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 581ms
+    Overall Summary: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+grid_count_unchecked | src/core/course/course_builder.gd | test_structure_fails_on_each_rule | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_structure_fails_on_each_rule FAILED 922ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_missing_inputs_are_not_assessed_never_pass FAILED 286ms
+    Statistics: 52 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 984ms
+    Overall Summary: 52 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |
+progress_never_ahead | src/core/course/course_builder.gd | test_respawn_progress_fails_on_a_respawn_ahead_of_its_gate | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_progress_fails_on_a_respawn_ahead_of_its_gate FAILED 102ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_line_fails_on_a_respawn_across_the_line FAILED 96ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_second_group_0_gate_may_use_a_respawn_behind_the_line FAILED 211ms
+    Statistics: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 60ms
+    Overall Summary: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+across_read_as_ahead | src/core/course/course_builder.gd | test_respawn_line_fails_on_a_respawn_across_the_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_line_fails_on_a_respawn_across_the_line FAILED 103ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_second_group_0_gate_may_use_a_respawn_behind_the_line FAILED 206ms
+    Statistics: 52 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 93ms
+    Overall Summary: 52 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+gate_0_no_wrap_freedom | src/core/course/course_builder.gd | test_gate_0_default_wraps_and_passes_progress_and_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length FAILED 98ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_main_restarts_at_gate_0_so_along_equals_s FAILED 95ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_branch_fork_merge_and_s_main_are_interpolated FAILED 97ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing FAILED 162ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_pad_and_ramp_spans_come_from_surface_kinds FAILED 103ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_pad_span_follows_the_surface_kind_not_the_id FAILED 97ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_spans_come_from_hazard_areas FAILED 115ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_lateral_scan_tables_edges_open_edge_and_wall_opening FAILED 110ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_structure_passes_on_the_legal_courses FAILED 72ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_default_wraps_and_passes_progress_and_line FAILED 103ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_line_fails_on_a_respawn_across_the_line FAILED 99ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up FAILED 303ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_fails_beyond_the_limit_on_a_drop_route FAILED 390ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_sectors_and_fallback_are_baked FAILED 99ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_every_new_line_passes_on_the_legal_shortcut FAILED 101ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_routes_warns_when_a_cpu_route_leaves_main_road FAILED 274ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_off_a_vertex_has_s_exactly_zero FAILED 99ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_second_group_0_gate_may_use_a_respawn_behind_the_line FAILED 192ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_fallback_wraps_to_the_last_main_respawn FAILED 106ms
+    Statistics: 52 test cases | 20 errors | 21 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 413ms
+    Overall Summary: 52 test cases | 20 errors | 21 failures | 0 flaky | 0 skipped | 0 orphans |
+road_kind_unchecked | src/core/course/course_builder.gd | test_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp FAILED 511ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_ground_fails_off_the_ground FAILED 185ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_footprint_reaches_the_kart_radius FAILED 379ms
+    Statistics: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 725ms
+    Overall Summary: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+pad_ramp_allowed | src/core/course/course_builder.gd | test_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp FAILED 487ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_footprint_reaches_the_kart_radius FAILED 414ms
+    Statistics: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 546ms
+    Overall Summary: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+hazard_ignored | src/core/course/course_builder.gd | test_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume FAILED 519ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_clearance_is_inflated_by_the_kart_radius FAILED 792ms
+    Statistics: 52 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 126ms
+    Overall Summary: 52 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans |
+mover_ignored | src/core/course/course_builder.gd | test_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume FAILED 509ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_mover_clearance_margin_and_rotation FAILED 276ms
+    Statistics: 52 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 215ms
+    Overall Summary: 52 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans |
+min_speed_ignored | src/core/course/course_builder.gd | test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up FAILED 284ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_main_allows_a_branch_respawn_past_the_speed_check FAILED 275ms
+    Statistics: 52 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 550ms
+    Overall Summary: 52 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans |
+drop_limit_loose | src/core/course/course_builder.gd | test_respawn_drop_limit_boundary | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_limit_boundary FAILED 195ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 776ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+drop_on_every_route | src/core/course/course_builder.gd | test_respawn_drop_fails_beyond_the_limit_on_a_drop_route | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length FAILED 97ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_main_restarts_at_gate_0_so_along_equals_s FAILED 94ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_branch_fork_merge_and_s_main_are_interpolated FAILED 98ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing FAILED 171ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_pad_and_ramp_spans_come_from_surface_kinds FAILED 99ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_pad_span_follows_the_surface_kind_not_the_id FAILED 106ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_spans_come_from_hazard_areas FAILED 118ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_lateral_scan_tables_edges_open_edge_and_wall_opening FAILED 112ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_structure_passes_on_the_legal_courses FAILED 73ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_default_wraps_and_passes_progress_and_line FAILED 100ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up FAILED 306ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_fails_beyond_the_limit_on_a_drop_route FAILED 383ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_limit_boundary FAILED 187ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_sectors_and_fallback_are_baked FAILED 121ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_every_new_line_passes_on_the_legal_shortcut FAILED 100ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_routes_warns_when_a_cpu_route_leaves_main_road FAILED 273ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_off_a_vertex_has_s_exactly_zero FAILED 109ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_second_group_0_gate_may_use_a_respawn_behind_the_line FAILED 184ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_cross_route_and_open_route FAILED 473ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_fallback_wraps_to_the_last_main_respawn FAILED 103ms
+    Statistics: 52 test cases | 20 errors | 25 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 401ms
+    Overall Summary: 52 test cases | 20 errors | 25 failures | 0 flaky | 0 skipped | 0 orphans |
+grid_behind_removed | src/core/course/course_builder.gd | test_grid_behind_fails_on_a_pose_past_the_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_behind_fails_on_a_pose_past_the_line FAILED 98ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_behind_fails_on_each_clause_alone FAILED 273ms
+    Statistics: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 738ms
+    Overall Summary: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+every_gate_a_corner | src/core/course/course_builder.gd | test_first_corner_boundary_and_angle | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_first_corner_boundary_and_angle FAILED 273ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_first_corner_two_links_out_and_its_boundary FAILED 190ms
+    Statistics: 52 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 591ms
+    Overall Summary: 52 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+sector_beyond_by_t_sign | src/core/course/course_builder.gd | test_sectors_and_fallback_are_baked | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_default_wraps_and_passes_progress_and_line FAILED 198ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_sectors_and_fallback_are_baked FAILED 96ms
+    Statistics: 52 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 755ms
+    Overall Summary: 52 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |
+bad_radius_accepted | src/core/course/course_builder.gd | test_input_context_fails_on_an_unusable_vehicle | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_input_context_fails_on_an_unusable_vehicle FAILED 5ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_input_context_fails_on_each_unusable_entry FAILED 182ms
+    Statistics: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 704ms
+    Overall Summary: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+run_up_ignores_the_gap | src/core/course/course_builder.gd | test_respawn_main_allows_a_branch_respawn_past_the_speed_check | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_main_allows_a_branch_respawn_past_the_speed_check FAILED 277ms
+    Statistics: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 705ms
+    Overall Summary: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+first_gap_not_recorded | src/core/course/course_builder.gd | test_respawn_main_allows_a_branch_respawn_past_the_speed_check | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_main_allows_a_branch_respawn_past_the_speed_check FAILED 292ms
+    Statistics: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 852ms
+    Overall Summary: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+hazard_not_inflated | src/core/course/course_builder.gd | test_hazard_clearance_is_inflated_by_the_kart_radius | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_clearance_is_inflated_by_the_kart_radius FAILED 739ms
+    Statistics: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 776ms
+    Overall Summary: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+box_not_inflated | src/core/course/course_builder.gd | test_hazard_clearance_is_inflated_by_the_kart_radius | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_clearance_is_inflated_by_the_kart_radius FAILED 746ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 586ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+cylinder_radius_not_inflated | src/core/course/course_builder.gd | test_hazard_clearance_is_inflated_by_the_kart_radius | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_clearance_is_inflated_by_the_kart_radius FAILED 751ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 660ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+cylinder_base_not_inflated | src/core/course/course_builder.gd | test_hazard_clearance_is_inflated_by_the_kart_radius | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_clearance_is_inflated_by_the_kart_radius FAILED 810ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 12s 291ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+aabb_not_grown | src/core/course/course_builder.gd | test_hazard_clearance_is_inflated_by_the_kart_radius | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_clearance_is_inflated_by_the_kart_radius FAILED 1s 221ms
+    Statistics: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 15s 759ms
+    Overall Summary: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+along_without_half_length | src/core/course/course_builder.gd | test_grid_spacing_uses_the_bump_capsule | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_spacing_uses_the_bump_capsule FAILED 554ms
+    Statistics: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 805ms
+    Overall Summary: 52 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+across_by_kart_radius | src/core/course/course_builder.gd | test_grid_spacing_uses_the_bump_capsule | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_spacing_uses_the_bump_capsule FAILED 586ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_spacing_margin_boundary FAILED 214ms
+    Statistics: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 959ms
+    Overall Summary: 52 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+spacing_either_short_fails | src/core/course/course_builder.gd | test_grid_spacing_uses_the_bump_capsule | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length FAILED 96ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_main_restarts_at_gate_0_so_along_equals_s FAILED 100ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_branch_fork_merge_and_s_main_are_interpolated FAILED 100ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing FAILED 168ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_pad_and_ramp_spans_come_from_surface_kinds FAILED 98ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_pad_span_follows_the_surface_kind_not_the_id FAILED 98ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_hazard_spans_come_from_hazard_areas FAILED 119ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_lateral_scan_tables_edges_open_edge_and_wall_opening FAILED 111ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_structure_passes_on_the_legal_courses FAILED 75ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_default_wraps_and_passes_progress_and_line FAILED 100ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up FAILED 280ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_fails_beyond_the_limit_on_a_drop_route FAILED 374ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_sectors_and_fallback_are_baked FAILED 147ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_spacing_uses_the_bump_capsule FAILED 794ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_spacing_margin_boundary FAILED 297ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_every_new_line_passes_on_the_legal_shortcut FAILED 102ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_routes_warns_when_a_cpu_route_leaves_main_road FAILED 270ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_gate_0_off_a_vertex_has_s_exactly_zero FAILED 98ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_second_group_0_gate_may_use_a_respawn_behind_the_line FAILED 186ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_fallback_wraps_to_the_last_main_respawn FAILED 102ms
+    Statistics: 52 test cases | 20 errors | 23 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 907ms
+    Overall Summary: 52 test cases | 20 errors | 23 failures | 0 flaky | 0 skipped | 0 orphans |
+spacing_margin_dropped | src/core/course/course_builder.gd | test_grid_spacing_margin_boundary | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_spacing_uses_the_bump_capsule FAILED 804ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_spacing_margin_boundary FAILED 286ms
+    Statistics: 52 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 13s 171ms
+    Overall Summary: 52 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans |
+wrap_s_no_snap | src/core/course/course_builder.gd | test_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line FAILED 6ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 16s 96ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+s_of_without_wrap_s | src/core/course/course_builder.gd | test_gate_0_off_a_vertex_has_s_exactly_zero | exit 0 | SURVIVED
+    Overall Summary: 52 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+projection_never_warns | src/core/course/course_builder.gd | test_routes_warns_when_a_cpu_route_leaves_main_road | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_routes_warns_when_a_cpu_route_leaves_main_road FAILED 303ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 13s 1ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+structure_passes_unknown_links | src/core/course/course_builder.gd | test_structure_is_not_assessed_with_an_unknown_kk_next | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_structure_is_not_assessed_with_an_unknown_kk_next FAILED 104ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 825ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+wrap_for_gate_0_only | src/core/course/course_builder.gd | test_second_group_0_gate_may_use_a_respawn_behind_the_line | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_second_group_0_gate_may_use_a_respawn_behind_the_line FAILED 323ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 14s 517ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+footprint_half_radius | src/core/course/course_builder.gd | test_footprint_reaches_the_kart_radius | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_footprint_reaches_the_kart_radius FAILED 572ms
+    Statistics: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 16s 212ms
+    Overall Summary: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+cross_route_distance_zero | src/core/course/course_builder.gd | test_respawn_drop_cross_route_and_open_route | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_cross_route_and_open_route FAILED 741ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 14s 98ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+open_route_wraps | src/core/course/course_builder.gd | test_respawn_drop_cross_route_and_open_route | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_respawn_drop_cross_route_and_open_route FAILED 474ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 755ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+fallback_no_wrap | src/core/course/course_builder.gd | test_fallback_wraps_to_the_last_main_respawn | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_fallback_wraps_to_the_last_main_respawn FAILED 107ms
+    Statistics: 52 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 607ms
+    Overall Summary: 52 test cases | 1 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+grid_behind_no_plane | src/core/course/course_builder.gd | test_grid_behind_fails_on_each_clause_alone | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_behind_fails_on_each_clause_alone FAILED 295ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 524ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+grid_behind_no_half_lap | src/core/course/course_builder.gd | test_grid_behind_fails_on_each_clause_alone | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_behind_fails_on_each_clause_alone FAILED 277ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 519ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+first_corner_one_link_only | src/core/course/course_builder.gd | test_first_corner_two_links_out_and_its_boundary | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_first_corner_boundary_and_angle FAILED 276ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_first_corner_two_links_out_and_its_boundary FAILED 186ms
+    Statistics: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 442ms
+    Overall Summary: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+first_corner_slack | src/core/course/course_builder.gd | test_first_corner_two_links_out_and_its_boundary | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_first_corner_boundary_and_angle FAILED 273ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_first_corner_two_links_out_and_its_boundary FAILED 187ms
+    Statistics: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 395ms
+    Overall Summary: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+null_surface_accepted | src/core/course/course_builder.gd | test_input_context_fails_on_each_unusable_entry | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_input_context_fails_on_each_unusable_entry FAILED 197ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 417ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+bad_mover_accepted | src/core/course/course_builder.gd | test_input_context_fails_on_each_unusable_entry | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_input_context_fails_on_each_unusable_entry FAILED 188ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 475ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+bad_bump_accepted | src/core/course/course_builder.gd | test_input_context_fails_on_each_unusable_entry | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_input_context_fails_on_each_unusable_entry FAILED 188ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 532ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+radius_last_not_largest | src/core/course/course_build_context.gd | test_context_takes_the_largest_vehicle_values | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_context_takes_the_largest_vehicle_values FAILED 98ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 573ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+bump_radius_first_not_largest | src/core/course/course_build_context.gd | test_context_takes_the_largest_vehicle_values | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_grid_spacing_uses_the_bump_capsule FAILED 566ms
+      res://tests/unit/course/course_builder_routes_test.gd > test_context_takes_the_largest_vehicle_values FAILED 96ms
+    Statistics: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 746ms
+    Overall Summary: 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+half_length_last_not_largest | src/core/course/course_build_context.gd | test_context_takes_the_largest_vehicle_values | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_context_takes_the_largest_vehicle_values FAILED 94ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 738ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+scan_equal_rejected | src/core/course/course_build_settings.gd | test_settings_validate_rejects_a_scan_range_under_the_spacing | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_settings_validate_rejects_a_scan_range_under_the_spacing FAILED 4ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 709ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+scan_quarter_accepted | src/core/course/course_build_settings.gd | test_settings_validate_rejects_a_scan_range_under_the_spacing | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_settings_validate_rejects_a_scan_range_under_the_spacing FAILED 5ms
+    Statistics: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 722ms
+    Overall Summary: 52 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+sweep_no_radius_margin | src/core/collision/mover_def.gd | test_mover_clearance_margin_and_rotation | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_mover_clearance_margin_and_rotation FAILED 281ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 435ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+sweep_ignores_rotation | src/core/collision/mover_def.gd | test_mover_clearance_margin_and_rotation | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_mover_clearance_margin_and_rotation FAILED 277ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 540ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+sweep_steps_ignore_turn | src/core/collision/mover_def.gd | test_mover_clearance_margin_and_rotation | exit 100 | KILLED
+      res://tests/unit/course/course_builder_routes_test.gd > test_mover_clearance_margin_and_rotation FAILED 283ms
+    Statistics: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 609ms
+    Overall Summary: 52 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+diff lines after restore: 0
+finished

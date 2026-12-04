@@ -1,0 +1,206 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_is_sampled_every_sample_spacing_m_with_the_last_sample_at_its_length[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 128ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_restarts_at_gate_0_so_along_equals_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_restarts_at_gate_0_so_along_equals_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 98ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_branch_fork_merge_and_s_main_are_interpolated[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_branch_fork_merge_and_s_main_are_interpolated[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 98ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closed_cpu_route_s_main_is_unwrapped_and_non_decreasing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 163ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_ramp_spans_come_from_surface_kinds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_and_ramp_spans_come_from_surface_kinds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_span_follows_the_surface_kind_not_the_id[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_span_follows_the_surface_kind_not_the_id[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_spans_come_from_hazard_areas[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_spans_come_from_hazard_areas[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 117ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lateral_scan_tables_edges_open_edge_and_wall_opening[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lateral_scan_tables_edges_open_edge_and_wall_opening[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 108ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_each_unusable_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_each_unusable_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_when_a_fork_is_beyond_the_tolerance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_when_a_fork_is_beyond_the_tolerance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_a_fork_cycle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_fails_on_a_fork_cycle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_areas_fails_on_each_unusable_area[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_areas_fails_on_each_unusable_area[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_passes_on_the_legal_courses[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_passes_on_the_legal_courses[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 230ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_each_rule[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_each_rule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 884ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_an_unreachable_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_fails_on_an_unreachable_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 201ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_default_wraps_and_passes_progress_and_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_default_wraps_and_passes_progress_and_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 189ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_progress_fails_on_a_respawn_ahead_of_its_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_progress_fails_on_a_respawn_ahead_of_its_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_line_fails_on_a_respawn_across_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_line_fails_on_a_respawn_across_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_ground_fails_off_road_off_ground_on_a_pad_and_on_a_ramp[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 467ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 468ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 273ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_without_a_main_fallback[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_fails_without_a_main_fallback[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_fails_beyond_the_limit_on_a_drop_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_fails_beyond_the_limit_on_a_drop_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 378ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_limit_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_limit_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 192ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sectors_and_fallback_are_baked[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sectors_and_fallback_are_baked[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_a_pose_past_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_a_pose_past_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 96ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_ground_fails_off_the_ground[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_ground_fails_off_the_ground[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 186ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_uses_the_bump_capsule[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_uses_the_bump_capsule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 548ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_margin_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_spacing_margin_boundary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 184ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_boundary_and_angle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_boundary_and_angle[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 276ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m0 first corner(s), each at least 62.781 m after the line[0m'
+ do contains
+ '[38;2;30;144;255m1 first corner(s)[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:195
+	at 'test_first_corner_boundary_and_angle' in res://tests/unit/course/course_builder_routes_test.gd:921[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_an_unusable_vehicle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_an_unusable_vehicle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_inputs_are_not_assessed_never_pass[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_inputs_are_not_assessed_never_pass[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 294ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_new_line_passes_on_the_legal_shortcut[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_new_line_passes_on_the_legal_shortcut[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 191ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_warns_when_a_cpu_route_leaves_main_road[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_routes_warns_when_a_cpu_route_leaves_main_road[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 279ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_off_a_vertex_has_s_exactly_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_0_off_a_vertex_has_s_exactly_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_is_not_assessed_with_an_unknown_kk_next[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_structure_is_not_assessed_with_an_unknown_kk_next[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 100ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_second_group_0_gate_may_use_a_respawn_behind_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_second_group_0_gate_may_use_a_respawn_behind_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 186ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_allows_a_branch_respawn_past_the_speed_check[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_main_allows_a_branch_respawn_past_the_speed_check[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 280ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_clearance_is_inflated_by_the_kart_radius[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_clearance_is_inflated_by_the_kart_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 724ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_reaches_the_kart_radius[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_footprint_reaches_the_kart_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 368ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_clearance_margin_and_rotation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_clearance_margin_and_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 291ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_cross_route_and_open_route[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_drop_cross_route_and_open_route[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 462ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fallback_wraps_to_the_last_main_respawn[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fallback_wraps_to_the_last_main_respawn[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 102ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_each_clause_alone[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grid_behind_fails_on_each_clause_alone[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 276ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_two_links_out_and_its_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_two_links_out_and_its_boundary[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 186ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m0 first corner(s), each at least 125.412 m after the line[0m'
+ do contains
+ '[38;2;30;144;255m1 first corner(s)[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:195
+	at 'test_first_corner_two_links_out_and_its_boundary' in res://tests/unit/course/course_builder_routes_test.gd:1232[0m  [38;2;128;128;128mfirst_corner: PASS first_corner 0 first corner(s), each at least 125.512 m after the line[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:193
+	at 'test_first_corner_two_links_out_and_its_boundary' in res://tests/unit/course/course_builder_routes_test.gd:1234[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m0 first corner(s), each at least 125.512 m after the line[0m'
+ do contains
+ '[38;2;30;144;255mgate 2 turns 90.0 deg from gate 0[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_routes_test.gd:195
+	at 'test_first_corner_two_links_out_and_its_boundary' in res://tests/unit/course/course_builder_routes_test.gd:1234[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_each_unusable_entry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_context_fails_on_each_unusable_entry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 187ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_context_takes_the_largest_vehicle_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_context_takes_the_largest_vehicle_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 98ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_rejects_a_scan_range_under_the_spacing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_rejects_a_scan_range_under_the_spacing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_defaults_and_the_shipped_tres_hold_the_owner_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_defaults_and_the_shipped_tres_hold_the_owner_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_names_each_new_field_when_unusable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_validate_names_each_new_field_when_unusable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_first_corner_angle_range_is_open_and_margin_may_be_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_routes_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_settings_first_corner_angle_range_is_open_and_margin_may_be_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 10s 442ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 52 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (52/52)[0m
+[38;2;233;150;122mTotal execution time: 10s 442ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_796/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_796/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

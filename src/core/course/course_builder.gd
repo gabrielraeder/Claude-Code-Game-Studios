@@ -525,16 +525,17 @@ static func lifted_pose(pose: Transform3D, height: float) -> Transform3D:
 
 
 ## The lap-reference distance of [param along] on a closed main polyline of [param lap_length] whose line lies at
-## [param origin_along]: fposmod of the difference, in [0, lap_length). A result within S_EPSILON of lap_length
-## (a difference just below 0, float noise of the projection) is the line, 0.0, so a point on the line never
-## reads as a full lap.
+## [param origin_along]: fposmod of the difference, in [0, lap_length). A result within S_EPSILON of the line,
+## of 0 or of lap_length (float noise of the projection either side of it), is the line, 0.0, so a point on the
+## line never reads as a full lap and gate 0 always has s 0.0 exactly (story 030 review F4).
 ## [codeblock]
 ## CourseBuilder.wrap_s(10.0, 30.0, 100.0)  # 80.0
 ## CourseBuilder.wrap_s(99.9995, 0.0, 100.0)  # 0.0
+## CourseBuilder.wrap_s(0.0005, 0.0, 100.0)  # 0.0
 ## [/codeblock]
 static func wrap_s(along: float, origin_along: float, lap_length: float) -> float:
 	var s: float = fposmod(along - origin_along, lap_length)
-	if s >= lap_length - S_EPSILON:
+	if s >= lap_length - S_EPSILON or s < S_EPSILON:
 		s = 0.0
 	return s
 

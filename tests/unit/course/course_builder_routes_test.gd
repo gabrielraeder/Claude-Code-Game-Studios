@@ -151,6 +151,12 @@ const BESIDE_LINE: Vector3 = Vector3(5.0, 0.0, -1.0)
 const HAIRPIN_VERTEX: int = 14
 ## Gate 0 moved this fraction of the way from vertex 0 to vertex 1 (off a vertex).
 const LINE_OFF_VERTEX: float = 0.1
+## More off-vertex fractions and lateral offsets (m, outward) for gate 0: the projection of an off-line gate onto
+## the closing segment can win by float noise and read just under a full lap (story 030 review F4).
+const LINE_OFF_FRACTIONS: Array[float] = [0.1, 0.37, 0.5, 0.83]
+const LINE_OFF_LATERALS: Array[float] = [0.0, 0.3, -0.45, 1.1]
+## first_corner_min_m for the moved line, in chords: gate 1 (4 c from vertex 0) stays past it (>= 3.17 c).
+const LINE_OFF_CORNER_CHORDS: float = 3.0
 ## wrap_s boundary: within and beyond S_EPSILON below the lap.
 const WRAP_LAP: float = 100.0
 const WRAP_IN: float = 0.0005
@@ -912,12 +918,12 @@ func test_grid_spacing_margin_boundary() -> void:
 func test_first_corner_boundary_and_angle() -> void:
 	# Gate 1 turns 45 deg at 4 c = 62.72 m.
 	var four: float = _chord() * 4.0
-	_settings.first_corner_min_m = four - 0.05
+	_settings.first_corner_min_m = four - CORNER_STEP
 	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_FIRST_CORNER, PASS, "1 first corner(s)")
-	_settings.first_corner_min_m = four + 0.05
+	_settings.first_corner_min_m = four + CORNER_STEP
 	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_FIRST_CORNER, FAIL, "gate 1 turns 45.0 deg from gate 0")
 	# Above 45 deg gate 1 is no corner; gate 2 (90 deg, 8 c = 125 m) is.
-	_settings.first_corner_angle_deg = 46.0
+	_settings.first_corner_angle_deg = ANGLE_ABOVE_GATE_1
 	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_FIRST_CORNER, PASS, "1 first corner(s)")
 
 
@@ -1013,22 +1019,33 @@ func test_routes_warns_when_a_cpu_route_leaves_main_road() -> void:
 
 
 func test_gate_0_off_a_vertex_has_s_exactly_zero() -> void:
-	# Arrange: gate 0 and respawn 10 moved off vertex 0 along the first chord.
-	var a: CourseAuthoring = BF.shortcut()
-	var at: Vector3 = _vp(0).lerp(_vp(1), LINE_OFF_VERTEX)
-	BF.gate(a, 0).pose.origin = at
-	a.respawns[BF.RESPAWN_INDICES.find(10)].pose.origin = at
-	# Act
-	var result: CourseBuildResult = _build(a)
-	# Assert: s 0.0 exactly (no float noise read as a full lap), and gate 1 takes respawn 10 at s 0
-	assert_bool(result.ok()).override_failure_message(_all_text(result)).is_true()
-	assert_float(result.course.gate_s[0]).is_equal(0.0)
-	assert_int(result.course.gate_respawn[1]).is_equal(_respawn_pos(result.course, 10, a))
+	# Moving the line forward brings gate 1's first corner closer; that line is not under test here.
+	_settings.first_corner_min_m = _chord() * LINE_OFF_CORNER_CHORDS
+	for f in LINE_OFF_FRACTIONS:
+		for lat in LINE_OFF_LATERALS:
+			# Arrange: gate 0 and respawn 10 moved off vertex 0 along the first chord, lat m outward.
+			var a: CourseAuthoring = BF.shortcut()
+			var on_line: Vector3 = _vp(0).lerp(_vp(1), f)
+			var outward: Vector3 = Vector3(on_line.x, 0.0, on_line.z).normalized()
+			var at: Vector3 = on_line + outward * lat
+			BF.gate(a, 0).pose.origin = at
+			a.respawns[BF.RESPAWN_INDICES.find(10)].pose.origin = at
+			# Act
+			var result: CourseBuildResult = _build(a)
+			# Assert: s 0.0 exactly (no float noise read as a full lap), and gate 1 takes respawn 10 at s 0
+			var where: String = "fraction %s lateral %s: " % [f, lat]
+			assert_bool(result.ok()).override_failure_message(where + _all_text(result)).is_true()
+			if result.course == null:
+				continue
+			assert_float(result.course.gate_s[0]).override_failure_message(where + str(result.course.gate_s[0])).is_equal(0.0)
+			assert_int(result.course.gate_respawn[1]).is_equal(_respawn_pos(result.course, 10, a))
 
 
 func test_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line() -> void:
 	assert_float(CourseBuilder.wrap_s(WRAP_LAP - WRAP_IN, 0.0, WRAP_LAP)).is_equal(0.0)
 	assert_float(CourseBuilder.wrap_s(WRAP_LAP - WRAP_OUT, 0.0, WRAP_LAP)).is_equal_approx(WRAP_LAP - WRAP_OUT, 1e-9)
+	assert_float(CourseBuilder.wrap_s(WRAP_IN, 0.0, WRAP_LAP)).is_equal(0.0)
+	assert_float(CourseBuilder.wrap_s(WRAP_OUT, 0.0, WRAP_LAP)).is_equal(WRAP_OUT)
 
 
 func test_structure_is_not_assessed_with_an_unknown_kk_next() -> void:
