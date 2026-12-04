@@ -1,0 +1,4 @@
+building debug (timeout 900s)
+debug rc=0 seconds=8
+PASS flag scan: 0 compile line(s) scanned in /c/writechoice/Claude-Code-Game-Studios/native/obj/logs/compile_lines-debug.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+building release (timeout 900s)

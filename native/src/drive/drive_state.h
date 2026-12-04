@@ -8,7 +8,9 @@
 /// air drift (GDD 3.1.5, AC-10 to AC-13). Story 018 adds the control gating (GDD 3.1.1: spin and stall), the spin hit, the hit
 /// slowdown profiles, the hit immunity timer and the race start level (GDD 3.1.8, 3.1.9, 4.9, 4.10, AC-14 to AC-16). Story 019
 /// adds the since-hop timer, the trick arm and pay from the step 13 air event copy, and the boost pads (GDD 3.1.6, 3.1.10,
-/// E-11, E-20, E-31, E-32, AC-17, AC-18; ADR-0003 sections 3 and 4 step 13). The slick tail and rubble are 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
+/// E-11, E-20, E-31, E-32, AC-17, AC-18; ADR-0003 sections 3 and 4 step 13). Story 020 adds the surface in force with the
+/// slick tail (GDD 3.1.7, TD-004, E-12 to E-15, AC-19) and the rubble wobble (GDD 4.11, E-28, AC-20). The frozen control law
+/// in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
 /// Slope gravity is not here: the body owns it (Driving and Drift AC-5).
 
 #include "drive/surface_params.h"
@@ -49,6 +51,10 @@ constexpr int64_t DRIVE_EV_TRICK_BOOSTED = 1 << 2;
 /// The kart came onto a boost pad (GDD 3.1.6, E-20; frozen `pad_boosted`): the first grounded `take_pad` copy on a pad after a
 /// grounded copy off one (or a reset). Reported by the next `drive()` step. No payload.
 constexpr int64_t DRIVE_EV_PAD_BOOSTED = 1 << 3;
+
+/// Speed (m/s) at or below which the rubble wobble neither applies nor advances its phase (GDD E-28: `|v| <= 0.001`). A
+/// float guard against a standing kart, the frozen control law's EPSILON; not tuning, so it is not in the surface data.
+constexpr double WOBBLE_MIN_SPEED = 0.001;
 
 /// What the drive stage reads from the body snapshot (ADR-0003 section 3: Driving reads KartSnapshot only).
 struct DriveSnapshot {
@@ -150,7 +156,8 @@ public:
 	void take_air_events_native(bool p_took_off, bool p_landed, double p_airtime, double p_impact, bool p_hop_airborne);
 	void take_pad_native(bool p_grounded, bool p_on_pad, double p_seconds);
 	/// GDScript: `reset() -> void`. Clears boost, the drift, the drive events, the spin, stall, slowdown and hit immunity
-	/// timers, the start level, the snapshot and the intent (race start and respawn, GDD 3.2). The unknown
+	/// timers, the start level, the slick tail (TD-004, E-14), the rubble phase, the snapshot and the intent (race start and
+	/// respawn, GDD 3.2). The unknown
 	/// surface counter is a debug count over the whole race: it survives a reset.
 	void reset();
 	/// GDScript: `clear_unknown_surface_count() -> void`. Sets the unknown surface counter to 0 (tests and debug tools).
@@ -219,6 +226,12 @@ public:
 	double get_last_land_airtime() const;
 	double get_last_land_impact() const;
 	bool get_last_land_hop_airborne() const;
+	/// Seconds of slick tail left (GDD 3.1.7): set to the surface's tail_time on every step on a surface with a tail,
+	/// counted down on a neutral surface, 0 on any other surface or after a reset.
+	double get_surface_tail_time() const;
+	/// The rubble wobble phase, radians (GDD 4.11, frozen `surface_phase`): advanced by TAU x bump_cycles_per_m x |v| x dt
+	/// on grounded steps on a surface with bump_yaw above 0, so it follows the distance driven. 0 after a reset.
+	double get_surface_phase() const;
 
 	DriveState() = default;
 
@@ -228,8 +241,12 @@ protected:
 
 private:
 	// Per-tick helpers of drive_native (story 016 review: no function over about 40 lines). None prints or allocates.
-	/// The surface row in force for `p_surface_id`; an id the table does not hold reads as road and is counted (GDD E-16).
-	const dogworks::drive::SurfaceRow &surface_in_force(int64_t p_surface_id);
+	/// The row index of `p_surface_id`; an id the table does not hold reads as road and is counted (GDD E-16).
+	int16_t surface_row_of(int64_t p_surface_id);
+	/// The surface row in force this step (GDD 3.1.7, TD-004; frozen `_update_surface`): a surface that is not neutral is in
+	/// force and sets the slick tail (tail_time > 0) or clears it (tail_time = 0); on a neutral surface (road, boost_pad,
+	/// trick_ramp, an unknown id) the tail counts down by `p_dt` and the tailed surface stays in force while it is above 0.
+	const dogworks::drive::SurfaceRow &surface_in_force(int64_t p_surface_id, double p_dt);
 	/// The drift start gate (GDD 3.1.5); starts the drift and sets DRIVE_EV_DRIFT_STARTED when every test passes.
 	void try_start_drift(double p_steer, bool p_button, const dogworks::drive::SurfaceRow &p_surface);
 	/// The driver row after the control gating (GDD 3.1.1): steer, throttle and brake 0 while spinning, throttle 0 while
@@ -249,12 +266,17 @@ private:
 	/// drift_end_speed_frac (strict, GDD 4.6, E-6), or control lost (frozen; unreachable while `hit()` is the only spin
 	/// source, since it ends the drift itself). The surface end (no pay) runs before the start in drive_native.
 	void end_drift_if_released_or_slow(bool p_button);
-	/// This step's yaw rate: the drift or steering yaw when grounded (kept as the last ground yaw), the air yaw otherwise.
+	/// This step's yaw rate: the drift or steering yaw when grounded (kept as the last ground yaw, then the rubble wobble is
+	/// added, so the air yaw takeoff seed never holds the wobble; story 017 note), the air yaw otherwise.
 	double step_yaw(double p_steer, double p_speed, const dogworks::drive::SurfaceRow &p_surface, double p_dt);
 	/// The air yaw (GDD 4.8): on the first airborne step after a grounded one it starts from the last ground yaw clamped to
 	/// +/- air_yaw_max (frozen `_take_off`), then each step moves toward steer x air_yaw_max by air_yaw_accel x dt. A drift
 	/// in the air uses it too, not the drift yaw (AC-12).
 	double air_yaw(double p_steer, double p_dt);
+	/// The rubble wobble (GDD 4.11, E-28; grounded steps only): when the surface's bump_yaw is above 0 and |p_speed| is above
+	/// WOBBLE_MIN_SPEED, the phase advances by TAU x bump_cycles_per_m x |p_speed| x p_dt (distance, never time or a random
+	/// stream) and the result is bump_yaw x sin(phase); otherwise 0 and the phase holds.
+	double rubble_wobble(double p_speed, const dogworks::drive::SurfaceRow &p_surface, double p_dt);
 	/// The drift yaw rate (GDD 4.4) for the locked direction. No steer_mult.
 	double drift_yaw(double p_steer) const;
 	/// The grounded steering yaw rate outside a drift (GDD 4.3) at speed `p_speed`, times the surface's steer_mult.
@@ -281,6 +303,8 @@ private:
 	/// Clears the trick and pad state: the press, the timer, the arm, the previous button, the on-pad flag and the landing
 	/// payload (reset, dispose; frozen `reset_to`).
 	void clear_trick_and_pad();
+	/// Clears the slick tail and the rubble phase (reset, dispose; TD-004, E-14, GDD 3.2).
+	void clear_surface_state();
 
 	/// True after a successful `create()`, false after `dispose()`.
 	bool built = false;
@@ -328,6 +352,11 @@ private:
 	double land_airtime = 0.0;
 	double land_impact = 0.0;
 	bool land_hop_airborne = false;
+	/// Surface state (GDD 3.2, story 020): the row index of the tailed surface (NO_SURFACE_ROW when none), its seconds left,
+	/// and the rubble wobble phase in radians.
+	int16_t tail_row = dogworks::drive::NO_SURFACE_ROW;
+	double tail_time = 0.0;
+	double surface_phase = 0.0;
 	/// DRIVE_EV_* bits of the last step, and their payloads.
 	int64_t drive_events = 0;
 	int64_t ev_started_dir = 0;

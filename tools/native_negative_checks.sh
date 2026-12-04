@@ -206,6 +206,15 @@ case_run greps_course_pipeline_limits 1 "FAIL no TrackImportLimits or src/pipeli
 case_run greps_course_pipeline_preload 1 "FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_pipeline"
 case_run greps_course_pipeline_comment_only_pass 0 "PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_pipeline_comment"
 case_run greps_course_pipeline_no_dir_fails 1 "FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/ .*none of the dirs exist" bash tools/core_greps.sh "$G/no_course"
+# Story 029 review: the rule's word boundaries. A longer name that only contains TrackImportLimits PASSES; each single-boundary
+# case would FAIL if its own \b were dropped (the leading one for MyTrackImportLimits, the trailing one for TrackImportLimitsX).
+for t in course_limits_both course_limits_lead course_limits_trail; do mkdir -p "$G/$t"; cp -R "$G/real_call/." "$G/$t/"; done
+printf 'extends RefCounted\nvar x: MyTrackImportLimitsX = null\n' > "$G/course_limits_both/src/core/course/plant.gd"
+printf 'extends RefCounted\nvar x: MyTrackImportLimits = null\n' > "$G/course_limits_lead/src/core/course/plant.gd"
+printf 'extends RefCounted\nvar x: TrackImportLimitsX = null\n' > "$G/course_limits_trail/src/core/course/plant.gd"
+case_run greps_course_pipeline_boundary_both_pass 0 "PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_limits_both"
+case_run greps_course_pipeline_boundary_lead_pass 0 "PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_limits_lead"
+case_run greps_course_pipeline_boundary_trail_pass 0 "PASS no TrackImportLimits or src/pipeline/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_limits_trail"
 # Story 011 (AC-21): a tuning literal in the drive per-tick region, and a KartBody name in native/src/drive, each FAIL the drive rules.
 mkdir -p "$G/drive_literal" "$G/drive_name"
 cp -R "$G/real_call/." "$G/drive_literal/" && cp -R "$G/real_call/." "$G/drive_name/"
@@ -234,6 +243,15 @@ case_run greps_drive_leading_dot_literal 1 "FAIL no numeric tuning literal in th
 case_run greps_drive_hex_literal 1 "FAIL no numeric tuning literal in the native drive per-tick region" bash tools/core_greps.sh "$G/drive_hex"
 case_run greps_drive_native_outside_region 1 "drive_native is not defined inside a PER_TICK region" bash tools/core_greps.sh "$G/drive_outside"
 case_run greps_drive_names_kart_body 1 "FAIL native/src/drive names no CollisionQuery, KartBody" bash tools/core_greps.sh "$G/drive_name"
+# Story 020 (AC-21): the other two names of the same rule, CollisionQuery and src/legacy, each FAIL it too.
+mkdir -p "$G/drive_query" "$G/drive_legacy"
+cp -R "$G/real_call/." "$G/drive_query/" && cp -R "$G/real_call/." "$G/drive_legacy/"
+printf 'Ref<CollisionQuery> q;
+' > "$G/drive_query/native/src/drive/stub.h"
+printf 'const char *p = "res://src/legacy/vehicle/kart_sim.gd";
+' > "$G/drive_legacy/native/src/drive/stub.h"
+case_run greps_drive_names_collision_query 1 "FAIL native/src/drive names no CollisionQuery, KartBody" bash tools/core_greps.sh "$G/drive_query"
+case_run greps_drive_names_src_legacy 1 "FAIL native/src/drive names no CollisionQuery, KartBody" bash tools/core_greps.sh "$G/drive_legacy"
 
 echo "== story 067: the native core_greps rules fail on planted violations, and a clean tree passes"
 P="$TMP/plants"

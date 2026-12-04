@@ -4,6 +4,7 @@
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
+#include <godot_cpp/core/math_defs.hpp>
 #include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/variant.hpp>
@@ -66,7 +67,8 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 	}
 	// A non-finite or negative dt counts as no time passing (GDD E-1: dt = 0 changes nothing).
 	const double dt = (std::isfinite(p_dt) && p_dt > 0.0) ? p_dt : 0.0;
-	const dd::SurfaceRow &surface = surface_in_force(p_surface_id);
+	// The surface in force and the slick tail come first, before control (frozen tick order: `_update_surface`).
+	const dd::SurfaceRow &surface = surface_in_force(p_surface_id, dt);
 	// Control (GDD 3.1.1) is read at the start of the step, before this step's countdown (frozen order).
 	const dd::DriveControls in = read_controls(p_row);
 	// The since-hop timer runs before the drift (frozen tick order; story 019).
@@ -207,7 +209,18 @@ double DriveState::step_yaw(double p_steer, double p_speed, const dd::SurfaceRow
 		return air_yaw(p_steer, p_dt);
 	}
 	ground_yaw_rate = drifting ? drift_yaw(p_steer) : steer_yaw(p_steer, p_speed, p_surface);
-	return ground_yaw_rate;
+	// The rubble wobble is added after the ground yaw is kept (story 017 note), so the air yaw seed never holds it.
+	return ground_yaw_rate + rubble_wobble(p_speed, p_surface, p_dt);
+}
+
+double DriveState::rubble_wobble(double p_speed, const dd::SurfaceRow &p_surface, double p_dt) {
+	// GDD 4.11, E-28 (frozen tick): the phase follows the distance driven (|v| x dt), never time or a random stream.
+	const double v = std::fabs(p_speed);
+	if (!(p_surface.bump_yaw > 0.0) || !(v > dd::WOBBLE_MIN_SPEED)) {
+		return 0.0;
+	}
+	surface_phase += Math::TAU * p_surface.bump_cycles_per_m * v * p_dt;
+	return p_surface.bump_yaw * std::sin(surface_phase);
 }
 
 double DriveState::air_yaw(double p_steer, double p_dt) {
@@ -230,7 +243,7 @@ void DriveState::write_intent(double p_yaw, double p_steer, double p_throttle, d
 	intent.throttle = p_throttle - p_brake;
 }
 
-const dd::SurfaceRow &DriveState::surface_in_force(int64_t p_surface_id) {
+int16_t DriveState::surface_row_of(int64_t p_surface_id) {
 	int16_t row_index = dd::NO_SURFACE_ROW;
 	if (p_surface_id >= 0 && p_surface_id <= dd::MAX_SURFACE_ID) {
 		row_index = surfaces.index_of_id[(size_t)p_surface_id];
@@ -239,7 +252,26 @@ const dd::SurfaceRow &DriveState::surface_in_force(int64_t p_surface_id) {
 		unknown_surface_count++;
 		row_index = surfaces.index_of_id[(size_t)dd::ROAD_SURFACE_ID];
 	}
-	return surfaces.rows[(size_t)row_index];
+	return row_index;
+}
+
+const dd::SurfaceRow &DriveState::surface_in_force(int64_t p_surface_id, double p_dt) {
+	// GDD 3.1.7 (frozen `_update_surface`): the neutral flag stands for the frozen "no surface" branch.
+	const int16_t under = surface_row_of(p_surface_id);
+	const dd::SurfaceRow &row = surfaces.rows[(size_t)under];
+	if (!row.neutral) {
+		// A tailed surface (slick) restarts its tail every step; any other one ends a running tail at once (TD-004, E-13).
+		tail_row = row.tail_time > 0.0 ? under : dd::NO_SURFACE_ROW;
+		tail_time = row.tail_time > 0.0 ? row.tail_time : 0.0;
+		return row;
+	}
+	// Road, boost_pad, trick_ramp (E-12, E-15): the tail counts down; while above 0 the tailed surface stays in force.
+	tail_time = count_down_d(tail_time, p_dt);
+	if (tail_time > 0.0 && tail_row != dd::NO_SURFACE_ROW) {
+		return surfaces.rows[(size_t)tail_row];
+	}
+	tail_row = dd::NO_SURFACE_ROW;
+	return row;
 }
 
 void DriveState::try_start_drift(double p_steer, bool p_button, const dd::SurfaceRow &p_surface) {
@@ -518,6 +550,7 @@ void DriveState::reset() {
 	clear_air();
 	clear_hits();
 	clear_trick_and_pad();
+	clear_surface_state();
 	snapshot = dd::DriveSnapshot();
 	intent.reset();
 }
@@ -560,6 +593,12 @@ void DriveState::clear_trick_and_pad() {
 	land_hop_airborne = false;
 }
 
+void DriveState::clear_surface_state() {
+	tail_row = dd::NO_SURFACE_ROW;
+	tail_time = 0.0;
+	surface_phase = 0.0;
+}
+
 void DriveState::clear_surface_drift_ends() {
 	ERR_FAIL_COND_MSG(!built, "DriveState.clear_surface_drift_ends: the object is not built (use DriveState.create)");
 	surface_drift_ends = 0;
@@ -579,6 +618,7 @@ void DriveState::dispose() {
 	clear_air();
 	clear_hits();
 	clear_trick_and_pad();
+	clear_surface_state();
 	vehicle = dk::VehicleParams();
 	surfaces = dd::SurfaceTable();
 }
@@ -626,6 +666,8 @@ bool DriveState::is_trick_armed() const { DS_GUARD("is_trick_armed", false); ret
 double DriveState::get_last_land_airtime() const { DS_GUARD("get_last_land_airtime", 0.0); return land_airtime; }
 double DriveState::get_last_land_impact() const { DS_GUARD("get_last_land_impact", 0.0); return land_impact; }
 bool DriveState::get_last_land_hop_airborne() const { DS_GUARD("get_last_land_hop_airborne", false); return land_hop_airborne; }
+double DriveState::get_surface_tail_time() const { DS_GUARD("get_surface_tail_time", 0.0); return tail_time; }
+double DriveState::get_surface_phase() const { DS_GUARD("get_surface_phase", 0.0); return surface_phase; }
 
 #undef DS_GUARD
 
@@ -676,6 +718,8 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_last_land_airtime"), &DriveState::get_last_land_airtime);
 	ClassDB::bind_method(D_METHOD("get_last_land_impact"), &DriveState::get_last_land_impact);
 	ClassDB::bind_method(D_METHOD("get_last_land_hop_airborne"), &DriveState::get_last_land_hop_airborne);
+	ClassDB::bind_method(D_METHOD("get_surface_tail_time"), &DriveState::get_surface_tail_time);
+	ClassDB::bind_method(D_METHOD("get_surface_phase"), &DriveState::get_surface_phase);
 	ClassDB::bind_integer_constant(get_class_static(), "", "INTENT_ROW_STRIDE", dd::INTENT_ROW_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVER_STRIDE", rl::DRIVER_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "SURFACE_ROW_STRIDE", dd::SURFACE_ROW_STRIDE);
