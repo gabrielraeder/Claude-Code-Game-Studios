@@ -1,0 +1,48 @@
+head 9cfb5c1 native_diff_lines 0
+tail_no_countdown build 0
+tail_no_countdown unit 100
+tail_no_countdown Statistics: 15 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 708ms
+tail_no_countdown test_slick_to_a_neutral_surface_keeps_the_tail_counting FAILED 72ms
+tail_no_countdown test_slick_to_a_pad_then_road_counts_one_tail FAILED 227ms
+tail_no_countdown test_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road FAILED 29ms
+tailless_keeps_tail build 0
+tailless_keeps_tail unit 100
+tailless_keeps_tail Statistics: 15 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 364ms
+tailless_keeps_tail test_slick_to_grass_puts_grass_in_force_on_the_next_tick_and_ends_the_tail FAILED 22ms
+reset_keeps_surface_state build 0
+reset_keeps_surface_state unit 100
+reset_keeps_surface_state Statistics: 15 test cases | 0 errors | 149 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 567ms
+reset_keeps_surface_state test_reset_clears_the_rubble_phase FAILED 10ms
+reset_keeps_surface_state test_slick_then_respawn_leaves_no_tail FAILED 19ms
+reset_keeps_surface_state test_two_runs_of_one_input_sequence_give_bit_identical_intent_streams FAILED 2s 891ms
+only_road_is_neutral build 0
+only_road_is_neutral unit 100
+only_road_is_neutral Statistics: 15 test cases | 0 errors | 21 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 397ms
+only_road_is_neutral test_slick_to_a_neutral_surface_keeps_the_tail_counting FAILED 71ms
+only_road_is_neutral test_slick_to_a_pad_then_road_counts_one_tail FAILED 88ms
+phase_by_time build 0
+phase_by_time unit 100
+phase_by_time Statistics: 15 test cases | 0 errors | 480 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 5s 15ms
+phase_by_time test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance FAILED 564ms
+wobble_in_air_seed build 0
+wobble_in_air_seed unit 100
+wobble_in_air_seed Statistics: 15 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 342ms
+wobble_in_air_seed test_the_air_yaw_seed_never_holds_the_wobble FAILED 13ms
+no_standing_guard build 0
+no_standing_guard unit 100
+no_standing_guard Statistics: 15 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 363ms
+no_standing_guard test_a_standing_kart_on_rubble_gets_no_wobble_and_its_phase_holds FAILED 30ms
+cos_not_sin build 0
+cos_not_sin unit 100
+cos_not_sin Statistics: 15 test cases | 0 errors | 250 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 651ms
+cos_not_sin test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance FAILED 550ms
+cos_not_sin test_the_wobble_adds_to_the_steering_yaw FAILED 54ms
+shared_phase build 0
+shared_phase unit 100
+shared_phase Statistics: 15 test cases | 0 errors | 235 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 641ms
+shared_phase test_two_rubble_runs_give_bit_identical_yaw_sequences FAILED 498ms
+shared_phase test_two_runs_of_one_input_sequence_give_bit_identical_intent_streams FAILED 2s 859ms
+restored_diff_lines 0
+restore build 0
+restore check 0
+finished

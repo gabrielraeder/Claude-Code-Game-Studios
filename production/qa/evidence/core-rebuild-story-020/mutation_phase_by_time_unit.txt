@@ -1,0 +1,1568 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_grass_puts_grass_in_force_on_the_next_tick_and_ends_the_tail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_grass_puts_grass_in_force_on_the_next_tick_and_ends_the_tail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_then_respawn_leaves_no_tail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_then_respawn_leaves_no_tail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_neutral_surface_keeps_the_tail_counting[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_neutral_surface_keeps_the_tail_counting[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 73ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_pad_then_road_counts_one_tail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_pad_then_road_counts_one_tail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 87ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dt_0_steps_do_not_count_the_tail_down[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dt_0_steps_do_not_count_the_tail_down[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 564ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.083776[0m
+ in range between
+ [38;2;30;144;255m1.291744[0m <> [38;2;30;144;255m1.291744[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.092046[0m
+ in range between
+ [38;2;30;144;255m1.057449[0m <> [38;2;30;144;255m1.057449[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.167552[0m
+ in range between
+ [38;2;30;144;255m2.583488[0m <> [38;2;30;144;255m2.583488[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.183446[0m
+ in range between
+ [38;2;30;144;255m0.582537[0m <> [38;2;30;144;255m0.582537[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.251327[0m
+ in range between
+ [38;2;30;144;255m3.875232[0m <> [38;2;30;144;255m3.875232[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.273559[0m
+ in range between
+ [38;2;30;144;255m-0.736535[0m <> [38;2;30;144;255m-0.736535[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.335103[0m
+ in range between
+ [38;2;30;144;255m5.166976[0m <> [38;2;30;144;255m5.166976[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.361753[0m
+ in range between
+ [38;2;30;144;255m-0.988287[0m <> [38;2;30;144;255m-0.988287[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.418879[0m
+ in range between
+ [38;2;30;144;255m6.458720[0m <> [38;2;30;144;255m6.458720[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.447410[0m
+ in range between
+ [38;2;30;144;255m0.192098[0m <> [38;2;30;144;255m0.192098[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.502655[0m
+ in range between
+ [38;2;30;144;255m7.750464[0m <> [38;2;30;144;255m7.750464[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.529929[0m
+ in range between
+ [38;2;30;144;255m1.094111[0m <> [38;2;30;144;255m1.094111[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.586431[0m
+ in range between
+ [38;2;30;144;255m9.042208[0m <> [38;2;30;144;255m9.042208[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.608731[0m
+ in range between
+ [38;2;30;144;255m0.410637[0m <> [38;2;30;144;255m0.410637[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.670206[0m
+ in range between
+ [38;2;30;144;255m10.333952[0m <> [38;2;30;144;255m10.333952[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.683263[0m
+ in range between
+ [38;2;30;144;255m-0.867896[0m <> [38;2;30;144;255m-0.867896[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.753982[0m
+ in range between
+ [38;2;30;144;255m11.625696[0m <> [38;2;30;144;255m11.625696[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.753002[0m
+ in range between
+ [38;2;30;144;255m-0.888752[0m <> [38;2;30;144;255m-0.888752[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.837758[0m
+ in range between
+ [38;2;30;144;255m12.917439[0m <> [38;2;30;144;255m12.917439[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.817459[0m
+ in range between
+ [38;2;30;144;255m0.378292[0m <> [38;2;30;144;255m0.378292[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.921534[0m
+ in range between
+ [38;2;30;144;255m14.209183[0m <> [38;2;30;144;255m14.209183[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.876183[0m
+ in range between
+ [38;2;30;144;255m1.097149[0m <> [38;2;30;144;255m1.097149[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.005310[0m
+ in range between
+ [38;2;30;144;255m15.500927[0m <> [38;2;30;144;255m15.500927[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.928761[0m
+ in range between
+ [38;2;30;144;255m0.226116[0m <> [38;2;30;144;255m0.226116[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.089085[0m
+ in range between
+ [38;2;30;144;255m16.792671[0m <> [38;2;30;144;255m16.792671[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.974824[0m
+ in range between
+ [38;2;30;144;255m-0.972584[0m <> [38;2;30;144;255m-0.972584[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.172861[0m
+ in range between
+ [38;2;30;144;255m18.084415[0m <> [38;2;30;144;255m18.084415[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.014049[0m
+ in range between
+ [38;2;30;144;255m-0.761902[0m <> [38;2;30;144;255m-0.761902[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.256637[0m
+ in range between
+ [38;2;30;144;255m19.376159[0m <> [38;2;30;144;255m19.376159[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.046162[0m
+ in range between
+ [38;2;30;144;255m0.552860[0m <> [38;2;30;144;255m0.552860[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.340413[0m
+ in range between
+ [38;2;30;144;255m20.667903[0m <> [38;2;30;144;255m20.667903[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.070937[0m
+ in range between
+ [38;2;30;144;255m1.066467[0m <> [38;2;30;144;255m1.066467[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.424189[0m
+ in range between
+ [38;2;30;144;255m21.959647[0m <> [38;2;30;144;255m21.959647[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.088200[0m
+ in range between
+ [38;2;30;144;255m0.034646[0m <> [38;2;30;144;255m0.034646[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.507964[0m
+ in range between
+ [38;2;30;144;255m23.251391[0m <> [38;2;30;144;255m23.251391[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.097829[0m
+ in range between
+ [38;2;30;144;255m-1.047381[0m <> [38;2;30;144;255m-1.047381[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.591740[0m
+ in range between
+ [38;2;30;144;255m24.543135[0m <> [38;2;30;144;255m24.543135[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.099759[0m
+ in range between
+ [38;2;30;144;255m-0.611637[0m <> [38;2;30;144;255m-0.611637[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.675516[0m
+ in range between
+ [38;2;30;144;255m25.834879[0m <> [38;2;30;144;255m25.834879[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.093974[0m
+ in range between
+ [38;2;30;144;255m0.710436[0m <> [38;2;30;144;255m0.710436[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.759292[0m
+ in range between
+ [38;2;30;144;255m27.126623[0m <> [38;2;30;144;255m27.126623[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.080516[0m
+ in range between
+ [38;2;30;144;255m1.003009[0m <> [38;2;30;144;255m1.003009[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.843068[0m
+ in range between
+ [38;2;30;144;255m28.418367[0m <> [38;2;30;144;255m28.418367[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.059479[0m
+ in range between
+ [38;2;30;144;255m-0.157889[0m <> [38;2;30;144;255m-0.157889[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.926843[0m
+ in range between
+ [38;2;30;144;255m29.710111[0m <> [38;2;30;144;255m29.710111[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.031010[0m
+ in range between
+ [38;2;30;144;255m-1.089989[0m <> [38;2;30;144;255m-1.089989[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.010619[0m
+ in range between
+ [38;2;30;144;255m31.001855[0m <> [38;2;30;144;255m31.001855[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.995310[0m
+ in range between
+ [38;2;30;144;255m-0.442574[0m <> [38;2;30;144;255m-0.442574[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.094395[0m
+ in range between
+ [38;2;30;144;255m32.293599[0m <> [38;2;30;144;255m32.293599[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.952628[0m
+ in range between
+ [38;2;30;144;255m0.846179[0m <> [38;2;30;144;255m0.846179[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.178171[0m
+ in range between
+ [38;2;30;144;255m33.585343[0m <> [38;2;30;144;255m33.585343[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.903264[0m
+ in range between
+ [38;2;30;144;255m0.908726[0m <> [38;2;30;144;255m0.908726[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.261947[0m
+ in range between
+ [38;2;30;144;255m34.877087[0m <> [38;2;30;144;255m34.877087[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.847565[0m
+ in range between
+ [38;2;30;144;255m-0.345571[0m <> [38;2;30;144;255m-0.345571[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.345723[0m
+ in range between
+ [38;2;30;144;255m36.168830[0m <> [38;2;30;144;255m36.168830[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.785920[0m
+ in range between
+ [38;2;30;144;255m-1.099097[0m <> [38;2;30;144;255m-1.099097[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.429498[0m
+ in range between
+ [38;2;30;144;255m37.460574[0m <> [38;2;30;144;255m37.460574[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.718763[0m
+ in range between
+ [38;2;30;144;255m-0.259910[0m <> [38;2;30;144;255m-0.259910[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.513274[0m
+ in range between
+ [38;2;30;144;255m38.752318[0m <> [38;2;30;144;255m38.752318[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.646564[0m
+ in range between
+ [38;2;30;144;255m0.955916[0m <> [38;2;30;144;255m0.955916[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.597050[0m
+ in range between
+ [38;2;30;144;255m40.044062[0m <> [38;2;30;144;255m40.044062[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.569830[0m
+ in range between
+ [38;2;30;144;255m0.786514[0m <> [38;2;30;144;255m0.786514[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.680826[0m
+ in range between
+ [38;2;30;144;255m41.335806[0m <> [38;2;30;144;255m41.335806[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.489099[0m
+ in range between
+ [38;2;30;144;255m-0.522633[0m <> [38;2;30;144;255m-0.522633[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.764602[0m
+ in range between
+ [38;2;30;144;255m42.627550[0m <> [38;2;30;144;255m42.627550[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.404937[0m
+ in range between
+ [38;2;30;144;255m-1.074427[0m <> [38;2;30;144;255m-1.074427[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.848377[0m
+ in range between
+ [38;2;30;144;255m43.919294[0m <> [38;2;30;144;255m43.919294[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.317935[0m
+ in range between
+ [38;2;30;144;255m-0.069257[0m <> [38;2;30;144;255m-0.069257[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.932153[0m
+ in range between
+ [38;2;30;144;255m45.211038[0m <> [38;2;30;144;255m45.211038[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.228703[0m
+ in range between
+ [38;2;30;144;255m1.036274[0m <> [38;2;30;144;255m1.036274[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.015929[0m
+ in range between
+ [38;2;30;144;255m46.502782[0m <> [38;2;30;144;255m46.502782[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.137867[0m
+ in range between
+ [38;2;30;144;255m0.640130[0m <> [38;2;30;144;255m0.640130[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.099705[0m
+ in range between
+ [38;2;30;144;255m47.794526[0m <> [38;2;30;144;255m47.794526[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.046063[0m
+ in range between
+ [38;2;30;144;255m-0.683633[0m <> [38;2;30;144;255m-0.683633[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.183481[0m
+ in range between
+ [38;2;30;144;255m49.086270[0m <> [38;2;30;144;255m49.086270[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.046063[0m
+ in range between
+ [38;2;30;144;255m-1.016736[0m <> [38;2;30;144;255m-1.016736[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.267256[0m
+ in range between
+ [38;2;30;144;255m50.378014[0m <> [38;2;30;144;255m50.378014[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.137867[0m
+ in range between
+ [38;2;30;144;255m0.123523[0m <> [38;2;30;144;255m0.123523[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.351032[0m
+ in range between
+ [38;2;30;144;255m51.669758[0m <> [38;2;30;144;255m51.669758[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.228703[0m
+ in range between
+ [38;2;30;144;255m1.084784[0m <> [38;2;30;144;255m1.084784[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.434808[0m
+ in range between
+ [38;2;30;144;255m52.961502[0m <> [38;2;30;144;255m52.961502[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.317935[0m
+ in range between
+ [38;2;30;144;255m0.474073[0m <> [38;2;30;144;255m0.474073[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.518584[0m
+ in range between
+ [38;2;30;144;255m54.253246[0m <> [38;2;30;144;255m54.253246[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.404937[0m
+ in range between
+ [38;2;30;144;255m-0.823622[0m <> [38;2;30;144;255m-0.823622[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.602360[0m
+ in range between
+ [38;2;30;144;255m55.544990[0m <> [38;2;30;144;255m55.544990[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.489099[0m
+ in range between
+ [38;2;30;144;255m-0.927798[0m <> [38;2;30;144;255m-0.927798[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.686135[0m
+ in range between
+ [38;2;30;144;255m56.836734[0m <> [38;2;30;144;255m56.836734[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.569830[0m
+ in range between
+ [38;2;30;144;255m0.312508[0m <> [38;2;30;144;255m0.312508[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.769911[0m
+ in range between
+ [38;2;30;144;255m58.128478[0m <> [38;2;30;144;255m58.128478[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.646564[0m
+ in range between
+ [38;2;30;144;255m1.099955[0m <> [38;2;30;144;255m1.099955[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.853687[0m
+ in range between
+ [38;2;30;144;255m59.420221[0m <> [38;2;30;144;255m59.420221[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.718763[0m
+ in range between
+ [38;2;30;144;255m0.293446[0m <> [38;2;30;144;255m0.293446[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.937463[0m
+ in range between
+ [38;2;30;144;255m60.711965[0m <> [38;2;30;144;255m60.711965[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.785920[0m
+ in range between
+ [38;2;30;144;255m-0.938299[0m <> [38;2;30;144;255m-0.938299[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.021239[0m
+ in range between
+ [38;2;30;144;255m62.003709[0m <> [38;2;30;144;255m62.003709[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.847565[0m
+ in range between
+ [38;2;30;144;255m-0.810345[0m <> [38;2;30;144;255m-0.810345[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.105014[0m
+ in range between
+ [38;2;30;144;255m63.295453[0m <> [38;2;30;144;255m63.295453[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.903264[0m
+ in range between
+ [38;2;30;144;255m0.491888[0m <> [38;2;30;144;255m0.491888[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.188790[0m
+ in range between
+ [38;2;30;144;255m64.587197[0m <> [38;2;30;144;255m64.587197[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.952628[0m
+ in range between
+ [38;2;30;144;255m1.081321[0m <> [38;2;30;144;255m1.081321[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.272566[0m
+ in range between
+ [38;2;30;144;255m65.878941[0m <> [38;2;30;144;255m65.878941[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.995310[0m
+ in range between
+ [38;2;30;144;255m0.103800[0m <> [38;2;30;144;255m0.103800[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.356342[0m
+ in range between
+ [38;2;30;144;255m67.170685[0m <> [38;2;30;144;255m67.170685[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.031010[0m
+ in range between
+ [38;2;30;144;255m-1.024139[0m <> [38;2;30;144;255m-1.024139[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.440118[0m
+ in range between
+ [38;2;30;144;255m68.462429[0m <> [38;2;30;144;255m68.462429[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.059479[0m
+ in range between
+ [38;2;30;144;255m-0.667988[0m <> [38;2;30;144;255m-0.667988[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.523893[0m
+ in range between
+ [38;2;30;144;255m69.754173[0m <> [38;2;30;144;255m69.754173[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.080516[0m
+ in range between
+ [38;2;30;144;255m0.656151[0m <> [38;2;30;144;255m0.656151[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.607669[0m
+ in range between
+ [38;2;30;144;255m71.045917[0m <> [38;2;30;144;255m71.045917[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.093974[0m
+ in range between
+ [38;2;30;144;255m1.029455[0m <> [38;2;30;144;255m1.029455[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.691445[0m
+ in range between
+ [38;2;30;144;255m72.337661[0m <> [38;2;30;144;255m72.337661[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.099759[0m
+ in range between
+ [38;2;30;144;255m-0.089035[0m <> [38;2;30;144;255m-0.089035[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.775221[0m
+ in range between
+ [38;2;30;144;255m73.629405[0m <> [38;2;30;144;255m73.629405[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.097829[0m
+ in range between
+ [38;2;30;144;255m-1.078503[0m <> [38;2;30;144;255m-1.078503[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.858997[0m
+ in range between
+ [38;2;30;144;255m74.921149[0m <> [38;2;30;144;255m74.921149[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.088200[0m
+ in range between
+ [38;2;30;144;255m-0.505101[0m <> [38;2;30;144;255m-0.505101[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.942772[0m
+ in range between
+ [38;2;30;144;255m76.212893[0m <> [38;2;30;144;255m76.212893[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.070937[0m
+ in range between
+ [38;2;30;144;255m0.800248[0m <> [38;2;30;144;255m0.800248[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.026548[0m
+ in range between
+ [38;2;30;144;255m77.504637[0m <> [38;2;30;144;255m77.504637[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.046162[0m
+ in range between
+ [38;2;30;144;255m0.945949[0m <> [38;2;30;144;255m0.945949[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.110324[0m
+ in range between
+ [38;2;30;144;255m78.796381[0m <> [38;2;30;144;255m78.796381[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.014049[0m
+ in range between
+ [38;2;30;144;255m-0.279135[0m <> [38;2;30;144;255m-0.279135[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.194100[0m
+ in range between
+ [38;2;30;144;255m80.088125[0m <> [38;2;30;144;255m80.088125[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.974824[0m
+ in range between
+ [38;2;30;144;255m-1.099722[0m <> [38;2;30;144;255m-1.099722[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.277876[0m
+ in range between
+ [38;2;30;144;255m81.379869[0m <> [38;2;30;144;255m81.379869[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.928761[0m
+ in range between
+ [38;2;30;144;255m-0.326691[0m <> [38;2;30;144;255m-0.326691[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.361651[0m
+ in range between
+ [38;2;30;144;255m82.671612[0m <> [38;2;30;144;255m82.671612[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.876183[0m
+ in range between
+ [38;2;30;144;255m0.919751[0m <> [38;2;30;144;255m0.919751[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.445427[0m
+ in range between
+ [38;2;30;144;255m83.963356[0m <> [38;2;30;144;255m83.963356[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.817459[0m
+ in range between
+ [38;2;30;144;255m0.833372[0m <> [38;2;30;144;255m0.833372[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.529203[0m
+ in range between
+ [38;2;30;144;255m85.255100[0m <> [38;2;30;144;255m85.255100[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.753002[0m
+ in range between
+ [38;2;30;144;255m-0.460655[0m <> [38;2;30;144;255m-0.460655[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.612979[0m
+ in range between
+ [38;2;30;144;255m86.546844[0m <> [38;2;30;144;255m86.546844[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.683263[0m
+ in range between
+ [38;2;30;144;255m-1.087142[0m <> [38;2;30;144;255m-1.087142[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.696755[0m
+ in range between
+ [38;2;30;144;255m87.838588[0m <> [38;2;30;144;255m87.838588[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.608731[0m
+ in range between
+ [38;2;30;144;255m-0.138240[0m <> [38;2;30;144;255m-0.138240[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.780530[0m
+ in range between
+ [38;2;30;144;255m89.130332[0m <> [38;2;30;144;255m89.130332[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.529929[0m
+ in range between
+ [38;2;30;144;255m1.010987[0m <> [38;2;30;144;255m1.010987[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.864306[0m
+ in range between
+ [38;2;30;144;255m90.422076[0m <> [38;2;30;144;255m90.422076[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.447410[0m
+ in range between
+ [38;2;30;144;255m0.695183[0m <> [38;2;30;144;255m0.695183[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m5.948082[0m
+ in range between
+ [38;2;30;144;255m91.713820[0m <> [38;2;30;144;255m91.713820[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.361753[0m
+ in range between
+ [38;2;30;144;255m-0.628018[0m <> [38;2;30;144;255m-0.628018[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.031858[0m
+ in range between
+ [38;2;30;144;255m93.005564[0m <> [38;2;30;144;255m93.005564[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.273559[0m
+ in range between
+ [38;2;30;144;255m-1.041151[0m <> [38;2;30;144;255m-1.041151[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.115634[0m
+ in range between
+ [38;2;30;144;255m94.297308[0m <> [38;2;30;144;255m94.297308[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.183446[0m
+ in range between
+ [38;2;30;144;255m0.054459[0m <> [38;2;30;144;255m0.054459[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.199410[0m
+ in range between
+ [38;2;30;144;255m95.589052[0m <> [38;2;30;144;255m95.589052[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.092046[0m
+ in range between
+ [38;2;30;144;255m1.071152[0m <> [38;2;30;144;255m1.071152[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.283185[0m
+ in range between
+ [38;2;30;144;255m96.880796[0m <> [38;2;30;144;255m96.880796[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.000000[0m
+ in range between
+ [38;2;30;144;255m0.535628[0m <> [38;2;30;144;255m0.535628[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.366961[0m
+ in range between
+ [38;2;30;144;255m98.172540[0m <> [38;2;30;144;255m98.172540[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.092046[0m
+ in range between
+ [38;2;30;144;255m-0.776081[0m <> [38;2;30;144;255m-0.776081[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.450737[0m
+ in range between
+ [38;2;30;144;255m99.464284[0m <> [38;2;30;144;255m99.464284[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.183446[0m
+ in range between
+ [38;2;30;144;255m-0.963162[0m <> [38;2;30;144;255m-0.963162[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.534513[0m
+ in range between
+ [38;2;30;144;255m100.756028[0m <> [38;2;30;144;255m100.756028[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.273559[0m
+ in range between
+ [38;2;30;144;255m0.245484[0m <> [38;2;30;144;255m0.245484[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.618289[0m
+ in range between
+ [38;2;30;144;255m102.047772[0m <> [38;2;30;144;255m102.047772[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.361753[0m
+ in range between
+ [38;2;30;144;255m1.098397[0m <> [38;2;30;144;255m1.098397[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.702064[0m
+ in range between
+ [38;2;30;144;255m103.339516[0m <> [38;2;30;144;255m103.339516[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.447410[0m
+ in range between
+ [38;2;30;144;255m0.359611[0m <> [38;2;30;144;255m0.359611[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.785840[0m
+ in range between
+ [38;2;30;144;255m104.631260[0m <> [38;2;30;144;255m104.631260[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.529929[0m
+ in range between
+ [38;2;30;144;255m-0.900291[0m <> [38;2;30;144;255m-0.900291[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.869616[0m
+ in range between
+ [38;2;30;144;255m105.923003[0m <> [38;2;30;144;255m105.923003[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.608731[0m
+ in range between
+ [38;2;30;144;255m-0.855572[0m <> [38;2;30;144;255m-0.855572[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m6.953392[0m
+ in range between
+ [38;2;30;144;255m107.214747[0m <> [38;2;30;144;255m107.214747[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.683263[0m
+ in range between
+ [38;2;30;144;255m0.428965[0m <> [38;2;30;144;255m0.428965[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.037168[0m
+ in range between
+ [38;2;30;144;255m108.506491[0m <> [38;2;30;144;255m108.506491[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.753002[0m
+ in range between
+ [38;2;30;144;255m1.091885[0m <> [38;2;30;144;255m1.091885[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.120943[0m
+ in range between
+ [38;2;30;144;255m109.798235[0m <> [38;2;30;144;255m109.798235[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.817459[0m
+ in range between
+ [38;2;30;144;255m0.172543[0m <> [38;2;30;144;255m0.172543[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.204719[0m
+ in range between
+ [38;2;30;144;255m111.089979[0m <> [38;2;30;144;255m111.089979[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.876183[0m
+ in range between
+ [38;2;30;144;255m-0.996833[0m <> [38;2;30;144;255m-0.996833[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.288495[0m
+ in range between
+ [38;2;30;144;255m112.381723[0m <> [38;2;30;144;255m112.381723[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.928761[0m
+ in range between
+ [38;2;30;144;255m-0.721688[0m <> [38;2;30;144;255m-0.721688[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.372271[0m
+ in range between
+ [38;2;30;144;255m113.673467[0m <> [38;2;30;144;255m113.673467[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.974824[0m
+ in range between
+ [38;2;30;144;255m0.599262[0m <> [38;2;30;144;255m0.599262[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.456047[0m
+ in range between
+ [38;2;30;144;255m114.965211[0m <> [38;2;30;144;255m114.965211[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.014049[0m
+ in range between
+ [38;2;30;144;255m1.051815[0m <> [38;2;30;144;255m1.051815[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.539822[0m
+ in range between
+ [38;2;30;144;255m116.256955[0m <> [38;2;30;144;255m116.256955[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.046162[0m
+ in range between
+ [38;2;30;144;255m-0.019828[0m <> [38;2;30;144;255m-0.019828[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.623598[0m
+ in range between
+ [38;2;30;144;255m117.548699[0m <> [38;2;30;144;255m117.548699[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.070937[0m
+ in range between
+ [38;2;30;144;255m-1.062738[0m <> [38;2;30;144;255m-1.062738[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.707374[0m
+ in range between
+ [38;2;30;144;255m118.840443[0m <> [38;2;30;144;255m118.840443[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.088200[0m
+ in range between
+ [38;2;30;144;255m-0.565623[0m <> [38;2;30;144;255m-0.565623[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.791150[0m
+ in range between
+ [38;2;30;144;255m120.132187[0m <> [38;2;30;144;255m120.132187[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.097829[0m
+ in range between
+ [38;2;30;144;255m0.751142[0m <> [38;2;30;144;255m0.751143[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.874926[0m
+ in range between
+ [38;2;30;144;255m121.423931[0m <> [38;2;30;144;255m121.423931[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.099759[0m
+ in range between
+ [38;2;30;144;255m0.979420[0m <> [38;2;30;144;255m0.979420[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m7.958701[0m
+ in range between
+ [38;2;30;144;255m122.715675[0m <> [38;2;30;144;255m122.715675[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.093974[0m
+ in range between
+ [38;2;30;144;255m-0.211590[0m <> [38;2;30;144;255m-0.211590[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.042477[0m
+ in range between
+ [38;2;30;144;255m124.007419[0m <> [38;2;30;144;255m124.007419[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.080516[0m
+ in range between
+ [38;2;30;144;255m-1.095983[0m <> [38;2;30;144;255m-1.095983[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.126253[0m
+ in range between
+ [38;2;30;144;255m125.299163[0m <> [38;2;30;144;255m125.299163[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.059479[0m
+ in range between
+ [38;2;30;144;255m-0.392175[0m <> [38;2;30;144;255m-0.392175[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.210029[0m
+ in range between
+ [38;2;30;144;255m126.590907[0m <> [38;2;30;144;255m126.590907[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.031010[0m
+ in range between
+ [38;2;30;144;255m0.879937[0m <> [38;2;30;144;255m0.879937[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.293805[0m
+ in range between
+ [38;2;30;144;255m127.882651[0m <> [38;2;30;144;255m127.882651[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.995310[0m
+ in range between
+ [38;2;30;144;255m0.876924[0m <> [38;2;30;144;255m0.876924[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.377580[0m
+ in range between
+ [38;2;30;144;255m129.174394[0m <> [38;2;30;144;255m129.174394[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.952628[0m
+ in range between
+ [38;2;30;144;255m-0.396849[0m <> [38;2;30;144;255m-0.396849[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.461356[0m
+ in range between
+ [38;2;30;144;255m130.466138[0m <> [38;2;30;144;255m130.466138[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.903264[0m
+ in range between
+ [38;2;30;144;255m-1.095544[0m <> [38;2;30;144;255m-1.095544[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.545132[0m
+ in range between
+ [38;2;30;144;255m131.757882[0m <> [38;2;30;144;255m131.757882[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.847565[0m
+ in range between
+ [38;2;30;144;255m-0.206674[0m <> [38;2;30;144;255m-0.206674[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.628908[0m
+ in range between
+ [38;2;30;144;255m133.049626[0m <> [38;2;30;144;255m133.049626[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.785920[0m
+ in range between
+ [38;2;30;144;255m0.981689[0m <> [38;2;30;144;255m0.981689[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.712684[0m
+ in range between
+ [38;2;30;144;255m134.341370[0m <> [38;2;30;144;255m134.341370[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.718763[0m
+ in range between
+ [38;2;30;144;255m0.747477[0m <> [38;2;30;144;255m0.747477[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.796459[0m
+ in range between
+ [38;2;30;144;255m135.633114[0m <> [38;2;30;144;255m135.633114[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.646564[0m
+ in range between
+ [38;2;30;144;255m-0.569912[0m <> [38;2;30;144;255m-0.569912[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.880235[0m
+ in range between
+ [38;2;30;144;255m136.924858[0m <> [38;2;30;144;255m136.924858[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.569830[0m
+ in range between
+ [38;2;30;144;255m-1.061435[0m <> [38;2;30;144;255m-1.061435[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m8.964011[0m
+ in range between
+ [38;2;30;144;255m138.216602[0m <> [38;2;30;144;255m138.216602[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.489099[0m
+ in range between
+ [38;2;30;144;255m-0.014822[0m <> [38;2;30;144;255m-0.014822[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.047787[0m
+ in range between
+ [38;2;30;144;255m139.508346[0m <> [38;2;30;144;255m139.508346[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.404937[0m
+ in range between
+ [38;2;30;144;255m1.053270[0m <> [38;2;30;144;255m1.053270[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.131563[0m
+ in range between
+ [38;2;30;144;255m140.800090[0m <> [38;2;30;144;255m140.800090[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.317935[0m
+ in range between
+ [38;2;30;144;255m0.595057[0m <> [38;2;30;144;255m0.595057[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.215338[0m
+ in range between
+ [38;2;30;144;255m142.091834[0m <> [38;2;30;144;255m142.091834[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.228703[0m
+ in range between
+ [38;2;30;144;255m-0.725459[0m <> [38;2;30;144;255m-0.725459[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.299114[0m
+ in range between
+ [38;2;30;144;255m143.383578[0m <> [38;2;30;144;255m143.383578[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.137867[0m
+ in range between
+ [38;2;30;144;255m-0.994705[0m <> [38;2;30;144;255m-0.994705[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.382890[0m
+ in range between
+ [38;2;30;144;255m144.675322[0m <> [38;2;30;144;255m144.675322[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.046063[0m
+ in range between
+ [38;2;30;144;255m0.177486[0m <> [38;2;30;144;255m0.177486[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.466666[0m
+ in range between
+ [38;2;30;144;255m145.967066[0m <> [38;2;30;144;255m145.967066[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.046063[0m
+ in range between
+ [38;2;30;144;255m1.092481[0m <> [38;2;30;144;255m1.092481[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.550442[0m
+ in range between
+ [38;2;30;144;255m147.258810[0m <> [38;2;30;144;255m147.258810[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.137867[0m
+ in range between
+ [38;2;30;144;255m0.424350[0m <> [38;2;30;144;255m0.424350[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.634217[0m
+ in range between
+ [38;2;30;144;255m148.550554[0m <> [38;2;30;144;255m148.550554[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.228703[0m
+ in range between
+ [38;2;30;144;255m-0.858711[0m <> [38;2;30;144;255m-0.858711[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.717993[0m
+ in range between
+ [38;2;30;144;255m149.842298[0m <> [38;2;30;144;255m149.842298[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.317935[0m
+ in range between
+ [38;2;30;144;255m-0.897405[0m <> [38;2;30;144;255m-0.897405[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.801769[0m
+ in range between
+ [38;2;30;144;255m151.134042[0m <> [38;2;30;144;255m151.134042[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.404937[0m
+ in range between
+ [38;2;30;144;255m0.364340[0m <> [38;2;30;144;255m0.364340[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.885545[0m
+ in range between
+ [38;2;30;144;255m152.425785[0m <> [38;2;30;144;255m152.425785[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.489099[0m
+ in range between
+ [38;2;30;144;255m1.098116[0m <> [38;2;30;144;255m1.098116[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m9.969321[0m
+ in range between
+ [38;2;30;144;255m153.717529[0m <> [38;2;30;144;255m153.717529[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.569830[0m
+ in range between
+ [38;2;30;144;255m0.240601[0m <> [38;2;30;144;255m0.240601[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.053096[0m
+ in range between
+ [38;2;30;144;255m155.009273[0m <> [38;2;30;144;255m155.009273[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.646564[0m
+ in range between
+ [38;2;30;144;255m-0.965571[0m <> [38;2;30;144;255m-0.965571[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.136872[0m
+ in range between
+ [38;2;30;144;255m156.301017[0m <> [38;2;30;144;255m156.301017[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.718763[0m
+ in range between
+ [38;2;30;144;255m-0.772524[0m <> [38;2;30;144;255m-0.772524[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.220648[0m
+ in range between
+ [38;2;30;144;255m157.592761[0m <> [38;2;30;144;255m157.592761[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.785920[0m
+ in range between
+ [38;2;30;144;255m0.539996[0m <> [38;2;30;144;255m0.539996[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.304424[0m
+ in range between
+ [38;2;30;144;255m158.884505[0m <> [38;2;30;144;255m158.884505[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.847565[0m
+ in range between
+ [38;2;30;144;255m1.070002[0m <> [38;2;30;144;255m1.070002[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.388200[0m
+ in range between
+ [38;2;30;144;255m160.176249[0m <> [38;2;30;144;255m160.176249[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.903264[0m
+ in range between
+ [38;2;30;144;255m0.049457[0m <> [38;2;30;144;255m0.049457[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.471976[0m
+ in range between
+ [38;2;30;144;255m161.467993[0m <> [38;2;30;144;255m161.467993[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.952628[0m
+ in range between
+ [38;2;30;144;255m-1.042757[0m <> [38;2;30;144;255m-1.042757[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.555751[0m
+ in range between
+ [38;2;30;144;255m162.759737[0m <> [38;2;30;144;255m162.759737[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.995310[0m
+ in range between
+ [38;2;30;144;255m-0.623901[0m <> [38;2;30;144;255m-0.623901[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.639527[0m
+ in range between
+ [38;2;30;144;255m164.051481[0m <> [38;2;30;144;255m164.051481[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.031010[0m
+ in range between
+ [38;2;30;144;255m0.699056[0m <> [38;2;30;144;255m0.699056[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.723303[0m
+ in range between
+ [38;2;30;144;255m165.343225[0m <> [38;2;30;144;255m165.343225[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.059479[0m
+ in range between
+ [38;2;30;144;255m1.009004[0m <> [38;2;30;144;255m1.009004[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.807079[0m
+ in range between
+ [38;2;30;144;255m166.634969[0m <> [38;2;30;144;255m166.634969[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.080516[0m
+ in range between
+ [38;2;30;144;255m-0.143206[0m <> [38;2;30;144;255m-0.143206[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.890855[0m
+ in range between
+ [38;2;30;144;255m167.926713[0m <> [38;2;30;144;255m167.926713[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.093974[0m
+ in range between
+ [38;2;30;144;255m-1.087894[0m <> [38;2;30;144;255m-1.087894[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m10.974630[0m
+ in range between
+ [38;2;30;144;255m169.218457[0m <> [38;2;30;144;255m169.218457[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.099759[0m
+ in range between
+ [38;2;30;144;255m-0.456103[0m <> [38;2;30;144;255m-0.456103[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.058406[0m
+ in range between
+ [38;2;30;144;255m170.510201[0m <> [38;2;30;144;255m170.510201[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.097829[0m
+ in range between
+ [38;2;30;144;255m0.836632[0m <> [38;2;30;144;255m0.836632[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.142182[0m
+ in range between
+ [38;2;30;144;255m171.801945[0m <> [38;2;30;144;255m171.801945[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.088200[0m
+ in range between
+ [38;2;30;144;255m0.916995[0m <> [38;2;30;144;255m0.916995[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.225958[0m
+ in range between
+ [38;2;30;144;255m173.093689[0m <> [38;2;30;144;255m173.093689[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.070937[0m
+ in range between
+ [38;2;30;144;255m-0.331469[0m <> [38;2;30;144;255m-0.331469[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.309734[0m
+ in range between
+ [38;2;30;144;255m174.385433[0m <> [38;2;30;144;255m174.385433[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.046162[0m
+ in range between
+ [38;2;30;144;255m-1.099598[0m <> [38;2;30;144;255m-1.099598[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.393509[0m
+ in range between
+ [38;2;30;144;255m175.677176[0m <> [38;2;30;144;255m175.677176[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.014049[0m
+ in range between
+ [38;2;30;144;255m-0.274288[0m <> [38;2;30;144;255m-0.274288[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.477285[0m
+ in range between
+ [38;2;30;144;255m176.968920[0m <> [38;2;30;144;255m176.968920[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.974824[0m
+ in range between
+ [38;2;30;144;255m0.948495[0m <> [38;2;30;144;255m0.948495[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.561061[0m
+ in range between
+ [38;2;30;144;255m178.260664[0m <> [38;2;30;144;255m178.260664[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.928761[0m
+ in range between
+ [38;2;30;144;255m0.796805[0m <> [38;2;30;144;255m0.796805[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.644837[0m
+ in range between
+ [38;2;30;144;255m179.552408[0m <> [38;2;30;144;255m179.552408[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.876183[0m
+ in range between
+ [38;2;30;144;255m-0.509544[0m <> [38;2;30;144;255m-0.509544[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.728613[0m
+ in range between
+ [38;2;30;144;255m180.844152[0m <> [38;2;30;144;255m180.844152[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.817459[0m
+ in range between
+ [38;2;30;144;255m-1.077507[0m <> [38;2;30;144;255m-1.077507[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.812388[0m
+ in range between
+ [38;2;30;144;255m182.135896[0m <> [38;2;30;144;255m182.135896[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.753002[0m
+ in range between
+ [38;2;30;144;255m-0.084044[0m <> [38;2;30;144;255m-0.084044[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.896164[0m
+ in range between
+ [38;2;30;144;255m183.427640[0m <> [38;2;30;144;255m183.427640[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.683263[0m
+ in range between
+ [38;2;30;144;255m1.031208[0m <> [38;2;30;144;255m1.031208[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m11.979940[0m
+ in range between
+ [38;2;30;144;255m184.719384[0m <> [38;2;30;144;255m184.719384[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.608731[0m
+ in range between
+ [38;2;30;144;255m0.652125[0m <> [38;2;30;144;255m0.652125[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.063716[0m
+ in range between
+ [38;2;30;144;255m186.011128[0m <> [38;2;30;144;255m186.011128[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.529929[0m
+ in range between
+ [38;2;30;144;255m-0.671959[0m <> [38;2;30;144;255m-0.671959[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.147492[0m
+ in range between
+ [38;2;30;144;255m187.302872[0m <> [38;2;30;144;255m187.302872[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.447410[0m
+ in range between
+ [38;2;30;144;255m-1.022301[0m <> [38;2;30;144;255m-1.022301[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.231267[0m
+ in range between
+ [38;2;30;144;255m188.594616[0m <> [38;2;30;144;255m188.594616[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.361753[0m
+ in range between
+ [38;2;30;144;255m0.108784[0m <> [38;2;30;144;255m0.108784[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.315043[0m
+ in range between
+ [38;2;30;144;255m189.886360[0m <> [38;2;30;144;255m189.886360[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.273559[0m
+ in range between
+ [38;2;30;144;255m1.082229[0m <> [38;2;30;144;255m1.082229[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.398819[0m
+ in range between
+ [38;2;30;144;255m191.178104[0m <> [38;2;30;144;255m191.178104[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.183446[0m
+ in range between
+ [38;2;30;144;255m0.487404[0m <> [38;2;30;144;255m0.487404[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.482595[0m
+ in range between
+ [38;2;30;144;255m192.469848[0m <> [38;2;30;144;255m192.469848[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.092046[0m
+ in range between
+ [38;2;30;144;255m-0.813723[0m <> [38;2;30;144;255m-0.813723[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.566371[0m
+ in range between
+ [38;2;30;144;255m193.761592[0m <> [38;2;30;144;255m193.761592[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.000000[0m
+ in range between
+ [38;2;30;144;255m-0.935676[0m <> [38;2;30;144;255m-0.935676[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.650146[0m
+ in range between
+ [38;2;30;144;255m195.053336[0m <> [38;2;30;144;255m195.053336[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.092046[0m
+ in range between
+ [38;2;30;144;255m0.298269[0m <> [38;2;30;144;255m0.298269[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.733922[0m
+ in range between
+ [38;2;30;144;255m196.345080[0m <> [38;2;30;144;255m196.345080[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.183446[0m
+ in range between
+ [38;2;30;144;255m1.099989[0m <> [38;2;30;144;255m1.099989[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.817698[0m
+ in range between
+ [38;2;30;144;255m197.636824[0m <> [38;2;30;144;255m197.636824[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.273559[0m
+ in range between
+ [38;2;30;144;255m0.307704[0m <> [38;2;30;144;255m0.307704[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.901474[0m
+ in range between
+ [38;2;30;144;255m198.928567[0m <> [38;2;30;144;255m198.928567[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.361753[0m
+ in range between
+ [38;2;30;144;255m-0.930478[0m <> [38;2;30;144;255m-0.930478[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m12.985250[0m
+ in range between
+ [38;2;30;144;255m200.220311[0m <> [38;2;30;144;255m200.220311[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.447410[0m
+ in range between
+ [38;2;30;144;255m-0.820295[0m <> [38;2;30;144;255m-0.820295[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.069025[0m
+ in range between
+ [38;2;30;144;255m201.512055[0m <> [38;2;30;144;255m201.512055[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.529929[0m
+ in range between
+ [38;2;30;144;255m0.478586[0m <> [38;2;30;144;255m0.478586[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.152801[0m
+ in range between
+ [38;2;30;144;255m202.803799[0m <> [38;2;30;144;255m202.803799[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.608731[0m
+ in range between
+ [38;2;30;144;255m1.083943[0m <> [38;2;30;144;255m1.083943[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.236577[0m
+ in range between
+ [38;2;30;144;255m204.095543[0m <> [38;2;30;144;255m204.095543[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.683263[0m
+ in range between
+ [38;2;30;144;255m0.118546[0m <> [38;2;30;144;255m0.118546[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.320353[0m
+ in range between
+ [38;2;30;144;255m205.387287[0m <> [38;2;30;144;255m205.387287[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.753002[0m
+ in range between
+ [38;2;30;144;255m-1.018637[0m <> [38;2;30;144;255m-1.018637[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.404129[0m
+ in range between
+ [38;2;30;144;255m206.679031[0m <> [38;2;30;144;255m206.679031[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.817459[0m
+ in range between
+ [38;2;30;144;255m-0.679703[0m <> [38;2;30;144;255m-0.679703[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.487904[0m
+ in range between
+ [38;2;30;144;255m207.970775[0m <> [38;2;30;144;255m207.970775[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.876183[0m
+ in range between
+ [38;2;30;144;255m0.644196[0m <> [38;2;30;144;255m0.644196[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.571680[0m
+ in range between
+ [38;2;30;144;255m209.262519[0m <> [38;2;30;144;255m209.262519[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.928761[0m
+ in range between
+ [38;2;30;144;255m1.034584[0m <> [38;2;30;144;255m1.034584[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.655456[0m
+ in range between
+ [38;2;30;144;255m210.554263[0m <> [38;2;30;144;255m210.554263[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.974824[0m
+ in range between
+ [38;2;30;144;255m-0.074254[0m <> [38;2;30;144;255m-0.074254[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.739232[0m
+ in range between
+ [38;2;30;144;255m211.846007[0m <> [38;2;30;144;255m211.846007[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.014049[0m
+ in range between
+ [38;2;30;144;255m-1.075489[0m <> [38;2;30;144;255m-1.075489[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.823008[0m
+ in range between
+ [38;2;30;144;255m213.137751[0m <> [38;2;30;144;255m213.137751[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.046162[0m
+ in range between
+ [38;2;30;144;255m-0.518222[0m <> [38;2;30;144;255m-0.518222[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.906783[0m
+ in range between
+ [38;2;30;144;255m214.429495[0m <> [38;2;30;144;255m214.429495[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.070937[0m
+ in range between
+ [38;2;30;144;255m0.790006[0m <> [38;2;30;144;255m0.790006[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m13.990559[0m
+ in range between
+ [38;2;30;144;255m215.721239[0m <> [38;2;30;144;255m215.721239[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.088200[0m
+ in range between
+ [38;2;30;144;255m0.953428[0m <> [38;2;30;144;255m0.953428[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.074335[0m
+ in range between
+ [38;2;30;144;255m217.012983[0m <> [38;2;30;144;255m217.012983[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.097829[0m
+ in range between
+ [38;2;30;144;255m-0.264773[0m <> [38;2;30;144;255m-0.264773[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.158111[0m
+ in range between
+ [38;2;30;144;255m218.304727[0m <> [38;2;30;144;255m218.304727[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.099759[0m
+ in range between
+ [38;2;30;144;255m-1.099289[0m <> [38;2;30;144;255m-1.099289[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.241887[0m
+ in range between
+ [38;2;30;144;255m219.596471[0m <> [38;2;30;144;255m219.596471[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.093974[0m
+ in range between
+ [38;2;30;144;255m-0.340814[0m <> [38;2;30;144;255m-0.340814[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.325663[0m
+ in range between
+ [38;2;30;144;255m220.888215[0m <> [38;2;30;144;255m220.888215[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.080516[0m
+ in range between
+ [38;2;30;144;255m0.911538[0m <> [38;2;30;144;255m0.911538[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.409438[0m
+ in range between
+ [38;2;30;144;255m222.179958[0m <> [38;2;30;144;255m222.179958[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.059479[0m
+ in range between
+ [38;2;30;144;255m0.842971[0m <> [38;2;30;144;255m0.842971[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.493214[0m
+ in range between
+ [38;2;30;144;255m223.471702[0m <> [38;2;30;144;255m223.471702[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.031010[0m
+ in range between
+ [38;2;30;144;255m-0.447154[0m <> [38;2;30;144;255m-0.447154[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.576990[0m
+ in range between
+ [38;2;30;144;255m224.763446[0m <> [38;2;30;144;255m224.763446[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.995310[0m
+ in range between
+ [38;2;30;144;255m-1.089303[0m <> [38;2;30;144;255m-1.089303[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.660766[0m
+ in range between
+ [38;2;30;144;255m226.055190[0m <> [38;2;30;144;255m226.055190[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.952628[0m
+ in range between
+ [38;2;30;144;255m-0.152932[0m <> [38;2;30;144;255m-0.152932[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.744542[0m
+ in range between
+ [38;2;30;144;255m227.346934[0m <> [38;2;30;144;255m227.346934[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.903264[0m
+ in range between
+ [38;2;30;144;255m1.005055[0m <> [38;2;30;144;255m1.005055[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.828317[0m
+ in range between
+ [38;2;30;144;255m228.638678[0m <> [38;2;30;144;255m228.638678[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.847565[0m
+ in range between
+ [38;2;30;144;255m0.706606[0m <> [38;2;30;144;255m0.706606[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.912093[0m
+ in range between
+ [38;2;30;144;255m229.930422[0m <> [38;2;30;144;255m229.930422[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.785920[0m
+ in range between
+ [38;2;30;144;255m-0.615793[0m <> [38;2;30;144;255m-0.615793[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m14.995869[0m
+ in range between
+ [38;2;30;144;255m231.222166[0m <> [38;2;30;144;255m231.222166[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.718763[0m
+ in range between
+ [38;2;30;144;255m-1.045840[0m <> [38;2;30;144;255m-1.045840[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.079645[0m
+ in range between
+ [38;2;30;144;255m232.513910[0m <> [38;2;30;144;255m232.513910[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.646564[0m
+ in range between
+ [38;2;30;144;255m0.039650[0m <> [38;2;30;144;255m0.039650[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.163421[0m
+ in range between
+ [38;2;30;144;255m233.805654[0m <> [38;2;30;144;255m233.805654[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.569830[0m
+ in range between
+ [38;2;30;144;255m1.067683[0m <> [38;2;30;144;255m1.067683[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.247196[0m
+ in range between
+ [38;2;30;144;255m235.097398[0m <> [38;2;30;144;255m235.097398[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.489099[0m
+ in range between
+ [38;2;30;144;255m0.548525[0m <> [38;2;30;144;255m0.548525[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.330972[0m
+ in range between
+ [38;2;30;144;255m236.389142[0m <> [38;2;30;144;255m236.389142[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.404937[0m
+ in range between
+ [38;2;30;144;255m-0.765506[0m <> [38;2;30;144;255m-0.765506[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.414748[0m
+ in range between
+ [38;2;30;144;255m237.680886[0m <> [38;2;30;144;255m237.680886[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.317935[0m
+ in range between
+ [38;2;30;144;255m-0.970234[0m <> [38;2;30;144;255m-0.970234[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.498524[0m
+ in range between
+ [38;2;30;144;255m238.972630[0m <> [38;2;30;144;255m238.972630[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.228703[0m
+ in range between
+ [38;2;30;144;255m0.231014[0m <> [38;2;30;144;255m0.231014[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.582300[0m
+ in range between
+ [38;2;30;144;255m240.264374[0m <> [38;2;30;144;255m240.264374[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.137867[0m
+ in range between
+ [38;2;30;144;255m1.097498[0m <> [38;2;30;144;255m1.097498[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.666075[0m
+ in range between
+ [38;2;30;144;255m241.556118[0m <> [38;2;30;144;255m241.556118[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.046063[0m
+ in range between
+ [38;2;30;144;255m0.373586[0m <> [38;2;30;144;255m0.373586[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.749851[0m
+ in range between
+ [38;2;30;144;255m242.847862[0m <> [38;2;30;144;255m242.847862[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.046063[0m
+ in range between
+ [38;2;30;144;255m-0.891693[0m <> [38;2;30;144;255m-0.891693[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.833627[0m
+ in range between
+ [38;2;30;144;255m244.139606[0m <> [38;2;30;144;255m244.139606[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.137867[0m
+ in range between
+ [38;2;30;144;255m-0.864810[0m <> [38;2;30;144;255m-0.864810[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15.917403[0m
+ in range between
+ [38;2;30;144;255m245.431349[0m <> [38;2;30;144;255m245.431349[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.228703[0m
+ in range between
+ [38;2;30;144;255m0.415278[0m <> [38;2;30;144;255m0.415278[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.001179[0m
+ in range between
+ [38;2;30;144;255m246.723093[0m <> [38;2;30;144;255m246.723093[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.317935[0m
+ in range between
+ [38;2;30;144;255m1.093583[0m <> [38;2;30;144;255m1.093583[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.084954[0m
+ in range between
+ [38;2;30;144;255m248.014837[0m <> [38;2;30;144;255m248.014837[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.404937[0m
+ in range between
+ [38;2;30;144;255m0.187165[0m <> [38;2;30;144;255m0.187165[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.168730[0m
+ in range between
+ [38;2;30;144;255m249.306581[0m <> [38;2;30;144;255m249.306581[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.489099[0m
+ in range between
+ [38;2;30;144;255m-0.990475[0m <> [38;2;30;144;255m-0.990475[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.252506[0m
+ in range between
+ [38;2;30;144;255m250.598325[0m <> [38;2;30;144;255m250.598325[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.569830[0m
+ in range between
+ [38;2;30;144;255m-0.732808[0m <> [38;2;30;144;255m-0.732808[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.336282[0m
+ in range between
+ [38;2;30;144;255m251.890069[0m <> [38;2;30;144;255m251.890069[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.646564[0m
+ in range between
+ [38;2;30;144;255m0.586779[0m <> [38;2;30;144;255m0.586779[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.420058[0m
+ in range between
+ [38;2;30;144;255m253.181813[0m <> [38;2;30;144;255m253.181813[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.718763[0m
+ in range between
+ [38;2;30;144;255m1.056058[0m <> [38;2;30;144;255m1.056058[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.503833[0m
+ in range between
+ [38;2;30;144;255m254.473557[0m <> [38;2;30;144;255m254.473557[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.785920[0m
+ in range between
+ [38;2;30;144;255m-0.005007[0m <> [38;2;30;144;255m-0.005007[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.587609[0m
+ in range between
+ [38;2;30;144;255m255.765301[0m <> [38;2;30;144;255m255.765301[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.847565[0m
+ in range between
+ [38;2;30;144;255m-1.058817[0m <> [38;2;30;144;255m-1.058817[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.671385[0m
+ in range between
+ [38;2;30;144;255m257.057045[0m <> [38;2;30;144;255m257.057045[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.903264[0m
+ in range between
+ [38;2;30;144;255m-0.578284[0m <> [38;2;30;144;255m-0.578284[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.755161[0m
+ in range between
+ [38;2;30;144;255m258.348789[0m <> [38;2;30;144;255m258.348789[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.952628[0m
+ in range between
+ [38;2;30;144;255m0.740246[0m <> [38;2;30;144;255m0.740246[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.838937[0m
+ in range between
+ [38;2;30;144;255m259.640533[0m <> [38;2;30;144;255m259.640533[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.995310[0m
+ in range between
+ [38;2;30;144;255m0.986078[0m <> [38;2;30;144;255m0.986078[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m16.922712[0m
+ in range between
+ [38;2;30;144;255m260.932277[0m <> [38;2;30;144;255m260.932277[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.031010[0m
+ in range between
+ [38;2;30;144;255m-0.197026[0m <> [38;2;30;144;255m-0.197026[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.006488[0m
+ in range between
+ [38;2;30;144;255m262.224021[0m <> [38;2;30;144;255m262.224021[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.059479[0m
+ in range between
+ [38;2;30;144;255m-1.094618[0m <> [38;2;30;144;255m-1.094618[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.090264[0m
+ in range between
+ [38;2;30;144;255m263.515765[0m <> [38;2;30;144;255m263.515765[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.080516[0m
+ in range between
+ [38;2;30;144;255m-0.405987[0m <> [38;2;30;144;255m-0.405987[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.174040[0m
+ in range between
+ [38;2;30;144;255m264.807509[0m <> [38;2;30;144;255m264.807509[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.093974[0m
+ in range between
+ [38;2;30;144;255m0.870963[0m <> [38;2;30;144;255m0.870963[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.257816[0m
+ in range between
+ [38;2;30;144;255m266.099253[0m <> [38;2;30;144;255m266.099253[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.099759[0m
+ in range between
+ [38;2;30;144;255m0.885792[0m <> [38;2;30;144;255m0.885792[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.341591[0m
+ in range between
+ [38;2;30;144;255m267.390997[0m <> [38;2;30;144;255m267.390997[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.097829[0m
+ in range between
+ [38;2;30;144;255m-0.382990[0m <> [38;2;30;144;255m-0.382990[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.425367[0m
+ in range between
+ [38;2;30;144;255m268.682740[0m <> [38;2;30;144;255m268.682740[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.088200[0m
+ in range between
+ [38;2;30;144;255m-1.096777[0m <> [38;2;30;144;255m-1.096777[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.509143[0m
+ in range between
+ [38;2;30;144;255m269.974484[0m <> [38;2;30;144;255m269.974484[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.070937[0m
+ in range between
+ [38;2;30;144;255m-0.221213[0m <> [38;2;30;144;255m-0.221213[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.592919[0m
+ in range between
+ [38;2;30;144;255m271.266228[0m <> [38;2;30;144;255m271.266228[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.046162[0m
+ in range between
+ [38;2;30;144;255m0.974913[0m <> [38;2;30;144;255m0.974913[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.676695[0m
+ in range between
+ [38;2;30;144;255m272.557972[0m <> [38;2;30;144;255m272.557972[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1.014049[0m
+ in range between
+ [38;2;30;144;255m0.758283[0m <> [38;2;30;144;255m0.758283[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.760470[0m
+ in range between
+ [38;2;30;144;255m273.849716[0m <> [38;2;30;144;255m273.849716[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.974824[0m
+ in range between
+ [38;2;30;144;255m-0.557183[0m <> [38;2;30;144;255m-0.557183[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.844246[0m
+ in range between
+ [38;2;30;144;255m275.141460[0m <> [38;2;30;144;255m275.141460[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.928761[0m
+ in range between
+ [38;2;30;144;255m-1.065229[0m <> [38;2;30;144;255m-1.065229[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m17.928022[0m
+ in range between
+ [38;2;30;144;255m276.433204[0m <> [38;2;30;144;255m276.433204[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.876183[0m
+ in range between
+ [38;2;30;144;255m-0.029641[0m <> [38;2;30;144;255m-0.029641[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.011798[0m
+ in range between
+ [38;2;30;144;255m277.724948[0m <> [38;2;30;144;255m277.724948[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.817459[0m
+ in range between
+ [38;2;30;144;255m1.048900[0m <> [38;2;30;144;255m1.048900[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.095574[0m
+ in range between
+ [38;2;30;144;255m279.016692[0m <> [38;2;30;144;255m279.016692[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.753002[0m
+ in range between
+ [38;2;30;144;255m0.607469[0m <> [38;2;30;144;255m0.607469[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.179349[0m
+ in range between
+ [38;2;30;144;255m280.308436[0m <> [38;2;30;144;255m280.308436[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.683263[0m
+ in range between
+ [38;2;30;144;255m-0.714252[0m <> [38;2;30;144;255m-0.714252[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.263125[0m
+ in range between
+ [38;2;30;144;255m281.600180[0m <> [38;2;30;144;255m281.600180[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.608731[0m
+ in range between
+ [38;2;30;144;255m-1.000943[0m <> [38;2;30;144;255m-1.000943[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.346901[0m
+ in range between
+ [38;2;30;144;255m282.891924[0m <> [38;2;30;144;255m282.891924[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.529929[0m
+ in range between
+ [38;2;30;144;255m0.162843[0m <> [38;2;30;144;255m0.162843[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.430677[0m
+ in range between
+ [38;2;30;144;255m284.183668[0m <> [38;2;30;144;255m284.183668[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.447410[0m
+ in range between
+ [38;2;30;144;255m1.090651[0m <> [38;2;30;144;255m1.090651[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.514453[0m
+ in range between
+ [38;2;30;144;255m285.475412[0m <> [38;2;30;144;255m285.475412[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.361753[0m
+ in range between
+ [38;2;30;144;255m0.437986[0m <> [38;2;30;144;255m0.437986[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.598229[0m
+ in range between
+ [38;2;30;144;255m286.767156[0m <> [38;2;30;144;255m286.767156[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.273559[0m
+ in range between
+ [38;2;30;144;255m-0.849370[0m <> [38;2;30;144;255m-0.849370[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.682004[0m
+ in range between
+ [38;2;30;144;255m288.058900[0m <> [38;2;30;144;255m288.058900[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.183446[0m
+ in range between
+ [38;2;30;144;255m-0.905895[0m <> [38;2;30;144;255m-0.905895[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.765780[0m
+ in range between
+ [38;2;30;144;255m289.350644[0m <> [38;2;30;144;255m289.350644[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.092046[0m
+ in range between
+ [38;2;30;144;255m0.350322[0m <> [38;2;30;144;255m0.350322[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.849556[0m
+ in range between
+ [38;2;30;144;255m290.642388[0m <> [38;2;30;144;255m290.642388[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-0.000000[0m
+ in range between
+ [38;2;30;144;255m1.098883[0m <> [38;2;30;144;255m1.098883[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m18.933332[0m
+ in range between
+ [38;2;30;144;255m291.934131[0m <> [38;2;30;144;255m291.934131[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.092046[0m
+ in range between
+ [38;2;30;144;255m0.255042[0m <> [38;2;30;144;255m0.255042[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.017108[0m
+ in range between
+ [38;2;30;144;255m293.225875[0m <> [38;2;30;144;255m293.225875[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.183446[0m
+ in range between
+ [38;2;30;144;255m-0.958383[0m <> [38;2;30;144;255m-0.958383[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.100883[0m
+ in range between
+ [38;2;30;144;255m294.517619[0m <> [38;2;30;144;255m294.517619[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.273559[0m
+ in range between
+ [38;2;30;144;255m-0.783005[0m <> [38;2;30;144;255m-0.783005[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.184659[0m
+ in range between
+ [38;2;30;144;255m295.809363[0m <> [38;2;30;144;255m295.809363[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.361753[0m
+ in range between
+ [38;2;30;144;255m0.527034[0m <> [38;2;30;144;255m0.527034[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.268435[0m
+ in range between
+ [38;2;30;144;255m297.101107[0m <> [38;2;30;144;255m297.101107[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.447410[0m
+ in range between
+ [38;2;30;144;255m1.073343[0m <> [38;2;30;144;255m1.073343[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.352211[0m
+ in range between
+ [38;2;30;144;255m298.392851[0m <> [38;2;30;144;255m298.392851[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.529929[0m
+ in range between
+ [38;2;30;144;255m0.064259[0m <> [38;2;30;144;255m0.064259[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.435987[0m
+ in range between
+ [38;2;30;144;255m299.684595[0m <> [38;2;30;144;255m299.684595[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.608731[0m
+ in range between
+ [38;2;30;144;255m-1.037943[0m <> [38;2;30;144;255m-1.037943[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.519762[0m
+ in range between
+ [38;2;30;144;255m300.976339[0m <> [38;2;30;144;255m300.976339[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.683263[0m
+ in range between
+ [38;2;30;144;255m-0.636051[0m <> [38;2;30;144;255m-0.636051[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.603538[0m
+ in range between
+ [38;2;30;144;255m302.268083[0m <> [38;2;30;144;255m302.268083[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.753002[0m
+ in range between
+ [38;2;30;144;255m0.687549[0m <> [38;2;30;144;255m0.687549[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.687314[0m
+ in range between
+ [38;2;30;144;255m303.559827[0m <> [38;2;30;144;255m303.559827[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.817459[0m
+ in range between
+ [38;2;30;144;255m1.014815[0m <> [38;2;30;144;255m1.014815[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.771090[0m
+ in range between
+ [38;2;30;144;255m304.851571[0m <> [38;2;30;144;255m304.851571[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.876183[0m
+ in range between
+ [38;2;30;144;255m-0.128498[0m <> [38;2;30;144;255m-0.128498[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.854866[0m
+ in range between
+ [38;2;30;144;255m306.143315[0m <> [38;2;30;144;255m306.143315[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.928761[0m
+ in range between
+ [38;2;30;144;255m-1.085603[0m <> [38;2;30;144;255m-1.085603[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m19.938641[0m
+ in range between
+ [38;2;30;144;255m307.435059[0m <> [38;2;30;144;255m307.435059[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.974824[0m
+ in range between
+ [38;2;30;144;255m-0.469550[0m <> [38;2;30;144;255m-0.469550[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m20.022417[0m
+ in range between
+ [38;2;30;144;255m308.726803[0m <> [38;2;30;144;255m308.726803[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.014049[0m
+ in range between
+ [38;2;30;144;255m0.826933[0m <> [38;2;30;144;255m0.826933[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m20.106193[0m
+ in range between
+ [38;2;30;144;255m310.018547[0m <> [38;2;30;144;255m310.018547[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:229[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1.046162[0m
+ in range between
+ [38;2;30;144;255m0.925098[0m <> [38;2;30;144;255m0.925098[0m[0m[38;2;173;216;230m	at 'test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:230[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_rubble_runs_give_bit_identical_yaw_sequences[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_rubble_runs_give_bit_identical_yaw_sequences[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 499ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_standing_kart_on_rubble_gets_no_wobble_and_its_phase_holds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_standing_kart_on_rubble_gets_no_wobble_and_its_phase_holds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 32ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wobble_adds_to_the_steering_yaw[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wobble_adds_to_the_steering_yaw[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 58ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_air_yaw_seed_never_holds_the_wobble[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_air_yaw_seed_never_holds_the_wobble[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_in_the_air_and_at_dt_0_the_phase_holds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_in_the_air_and_at_dt_0_the_phase_holds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 33ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_the_rubble_phase[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_the_rubble_phase[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_runs_of_one_input_sequence_give_bit_identical_intent_streams[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_runs_of_one_input_sequence_give_bit_identical_intent_streams[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 914ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_the_surface_getters[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: DriveState.get_surface_tail_time: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_surface_tail_time (src\drive\drive_state.cpp:669)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_surfaces_determinism_test.gd:400)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_the_surface_getters (res://tests/unit/drive/drive_surfaces_determinism_test.gd:400)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_surface_phase: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_surface_phase (src\drive\drive_state.cpp:670)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_surfaces_determinism_test.gd:401)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_the_surface_getters (res://tests/unit/drive/drive_surfaces_determinism_test.gd:401)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_the_surface_getters[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 15 test cases | 0 errors | 480 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5s 15ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 15 test cases | 0 errors | 480 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (15/15)[0m
+[38;2;233;150;122mTotal execution time: 5s 15ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_513/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_513/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
