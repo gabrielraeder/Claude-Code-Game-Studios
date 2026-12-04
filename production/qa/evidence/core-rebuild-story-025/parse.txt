@@ -1,0 +1,3 @@
+ok: res://tools/parity/trace_pilot.gd
+ok: res://tools/parity/frozen_kart_adapter.gd
+ok: res://tests/integration/parity/parity_harness_test.gd

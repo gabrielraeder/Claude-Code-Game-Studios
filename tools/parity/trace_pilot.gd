@@ -23,15 +23,15 @@ const NEEDED_COLUMNS: PackedStringArray = ["kart", "x", "z", "height", "yaw", "d
 const SAME_POINT_EPS: float = 0.000001
 
 ## Heading target: the golden yaw this many seconds of travel ahead (speed * yaw_lead_s metres).
-var yaw_lead_s: float = 0.1
+var yaw_lead_s: float = 0.08
 ## Cross-track correction: the heading target turns by atan(cross_gain * offset / speed) toward
 ## the golden path (Stanley-style; offset in metres, speed at least min_speed m/s).
-var cross_gain: float = 2.0
+var cross_gain: float = 1.5
 var min_speed: float = 5.0
 ## Steering gain on the heading error (rad) when not drifting.
-var steer_gain: float = 4.0
+var steer_gain: float = 6.0
 ## While drifting: yaw rate asked = golden yaw rate (feed-forward) + drift_rate_gain * heading error.
-var drift_rate_gain: float = 4.0
+var drift_rate_gain: float = 6.0
 ## Cues fire on the tick whose pre-tick position is nearest the cue: a cue at distance c fires once
 ## progress + speed * cue_round_s >= c (half of one 60 Hz tick of travel; ADR-0001 pins 60 Hz).
 var cue_round_s: float = 0.008333
@@ -44,8 +44,9 @@ var start_press_time_to_go: float = 0.075
 ## Throttle and brake outside every throttle cue.
 var default_throttle: float = 1.0
 var default_brake: float = 0.0
-## Projection search window around the last segment, in golden points (back, ahead).
-var search_back: int = 30
+## Projection search window around the last segment, in golden points (back, ahead). The back
+## window reaches a respawn point behind the kart (story 025 try runs: a 30-point window re-fell).
+var search_back: int = 600
 var search_ahead: int = 240
 ## Drift yaw of the driven vehicle: x = drift_yaw_base, y = drift_yaw_range (rad/s). Set by the adapter.
 var drift_map: Vector2 = Vector2.ZERO

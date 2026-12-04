@@ -1,0 +1,319 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests/integration/parity
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_drift_cue_follows_golden_path_distance_not_call_order[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_drift_cue_follows_golden_path_distance_not_call_order[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_cues_ignore_race_time_and_track_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_cues_ignore_race_time_and_track_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_steers_back_toward_golden_path[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_steers_back_toward_golden_path[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_hop_pressed_by_distance_before_golden_takeoff[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_hop_pressed_by_distance_before_golden_takeoff[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_countdown_press_waits_for_start_window[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_countdown_press_waits_for_start_window[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_reads_golden_takeoffs_from_log[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_reads_golden_takeoffs_from_log[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_identical_run_has_zero_floor_and_passes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_identical_run_has_zero_floor_and_passes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 281ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_flags_lap_time_over_two_percent[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_flags_lap_time_over_two_percent[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 194ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_report_flags_lap_time_over_two_percent' in res://tests/integration/parity/parity_harness_test.gd:215[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m# Parity noise floor (core-rebuild story 025)
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [44.38] | 0.05 | NO |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+PASS
+[0m'
+ do contains
+ '[38;2;30;144;255mBELOW-FLOOR lap_time[0m'[0m[38;2;173;216;230m	at 'test_report_flags_lap_time_over_two_percent' in res://tests/integration/parity/parity_harness_test.gd:216[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_flags_top_speed_over_one_percent[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_flags_top_speed_over_one_percent[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 166ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_report_flags_top_speed_over_one_percent' in res://tests/integration/parity/parity_harness_test.gd:227[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m# Parity noise floor (core-rebuild story 025)
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 40.0 | 0.139601 | NO |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+PASS
+[0m'
+ do contains
+ '[38;2;30;144;255mBELOW-FLOOR top_speed[0m'[0m[38;2;173;216;230m	at 'test_report_flags_top_speed_over_one_percent' in res://tests/integration/parity/parity_harness_test.gd:228[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_flags_drift_boost_tier_change[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_flags_drift_boost_tier_change[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 177ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_report_flags_drift_boost_tier_change' in res://tests/integration/parity/parity_harness_test.gd:246[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m# Parity noise floor (core-rebuild story 025)
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [7, 0, 1]} | 1 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+PASS
+[0m'
+ do contains
+ '[38;2;30;144;255mBELOW-FLOOR drift_boosts[0m'[0m[38;2;173;216;230m	at 'test_report_flags_drift_boost_tier_change' in res://tests/integration/parity/parity_harness_test.gd:247[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_flags_extra_takeoff_and_stuck_interval[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_report_flags_extra_takeoff_and_stuck_interval[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 170ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m1[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_report_flags_extra_takeoff_and_stuck_interval' in res://tests/integration/parity/parity_harness_test.gd:259[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m# Parity noise floor (core-rebuild story 025)
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 2 | 1 | NO |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 1 | 1.0 | NO |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+PASS
+[0m'
+ do contains
+ '[38;2;30;144;255mBELOW-FLOOR takeoffs[0m'[0m[38;2;173;216;230m	at 'test_report_flags_extra_takeoff_and_stuck_interval' in res://tests/integration/parity/parity_harness_test.gd:260[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m# Parity noise floor (core-rebuild story 025)
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 2 | 1 | NO |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 1 | 1.0 | NO |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+PASS
+[0m'
+ do contains
+ '[38;2;30;144;255mBELOW-FLOOR stuck_intervals[0m'[0m[38;2;173;216;230m	at 'test_report_flags_extra_takeoff_and_stuck_interval' in res://tests/integration/parity/parity_harness_test.gd:260[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_noise_floor_report_covers_every_metric_of_four_solo_traces[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_noise_floor_report_covers_every_metric_of_four_solo_traces[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_noise_floor_golden_metrics_match_frozen_debug_counters[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_noise_floor_golden_metrics_match_frozen_debug_counters[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_ac_p2_tolerance_sits_above_measured_floor[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_ac_p2_tolerance_sits_above_measured_floor[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 2ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mlap_time floor 0.023494[0m[38;2;173;216;230m	at 'test_every_ac_p2_tolerance_sits_above_measured_floor' in res://tests/integration/parity/parity_harness_test.gd:310[0m  [38;2;128;128;128msector_splits floor 1.109005[0m[38;2;173;216;230m	at 'test_every_ac_p2_tolerance_sits_above_measured_floor' in res://tests/integration/parity/parity_harness_test.gd:310[0m  [38;2;128;128;128mdrift_boosts floor 2.0[0m[38;2;173;216;230m	at 'test_every_ac_p2_tolerance_sits_above_measured_floor' in res://tests/integration/parity/parity_harness_test.gd:310[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_every_ac_p2_tolerance_sits_above_measured_floor' in res://tests/integration/parity/parity_harness_test.gd:311[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_frozen_runs_give_identical_reports_and_traces[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_frozen_runs_give_identical_reports_and_traces[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_same_states_give_identical_commands[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_harness_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pilot_same_states_give_identical_commands[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 16 test cases | 0 errors | 13 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 1s 44ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 16 test cases | 0 errors | 13 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (16/16)[0m
+[38;2;233;150;122mTotal execution time: 1s 44ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_758/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_758/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
