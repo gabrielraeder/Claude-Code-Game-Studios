@@ -11,10 +11,11 @@ extends RefCounted
 ## Adapter contract (the same pilot drives the frozen KartSim here and the rebuilt kart in story
 ## 026). Each tick an adapter calls [method command] with the kart's state BEFORE the tick:
 ##   state: { x: float, z: float, height: float, yaw: float (rad, 0 = -Z forward, + = left),
-##            speed: float (m/s), drifting: bool, drift_dir: int (-1, 0, +1) }
+##            speed: float (m/s), drifting: bool, drift_dir: int (-1, 0, +1), grounded: bool (optional) }
 ##   time_to_go: seconds until GO during the start countdown, 0 once racing
 ## and applies the returned command { throttle: float, brake: float, steer: float (-1..1, + = left),
-## drift: bool } to its kart. It sets [member drift_map] to its vehicle's drift yaw (base, range).
+## drift: bool } to its kart. It sets [member drift_map] to its vehicle's drift yaw (base, range) and
+## [member turn_rate_per_steer] to its grounded yaw rate per unit steer at the current speed.
 ## No class_name: tools load it with preload, so the global class cache is not touched.
 
 ## Columns of the golden trace the pilot needs (tools/capture_traces.gd TRACE_HEADER names).
@@ -23,18 +24,27 @@ const NEEDED_COLUMNS: PackedStringArray = ["kart", "x", "z", "height", "yaw", "d
 const SAME_POINT_EPS: float = 0.000001
 
 ## Heading target: the golden yaw this many seconds of travel ahead (speed * yaw_lead_s metres).
-var yaw_lead_s: float = 0.08
+var yaw_lead_s: float = 0.0
 ## Cross-track correction: the heading target turns by atan(cross_gain * offset / speed) toward
 ## the golden path (Stanley-style; offset in metres, speed at least min_speed m/s).
-var cross_gain: float = 1.5
+var cross_gain: float = 3.0
 var min_speed: float = 5.0
-## Steering gain on the heading error (rad) when not drifting.
+## Steering gain on the heading error (rad) when not drifting and the adapter gives no turn map
+## (or the kart is in the air).
 var steer_gain: float = 6.0
+## Grounded, not drifting, with a turn map: yaw rate asked = golden yaw rate over the next tick
+## (feed-forward) + yaw_rate_gain * heading error.
+var yaw_rate_gain: float = 15.0
 ## While drifting: yaw rate asked = golden yaw rate (feed-forward) + drift_rate_gain * heading error.
-var drift_rate_gain: float = 6.0
-## Cues fire on the tick whose pre-tick position is nearest the cue: a cue at distance c fires once
-## progress + speed * cue_round_s >= c (half of one 60 Hz tick of travel; ADR-0001 pins 60 Hz).
-var cue_round_s: float = 0.008333
+var drift_rate_gain: float = 15.0
+## One simulation tick in seconds (ADR-0001 pins 60 Hz). Cues fire on the tick whose pre-tick
+## position is nearest the cue: a cue at distance c fires once progress + speed * tick_s / 2 >= c.
+## While drifting, the feed-forward yaw rate is the golden yaw change over the next tick of travel.
+var tick_s: float = 0.016667
+## A drift cue ends early by this much travel time (seconds × speed): the release fires on the tick
+## whose post-tick position reaches the golden release point, so a drift is never held past it (a
+## tick held too long can reach the next tier the golden drift never paid).
+var release_lead_s: float = 0.016667
 ## The hop (drift press for the trick) starts this far (metres of golden path) before a golden
 ## takeoff, and the drift button is released for hop_release_m before that.
 var hop_lead_m: float = 4.0
@@ -50,6 +60,9 @@ var search_back: int = 600
 var search_ahead: int = 240
 ## Drift yaw of the driven vehicle: x = drift_yaw_base, y = drift_yaw_range (rad/s). Set by the adapter.
 var drift_map: Vector2 = Vector2.ZERO
+## Grounded yaw rate (rad/s) of a full steer at the kart's current speed, when not drifting. Set by
+## the adapter each tick; 0 = unknown (the pilot then steers on the heading error alone).
+var turn_rate_per_steer: float = 0.0
 
 ## Drift cues: [d_on, d_off, dir] in golden-path metres, the button held on [d_on, d_off).
 var drift_cues: Array[Vector3] = []
@@ -108,7 +121,7 @@ static func parse_takeoff_times(log_text: String) -> PackedFloat64Array:
 func setup(rows: Array[Dictionary], takeoff_times: PackedFloat64Array, config: Dictionary) -> String:
 	if rows.size() < 2:
 		return "golden trace has fewer than 2 rows"
-	for key in ["yaw_lead_s", "cross_gain", "min_speed", "steer_gain", "drift_rate_gain", "cue_round_s", "hop_lead_m", "hop_release_m",
+	for key in ["yaw_lead_s", "cross_gain", "min_speed", "steer_gain", "yaw_rate_gain", "drift_rate_gain", "tick_s", "release_lead_s", "hop_lead_m", "hop_release_m",
 			"start_press_time_to_go", "default_throttle", "default_brake"]:
 		if config.has(key):
 			set(key, float(config[key]))
@@ -242,30 +255,53 @@ func command(state: Dictionary, time_to_go: float) -> Dictionary:
 	var ahead: Vector3 = point_at(d + 1.0) - point_at(d - 1.0)
 	var fwd := Vector2(ahead.x, ahead.z).normalized()
 	var offset: float = Vector2(pos.x - near.x, pos.z - near.z).dot(Vector2(fwd.y, -fwd.x))
-	var want: float = yaw_at(d + v * yaw_lead_s) - atan(cross_gain * offset / v)
+	var drifting: bool = bool(state["drifting"])
+	var dc: float = d + maxf(speed, 0.0) * tick_s * 0.5  # the cue clock: distance, rounded to the nearest tick
+	# Heading target ahead, but never past the start of the next drift cue when not drifting: the golden
+	# yaw jumps on a drift's first tick, and steering toward it early turns the kart before its drift.
+	var lead_d: float = d + v * yaw_lead_s
+	if not drifting:
+		for c in drift_cues:
+			if c.x > dc and c.x < lead_d:
+				lead_d = c.x
+				break
+	var want: float = yaw_at(lead_d) - atan(cross_gain * offset / v)
 	var diff: float = wrapf(want - float(state["yaw"]), -PI, PI)
 	cmd["throttle"] = default_throttle
 	cmd["brake"] = default_brake
-	var dc: float = d + maxf(speed, 0.0) * cue_round_s  # the cue clock: distance, rounded to the nearest tick
 	for c in throttle_cues:
 		if dc >= c.x and dc < c.y:
 			cmd["throttle"] = c.z
 			cmd["brake"] = c.w
-	cmd["steer"] = clampf(diff * steer_gain, -1.0, 1.0)
+	# Golden yaw change over this tick of travel (feed-forward). Not drifting, the window stops short
+	# of the next drift cue, whose first tick jumps the golden yaw.
+	var step: float = maxf(speed, 1.0) * tick_s
+	var ff_from: float = d
+	if not drifting:
+		for c in drift_cues:
+			if c.x > d and c.x < d + step:
+				ff_from = d - step
+				break
+	var ff: float = (yaw_at(ff_from + step) - yaw_at(ff_from)) / tick_s
+	if turn_rate_per_steer > 0.0 and bool(state.get("grounded", true)):
+		cmd["steer"] = clampf((ff + yaw_rate_gain * diff) / turn_rate_per_steer, -1.0, 1.0)
+	else:
+		cmd["steer"] = clampf(diff * steer_gain, -1.0, 1.0)
 	var cue_dir: int = 0
+	var de: float = d + maxf(speed, 0.0) * release_lead_s
 	for c in drift_cues:
-		if dc >= c.x and dc < c.y:
+		if dc >= c.x and de < c.y:
 			cue_dir = int(c.z)
 			break
-	var drifting: bool = bool(state["drifting"])
 	if cue_dir != 0:
 		cmd["drift"] = true
 		if not drifting:
 			cmd["steer"] = float(cue_dir)  # a drift locks in the steer's side when it starts
 	if drifting and drift_map.y > 0.0:
-		# Golden yaw rate (feed-forward) plus heading correction, mapped onto the drift's range.
+		# Golden yaw rate over the next tick of travel (feed-forward) plus heading correction, mapped
+		# onto the drift's range. A forward difference: it never reaches back over the drift-start jump.
 		var ddir: float = float(int(state["drift_dir"]))
-		var rate: float = (yaw_at(d + 1.0) - yaw_at(d - 1.0)) * 0.5 * speed + drift_rate_gain * diff
+		var rate: float = (yaw_at(d + step * 1.5) - yaw_at(d + step * 0.5)) / tick_s + drift_rate_gain * diff
 		cmd["steer"] = clampf((rate * ddir - drift_map.x) / drift_map.y, -1.0, 1.0) * ddir
 	for t in takeoff_d:
 		if dc >= t - hop_lead_m and dc < t:

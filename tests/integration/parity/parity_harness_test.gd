@@ -6,7 +6,8 @@ extends GdUnitTestSuite
 
 const Pilot := preload("res://tools/parity/trace_pilot.gd")
 const GOLDEN_DIR: String = "res://production/qa/evidence/core-rebuild-story-001/golden"
-const EVIDENCE_DIR: String = "res://production/qa/evidence/core-rebuild-story-025"
+## The retained frozen-kart runs this suite checks (the first attempt, one level up, did not meet AC-P2).
+const EVIDENCE_DIR: String = "res://production/qa/evidence/core-rebuild-story-025/final"
 const REPORT_PY: String = "res://tools/parity/parity_report.py"
 const CONFIG_PATH: String = "res://tools/parity/parity_config.json"
 ## The four solo traces of AC-P2 (Cart and Bike, Castle Circuit and Dungeon Depths).

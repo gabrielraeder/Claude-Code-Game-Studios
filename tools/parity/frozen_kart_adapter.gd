@@ -34,10 +34,15 @@ class PilotDriver extends KartDriver:
 
 	## Fills [param input] from the pilot's command for the frozen kart's current state.
 	func drive(input: KartInput, sim: KartSim, _track: TrackModel, _dt: float) -> void:
-		pilot.set("drift_map", Vector2(sim.stats.drift_yaw_base, sim.stats.drift_yaw_range))
+		var st: VehicleStats = sim.stats
+		pilot.set("drift_map", Vector2(st.drift_yaw_base, st.drift_yaw_range))
+		# The frozen grounded yaw rate per unit steer (src/legacy/vehicle/kart_sim.gd tick, not drifting).
+		var low_speed: float = clampf(absf(sim.speed) / st.full_steer_speed, 0.0, 1.0)
+		var damp: float = 1.0 - st.high_speed_steer_damp * clampf(sim.speed / st.max_speed, 0.0, 1.0)
+		pilot.set("turn_rate_per_steer", st.turn_rate * low_speed * damp)
 		var cmd: Dictionary = pilot.call("command", {
 			"x": sim.position.x, "z": sim.position.y, "height": sim.height, "yaw": sim.yaw,
-			"speed": sim.speed, "drifting": sim.drifting, "drift_dir": sim.drift_dir,
+			"speed": sim.speed, "drifting": sim.drifting, "drift_dir": sim.drift_dir, "grounded": sim.grounded,
 		}, time_to_go)
 		input.throttle = float(cmd["throttle"])
 		input.brake = float(cmd["brake"])
