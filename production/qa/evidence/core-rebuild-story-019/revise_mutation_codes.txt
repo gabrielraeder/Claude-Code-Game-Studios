@@ -1,0 +1,13 @@
+head c815806
+copy_reads_slot_0 build 0
+copy_reads_slot_0 unit 100
+copy_reads_slot_0 Statistics: 39 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 876ms
+copy_reads_slot_0 test_each_slot_gets_its_own_bodys_air_events FAILED 13ms
+copy_skips_held_check build 0
+copy_skips_held_check unit 100
+copy_skips_held_check Statistics: 39 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 910ms
+copy_skips_held_check test_a_held_slot_gets_no_air_event_copy FAILED 10ms
+restored_diff_lines 0
+restore build 0
+restore check 0
+finished

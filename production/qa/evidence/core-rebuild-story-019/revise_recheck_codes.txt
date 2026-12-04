@@ -1,0 +1,9 @@
+head 1939a26; outside work in progress:  M src/networking/clock_sync.gd  M tests/unit/networking/clock_sync_test.gd 
+check 0
+unit_full 0
+Overall Summary: 993 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+unit_drive_race_kart_native 0
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 15ms
+Overall Summary: 557 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+native_negative 0
+finished
