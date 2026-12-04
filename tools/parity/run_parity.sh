@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Parity harness run (core-rebuild story 025; Driving & Drift AC-P1). REGRESSION TOOL.
+# Drives a kart with tools/parity/trace_pilot.gd along each solo golden trace of story 001 and
+# writes the metric report (tools/parity/parity_report.py) against those golden traces.
+#
+# Usage: tools/parity/run_parity.sh <outdir (must not exist)> [noise-floor|gate]
+# Env: GODOT (console exe), ADAPTER (res:// SceneTree adapter script, default the frozen kart;
+#      story 026 passes its own), CONFIG (res:// pilot config, default tools/parity/parity_config.json), GOLDEN (golden folder), RUN_TIMEOUT (real seconds per run, 300).
+# Runs: castle_circuit and dungeon_depths with the cart and the bike, 1 lap, the game arguments
+# tools/capture_all_traces.sh used for the golden runs. Writes <outdir>/<name>.csv/.log/.meta.json,
+# report.json and report.md. Exit 1 if a run fails or the report fails its mode, 2 on bad usage.
+set -u
+OUT="${1:-}"
+MODE="${2:-noise-floor}"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+GODOT="${GODOT:-C:/Godot/Godot_v4.8-beta3_win64_console.exe}"
+ADAPTER="${ADAPTER:-res://tools/parity/frozen_kart_adapter.gd}"
+CONFIG="${CONFIG:-res://tools/parity/parity_config.json}"
+GOLDEN="${GOLDEN:-production/qa/evidence/core-rebuild-story-001/golden}"
+if [ -z "$OUT" ]; then echo "usage: run_parity.sh <outdir> [noise-floor|gate]" >&2; exit 2; fi
+if [ -e "$OUT" ]; then echo "outdir exists: $OUT" >&2; exit 2; fi
+mkdir -p "$OUT"; cd "$ROOT" || exit 2
+OUT_ABS="$(cd "$OUT" && pwd)"
+fail=0
+for track in castle_circuit dungeon_depths; do
+	for veh in cart bike; do
+		name="solo_${track}_${veh}"
+		timeout "${RUN_TIMEOUT:-300}" "$GODOT" --headless --fixed-fps 60 --path . -s "$ADAPTER" -- \
+			--golden="$ROOT/$GOLDEN/$name.csv" --golden-log="$ROOT/$GOLDEN/$name.log" \
+			--trace-out="$OUT_ABS/$name.csv" --meta-out="$OUT_ABS/$name.meta.json" --config="$CONFIG" \
+			--autopilot --quit-after-race --laps=1 --track="$track" --vehicle="$veh" > "$OUT_ABS/$name.log" 2>&1
+		code=$?
+		if [ $code -ne 0 ] || [ ! -s "$OUT_ABS/$name.csv" ]; then
+			echo "parity run $name: FAILED (exit $code, see $OUT_ABS/$name.log)"; fail=1
+		else
+			echo "parity run $name: $(($(wc -l < "$OUT_ABS/$name.csv") - 1)) rows"
+		fi
+	done
+done
+[ $fail -ne 0 ] && exit 1
+python -I tools/parity/parity_report.py "$GOLDEN" "$OUT_ABS" --mode "$MODE" \
+	--json "$OUT_ABS/report.json" --md "$OUT_ABS/report.md" > "$OUT_ABS/report.txt" 2>&1
+code=$?
+tail -n 12 "$OUT_ABS/report.txt"
+exit $code
