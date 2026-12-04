@@ -1,7 +1,7 @@
 # Story 047: NetMetrics (TD-010) and NetConfig fork
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Review
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
@@ -28,11 +28,11 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Teleports excluded.** A respawn sequence produces no prediction-error sample and one `teleports` count (ADR-0006 Validation 6; closes TD-010).
-- [ ] **Anomaly.** An unflagged 30 m jump produces one rate-limited `unflagged_jump` anomaly (ADR-0006 Validation 6).
-- [ ] **View delay.** `view_delay` equals the maximum over peers (ADR-0006 Validation 6).
-- [ ] **NetConfig.** The new fields, including `contact_extrapolation_max`, are added additively with defaults and `##` comments, and `assets/data/core/net_config.tres` is forked from `assets/data/net/net_config.tres` with the new values; the frozen game is unchanged (ADR-0006 Migration Plan step 3).
-- [ ] **Clock fields and factory.** NetConfig carries `clock_sample_window` 16, `clock_min_samples` 4, `clock_deadband` 0.002, `clock_slew_rate` 0.02, `clock_snap_threshold` 0.25, `catch_up_ticks_max` 3 and `resync_ticks` 30 (ADR-0006 §7 values); `ClockSync.from_config(cfg)` builds a ClockSync from them, and a test asserts the shipped `.tres` defaults equal these values (owner decision 2026-12-04, from story 045's review).
+- [x] **Teleports excluded.** A respawn sequence produces no prediction-error sample and one `teleports` count (ADR-0006 Validation 6; closes TD-010).
+- [x] **Anomaly.** An unflagged 30 m jump produces one rate-limited `unflagged_jump` anomaly (ADR-0006 Validation 6).
+- [x] **View delay.** `view_delay` equals the maximum over peers (ADR-0006 Validation 6).
+- [x] **NetConfig.** The new fields, including `contact_extrapolation_max`, are added additively with defaults and `##` comments, and `assets/data/core/net_config.tres` is forked from `assets/data/net/net_config.tres` with the new values; the frozen game is unchanged (ADR-0006 Migration Plan step 3).
+- [x] **Clock fields and factory.** NetConfig carries `clock_sample_window` 16, `clock_min_samples` 4, `clock_deadband` 0.002, `clock_slew_rate` 0.02, `clock_snap_threshold` 0.25, `catch_up_ticks_max` 3 and `resync_ticks` 30 (ADR-0006 §7 values); `ClockSync.from_config(cfg)` builds a ClockSync from them, and a test asserts the shipped `.tres` defaults equal these values (owner decision 2026-12-04, from story 045's review).
 
 ---
 
@@ -80,3 +80,21 @@
 
 - Depends on: `production/epics/core-rebuild/story-046-remote-kart-view.md`
 - Unlocks: `production/epics/core-rebuild/story-048-net-link-and-host-aggregation.md`
+
+## Completion Notes
+**Completed**: 2026-12-04
+**Criteria**: 5/5 passing (none deferred)
+**Deviations**: Advisory: (1) owner decision 2026-12-04: `teleport_jump_speed` (120) and `anomaly_log_interval` (1.0) added as NetConfig fields (10 additive fields in all); ADR-0006 v2.3 records the built NetMetrics interface; (2) STALE counting, `forget_peer` / `flush_anomaly_log` wiring, byte counting, the CSV / `[net-summary]` port and the three unowned §7 fields (`race_ready_timeout`, `race_epoch_lead`, `max_tick_skew`) are noted on story 048; (3) the agent's first commit and its two doc edits were refused by the permission system; the owner approved them and they were made by the session (f9e1257, 55e60be); (4) the `.tres` tests read shipped files, an accepted exception to "no file I/O" because the AC is about those files; (5) closes TD-010.
+**Test Evidence**: tests/unit/networking/net_metrics_test.gd (26 tests); production/qa/evidence/core-rebuild-story-047/ (revise on 71d532d: unit 1150/1150, regression 10/10, core_greps 0, golden unchanged, frozen files 0 diff; 29/29 mutants killed by their intended tests; only from_config_deadband_and_snap_swapped is killed through a debug assert). Commits f9e1257, 71d532d, 32e28b4, 55e60be.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: CONCERNS, revised in 71d532d); qa-lead (QL-TEST-COVERAGE: GAPS, G1-G5 closed in 71d532d); engine check by godot-gdscript-specialist: no problems
+
+## Calls beyond the design
+- `record_prediction` takes a 4th `now` argument (the rate limit needs it; no clock reads in the class) · kept 2026-12-04
+- `LATE_DEV_MARGIN` = 2.0 is a named constant from the ADR formula `2 × late_dev` · kept 2026-12-04
+- A peer's first arrival sets its lateness average directly with deviation 0 (as frozen NetStats) · kept 2026-12-04
+- `forget_peer` added so a departed peer no longer sets `view_delay` · kept 2026-12-04
+- Anomaly lines go to an injected `log_line` Callable (print if none); `flush_anomaly_log` writes suppressed counts · kept 2026-12-04
+- Frames counted are INTERPOLATED, HELD and EXTRAPOLATED; EMPTY, STALE and REFUSED are not · kept 2026-12-04
+- Byte counting and the CSV / `[net-summary]` port deferred to story 048 · kept 2026-12-04
+- NetMetrics reads `teleport_jump_speed` and `anomaly_log_interval` from the config at each use, not cached · kept 2026-12-04
+- Config-factory test values differ from the defaults (snap 0.5, deadband 0.0625, slew 0.5) · kept 2026-12-04

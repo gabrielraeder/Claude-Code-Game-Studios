@@ -67,7 +67,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 47 | 044 | NetEventCodec and RaceConfig | Logic | Complete | ADR-0006 |
 | 48 | 045 | ClockSync (min-RTT filter and slew) | Logic | Complete | ADR-0006, ADR-0001 |
 | 49 | 046 | RemoteKartView and RemoteKartSet | Logic | Complete | ADR-0006, ADR-0003 |
-| 50 | 047 | NetMetrics (TD-010) and NetConfig fork | Logic | In Review | ADR-0006 |
+| 50 | 047 | NetMetrics (TD-010) and NetConfig fork | Logic | Complete | ADR-0006 |
 | 51 | 048 | NetLink, events channel and host aggregation | Integration | Ready | ADR-0006 |
 | 52 | 049 | Version coexistence and track-package mismatch | Integration | Ready | ADR-0006 |
 | 53 | 050 | Castle: race clock, kart registry and tick order | Integration | Ready | ADR-0001, ADR-0003, ADR-0004 |
