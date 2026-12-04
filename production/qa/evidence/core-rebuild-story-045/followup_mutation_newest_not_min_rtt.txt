@@ -1,0 +1,444 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured seed 45001 first |err| < 5 ms at 0.133 s, worst after 8.788 ms, samples 31
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 7ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting to be less than:[0m
+ [38;2;30;144;255m0.005000[0m but was [38;2;30;144;255m0.008788[0m[0m[38;2;173;216;230m	at 'test_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s' in res://tests/unit/networking/clock_sync_test.gd:235[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_seed_sweep_at_least_57_of_60_reach_5ms_by_8s_and_45_of_60_stay_under_to_30s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured sweep +/-15 ms each way: 60 / 60 under 5 ms by 8 s; 0 / 60 stay under from 8 s to 30 s; median settle 29.200584 s
+clock_sync measured sweep +/-30 ms each way (not asserted): 60 / 60 under 5 ms by 8 s; 0 / 60 stay under from 8 s to 30 s; median settle 29.900598 s
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_seed_sweep_at_least_57_of_60_reach_5ms_by_8s_and_45_of_60_stay_under_to_30s[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 260ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting to be greater than or equal:[0m
+ [38;2;30;144;255m45[0m but was [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_converges_seed_sweep_at_least_57_of_60_reach_5ms_by_8s_and_45_of_60_stay_under_to_30s' in res://tests/unit/networking/clock_sync_test.gd:272[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_filter_takes_the_least_queued_sample_not_the_average[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_filter_takes_the_least_queued_sample_not_the_average[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.000000[0m
+ but was
+ [38;2;30;144;255m1.937500[0m[0m[38;2;173;216;230m	at 'test_min_rtt_filter_takes_the_least_queued_sample_not_the_average' in res://tests/unit/networking/clock_sync_test.gd:285[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_sample_leaves_the_estimate_after_window_newer_samples[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_sample_leaves_the_estimate_after_window_newer_samples[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.000000[0m
+ but was
+ [38;2;30;144;255m2.125000[0m[0m[38;2;173;216;230m	at 'test_min_rtt_sample_leaves_the_estimate_after_window_newer_samples' in res://tests/unit/networking/clock_sync_test.gd:295[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equal_rtt_prefers_the_newer_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equal_rtt_prefers_the_newer_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_sets_the_offset_exactly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_sets_the_offset_exactly[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_far_from_zero_sets_directly_without_a_snap_or_slew[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_far_from_zero_sets_directly_without_a_snap_or_slew[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_on_the_seeded_link_equals_its_own_ntp_offset[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_on_the_seeded_link_equals_its_own_ntp_offset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_before_any_sample_time_is_local_and_step_does_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_before_any_sample_time_is_local_and_step_does_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_impossible_samples_are_refused_and_change_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_impossible_samples_are_refused_and_change_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_time_never_decreases_under_slew_over_a_long_seeded_run[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured monotonic run: least per-frame advance 0.01633365999999 s of 0.016667 ; final err -0.01033720000005
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_time_never_decreases_under_slew_over_a_long_seeded_run[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_second_step_snaps_in_one_step_forward_and_back[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_second_step_snaps_in_one_step_forward_and_back[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_seeded_link_half_second_step_snaps_once_within_a_window_span[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured snap at 10.16687 s for a step at 10.0 s; final err -0.00730868
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_seeded_link_half_second_step_snaps_once_within_a_window_span[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_error_at_the_deadband_is_left_alone_and_just_past_it_slews[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_error_at_the_deadband_is_left_alone_and_just_past_it_slews[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_negative_or_non_finite_dt_slews_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_negative_or_non_finite_dt_slews_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_from_a_first_pong_20ms_off_on_the_seeded_link[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured 20 ms first pong: err[0] 0.02 first |err| < 5 ms at 0.866684 s, worst after 0.00866644
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_from_a_first_pong_20ms_off_on_the_seeded_link[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting to be less than:[0m
+ [38;2;30;144;255m0.005000[0m but was [38;2;30;144;255m0.008666[0m[0m[38;2;173;216;230m	at 'test_converges_from_a_first_pong_20ms_off_on_the_seeded_link' in res://tests/unit/networking/clock_sync_test.gd:545[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_choice_ignores_host_processing_time[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_choice_ignores_host_processing_time[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.000000[0m
+ but was
+ [38;2;30;144;255m2.125000[0m[0m[38;2;173;216;230m	at 'test_min_rtt_choice_ignores_host_processing_time' in res://tests/unit/networking/clock_sync_test.gd:558[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equal_rtt_after_wrap_prefers_the_newer_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equal_rtt_after_wrap_prefers_the_newer_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_window_of_one_follows_the_newest_sample_whatever_its_rtt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_window_of_one_follows_the_newest_sample_whatever_its_rtt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_valid_parameters_unchanged_and_no_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_valid_parameters_unchanged_and_no_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: ClockSync: slew_rate 1.5 outside [0, 0.99] or not finite, using 0.99
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:114)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:606)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each (res://tests/unit/networking/clock_sync_test.gd:606)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: slew_rate -0.02 outside [0, 0.99] or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:114)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:606)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each (res://tests/unit/networking/clock_sync_test.gd:606)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: slew_rate nan outside [0, 0.99] or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:114)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:606)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each (res://tests/unit/networking/clock_sync_test.gd:606)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: ClockSync: deadband -0.002 below 0 or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:111)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:619)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error (res://tests/unit/networking/clock_sync_test.gd:619)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: deadband nan below 0 or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:111)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:619)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error (res://tests/unit/networking/clock_sync_test.gd:619)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: deadband inf below 0 or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:111)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:619)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error (res://tests/unit/networking/clock_sync_test.gd:619)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: ClockSync: snap_threshold 0.001 below the deadband or not finite, using 0.002
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:117)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:630)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error (res://tests/unit/networking/clock_sync_test.gd:630)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: snap_threshold -0.25 below the deadband or not finite, using 0.002
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:117)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:630)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error (res://tests/unit/networking/clock_sync_test.gd:630)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: snap_threshold nan below the deadband or not finite, using 0.002
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:117)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:630)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error (res://tests/unit/networking/clock_sync_test.gd:630)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: snap_threshold inf below the deadband or not finite, using 0.002
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:117)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:630)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error (res://tests/unit/networking/clock_sync_test.gd:630)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_window_below_1_becomes_1_with_one_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: ClockSync: sample_window 0 below 1, using 1
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:108)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:640)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_window_below_1_becomes_1_with_one_error (res://tests/unit/networking/clock_sync_test.gd:640)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_window_below_1_becomes_1_with_one_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_corrected_in_release[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Assertion failed: ClockSync: slew_rate must be in [0, 1) s/s
+   at: ClockSync._init (res://src/networking/clock_sync.gd:85)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/clock_sync.gd:85)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:650)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_runtime_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:105)
+       [4] test_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_corrected_in_release (res://tests/unit/networking/clock_sync_test.gd:650)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_corrected_in_release[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 27 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 575ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 27 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (27/27)[0m
+[38;2;233;150;122mTotal execution time: 575ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_602/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_602/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

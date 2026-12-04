@@ -1,0 +1,19 @@
+parse clock_sync_test.gd 0
+unmutated exit 0 failed: 
+clock_sync measured sweep +/-15 ms each way: 59 / 60 under 5 ms by 8 s; 49 / 60 stay under from 8 s to 30 s; median settle 1.850037 s
+clock_sync measured sweep +/-30 ms each way (not asserted): 53 / 60 under 5 ms by 8 s; 14 / 60 stay under from 8 s to 30 s; median settle 21.717101 s
+average_not_min_rtt exit 100 QUANTILE_TEST_DID_NOT_FAIL failed: test_min_rtt_filter_takes_the_least_queued_sample_not_the_average test_min_rtt_sample_leaves_the_estimate_after_window_newer_samples test_equal_rtt_prefers_the_newer_sample test_half_second_step_snaps_in_one_step_forward_and_back test_seeded_link_half_second_step_snaps_once_within_a_window_span test_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps test_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5s test_error_at_the_deadband_is_left_alone_and_just_past_it_slews test_negative_or_non_finite_dt_slews_nothing test_min_rtt_choice_ignores_host_processing_time test_equal_rtt_after_wrap_prefers_the_newer_sample 
+  average_not_min_rtt: clock_sync measured sweep +/-15 ms each way: 59 / 60 under 5 ms by 8 s; 59 / 60 stay under from 8 s to 30 s; median settle 0.183337 s
+newest_not_min_rtt exit 100 KILLED_BY_QUANTILE_TEST failed: test_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s test_converges_seed_sweep_at_least_57_of_60_reach_5ms_by_8s_and_45_of_60_stay_under_to_30s test_min_rtt_filter_takes_the_least_queued_sample_not_the_average test_min_rtt_sample_leaves_the_estimate_after_window_newer_samples test_converges_from_a_first_pong_20ms_off_on_the_seeded_link test_min_rtt_choice_ignores_host_processing_time 
+  newest_not_min_rtt: clock_sync measured sweep +/-15 ms each way: 60 / 60 under 5 ms by 8 s; 0 / 60 stay under from 8 s to 30 s; median settle 29.200584 s
+max_rtt_not_min_rtt exit 100 QUANTILE_TEST_DID_NOT_FAIL failed: test_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s test_min_rtt_filter_takes_the_least_queued_sample_not_the_average test_min_rtt_sample_leaves_the_estimate_after_window_newer_samples test_converges_from_a_first_pong_20ms_off_on_the_seeded_link test_min_rtt_choice_ignores_host_processing_time test_equal_rtt_after_wrap_prefers_the_newer_sample 
+  max_rtt_not_min_rtt: clock_sync measured sweep +/-15 ms each way: 57 / 60 under 5 ms by 8 s; 49 / 60 stay under from 8 s to 30 s; median settle 1.433362 s
+restored: clean diff (git diff -- src/networking/clock_sync.gd empty)
+finished
+Observations (written after the run, not by the script):
+- The simulated link has symmetric uniform jitter and no queuing, so a 16-sample average of offsets is as good as or
+  better than the min-RTT pick on it (average_not_min_rtt: 59/60 reached, 59/60 stayed). The quantile test cannot see
+  that mutant; test_min_rtt_filter_takes_the_least_queued_sample_not_the_average (queued samples) kills it.
+- max_rtt_not_min_rtt lands on the bars (57/60, 49/60) and survives the quantile test; the seeded single-link tests
+  and the min-RTT unit tests kill it.
+- newest_not_min_rtt (window of one, no filter) fails the quantile test: 0/60 stay under 5 ms from 8 s to 30 s.

@@ -6,9 +6,16 @@ extends GdUnitTestSuite
 ##
 ## AC 1 reading (asserted): "150 ms RTT +/- 30 ms jitter, 5% loss" is taken as 75 ms each way with each one-way delay
 ## uniform in +/-15 ms (RTT 120-180 ms) and 5% loss drawn separately on the ping and on the pong. The harsher reading,
-## +/-30 ms on each direction (RTT 90-210 ms), is simulated and printed only, never asserted. Which reading, and which
-## pass rate over seeds, AC 1 means is the owner's call; the measured counts are in
-## production/qa/evidence/core-rebuild-story-045/ac1_sweep_counts.txt.
+## +/-30 ms on each direction (RTT 90-210 ms), is simulated and printed only, never asserted.
+##
+## "Clock err" in AC 1 is the TRUE error: synced_session_time(now) minus the true host session time at that local time,
+## sampled at every simulated frame. It is what these tests measure. It is not ClockSync.last_error (estimate minus
+## applied offset), which cannot see the path asymmetry of the sample the estimate came from.
+##
+## AC 1 is statistical (owner decision 2026-12-04): over the 60-seed sweep at +/-15 ms each way, at least 57/60 seeds
+## reach |err| < 5 ms at some frame at or before 8 s, and at least 45/60 keep |err| < 5 ms at every frame from 8 s to
+## the end of the 30 s run. The median settle time is printed, not asserted. Measured counts:
+## production/qa/evidence/core-rebuild-story-045/ac1_sweep_counts.txt (59/60 and 49/60 when the owner chose the bars).
 
 ## ADR-0006 "Sync parameters" values (NetConfig has no clock_* fields yet; story 047), passed to the constructor.
 const WINDOW: int = 16
@@ -39,10 +46,14 @@ const CONVERGE_DEADLINE_S: float = 8.0
 ## Horizon for "stays under once reached": two window spans (2 x 16 samples x 0.5 s).
 const HOLD_UNTIL_S: float = 16.0
 const CONVERGE_SEED: int = 45001
-## Seed sweep: how often the ADR's bound holds over many links (printed; the median is asserted).
+## Seed sweep: how often the ADR's bound holds over many links.
 const SWEEP_FIRST_SEED: int = 45100
 const SWEEP_SEEDS: int = 60
 const SWEEP_DURATION_S: float = 30.0
+## Owner's AC 1 bars (2026-12-04): seeds of SWEEP_SEEDS that must reach |err| < 5 ms by 8 s, and that must stay under it
+## from 8 s to SWEEP_DURATION_S.
+const SWEEP_REACHED_MIN: int = 57
+const SWEEP_STAYED_MIN: int = 45
 
 ## AC 3: long slew run with a true offset step under the snap threshold (backwards, the hard case for monotonicity).
 const MONOTONIC_SEED: int = 45002
@@ -198,6 +209,16 @@ func _settle_time(run: Dictionary) -> float:
 	return 0.0
 
 
+## True when |err| is under the tolerance at every frame whose time is at or after from_s.
+func _stays_under_from(run: Dictionary, from_s: float) -> bool:
+	var err: PackedFloat64Array = run["err"]
+	var t: PackedFloat64Array = run["t"]
+	for f: int in err.size():
+		if t[f] >= from_s and absf(err[f]) >= CONVERGE_TOLERANCE:
+			return false
+	return true
+
+
 # --- AC 1: converges ------------------------------------------------------------------------------------------------
 
 func test_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s() -> void:
@@ -215,36 +236,40 @@ func test_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s()
 	assert_int(sync.snap_count()).is_equal(0)
 
 
-func test_converges_seed_sweep_median_link_settles_within_8s() -> void:
-	# Arrange: SWEEP_SEEDS links at the design point, and the harsher jitter reading for the record.
+func test_converges_seed_sweep_at_least_57_of_60_reach_5ms_by_8s_and_45_of_60_stay_under_to_30s() -> void:
+	# Arrange: SWEEP_SEEDS links at the design point, and the harsher jitter reading for the record (printed only).
+	var reached: int = 0
+	var stayed: int = 0
 	var settle: Array[float] = []
-	var held_at_deadline: int = 0
+	var reached_harsh: int = 0
+	var stayed_harsh: int = 0
 	var settle_harsh: Array[float] = []
-	var held_at_deadline_harsh: int = 0
-	# Act
+	# Act: err is the true error (synced minus true host time) at every frame; see the header.
 	for s: int in SWEEP_SEEDS:
 		var run: Dictionary = _simulate(_sync(), SWEEP_FIRST_SEED + s, ONE_WAY_JITTER_USEC, SWEEP_DURATION_S,
 				SWEEP_DURATION_S, 0.0)
-		var hold: PackedFloat64Array = _first_hold_and_worst(run, CONVERGE_DEADLINE_S)
-		if hold[0] >= 0.0:
-			held_at_deadline += 1
+		if _first_hold_and_worst(run, CONVERGE_DEADLINE_S)[0] >= 0.0:
+			reached += 1
+		if _stays_under_from(run, CONVERGE_DEADLINE_S):
+			stayed += 1
 		settle.append(_settle_time(run))
 		var harsh: Dictionary = _simulate(_sync(), SWEEP_FIRST_SEED + s, ONE_WAY_JITTER_HARSH_USEC, SWEEP_DURATION_S,
 				SWEEP_DURATION_S, 0.0)
 		if _first_hold_and_worst(harsh, CONVERGE_DEADLINE_S)[0] >= 0.0:
-			held_at_deadline_harsh += 1
+			reached_harsh += 1
+		if _stays_under_from(harsh, CONVERGE_DEADLINE_S):
+			stayed_harsh += 1
 		settle_harsh.append(_settle_time(harsh))
 	settle.sort()
 	settle_harsh.sort()
-	var within: int = settle.filter(func(x: float) -> bool: return x <= CONVERGE_DEADLINE_S).size()
-	var within_harsh: int = settle_harsh.filter(func(x: float) -> bool: return x <= CONVERGE_DEADLINE_S).size()
-	prints("clock_sync measured sweep +/-15 ms each way:", held_at_deadline, "/", SWEEP_SEEDS, "under 5 ms by 8 s;",
-			within, "/", SWEEP_SEEDS, "stay under from <= 8 s to 30 s; median settle", settle[int(SWEEP_SEEDS / 2.0)], "s")
-	prints("clock_sync measured sweep +/-30 ms each way:", held_at_deadline_harsh, "/", SWEEP_SEEDS,
-			"under 5 ms by 8 s;", within_harsh, "/", SWEEP_SEEDS,
-			"stay under from <= 8 s to 30 s; median settle", settle_harsh[int(SWEEP_SEEDS / 2.0)], "s")
-	# Assert
-	assert_float(settle[int(SWEEP_SEEDS / 2.0)]).is_less_equal(CONVERGE_DEADLINE_S)
+	prints("clock_sync measured sweep +/-15 ms each way:", reached, "/", SWEEP_SEEDS, "under 5 ms by 8 s;",
+			stayed, "/", SWEEP_SEEDS, "stay under from 8 s to 30 s; median settle", settle[int(SWEEP_SEEDS / 2.0)], "s")
+	prints("clock_sync measured sweep +/-30 ms each way (not asserted):", reached_harsh, "/", SWEEP_SEEDS,
+			"under 5 ms by 8 s;", stayed_harsh, "/", SWEEP_SEEDS,
+			"stay under from 8 s to 30 s; median settle", settle_harsh[int(SWEEP_SEEDS / 2.0)], "s")
+	# Assert: the owner's quantile bars on the +/-15 ms reading.
+	assert_int(reached).is_greater_equal(SWEEP_REACHED_MIN)
+	assert_int(stayed).is_greater_equal(SWEEP_STAYED_MIN)
 
 
 func test_min_rtt_filter_takes_the_least_queued_sample_not_the_average() -> void:
