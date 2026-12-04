@@ -1,0 +1,50 @@
+head 27cc863 story_files_diff_lines 0
+parse src/networking/remote_kart_view.gd 0
+parse src/networking/remote_kart_set.gd 0
+parse tests/unit/networking/remote_kart_view_test.gd 0
+check 0
+core_greps 0
+unit 0
+  res://tests/unit/networking/remote_kart_view_test.gd > test_interpolation_midpoint_lerps_position_velocity_and_slerps_rotation PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_extrapolation_runs_along_velocity_then_stops_at_max_extrapolation PASSED 6ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_contact_eligibility_drops_past_contact_extrapolation_max PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_stale_view_reports_stale_is_ineligible_and_stops_at_the_cap PASSED 4ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_empty_view_reports_empty_and_is_ineligible PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_before_oldest_holds_oldest_and_bad_calls_are_refused PASSED 6ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_epoch_change_holds_then_snaps PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_epoch_change_snaps_when_the_flagged_record_was_dropped PASSED 6ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_first_record_is_a_teleport PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_clear_resets_the_epoch_baselines PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_events_are_reported_once_to_each_consumer PASSED 6ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_one_sample_passing_three_records_reports_their_or_once PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_sample_time_going_back_reports_nothing_twice PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_record_arriving_after_its_time_is_reported_at_the_next_sample PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_records_overwritten_before_sampling_are_still_reported_once PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_duplicate_tick_is_ignored PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_older_tick_is_ignored_and_leaves_the_epoch_baseline PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_record_for_another_slot_is_refused PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_writes_set_remote_rows_in_slot_order PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_mask_drops_stale_empty_and_over_extrapolated_karts PASSED 6ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_sim_and_presentation_cursors_are_independent PASSED 5ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_refuses_bad_buffers_and_unknown_slots PASSED 7ms
+  res://tests/unit/networking/remote_kart_view_test.gd > test_set_clear_resets_every_view PASSED 6ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+Overall Summary: 993 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 1
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+FAIL item_net_test (host + 2 clients, 1 lap) (exit 0, script errors 0, 1/2 clients agree on hits, 3/3 .hits files with a hit)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT FAIL: 1 check(s) failed (10/10: native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-046/final_regression)
+rerun_item_net 0
+PASS item_net_test (host + 2 clients, 1 lap)
+RESULT PARTIAL PASS (1/10: item_net) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-046/rerun_item_net)
+finished
