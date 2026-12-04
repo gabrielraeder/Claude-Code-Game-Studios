@@ -72,6 +72,8 @@ const CART_FULL_IN_RATE: float = 1.6
 const HOLD_STEPS: int = 5
 ## A running boost longer than every tier's pay (AC-13 shape: the longer one wins).
 const LONG_RUNNING_BOOST: float = 2.0
+## Cart air_yaw_max, rad/s (GDD 4.8; story 017 added the air yaw).
+const CART_AIR_YAW_MAX: float = 1.5
 ## Cart drift grip on slick: drift_grip 2.2 x slick grip_mult 0.35.
 const CART_SLICK_DRIFT_GRIP: float = 0.77
 ## The text the engine reports for a refused call on an unbuilt object, per return type.
@@ -459,10 +461,12 @@ func test_a_drift_keeps_charging_in_the_air_with_no_ground_yaw_or_grip() -> void
 	var before_step: float = state.get_drift_time()
 	# Act: an airborne step, still holding fully in.
 	_step(state, DRIFT_SPEED, 1.0, true, false)
-	# Assert: charge at the fully-in rate (1 + 0.6); intent yaw 0 (the air yaw is story 017) and grip 0 in the air.
+	# Assert: charge at the fully-in rate (1 + 0.6); grip 0 in the air. Story 017: the intent yaw is the air yaw (GDD 4.8:
+	# the ground drift yaw 2.10 clamped to air_yaw_max 1.5, already at steer x 1.5), not the drift yaw; drive_drift_end_test.gd
+	# pins the air drift.
 	assert_bool(state.is_drifting()).is_true()
 	assert_float(state.get_drift_time() - before_step).is_equal_approx(DT * CART_FULL_IN_RATE, VALUE_SLACK * DT)
-	assert_float(state.get_yaw_rate()).is_equal(0.0)
+	assert_float(state.get_yaw_rate()).is_equal_approx(CART_AIR_YAW_MAX, VALUE_SLACK)
 	assert_float(state.get_grip()).is_equal(0.0)
 
 

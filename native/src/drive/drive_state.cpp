@@ -67,14 +67,19 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 	// The drift button is a level (held while its row value is above 0; a NaN reads as released).
 	const bool drift_button = p_row[rl::DRIVER_DRIFT] > 0.0f;
 
-	// Frozen tick order (GDD 3.1.5): drift start, then the release end, both before the speed law, so a boost a release pays
-	// this step already sets this step's cap. The surface, speed and control ends are stories 017 and 018.
+	// Frozen tick order (GDD 3.1.5): the surface end (no pay), the drift start, then the paying ends (release, end speed), all
+	// before the speed law, so a boost an end pays this step already sets this step's cap. The surface end runs on every
+	// step, grounded or not: in the air the body keeps the last ground surface (GDD 3.1.7), so a drift held into a jump ends
+	// on the first grounded step on mud (E-10). The control-lost end and the hit end are story 018.
 	drive_events = 0;
-	try_start_drift(steer, drift_button, surface);
-	if (drifting && !drift_button) {
-		end_drift(true);
+	if (drifting && !surface.drift_allowed) {
+		surface_drift_ends++;
+		end_drift(false);
 	}
-	write_intent(steer, throttle, brake, step_speed(throttle, brake, surface, dt), surface);
+	try_start_drift(steer, drift_button, surface);
+	end_drift_if_released_or_slow(drift_button);
+	const double speed = step_speed(throttle, brake, surface, dt);
+	write_intent(step_yaw(steer, speed, surface, dt), steer, throttle, brake, speed, surface);
 	// Charge every step while drifting, grounded or not, after the start: the start step charges too (frozen order).
 	if (drifting) {
 		charge_drift(steer, dt);
@@ -82,17 +87,40 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 	// One timer, counted down once per tick (GDD 3.1.6).
 	const double left = boost_time - dt;
 	boost_time = left > 0.0 ? left : 0.0;
+	was_grounded = snapshot.grounded;
 }
 
-void DriveState::write_intent(double p_steer, double p_throttle, double p_brake, double p_speed, const dd::SurfaceRow &p_surface) {
-	// Yaw (GDD 3.1.3): grounded and drifting, the drift yaw; grounded otherwise, the steering yaw at this step's speed (the
-	// frozen tick computes it after the speed update). In the air 0 until story 017 adds the air yaw. Grip is the drift grip
-	// while drifting, else the vehicle grip, times the surface's; 0 in the air.
-	double yaw_rate = 0.0;
-	if (snapshot.grounded) {
-		yaw_rate = drifting ? drift_yaw(p_steer) : steer_yaw(p_steer, p_speed, p_surface);
+void DriveState::end_drift_if_released_or_slow(bool p_button) {
+	// GDD 3.1.5 end 2 and 4.6: the end speed test is strict and reads the snapshot speed (before the speed law, as the
+	// frozen tick does), grounded or not. Dropping below the end speed pays the tier (E-6).
+	if (drifting && (!p_button || snapshot.speed < vehicle.drift_min_speed * vehicle.drift_end_speed_frac)) {
+		end_drift(true);
 	}
-	intent.yaw_rate = yaw_rate;
+}
+
+double DriveState::step_yaw(double p_steer, double p_speed, const dd::SurfaceRow &p_surface, double p_dt) {
+	// Yaw (GDD 3.1.3): in the air the air yaw (GDD 4.8), drifting or not (AC-12); grounded and drifting, the drift yaw;
+	// grounded otherwise, the steering yaw at this step's speed (the frozen tick computes it after the speed update).
+	if (!snapshot.grounded) {
+		return air_yaw(p_steer, p_dt);
+	}
+	ground_yaw_rate = drifting ? drift_yaw(p_steer) : steer_yaw(p_steer, p_speed, p_surface);
+	return ground_yaw_rate;
+}
+
+double DriveState::air_yaw(double p_steer, double p_dt) {
+	// GDD 4.8. The takeoff seed is the frozen `_take_off` clamp of the last ground yaw; the frozen kart seeds it at the end
+	// of the last grounded tick, this stage on the first airborne step, before the same step's move: the same value.
+	if (was_grounded) {
+		air_yaw_rate = clamp_d(ground_yaw_rate, -vehicle.air_yaw_max, vehicle.air_yaw_max);
+	}
+	air_yaw_rate = move_toward_d(air_yaw_rate, p_steer * vehicle.air_yaw_max, vehicle.air_yaw_accel * p_dt);
+	return air_yaw_rate;
+}
+
+void DriveState::write_intent(double p_yaw, double p_steer, double p_throttle, double p_brake, double p_speed, const dd::SurfaceRow &p_surface) {
+	// Grip is the drift grip while drifting, else the vehicle grip, times the surface's; 0 in the air.
+	intent.yaw_rate = p_yaw;
 	intent.target_speed = p_speed;
 	intent.grip = snapshot.grounded ? (drifting ? vehicle.drift_grip : vehicle.grip) * p_surface.grip_mult : 0.0;
 	intent.hop = false;
@@ -292,6 +320,7 @@ void DriveState::reset() {
 	ERR_FAIL_COND_MSG(!built, "DriveState.reset: the object is not built (use DriveState.create)");
 	boost_time = 0.0;
 	clear_drift();
+	clear_air();
 	snapshot = dd::DriveSnapshot();
 	intent.reset();
 }
@@ -307,6 +336,17 @@ void DriveState::clear_drift() {
 	ev_ended_boost = 0.0;
 }
 
+void DriveState::clear_air() {
+	air_yaw_rate = 0.0;
+	ground_yaw_rate = 0.0;
+	was_grounded = true;
+}
+
+void DriveState::clear_surface_drift_ends() {
+	ERR_FAIL_COND_MSG(!built, "DriveState.clear_surface_drift_ends: the object is not built (use DriveState.create)");
+	surface_drift_ends = 0;
+}
+
 void DriveState::clear_unknown_surface_count() {
 	ERR_FAIL_COND_MSG(!built, "DriveState.clear_unknown_surface_count: the object is not built (use DriveState.create)");
 	unknown_surface_count = 0;
@@ -318,6 +358,7 @@ void DriveState::dispose() {
 	}
 	built = false;
 	clear_drift();
+	clear_air();
 	vehicle = dk::VehicleParams();
 	surfaces = dd::SurfaceTable();
 }
@@ -349,6 +390,7 @@ bool DriveState::is_drifting() const { DS_GUARD("is_drifting", false); return dr
 int64_t DriveState::get_drift_dir() const { DS_GUARD("get_drift_dir", 0); return drift_dir; }
 double DriveState::get_drift_time() const { DS_GUARD("get_drift_time", 0.0); return drift_time; }
 int64_t DriveState::get_drift_tier() const { DS_GUARD("get_drift_tier", 0); return drift_tier; }
+int64_t DriveState::get_surface_drift_ends() const { DS_GUARD("get_surface_drift_ends", 0); return surface_drift_ends; }
 int64_t DriveState::get_drive_events() const { DS_GUARD("get_drive_events", 0); return drive_events; }
 int64_t DriveState::get_drift_started_dir() const { DS_GUARD("get_drift_started_dir", 0); return ev_started_dir; }
 int64_t DriveState::get_drift_ended_tier() const { DS_GUARD("get_drift_ended_tier", 0); return ev_ended_tier; }
@@ -365,6 +407,7 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("grant_boost", "seconds"), &DriveState::grant_boost);
 	ClassDB::bind_method(D_METHOD("reset"), &DriveState::reset);
 	ClassDB::bind_method(D_METHOD("clear_unknown_surface_count"), &DriveState::clear_unknown_surface_count);
+	ClassDB::bind_method(D_METHOD("clear_surface_drift_ends"), &DriveState::clear_surface_drift_ends);
 	ClassDB::bind_method(D_METHOD("dispose"), &DriveState::dispose);
 	ClassDB::bind_method(D_METHOD("is_built"), &DriveState::is_built);
 	ClassDB::bind_method(D_METHOD("get_target_speed"), &DriveState::get_target_speed);
@@ -380,6 +423,7 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_drift_dir"), &DriveState::get_drift_dir);
 	ClassDB::bind_method(D_METHOD("get_drift_time"), &DriveState::get_drift_time);
 	ClassDB::bind_method(D_METHOD("get_drift_tier"), &DriveState::get_drift_tier);
+	ClassDB::bind_method(D_METHOD("get_surface_drift_ends"), &DriveState::get_surface_drift_ends);
 	ClassDB::bind_method(D_METHOD("get_drive_events"), &DriveState::get_drive_events);
 	ClassDB::bind_method(D_METHOD("get_drift_started_dir"), &DriveState::get_drift_started_dir);
 	ClassDB::bind_method(D_METHOD("get_drift_ended_tier"), &DriveState::get_drift_ended_tier);

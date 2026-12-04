@@ -3,8 +3,9 @@
 /// Driving and Drift GDD sections 3.1.2, 3.1.6, 3.1.7 and 4). Per tick it reads the driver row, the body snapshot and the
 /// floor surface in force, runs the speed law (cap, push, brake, coast, overspeed, surface drag, reverse limit) and
 /// writes a native KartIntent. Story 016 adds the drift start, charge, tiers, release and the drift yaw and grip (GDD
-/// 3.1.3 to 3.1.5, 4.3, 4.4) and the grounded steering yaw outside a drift (GDD 4.3, owner 2026-12-03); the drift end
-/// conditions, air yaw and air drift are story 017, hits and start 018, trick and pads 019, the slick tail and rubble 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
+/// 3.1.3 to 3.1.5, 4.3, 4.4) and the grounded steering yaw outside a drift (GDD 4.3, owner 2026-12-03). Story 017 adds the
+/// drift end conditions (the surface end with its `surface_drift_ends` counter, the end speed), the air yaw (GDD 4.8) and the
+/// air drift (GDD 3.1.5, AC-10 to AC-13); hits and start are 018, trick and pads 019, the slick tail and rubble 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
 /// Slope gravity is not here: the body owns it (Driving and Drift AC-5).
 
 #include "drive/surface_params.h"
@@ -88,6 +89,8 @@ public:
 	void reset();
 	/// GDScript: `clear_unknown_surface_count() -> void`. Sets the unknown surface counter to 0 (tests and debug tools).
 	void clear_unknown_surface_count();
+	/// GDScript: `clear_surface_drift_ends() -> void`. Sets the surface drift end counter to 0 (tests and debug tools).
+	void clear_surface_drift_ends();
 
 	/// The intent written by the last `drive`. Not bound.
 	const dogworks::kart::KartIntent &get_intent() const { return intent; }
@@ -119,6 +122,9 @@ public:
 	double get_drift_time() const;
 	/// Tier of the running drift, 0 to 3: the count of drift_tier_times entries the charge has reached.
 	int64_t get_drift_tier() const;
+	/// Drifts ended with no boost because the surface in force did not allow drifting (GDD 3.1.5 end 1, E-9, E-10). A debug
+	/// count over the whole race, like the unknown surface counter: it survives a reset.
+	int64_t get_surface_drift_ends() const;
 	/// The DRIVE_EV_* bits of the last `drive()` step.
 	int64_t get_drive_events() const;
 	/// DRIVE_EV_DRIFT_STARTED payload: the direction of the drift that started (+1 or -1). Kept until the next start or reset.
@@ -143,21 +149,32 @@ private:
 	/// The grounded speed law (GDD 3.1.2 steps 2 to 8, 4.1, 4.2) from the snapshot speed; returns the new speed. In the air
 	/// it returns the snapshot speed unchanged.
 	double step_speed(double p_throttle, double p_brake, const dogworks::drive::SurfaceRow &p_surface, double p_dt) const;
+	/// The drift ends of GDD 3.1.5 that pay: the button released, or the snapshot speed below drift_min_speed x
+	/// drift_end_speed_frac (strict, GDD 4.6, E-6). The surface end (no pay) runs before the start in drive_native.
+	void end_drift_if_released_or_slow(bool p_button);
+	/// This step's yaw rate: the drift or steering yaw when grounded (kept as the last ground yaw), the air yaw otherwise.
+	double step_yaw(double p_steer, double p_speed, const dogworks::drive::SurfaceRow &p_surface, double p_dt);
+	/// The air yaw (GDD 4.8): on the first airborne step after a grounded one it starts from the last ground yaw clamped to
+	/// +/- air_yaw_max (frozen `_take_off`), then each step moves toward steer x air_yaw_max by air_yaw_accel x dt. A drift
+	/// in the air uses it too, not the drift yaw (AC-12).
+	double air_yaw(double p_steer, double p_dt);
 	/// The drift yaw rate (GDD 4.4) for the locked direction. No steer_mult.
 	double drift_yaw(double p_steer) const;
 	/// The grounded steering yaw rate outside a drift (GDD 4.3) at speed `p_speed`, times the surface's steer_mult.
 	double steer_yaw(double p_steer, double p_speed, const dogworks::drive::SurfaceRow &p_surface) const;
-	/// Writes this step's KartIntent: yaw (drift or steering when grounded, 0 in the air), target speed `p_speed`, grip, no
-	/// hop, and the steer and throttle minus brake pass-through.
-	void write_intent(double p_steer, double p_throttle, double p_brake, double p_speed, const dogworks::drive::SurfaceRow &p_surface);
+	/// Writes this step's KartIntent: yaw `p_yaw`, target speed `p_speed`, grip, no hop, and the steer and throttle minus
+	/// brake pass-through.
+	void write_intent(double p_yaw, double p_steer, double p_throttle, double p_brake, double p_speed, const dogworks::drive::SurfaceRow &p_surface);
 	/// Adds this step's drift charge (GDD 4.4) and recounts the tier.
 	void charge_drift(double p_steer, double p_dt);
 	/// Ends the running drift (frozen `_end_drift`, GDD 3.1.5 "Pay"): when `p_pay` and the tier is 1 or more, boost_time =
 	/// max(boost_time, drift_boost_times[tier]); clears the drift; sets DRIVE_EV_DRIFT_ENDED with the tier and seconds paid.
-	/// Story 016 calls it with `p_pay` true (release); story 017 adds the no-pay ends.
+	/// `p_pay` true for the release and the end speed, false for the surface end (story 017; the hit end is story 018).
 	void end_drift(bool p_pay);
 	/// Clears the drift fields and the drive event bits and payloads (reset, dispose).
 	void clear_drift();
+	/// Clears the air yaw state: no air yaw, no last ground yaw, grounded (reset, dispose; frozen `reset_to`).
+	void clear_air();
 
 	/// True after a successful `create()`, false after `dispose()`.
 	bool built = false;
@@ -171,6 +188,13 @@ private:
 	double boost_time = 0.0;
 	/// Count of unknown surface ids read as road.
 	int64_t unknown_surface_count = 0;
+	/// Count of drifts the surface in force ended (GDD 3.1.5 end 1).
+	int64_t surface_drift_ends = 0;
+	/// Air yaw state (GDD 4.8): the running air yaw rate, the yaw rate of the last grounded step, and whether the last step
+	/// was grounded (a takeoff is a grounded step followed by an airborne one).
+	double air_yaw_rate = 0.0;
+	double ground_yaw_rate = 0.0;
+	bool was_grounded = true;
 	/// Drift state (GDD 3.2, ADR-0003 section 3): running, locked direction (+1 left, -1 right, 0 when not drifting),
 	/// charge seconds and tier.
 	bool drifting = false;

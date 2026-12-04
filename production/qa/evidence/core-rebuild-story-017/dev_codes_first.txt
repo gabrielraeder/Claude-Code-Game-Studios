@@ -1,0 +1,13 @@
+build 0
+check 0
+import 0
+parse tests/unit/drive/drive_drift_end_test.gd 0
+parse tests/unit/drive/drive_drift_test.gd 0
+parse tests/unit/drive/drive_steer_test.gd 0
+unit 100
+  res://tests/unit/drive/drive_drift_end_test.gd > test_air_drift_keeps_charging_and_outputs_the_air_yaw_not_the_drift_yaw FAILED 11ms
+  res://tests/unit/drive/drive_drift_end_test.gd > test_running_1_2_then_tier_3_release_gives_1_6_not_2_8 FAILED 7ms
+  res://tests/unit/drive/drive_drift_end_test.gd > test_speed_end_merges_by_max FAILED 6ms
+Statistics: 17 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 254ms
+Overall Summary: 451 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+finished

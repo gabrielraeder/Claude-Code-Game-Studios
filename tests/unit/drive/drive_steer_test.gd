@@ -7,7 +7,7 @@ extends GdUnitTestSuite
 ##       test_cart_full_steer_at_26_yaws_1_61, test_cart_full_steer_at_3_yaws_1_110, test_bike_full_steer_at_24_96_yaws_2_2,
 ##       test_cart_full_steer_on_mud_at_26_yaws_1_2075, test_yaw_sign_follows_the_steer, test_reversing_inverts_the_steer
 ## Plus: the speed v of the formula is this step's speed after the speed law (the frozen tick order), no yaw at rest, and
-## no steering yaw in the air (the air yaw is story 017).
+## no steering yaw in the air (the air yaw since story 017).
 ##
 ## Each case puts the kart so that the speed law leaves the GDD's v as this step's speed: at the cap with the throttle held
 ## on road, or one step of coast or mud ease-down above v. The suite checks that speed first.
@@ -22,6 +22,8 @@ const YAW_TOLERANCE: float = 0.001
 const SPEED_SLACK: float = 1e-6
 ## GDD 4.3 worked examples: speeds (m/s) and yaw rates (rad/s) at full steer.
 const CART_TOP: float = 26.0
+## Cart air_yaw_accel, rad/s^2 (GDD 4.8; story 017 added the air yaw).
+const CART_AIR_YAW_ACCEL: float = 3.0
 const CART_TOP_YAW: float = 1.61
 const CART_SLOW: float = 3.0
 const CART_SLOW_YAW: float = 1.110
@@ -163,5 +165,6 @@ func test_no_yaw_at_rest() -> void:
 func test_no_steering_yaw_in_the_air() -> void:
 	# Arrange
 	var state: DriveState = _make(KartDataLoader.CART_PATH)
-	# Act / Assert: the air yaw is story 017; until then the intent yaw is 0 in the air.
-	assert_float(_yaw(state, CART_TOP, 1.0, 1.0, Fixtures.ROAD_ID, false)).is_equal(0.0)
+	# Act / Assert: story 017: in the air the intent yaw is the air yaw (GDD 4.8), not the steering yaw: from a ground yaw of
+	# 0 it moves toward steer x air_yaw_max by air_yaw_accel x dt (drive_drift_end_test.gd pins the air yaw).
+	assert_float(_yaw(state, CART_TOP, 1.0, 1.0, Fixtures.ROAD_ID, false)).is_equal_approx(CART_AIR_YAW_ACCEL * DT, YAW_TOLERANCE)
