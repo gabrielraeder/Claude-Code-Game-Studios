@@ -39,6 +39,7 @@
 - Integration tests use port 24690 and never kill processes they did not start (story 001 convention).
 - Follow `.claude/rules/godot-refcount.md` for any new `connect(`.
 - From story 043 / ADR-0006 v2.2 (owner-approved 2026-12-04): flags bit 4 is `frozen` (the owner's `BodyState.mode == FROZEN`). `SnapshotCodec` still writes bit 4 as 0 and `NetKartRecord` has no `frozen` field; add the field, write and read bit 4 with a round-trip test, and have `RemoteKartView.contact_eligible` refuse a frozen record, when the host fills records from the sim here.
+- From story 047 review (2026-12-04): call `NetMetrics.forget_peer` on `peer_left` and `flush_anomaly_log` at race end; count STALE frames (ADR-0006 Validation 9 "no kart becomes STALE") here or in NetMetrics; byte counting at the NetLink send sites and the CSV / `[net-summary]` port land here. ADR-0006 §7 also lists `race_ready_timeout`, `race_epoch_lead` and `max_tick_skew` as new NetConfig fields and no story owns them yet: confirm with the owner at story start (a schema change) and add them here if this story uses them.
 
 ---
 
