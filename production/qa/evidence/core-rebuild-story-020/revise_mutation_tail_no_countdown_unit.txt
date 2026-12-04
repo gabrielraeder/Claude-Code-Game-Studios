@@ -1,0 +1,269 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 29ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2.000000[0m
+ in range between
+ [38;2;30;144;255m0.583333[0m <> [38;2;30;144;255m0.616667[0m[0m[38;2;173;216;230m	at 'test_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:178[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.150000[0m
+ in range between
+ [38;2;30;144;255m9.000000[0m <> [38;2;30;144;255m9.000000[0m[0m[38;2;173;216;230m	at 'test_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:179[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.000000[0m
+ but was
+ [38;2;30;144;255m0.600000[0m[0m[38;2;173;216;230m	at 'test_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:180[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.150000[0m
+ in range between
+ [38;2;30;144;255m9.000000[0m <> [38;2;30;144;255m9.000000[0m[0m[38;2;173;216;230m	at 'test_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:182[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_grass_puts_grass_in_force_on_the_next_tick_and_ends_the_tail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_grass_puts_grass_in_force_on_the_next_tick_and_ends_the_tail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 22ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_then_respawn_leaves_no_tail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_then_respawn_leaves_no_tail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_neutral_surface_keeps_the_tail_counting[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_neutral_surface_keeps_the_tail_counting[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 106ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.150000[0m
+ in range between
+ [38;2;30;144;255m9.000000[0m <> [38;2;30;144;255m9.000000[0m[0m[38;2;173;216;230m	at 'test_slick_to_a_neutral_surface_keeps_the_tail_counting' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:223[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.150000[0m
+ in range between
+ [38;2;30;144;255m9.000000[0m <> [38;2;30;144;255m9.000000[0m[0m[38;2;173;216;230m	at 'test_slick_to_a_neutral_surface_keeps_the_tail_counting' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:223[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.150000[0m
+ in range between
+ [38;2;30;144;255m9.000000[0m <> [38;2;30;144;255m9.000000[0m[0m[38;2;173;216;230m	at 'test_slick_to_a_neutral_surface_keeps_the_tail_counting' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:223[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.150000[0m
+ in range between
+ [38;2;30;144;255m9.000000[0m <> [38;2;30;144;255m9.000000[0m[0m[38;2;173;216;230m	at 'test_slick_to_a_neutral_surface_keeps_the_tail_counting' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:223[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m3.150000[0m
+ in range between
+ [38;2;30;144;255m9.000000[0m <> [38;2;30;144;255m9.000000[0m[0m[38;2;173;216;230m	at 'test_slick_to_a_neutral_surface_keeps_the_tail_counting' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:223[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_pad_then_road_counts_one_tail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_pad_then_road_counts_one_tail[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 226ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m120[0m
+ but was
+ [38;2;30;144;255m180[0m[0m[38;2;173;216;230m	at 'test_slick_to_a_pad_then_road_counts_one_tail' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:240[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dt_0_steps_do_not_count_the_tail_down[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dt_0_steps_do_not_count_the_tail_down[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 21ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_road_tail_is_exactly_35_road_ticks[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_road_tail_is_exactly_35_road_ticks[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 19ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m35[0m
+ but was
+ [38;2;30;144;255m120[0m[0m[38;2;173;216;230m	at 'test_slick_to_road_tail_is_exactly_35_road_ticks' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:260[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_back_on_slick_restarts_the_tail_at_tail_time[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_back_on_slick_restarts_the_tail_at_tail_time[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 23ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting to be less than:[0m
+ [38;2;30;144;255m0.600000[0m but was [38;2;30;144;255m0.600000[0m[0m[38;2;173;216;230m	at 'test_back_on_slick_restarts_the_tail_at_tail_time' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:269[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m35[0m
+ but was
+ [38;2;30;144;255m120[0m[0m[38;2;173;216;230m	at 'test_back_on_slick_restarts_the_tail_at_tail_time' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:274[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_tailed_surface_takes_that_surface_and_its_tail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slick_to_a_tailed_surface_takes_that_surface_and_its_tail[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 62ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4.050000[0m
+ in range between
+ [38;2;30;144;255m9.000000[0m <> [38;2;30;144;255m9.000000[0m[0m[38;2;173;216;230m	at 'test_slick_to_a_tailed_surface_takes_that_surface_and_its_tail' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:292[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airborne_on_the_road_id_counts_the_tail_down[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airborne_on_the_road_id_counts_the_tail_down[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 20ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.266667[0m
+ but was
+ [38;2;30;144;255m0.600000[0m[0m[38;2;173;216;230m	at 'test_airborne_on_the_road_id_counts_the_tail_down' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:306[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m15[0m
+ but was
+ [38;2;30;144;255m120[0m[0m[38;2;173;216;230m	at 'test_airborne_on_the_road_id_counts_the_tail_down' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:307[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airborne_on_the_slick_id_keeps_the_tail_full[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airborne_on_the_slick_id_keeps_the_tail_full[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 40ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m35[0m
+ but was
+ [38;2;30;144;255m120[0m[0m[38;2;173;216;230m	at 'test_airborne_on_the_slick_id_keeps_the_tail_full' in res://tests/unit/drive/drive_surfaces_determinism_test.gd:319[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_refused_step_leaves_the_tail_and_the_phase_untouched[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: DriveState.drive: dt must be finite and >= 0
+   at: godot::DriveState::drive (src\drive\drive_state.cpp:497)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_surfaces_determinism_test.gd:331)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_a_refused_step_leaves_the_tail_and_the_phase_untouched (res://tests/unit/drive/drive_surfaces_determinism_test.gd:331)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.drive: dt must be finite and >= 0
+   at: godot::DriveState::drive (src\drive\drive_state.cpp:497)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_surfaces_determinism_test.gd:332)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_a_refused_step_leaves_the_tail_and_the_phase_untouched (res://tests/unit/drive/drive_surfaces_determinism_test.gd:332)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_refused_step_leaves_the_tail_and_the_phase_untouched[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 520ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_rubble_runs_give_bit_identical_yaw_sequences[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_rubble_runs_give_bit_identical_yaw_sequences[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 492ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_standing_kart_on_rubble_gets_no_wobble_and_its_phase_holds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_standing_kart_on_rubble_gets_no_wobble_and_its_phase_holds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 29ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wobble_adds_to_the_steering_yaw[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wobble_adds_to_the_steering_yaw[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 56ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_air_yaw_seed_never_holds_the_wobble[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_air_yaw_seed_never_holds_the_wobble[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_in_the_air_and_at_dt_0_the_phase_holds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_in_the_air_and_at_dt_0_the_phase_holds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 32ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_the_rubble_phase[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_the_rubble_phase[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wobble_phase_follows_the_target_speed_not_the_snapshot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wobble_phase_follows_the_target_speed_not_the_snapshot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reversing_on_rubble_wobbles_with_the_speed_magnitude[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reversing_on_rubble_wobbles_with_the_speed_magnitude[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_phase_holds_across_road_and_resumes_on_rubble[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_phase_holds_across_road_and_resumes_on_rubble[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 57ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wobble_adds_to_the_drift_yaw[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wobble_adds_to_the_drift_yaw[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 58ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_runs_of_one_input_sequence_give_bit_identical_intent_streams[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_runs_of_one_input_sequence_give_bit_identical_intent_streams[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 907ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_the_surface_getters[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: DriveState.get_surface_tail_time: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_surface_tail_time (src\drive\drive_state.cpp:669)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_surfaces_determinism_test.gd:588)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_the_surface_getters (res://tests/unit/drive/drive_surfaces_determinism_test.gd:588)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_surface_phase: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_surface_phase (src\drive\drive_state.cpp:670)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_surfaces_determinism_test.gd:589)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_the_surface_getters (res://tests/unit/drive/drive_surfaces_determinism_test.gd:589)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/drive/drive_surfaces_determinism_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_the_surface_getters[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 25 test cases | 0 errors | 17 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4s 989ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 25 test cases | 0 errors | 17 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (25/25)[0m
+[38;2;233;150;122mTotal execution time: 4s 989ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_563/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_563/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

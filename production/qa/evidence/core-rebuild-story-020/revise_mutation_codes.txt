@@ -1,0 +1,111 @@
+head d4a16bb native_diff_lines 0
+tail_no_countdown build 0
+tail_no_countdown unit 100
+tail_no_countdown Statistics: 25 test cases | 0 errors | 17 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 989ms
+tail_no_countdown test_airborne_on_the_road_id_counts_the_tail_down FAILED 20ms
+tail_no_countdown test_airborne_on_the_slick_id_keeps_the_tail_full FAILED 40ms
+tail_no_countdown test_back_on_slick_restarts_the_tail_at_tail_time FAILED 23ms
+tail_no_countdown test_slick_to_a_neutral_surface_keeps_the_tail_counting FAILED 106ms
+tail_no_countdown test_slick_to_a_pad_then_road_counts_one_tail FAILED 226ms
+tail_no_countdown test_slick_to_a_tailed_surface_takes_that_surface_and_its_tail FAILED 62ms
+tail_no_countdown test_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road FAILED 29ms
+tail_no_countdown test_slick_to_road_tail_is_exactly_35_road_ticks FAILED 19ms
+tailless_keeps_tail build 0
+tailless_keeps_tail unit 100
+tailless_keeps_tail Statistics: 25 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 5s 237ms
+tailless_keeps_tail test_slick_to_grass_puts_grass_in_force_on_the_next_tick_and_ends_the_tail FAILED 23ms
+reset_keeps_surface_state build 0
+reset_keeps_surface_state unit 100
+reset_keeps_surface_state Statistics: 25 test cases | 0 errors | 149 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 970ms
+reset_keeps_surface_state test_reset_clears_the_rubble_phase FAILED 10ms
+reset_keeps_surface_state test_slick_then_respawn_leaves_no_tail FAILED 18ms
+reset_keeps_surface_state test_two_runs_of_one_input_sequence_give_bit_identical_intent_streams FAILED 2s 901ms
+only_road_is_neutral build 0
+only_road_is_neutral unit 100
+only_road_is_neutral Statistics: 25 test cases | 0 errors | 23 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 846ms
+only_road_is_neutral test_slick_to_a_neutral_surface_keeps_the_tail_counting FAILED 106ms
+only_road_is_neutral test_slick_to_a_pad_then_road_counts_one_tail FAILED 90ms
+phase_by_time build 0
+phase_by_time unit 100
+phase_by_time Statistics: 25 test cases | 0 errors | 485 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 5s 489ms
+phase_by_time test_reversing_on_rubble_wobbles_with_the_speed_magnitude FAILED 9ms
+phase_by_time test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance FAILED 576ms
+phase_by_time test_the_phase_holds_across_road_and_resumes_on_rubble FAILED 57ms
+phase_by_time test_the_wobble_phase_follows_the_target_speed_not_the_snapshot FAILED 10ms
+wobble_in_air_seed build 0
+wobble_in_air_seed unit 100
+wobble_in_air_seed Statistics: 25 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 809ms
+wobble_in_air_seed test_the_air_yaw_seed_never_holds_the_wobble FAILED 13ms
+no_standing_guard build 0
+no_standing_guard unit 100
+no_standing_guard Statistics: 25 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 844ms
+no_standing_guard test_a_standing_kart_on_rubble_gets_no_wobble_and_its_phase_holds FAILED 30ms
+cos_not_sin build 0
+cos_not_sin unit 100
+cos_not_sin Statistics: 25 test cases | 0 errors | 261 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 5s 166ms
+cos_not_sin test_reversing_on_rubble_wobbles_with_the_speed_magnitude FAILED 9ms
+cos_not_sin test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance FAILED 563ms
+cos_not_sin test_the_wobble_adds_to_the_drift_yaw FAILED 61ms
+cos_not_sin test_the_wobble_adds_to_the_steering_yaw FAILED 58ms
+shared_phase build 0
+shared_phase unit 100
+shared_phase Statistics: 25 test cases | 0 errors | 719 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 5s 686ms
+shared_phase test_reversing_on_rubble_wobbles_with_the_speed_magnitude FAILED 9ms
+shared_phase test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance FAILED 568ms
+shared_phase test_the_wobble_phase_follows_the_target_speed_not_the_snapshot FAILED 10ms
+shared_phase test_two_rubble_runs_give_bit_identical_yaw_sequences FAILED 503ms
+shared_phase test_two_runs_of_one_input_sequence_give_bit_identical_intent_streams FAILED 2s 912ms
+ql_m1_tail_check_before_countdown build 0
+ql_m1_tail_check_before_countdown unit 100
+ql_m1_tail_check_before_countdown Statistics: 25 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 883ms
+ql_m1_tail_check_before_countdown test_airborne_on_the_road_id_counts_the_tail_down FAILED 21ms
+ql_m1_tail_check_before_countdown test_airborne_on_the_slick_id_keeps_the_tail_full FAILED 42ms
+ql_m1_tail_check_before_countdown test_back_on_slick_restarts_the_tail_at_tail_time FAILED 23ms
+ql_m1_tail_check_before_countdown test_slick_to_a_tailed_surface_takes_that_surface_and_its_tail FAILED 66ms
+ql_m1_tail_check_before_countdown test_slick_to_road_tail_is_exactly_35_road_ticks FAILED 19ms
+ql_m2_skip_first_countdown build 0
+ql_m2_skip_first_countdown unit 100
+ql_m2_skip_first_countdown Statistics: 25 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 866ms
+ql_m2_skip_first_countdown test_a_refused_step_leaves_the_tail_and_the_phase_untouched FAILED 15ms
+ql_m2_skip_first_countdown test_airborne_on_the_road_id_counts_the_tail_down FAILED 20ms
+ql_m2_skip_first_countdown test_airborne_on_the_slick_id_keeps_the_tail_full FAILED 40ms
+ql_m2_skip_first_countdown test_back_on_slick_restarts_the_tail_at_tail_time FAILED 22ms
+ql_m2_skip_first_countdown test_dt_0_steps_do_not_count_the_tail_down FAILED 20ms
+ql_m2_skip_first_countdown test_slick_to_a_tailed_surface_takes_that_surface_and_its_tail FAILED 62ms
+ql_m2_skip_first_countdown test_slick_to_road_keeps_slick_grip_for_the_tail_time_then_road FAILED 30ms
+ql_m2_skip_first_countdown test_slick_to_road_tail_is_exactly_35_road_ticks FAILED 19ms
+ql_m3_restart_only_on_entry build 0
+ql_m3_restart_only_on_entry unit 100
+ql_m3_restart_only_on_entry Statistics: 25 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 818ms
+ql_m3_restart_only_on_entry test_back_on_slick_restarts_the_tail_at_tail_time FAILED 22ms
+ql_m4_keep_first_tailed_row build 0
+ql_m4_keep_first_tailed_row unit 100
+ql_m4_keep_first_tailed_row Statistics: 25 test cases | 0 errors | 18 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 897ms
+ql_m4_keep_first_tailed_row test_slick_to_a_tailed_surface_takes_that_surface_and_its_tail FAILED 63ms
+ql_m5_count_down_only_grounded build 0
+ql_m5_count_down_only_grounded unit 100
+ql_m5_count_down_only_grounded Statistics: 25 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 844ms
+ql_m5_count_down_only_grounded test_airborne_on_the_road_id_counts_the_tail_down FAILED 21ms
+ql_m6_snapshot_speed build 0
+ql_m6_snapshot_speed unit 100
+ql_m6_snapshot_speed Statistics: 25 test cases | 0 errors | 486 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 5s 414ms
+ql_m6_snapshot_speed test_reversing_on_rubble_wobbles_with_the_speed_magnitude FAILED 9ms
+ql_m6_snapshot_speed test_rubble_at_15_6_adds_a_sine_of_amplitude_bump_yaw_whose_phase_follows_distance FAILED 562ms
+ql_m6_snapshot_speed test_the_phase_holds_across_road_and_resumes_on_rubble FAILED 62ms
+ql_m6_snapshot_speed test_the_wobble_phase_follows_the_target_speed_not_the_snapshot FAILED 11ms
+ql_m7_no_fabs build 0
+ql_m7_no_fabs unit 100
+ql_m7_no_fabs Statistics: 25 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 817ms
+ql_m7_no_fabs test_reversing_on_rubble_wobbles_with_the_speed_magnitude FAILED 9ms
+ql_m8_zero_phase_off_rubble build 0
+ql_m8_zero_phase_off_rubble unit 100
+ql_m8_zero_phase_off_rubble Statistics: 25 test cases | 0 errors | 13 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 846ms
+ql_m8_zero_phase_off_rubble test_a_refused_step_leaves_the_tail_and_the_phase_untouched FAILED 17ms
+ql_m8_zero_phase_off_rubble test_the_phase_holds_across_road_and_resumes_on_rubble FAILED 59ms
+ql_m8_zero_phase_off_rubble test_two_runs_of_one_input_sequence_give_bit_identical_intent_streams FAILED 2s 902ms
+ql_m9_wobble_only_when_steering build 0
+ql_m9_wobble_only_when_steering unit 0
+restored_diff_lines 0
+restore build 0
+restore check 0
+finished

@@ -403,13 +403,18 @@ func test_the_wobble_adds_to_the_steering_yaw() -> void:
 	var state: DriveState = _make()
 	var flat: DriveState = _make(Fixtures.packed_with_column(KartDataLoader.CART_PATH, &"rubble", "bump_yaw", 0.0))
 	var rubble: SurfaceType = _type(&"rubble")
+	var expected_phase: float = 0.0
 	for i in SLICK_TICKS:
 		# Act
 		_step(state, rubble.id, _rubble_cap(), DT, HALF_STEER)
 		_step(flat, rubble.id, _rubble_cap(), DT, HALF_STEER)
-		# Assert: the steering yaw is kept and the wobble is added on top.
+		# Assert: the phase moved by this tick's distance (so the wobble is not a vacuous 0), the steering yaw is kept and
+		# the wobble is added on top.
+		expected_phase += _phase_step(&"rubble", state.get_target_speed())
+		assert_float(state.get_surface_phase()).is_equal_approx(expected_phase, EXACT_SLACK)
 		assert_float(flat.get_yaw_rate()).is_not_equal(0.0)
-		assert_float(state.get_yaw_rate() - flat.get_yaw_rate()).is_equal_approx(rubble.bump_yaw * sin(state.get_surface_phase()), EXACT_SLACK)
+		assert_float(state.get_yaw_rate() - flat.get_yaw_rate()).is_equal_approx(rubble.bump_yaw * sin(expected_phase), EXACT_SLACK)
+	assert_float(expected_phase).is_greater(0.0)
 
 
 func test_the_air_yaw_seed_never_holds_the_wobble() -> void:
@@ -507,15 +512,20 @@ func test_the_wobble_adds_to_the_drift_yaw() -> void:
 	var rubble: SurfaceType = _type(&"rubble")
 	var row: PackedFloat32Array = Fixtures.row(1.0, 1.0, 0.0)
 	row[RaceLayout.DRIVER_DRIFT] = 1.0
+	var expected_phase: float = 0.0
 	for i in SLICK_TICKS:
 		# Act: drifting at the rubble cap, steer full in.
 		for drive_state in [state, flat]:
 			drive_state.set_snapshot(_rubble_cap(), true, Vector3.UP)
 			drive_state.drive(row, rubble.id, DT)
-		# Assert: both drift, and the wobble is added on top of the drift yaw.
+		# Assert: both drift, the phase moved by this tick's distance (review revise: a wobble skipped while drifting would
+		# leave it at 0 and the difference a vacuous 0), and the wobble is added on top of the drift yaw.
 		assert_bool(state.is_drifting()).is_true()
 		assert_bool(flat.is_drifting()).is_true()
-		assert_float(state.get_yaw_rate() - flat.get_yaw_rate()).is_equal_approx(rubble.bump_yaw * sin(state.get_surface_phase()), EXACT_SLACK)
+		expected_phase += _phase_step(&"rubble", state.get_target_speed())
+		assert_float(state.get_surface_phase()).is_equal_approx(expected_phase, EXACT_SLACK)
+		assert_float(state.get_yaw_rate() - flat.get_yaw_rate()).is_equal_approx(rubble.bump_yaw * sin(expected_phase), EXACT_SLACK)
+	assert_float(expected_phase).is_greater(0.0)
 
 
 # --- AC-22: determinism ----------------------------------------------------------------------------------------------
