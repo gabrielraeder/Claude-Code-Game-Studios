@@ -1,0 +1,59 @@
+{
+  "_doc": "Parity harness settings (core-rebuild story 025; contract: tools/parity/README.md). pilot: tools/parity/trace_pilot.gd values the GDD does not set (tick_s and release_lead_s default to 1/60 in code). tolerances: design/gdd/driving-and-drift.md section 8 AC-P2 (Open decision D3); kind rel = |run-golden|/golden, abs = |run-golden|, exact = must equal, max = run value must not exceed max. stuck: AC-P2 'no interval with speed < 2 m/s for more than 1 s after the start', in ticks at 60 Hz. headroom_ratio: a tolerance sits above its floor when floor x ratio < tolerance (1.0 = plain comparison).",
+  "pilot": {
+    "yaw_lead_s": 0.0,
+    "cross_gain": 3.9,
+    "min_speed": 5.0,
+    "steer_gain": 6.0,
+    "yaw_rate_gain": 15.0,
+    "drift_rate_gain": 15.0,
+    "tier_hold_ticks": 2.0,
+    "hop_lead_m": 4.0,
+    "hop_release_m": 6.0,
+    "start_press_time_to_go": 0.075,
+    "default_throttle": 1.0,
+    "default_brake": 0.0,
+    "search_back": 600,
+    "search_ahead": 240,
+    "throttle_cues": []
+  },
+  "tolerances": {
+    "lap_time": {
+      "kind": "rel",
+      "max": 0.02
+    },
+    "sector_splits": {
+      "kind": "rel",
+      "max": 0.03
+    },
+    "top_speed": {
+      "kind": "rel",
+      "max": 0.01
+    },
+    "drift_boosts": {
+      "kind": "abs",
+      "max": 1
+    },
+    "takeoffs": {
+      "kind": "exact",
+      "max": 0
+    },
+    "landings": {
+      "kind": "exact",
+      "max": 0
+    },
+    "laps": {
+      "kind": "exact",
+      "max": 0
+    },
+    "stuck_intervals": {
+      "kind": "max",
+      "max": 0
+    }
+  },
+  "stuck": {
+    "speed_below": 2.0,
+    "longer_than_ticks": 60
+  },
+  "headroom_ratio": 1.0
+}

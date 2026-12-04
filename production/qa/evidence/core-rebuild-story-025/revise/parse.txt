@@ -1,0 +1,9 @@
+== tools/parity/trace_pilot.gd
+ok: res://tools/parity/trace_pilot.gd
+exit 0
+== tools/parity/frozen_kart_adapter.gd
+ok: res://tools/parity/frozen_kart_adapter.gd
+exit 0
+== tests/integration/parity/parity_harness_test.gd
+ok: res://tests/integration/parity/parity_harness_test.gd
+exit 0
