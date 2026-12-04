@@ -58,6 +58,9 @@ const HALF_TIE_IN: float = 1.00048828125
 const HALF_TIE_OUT: float = 1.0
 const HALF_PAST_TIE_IN: float = 1.0004892349243164
 const HALF_PAST_TIE_OUT: float = 1.0009765625
+## A tie whose kept mantissa is odd (1 + 3 x 2^-11): nearest-even rounds it up to 1 + 2^-9 (truncation gives 1 + 2^-10).
+const HALF_ODD_TIE_IN: float = 1.00146484375
+const HALF_ODD_TIE_OUT: float = 1.001953125
 
 ## u16 milliseconds: 0.5 ms bound, saturation at 65.535 s.
 const MS_BOUND: float = 0.0005
@@ -94,6 +97,27 @@ const FIX_ANGLE: float = 0.75
 const HALF_POS_INF: int = 0x7C00
 const HALF_NEG_INF: int = 0xFC00
 const HALF_NAN: int = 0x7E00
+## A finite position far outside the range (overflows an int64 if scaled before clamping).
+const POSITION_HUGE: float = 1e30
+## Raw s8 -128: never written by the encoder, decoded as -1.
+const SNORM8_MOST_NEGATIVE: int = -128
+## Unit-length tolerance for decoded quaternions.
+const UNIT_TOLERANCE: float = 0.000001
+## Smallest-three codes of no valid encoding path: all bits set, all bits clear.
+const ROT_ALL_ONES: int = 0xFFFFFFFF
+const ROT_ALL_ZEROS: int = 0
+## The ADR-0006 section 2 bytes of the _record() fixture with an identity basis, hand-derived per field:
+## slot 7; tick 3000000000 = 0xB2D05E00; flags grounded|hop|(5 << 5) = 0xA5; x (12.5 + 2048) x 4096 = 0x80C800,
+## y (-3.25 + 2048) x 4096 = 0x7FCC00, z (1500 + 2048) x 4096 = 0xDDC000 (u16 low, then u8 high); identity rotation:
+## dropped w (3 << 30), x, y, z each roundi(511.5) = 512, giving 0xE0080200; f16 20 = 0x4D00, -1.5 = 0xBE00, 33 = 0x5020,
+## -12 = 0xCA00; drift 0xB6; boost 2000 ms = 0x07D0; spin 1250 ms = 0x04E2; steer -127 = 0x81; throttle 127 = 0x7F;
+## surface 200 = 0xC8; events 0x5A; lap 3; distance 1234.5 f32 = 0x449A5000. All little-endian.
+const GOLDEN_RECORD: Array[int] = [0x07, 0x00, 0x5E, 0xD0, 0xB2, 0xA5, 0x00, 0xC8, 0x80, 0x00, 0xCC, 0x7F, 0x00, 0xC0, 0xDD,
+		0x00, 0x02, 0x08, 0xE0, 0x00, 0x4D, 0x00, 0xBE, 0x20, 0x50, 0x00, 0xCA, 0xB6, 0xD0, 0x07, 0xE2, 0x04, 0x81, 0x7F,
+		0xC8, 0x5A, 0x03, 0x00, 0x50, 0x9A, 0x44]
+## Multi-record packet: per-record slot and position offset, so the three records differ in every field touched.
+const MULTI_SLOTS: Array[int] = [1, 2, 3]
+const MULTI_SHIFT: Vector3 = Vector3(100.0, -50.0, 25.0)
 ## Out-of-range ints for the write refusal cases.
 const BAD_BYTE: int = 256
 const BAD_EPOCH: int = 8
@@ -324,6 +348,15 @@ func test_write_record_refuses_unencodable_fields_and_writes_nothing() -> void:
 		func(r: NetKartRecord) -> void: r.boost = NAN,
 		func(r: NetKartRecord) -> void: r.steer = NAN,
 		func(r: NetKartRecord) -> void: r.basis = Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO),
+		func(r: NetKartRecord) -> void: r.surface_id = -1,
+		func(r: NetKartRecord) -> void: r.drift_state = -1,
+		func(r: NetKartRecord) -> void: r.teleport_epoch = -1,
+		func(r: NetKartRecord) -> void: r.spin = NAN,
+		func(r: NetKartRecord) -> void: r.throttle = NAN,
+		func(r: NetKartRecord) -> void: r.position = Vector3(0.0, 0.0, INF),
+		func(r: NetKartRecord) -> void: r.velocity = Vector3(NAN, 0.0, 0.0),
+		func(r: NetKartRecord) -> void: r.velocity = Vector3(0.0, 0.0, NAN),
+		func(r: NetKartRecord) -> void: r.basis = Basis(Vector3(NAN, 0.0, 0.0), Vector3.UP, Vector3.BACK),
 	]
 	for i: int in cases.size():
 		var rec: NetKartRecord = _record()
@@ -337,6 +370,79 @@ func test_write_record_refuses_unencodable_fields_and_writes_nothing() -> void:
 	assert_int(SnapshotCodec.write_record(small, 0, _record())).is_equal(-1)
 	assert_int(SnapshotCodec.write_header(small, 1)).is_equal(-1)
 	assert_int(SnapshotCodec.write_header(small, 256)).is_equal(-1)
+
+
+func test_write_header_count_outside_u8_returns_minus_one_and_writes_nothing() -> void:
+	# A buffer big enough for 256 records: only the count range can refuse.
+	var big: PackedByteArray = PackedByteArray()
+	big.resize(SnapshotCodec.packet_size(256))
+	assert_int(SnapshotCodec.write_header(big, 256)).is_equal(-1)
+	assert_int(big[0]).is_equal(0)
+	assert_int(big[1]).is_equal(0)
+	var two: PackedByteArray = PackedByteArray()
+	two.resize(HEADER_BYTES)
+	assert_int(SnapshotCodec.write_header(two, -1)).is_equal(-1)
+	assert_int(two[0]).is_equal(0)
+	assert_int(two[1]).is_equal(0)
+
+
+func test_record_bytes_match_the_adr_layout() -> void:
+	var rec: NetKartRecord = _record()
+	rec.basis = Basis.IDENTITY
+	var buf: PackedByteArray = _packet(rec)
+	assert_int(buf.size()).is_equal(HEADER_BYTES + GOLDEN_RECORD.size())
+	for i: int in GOLDEN_RECORD.size():
+		assert_int(buf[HEADER_BYTES + i]).override_failure_message("byte %d: 0x%02X, ADR layout 0x%02X" % [i, buf[HEADER_BYTES + i],
+				GOLDEN_RECORD[i]]).is_equal(GOLDEN_RECORD[i])
+
+
+func test_multi_record_packet_decodes_each_record_at_its_offset() -> void:
+	var recs: Array[NetKartRecord] = []
+	for i: int in MULTI_SLOTS.size():
+		var r: NetKartRecord = _record()
+		r.slot = MULTI_SLOTS[i]
+		r.position = FIX_POSITION + MULTI_SHIFT * i
+		r.lap = FIX_LAP + i
+		r.teleport_epoch = i
+		recs.append(r)
+	var buf: PackedByteArray = PackedByteArray()
+	buf.resize(SnapshotCodec.packet_size(recs.size()))
+	var at: int = SnapshotCodec.write_header(buf, recs.size())
+	at = SnapshotCodec.write_record(buf, at, recs[0])
+	var first: PackedByteArray = buf.slice(HEADER_BYTES, HEADER_BYTES + RECORD_BYTES)
+	at = SnapshotCodec.write_record(buf, at, recs[1])
+	assert_bool(buf.slice(HEADER_BYTES, HEADER_BYTES + RECORD_BYTES) == first).override_failure_message("record 0 changed").is_true()
+	at = SnapshotCodec.write_record(buf, at, recs[2])
+	assert_int(at).is_equal(buf.size())
+	assert_int(SnapshotCodec.read_header(buf)).is_equal(recs.size())
+	var out: NetKartRecord = NetKartRecord.new()
+	for i: int in recs.size():
+		assert_bool(SnapshotCodec.read_record(buf, SnapshotCodec.HEADER_SIZE + i * SnapshotCodec.RECORD_SIZE, out)).is_true()
+		assert_int(out.slot).is_equal(MULTI_SLOTS[i])
+		assert_int(out.lap).is_equal(FIX_LAP + i)
+		assert_int(out.teleport_epoch).is_equal(i)
+		assert_vector(out.position).is_equal_approx(recs[i].position, Vector3.ONE * POSITION_TOLERANCE)
+		assert_int(out.tick).is_equal(FIX_TICK)
+
+
+func test_position_clamped_input_on_an_in_range_position_writes_flag_zero() -> void:
+	var rec: NetKartRecord = _record()
+	rec.position_clamped = true
+	var buf: PackedByteArray = _packet(rec)
+	assert_int(buf[HEADER_BYTES + SnapshotCodec.OFF_FLAGS] & SnapshotCodec.FLAG_POSITION_CLAMPED).is_equal(0)
+	var out: NetKartRecord = NetKartRecord.new()
+	assert_bool(SnapshotCodec.read_record(buf, HEADER_BYTES, out)).is_true()
+	assert_bool(out.position_clamped).is_false()
+
+
+func test_snorm8_raw_minus_128_decodes_as_minus_one() -> void:
+	var buf: PackedByteArray = _packet(_record())
+	buf.encode_s8(HEADER_BYTES + SnapshotCodec.OFF_STEER, SNORM8_MOST_NEGATIVE)
+	buf.encode_s8(HEADER_BYTES + SnapshotCodec.OFF_THROTTLE, SNORM8_MOST_NEGATIVE)
+	var out: NetKartRecord = NetKartRecord.new()
+	assert_bool(SnapshotCodec.read_record(buf, HEADER_BYTES, out)).is_true()
+	assert_float(out.steer).is_equal(-1.0)
+	assert_float(out.throttle).is_equal(-1.0)
 
 
 # --- AC 2: position -----------------------------------------------------------------------------------------------
@@ -400,6 +506,17 @@ func test_position_out_of_range_clamps_and_sets_position_clamped() -> void:
 			assert_bool(SnapshotCodec.read_record(_packet(rec), HEADER_BYTES, out)).is_true()
 			assert_bool(out.position_clamped).override_failure_message("%s not flagged" % p).is_true()
 			assert_float(out.position[axis]).override_failure_message("%s axis %d" % [p, axis]).is_equal(c.y)
+	# A huge finite value on each axis lands on the range edge, never wraps.
+	for sgn: float in [1.0, -1.0]:
+		for axis: int in 3:
+			var huge: NetKartRecord = _record()
+			var hp: Vector3 = Vector3.ZERO
+			hp[axis] = sgn * POSITION_HUGE
+			huge.position = hp
+			assert_bool(SnapshotCodec.read_record(_packet(huge), HEADER_BYTES, out)).is_true()
+			assert_bool(out.position_clamped).is_true()
+			assert_float(out.position[axis]).override_failure_message("%s axis %d" % [hp, axis]) \
+					.is_equal(POSITION_TOP_CODE if sgn > 0.0 else -2048.0)
 	# The float32 just below +2048 is inside the range: its code is clamped to the top, unflagged, within the bound.
 	var top: NetKartRecord = _record()
 	top.position = Vector3(POSITION_TOP_OF_RANGE, 0.0, 0.0)
@@ -417,6 +534,7 @@ func test_rotation_ten_thousand_seeded_quaternions_within_0_28_deg_with_w_non_ne
 	for i: int in ROTATION_SAMPLES:
 		quats.append(_random_quaternion(rng))
 	var result: Vector2 = _rotation_sweep(quats)
+	print("snapshot_codec measured worst rotation error, 10000 seeded uniform: %.4f deg" % result.x)
 	assert_float(result.x).is_less(ROTATION_MAX_DEG)
 	assert_float(result.y).is_equal(0.0)
 
@@ -433,6 +551,7 @@ func test_rotation_adversarial_corners_within_0_28_deg_with_w_non_negative() -> 
 				(0.5 if rng.randf() < 0.5 else -0.5) + rng.randf_range(-ROTATION_CORNER_JITTER, ROTATION_CORNER_JITTER))
 		quats.append(q.normalized())
 	var result: Vector2 = _rotation_sweep(quats)
+	print("snapshot_codec measured worst rotation error, 10000 seeded corners: %.4f deg" % result.x)
 	assert_float(result.x).is_less(ROTATION_MAX_DEG)
 	assert_float(result.y).is_equal(0.0)
 
@@ -444,6 +563,14 @@ func test_rotation_named_cases_including_w_zero_and_negative_w_input() -> void:
 	var result: Vector2 = _rotation_sweep(half_turns)
 	assert_float(result.x).is_less(ROTATION_MAX_DEG)
 	assert_float(result.y).is_equal(0.0)
+
+
+func test_rotation_hostile_codes_decode_to_finite_unit_quaternions_with_w_non_negative() -> void:
+	for bits: int in [ROT_ALL_ONES, ROT_ALL_ZEROS]:
+		var q: Quaternion = SnapshotCodec.decode_rotation(bits)
+		assert_bool(q.is_finite()).override_failure_message("0x%08X" % bits).is_true()
+		assert_float(q.length()).override_failure_message("0x%08X" % bits).is_equal_approx(1.0, UNIT_TOLERANCE)
+		assert_float(q.w).override_failure_message("0x%08X" % bits).is_greater_equal(0.0)
 
 
 func test_rotation_scaled_basis_encodes_its_rotation() -> void:
@@ -488,6 +615,8 @@ func test_half_rounds_to_nearest_even_not_toward_zero() -> void:
 	assert_float(_half_round_trip(scratch, HALF_TIE_IN)).is_equal(HALF_TIE_OUT)
 	assert_float(_half_round_trip(scratch, HALF_PAST_TIE_IN)).is_equal(HALF_PAST_TIE_OUT)
 	assert_float(_half_round_trip(scratch, -HALF_PAST_TIE_IN)).is_equal(-HALF_PAST_TIE_OUT)
+	assert_float(_half_round_trip(scratch, HALF_ODD_TIE_IN)).is_equal(HALF_ODD_TIE_OUT)
+	assert_float(_half_round_trip(scratch, -HALF_ODD_TIE_IN)).is_equal(-HALF_ODD_TIE_OUT)
 
 
 func test_half_70000_encodes_as_65504_not_inf() -> void:

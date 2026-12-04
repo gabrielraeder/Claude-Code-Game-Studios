@@ -46,36 +46,57 @@ const POS_SCALE: float = 4096.0
 ## Largest finite f16; f16 fields are clamped to +/- this before the pre-round.
 const HALF_MAX: float = 65504.0
 
-## Record field byte offsets (wire format, not tuning).
+## Byte offset of `slot` (u8) in a record. Wire format, not tuning; so are all OFF_* constants.
 const OFF_SLOT: int = 0
+## Byte offset of `tick` (u32).
 const OFF_TICK: int = 1
+## Byte offset of the flags byte (u8, FLAG_* bits and the epoch).
 const OFF_FLAGS: int = 5
+## Byte offset of the position (3 x u24: x, y, z).
 const OFF_POS: int = 6
+## Byte offset of the rotation (u32 smallest-three).
 const OFF_ROT: int = 15
+## Byte offset of the velocity (3 x f16: x, y, z).
 const OFF_VEL: int = 19
+## Byte offset of `speed` (f16).
 const OFF_SPEED: int = 25
+## Byte offset of `drift_state` (u8).
 const OFF_DRIFT_STATE: int = 27
+## Byte offset of `boost` (u16 milliseconds).
 const OFF_BOOST: int = 28
+## Byte offset of `spin` (u16 milliseconds).
 const OFF_SPIN: int = 30
+## Byte offset of `steer` (s8 snorm).
 const OFF_STEER: int = 32
+## Byte offset of `throttle` (s8 snorm).
 const OFF_THROTTLE: int = 33
+## Byte offset of `surface_id` (u8).
 const OFF_SURFACE: int = 34
+## Byte offset of `events` (u8).
 const OFF_EVENTS: int = 35
+## Byte offset of `lap` (u8).
 const OFF_LAP: int = 36
+## Byte offset of `distance` (f32).
 const OFF_DISTANCE: int = 37
 
-## Flags byte bits (wire format).
+## Flags bit 0: grounded.
 const FLAG_GROUNDED: int = 1
+## Flags bit 1: sinking.
 const FLAG_SINKING: int = 2
+## Flags bit 2: hop_airborne.
 const FLAG_HOP_AIRBORNE: int = 4
+## Flags bit 3: position_clamped (set by the encoder). Bit 4 is reserved and written 0.
 const FLAG_POSITION_CLAMPED: int = 8
-## Teleport epoch: flags bits 5-7, a counter mod 8 (ADR-0006 section 5).
+## Teleport epoch position: flags bits 5-7 (ADR-0006 section 5).
 const EPOCH_SHIFT: int = 5
+## Teleport epoch mask after the shift: a counter mod 8.
 const EPOCH_MASK: int = 7
 
-## Integer field limits (wire widths).
+## Largest u8 (slot, drift_state, surface_id, events, lap, header count).
 const U8_MAX: int = 255
+## Largest u16 (boost, spin in milliseconds).
 const U16_MAX: int = 65535
+## Largest u32 (tick).
 const U32_MAX: int = 4294967295
 ## Largest u24 position code (2^24 - 1).
 const POS_Q_MAX: int = 16777215
@@ -84,10 +105,11 @@ const SNORM8_MAX: int = 127
 ## boost and spin go on the wire as milliseconds (unit conversion).
 const MS_PER_SECOND: float = 1000.0
 
-## Smallest-three rotation: bits 30-31 hold the dropped index; three 10-bit fields hold the others in index order, the
-## first at bits 20-29, the second at 10-19, the third at 0-9.
+## Smallest-three rotation: bits 30-31 hold the dropped index.
 const ROT_INDEX_SHIFT: int = 30
+## Width of each of the three kept components: the first at bits 20-29, the second at 10-19, the third at 0-9.
 const ROT_FIELD_BITS: int = 10
+## Largest 10-bit field value; [-1/sqrt(2), +1/sqrt(2)] maps to [0, ROT_FIELD_MAX].
 const ROT_FIELD_MAX: int = 1023
 ## 1/sqrt(2): the largest magnitude a non-dropped component of a unit quaternion can have (geometry, not tuning).
 const ROT_COMPONENT_MAX: float = 0.7071067811865476
@@ -96,10 +118,12 @@ const ROT_COMPONENT_MAX: float = 0.7071067811865476
 ## it instead of letting `Basis.get_quaternion` fail. A float guard, not tuning: a kart basis has determinant ~1.
 const ROT_MIN_DETERMINANT: float = 0.000001
 
-## f16 pre-round (ADR-0006 section 2): float32 bits + 0x0FFF + bit 13, so `encode_half`'s truncation of the 13 dropped
-## mantissa bits becomes round-to-nearest-even.
+## f16 pre-round bias (ADR-0006 section 2): float32 bits + 0x0FFF + bit 13, so `encode_half`'s truncation of the 13
+## dropped mantissa bits becomes round-to-nearest-even.
 const HALF_ROUND_BIAS: int = 0x0FFF
+## Mantissa bits float32 has and f16 drops (23 - 10).
 const HALF_DROPPED_BITS: int = 13
+## Keeps the pre-rounded bits inside 32 bits.
 const U32_MASK: int = 0xFFFFFFFF
 
 ## Scratch for the float32 bit reinterpretation of the f16 pre-round. Allocated once at load; why the codec is
@@ -141,50 +165,16 @@ static func write_header(buf: PackedByteArray, count: int) -> int:
 static func write_record(buf: PackedByteArray, offset: int, rec: NetKartRecord) -> int:
 	if offset < 0 or offset + RECORD_SIZE > buf.size():
 		return -1
-	if rec.slot < 0 or rec.slot > U8_MAX or rec.drift_state < 0 or rec.drift_state > U8_MAX:
-		return -1
-	if rec.surface_id < 0 or rec.surface_id > U8_MAX or rec.tick < 0 or rec.tick > U32_MAX:
-		return -1
-	if rec.teleport_epoch < 0 or rec.teleport_epoch > EPOCH_MASK:
-		return -1
-	if not (rec.position.is_finite() and rec.velocity.is_finite() and is_finite(rec.speed) and is_finite(rec.distance)):
-		return -1
-	if not (is_finite(rec.boost) and is_finite(rec.spin) and is_finite(rec.steer) and is_finite(rec.throttle)):
+	if not (_fields_encodable(rec) and _floats_finite(rec)):
 		return -1
 	var rot_bits: int = encode_rotation(rec.basis)
 	if rot_bits < 0:
 		return -1
-
-	var flags: int = rec.teleport_epoch << EPOCH_SHIFT
-	if rec.grounded:
-		flags |= FLAG_GROUNDED
-	if rec.sinking:
-		flags |= FLAG_SINKING
-	if rec.hop_airborne:
-		flags |= FLAG_HOP_AIRBORNE
-	if not position_in_range(rec.position):
-		flags |= FLAG_POSITION_CLAMPED
-
 	buf.encode_u8(offset + OFF_SLOT, rec.slot)
 	buf.encode_u32(offset + OFF_TICK, rec.tick)
-	buf.encode_u8(offset + OFF_FLAGS, flags)
-	_encode_u24(buf, offset + OFF_POS, _position_code(rec.position.x))
-	_encode_u24(buf, offset + OFF_POS + 3, _position_code(rec.position.y))
-	_encode_u24(buf, offset + OFF_POS + 6, _position_code(rec.position.z))
-	buf.encode_u32(offset + OFF_ROT, rot_bits)
-	encode_half_rounded(buf, offset + OFF_VEL, rec.velocity.x)
-	encode_half_rounded(buf, offset + OFF_VEL + 2, rec.velocity.y)
-	encode_half_rounded(buf, offset + OFF_VEL + 4, rec.velocity.z)
-	encode_half_rounded(buf, offset + OFF_SPEED, rec.speed)
-	buf.encode_u8(offset + OFF_DRIFT_STATE, rec.drift_state)
-	buf.encode_u16(offset + OFF_BOOST, _ms_code(rec.boost))
-	buf.encode_u16(offset + OFF_SPIN, _ms_code(rec.spin))
-	buf.encode_s8(offset + OFF_STEER, _snorm8_code(rec.steer))
-	buf.encode_s8(offset + OFF_THROTTLE, _snorm8_code(rec.throttle))
-	buf.encode_u8(offset + OFF_SURFACE, rec.surface_id)
-	buf.encode_u8(offset + OFF_EVENTS, rec.events & U8_MAX)
-	buf.encode_u8(offset + OFF_LAP, clampi(rec.lap, 0, U8_MAX))
-	buf.encode_float(offset + OFF_DISTANCE, rec.distance)
+	buf.encode_u8(offset + OFF_FLAGS, _flags_of(rec))
+	_write_pose(buf, offset, rec, rot_bits)
+	_write_scalars(buf, offset, rec)
 	return offset + RECORD_SIZE
 
 
@@ -242,8 +232,8 @@ static func read_record(buf: PackedByteArray, offset: int, out: NetKartRecord) -
 	out.drift_state = buf.decode_u8(offset + OFF_DRIFT_STATE)
 	out.boost = buf.decode_u16(offset + OFF_BOOST) / MS_PER_SECOND
 	out.spin = buf.decode_u16(offset + OFF_SPIN) / MS_PER_SECOND
-	out.steer = buf.decode_s8(offset + OFF_STEER) / float(SNORM8_MAX)
-	out.throttle = buf.decode_s8(offset + OFF_THROTTLE) / float(SNORM8_MAX)
+	out.steer = _snorm8_value(buf.decode_s8(offset + OFF_STEER))
+	out.throttle = _snorm8_value(buf.decode_s8(offset + OFF_THROTTLE))
 	out.surface_id = buf.decode_u8(offset + OFF_SURFACE)
 	out.events = buf.decode_u8(offset + OFF_EVENTS)
 	out.lap = buf.decode_u8(offset + OFF_LAP)
@@ -253,7 +243,8 @@ static func read_record(buf: PackedByteArray, offset: int, out: NetKartRecord) -
 
 ## Writes [param v] as an f16 at [param offset]: clamp to +/-[constant HALF_MAX], pre-round the float32 bits to
 ## nearest-even on the 13 dropped mantissa bits, then `encode_half` (which truncates). A bare `encode_half` is forbidden
-## (ADR-0006 Implementation Guidelines). NaN stays NaN; subnormals flush to 0.
+## (ADR-0006 Implementation Guidelines). The caller passes a finite value ([method write_record] refuses non-finite
+## fields before calling it); the result for NaN or infinity is not specified. Subnormals flush to 0.
 ## [codeblock]
 ## SnapshotCodec.encode_half_rounded(buf, 0, 70000.0)   # decodes as 65504.0
 ## [/codeblock]
@@ -330,6 +321,59 @@ static func decode_rotation(bits: int) -> Quaternion:
 	return q
 
 
+## True when every integer field of [param rec] fits its wire width (slot, drift_state, surface_id 0-255; tick 0 to
+## 2^32 - 1; teleport_epoch 0-7). lap and events are clamped and masked instead, so they are not checked.
+static func _fields_encodable(rec: NetKartRecord) -> bool:
+	return rec.slot >= 0 and rec.slot <= U8_MAX and rec.drift_state >= 0 and rec.drift_state <= U8_MAX \
+			and rec.surface_id >= 0 and rec.surface_id <= U8_MAX and rec.tick >= 0 and rec.tick <= U32_MAX \
+			and rec.teleport_epoch >= 0 and rec.teleport_epoch <= EPOCH_MASK
+
+
+## True when every float field of [param rec] is finite (the basis is checked by [method encode_rotation]).
+static func _floats_finite(rec: NetKartRecord) -> bool:
+	return rec.position.is_finite() and rec.velocity.is_finite() and is_finite(rec.speed) and is_finite(rec.distance) \
+			and is_finite(rec.boost) and is_finite(rec.spin) and is_finite(rec.steer) and is_finite(rec.throttle)
+
+
+## The flags byte of [param rec]: FLAG_* bits, the clamp flag from the position range, the epoch in bits 5-7.
+static func _flags_of(rec: NetKartRecord) -> int:
+	var flags: int = rec.teleport_epoch << EPOCH_SHIFT
+	if rec.grounded:
+		flags |= FLAG_GROUNDED
+	if rec.sinking:
+		flags |= FLAG_SINKING
+	if rec.hop_airborne:
+		flags |= FLAG_HOP_AIRBORNE
+	if not position_in_range(rec.position):
+		flags |= FLAG_POSITION_CLAMPED
+	return flags
+
+
+## Writes position, rotation, velocity and speed of [param rec] into the record at [param offset].
+static func _write_pose(buf: PackedByteArray, offset: int, rec: NetKartRecord, rot_bits: int) -> void:
+	_encode_u24(buf, offset + OFF_POS, _position_code(rec.position.x))
+	_encode_u24(buf, offset + OFF_POS + 3, _position_code(rec.position.y))
+	_encode_u24(buf, offset + OFF_POS + 6, _position_code(rec.position.z))
+	buf.encode_u32(offset + OFF_ROT, rot_bits)
+	encode_half_rounded(buf, offset + OFF_VEL, rec.velocity.x)
+	encode_half_rounded(buf, offset + OFF_VEL + 2, rec.velocity.y)
+	encode_half_rounded(buf, offset + OFF_VEL + 4, rec.velocity.z)
+	encode_half_rounded(buf, offset + OFF_SPEED, rec.speed)
+
+
+## Writes drift_state through distance of [param rec] into the record at [param offset].
+static func _write_scalars(buf: PackedByteArray, offset: int, rec: NetKartRecord) -> void:
+	buf.encode_u8(offset + OFF_DRIFT_STATE, rec.drift_state)
+	buf.encode_u16(offset + OFF_BOOST, _ms_code(rec.boost))
+	buf.encode_u16(offset + OFF_SPIN, _ms_code(rec.spin))
+	buf.encode_s8(offset + OFF_STEER, _snorm8_code(rec.steer))
+	buf.encode_s8(offset + OFF_THROTTLE, _snorm8_code(rec.throttle))
+	buf.encode_u8(offset + OFF_SURFACE, rec.surface_id)
+	buf.encode_u8(offset + OFF_EVENTS, rec.events & U8_MAX)
+	buf.encode_u8(offset + OFF_LAP, clampi(rec.lap, 0, U8_MAX))
+	buf.encode_float(offset + OFF_DISTANCE, rec.distance)
+
+
 ## True when every axis of [param p] is inside the wire range [-POS_RANGE, +POS_RANGE). A sender logs a rate-limited
 ## anomaly when this is false; [method write_record] then clamps and flags the record.
 ## [codeblock]
@@ -341,9 +385,10 @@ static func position_in_range(p: Vector3) -> bool:
 			and p.z >= -POS_RANGE and p.z < POS_RANGE
 
 
-## u24 position code of one finite axis: round((p + 2048) x 4096), clamped to 0 to 2^24 - 1.
+## u24 position code of one finite axis: round((p + 2048) x 4096), clamped to 0 to 2^24 - 1. The clamp is done on the
+## float, before roundi, so a huge finite value (1e30) lands on a range edge instead of overflowing the int.
 static func _position_code(p: float) -> int:
-	return clampi(roundi((p + POS_RANGE) * POS_SCALE), 0, POS_Q_MAX)
+	return roundi(clampf((p + POS_RANGE) * POS_SCALE, 0.0, float(POS_Q_MAX)))
 
 
 ## Metres of a u24 position code: q / 4096 - 2048.
@@ -369,6 +414,11 @@ static func _ms_code(seconds: float) -> int:
 ## snorm8 of a finite value: round(clamp(v, -1, 1) x 127).
 static func _snorm8_code(v: float) -> int:
 	return roundi(clampf(v, -1.0, 1.0) * SNORM8_MAX)
+
+
+## Value of an snorm8 byte: code / 127, with -128 (never written by this encoder) read as -1.0.
+static func _snorm8_value(code: int) -> float:
+	return maxf(-1.0, code / float(SNORM8_MAX))
 
 
 ## 10-bit field of a component in [-1/sqrt(2), +1/sqrt(2)], mapped to [0, 1023], rounded and clamped.
