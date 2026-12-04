@@ -1,12 +1,12 @@
 # Story 020: DriveState surface transitions, rubble, determinism and boundary
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-04
 
 ## Context
 
@@ -28,10 +28,10 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Slick tail.** Slick -> road: slick grip in force for 0.6 s +/- 1 tick, then road; slick -> grass: grass on the next tick; slick then respawn: no tail; slick -> `boost_pad`: the tail keeps counting (Driving & Drift AC-19).
-- [ ] **Rubble.** At 15.6 m/s the added yaw is a sine of amplitude 1.1 rad/s whose phase advances with distance; two runs give bit-identical yaw sequences (Driving & Drift AC-20).
-- [ ] **Boundary grep.** `tools/core_greps.sh` finds no `CollisionQuery`, `KartBody` mutation or `src/legacy` reference in `src/gameplay/driving/`, and no numeric tuning literal other than 0/1/-1 in `drive()` (Driving & Drift AC-21).
-- [ ] **Determinism.** Two runs of the same input sequence produce bit-identical `KartIntent` streams (Driving & Drift AC-22).
+- [x] **Slick tail.** Slick -> road: slick grip in force for 0.6 s +/- 1 tick, then road; slick -> grass: grass on the next tick; slick then respawn: no tail; slick -> `boost_pad`: the tail keeps counting (Driving & Drift AC-19).
+- [x] **Rubble.** At 15.6 m/s the added yaw is a sine of amplitude 1.1 rad/s whose phase advances with distance; two runs give bit-identical yaw sequences (Driving & Drift AC-20).
+- [x] **Boundary grep.** `tools/core_greps.sh` finds no `CollisionQuery`, `KartBody` mutation or `src/legacy` reference in `src/gameplay/driving/`, and no numeric tuning literal other than 0/1/-1 in `drive()` (Driving & Drift AC-21).
+- [x] **Determinism.** Two runs of the same input sequence produce bit-identical `KartIntent` streams (Driving & Drift AC-22).
 
 ---
 
@@ -52,13 +52,10 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/gameplay/driving/drive_state.gd` (surface transitions)
-- `tools/core_greps.sh` (driving rules)
-- `tests/unit/driving/drive_surfaces_determinism_test.gd` (new)
-
----
+- `native/src/drive/drive_state.h`, `native/src/drive/drive_state.cpp` (slick tail, rubble wobble, surface getters)
+- `native/src/drive/surface_params.h` (neutral doc)
+- `tests/unit/drive/drive_surfaces_determinism_test.gd` (new, 25 tests)
+- `tools/native_negative_checks.sh` (greps_drive_names_collision_query, greps_drive_names_src_legacy)
 
 ## QA Test Cases
 
@@ -69,8 +66,8 @@
 ## Test Evidence
 
 **Story Type**: Logic
-**Required evidence**: `tests/unit/driving/drive_surfaces_determinism_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Required evidence**: `tests/unit/drive/drive_surfaces_determinism_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
+**Status**: [x] Created and passing (2026-12-04)
 
 ---
 
@@ -78,3 +75,19 @@
 
 - Depends on: `production/epics/core-rebuild/story-019-drive-trick-and-pads.md`
 - Unlocks: `production/epics/core-rebuild/story-024-kart-determinism-and-budget.md`
+
+## Completion Notes
+**Completed**: 2026-12-04
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: Advisory: (1) owner decision 2026-12-04: the rubble wobble sign flips on a mirrored course; no mirror flag reaches the sim yet, so the flip is moved to story 050 (Implementation Note there, with the plumbing plan); (2) contract: RaceSim must pass the last ground surface id while airborne (GDD §3.1.7); a RaceSim-level test is noted on story 024; (3) the native SurfaceRow validator accepts a neutral row with tail_time or bump_yaw > 0 (ignored at run time; `SurfaceSet.load_checked` is the data gate); (4) story paths were stale: native DriveState, tests under `tests/unit/drive/`; (5) commit d15e03d also carried story 029's two `\b` negative cases (shared index).
+**Test Evidence**: tests/unit/drive/drive_surfaces_determinism_test.gd (25 tests); production/qa/evidence/core-rebuild-story-020/ (unit 1052/1052, regression 9/10 with item_net passing alone on re-run, TD-014; golden unchanged; 18/18 mutants killed by their intended test). Commits d15e03d, 1bcfd27, 84b2259, ca1dd55, d4a16bb, 768bfe3, 7598cb6.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: CONCERNS, no must-fix, revised); qa-lead (QL-TEST-COVERAGE: GAPS, closed in d4a16bb/768bfe3); engine check by godot-gdextension-specialist: no problems
+
+## Calls beyond the design
+- WOBBLE_MIN_SPEED 0.001 as a constexpr float guard (E-28) · kept 2026-12-04
+- A neutral surface (road, boost_pad, trick_ramp, unknown id) counts the tail down and its own tail_time is ignored; the note sits on the native SurfaceRow · kept 2026-12-04
+- The rubble phase is never wrapped (frozen); a respawn or race start resets it (GDD §3.2) · kept 2026-12-04
+- The wobble uses this step's speed after the speed law; "15.6 m/s" read as the snapshot speed · kept 2026-12-04
+- Test seams `get_surface_tail_time`, `get_surface_phase`; a local `_packed_with()` test helper · kept 2026-12-04
+- The slick tail pinned at 35 road ticks (FROZEN_SLICK_TAIL_TICKS, 0.583 s, frozen parity); the mud tail 0.3 gives 18 ticks · kept 2026-12-04
+- AC-21 needed no new rule; two negative cases added; headers stay out of scope (the rule scans PER_TICK regions in .cpp) · kept 2026-12-04

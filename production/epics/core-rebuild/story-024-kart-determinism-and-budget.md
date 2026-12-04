@@ -37,6 +37,7 @@
 ## Implementation Notes
 
 - Re-use `tools/bench_kart.gd` from story 012 with contact on.
+- From story 020 (owner-confirmed 2026-12-04): RaceSim must pass the last ground surface id to `DriveState` while airborne (GDD §3.1.7), so a slick tail keeps counting through a jump. Cover it with a RaceSim-level test (slick, jump, land on road: the tail continues).
 
 ---
 
