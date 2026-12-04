@@ -1,0 +1,33 @@
+head 724a216 drive_diff_lines_before 0
+boost_zeroed_only_when_drifting build 0
+boost_zeroed_only_when_drifting unit 100
+boost_zeroed_only_when_drifting   res://tests/unit/drive/drive_hits_start_test.gd > test_hit_while_boosting_and_not_drifting_zeroes_the_boost FAILED 7ms
+boost_zeroed_only_when_drifting Statistics: 34 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 482ms
+boost_zeroed_only_when_drifting Overall Summary: 34 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+start_level_reads_3 build 0
+start_level_reads_3 unit 100
+start_level_reads_3   res://tests/unit/drive/drive_hits_start_test.gd > test_start_levels_1_and_2_give_1_4_and_1_7 FAILED 15ms
+start_level_reads_3 Statistics: 34 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 493ms
+start_level_reads_3 Overall Summary: 34 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+hit_checks_immunity build 0
+hit_checks_immunity unit 100
+hit_checks_immunity   res://tests/unit/drive/drive_hits_start_test.gd > test_hit_during_hit_immunity_still_spins FAILED 7ms
+hit_checks_immunity Statistics: 34 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 486ms
+hit_checks_immunity Overall Summary: 34 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+every_index_reads_profile_2 build 0
+every_index_reads_profile_2 unit 100
+every_index_reads_profile_2   res://tests/unit/drive/drive_hits_start_test.gd > test_a_zero_duration_profile_leaves_no_running_profile FAILED 9ms
+every_index_reads_profile_2   res://tests/unit/drive/drive_hits_start_test.gd > test_cart_profiles_0_and_1_one_step_from_26_and_run_0_3_s FAILED 10ms
+every_index_reads_profile_2   res://tests/unit/drive/drive_hits_start_test.gd > test_bike_profile_1_ends_after_0_45_s FAILED 7ms
+every_index_reads_profile_2   res://tests/unit/drive/drive_hits_start_test.gd > test_a_new_slowdown_replaces_a_running_one FAILED 7ms
+every_index_reads_profile_2 Statistics: 34 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 499ms
+every_index_reads_profile_2 Overall Summary: 34 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans |
+pending_events_dropped build 0
+pending_events_dropped unit 100
+pending_events_dropped   res://tests/unit/drive/drive_hits_start_test.gd > test_a_hits_drift_end_is_reported_by_the_next_step_then_cleared FAILED 7ms
+pending_events_dropped Statistics: 34 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 493ms
+pending_events_dropped Overall Summary: 34 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+restored_diff_lines 0
+rebuild 0
+recheck 0
+finished
