@@ -1,0 +1,12 @@
+worktree state of networking at re-run (2026-12-04T05:27:19-03:00), head 04ef60f:
+?? src/networking/clock_sync.gd
+?? src/networking/clock_sync.gd.uid
+?? tests/unit/networking/clock_sync_test.gd
+?? tests/unit/networking/clock_sync_test.gd.uid
+8529bfc style: wrap two long lines (core-rebuild story 044, implementation)
+120ff81 feat: NetEventCodec and RaceConfig (core-rebuild story 044, implementation)
+3191a61 fix: story 043 review revisions (core-rebuild story 043)
+clock_sync rerun 1: 0
+clock_sync rerun 2: 0
+Overall Summary: 17 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Overall Summary: 17 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |

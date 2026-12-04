@@ -1,0 +1,16 @@
+mutant main_route_returns_first:  1 file changed, 1 insertion(+)
+mutant main_route_returns_first unit 100
+  res://tests/unit/course/course_data_schema_test.gd > test_main_route_picks_the_lowest_index_main_and_skips_null FAILED 4ms
+Statistics: 19 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 198ms
+Overall Summary: 19 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant checkpoint_next_one_link:  1 file changed, 1 insertion(+), 1 deletion(-)
+mutant checkpoint_next_one_link unit 100
+  res://tests/unit/course/course_data_schema_test.gd > test_checkpoint_into_reads_csr_fork_links_and_fixture_values FAILED 5ms
+Statistics: 20 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 207ms
+Overall Summary: 20 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant tolerance_strict:  1 file changed, 1 insertion(+), 1 deletion(-)
+mutant tolerance_strict unit 100
+  res://tests/unit/course/course_data_schema_test.gd > test_validate_boundaries_zero_tolerance_and_one_tick_are_valid FAILED 4ms
+Statistics: 22 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 246ms
+Overall Summary: 22 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+restored: clean diff on src/core/course

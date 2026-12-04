@@ -1,0 +1,17 @@
+head 04ef60f course_diff_lines 0
+parse src/core/course/course_data.gd 0
+parse src/core/course/course_route.gd 0
+parse src/core/course/route_sample.gd 0
+parse src/core/course/route_location.gd 0
+parse src/core/course/course_gate.gd 0
+parse src/core/course/course_tuning.gd 0
+parse src/core/course/course_build_settings.gd 0
+parse tests/unit/course/course_data_schema_test.gd 0
+parse tests/unit/course/course_fixtures.gd 0
+native_check 0
+core_greps 0
+unit 100
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+Overall Summary: 912 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+finished

@@ -1,0 +1,101 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests/unit/course
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_scripts_are_tool_scripts_with_the_adr_base_classes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_scripts_are_tool_scripts_with_the_adr_base_classes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_data_stores_every_adr_field_with_its_type[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_data_stores_every_adr_field_with_its_type[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_route_stores_every_adr_field_with_its_type[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_route_stores_every_adr_field_with_its_type[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_out_objects_have_the_named_fields[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_out_objects_have_the_named_fields[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_field_of_the_course_scripts_has_a_doc_comment[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_field_of_the_course_scripts_has_a_doc_comment[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_accessors_read_gates_routes_boxes_and_twelve_grid_poses[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_accessors_read_gates_routes_boxes_and_twelve_grid_poses[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_tuning_tres_loads_with_the_named_fields[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_tuning_tres_loads_with_the_named_fields[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_build_settings_tres_loads_with_the_named_fields[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_build_settings_tres_loads_with_the_named_fields[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_validate_names_a_bad_tuning_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_validate_names_a_bad_tuning_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_validate_names_a_bad_settings_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_validate_names_a_bad_settings_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_maps_every_course_data_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_maps_every_course_data_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_maps_every_course_route_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_maps_every_course_route_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_edge_flags_swap_nibbles_and_keep_high_bits[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_edge_flags_swap_nibbles_and_keep_high_bits[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_hint_flags_swap_only_lane_holds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_hint_flags_swap_only_lane_holds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirror_pose_equals_m_b_m_and_stays_a_rotation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirror_pose_equals_m_b_m_and_stays_a_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_leaves_source_untouched[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_leaves_source_untouched[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_builds_new_route_objects[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_builds_new_route_objects[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_twice_equals_the_original[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_twice_equals_the_original[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_route_picks_the_lowest_index_main_and_skips_null[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_route_picks_the_lowest_index_main_and_skips_null[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_into_reads_csr_fork_links_and_fixture_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_data_schema_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_into_reads_csr_fork_links_and_fixture_values[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m[2, [48;2;38;0;0m[38;2;255;255;255m3[0m[38;2;30;144;255m[48;2;38;0;0m[0m[38;2;30;144;255m][0m'
+ but was
+ '[38;2;30;144;255m[2][0m'
+
+[38;2;255;69;0mDifferences found:[0m
+[table=3][cell][right][1mIndex[0m[/right]	[/cell][cell][right][1mCurrent[0m[/right]	[/cell][cell][right][1mExpected[0m[/right]	[/cell][cell][right]1[/right]	[/cell][cell][right]<N/A>[/right]	[/cell][cell][right]3[/right]	[/cell][/table][0m[38;2;173;216;230m	at 'test_checkpoint_into_reads_csr_fork_links_and_fixture_values' in res://tests/unit/course/course_data_schema_test.gd:411[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 20 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 207ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 20 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (20/20)[0m
+[38;2;233;150;122mTotal execution time: 207ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_360/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_360/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
