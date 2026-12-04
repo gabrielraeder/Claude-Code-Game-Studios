@@ -349,18 +349,27 @@ fi
 
 # Story 028 (ADR-0004 Validation Criteria "Grep", Implementation Guidelines): Course Data never references the frozen
 # game, and CPU Racers never call CollisionQuery (bots read only routes and baked tables, ADR-0004 section 7). Comment
-# lines are skipped (rule_absent). A directory that does not exist has nothing to scan: src/ai/ appears with the rebuilt
-# bots, and until then the bot rule PASSes naming the absence (the src/legacy/ rule above does the same); likewise a
-# scratch tree without src/core/course/ (tools/native_negative_checks.sh builds such trees and expects exit 0).
-if [ -d src/core/course ]; then
-	rule_absent "no src/legacy/ reference under src/core/course/ (ADR-0004, story 028)" 'src/legacy/' "" src/core/course
-else
-	echo "PASS no src/legacy/ reference under src/core/course/ (ADR-0004, story 028) (src/core/course/ does not exist: no course code to scan)"
-fi
+# lines are skipped. The course rule FAILS when src/core/course/ is missing (rule_absent: it checked nothing). The bot rules
+# PASS naming the absence while src/ai/ and native/src/ai/ do not exist yet.
+rule_absent "no src/legacy/ reference under src/core/course/ (ADR-0004, story 028)" 'src/legacy/' "" src/core/course
+# TODO(story 054, rebuilt bots): once src/ai/ exists, drop this PASS-when-absent branch so a missing folder FAILS.
 if [ -d src/ai ]; then
 	rule_absent "no CollisionQuery reference under src/ai/ (ADR-0004, story 028)" '\bCollisionQuery\b' "" src/ai
 else
 	echo "PASS no CollisionQuery reference under src/ai/ (ADR-0004, story 028) (src/ai/ does not exist yet: no bot code to scan)"
+fi
+# The native bots (ADR-0007 section 6 layout, native/src/ai/) are bound by the same rule; .cpp/.h comment lines are skipped.
+# TODO(story 054, rebuilt bots): once native/src/ai/ exists, drop this PASS-when-absent branch so a missing folder FAILS.
+nai_rule="no CollisionQuery reference under native/src/ai/ (ADR-0004, story 028)"
+if [ -d native/src/ai ]; then
+	nai_raw=$(grep -rnE --include='*.cpp' --include='*.h' '\bCollisionQuery\b' native/src/ai 2>&1); nai_rc=$?
+	if [ $nai_rc -ge 2 ]; then echo "FAIL $nai_rule (grep error, exit $nai_rc)"; printf '%s\n' "$nai_raw" | sed 's/^/  /'; fails=$((fails + 1)); else
+		hits=$(printf '%s\n' "$nai_raw" | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|/\*|\*)' | grep -v '^$')
+		if [ -z "$hits" ]; then echo "PASS $nai_rule (scanned: native/src/ai)"; else
+			echo "FAIL $nai_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
+	fi
+else
+	echo "PASS $nai_rule (native/src/ai/ does not exist yet: no native bot code to scan)"
 fi
 
 if [ $fails != 0 ]; then exit 1; fi

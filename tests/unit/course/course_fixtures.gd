@@ -15,6 +15,15 @@ const ADR_PROGRESS_SLACK: float = 0.03
 ## ADR-0004 section 14: the sample_spacing_m default (m).
 const ADR_SAMPLE_SPACING_M: float = 1.0
 
+## design/gdd/course-data.md section 7 safe ranges [low, high] of the CourseTuning fields (all proposals).
+const GDD_TUNING_SAFE_RANGES: Dictionary = {
+	"progress_rate_cap": [1.5, 2.5], "progress_slack": [0.01, 0.1], "lost_distance": [2.0, 6.0],
+	"wrong_way_distance": [5.0, 20.0], "wrong_way_clear": [2.0, 10.0], "offcourse_search_interval_ticks": [4, 15],
+	"locate_window_m": [10.0, 40.0],
+}
+## design/gdd/course-data.md section 7 safe ranges [low, high] of the CourseBuildSettings fields the GDD lists.
+const GDD_SETTINGS_SAFE_RANGES: Dictionary = {"sample_spacing_m": [0.5, 2.0], "fork_merge_tolerance_m": [0.5, 2.0]}
+
 ## Gates in the fixture course (a ring: gate g links to g + 1, the last to 0).
 const GATE_COUNT: int = 4
 ## Samples per fixture route.

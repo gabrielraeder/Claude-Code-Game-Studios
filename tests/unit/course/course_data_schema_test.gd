@@ -12,11 +12,17 @@ extends GdUnitTestSuite
 ##         test_course_route_stores_every_adr_field_with_its_type,
 ##         test_out_objects_have_the_named_fields,
 ##         test_every_field_of_the_course_scripts_has_a_doc_comment,
-##         test_accessors_read_gates_routes_boxes_and_twelve_grid_poses
+##         test_accessors_read_gates_routes_boxes_and_twelve_grid_poses,
+##         test_main_route_picks_the_lowest_index_main_and_skips_null,
+##         test_checkpoint_into_reads_csr_fork_links_and_fixture_values,
+##         test_accessors_refuse_out_of_range_and_leave_out_unchanged
 ##   AC 2  Data instances  (ADR-0004 sections 2 and 14)
 ##         test_course_tuning_tres_loads_with_the_named_fields,
 ##         test_course_build_settings_tres_loads_with_the_named_fields,
-##         test_validate_names_a_bad_tuning_field, test_validate_names_a_bad_settings_field
+##         test_validate_names_a_bad_tuning_field, test_validate_names_a_bad_settings_field,
+##         test_validate_boundaries_zero_tolerance_and_one_tick_are_valid,
+##         test_validate_names_infinite_and_zero_values,
+##         test_shipped_values_lie_inside_the_gdd_safe_ranges
 ##   AC 3  Mirror          (ADR-0004 section 11 and Validation Criteria; GDD AC16, E16)
 ##         test_mirrored_maps_every_course_data_field,
 ##         test_mirrored_maps_every_course_route_field,
@@ -25,9 +31,12 @@ extends GdUnitTestSuite
 ##         test_mirror_pose_equals_m_b_m_and_stays_a_rotation,
 ##         test_mirrored_leaves_source_untouched,
 ##         test_mirrored_builds_new_route_objects,
-##         test_mirrored_twice_equals_the_original
-##   AC 4  Grep            (ADR-0004 Validation Criteria "Grep"): tools/core_greps.sh rules, proved on planted
-##         violations in production/qa/evidence/core-rebuild-story-028/ (a shell gate, not a gdUnit4 test).
+##         test_mirrored_twice_equals_the_original,
+##         test_mirror_lanes_handles_partial_groups_and_zero_lanes,
+##         test_mirrored_keeps_a_null_route_slot
+##   AC 4  Grep            (ADR-0004 Validation Criteria "Grep"): tools/core_greps.sh rules, proved permanently by the
+##         greps_course_* / greps_*ai_* / greps_no_course_dir_fails cases of tools/native_negative_checks.sh
+##         (a shell gate run by tools/regression.sh, not a gdUnit4 test).
 
 const Fixtures = preload("res://tests/unit/course/course_fixtures.gd")
 const CourseDataScript = preload("res://src/core/course/course_data.gd")
@@ -146,10 +155,11 @@ func test_every_field_of_the_course_scripts_has_a_doc_comment() -> void:
 		# Arrange
 		var lines: PackedStringArray = (load(path) as Script).source_code.split("\n")
 		var fields: int = 0
-		# Assert: every top-level var / @export var / const has a ## line right above it.
+		# Assert: every top-level var / @export var / const / func / static func has a ## line right above it.
 		for i in lines.size():
 			var line: String = lines[i]
-			if line.begins_with("var ") or line.begins_with("@export var ") or line.begins_with("const "):
+			if line.begins_with("var ") or line.begins_with("@export var ") or line.begins_with("const ") \
+					or line.begins_with("func ") or line.begins_with("static func "):
 				fields += 1
 				assert_bool(i > 0 and lines[i - 1].begins_with("##")).override_failure_message("%s:%d has no ## comment: %s" % [path, i + 1, line]).is_true()
 		assert_int(fields).override_failure_message(path).is_greater(0)
@@ -362,3 +372,131 @@ func test_mirrored_twice_equals_the_original() -> void:
 	# Assert: bit-exact, since every mirror step is a sign flip or a swap.
 	assert_dict(Fixtures.dump(twice)).is_equal(Fixtures.dump(src))
 	assert_dict(Fixtures.dump(src.mirrored())).is_not_equal(Fixtures.dump(src))
+
+
+# --- review revisions (QL) -------------------------------------------------------------------------------
+
+func _route(kind: StringName) -> CourseRoute:
+	var r: CourseRoute = CourseRoute.new()
+	r.kind = kind
+	return r
+
+
+func _course_with(rs: Array[CourseRoute]) -> CourseData:
+	var c: CourseData = CourseData.new()
+	c.routes = rs
+	return c
+
+
+func test_main_route_picks_the_lowest_index_main_and_skips_null() -> void:
+	# Arrange
+	var branch: CourseRoute = _route(CourseRoute.KIND_BRANCH)
+	var main_a: CourseRoute = _route(CourseRoute.KIND_MAIN)
+	var main_b: CourseRoute = _route(CourseRoute.KIND_MAIN)
+	# Act / Assert
+	assert_object(_course_with([branch, main_a]).main_route()).is_same(main_a)
+	assert_object(_course_with([branch, main_a, main_b]).main_route()).is_same(main_a)
+	assert_object(_course_with([branch]).main_route()).is_null()
+	assert_object(_course_with([null, main_a]).main_route()).is_same(main_a)
+
+
+func test_checkpoint_into_reads_csr_fork_links_and_fixture_values() -> void:
+	# Arrange: gate 1 forks to gates 2 and 3, gate 2 joins gate 3.
+	var c: CourseData = Fixtures.course()
+	c.gate_next_start = PackedInt32Array([0, 1, 3, 4, 5])
+	c.gate_next = PackedInt32Array([1, 2, 3, 3, 0])
+	var g: CourseGate = CourseGate.new()
+	# Act / Assert
+	c.checkpoint_into(1, g)
+	assert_array(Array(g.next)).is_equal([2, 3])
+	c.checkpoint_into(2, g)
+	assert_array(Array(g.next)).is_equal([3])
+	# The fixture's gate 3, spelled out: half = (HALF_RIGHT_BASE + 3, HALF_LEFT_BASE + 3), s = LAP_LENGTH x 3 / 4.
+	Fixtures.course().checkpoint_into(3, g)
+	assert_vector(g.half).is_equal(Vector2(8.5, 6.0))
+	assert_float(g.s).is_equal(30.0)
+
+
+func test_accessors_refuse_out_of_range_and_leave_out_unchanged() -> void:
+	# Arrange
+	var c: CourseData = Fixtures.course()
+	var g: CourseGate = CourseGate.new()
+	g.group = 99
+	g.next = PackedInt32Array([7])
+	var short_start: CourseData = Fixtures.course()
+	short_start.gate_next_start.resize(Fixtures.GATE_COUNT - 1)
+	var link_beyond: CourseData = Fixtures.course()
+	link_beyond.gate_next_start[1] = link_beyond.gate_next.size() + 1
+	# Act
+	c.checkpoint_into(-1, g)
+	c.checkpoint_into(Fixtures.GATE_COUNT, g)
+	short_start.checkpoint_into(Fixtures.GATE_COUNT - 2, g)
+	link_beyond.checkpoint_into(0, g)
+	# Assert
+	assert_int(g.group).is_equal(99)
+	assert_array(Array(g.next)).is_equal([7])
+	assert_object(c.route_at(2)).is_null()
+	assert_object(c.route_at(-1)).is_null()
+	assert_bool(c.item_box_pose(2) == Transform3D.IDENTITY).is_true()
+	assert_bool(c.grid_pose_at(CourseData.GRID_SLOTS) == Transform3D.IDENTITY).is_true()
+	assert_bool(c.grid_pose_at(-1) == Transform3D.IDENTITY).is_true()
+
+
+func test_validate_boundaries_zero_tolerance_and_one_tick_are_valid() -> void:
+	# Arrange
+	var settings: CourseBuildSettings = CourseBuildSettings.new()
+	settings.gate_sector_tolerance_m = 0.0
+	var tuning: CourseTuning = CourseTuning.new()
+	tuning.offcourse_search_interval_ticks = 1
+	# Act / Assert
+	assert_str(", ".join(settings.validate())).is_empty()
+	assert_str(", ".join(tuning.validate())).is_empty()
+
+
+func test_validate_names_infinite_and_zero_values() -> void:
+	# Arrange
+	var settings: CourseBuildSettings = CourseBuildSettings.new()
+	settings.lateral_scan_range_m = INF
+	var tuning: CourseTuning = CourseTuning.new()
+	tuning.progress_slack = 0.0
+	tuning.locate_window_m = -INF
+	# Act
+	var s_problems: String = "\n".join(settings.validate())
+	var t_problems: String = "\n".join(tuning.validate())
+	# Assert
+	assert_str(s_problems).contains("lateral_scan_range_m")
+	assert_str(t_problems).contains("progress_slack").contains("locate_window_m")
+	assert_int(tuning.validate().size()).is_equal(2)
+
+
+func test_shipped_values_lie_inside_the_gdd_safe_ranges() -> void:
+	# Arrange
+	var tuning: CourseTuning = load(CourseTuning.CORE_PATH) as CourseTuning
+	var settings: CourseBuildSettings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+	# Assert
+	for field: String in Fixtures.GDD_TUNING_SAFE_RANGES:
+		var r: Array = Fixtures.GDD_TUNING_SAFE_RANGES[field]
+		var v: float = float(tuning.get(field))
+		assert_bool(v >= float(r[0]) and v <= float(r[1])).override_failure_message("%s = %s outside %s" % [field, v, r]).is_true()
+	for field: String in Fixtures.GDD_SETTINGS_SAFE_RANGES:
+		var r: Array = Fixtures.GDD_SETTINGS_SAFE_RANGES[field]
+		var v: float = float(settings.get(field))
+		assert_bool(v >= float(r[0]) and v <= float(r[1])).override_failure_message("%s = %s outside %s" % [field, v, r]).is_true()
+
+
+func test_mirror_lanes_handles_partial_groups_and_zero_lanes() -> void:
+	# Act / Assert: two lanes per sample plus a trailing partial group; zero lanes negates every entry.
+	assert_array(Array(CourseRoute.mirror_lanes(PackedFloat32Array([1, 2, 3, 4, 5]), 2))).is_equal([-2.0, -1.0, -4.0, -3.0, -5.0])
+	assert_array(Array(CourseRoute.mirror_lanes(PackedFloat32Array([1, -2]), 0))).is_equal([-1.0, 2.0])
+
+
+func test_mirrored_keeps_a_null_route_slot() -> void:
+	# Arrange
+	var main: CourseRoute = _route(CourseRoute.KIND_MAIN)
+	var c: CourseData = _course_with([main, null])
+	# Act
+	var m: CourseData = c.mirrored()
+	# Assert
+	assert_int(m.routes.size()).is_equal(2)
+	assert_object(m.routes[1]).is_null()
+	assert_object(m.routes[0]).is_not_same(main)

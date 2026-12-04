@@ -42,7 +42,10 @@ const CORE_PATH: String = "res://assets/data/core/course_tuning.tres"
 func validate() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	for field in [&"progress_rate_cap", &"progress_slack", &"wrong_way_distance", &"wrong_way_clear", &"lost_distance", &"locate_window_m"]:
-		var v: float = get(field)
+		if not (field in self):
+			out.append("CourseTuning.%s is not a field (a typo in validate())" % field)
+			continue
+		var v: float = float(get(field))
 		if not (is_finite(v) and v > 0.0):
 			out.append("CourseTuning.%s is %s (must be finite and > 0)" % [field, v])
 	if offcourse_search_interval_ticks < 1:

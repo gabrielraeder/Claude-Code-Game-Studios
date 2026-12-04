@@ -42,7 +42,10 @@ const CORE_PATH: String = "res://assets/data/core/course_build_settings.tres"
 func validate() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	for field in [&"sample_spacing_m", &"fork_merge_tolerance_m", &"lateral_scan_range_m", &"ground_cast_up_m", &"ground_cast_down_m"]:
-		var v: float = get(field)
+		if not (field in self):
+			out.append("CourseBuildSettings.%s is not a field (a typo in validate())" % field)
+			continue
+		var v: float = float(get(field))
 		if not (is_finite(v) and v > 0.0):
 			out.append("CourseBuildSettings.%s is %s (must be finite and > 0)" % [field, v])
 	if not (is_finite(gate_sector_tolerance_m) and gate_sector_tolerance_m >= 0.0):

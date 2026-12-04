@@ -173,6 +173,27 @@ func span_count() -> int:
 ## [/codeblock]
 func mirrored() -> CourseRoute:
 	var out: CourseRoute = CourseRoute.new()
+	_copy_header_into(out)
+	out.hint_flags = mirror_hint_array(hint_flags)
+	out.speed_cap = speed_cap.duplicate()
+	out.pos = mirror_vectors(pos)
+	out.tangent = mirror_vectors(tangent)
+	out.up = mirror_vectors(up)
+	out.half_left = half_right.duplicate()
+	out.half_right = half_left.duplicate()
+	out.clear_left = clear_right.duplicate()
+	out.clear_right = clear_left.duplicate()
+	out.edge_flags = mirror_edge_array(edge_flags)
+	out.s_main = s_main.duplicate()
+	out.lane_count = lane_count
+	out.lane_offset = mirror_lanes(lane_offset, lane_count)
+	_mirror_spans_into(out)
+	return out
+
+
+## Copies the route header (id, kind, branch type, closed, length, spacing, fork / merge, entry
+## requirements) into [param out] unchanged: none of it is a left/right fact.
+func _copy_header_into(out: CourseRoute) -> void:
 	out.id = id
 	out.kind = kind
 	out.branch_type = branch_type
@@ -185,43 +206,51 @@ func mirrored() -> CourseRoute:
 	out.merge_along = merge_along
 	out.min_speed = min_speed
 	out.min_boost = min_boost
-	var hints: PackedInt32Array = hint_flags.duplicate()
-	for i in hints.size():
-		hints[i] = mirror_hint_flags(hints[i])
-	out.hint_flags = hints
-	out.speed_cap = speed_cap.duplicate()
-	out.pos = mirror_vectors(pos)
-	out.tangent = mirror_vectors(tangent)
-	out.up = mirror_vectors(up)
-	out.half_left = half_right.duplicate()
-	out.half_right = half_left.duplicate()
-	out.clear_left = clear_right.duplicate()
-	out.clear_right = clear_left.duplicate()
-	var edges: PackedInt32Array = edge_flags.duplicate()
-	for i in edges.size():
-		edges[i] = mirror_edge_flags(edges[i])
-	out.edge_flags = edges
-	out.s_main = s_main.duplicate()
-	out.lane_count = lane_count
-	out.lane_offset = mirror_lanes(lane_offset, lane_count)
+
+
+## Writes the mirrored span table into [param out]: lateral ranges become [-hi, -lo] and span_side is
+## negated; order, along range, value, kind and ref are copied unchanged.
+func _mirror_spans_into(out: CourseRoute) -> void:
 	out.span_next = span_next.duplicate()
 	out.span_from = span_from.duplicate()
 	out.span_to = span_to.duplicate()
-	var lo: PackedFloat32Array = span_lat_hi.duplicate()
-	var hi: PackedFloat32Array = span_lat_lo.duplicate()
-	for i in lo.size():
-		lo[i] = -lo[i]
-	for i in hi.size():
-		hi[i] = -hi[i]
-	out.span_lat_lo = lo
-	out.span_lat_hi = hi
+	out.span_lat_lo = negated_floats(span_lat_hi)
+	out.span_lat_hi = negated_floats(span_lat_lo)
 	out.span_value = span_value.duplicate()
 	out.span_kind = span_kind.duplicate()
 	out.span_ref = span_ref.duplicate()
-	var sides: PackedInt32Array = span_side.duplicate()
-	for i in sides.size():
-		sides[i] = -sides[i]
-	out.span_side = sides
+	out.span_side = negated_ints(span_side)
+
+
+## A copy of [param flags] with mirror_edge_flags() applied to every entry.
+static func mirror_edge_array(flags: PackedInt32Array) -> PackedInt32Array:
+	var out: PackedInt32Array = flags.duplicate()
+	for i in out.size():
+		out[i] = mirror_edge_flags(out[i])
+	return out
+
+
+## A copy of [param flags] with mirror_hint_flags() applied to every entry.
+static func mirror_hint_array(flags: PackedInt32Array) -> PackedInt32Array:
+	var out: PackedInt32Array = flags.duplicate()
+	for i in out.size():
+		out[i] = mirror_hint_flags(out[i])
+	return out
+
+
+## A copy of [param values] with every entry negated (exact, so negating twice gives back the same bits).
+static func negated_floats(values: PackedFloat32Array) -> PackedFloat32Array:
+	var out: PackedFloat32Array = values.duplicate()
+	for i in out.size():
+		out[i] = -out[i]
+	return out
+
+
+## A copy of [param values] with every entry negated.
+static func negated_ints(values: PackedInt32Array) -> PackedInt32Array:
+	var out: PackedInt32Array = values.duplicate()
+	for i in out.size():
+		out[i] = -out[i]
 	return out
 
 

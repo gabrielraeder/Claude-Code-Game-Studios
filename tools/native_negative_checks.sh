@@ -161,6 +161,9 @@ void DriveState::drive_native(const float *p_row) {}
 	{ printf '// PER_TICK_BEGIN\n'; for st in begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick write_snapshots write_snapshot_row project_progress; do printf 'void RaceSim::%s() {}\n' "$st"; done; printf '// PER_TICK_END\n'; printf '// PER_TICK_BEGIN\ndouble now_usec() {}\nbool all_finite() {}\nBasis basis_from() {}\n// PER_TICK_END\n'; printf 'ClassDB::bind_method(D_METHOD("debug_emit_event", "slot"), &RaceSim::x);\n'; } > "$d/native/src/race/race_sim.cpp"
 	# Story 009: the autoload rule FAILS without a project.godot, so every scratch tree carries one with no autoload.
 	printf '[application]\nconfig/name="scratch"\n' > "$d/project.godot"
+	# Story 028: the course rule FAILS on a tree without src/core/course/, so every scratch tree carries a placeholder there.
+	mkdir -p "$d/src/core/course"
+	printf 'extends RefCounted\n' > "$d/src/core/course/placeholder.gd"
 	if [ "$2" = 1 ]; then printf 'GDREGISTER_CLASS(DogworksCore);\n' > "$d/native/src/register_types.cpp"; fi
 	if [ "$2" = 0 ]; then printf '// nothing registered\n' > "$d/native/src/register_types.cpp"; fi
 	if [ -n "$3" ]; then printf '%b' "$3" > "$d/tests/unit/native/x_test.gd"; fi
@@ -177,6 +180,22 @@ case_run greps_zero_suites_is_not_run 1 "NOT RUN: no suite" bash tools/core_grep
 case_run greps_comment_only_mention 1 "FAIL native suites call the shared hash helper .*does not preload" bash tools/core_greps.sh "$G/comment_only"
 case_run greps_name_without_call 1 "FAIL native suites call the shared hash helper .*does not preload" bash tools/core_greps.sh "$G/name_only"
 case_run greps_real_call_passes 0 "PASS native suites call the shared hash helper" bash tools/core_greps.sh "$G/real_call"
+# Story 028 (ADR-0004 Validation Criteria "Grep"): the course and bot rules fail on what they guard, ignore comment lines, and
+# the course rule FAILS on a tree without src/core/course/.
+for t in course_legacy ai_query native_ai_query course_comment_only no_course; do mkdir -p "$G/$t"; cp -R "$G/real_call/." "$G/$t/"; done
+printf 'extends RefCounted\nconst L = preload("res://src/legacy/track/track_model.gd")\n' > "$G/course_legacy/src/core/course/plant.gd"
+mkdir -p "$G/ai_query/src/ai" "$G/native_ai_query/native/src/ai" "$G/course_comment_only/src/ai" "$G/course_comment_only/native/src/ai"
+printf 'extends RefCounted\nvar q: CollisionQuery = null\n' > "$G/ai_query/src/ai/plant.gd"
+printf 'void Bot::look() { CollisionQuery *q = nullptr; }\n' > "$G/native_ai_query/native/src/ai/plant.cpp"
+printf 'extends RefCounted\n# CollisionQuery is named in a comment only\n' > "$G/course_comment_only/src/ai/comment.gd"
+printf '// CollisionQuery is named in a comment only\n' > "$G/course_comment_only/native/src/ai/comment.cpp"
+printf 'extends RefCounted\n## ported from src/legacy/ text, a comment only\n' > "$G/course_comment_only/src/core/course/comment.gd"
+rm "$G/no_course/src/core/course/placeholder.gd" && rmdir "$G/no_course/src/core/course"
+case_run greps_course_legacy_preload 1 "FAIL no src/legacy/ reference under src/core/course/" bash tools/core_greps.sh "$G/course_legacy"
+case_run greps_ai_collision_query 1 "FAIL no CollisionQuery reference under src/ai/" bash tools/core_greps.sh "$G/ai_query"
+case_run greps_native_ai_collision_query 1 "FAIL no CollisionQuery reference under native/src/ai/" bash tools/core_greps.sh "$G/native_ai_query"
+case_run greps_course_and_ai_comment_only_pass 0 "PASS no CollisionQuery reference under src/ai/ .*scanned: src/ai" bash tools/core_greps.sh "$G/course_comment_only"
+case_run greps_no_course_dir_fails 1 "FAIL no src/legacy/ reference under src/core/course/ .*none of the dirs exist" bash tools/core_greps.sh "$G/no_course"
 # Story 011 (AC-21): a tuning literal in the drive per-tick region, and a KartBody name in native/src/drive, each FAIL the drive rules.
 mkdir -p "$G/drive_literal" "$G/drive_name"
 cp -R "$G/real_call/." "$G/drive_literal/" && cp -R "$G/real_call/." "$G/drive_name/"
