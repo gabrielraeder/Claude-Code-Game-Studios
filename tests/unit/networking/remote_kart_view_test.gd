@@ -53,6 +53,23 @@ const SURFACE_A: int = 4
 const SURFACE_B: int = 7
 const BOOST_A: float = 1.5
 const BOOST_B: float = 0.5
+const SPIN_A: float = 0.75
+const SPIN_B: float = 0.25
+
+## Quarter-point pair (gap 1): T64 POS_A to T68 POS_B, sampled at tick 65 (w = 0.25).
+const POS_QUARTER: Vector3 = Vector3(1.0, 0.5, -2.0)
+## Wrapped ring (gap 2): a record per 4 ticks from 64 to 84, x = tick - 64; tick 78 is between 76 and 80 across the seam.
+const SEAM_FIRST_TICK: int = 64
+const SEAM_STEP: int = 4
+const SEAM_RECORDS: int = 6
+const POS_SEAM_MID: Vector3 = Vector3(14.0, 0.0, 0.0)
+const POS_SEAM_OLDEST: Vector3 = Vector3(8.0, 0.0, 0.0)
+const POS_SEAM_EXTRAP: Vector3 = Vector3(21.0, 0.0, -0.5)
+## A rotation that is not unit length, and one that is not finite (push refusals).
+const ROT_NOT_UNIT: Quaternion = Quaternion(0.0, 0.0, 0.0, 2.0)
+## Sentinel written into buffers before a refused call (nothing may overwrite it), and into out.events before EMPTY.
+const FILL: float = 7.0
+const EVENTS_FILL: int = 0xFF
 
 ## Extrapolation: from POS_A along VEL_X; 0.125 s is inside the cap, 0.75 s and 2 s past it.
 const VEL_X: Vector3 = Vector3(8.0, 0.0, -4.0)
@@ -107,12 +124,30 @@ func test_interpolation_midpoint_lerps_position_velocity_and_slerps_rotation() -
 	# Arrange
 	var v := _view()
 	var a := _rec(T64, 0, POS_A, VEL_A)
-	a.speed = SPEED_A; a.distance = DIST_A; a.steer = STEER_A; a.throttle = THROTTLE_A
-	a.lap = LAP_A; a.drift_state = DRIFT_A; a.surface_id = SURFACE_A; a.boost = BOOST_A
+	a.speed = SPEED_A
+	a.distance = DIST_A
+	a.steer = STEER_A
+	a.throttle = THROTTLE_A
+	a.lap = LAP_A
+	a.drift_state = DRIFT_A
+	a.surface_id = SURFACE_A
+	a.boost = BOOST_A
+	a.spin = SPIN_A
+	a.grounded = true
+	a.sinking = true
+	a.hop_airborne = true
+	a.position_clamped = true
 	var b := _rec(T66, 0, POS_B, VEL_B)
 	b.rotation = Quaternion(Vector3.UP, YAW_B)
-	b.speed = SPEED_B; b.distance = DIST_B; b.steer = STEER_B; b.throttle = THROTTLE_B
-	b.lap = LAP_B; b.drift_state = DRIFT_B; b.surface_id = SURFACE_B; b.boost = BOOST_B
+	b.speed = SPEED_B
+	b.distance = DIST_B
+	b.steer = STEER_B
+	b.throttle = THROTTLE_B
+	b.lap = LAP_B
+	b.drift_state = DRIFT_B
+	b.surface_id = SURFACE_B
+	b.boost = BOOST_B
+	b.spin = SPIN_B
 	v.push(a)
 	v.push(b)
 	var out := NetKartRecord.new()
@@ -133,6 +168,11 @@ func test_interpolation_midpoint_lerps_position_velocity_and_slerps_rotation() -
 	assert_int(out.drift_state).is_equal(DRIFT_A)
 	assert_int(out.surface_id).is_equal(SURFACE_A)
 	assert_float(out.boost).is_equal(BOOST_A)
+	assert_float(out.spin).is_equal(SPIN_A)
+	assert_bool(out.grounded).is_true()
+	assert_bool(out.sinking).is_true()
+	assert_bool(out.hop_airborne).is_true()
+	assert_bool(out.position_clamped).is_true()
 	assert_float(v.extrapolated_for).is_equal(0.0)
 	assert_bool(v.contact_eligible(state)).is_true()
 	assert_int(v.lap_at(_t(T64 + 1))).is_equal(LAP_A)
@@ -489,7 +529,8 @@ func _row_vec(rows: PackedFloat32Array, at: int) -> Vector3:
 
 func test_set_writes_set_remote_rows_in_slot_order() -> void:
 	# Arrange
-	var s := _make_set([SLOT, OTHER_SLOT] as Array[int])
+	var slots: Array[int] = [SLOT, OTHER_SLOT]
+	var s := _make_set(slots)
 	var r := _rec(T64, 0, POS_B, VEL_B, EV_2, SLOT)
 	r.rotation = Quaternion(Vector3.UP, YAW_B)
 	r.speed = SPEED_B
@@ -595,3 +636,283 @@ func test_set_clear_resets_every_view() -> void:
 	var out := NetKartRecord.new()
 	s.view_for_slot(7).sample(_t(T64), SIM, out)
 	assert_bool(s.view_for_slot(7).teleported).is_true()
+
+
+# --- Review revise (story 046): QL gaps 1-13, LP3, LP8, LP9 ------------------------------------------------------
+
+func test_interpolation_at_quarter_point_uses_elapsed_fraction() -> void:
+	# Arrange
+	var v := _view()
+	v.push(_rec(T64, 0, POS_A, VEL_A))
+	v.push(_rec(T68, 0, POS_B, VEL_A))
+	var out := NetKartRecord.new()
+	# Act
+	var state: int = v.sample(_t(T64 + 1), SIM, out)
+	# Assert
+	assert_int(state).is_equal(RemoteKartView.SampleState.INTERPOLATED)
+	assert_vector(out.position).is_equal(POS_QUARTER)
+
+
+func test_wrapped_ring_interpolates_and_extrapolates_across_the_seam() -> void:
+	# Arrange: 6 records into a ring of 4; 72 and 76 sit at the end of the array, 80 and 84 at its start
+	var v := _view(SMALL_BUFFER)
+	var last_tick: int = SEAM_FIRST_TICK
+	for k: int in SEAM_RECORDS:
+		last_tick = SEAM_FIRST_TICK + SEAM_STEP * k
+		v.push(_rec(last_tick, 0, Vector3(float(last_tick - SEAM_FIRST_TICK), 0.0, 0.0), VEL_X))
+	var out := NetKartRecord.new()
+	# Act / Assert: between 76 and 80 (across the seam)
+	var state: int = v.sample(_t(T64 + 14), SIM, out)
+	assert_int(state).is_equal(RemoteKartView.SampleState.INTERPOLATED)
+	assert_vector(out.position).is_equal(POS_SEAM_MID)
+	# past the newest (84)
+	state = v.sample(_t(last_tick) + EXTRAP_SHORT, SIM, out)
+	assert_int(state).is_equal(RemoteKartView.SampleState.EXTRAPOLATED)
+	assert_vector(out.position).is_equal(POS_SEAM_EXTRAP)
+	# before the oldest held (72)
+	state = v.sample(_t(T70), PRES, out)
+	assert_int(state).is_equal(RemoteKartView.SampleState.HELD)
+	assert_vector(out.position).is_equal(POS_SEAM_OLDEST)
+
+
+func test_contact_eligible_at_exactly_contact_extrapolation_max() -> void:
+	# Arrange: a record at tick 0 (one above NO_TICK), so t - newest.t is exactly CONTACT_EXTRAPOLATION_MAX
+	var v := _view()
+	assert_bool(v.push(_rec(0, 0, POS_A, VEL_X, EV_2))).is_true()
+	var out := NetKartRecord.new()
+	# Act
+	var state: int = v.sample(CONTACT_EXTRAPOLATION_MAX, SIM, out)
+	# Assert: "past" the limit is ineligible, at it is not
+	assert_int(state).is_equal(RemoteKartView.SampleState.EXTRAPOLATED)
+	assert_float(v.extrapolated_for).is_equal(CONTACT_EXTRAPOLATION_MAX)
+	assert_bool(v.contact_eligible(state)).is_true()
+	assert_int(out.events).is_equal(EV_2)
+
+
+func test_epoch_wrap_from_seven_to_zero_is_a_teleport() -> void:
+	# Arrange
+	var v := _view()
+	var out := NetKartRecord.new()
+	v.push(_rec(T64, 7, POS_A, VEL_A))
+	v.sample(_t(T64), SIM, out)
+	# Act / Assert: 7 -> 0 wraps
+	assert_bool(v.push(_rec(T66, 0, POS_FAR, VEL_A))).is_true()
+	assert_bool(v.last_push_teleported).is_true()
+	v.sample(_t(T66), SIM, out)
+	assert_bool(v.teleported).is_true()
+	assert_vector(out.position).is_equal(POS_FAR)
+	# 0 -> 1, then 1 -> 3 (the record at epoch 2 was lost): both teleports
+	v.push(_rec(T68, 1, POS_A, VEL_A))
+	assert_bool(v.last_push_teleported).is_true()
+	v.sample(_t(T68), SIM, out)
+	assert_bool(v.teleported).is_true()
+	v.push(_rec(T70, 3, POS_FAR2, VEL_A))
+	assert_bool(v.last_push_teleported).is_true()
+	v.sample(_t(T70), SIM, out)
+	assert_bool(v.teleported).is_true()
+	assert_vector(out.position).is_equal(POS_FAR2)
+
+
+func test_last_push_teleported_follows_accepted_pushes_only() -> void:
+	# Arrange
+	var v := _view()
+	assert_bool(v.last_push_teleported).is_false()
+	# Act / Assert: first record, then same epoch, then a refused duplicate with another epoch, then clear
+	v.push(_rec(T64, 2, POS_A, VEL_A))
+	assert_bool(v.last_push_teleported).is_true()
+	v.push(_rec(T66, 2, POS_A2, VEL_A))
+	assert_bool(v.last_push_teleported).is_false()
+	assert_bool(v.push(_rec(T66, 5, POS_FAR, VEL_A))).is_false()
+	assert_bool(v.last_push_teleported).is_false()
+	v.push(_rec(T68, 5, POS_FAR, VEL_A))
+	assert_bool(v.last_push_teleported).is_true()
+	v.clear()
+	assert_bool(v.last_push_teleported).is_false()
+
+
+func test_pending_or_reports_at_the_newest_overwritten_records_time() -> void:
+	# Arrange: ticks 64..76 step 2 into a ring of 4, events 1, 2, 4, ... 64; 64, 66 and 68 are overwritten (pending 7 at 68)
+	var v := _view(SMALL_BUFFER)
+	for k: int in 7:
+		v.push(_rec(T64 + 2 * k, 0, POS_A, VEL_A, EV_1 << k))
+	var out := NetKartRecord.new()
+	# Act / Assert
+	v.sample(_t(T66), SIM, out)
+	assert_int(out.events).is_equal(0)
+	v.sample(_t(T68), SIM, out)
+	assert_int(out.events).is_equal(EV_1 | EV_2 | EV_4)
+	v.sample(_t(T64 + 12), SIM, out)
+	assert_int(out.events).is_equal(EV_8 | (EV_8 << 1) | (EV_8 << 2) | (EV_8 << 3))
+
+
+func test_overwritten_record_already_reported_is_not_reported_again() -> void:
+	# Arrange: SIM reports 64, then 64 is overwritten; PRESENTATION never saw it
+	var v := _view(SMALL_BUFFER)
+	var out := NetKartRecord.new()
+	v.push(_rec(T64, 0, POS_A, VEL_A, EV_1))
+	v.sample(_t(T64), SIM, out)
+	assert_int(out.events).is_equal(EV_1)
+	for k: int in 4:
+		v.push(_rec(T66 + 2 * k, 0, POS_A, VEL_A, EV_2 << k))
+	# Act / Assert: 2 | 4 | 8 | 16 = 30 for SIM, 31 for PRESENTATION
+	v.sample(_t(T72), SIM, out)
+	assert_int(out.events).is_equal(EV_2 | EV_4 | EV_8 | (EV_8 << 1))
+	v.sample(_t(T72), PRES, out)
+	assert_int(out.events).is_equal(EV_1 | EV_2 | EV_4 | EV_8 | (EV_8 << 1))
+
+
+func test_contact_eligibility_returns_when_records_resume() -> void:
+	# Arrange
+	var v := _view()
+	var out := NetKartRecord.new()
+	v.push(_rec(T64, 0, POS_A, VEL_X))
+	var state: int = v.sample(_t(T64) + CONTACT_EXTRAPOLATION_MAX + MARGIN, SIM, out)
+	assert_bool(v.contact_eligible(state)).is_false()
+	# Act: a newer record arrives
+	v.push(_rec(T72, 0, POS_A2, VEL_X))
+	state = v.sample(_t(T72), SIM, out)
+	# Assert
+	assert_int(state).is_equal(RemoteKartView.SampleState.INTERPOLATED)
+	assert_float(v.extrapolated_for).is_equal(0.0)
+	assert_bool(v.contact_eligible(state)).is_true()
+
+
+func test_negative_consumer_is_refused_by_view_and_set() -> void:
+	# Arrange
+	var v := _view()
+	v.push(_rec(T64, 0, POS_A, VEL_A))
+	var s := _make_set()
+	var rows := _rows(s)
+	var states := _states(s)
+	var out := NetKartRecord.new()
+	# Act / Assert
+	assert_int(v.sample(_t(T64), -1, out)).is_equal(RemoteKartView.REFUSED)
+	assert_int(s.sample_into_packed(_t(T64), -1, rows, states)).is_equal(RemoteKartSet.REFUSED)
+
+
+func test_set_refuses_oversize_buffers_and_a_refused_call_writes_nothing() -> void:
+	# Arrange
+	var s := _make_set()
+	s.push(_rec(T64, 0, POS_A, VEL_X, 0, 0))
+	var big_rows := PackedFloat32Array()
+	big_rows.resize(s.remote_count() * RaceLayout.REMOTE_STRIDE + 1)
+	big_rows.fill(FILL)
+	var big_states := PackedByteArray()
+	big_states.resize(s.remote_count() + 1)
+	var rows := _rows(s)
+	rows.fill(FILL)
+	var states := _states(s)
+	states.fill(int(FILL))
+	# Act / Assert
+	assert_int(s.sample_into_packed(_t(T64), SIM, big_rows, states)).is_equal(RemoteKartSet.REFUSED)
+	assert_int(s.sample_into_packed(_t(T64), SIM, rows, big_states)).is_equal(RemoteKartSet.REFUSED)
+	assert_int(s.sample_into_packed(_t(T64), RemoteKartView.CONSUMER_COUNT, rows, states)).is_equal(RemoteKartSet.REFUSED)
+	for f: float in big_rows:
+		assert_float(f).is_equal(FILL)
+	for f: float in rows:
+		assert_float(f).is_equal(FILL)
+	for b: int in states:
+		assert_int(b).is_equal(int(FILL))
+	# the refused calls consumed no event: the record's teleport is still reported once
+	s.sample_into_packed(_t(T64), SIM, rows, states)
+	assert_bool(s.view_for_slot(0).teleported).is_true()
+
+
+func test_set_empty_row_after_clear_is_zero() -> void:
+	# Arrange
+	var slots: Array[int] = [SLOT]
+	var s := _make_set(slots)
+	var r := _rec(T64, 0, POS_B, VEL_B, 0, SLOT)
+	r.rotation = Quaternion(Vector3.UP, YAW_B)
+	r.speed = SPEED_B
+	s.push(r)
+	var rows := _rows(s)
+	var states := _states(s)
+	s.sample_into_packed(_t(T64), SIM, rows, states)
+	assert_vector(_row_vec(rows, RaceLayout.SNAP_POS)).is_equal(POS_B)
+	# Act
+	s.clear()
+	var mask: int = s.sample_into_packed(_t(T64), SIM, rows, states)
+	# Assert
+	assert_int(mask).is_equal(0)
+	assert_int(states[0]).is_equal(RemoteKartView.SampleState.EMPTY)
+	assert_vector(_row_vec(rows, RaceLayout.SNAP_POS)).is_equal(Vector3.ZERO)
+	assert_vector(_row_vec(rows, RaceLayout.SNAP_BASIS)).is_equal(Vector3.RIGHT)
+	assert_vector(_row_vec(rows, RaceLayout.SNAP_BASIS + 3)).is_equal(Vector3.UP)
+	assert_vector(_row_vec(rows, RaceLayout.SNAP_BASIS + 6)).is_equal(Vector3.BACK)
+	assert_vector(_row_vec(rows, RaceLayout.SNAP_VEL)).is_equal(Vector3.ZERO)
+	assert_float(rows[RaceLayout.SNAP_SPEED]).is_equal(0.0)
+
+
+func test_empty_sample_clears_stale_out_events() -> void:
+	# Arrange
+	var v := _view()
+	var out := NetKartRecord.new()
+	out.events = EVENTS_FILL
+	# Act
+	var state: int = v.sample(_t(T64), SIM, out)
+	# Assert
+	assert_int(state).is_equal(RemoteKartView.SampleState.EMPTY)
+	assert_int(out.events).is_equal(0)
+
+
+func test_clear_resets_the_pending_or() -> void:
+	# Arrange: 6 records into a ring of 4 (60 and 62 overwritten: pending 1 | 2 at tick 62)
+	var v := _view(SMALL_BUFFER)
+	for k: int in 6:
+		v.push(_rec(T64 - 4 + 2 * k, 0, POS_A, VEL_A, EV_1 << k))
+	# Act
+	v.clear()
+	v.push(_rec(T70, 0, POS_A, VEL_A, EV_8))
+	var out := NetKartRecord.new()
+	v.sample(_t(T70), SIM, out)
+	# Assert
+	assert_int(out.events).is_equal(EV_8)
+
+
+func test_stale_view_with_no_records_is_empty_and_ineligible() -> void:
+	# Arrange
+	var v := _view()
+	v.mark_stale()
+	var out := NetKartRecord.new()
+	# Act
+	var state: int = v.sample(_t(T64), SIM, out)
+	# Assert
+	assert_int(state).is_equal(RemoteKartView.SampleState.EMPTY)
+	assert_bool(v.contact_eligible(state)).is_false()
+
+
+func test_push_refuses_a_rotation_that_is_not_unit_length() -> void:
+	# Arrange
+	var v := _view()
+	var r := _rec(T64, 0, POS_A, VEL_A)
+	r.rotation = ROT_NOT_UNIT
+	# Act / Assert
+	assert_bool(v.push(r)).is_false()
+	assert_int(v.buffered_count()).is_equal(0)
+
+
+func test_push_refuses_a_rotation_that_is_not_finite() -> void:
+	# Arrange
+	var v := _view()
+	var r := _rec(T64, 0, POS_A, VEL_A)
+	r.rotation = Quaternion(NAN, 0.0, 0.0, 1.0)
+	# Act / Assert
+	assert_bool(v.push(r)).is_false()
+	assert_int(v.buffered_count()).is_equal(0)
+
+
+func test_set_with_a_bad_or_repeated_slot_is_not_valid() -> void:
+	# Arrange
+	var repeated: Array[int] = [2, 2]
+	var out_of_range: Array[int] = [RaceLayout.MAX_SLOTS]
+	var unordered: Array[int] = [5, 2]
+	var good: Array[int] = [2, 5]
+	# Act / Assert: the bad slot is skipped, the good ones stay usable
+	var s := _make_set(repeated)
+	assert_bool(s.is_valid()).is_false()
+	assert_int(s.remote_count()).is_equal(1)
+	assert_bool(_make_set(out_of_range).is_valid()).is_false()
+	assert_int(_make_set(unordered).remote_count()).is_equal(1)
+	assert_bool(_make_set(unordered).is_valid()).is_false()
+	assert_bool(_make_set(good).is_valid()).is_true()

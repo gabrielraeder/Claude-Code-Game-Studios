@@ -9,17 +9,27 @@ extends RefCounted
 ##
 ## Teleport epoch. A pushed record is teleported when it is the first one buffered since construction or [method clear],
 ## or when its 3-bit epoch differs from the previous buffered record's. A dropped flagged record therefore still shows as an
-## epoch change on the next record. Nothing else (no flag bit, no distance heuristic) marks a teleport.
+## epoch change on the next record. Nothing else (no flag bit, no distance heuristic) marks a teleport. The epoch is 3 bits
+## (ADR-0006 section 5), so it aliases: a run of exactly 8 teleports between two buffered records (or any multiple of 8)
+## looks like no change and is not reported. [member last_push_teleported] tells the caller (NetMetrics, story 047) what
+## the last accepted push decided, so it never repeats this logic.
+##
+## Orientation. [member NetKartRecord.rotation] is the source of truth: [method push] reads it, never
+## [member NetKartRecord.basis], and refuses a record whose rotation is not finite or not unit length
+## ([method Quaternion.is_normalized]). The decoder ([method SnapshotCodec.read_record]) fills rotation, normalised.
+## Samples rebuild out.basis from the sampled rotation.
 ##
 ## Sampling at time t (already minus view_delay; record time = tick x tick_dt):
-## - no record: EMPTY, `out` untouched except `slot` and `events` (0); the kart is not drawn;
+## - no record: EMPTY, `out` untouched except `slot` and `events` (0); the kart is not drawn. A STALE view with no
+##   records also returns EMPTY (EMPTY wins over STALE);
 ## - before the oldest record: the oldest is held (HELD);
 ## - between a and b (a.t <= t < b.t): position, velocity, speed, steer, throttle and distance are lerped, the orientation
 ##   slerped, every other field taken from a (INTERPOLATED). If b is teleported, a is held until b.t (HELD), never lerped
 ##   across the jump; at b.t the sample is b;
 ## - at the newest record's time: the newest (INTERPOLATED);
 ## - past the newest: position moves along the newest velocity for `min(t - newest.t, max_extrapolation)`, then stops;
-##   everything else is held (EXTRAPOLATED). [member extrapolated_for] is `t - newest.t`, uncapped;
+##   everything else is held, including `distance` and `lap`, which are not extrapolated (EXTRAPOLATED).
+##   [member extrapolated_for] is `t - newest.t`, uncapped;
 ## - after [method mark_stale]: the same pose (so it stops at the extrapolation cap), state STALE.
 ##
 ## Once-only reporting. Each [enum Consumer] has its own cursor: the newest tick already reported to it. A sample reports
@@ -30,7 +40,10 @@ extends RefCounted
 ## newest such record's time, so a full ring loses no event (its report can come later than the older ones' times).
 ##
 ## Contact eligibility ([method contact_eligible]): not EMPTY, not STALE, and [member extrapolated_for] not past
-## `contact_extrapolation_max` (ADR-0003 v4, ADR-0006 section 8). Remote karts never run collision queries.
+## `contact_extrapolation_max` (ADR-0003 v4, ADR-0006 section 8). It reads [member extrapolated_for], so it answers for
+## the last [method sample] call only: call it right after that sample, with the state it returned. HELD (before the
+## oldest record, or holding a until a teleported b) is eligible, with no cap on how old the held record is.
+## Remote karts never run collision queries.
 ##
 ## Parameters. ADR-0006 "Sync parameters" puts them in `NetConfig` (`snapshot_buffer_size` 40, `max_extrapolation`
 ## 0.25 s, `contact_extrapolation_max` 0.1 s). `contact_extrapolation_max` does not exist yet (story 047), so all three
@@ -72,6 +85,10 @@ const MIN_BUFFER_SIZE: int = 2
 var extrapolated_for: float = 0.0
 ## True when the last [method sample] passed a teleported record not yet reported to that consumer.
 var teleported: bool = false
+## True when the last accepted [method push] was a teleport (first record since construction or [method clear], or an
+## epoch change). Unchanged by a refused push; false after [method clear]. NetMetrics (story 047) reads it right after a
+## push to leave teleports out of the prediction error.
+var last_push_teleported: bool = false
 
 var _slot: int = 0
 var _capacity: int = 1
@@ -124,14 +141,17 @@ func _init(slot: int, buffer_size: int, max_extrapolation: float, contact_extrap
 
 
 ## Copies rec into the ring. Returns false, and changes nothing, when rec is for another slot, its tick is not newer than
-## the newest buffered (duplicate or older), or the view is STALE. The first record since construction or [method clear],
-## or one whose epoch differs from the previous buffered record's, is marked teleported.
+## the newest buffered (duplicate or older), the view is STALE, or rec.rotation is not finite or not normalised. The
+## first record since construction or [method clear], or one whose epoch differs from the previous buffered record's,
+## is marked teleported, and [member last_push_teleported] says which.
 ## [codeblock]
 ## if not view.push(rec):
 ##     pass   # duplicate or reorder: normal on an unreliable channel, not an anomaly
 ## [/codeblock]
 func push(rec: NetKartRecord) -> bool:
 	if _stale or rec.slot != _slot or rec.tick <= _newest_tick:
+		return false
+	if not rec.rotation.is_finite() or not rec.rotation.is_normalized():
 		return false
 	var is_teleport: bool = not _has_epoch_baseline or rec.teleport_epoch != _epoch_baseline
 	var idx: int
@@ -147,6 +167,7 @@ func push(rec: NetKartRecord) -> bool:
 	_newest_tick = rec.tick
 	_epoch_baseline = rec.teleport_epoch
 	_has_epoch_baseline = true
+	last_push_teleported = is_teleport
 	return true
 
 
@@ -158,10 +179,10 @@ func push(rec: NetKartRecord) -> bool:
 ## var state: int = view.sample(tick * SIM_DT - view_delay, RemoteKartView.Consumer.SIM, scratch)
 ## [/codeblock]
 func sample(t: float, consumer: int, out: NetKartRecord) -> int:
-	if consumer < 0 or consumer >= CONSUMER_COUNT or not is_finite(t):
-		return REFUSED
 	extrapolated_for = 0.0
 	teleported = false
+	if consumer < 0 or consumer >= CONSUMER_COUNT or not is_finite(t):
+		return REFUSED
 	out.slot = _slot
 	out.events = 0
 	if _count == 0:
@@ -184,14 +205,7 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 			state = SampleState.HELD
 		else:
 			var b: NetKartRecord = _ring[ib]
-			var w: float = (t - ta) / (float(b.tick) * _tick_dt - ta)
-			out.position = a.position.lerp(b.position, w)
-			out.velocity = a.velocity.lerp(b.velocity, w)
-			out.rotation = a.rotation.slerp(b.rotation, w)
-			out.speed = lerpf(a.speed, b.speed, w)
-			out.steer = lerpf(a.steer, b.steer, w)
-			out.throttle = lerpf(a.throttle, b.throttle, w)
-			out.distance = lerpf(a.distance, b.distance, w)
+			_interpolate(a, b, (t - ta) / (float(b.tick) * _tick_dt - ta), out)
 	out.basis = Basis(out.rotation)
 	if _stale:
 		state = SampleState.STALE
@@ -200,7 +214,8 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 
 
 ## Whether the kart may take part in contact, for the state the last [method sample] returned: not EMPTY, not STALE, not
-## [constant REFUSED], and [member extrapolated_for] not past contact_extrapolation_max.
+## [constant REFUSED], and [member extrapolated_for] not past contact_extrapolation_max. It pairs with the last sample
+## only (it reads [member extrapolated_for]); HELD is eligible with no age cap (owner decision pending, story 046 review).
 ## [codeblock]
 ## var state: int = view.sample(t, RemoteKartView.Consumer.SIM, scratch)
 ## if view.contact_eligible(state):
@@ -263,6 +278,7 @@ func clear() -> void:
 	_stale = false
 	extrapolated_for = 0.0
 	teleported = false
+	last_push_teleported = false
 	for c: int in CONSUMER_COUNT:
 		_cursor[c] = NO_TICK
 		_pending_tick[c] = NO_TICK
@@ -295,17 +311,19 @@ func _report(t: float, consumer: int) -> int:
 		_pending_tick[consumer] = NO_TICK
 		_pending_events[consumer] = 0
 		_pending_teleported[consumer] = 0
+	# Newest to oldest: stop at the first record already reported; skip records still in the future of t. The OR is
+	# order-free, and the cursor takes the newest tick reported.
 	var reported: int = _cursor[consumer]
-	for k: int in _count:
+	for k: int in range(_count - 1, -1, -1):
 		var idx: int = (_head + k) % _capacity
 		var rec: NetKartRecord = _ring[idx]
-		if rec.tick <= reported:
-			continue
-		if float(rec.tick) * _tick_dt > t:
+		if rec.tick <= _cursor[consumer]:
 			break
+		if float(rec.tick) * _tick_dt > t:
+			continue
 		events |= rec.events
 		any_teleport = any_teleport or _ring_teleported[idx] == 1
-		reported = rec.tick
+		reported = maxi(reported, rec.tick)
 	_cursor[consumer] = reported
 	teleported = any_teleport
 	return events
@@ -320,6 +338,18 @@ func _keep_unreported(idx: int) -> void:
 			_pending_events[c] |= rec.events
 			if _ring_teleported[idx] == 1:
 				_pending_teleported[c] = 1
+
+
+## Writes the continuous fields lerped (slerped for the rotation) from a to b at weight w into out; the discrete fields
+## stay as copied from a.
+static func _interpolate(a: NetKartRecord, b: NetKartRecord, w: float, out: NetKartRecord) -> void:
+	out.position = a.position.lerp(b.position, w)
+	out.velocity = a.velocity.lerp(b.velocity, w)
+	out.rotation = a.rotation.slerp(b.rotation, w)
+	out.speed = lerpf(a.speed, b.speed, w)
+	out.steer = lerpf(a.steer, b.steer, w)
+	out.throttle = lerpf(a.throttle, b.throttle, w)
+	out.distance = lerpf(a.distance, b.distance, w)
 
 
 ## Field-by-field copy; no allocation (every field is a value type).

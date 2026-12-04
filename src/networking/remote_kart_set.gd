@@ -7,7 +7,8 @@ extends RefCounted
 ## (native/src/race/race_layout.h, mirrored by [RaceLayout]): one row of [constant RaceLayout.REMOTE_STRIDE] floats per
 ## remote slot, in slot order: position (3) at [constant RaceLayout.SNAP_POS], basis columns x, y, z (9) at
 ## [constant RaceLayout.SNAP_BASIS], velocity (3) at [constant RaceLayout.SNAP_VEL], forward speed at
-## [constant RaceLayout.SNAP_SPEED]. It returns the contact-eligible mask: bit s set for each remote slot s that is
+## [constant RaceLayout.SNAP_SPEED]. The remote row carries no `distance`: the broadphase distance is the sampled one, held
+## (not extrapolated) past the newest record, read through [method sampled]. It returns the contact-eligible mask: bit s set for each remote slot s that is
 ## contact-eligible ([method RemoteKartView.contact_eligible]). An EMPTY view writes a zero position, the identity basis and
 ## zero velocity and speed (finite, and ineligible). The sampled `distance`, `lap`, `events` (once-only for the consumer)
 ## and the rest of each record stay readable through [method sampled]; [member RemoteKartView.teleported] through
@@ -42,10 +43,12 @@ var _views: Array[RemoteKartView] = []
 var _samples: Array[NetKartRecord] = []
 ## Slot to index in `_slots`, -1 when the slot is not remote. Sized RaceLayout.MAX_SLOTS.
 var _index_of: PackedInt32Array = PackedInt32Array()
+var _valid: bool = true
 
 
 ## remote_slots: the remote slots, ascending, each in [0, RaceLayout.MAX_SLOTS), as in RaceSim's slot roles. The other
-## arguments go to every [RemoteKartView].
+## arguments go to every [RemoteKartView]. A slot out of range, repeated or out of order is skipped, the set is not
+## valid ([method is_valid]) and one push_error names the problem: a setup bug, reported once here, never per packet.
 ## [codeblock]
 ## var remotes := RemoteKartSet.new(PackedInt32Array([1, 4]), cfg.snapshot_buffer_size, cfg.max_extrapolation,
 ##         cfg.contact_extrapolation_max, NativeBootCheck.SIM_DT)
@@ -56,15 +59,26 @@ func _init(remote_slots: PackedInt32Array, buffer_size: int, max_extrapolation: 
 	_index_of.fill(-1)
 	var previous: int = -1
 	for slot: int in remote_slots:
-		assert(slot > previous and slot < RaceLayout.MAX_SLOTS,
-				"RemoteKartSet: remote slots must ascend and lie in [0, RaceLayout.MAX_SLOTS)")
 		if slot <= previous or slot >= RaceLayout.MAX_SLOTS:
+			_valid = false
 			continue
 		previous = slot
 		_index_of[slot] = _slots.size()
 		_slots.append(slot)
 		_views.append(RemoteKartView.new(slot, buffer_size, max_extrapolation, contact_extrapolation_max, tick_dt))
 		_samples.append(NetKartRecord.new())
+	if not _valid:
+		push_error("RemoteKartSet: remote slots must be unique, ascending and in [0, RaceLayout.MAX_SLOTS); got %s"
+				% str(remote_slots))
+
+
+## False when construction skipped a bad, repeated or out-of-order slot. The composition root checks it once at setup.
+## [codeblock]
+## var remotes := RemoteKartSet.new(remote_slots, ...)
+## assert(remotes.is_valid())
+## [/codeblock]
+func is_valid() -> bool:
+	return _valid
 
 
 ## Number of remote slots (rows in [method sample_into_packed]).
@@ -175,4 +189,4 @@ func clear() -> void:
 static func _write_vec(buf: PackedFloat32Array, offset: int, v: Vector3) -> void:
 	buf[offset] = v.x
 	buf[offset + 1] = v.y
-	buf[offset + VEC3_FLOATS - 1] = v.z
+	buf[offset + 2] = v.z   # third float of the Vector3: a layout index, not tuning
