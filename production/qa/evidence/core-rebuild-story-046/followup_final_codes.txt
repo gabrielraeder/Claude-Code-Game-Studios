@@ -1,0 +1,29 @@
+head 9ec3912 uncommitted_in_changed_files 0
+parse res://src/networking/remote_kart_view.gd 0
+parse res://tests/unit/networking/remote_kart_view_test.gd 0
+build_native_check 0
+core_greps 1
+FAIL native suites call the shared hash helper (a suite names a native class and does not preload native_test_guard.gd and call .problem( inside before())
+unit 100
+  res://tests/unit/kart/kart_body_platform_test.gd > test_kart_driving_on_a_turning_disc_keeps_its_velocity_relative_to_the_disc FAILED 7ms
+clock_sync measured sweep +/-15 ms each way: 59 / 60 under 5 ms by 8 s; 49 / 60 stay under from 8 s to 30 s; median settle 1.850037 s
+clock_sync measured sweep +/-30 ms each way (not asserted): 53 / 60 under 5 ms by 8 s; 14 / 60 stay under from 8 s to 30 s; median settle 21.717101 s
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+Overall Summary: 1063 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+golden constant 1
+regression 1
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+FAIL native_negative (the guards fail on what they guard) (exit 1, 2 FAIL/NOT RUN case(s), see native_negative.txt)
+FAIL core_greps (boundary greps) (exit 1, 1 FAIL rule(s), see core_greps.txt)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+WARN net_stress_test lead sequences: 2 distinct (known: TD-011 frozen near-tie lead divergence), see net_stress.txt
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT FAIL: 2 check(s) failed (10/10: native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces) warnings=1 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-046/followup_final_regression)
+finished

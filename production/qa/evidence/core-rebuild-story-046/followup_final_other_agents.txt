@@ -1,0 +1,17 @@
+Failures in the story 046 follow-up gates (run on 9ec3912) that come from other agents' in-progress files, recorded and
+not fixed (process rule). git status of the working tree at the time:
+  M native/src/kart/kart_body.cpp, M native/src/kart/kart_body.h, M tests/unit/kart/kart_body_platform_test.gd
+  ?? tests/unit/kart/zz_lp8_probe_test.gd (an untracked probe suite)
+- core_greps exit 1: "native suites call the shared hash helper" names tests/unit/kart/zz_lp8_probe_test.gd (untracked,
+  not this story's).
+- full unit: 1 failure, tests/unit/kart/kart_body_platform_test.gd >
+  test_kart_driving_on_a_turning_disc_keeps_its_velocity_relative_to_the_disc (a modified, uncommitted kart test with
+  modified, uncommitted native kart_body sources). Every networking suite passed; golden hash test PASSED.
+- regression 8/10 PASS, 2 FAIL, both from the same in-progress files:
+  - core_greps: the same zz_lp8_probe_test.gd rule as above;
+  - native_negative: classdb_fed_greps_on_the_real_tree_pass (the same core_greps rule) and final_check_passes (stale
+    DLL: native sources hash a7ad1524... differs from the DLLs' 3f20a653...; native/src/kart/kart_body.{h,cpp} are
+    modified and uncommitted by the native kart agent; build_native --check at the start of this gate run passed, so
+    they changed during the run).
+  bot_race, item_net, bump, net_stress (WARN TD-011, known), track_check x2, trace capture and trace compare vs golden
+  all PASS. Golden hash test PASSED; GOLDEN_RUN_SHA256 1714af9c... unchanged.
