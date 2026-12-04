@@ -1,0 +1,34 @@
+head 1750add
+hop_only_pays build 0
+hop_only_pays unit 100
+hop_only_pays Statistics: 21 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 288ms
+hop_only_pays test_a_hop_only_flight_pays_nothing FAILED 7ms
+window_exclusive build 0
+window_exclusive unit 100
+window_exclusive Statistics: 21 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 308ms
+window_exclusive test_bad_copy_values_are_refused_and_change_nothing FAILED 16ms
+window_exclusive test_dt_0_steps_do_not_advance_the_since_hop_timer FAILED 6ms
+window_exclusive test_press_0_30_s_before_takeoff_and_airtime_0_25_pays_0_7_on_landing FAILED 7ms
+window_exclusive test_press_0_30_s_pays_and_0_32_s_pays_nothing_at_a_0_02_s_step FAILED 10ms
+window_exclusive test_the_trick_boost_merges_by_max FAILED 7ms
+window_exclusive test_the_trick_event_is_reported_by_the_next_step_only FAILED 7ms
+window_exclusive test_trick_pays_once_and_a_second_flight_without_a_press_pays_nothing FAILED 7ms
+airtime_exclusive build 0
+airtime_exclusive unit 100
+airtime_exclusive Statistics: 21 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 289ms
+airtime_exclusive test_press_0_30_s_before_takeoff_and_airtime_0_25_pays_0_7_on_landing FAILED 8ms
+airtime_exclusive test_press_0_30_s_pays_and_0_32_s_pays_nothing_at_a_0_02_s_step FAILED 9ms
+pad_event_every_tick build 0
+pad_event_every_tick unit 100
+pad_event_every_tick Statistics: 21 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 291ms
+pad_event_every_tick test_airborne_over_a_pad_neither_refreshes_nor_forgets_the_pad FAILED 7ms
+pad_event_every_tick test_pad_on_3_consecutive_ticks_refreshes_the_boost_each_tick_and_emits_pad_boosted_once FAILED 7ms
+no_step13_copy build 0
+no_step13_copy unit 100
+no_step13_copy Statistics: 36 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 785ms
+no_step13_copy test_a_flight_without_a_press_pays_no_trick_through_race_sim FAILED 11ms
+no_step13_copy test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick FAILED 10ms
+restored_diff_lines 0
+restore build 0
+restore check 0
+finished

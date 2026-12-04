@@ -1,0 +1,20 @@
+head 04ef60f native_tests_diff_lines 0
+parse tests/unit/drive/drive_trick_pads_test.gd 0
+parse tests/unit/drive/drive_hits_start_test.gd 0
+parse tests/unit/drive/drive_drift_end_test.gd 0
+parse tests/unit/drive/drive_drift_test.gd 0
+parse tests/unit/drive/drive_steer_test.gd 0
+parse tests/unit/drive/drive_speed_test.gd 0
+parse tests/unit/drive/drive_fixtures.gd 0
+parse tests/unit/race/race_sim_drive_wiring_test.gd 0
+build 0
+check 0
+core_greps 0
+exit_safety 0
+unit 100
+  res://tests/unit/course/course_data_schema_test.gd > test_main_route_picks_the_lowest_index_main_and_skips_null FAILED 5ms
+Statistics: 19 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 246ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 19ms
+Overall Summary: 894 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+finished

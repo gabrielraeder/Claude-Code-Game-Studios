@@ -1,0 +1,653 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_press_0_30_s_before_takeoff_and_airtime_0_25_pays_0_7_on_landing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_press_0_30_s_before_takeoff_and_airtime_0_25_pays_0_7_on_landing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_press_0_30_s_pays_and_0_32_s_pays_nothing_at_a_0_02_s_step[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_press_0_30_s_pays_and_0_32_s_pays_nothing_at_a_0_02_s_step[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_tick_past_the_window_pays_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_tick_past_the_window_pays_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airtime_0_24_pays_nothing_and_disarms[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airtime_0_24_pays_nothing_and_disarms[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_press_in_the_air_does_not_arm_a_trick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_press_in_the_air_does_not_arm_a_trick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dt_0_steps_do_not_advance_the_since_hop_timer[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dt_0_steps_do_not_advance_the_since_hop_timer[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_trick_pays_once_and_a_second_flight_without_a_press_pays_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_trick_pays_once_and_a_second_flight_without_a_press_pays_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_second_landing_copy_without_a_takeoff_pays_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_second_landing_copy_without_a_takeoff_pays_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_hop_only_flight_pays_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_hop_only_flight_pays_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_landing_forgets_the_press[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_landing_forgets_the_press[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_trick_event_is_reported_by_the_next_step_only[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_trick_event_is_reported_by_the_next_step_only[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_trick_boost_merges_by_max[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_trick_boost_merges_by_max[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_landing_payload_is_kept[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_landing_payload_is_kept[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_disarms_the_trick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_disarms_the_trick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_on_3_consecutive_ticks_refreshes_the_boost_each_tick_and_emits_pad_boosted_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pad_on_3_consecutive_ticks_refreshes_the_boost_each_tick_and_emits_pad_boosted_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_leaving_and_reentering_a_pad_emits_pad_boosted_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_leaving_and_reentering_a_pad_emits_pad_boosted_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airborne_over_a_pad_neither_refreshes_nor_forgets_the_pad[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airborne_over_a_pad_neither_refreshes_nor_forgets_the_pad[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_pad_boost_merges_by_max[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_pad_boost_merges_by_max[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_the_on_pad_flag[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_clears_the_on_pad_flag[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_every_trick_and_pad_method[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: DriveState.take_air_events: the object is not built (use DriveState.create)
+   at: godot::DriveState::take_air_events (src\drive\drive_state.cpp:500)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:404)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_trick_and_pad_method (res://tests/unit/drive/drive_trick_pads_test.gd:415)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.take_pad: the object is not built (use DriveState.create)
+   at: godot::DriveState::take_pad (src\drive\drive_state.cpp:507)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:405)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_trick_and_pad_method (res://tests/unit/drive/drive_trick_pads_test.gd:415)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.is_trick_armed: the object is not built (use DriveState.create)
+   at: godot::DriveState::is_trick_armed (src\drive\drive_state.cpp:623)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:408)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_trick_and_pad_method (res://tests/unit/drive/drive_trick_pads_test.gd:417)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_last_land_airtime: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_last_land_airtime (src\drive\drive_state.cpp:624)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:409)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_trick_and_pad_method (res://tests/unit/drive/drive_trick_pads_test.gd:417)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_last_land_impact: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_last_land_impact (src\drive\drive_state.cpp:625)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:410)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_trick_and_pad_method (res://tests/unit/drive/drive_trick_pads_test.gd:417)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.get_last_land_hop_airborne: the object is not built (use DriveState.create)
+   at: godot::DriveState::get_last_land_hop_airborne (src\drive\drive_state.cpp:626)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:411)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_unbuilt_state_refuses_every_trick_and_pad_method (res://tests/unit/drive/drive_trick_pads_test.gd:417)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unbuilt_state_refuses_every_trick_and_pad_method[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bad_copy_values_are_refused_and_change_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: DriveState.take_air_events: airtime must be finite and >= 0
+   at: godot::DriveState::take_air_events (src\drive\drive_state.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:425)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_bad_copy_values_are_refused_and_change_nothing (res://tests/unit/drive/drive_trick_pads_test.gd:425)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.take_air_events: airtime must be finite and >= 0
+   at: godot::DriveState::take_air_events (src\drive\drive_state.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:426)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_bad_copy_values_are_refused_and_change_nothing (res://tests/unit/drive/drive_trick_pads_test.gd:426)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.take_air_events: impact must be finite and >= 0
+   at: godot::DriveState::take_air_events (src\drive\drive_state.cpp:502)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:427)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_bad_copy_values_are_refused_and_change_nothing (res://tests/unit/drive/drive_trick_pads_test.gd:427)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.take_pad: seconds must be finite and >= 0
+   at: godot::DriveState::take_pad (src\drive\drive_state.cpp:508)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:428)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_bad_copy_values_are_refused_and_change_nothing (res://tests/unit/drive/drive_trick_pads_test.gd:428)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: DriveState.take_pad: seconds must be finite and >= 0
+   at: godot::DriveState::take_pad (src\drive\drive_state.cpp:508)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/drive/drive_trick_pads_test.gd:429)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [3] test_bad_copy_values_are_refused_and_change_nothing (res://tests/unit/drive/drive_trick_pads_test.gd:429)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/drive/drive_trick_pads_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bad_copy_values_are_refused_and_change_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 21 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 284ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_on_grass_settles_at_14_158_through_race_sim[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_on_grass_settles_at_14_158_through_race_sim[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_on_road_passes_the_grass_speed_through_race_sim[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cart_on_road_passes_the_grass_speed_through_race_sim[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drive_reads_the_body_speed_on_the_same_tick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drive_reads_the_body_speed_on_the_same_tick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_place_resets_the_drive_state_and_stops_the_kart[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_place_resets_the_drive_state_and_stops_the_kart[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_body_moves_in_step_bodies_not_in_step_drive[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_body_moves_in_step_bodies_not_in_step_drive[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_bodies_before_step_drive_is_refused_and_no_body_moves[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: RaceSim.step_bodies: stage called out of order
+   at: godot::RaceSim::step_bodies (src\race\race_sim.cpp:614)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:227)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_step_bodies_before_step_drive_is_refused_and_no_body_moves (res://tests/unit/race/race_sim_drive_wiring_test.gd:227)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_bodies_before_step_drive_is_refused_and_no_body_moves[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_remote_slot_has_no_body_and_bot_has_a_neutral_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: RaceSim.slot_grounded: the slot has no body
+   at: godot::RaceSim::slot_grounded (src\race\race_sim.cpp:992)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:242)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_remote_slot_has_no_body_and_bot_has_a_neutral_one (res://tests/unit/race/race_sim_drive_wiring_test.gd:242)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.slot_surface_id: the slot has no body
+   at: godot::RaceSim::slot_surface_id (src\race\race_sim.cpp:999)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:243)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_remote_slot_has_no_body_and_bot_has_a_neutral_one (res://tests/unit/race/race_sim_drive_wiring_test.gd:243)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_remote_slot_has_no_body_and_bot_has_a_neutral_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 17ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collision_stage_is_part_of_step_bodies_and_not_all_of_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collision_stage_is_part_of_step_bodies_and_not_all_of_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scripted_run_matches_the_golden_hash_of_this_machine[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scripted_run_matches_the_golden_hash_of_this_machine[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_identical_runs_give_bit_equal_snapshots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_identical_runs_give_bit_equal_snapshots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_body_events_are_cleared_before_each_step[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_body_events_are_cleared_before_each_step[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_held_slot_body_is_not_stepped_or_cleared[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_held_slot_body_is_not_stepped_or_cleared[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_held_slot_publishes_the_teleported_event_on_its_first_tick_only[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_held_slot_publishes_the_teleported_event_on_its_first_tick_only[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_drive_tick_after_place_reads_surface_zero_whatever_is_underneath[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_drive_tick_after_place_reads_surface_zero_whatever_is_underneath[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_distinct_driver_rows_reach_their_own_local_slots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_distinct_driver_rows_reach_their_own_local_slots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_swapped_driver_rows_move_the_other_local_slot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_swapped_driver_rows_move_the_other_local_slot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 17ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_local_slot_reads_back_its_own_row_through_debug_drive[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_local_slot_reads_back_its_own_row_through_debug_drive[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kart_crossing_from_grass_to_road_speeds_up_the_drive_follows_the_surface_each_tick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kart_crossing_from_grass_to_road_speeds_up_the_drive_follows_the_surface_each_tick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_slots_on_different_surfaces_settle_at_their_own_speeds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_two_slots_on_different_surfaces_settle_at_their_own_speeds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_published_row_carries_surface_id_and_event_bits_and_clears_them_next_tick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_published_row_carries_surface_id_and_event_bits_and_clears_them_next_tick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airborne_kart_gets_no_grip_from_the_drive_stage[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_airborne_kart_gets_no_grip_from_the_drive_stage[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unknown_surface_counter_counts_through_race_sim_and_survives_place[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unknown_surface_counter_counts_through_race_sim_and_survives_place[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_some_body_keys_but_not_all_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_some_body_keys_but_not_all_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_a_bad_slot_entry_names_the_slot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_a_bad_slot_entry_names_the_slot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_an_unbuilt_query_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_an_unbuilt_query_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_a_bad_surface_table_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: setup.slot_vehicles[0]: surfaces key 'schema_version' is missing
+   at: godot::RaceSim::create (src\race\race_sim.cpp:348)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:572)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_with_a_bad_surface_table_is_refused (res://tests/unit/race/race_sim_drive_wiring_test.gd:572)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_a_bad_surface_table_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_a_bad_config_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_a_bad_config_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_slot_vehicles_that_is_not_an_array_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_slot_vehicles_that_is_not_an_array_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_a_remote_slot_given_a_vehicle_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_a_remote_slot_given_a_vehicle_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_the_largest_slot_count_builds_every_body[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_with_the_largest_slot_count_builds_every_body[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 33ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_query_disposed_before_the_sim_refuses_begin_tick_and_changes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: RaceSim.begin_tick: the CollisionQuery of the setup was disposed before the RaceSim (dispose the RaceSim first)
+   at: godot::RaceSim::begin_tick (src\race\race_sim.cpp:531)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:617)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_query_disposed_before_the_sim_refuses_begin_tick_and_changes_nothing (res://tests/unit/race/race_sim_drive_wiring_test.gd:617)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_query_disposed_before_the_sim_refuses_begin_tick_and_changes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_without_body_keys_has_no_bodies[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: RaceSim.slot_grounded: the slot has no body
+   at: godot::RaceSim::slot_grounded (src\race\race_sim.cpp:992)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:626)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_without_body_keys_has_no_bodies (res://tests/unit/race/race_sim_drive_wiring_test.gd:626)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_setup_without_body_keys_has_no_bodies[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_place_with_a_basis_that_has_no_heading_is_refused_and_changes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: RaceSim.place: the basis has no heading on its up plane
+   at: godot::RaceSim::place (src\race\race_sim.cpp:822)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:635)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_with_a_basis_that_has_no_heading_is_refused_and_changes_nothing (res://tests/unit/race/race_sim_drive_wiring_test.gd:635)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_place_with_a_basis_that_has_no_heading_is_refused_and_changes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dispose_releases_the_bodies_and_leaves_the_query_to_the_caller[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dispose_releases_the_bodies_and_leaves_the_query_to_the_caller[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 10ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.000000[0m
+ in range between
+ [38;2;30;144;255m0.700000[0m <> [38;2;30;144;255m0.700000[0m[0m[38;2;173;216;230m	at 'test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick' in res://tests/unit/race/race_sim_drive_wiring_test.gd:682[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting to be greater than or equal:[0m
+ [38;2;30;144;255m0.250000[0m but was [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick' in res://tests/unit/race/race_sim_drive_wiring_test.gd:683[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.000000[0m
+ in range between
+ [38;2;30;144;255m13.999995[0m <> [38;2;30;144;255m13.999995[0m[0m[38;2;173;216;230m	at 'test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick' in res://tests/unit/race/race_sim_drive_wiring_test.gd:684[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.000000[0m
+ in range between
+ [38;2;30;144;255m0.700000[0m <> [38;2;30;144;255m0.700000[0m[0m[38;2;173;216;230m	at 'test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick' in res://tests/unit/race/race_sim_drive_wiring_test.gd:686[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m4[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick' in res://tests/unit/race/race_sim_drive_wiring_test.gd:688[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_flight_without_a_press_pays_no_trick_through_race_sim[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_drive_wiring_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_flight_without_a_press_pays_no_trick_through_race_sim[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 11ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting to be greater than or equal:[0m
+ [38;2;30;144;255m0.250000[0m but was [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_a_flight_without_a_press_pays_no_trick_through_race_sim' in res://tests/unit/race/race_sim_drive_wiring_test.gd:699[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 36 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 785ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 57 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (2/2)[0m
+[38;2;233;150;122mExecuted test cases : (57/57)[0m
+[38;2;233;150;122mTotal execution time: 1s 69ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_354/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_354/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
