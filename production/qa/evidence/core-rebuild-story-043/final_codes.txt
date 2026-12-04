@@ -1,0 +1,34 @@
+head ee8449b story_files_diff_lines 0
+parse src/networking/net_kart_record.gd 0
+parse src/networking/snapshot_codec.gd 0
+parse tests/unit/networking/snapshot_codec_test.gd 0
+check 0
+core_greps 0
+unit 0
+  res://tests/unit/networking/snapshot_codec_test.gd > test_sizes_record_41_header_2_and_twelve_records_494 PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_read_header_valid_packets_return_their_count PASSED 4ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_read_header_wrong_version_byte_returns_minus_one PASSED 4ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_read_header_short_or_inconsistent_buffer_returns_minus_one PASSED 4ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_read_record_short_buffer_or_bad_offset_returns_false PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_read_record_non_finite_f16_or_f32_returns_false_and_leaves_out_untouched PASSED 4ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_record_round_trip_keeps_every_field PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_record_flags_hold_every_bit_and_the_full_epoch_range PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_record_lap_clamps_and_events_keep_low_byte PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_write_record_refuses_unencodable_fields_and_writes_nothing PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_position_grid_with_both_edges_and_2000_round_trips_within_0_123_mm PASSED 66ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_position_seeded_random_round_trips_within_0_123_mm PASSED 83ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_position_range_edges_decode_exactly PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_position_out_of_range_clamps_and_sets_position_clamped PASSED 6ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_rotation_ten_thousand_seeded_quaternions_within_0_28_deg_with_w_non_negative PASSED 34ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_rotation_adversarial_corners_within_0_28_deg_with_w_non_negative PASSED 33ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_rotation_named_cases_including_w_zero_and_negative_w_input PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_rotation_scaled_basis_encodes_its_rotation PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_half_seeded_sweep_within_bounds_and_mean_signed_error_near_zero PASSED 46ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_half_rounds_to_nearest_even_not_toward_zero PASSED 4ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_half_70000_encodes_as_65504_not_inf PASSED 5ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_u16_milliseconds_bounds_hold PASSED 80ms
+  res://tests/unit/networking/snapshot_codec_test.gd > test_snorm8_bounds_hold PASSED 81ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+Overall Summary: 807 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+finished

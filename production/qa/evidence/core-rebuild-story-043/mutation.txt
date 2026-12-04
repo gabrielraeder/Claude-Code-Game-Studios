@@ -1,0 +1,23 @@
+head a664eb8
+mutant truncate_half exit 100 killed
+  test_half_seeded_sweep_within_bounds_and_mean_signed_error_near_zero FAILED 42ms
+Statistics: 19 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 432ms
+Overall Summary: 19 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_decode_w_flip exit 100 killed
+  test_rotation_ten_thousand_seeded_quaternions_within_0_28_deg_with_w_non_negative FAILED 35ms
+Statistics: 15 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 340ms
+Overall Summary: 15 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_clamp_flag exit 100 killed
+  test_position_out_of_range_clamps_and_sets_position_clamped FAILED 6ms
+Statistics: 14 test cases | 0 errors | 15 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 321ms
+Overall Summary: 14 test cases | 0 errors | 15 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_version_check exit 100 killed
+  test_read_header_wrong_version_byte_returns_minus_one FAILED 5ms
+Statistics: 3 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 61ms
+Overall Summary: 3 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_finite_check exit 100 killed
+  test_read_record_non_finite_f16_or_f32_returns_false_and_leaves_out_untouched FAILED 6ms
+Statistics: 6 test cases | 0 errors | 30 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 114ms
+Overall Summary: 6 test cases | 0 errors | 30 failures | 0 flaky | 0 skipped | 0 orphans |
+restored diff lines 0
+finished
