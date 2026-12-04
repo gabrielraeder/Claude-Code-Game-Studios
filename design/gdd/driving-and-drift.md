@@ -196,7 +196,8 @@ the air.
 
 #### 3.1.7 Surfaces (`_update_surface`, `_clear_surface_tail`, TD-004)
 
-- Grounded: the surface under the kart is sampled each tick. Airborne: the last surface is kept.
+- Grounded: the surface under the kart is sampled each tick. Airborne: the last surface is kept — the
+  caller passes the last ground surface id, so the tail keeps counting on that id.
 - **Surface in force** (`surface_effect`):
   - on a surface with `tail_time > 0` (slick): the tail timer is set to that surface's `tail_time` every
     tick; the surface is in force;
@@ -207,8 +208,9 @@ the air.
 - A respawn clears the tail (TD-004).
 - **New-core rule (parity):** road (id 0), `boost_pad` and `trick_ramp` must behave as the frozen
   "no surface" branch — neutral handling and the tail keeps counting down — because in the frozen game
-  pads and ramps were not surface zones and did not end a slick's tail. **INTENT UNKNOWN** whether the
-  owner wants a pad to cut a slick tail; matching the frozen behaviour is the default.
+  pads and ramps were not surface zones and did not end a slick's tail. **Resolved (owner,
+  2026-12-04):** a boost pad or trick ramp does **not** cut a slick tail; neutral surfaces count it
+  down, as frozen.
 
 #### 3.1.8 Hits and slowdowns (`hit`, `apply_hit_slowdown`)
 
@@ -262,8 +264,8 @@ drift button, start-boost level, `surface_phase`, `surface_drift_ends` counter.
 - Surfaces: the core `SurfaceSet` in `assets/data/core/` (ADR-0002 v5): stable ids, unique, `>= 0`,
   append-only, never reused; **id 0 = `road`**; adds the kinds `road`, `boost_pad`, `trick_ramp` to the
   six frozen kinds.
-- Pad duration: frozen per track (`TrackData.boost_pad_time`). Where it lives on the new core is Open
-  decision D5.
+- Pad duration: per track, as in the frozen game (`TrackData.boost_pad_time`); the new core keeps it
+  per track (Open decision D5, resolved 2026-12-04).
 
 **Vehicle values (both files, `assets/data/vehicles/`):**
 
@@ -539,7 +541,10 @@ Cart from 26 m/s: (26 + 2) e^(−2.5t) − 2 = 0 → t = ln(14)/2.5 ≈ **1.06 s
 floor = min_speed_frac × max_speed;  rate = decel_frac × max_speed;  max loss = min(rate × duration, v − floor)
 ```
 Cart from 26 m/s: light floor 13.565, rate 16.957, loss 5.09 m/s (to 20.91); medium floor 9.948, rate
-24.870, loss 7.46 (to 18.54); heavy floor 7.235, rate 33.913, loss 18.77 (stops at the floor).
+24.870, loss 7.46 (to 18.54); heavy floor 7.235, rate 33.913, loss 18.77 (stops at the floor). Cart
+heavy profile, throttle held: speed never drops below 7.235; from 7.335 it holds at 7.235 each tick;
+the profile ends after 0.6 s ± 1 tick. With the throttle released, coast drag (§3.1.2 step 5) may take
+speed below the profile floor (frozen behaviour).
 Bike from 24.96 m/s: light floor 10.483, rate 21.216, loss 8.49 (to 16.47); medium floor 6.989, rate
 31.200, loss 31.2 × 0.45 = 14.04 (to 10.92, above the floor); heavy floor 4.992, rate 39.936, stops at
 the floor.
@@ -552,6 +557,10 @@ heading wobble amplitude = bump_yaw / (TAU × bump_cycles_per_m × |v|)
 ```
 Cart at the rubble cap 15.6 m/s: frequency 0.8 × 15.6 = 12.48 Hz; heading amplitude
 1.1 / (2π × 12.48) ≈ **0.014 rad** (0.8°).
+
+- A respawn or race start resets `phase` (it is part of `DriveState`, §3.2).
+- On a mirrored course the wobble's sign flips (`yaw_rate −= bump_yaw × sin(phase)`). Owner decision
+  2026-12-04; implementation is pending where mirror reaches the sim.
 
 ---
 
@@ -582,7 +591,7 @@ Cart at the rubble cap 15.6 m/s: frequency 0.8 × 15.6 = 12.48 Hz; heading ampli
 | E-21 | **Degenerate: snaking** (alternating drifts on a straight to stay boosted) | Possible in the frozen rules: a drift needs only > 12 m/s and > 0.3 steer, and boost runs while the next drift charges. Mitigations today: tier times and the locked minimum drift yaw (0.40 / 0.65 rad/s, so a drift always curves). Not measured. A turbo reserve without a cap would make it worse (§3.4). Playtest check in AC-X3. |
 | E-22 | `drift_tier_times` not ascending | Tier is wrong (the loop counts entries reached). Data must be ascending; the new loader should assert it. |
 | E-23 | `drift_boost_times` shorter than tiers + 1 | A tier with no entry pays 0 s silently. Data must have `tiers + 1` entries with index 0 = 0.0; the loader should assert it. |
-| E-24 | Start level outside `start_boost_times` | Ignored (no boost). |
+| E-24 | Start level outside `start_boost_times` | Ignored: no boost, and the level is not recorded. A stall still applies. |
 | E-25 | Slowdown profile index outside the array | Ignored. |
 | E-26 | Slowdown while already below its floor | No change. |
 | E-27 | Reversing | Steering is inverted (`sign(v)`); `high_speed_steer_damp` does not apply (`v/max_speed` clamped at 0); a drift cannot start. |
@@ -591,6 +600,7 @@ Cart at the rubble cap 15.6 m/s: frequency 0.8 × 15.6 = 12.48 Hz; heading ampli
 | E-30 | Start stall | Throttle is 0 for 1.0 s; steering and brake work. |
 | E-31 | Hop pressed with `hop_speed = 0` (new core) | No physical change; the trick timer still starts. |
 | E-32 | Trick armed but airtime < 0.25 s | No trick boost; the arm is cleared on landing. |
+| E-33 | New slowdown profile while one is running | The new profile replaces the running one (frozen behaviour). A zero-duration profile stops a running one. |
 
 ---
 
@@ -699,7 +709,9 @@ allows float accumulation.
 - AC-13: Max-merge: `boost_time` 1.2 then a tier-3 release → 1.6 (not 2.8).
 - AC-14: `hit()` during a tier-3 drift → no boost paid, `boost_time` 0, no control for 1.1 s (Cart) /
   1.25 s (Bike) ± 1 tick; a second `hit()` during the spin returns false.
-- AC-15: Cart slowdown profile 2 from 26 m/s → speed never below 7.235 m/s; after 0.6 s the profile ends.
+- AC-15: Cart heavy profile, throttle held: speed never drops below 7.235; from 7.335 it holds at 7.235
+  each tick; the profile ends after 0.6 s ± 1 tick. (With the throttle released, coast drag may take
+  speed below the profile floor; frozen behaviour, not a failure.)
 - AC-16: Start level 3 → `boost_time` 2.0 s; stall → throttle ignored for 1.0 s ± 1 tick, steer still
   works; level 4 → ignored.
 - AC-17: Drift pressed 0.30 s before takeoff, airtime 0.25 s → 0.7 s boost on landing; pressed 0.32 s
@@ -709,6 +721,8 @@ allows float accumulation.
 **Surfaces (TD-004)**
 - AC-19: Slick → road: slick grip in force for 0.6 s ± 1 tick, then road. Slick → grass: grass in force
   on the next tick. Slick then respawn: no tail. Slick → `boost_pad` (new core): tail keeps counting.
+  With the shipped data the slick tail lasts exactly 35 road ticks (0.583 s at 60 Hz, frozen parity),
+  within "0.6 s ± 1 tick".
 - AC-20: Rubble at 15.6 m/s: the added yaw is a sine of amplitude 1.1 rad/s whose phase advances with
   distance; two runs give bit-identical yaw sequences.
 
@@ -742,9 +756,9 @@ allows float accumulation.
 | **D2** | **Physical hop** after the A1 sign-off | keep visual-only (`hop_speed = 0`); enable a physical hop (lets the kart lift over small lips; `hop_airborne` flights never count as tricks) | Decide after A1; keep 0.0 through parity (ADR-0003 §3). Also confirm the hop trigger (drift press edge, §3.1.11). |
 | **D3** | **Parity tolerances** | keep ADR-0003's (lap ±2%, sectors ±3%, top speed ±1%, drift boosts ±1 per tier per lap, counts exact); move any of them at the A1 sign-off | Keep as stated until the noise floor is measured; the owner may move them at A1. |
 | D4 | Drift start on a held button (E-3) | keep level-triggered (frozen); require a fresh press (MK-style) | Keep frozen behaviour through parity; revisit at A1 if it feels wrong. INTENT UNKNOWN. |
-| D5 | Where the pad boost duration lives on the new core (frozen: per track, 1.10 / 0.80) | per track (Course/Track data); per `boost_pad` `SurfaceType` (one value, loses the per-track difference); several pad kinds | Per track, to keep parity; needs a Track Features / ADR-0004 owner. |
+| D5 | Where the pad boost duration lives on the new core (frozen: per track, 1.10 / 0.80) | per track (Course/Track data); per `boost_pad` `SurfaceType` (one value, loses the per-track difference); several pad kinds | **Closed: per track** (owner, 2026-12-04), as in the frozen game. |
 | D6 | `floor_drag_mult` (frozen track floor term, INTENT UNKNOWN) | drop it; map it to a surface field | **Closed: not applied** (owner, 2026-11-24 kept; 2026-12-03 GDD aligned). The base cap is `max_speed` (§3.1.2, §4.1). |
-| D7 | Whether a boost pad or trick ramp should cut a slick tail (§3.1.7, E-15) | no (frozen, parity default); yes | No through parity. |
+| D7 | Whether a boost pad or trick ramp should cut a slick tail (§3.1.7, E-15) | no (frozen, parity default); yes | **Closed: no** (owner, 2026-12-04), as in the frozen game. |
 
 ---
 
@@ -764,3 +778,4 @@ allows float accumulation.
 | 2026-11-22 | First draft, reverse-documented from `src/legacy` at `00b5afc` | game-designer (orchestrated run) |
 | 2026-11-24 | AC-3: throttle held (owner decision, story 011 review) | owner |
 | 2026-12-03 | D6 closed, `floor_drag_mult` not applied: term removed from §3.1.2 and the §4.1 formula and variable table, E-29 marked not applicable (owner, 2026-11-24 kept; 2026-12-03 GDD aligned; core-rebuild story 011) | owner |
+| 2026-12-04 | Owner-approved alignment with stories 018-020: E-24 (out-of-range start level not recorded, stall still applies); AC-15 and §4.10 Cart heavy example now require throttle held (the old AC-15 "never below 7.235" had no throttle condition; with throttle released coast drag may go below the floor, frozen); new E-33 (a new slowdown replaces a running one, zero duration stops it); AC-19 notes the 35-tick tail; §4.11 rubble phase reset on respawn/start made explicit and mirror sign flip added (implementation pending); §3.1.7 pad/ramp slick tail INTENT UNKNOWN resolved (no cut) and airborne surface-id contract stated; D5 closed (pad duration per track) | owner |
