@@ -224,7 +224,9 @@ Vector3 KartBody::smooth_up(const Vector3 &p_up, const Vector3 &p_target, const 
 
 void KartBody::note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vector3 &p_wall_velocity, bool p_touch) {
 	// Into-wall speed of the velocity relative to the wall (a mover's own velocity is not the kart's).
-	const Vector3 rel = velocity - p_wall_velocity;
+	// Story 022 (021 carry-over, owner 2026-12-04): while carried, `velocity` is relative to the platform, so the response reads the
+	// world-frame velocity (velocity + support_velocity): a kart on a ferry hitting a quay. Off a mover it is `velocity` itself.
+	const Vector3 rel = (carried_id != 0 && !left_carried ? velocity + support_velocity : velocity) - p_wall_velocity;
 	const double into = -(double)rel.dot(p_n);
 	if (!wall_contact) {
 		wall_contact = true;
@@ -251,6 +253,12 @@ void KartBody::note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vecto
 	const double removed = into < own_into ? into : own_into;
 	if (removed > 0.0) {
 		velocity += p_n * (real_t)(removed * factor);
+	}
+	// GDD 3.1.5 item 5 (story 021 carry-over): the knock component driving into the wall is removed on every wall contact, so a
+	// shove toward a wall does not keep pressing the kart into it (n points out of the wall: into = -knock . n).
+	const double knock_into = -(double)knock.dot(p_n);
+	if (knock_into > 0.0) {
+		knock += p_n * (real_t)knock_into;
 	}
 }
 
@@ -753,6 +761,32 @@ void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r
 	}
 }
 
+Vector3 KartBody::contact_velocity() const {
+	const Vector3 total = velocity + knock;
+	return grounded ? total + support_velocity : total;
+}
+
+void KartBody::add_pending_push(const Vector3 &p_push) {
+	pending_push += p_push;
+}
+
+bool KartBody::take_bump(const Vector3 &p_knock, double p_strength) {
+	add_knock(p_knock);
+	if (bump_timer > 0.0) {
+		return false;
+	}
+	speed *= 1.0 - vehicle.bump_speed_loss * p_strength;
+	bump_timer = vehicle.bump_cooldown;
+	return true;
+}
+
+void KartBody::set_contact_state(const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity) {
+	position = p_position;
+	velocity = p_velocity;
+	speed = p_speed;
+	support_velocity = p_support_velocity;
+}
+
 void KartBody::add_knock(const Vector3 &p_shove) {
 	knock += p_shove;
 	const double len = knock.length();
@@ -810,12 +844,22 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	// 0.25 s then clamps exactly the 15 following integrations (GDD 4.2) and a 0.5 s cooldown is clear for a hit 30 ticks
 	// later (AC-4), and the values an impact sets are what the end-of-tick snapshot reads (AC-2).
 	age_wall_timers(dt);
+	// Story 022: the bump cooldown ages with the wall timers. A numeric guard snaps the float remainder of 18 x (1/60) to zero.
+	if (bump_timer > 0.0) {
+		constexpr double BUMP_TIMER_EPSILON = 1e-9;
+		bump_timer = bump_timer - dt > BUMP_TIMER_EPSILON ? bump_timer - dt : 0.0;
+	}
 	// Step 3.4: the proposed motion (velocity + knock) x dt + pending_push + carry (pending_push is story 022). Knock and carry
 	// are added only when present, so a run without them computes exactly what it did before (signed zeros included).
 	// Step 4: the wall slide loop moves the kart by it (story 013) and runs the wall response on the first real contact (014).
 	Vector3 motion = velocity * (real_t)dt;
 	if (knock != Vector3()) {
 		motion += knock * (real_t)dt;
+	}
+	// Story 022: the separation from last tick's contact is swept with this motion (never written to position), then cleared.
+	if (pending_push != Vector3()) {
+		motion += pending_push;
+		pending_push = Vector3();
 	}
 	if (carry != Vector3()) {
 		motion += carry;
@@ -908,7 +952,7 @@ void KartBody::write_row(float *p_row) const {
 	const float values[rl::SNAP_STRIDE] = { (float)position.x, (float)position.y, (float)position.z, (float)x.x, (float)x.y, (float)x.z,
 		(float)y.x, (float)y.y, (float)y.z, (float)z.x, (float)z.y, (float)z.z,
 		(float)velocity.x, (float)velocity.y, (float)velocity.z, (float)speed,
-		(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), 0.0f, 0.0f, (float)tick,
+		(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), (float)knock.length(), 0.0f, (float)tick,
 		(float)surface_id, (float)events,
 		// TD-024: the body-owned record fields. Sinking and the drive fields (drift state, boost, spin, steer, throttle) are not
 		// the body's: 0 here, RaceSim writes them into the published row.
@@ -1015,6 +1059,8 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	support_velocity = Vector3();
 	knock = Vector3();
 	carry = Vector3();
+	pending_push = Vector3();
+	bump_timer = 0.0;
 	carried_id = 0;
 	left_carried = false;
 	speed = 0.0;
@@ -1151,6 +1197,8 @@ int64_t KartBody::get_support_id() const { KB_GUARD("support_id", 0); return sup
 Vector3 KartBody::get_support_velocity() const { KB_GUARD("support_velocity", Vector3()); return support_velocity; }
 Vector3 KartBody::get_knock() const { KB_GUARD("knock", Vector3()); return knock; }
 Vector3 KartBody::get_carry() const { KB_GUARD("carry", Vector3()); return carry; }
+Vector3 KartBody::get_pending_push() const { KB_GUARD("pending_push", Vector3()); return pending_push; }
+double KartBody::get_bump_cooldown() const { KB_GUARD("bump_cooldown", 0.0); return bump_timer; }
 Vector3 KartBody::get_ground_normal() const { KB_GUARD("ground_normal", Vector3()); return ground_normal; }
 int64_t KartBody::get_events() const { KB_GUARD("events", 0); return events; }
 int64_t KartBody::get_ray_hit_count() const { KB_GUARD("ray_hit_count", 0); return ray_hits; }
@@ -1221,6 +1269,8 @@ void KartBody::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_support_velocity"), &KartBody::get_support_velocity);
 	ClassDB::bind_method(D_METHOD("get_knock"), &KartBody::get_knock);
 	ClassDB::bind_method(D_METHOD("get_carry"), &KartBody::get_carry);
+	ClassDB::bind_method(D_METHOD("get_pending_push"), &KartBody::get_pending_push);
+	ClassDB::bind_method(D_METHOD("get_bump_cooldown"), &KartBody::get_bump_cooldown);
 	ClassDB::bind_method(D_METHOD("get_ground_normal"), &KartBody::get_ground_normal);
 	ClassDB::bind_method(D_METHOD("get_events"), &KartBody::get_events);
 	ClassDB::bind_method(D_METHOD("clear_events"), &KartBody::clear_events);

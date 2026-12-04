@@ -187,6 +187,33 @@ public:
 	/// them). Not bound. Allocation-free.
 	void write_row(float *p_row) const;
 
+	// ---- Kart-vs-kart contact (story 022; ADR-0003 section 7). Not bound: KartContactSolver and RaceSim call them. Per tick. ----
+
+	/// The vehicle values the contact solver reads (bump_*).
+	const dogworks::kart::VehicleParams &vehicle_params() const { return vehicle; }
+	/// The global config values (broadphase_margin, bot_push_mult) RaceSim gives the contact solver at create().
+	const dogworks::kart::KartConfigParams &config_params() const { return config; }
+	/// Pre-contact pose for the solver: position, up and heading (minus basis z) after the body step.
+	Vector3 contact_position() const { return position; }
+	Vector3 contact_up() const { return up; }
+	Vector3 contact_heading() const { return -basis.get_column(2); }
+	/// Total world velocity for the closing speed (GDD 3.1.11, 4.14): velocity + knock, plus support_velocity while grounded
+	/// (velocity is then relative to the support; story 021 carry-over, owner 2026-12-04). support_velocity is zero on static ground.
+	Vector3 contact_velocity() const;
+	/// Adds a separation share to `pending_push` (GDD 4.15): swept with the next tick's motion, never written to position.
+	void add_pending_push(const Vector3 &p_push);
+	/// A bump (GDD 3.1.7, 4.14; frozen _take_bump): adds `p_knock` to knock (capped at bump_knock_max) and, when the bump
+	/// cooldown is clear, applies speed *= 1 - bump_speed_loss x `p_strength` and restarts the cooldown. True when the speed loss ran
+	/// (the `bumped` bit).
+	bool take_bump(const Vector3 &p_knock, double p_strength);
+	/// Test seam for RaceSim.debug_set_contact_state: overwrites position, velocity, speed and support_velocity between the body
+	/// step and the contact stage. Never called by the production tick.
+	void set_contact_state(const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity);
+	/// GDScript: `get_pending_push() -> Vector3`. Separation (m) waiting for the next step's motion (story 022); cleared by the step.
+	Vector3 get_pending_push() const;
+	/// GDScript: `get_bump_cooldown() -> float`. Seconds left before a bump's speed loss can run again (bump_cooldown, story 022).
+	double get_bump_cooldown() const;
+
 	/// GDScript: `dispose() -> void`. Drops the cursor and hits; clears `built`. Idempotent (silent no-op when not built).
 	void dispose();
 	/// GDScript: `is_built() -> bool`. True while the body is built and its query cursor is still alive (a hot reload
@@ -436,6 +463,10 @@ private:
 	Vector3 knock;
 	/// Platform carry displacement of the current tick (zero off a mover).
 	Vector3 carry;
+	/// Kart-vs-kart separation (story 022) swept with the next tick's motion, then cleared. Never written to position.
+	Vector3 pending_push;
+	/// Seconds left of bump_cooldown (story 022): the speed loss and the bumped bit wait for it to reach 0.
+	double bump_timer = 0.0;
 	/// Mover the current tick started grounded on (0 when it started airborne or on static ground); set at the start of the step.
 	int64_t carried_id = 0;
 	/// The carried mover's velocity has been folded into `velocity` this tick (leave_support runs once per tick).

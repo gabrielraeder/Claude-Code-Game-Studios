@@ -9,6 +9,7 @@
 #include "collision/collision_query.h"
 #include "drive/drive_state.h"
 #include "kart/kart_body.h"
+#include "kart/kart_contact_solver.h"
 #include "race/race_layout.h"
 
 #include <godot_cpp/classes/random_number_generator.hpp>
@@ -224,6 +225,20 @@ public:
 	/// GDScript: `debug_drive(slot: int) -> DriveState`. The slot's drive state (null when it has none), for tests that read its
 	/// intent. Tests must not drive, reset or dispose it.
 	Ref<DriveState> debug_drive(int64_t p_slot) const;
+	/// GDScript: `debug_set_contact_state(slot: int, position: Vector3, velocity: Vector3, speed: float, support_velocity: Vector3) -> void`.
+	/// Between `set_remote` and `step_contact` only: overwrites the body's pre-contact position, velocity, speed and support
+	/// velocity (story 022 contact tests: exact geometry and closing speeds). Refuses a slot with no body.
+	void debug_set_contact_state(int64_t p_slot, const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity);
+	/// GDScript: `debug_set_broadphase(enabled: bool) -> void`. false: the contact stage tests every pair (brute force, AC-25).
+	void debug_set_broadphase(bool p_enabled);
+	/// GDScript: `debug_set_lap_length(length: float) -> void`. Lap length (m) the broadphase wraps at; 0 = no wrap (no course yet).
+	void debug_set_lap_length(double p_length);
+	/// GDScript: `debug_contact_window() -> float`. The broadphase window W_bp (m, GDD 4.17).
+	double debug_contact_window() const;
+	/// GDScript: `debug_contact_candidates() -> int`. Pairs the last contact stage tested after the broadphase.
+	int64_t debug_contact_candidates() const;
+	/// GDScript: `debug_contact_hits() -> int`. Pairs the last contact stage found touching.
+	int64_t debug_contact_hits() const;
 
 	RaceSim() = default;
 	~RaceSim();
@@ -248,6 +263,8 @@ private:
 		bool teleported_pending = false;
 		bool held = false;
 		bool contact_eligible = false;
+		/// A bump's speed loss ran in this tick's contact stage (SNAP_FLAG_BUMPED, story 022); cleared after the snapshot.
+		bool bumped = false;
 		/// Progress state of record (distance, lap, rank, flags), in doubles. `end_tick` projects it into the float progress buffer.
 		double prog[dogworks::race::PROG_STRIDE] = {};
 		int64_t drive_rows = 0;
@@ -331,6 +348,8 @@ private:
 	bool overflow_now = false;
 	bool overflow_published = false;
 	double usec_scratch[dogworks::race::STAGE_COUNT] = {};
+	/// Kart-vs-kart contact (story 022), configured at create() when the setup has bodies.
+	dogworks::kart::KartContactSolver contact;
 };
 
 } // namespace godot

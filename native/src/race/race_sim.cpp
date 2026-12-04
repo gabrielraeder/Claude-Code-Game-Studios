@@ -15,6 +15,8 @@ using namespace godot;
 namespace rl = dogworks::race;
 namespace dk = dogworks::kart;
 
+static_assert(rl::MAX_SLOTS <= dk::CONTACT_MAX_KARTS, "the contact solver holds every slot");
+
 namespace {
 /// Every built RaceSim, for `live_count()` and the hot-reload release. Touched only in create(), dispose(), the
 /// destructor and release_all() (load time, main thread), never per tick.
@@ -291,6 +293,12 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("debug_published_index"), &RaceSim::debug_published_index);
 	ClassDB::bind_method(D_METHOD("debug_body", "slot"), &RaceSim::debug_body);
 	ClassDB::bind_method(D_METHOD("debug_drive", "slot"), &RaceSim::debug_drive);
+	ClassDB::bind_method(D_METHOD("debug_set_contact_state", "slot", "position", "velocity", "speed", "support_velocity"), &RaceSim::debug_set_contact_state);
+	ClassDB::bind_method(D_METHOD("debug_set_broadphase", "enabled"), &RaceSim::debug_set_broadphase);
+	ClassDB::bind_method(D_METHOD("debug_set_lap_length", "length"), &RaceSim::debug_set_lap_length);
+	ClassDB::bind_method(D_METHOD("debug_contact_window"), &RaceSim::debug_contact_window);
+	ClassDB::bind_method(D_METHOD("debug_contact_candidates"), &RaceSim::debug_contact_candidates);
+	ClassDB::bind_method(D_METHOD("debug_contact_hits"), &RaceSim::debug_contact_hits);
 #endif
 }
 
@@ -413,6 +421,19 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 			sim->bodies[(size_t)s]->set_wall_attrs(walls);
 			sim->drives[(size_t)s]->reset();
 		}
+		// Story 022: the contact solver's window (GDD 4.17, max over the race's bodies) and bot_push_mult (the config is shared).
+		double reach = 0.0;
+		const KartBody *any_body = nullptr;
+		for (int64_t s = 0; s < sim->slot_count_; s++) {
+			if (sim->bodies[(size_t)s].is_valid()) {
+				const dk::VehicleParams &v = sim->bodies[(size_t)s]->vehicle_params();
+				reach = std::max(reach, v.bump_half_length + v.bump_radius);
+				any_body = sim->bodies[(size_t)s].ptr();
+			}
+		}
+		if (any_body != nullptr) {
+			sim->contact.configure(reach, any_body->config_params().broadphase_margin, any_body->config_params().bot_push_mult);
+		}
 		sim->with_bodies = true;
 	}
 	owners().push_back(sim.ptr());
@@ -503,8 +524,10 @@ void RaceSim::write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) c
 	flags |= st.teleported_pending ? rl::SNAP_FLAG_TELEPORTED : 0;
 	flags |= st.held ? rl::SNAP_FLAG_HELD : 0;
 	flags |= st.contact_eligible ? rl::SNAP_FLAG_CONTACT_ELIGIBLE : 0;
+	flags |= st.bumped ? rl::SNAP_FLAG_BUMPED : 0;
 	p_row[rl::SNAP_FLAGS] = (float)flags;
-	p_row[rl::SNAP_KNOCK] = 0.0f;
+	// Story 022 (owner decision 2026-12-04 asked for the slot to carry knock): |knock| in m/s, after contact.
+	p_row[rl::SNAP_KNOCK] = with_bodies && roles[(size_t)p_slot] != rl::ROLE_REMOTE ? (float)bodies[(size_t)p_slot]->get_knock().length() : 0.0f;
 	p_row[rl::SNAP_STATE] = 0.0f;
 	p_row[rl::SNAP_TICK] = (float)p_tick;
 	p_row[rl::SNAP_SURFACE] = st.surface;
@@ -725,6 +748,7 @@ void RaceSim::end_tick() {
 	project_progress(prog_buf[work].ptrw());
 	for (int64_t s = 0; s < slot_count_; s++) {
 		slots[(size_t)s].teleported_pending = false;
+		slots[(size_t)s].bumped = false;
 		// A held slot (countdown) publishes the body events of `place` once, on the first published tick, then 0 while it stays
 		// held (story 012 N2): a consumer that snaps on EV_TELEPORTED must not fire on every countdown tick.
 		if (slots[(size_t)s].held) {
@@ -828,7 +852,26 @@ void RaceSim::take_body_row(int64_t p_slot, const float *p_row) {
 /// Hook, stage 4: CourseProgress update for the slot just stepped. Filled by the progress stories (051-053).
 void RaceSim::hook_progress_update(int64_t) {}
 /// Hook, stage 6: kart-vs-kart contact. Filled by stories 022 and 023.
-void RaceSim::hook_contact() {}
+void RaceSim::hook_contact() {
+	if (!with_bodies) {
+		return;
+	}
+	// Story 022: local and bot karts stepped this tick (remote karts are story 023; held karts sit out). The pre-contact snapshot
+	// is the body state after stage 4; the broadphase key is the CourseProgress distance of record.
+	contact.begin();
+	for (int64_t s = 0; s < slot_count_; s++) {
+		if (slot_is_stepped(s)) {
+			contact.capture(s, *bodies[(size_t)s].ptr(), slots[(size_t)s].prog[rl::PROG_DISTANCE], roles[(size_t)s] == rl::ROLE_BOT);
+		}
+	}
+	const uint64_t bumped = contact.resolve(bodies.data());
+	for (int64_t s = 0; s < slot_count_; s++) {
+		if (((bumped >> s) & 1) != 0) {
+			slots[(size_t)s].speed = (float)bodies[(size_t)s]->get_speed();
+			slots[(size_t)s].bumped = true;
+		}
+	}
+}
 /// Hook, stage 7: ranking, laps, respawn, items in flight, hazards. Filled by stories 031-032 and 051-053.
 void RaceSim::hook_progress_items_hazards() {}
 void RaceSim::hook_air_events(int64_t p_slot) {
@@ -1044,6 +1087,43 @@ Ref<KartBody> RaceSim::debug_body(int64_t p_slot) const {
 	ERR_FAIL_COND_V_MSG(!built, Ref<KartBody>(), "RaceSim.debug_body: the object is not built");
 	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, Ref<KartBody>(), "RaceSim.debug_body: slot out of range");
 	return with_bodies ? bodies[(size_t)p_slot] : Ref<KartBody>();
+}
+
+void RaceSim::debug_set_contact_state(int64_t p_slot, const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity) {
+	ERR_FAIL_COND_MSG(!built, "RaceSim.debug_set_contact_state: the object is not built");
+	ERR_FAIL_COND_MSG(phase != 5, "RaceSim.debug_set_contact_state: allowed only between set_remote and step_contact");
+	ERR_FAIL_INDEX_MSG(p_slot, slot_count_, "RaceSim.debug_set_contact_state: slot out of range");
+	ERR_FAIL_COND_MSG(!with_bodies || bodies[(size_t)p_slot].is_null(), "RaceSim.debug_set_contact_state: the slot has no body");
+	bodies[(size_t)p_slot]->set_contact_state(p_position, p_velocity, p_speed, p_support_velocity);
+	SlotState &st = slots[(size_t)p_slot];
+	st.position = p_position;
+	st.velocity = p_velocity;
+	st.speed = (float)p_speed;
+}
+
+void RaceSim::debug_set_broadphase(bool p_enabled) {
+	ERR_FAIL_COND_MSG(!built, "RaceSim.debug_set_broadphase: the object is not built");
+	contact.set_broadphase(p_enabled);
+}
+
+void RaceSim::debug_set_lap_length(double p_length) {
+	ERR_FAIL_COND_MSG(!built, "RaceSim.debug_set_lap_length: the object is not built");
+	contact.set_lap_length(p_length);
+}
+
+double RaceSim::debug_contact_window() const {
+	ERR_FAIL_COND_V_MSG(!built, 0.0, "RaceSim.debug_contact_window: the object is not built");
+	return contact.window();
+}
+
+int64_t RaceSim::debug_contact_candidates() const {
+	ERR_FAIL_COND_V_MSG(!built, 0, "RaceSim.debug_contact_candidates: the object is not built");
+	return contact.candidates();
+}
+
+int64_t RaceSim::debug_contact_hits() const {
+	ERR_FAIL_COND_V_MSG(!built, 0, "RaceSim.debug_contact_hits: the object is not built");
+	return contact.hits();
 }
 
 Ref<DriveState> RaceSim::debug_drive(int64_t p_slot) const {
