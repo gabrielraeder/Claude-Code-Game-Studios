@@ -38,19 +38,19 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 18 | 015 | KartBody air: takeoff, landing and hop | Logic | Complete | ADR-0003, ADR-0002 |
 | 19 | 016 | DriveState drift start, charge, tiers and release | Logic | Complete | ADR-0003 |
 | 20 | 017 | DriveState drift end conditions, air drift and boost merge | Logic | Complete | ADR-0003 |
-| 21 | 018 | DriveState hits, slowdown profiles and start boost | Logic | Ready | ADR-0003 |
-| 22 | 019 | DriveState trick boost and pads | Logic | Ready | ADR-0003 |
-| 23 | 020 | DriveState surface transitions, rubble, determinism and boundary | Logic | Ready | ADR-0003 |
-| 24 | 021 | KartBody moving platforms | Logic | Ready | ADR-0003, ADR-0002 |
+| 21 | 018 | DriveState hits, slowdown profiles and start boost | Logic | Complete | ADR-0003 |
+| 22 | 019 | DriveState trick boost and pads | Logic | Complete | ADR-0003 |
+| 23 | 020 | DriveState surface transitions, rubble, determinism and boundary | Logic | In Review | ADR-0003 |
+| 24 | 021 | KartBody moving platforms | Logic | In Progress | ADR-0003, ADR-0002 |
 | 25 | 022 | Kart contact solver: local pairs and broadphase | Logic | Ready | ADR-0003 |
 | 26 | 023 | Kart contact solver: remote karts, events, merge and freeze | Logic | Ready | ADR-0003 |
 | 27 | 024 | Kart determinism, boundary greps and contact budget | Integration | Ready | ADR-0003 |
 | 28 | 025 | Parity harness: trace pilot and frozen-kart noise floor | Integration | Ready | ADR-0003, ADR-0001 |
 | 29 | 026 | Parity run: rebuilt kart against the golden traces | Integration | Ready | ADR-0003, ADR-0004 |
 | 30 | 027 | Checkpoint A1: owner drift and feel sign-off | Visual/Feel | Ready | ADR-0003, ADR-0002 |
-| 31 | 028 | CourseData schema, tuning, build settings and mirror | Logic | Ready | ADR-0004 |
-| 32 | 029 | CourseBuilder: gates, key groups and defaults | Logic | Ready | ADR-0004 |
-| 33 | 030 | CourseBuilder: routes, spans, respawn and grid checks | Logic | Ready | ADR-0004 |
+| 31 | 028 | CourseData schema, tuning, build settings and mirror | Logic | Complete | ADR-0004 |
+| 32 | 029 | CourseBuilder: gates, key groups and defaults | Logic | Complete | ADR-0004 |
+| 33 | 030 | CourseBuilder: routes, spans, respawn and grid checks | Logic | In Progress | ADR-0004 |
 | 34 | 031 | CourseProgress sector cursor, smoothing, wrong way and off course | Logic | Ready | ADR-0004 |
 | 35 | 032 | CourseProgress lap rule, respawn and grid | Logic | Ready | ADR-0004 |
 | 36 | 033 | Race ranking, progress determinism and benchmark | Integration | Ready | ADR-0004 |
@@ -63,11 +63,11 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 43 | 040 | TrackLoader and tools/track_build.sh | Integration | Ready | ADR-0005, ADR-0001 |
 | 44 | 041 | Fresh-clone import (NV-15) and a Blender test track end to end | Integration | Ready | ADR-0005 |
 | 45 | 042 | Castle Circuit .blend bootstrap (legacy consumer 2) | Integration | Ready | ADR-0005, ADR-0004 |
-| 46 | 043 | SnapshotCodec VERSION 10 | Logic | Ready | ADR-0006 |
-| 47 | 044 | NetEventCodec and RaceConfig | Logic | Ready | ADR-0006 |
-| 48 | 045 | ClockSync (min-RTT filter and slew) | Logic | Ready | ADR-0006, ADR-0001 |
-| 49 | 046 | RemoteKartView and RemoteKartSet | Logic | Ready | ADR-0006, ADR-0003 |
-| 50 | 047 | NetMetrics (TD-010) and NetConfig fork | Logic | Ready | ADR-0006 |
+| 46 | 043 | SnapshotCodec VERSION 10 | Logic | Complete | ADR-0006 |
+| 47 | 044 | NetEventCodec and RaceConfig | Logic | Complete | ADR-0006 |
+| 48 | 045 | ClockSync (min-RTT filter and slew) | Logic | In Review | ADR-0006, ADR-0001 |
+| 49 | 046 | RemoteKartView and RemoteKartSet | Logic | In Review | ADR-0006, ADR-0003 |
+| 50 | 047 | NetMetrics (TD-010) and NetConfig fork | Logic | In Progress | ADR-0006 |
 | 51 | 048 | NetLink, events channel and host aggregation | Integration | Ready | ADR-0006 |
 | 52 | 049 | Version coexistence and track-package mismatch | Integration | Ready | ADR-0006 |
 | 53 | 050 | Castle: race clock, kart registry and tick order | Integration | Ready | ADR-0001, ADR-0003, ADR-0004 |
