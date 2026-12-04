@@ -1,0 +1,3 @@
+parse src/core/course/course_build_settings.gd 0
+parse tests/unit/course/course_builder_routes_test.gd 0
+course_suite 100

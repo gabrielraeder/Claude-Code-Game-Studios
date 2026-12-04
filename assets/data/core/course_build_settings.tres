@@ -10,3 +10,7 @@ lateral_scan_range_m = 30.0
 ground_cast_up_m = 2.0
 ground_cast_down_m = 10.0
 gate_sector_tolerance_m = 0.01
+respawn_drop_max_m = 40.0
+first_corner_min_m = 60.0
+first_corner_angle_deg = 15.0
+grid_spacing_margin_m = 0.5

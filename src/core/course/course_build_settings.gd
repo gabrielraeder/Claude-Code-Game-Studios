@@ -35,19 +35,38 @@ const CORE_PATH: String = "res://assets/data/core/course_build_settings.tres"
 ## Gate-sector rule tolerance (m): a corner of the next gate may lie this far behind the previous gate's
 ## plane (and the reverse) and the sector still passes (ADR-0004 section 3 "Bake rule"). Provisional.
 @export var gate_sector_tolerance_m: float = 0.01
+## Largest along distance (m) from a gate to its respawn on a route with a DROP edge or an OPEN_EDGE span;
+## a gate further from its respawn FAILs the bake (GDD AC7, 3.5.4 rule 1). Owner decision 2026-12-04
+## (core-rebuild story 030).
+@export var respawn_drop_max_m: float = 40.0
+## Shortest distance (m) from the line to the first corner; a nearer first corner FAILs the grid check
+## (GDD AC9, 3.5.5 rule 2). Owner decision 2026-12-04 (core-rebuild story 030).
+@export var first_corner_min_m: float = 60.0
+## The first corner is the first gate after the line whose forward direction turns more than this angle
+## (degrees) from gate 0's (GDD AC9). Owner decision 2026-12-04 (core-rebuild story 030).
+@export var first_corner_angle_deg: float = 15.0
+## Margin (m) added to 2 x the largest kart radius for the smallest allowed distance between two grid poses
+## (GDD AC9; ADR-0004 section 10). Owner decision 2026-12-04 (core-rebuild story 030).
+@export var grid_spacing_margin_m: float = 0.5
 
 
 ## The problems of these settings, one line each naming the field; empty when every value is usable:
-## gate_sector_tolerance_m finite and >= 0, every other field finite and > 0.
+## gate_sector_tolerance_m and grid_spacing_margin_m finite and >= 0, first_corner_angle_deg finite and in
+## (0, 180), every other field finite and > 0.
 func validate() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
-	for field in [&"sample_spacing_m", &"fork_merge_tolerance_m", &"lateral_scan_range_m", &"ground_cast_up_m", &"ground_cast_down_m"]:
+	for field in [&"sample_spacing_m", &"fork_merge_tolerance_m", &"lateral_scan_range_m", &"ground_cast_up_m",
+			&"ground_cast_down_m", &"respawn_drop_max_m", &"first_corner_min_m"]:
 		if not (field in self):
 			out.append("CourseBuildSettings.%s is not a field (a typo in validate())" % field)
 			continue
 		var v: float = float(get(field))
 		if not (is_finite(v) and v > 0.0):
 			out.append("CourseBuildSettings.%s is %s (must be finite and > 0)" % [field, v])
-	if not (is_finite(gate_sector_tolerance_m) and gate_sector_tolerance_m >= 0.0):
-		out.append("CourseBuildSettings.gate_sector_tolerance_m is %s (must be finite and >= 0)" % gate_sector_tolerance_m)
+	for field in [&"gate_sector_tolerance_m", &"grid_spacing_margin_m"]:
+		var v: float = float(get(field))
+		if not (is_finite(v) and v >= 0.0):
+			out.append("CourseBuildSettings.%s is %s (must be finite and >= 0)" % [field, v])
+	if not (is_finite(first_corner_angle_deg) and first_corner_angle_deg > 0.0 and first_corner_angle_deg < 180.0):
+		out.append("CourseBuildSettings.first_corner_angle_deg is %s (must be finite and in (0, 180))" % first_corner_angle_deg)
 	return out
