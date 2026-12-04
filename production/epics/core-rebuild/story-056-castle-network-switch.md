@@ -38,6 +38,7 @@
 ## Implementation Notes
 
 - Port 24690; never kill processes the test did not start.
+- From story 045 (2026-12-04): stamp the clock samples' t1 / t3 at packet receive time, not at frame time, or the frame period adds to the RTT and biases the offset.
 
 ---
 

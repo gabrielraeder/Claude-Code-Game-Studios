@@ -65,8 +65,8 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 45 | 042 | Castle Circuit .blend bootstrap (legacy consumer 2) | Integration | Ready | ADR-0005, ADR-0004 |
 | 46 | 043 | SnapshotCodec VERSION 10 | Logic | Complete | ADR-0006 |
 | 47 | 044 | NetEventCodec and RaceConfig | Logic | Complete | ADR-0006 |
-| 48 | 045 | ClockSync (min-RTT filter and slew) | Logic | In Review | ADR-0006, ADR-0001 |
-| 49 | 046 | RemoteKartView and RemoteKartSet | Logic | In Review | ADR-0006, ADR-0003 |
+| 48 | 045 | ClockSync (min-RTT filter and slew) | Logic | Complete | ADR-0006, ADR-0001 |
+| 49 | 046 | RemoteKartView and RemoteKartSet | Logic | Complete | ADR-0006, ADR-0003 |
 | 50 | 047 | NetMetrics (TD-010) and NetConfig fork | Logic | In Progress | ADR-0006 |
 | 51 | 048 | NetLink, events channel and host aggregation | Integration | Ready | ADR-0006 |
 | 52 | 049 | Version coexistence and track-package mismatch | Integration | Ready | ADR-0006 |

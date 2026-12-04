@@ -45,6 +45,7 @@
 - Nothing here references `src/legacy/`.
 - Follow `.claude/rules/godot-refcount.md` for any new `connect(`.
 - From story 020 (owner decision 2026-12-04): on a mirrored course the rubble wobble's sign flips (GDD §4.11, `yaw_rate −= bump_yaw × sin(phase)`). Planned plumbing: a RaceSim `mirror` config key (`race_sim.cpp` ~:294, validated with the other keys ~:84-135); a third argument to `drive_packed` (~:72, used ~:400); a DriveState `wobble_sign` applied in `rubble_wobble` (`drive_state.cpp` ~:222-223). Tests: mirrored wobble is the bit-exact negation of the unmirrored one. Mutants: drop the sign; apply it to `ground_yaw_rate`; flip it when not mirrored. A change to native per-tick code: check the golden hash stays unchanged when not mirrored.
+- From story 045 (2026-12-04): a ClockSync snap can move synced time backwards (e.g. -0.5 s; `snap_count()` increments). Decide (owner) how the race clock handles it; ADR-0001 needs race time monotonic, so one option is to hold the target tick until synced time passes it again.
 
 ---
 

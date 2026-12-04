@@ -1,12 +1,12 @@
 # Story 045: ClockSync (min-RTT filter and slew)
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-04
 
 ## Context
 
@@ -30,9 +30,9 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Converges.** With injected times at 150 ms RTT +/- 30 ms jitter and 5% loss (seeded), |err| < 5 ms within 8 s (ADR-0006 Validation 3).
-- [ ] **First sample.** The first sample sets the offset exactly (ADR-0006 Validation 3).
-- [ ] **Monotonic and snap.** Race time is monotonic under slew, and a 0.5 s step snaps (ADR-0006 Validation 3).
+- [x] **Converges.** With injected times at 150 ms RTT +/- 30 ms jitter and 5% loss (seeded), |err| < 5 ms within 8 s (ADR-0006 Validation 3).
+- [x] **First sample.** The first sample sets the offset exactly (ADR-0006 Validation 3).
+- [x] **Monotonic and snap.** Race time is monotonic under slew, and a 0.5 s step snaps (ADR-0006 Validation 3).
 
 ---
 
@@ -53,12 +53,8 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
 - `src/networking/clock_sync.gd` (new)
-- `tests/unit/networking/clock_sync_test.gd` (new)
-
----
+- `tests/unit/networking/clock_sync_test.gd` (new, 27 tests)
 
 ## QA Test Cases
 
@@ -70,7 +66,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/networking/clock_sync_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (2026-12-04)
 
 ---
 
@@ -78,3 +74,16 @@
 
 - Depends on: `production/epics/core-rebuild/story-043-snapshot-codec-v10.md`
 - Unlocks: `production/epics/core-rebuild/story-048-net-link-and-host-aggregation.md`
+
+## Completion Notes
+**Completed**: 2026-12-04
+**Criteria**: 3/3 passing (none deferred)
+**Deviations**: Advisory: (1) AC1 "|err| < 5 ms within 8 s" is now the statistical bound of ADR-0006 v2.2 Validation 3/9 (owner decision 2026-12-04): over 60 seeded links at ±15 ms each way, >= 57/60 reach under 5 ms by 8 s and >= 45/60 stay under from 8 to 30 s; measured 59/60 and 49/60, median settle 1.85 s; "clock err" is the harness's true error, not `last_error`; (2) the ±30 ms-each-way reading gives 53/60 and 14/60 (recorded, not bound); (3) a real host-clock step is detected late (up to one window span, measured 1.63 s); (4) for story 056 stamp t1/t3 at receive time; for story 050 a -0.5 s snap moves race time backwards (`snap_count()`), noted on both; (5) the mutant average_not_min_rtt is not caught by the sweep (symmetric jitter) and is killed by the min-RTT unit test.
+**Test Evidence**: tests/unit/networking/clock_sync_test.gd (27 tests); production/qa/evidence/core-rebuild-story-045/ (follow-up on 5fd909e: unit 1063/1063, regression 10/10, golden unchanged; revise 10/10 mutants killed by their target test). Commits 6403280, c7a3655, 07fd13f, a8f01f1, 773a92a, 5fd909e, 3a1d2ce.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: CONCERNS, revised); qa-lead (QL-TEST-COVERAGE: GAPS, closed in the revise and follow-up); engine check by godot-gdscript-specialist: no defects
+
+## Calls beyond the design
+- RTT ties keep the newer sample; the window counts samples, not age; a snap can lag up to one window span · kept 2026-12-04
+- `sample_count` is uncapped; a refused sample leaves state untouched; no `reset()` (a reconnect builds a new instance) · kept 2026-12-04
+- `sanitise_parameters()` is a public static; MAX_SLEW_RATE 0.99 is a safety constant; a window below 1 also calls push_error · kept 2026-12-04
+- "Stayed" means every frame at t >= 8 s has |err| < 5 ms (direct check, `clock_sync_test.gd` `_stays_under_from`) · kept 2026-12-04
