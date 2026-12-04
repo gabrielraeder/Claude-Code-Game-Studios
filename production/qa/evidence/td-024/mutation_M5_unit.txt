@@ -1,0 +1,69 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_layout_appends_eight_fields_after_events_and_keeps_the_old_offsets[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_layout_appends_eight_fields_after_events_and_keeps_the_old_offsets[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scripted_run_row_prefix_hashes_to_the_pre_td024_golden[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scripted_run_row_prefix_hashes_to_the_pre_td024_golden[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 26ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grounded_follows_the_body_through_takeoff_and_landing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grounded_follows_the_body_through_takeoff_and_landing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hop_airborne_stays_zero_through_a_fall_that_is_not_a_hop[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hop_airborne_stays_zero_through_a_fall_that_is_not_a_hop[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_body_row_carries_grounded_and_hop_airborne_of_a_hop[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_body_row_carries_grounded_and_hop_airborne_of_a_hop[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steer_and_throttle_mirror_the_intent_of_the_tick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steer_and_throttle_mirror_the_intent_of_the_tick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 17ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 22ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mtick 211[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 212[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 213[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 214[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 215[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 216[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 217[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 218[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 219[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 220[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 221[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 222[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 223[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 224[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 225[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 226[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 227[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 228[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 229[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 230[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 231[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 232[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 233[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 234[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 235[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 236[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 237[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 238[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 239[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128mtick 240[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:278[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting to be greater than:[0m
+ [38;2;30;144;255m0.000000[0m but was [38;2;30;144;255m0.000000[0m[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:281[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m0.000000[0m
+ in range between
+ [38;2;30;144;255m0.016657[0m <> [38;2;30;144;255m0.016677[0m[0m[38;2;173;216;230m	at 'test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down' in res://tests/unit/race/race_sim_snapshot_fields_test.gd:282[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drift_state_and_sinking_stay_zero_during_a_drift[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_drift_state_and_sinking_stay_zero_during_a_drift[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 22ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spin_after_a_hit_tracks_the_drive_spin_time_and_gates_steer_and_throttle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spin_after_a_hit_tracks_the_drive_spin_time_and_gates_steer_and_throttle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_remote_slot_and_bodyless_sim_rows_carry_zero_record_fields[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_sim_snapshot_fields_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_remote_slot_and_bodyless_sim_rows_carry_zero_record_fields[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 10 test cases | 0 errors | 32 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 381ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 10 test cases | 0 errors | 32 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (10/10)[0m
+[38;2;233;150;122mTotal execution time: 381ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_767/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_767/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

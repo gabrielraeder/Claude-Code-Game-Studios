@@ -191,6 +191,14 @@ void RaceSim::_bind_methods() {
 	RS_CONST(SNAP_TICK);
 	RS_CONST(SNAP_SURFACE);
 	RS_CONST(SNAP_EVENTS);
+	RS_CONST(SNAP_GROUNDED);
+	RS_CONST(SNAP_SINKING);
+	RS_CONST(SNAP_HOP_AIRBORNE);
+	RS_CONST(SNAP_DRIFT_STATE);
+	RS_CONST(SNAP_BOOST);
+	RS_CONST(SNAP_SPIN);
+	RS_CONST(SNAP_STEER);
+	RS_CONST(SNAP_THROTTLE);
 	RS_CONST(SNAP_FLAG_TELEPORTED);
 	RS_CONST(SNAP_FLAG_BUMPED);
 	RS_CONST(SNAP_FLAG_HELD);
@@ -501,6 +509,27 @@ void RaceSim::write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) c
 	p_row[rl::SNAP_TICK] = (float)p_tick;
 	p_row[rl::SNAP_SURFACE] = st.surface;
 	p_row[rl::SNAP_EVENTS] = st.events;
+	// TD-024 (owner decision 2026-12-04): the VERSION 10 record fields. Booleans are 1.0 / 0.0; times are seconds; steer and
+	// throttle are the gated intent values. No quantisation here: SnapshotCodec quantises on write.
+	p_row[rl::SNAP_GROUNDED] = st.grounded;
+	p_row[rl::SNAP_SINKING] = 0.0f;
+	p_row[rl::SNAP_HOP_AIRBORNE] = st.hop_airborne;
+	p_row[rl::SNAP_DRIFT_STATE] = 0.0f;
+	float boost = 0.0f;
+	float spin = 0.0f;
+	float steer = 0.0f;
+	float throttle = 0.0f;
+	if (with_bodies && roles[(size_t)p_slot] != rl::ROLE_REMOTE) {
+		const DriveState &drive = *drives[(size_t)p_slot].ptr();
+		boost = (float)drive.get_boost_time();
+		spin = (float)drive.get_spin_time();
+		steer = (float)drive.get_intent().steer;
+		throttle = (float)drive.get_intent().throttle;
+	}
+	p_row[rl::SNAP_BOOST] = boost;
+	p_row[rl::SNAP_SPIN] = spin;
+	p_row[rl::SNAP_STEER] = steer;
+	p_row[rl::SNAP_THROTTLE] = throttle;
 }
 
 void RaceSim::write_snapshots(float *p_out, int64_t p_tick) const {
@@ -782,8 +811,9 @@ void RaceSim::hook_integrate_body(int64_t p_slot) {
 	take_body_row(p_slot, row);
 }
 
-/// Reads the pose, velocity and speed fields of a body row into the slot. The flags, knock and state fields of the row are not
-/// read: RaceSim owns the snapshot flags (teleported, held, contact eligible).
+/// Reads the pose, velocity, speed, surface, events, grounded and hop_airborne fields of a body row into the slot. The flags,
+/// knock, state and drive fields of the row are not read: RaceSim owns the snapshot flags (teleported, held, contact eligible)
+/// and reads the drive fields from the DriveState.
 void RaceSim::take_body_row(int64_t p_slot, const float *p_row) {
 	SlotState &st = slots[(size_t)p_slot];
 	st.position = Vector3(p_row[rl::SNAP_POS], p_row[rl::SNAP_POS + 1], p_row[rl::SNAP_POS + 2]);
@@ -792,6 +822,8 @@ void RaceSim::take_body_row(int64_t p_slot, const float *p_row) {
 	st.speed = p_row[rl::SNAP_SPEED];
 	st.surface = p_row[rl::SNAP_SURFACE];
 	st.events = p_row[rl::SNAP_EVENTS];
+	st.grounded = p_row[rl::SNAP_GROUNDED];
+	st.hop_airborne = p_row[rl::SNAP_HOP_AIRBORNE];
 }
 /// Hook, stage 4: CourseProgress update for the slot just stepped. Filled by the progress stories (051-053).
 void RaceSim::hook_progress_update(int64_t) {}

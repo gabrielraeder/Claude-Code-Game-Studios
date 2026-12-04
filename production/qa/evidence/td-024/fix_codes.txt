@@ -1,0 +1,10 @@
+check 0
+parse src/core/race_layout.gd 0
+parse tests/unit/race/race_layout_test.gd 0
+parse tests/unit/kart/kart_types_and_pack_native_test.gd 0
+parse tests/unit/race/race_sim_snapshot_fields_test.gd 0
+unit 0
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden STARTED
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden PASSED 16ms
+Overall Summary: 10 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+finished

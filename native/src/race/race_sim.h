@@ -242,6 +242,9 @@ private:
 		/// The body's surface id and event bits as floats (SNAP_SURFACE and SNAP_EVENTS); 0 without a body.
 		float surface = 0.0f;
 		float events = 0.0f;
+		/// The body's grounded and hop_airborne flags as 1.0 / 0.0 (SNAP_GROUNDED and SNAP_HOP_AIRBORNE, TD-024); 0 without a body.
+		float grounded = 0.0f;
+		float hop_airborne = 0.0f;
 		bool teleported_pending = false;
 		bool held = false;
 		bool contact_eligible = false;
@@ -253,7 +256,9 @@ private:
 		int64_t bot_decisions = 0;
 	};
 
-	/// Writes one slot's snapshot row (SNAP_STRIDE floats). Tick field = `p_tick`. Per tick.
+	/// Writes one slot's snapshot row (SNAP_STRIDE floats). Tick field = `p_tick`. The drive fields (SNAP_BOOST, SNAP_SPIN,
+	/// SNAP_STEER, SNAP_THROTTLE) are read from the slot's DriveState at the call (end_tick: after contact); 0 for a remote slot
+	/// or a sim without bodies. SNAP_SINKING and SNAP_DRIFT_STATE are 0 (TD-024: no sink state, no drift packing yet). Per tick.
 	void write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) const;
 	/// Writes one snapshot row per slot into `p_out` (SNAP_STRIDE floats each). Tick field = `p_tick`. Per tick.
 	void write_snapshots(float *p_out, int64_t p_tick) const;

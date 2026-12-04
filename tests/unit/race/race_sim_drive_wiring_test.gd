@@ -18,7 +18,9 @@ const SETTLE_TICKS: int = 600
 ## SHA-256 of the 300-tick scripted run's snapshots on the owner's PC (a golden for same-machine regressions; see the test).
 ## Re-recorded 2026-12-03, core-rebuild story 016 (owner approved): grounded steering added, and the scripted driver steers
 ## (was e657fbd792faedb0c509a4bb2fb176802cadc609f7bf4f66c6ace4d89055ee28).
-const GOLDEN_RUN_SHA256: String = "1714af9cda79222b64eff3edd6a6bb7181f44af823f45ae4c13bfe3e785899fc"
+## Re-recorded 2026-12-04, TD-024 (owner approved): snapshot stride 22 -> 30; the first 22 floats of every row are unchanged
+## (race_sim_snapshot_fields_test pins their hash, the previous 1714af9cda79222b64eff3edd6a6bb7181f44af823f45ae4c13bfe3e785899fc).
+const GOLDEN_RUN_SHA256: String = "49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226"
 ## Ticks of the determinism run.
 const DETERMINISM_TICKS: int = 300
 ## Cart accel (assets/data/core/vehicles/armored_cart.tres) over one tick: 14 m/s2 / 60.

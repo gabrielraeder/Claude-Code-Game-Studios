@@ -1,0 +1,18 @@
+build 0
+check 0
+parse src/core/race_layout.gd 0
+parse tests/unit/race/race_layout_test.gd 0
+parse tests/unit/kart/kart_types_and_pack_native_test.gd 0
+parse tests/unit/race/race_sim_snapshot_fields_test.gd 0
+unit 100
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine FAILED 28ms
+  golden hash changed: 49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226	at 'test_scripted_run_matches_the_golden_hash_of_this_machine' in res://tests/unit/race/race_sim_drive_wiring_test.gd:289
+Statistics: 39 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 629ms
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden STARTED
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden PASSED 32ms
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down FAILED 22ms
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_spin_after_a_hit_tracks_the_drive_spin_time_and_gates_steer_and_throttle FAILED 26ms
+Statistics: 10 test cases | 0 errors | 60 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 484ms
+Overall Summary: 400 test cases | 0 errors | 61 failures | 0 flaky | 0 skipped | 0 orphans |
+finished

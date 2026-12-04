@@ -909,7 +909,11 @@ void KartBody::write_row(float *p_row) const {
 		(float)y.x, (float)y.y, (float)y.z, (float)z.x, (float)z.y, (float)z.z,
 		(float)velocity.x, (float)velocity.y, (float)velocity.z, (float)speed,
 		(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), 0.0f, 0.0f, (float)tick,
-		(float)surface_id, (float)events };
+		(float)surface_id, (float)events,
+		// TD-024: the body-owned record fields. Sinking and the drive fields (drift state, boost, spin, steer, throttle) are not
+		// the body's: 0 here, RaceSim writes them into the published row.
+		grounded ? 1.0f : 0.0f, 0.0f, hop_airborne ? 1.0f : 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+	static_assert(rl::SNAP_STRIDE == 30, "write_row lists every snapshot field: update the initialiser with the layout");
 	for (int i = 0; i < rl::SNAP_STRIDE; i++) {
 		p_row[i] = values[i];
 	}

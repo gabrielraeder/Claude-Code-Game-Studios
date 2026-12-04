@@ -1,0 +1,76 @@
+M1_diff_lines 2
+M1_build 0
+M1_unit 100
+M1   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_grounded_follows_the_body_through_takeoff_and_landing FAILED 15ms
+M1 Statistics: 10 test cases | 0 errors | 79 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 302ms
+M1 KILLED_BY_INTENDED test_grounded_follows_the_body_through_takeoff_and_landing
+M1_restore 0
+M2_diff_lines 2
+M2_build 0
+M2_unit 100
+M2   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_grounded_follows_the_body_through_takeoff_and_landing FAILED 14ms
+M2   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_hop_airborne_stays_zero_through_a_fall_that_is_not_a_hop FAILED 11ms
+M2   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_body_row_carries_grounded_and_hop_airborne_of_a_hop FAILED 8ms
+M2 Statistics: 10 test cases | 0 errors | 44 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 266ms
+M2 KILLED_BY_INTENDED test_grounded_follows_the_body_through_takeoff_and_landing
+M2_restore 0
+M3_diff_lines 2
+M3_build 0
+M3_unit 100
+M3   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_body_row_carries_grounded_and_hop_airborne_of_a_hop FAILED 11ms
+M3 Statistics: 10 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 216ms
+M3 KILLED_BY_INTENDED test_body_row_carries_grounded_and_hop_airborne_of_a_hop
+M3_restore 0
+M4_diff_lines 2
+M4_build 0
+M4_unit 100
+M4   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_hop_airborne_stays_zero_through_a_fall_that_is_not_a_hop FAILED 10ms
+M4   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_remote_slot_and_bodyless_sim_rows_carry_zero_record_fields FAILED 11ms
+M4 Statistics: 10 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 221ms
+M4 KILLED_BY_INTENDED test_hop_airborne_stays_zero_through_a_fall_that_is_not_a_hop
+M4_restore 0
+M5_diff_lines 2
+M5_build 0
+M5_unit 100
+M5   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down FAILED 22ms
+M5 Statistics: 10 test cases | 0 errors | 32 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 381ms
+M5 KILLED_BY_INTENDED test_boost_after_a_drift_tracks_the_drive_boost_time_and_counts_down
+M5_restore 0
+M6_diff_lines 2
+M6_build 0
+M6_unit 100
+M6   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_spin_after_a_hit_tracks_the_drive_spin_time_and_gates_steer_and_throttle FAILED 21ms
+M6 Statistics: 10 test cases | 0 errors | 32 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 397ms
+M6 KILLED_BY_INTENDED test_spin_after_a_hit_tracks_the_drive_spin_time_and_gates_steer_and_throttle
+M6_restore 0
+M7_diff_lines 2
+M7_build 0
+M7_unit 100
+M7   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_steer_and_throttle_mirror_the_intent_of_the_tick FAILED 11ms
+M7   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_remote_slot_and_bodyless_sim_rows_carry_zero_record_fields FAILED 11ms
+M7 Statistics: 10 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 228ms
+M7 KILLED_BY_INTENDED test_steer_and_throttle_mirror_the_intent_of_the_tick
+M7_restore 0
+M8_diff_lines 2
+M8_build 0
+M8_unit 100
+M8   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_steer_and_throttle_mirror_the_intent_of_the_tick FAILED 11ms
+M8 Statistics: 10 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 221ms
+M8 KILLED_BY_INTENDED test_steer_and_throttle_mirror_the_intent_of_the_tick
+M8_restore 0
+M9_diff_lines 2
+M9_build 0
+M9_unit 100
+M9   res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_drift_state_and_sinking_stay_zero_during_a_drift FAILED 16ms
+M9 Statistics: 10 test cases | 0 errors | 90 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 316ms
+M9 KILLED_BY_INTENDED test_drift_state_and_sinking_stay_zero_during_a_drift
+M9_restore 0
+M10_diff_lines 2
+M10_build 0
+M10_unit 0
+M10 NOT_KILLED_BY_INTENDED test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden
+M10_restore 0
+restored_rs_differs 0 restored_kb_differs 0
+rebuild 0
+recheck 0
+finished

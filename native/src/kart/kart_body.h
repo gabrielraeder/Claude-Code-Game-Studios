@@ -182,7 +182,9 @@ public:
 	void step_intent(const dogworks::kart::KartIntent &p_intent, const Ref<CollisionQuery> &p_query, double p_t);
 	/// Writes this body's snapshot row (race_layout.h SNAP_*: pose, velocity, speed, flags, tick) into `p_row`.
 	/// `p_row` holds SNAP_STRIDE floats; knock and drive state are written as 0; SNAP_SURFACE holds `get_surface_id()` and SNAP_EVENTS
-	/// the event bits as floats (exact below 2^24). Not bound. Allocation-free.
+	/// the event bits as floats (exact below 2^24). SNAP_GROUNDED and SNAP_HOP_AIRBORNE hold `is_grounded()` and `is_hop_airborne()`
+	/// as 1.0 / 0.0; SNAP_SINKING and the drive fields (SNAP_DRIFT_STATE to SNAP_THROTTLE) are written as 0 (TD-024: RaceSim owns
+	/// them). Not bound. Allocation-free.
 	void write_row(float *p_row) const;
 
 	/// GDScript: `dispose() -> void`. Drops the cursor and hits; clears `built`. Idempotent (silent no-op when not built).

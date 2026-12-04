@@ -31,9 +31,11 @@ func test_kart_intent_is_a_native_struct_with_the_adr_fields() -> void:
 	assert_bool(FileAccess.file_exists("res://native/src/kart/kart_intent.h")).is_true()
 
 
-func test_snapshot_layout_constants_are_the_story_068_row_plus_the_two_amended_fields() -> void:
-	# Assert: the story 068 row (pose, velocity, speed, flags, tick) is unchanged; the 2026-11-24 amendment appended surface and events.
-	assert_int(RaceLayout.SNAP_STRIDE).is_equal(22)
+func test_snapshot_layout_constants_are_the_story_068_row_plus_the_amended_fields() -> void:
+	# Assert: the story 068 row (pose, velocity, speed, flags, tick) is unchanged; the 2026-11-24 amendment appended surface and
+	# events, and TD-024 (2026-12-04) appended the eight record fields after them (pinned in tests/unit/race/race_layout_test.gd).
+	assert_int(RaceLayout.SNAP_STRIDE).is_equal(30)
+	assert_int(RaceLayout.SNAP_GROUNDED).is_equal(22)
 	assert_int(RaceLayout.SNAP_TICK).is_equal(19)
 	assert_int(RaceLayout.SNAP_SURFACE).is_equal(20)
 	assert_int(RaceLayout.SNAP_EVENTS).is_equal(21)

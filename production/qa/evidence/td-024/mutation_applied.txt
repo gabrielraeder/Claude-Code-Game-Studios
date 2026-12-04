@@ -1,0 +1,70 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/race_sim.cpp	2026-12-04 14:26:20.135196500 -0300
++++ native/src/race/race_sim.cpp	2026-12-04 14:26:20.186226900 -0300
+@@ -513,3 +513,3 @@
+ 	// throttle are the gated intent values. No quantisation here: SnapshotCodec quantises on write.
+-	p_row[rl::SNAP_GROUNDED] = st.grounded;
++	p_row[rl::SNAP_GROUNDED] = 0.0f; // MUTATION M1
+ 	p_row[rl::SNAP_SINKING] = 0.0f;
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/kart_body.cpp	2026-12-04 14:26:20.159708800 -0300
++++ native/src/kart/kart_body.cpp	2026-12-04 14:26:57.125616900 -0300
+@@ -914,3 +914,3 @@
+ 		// the body's: 0 here, RaceSim writes them into the published row.
+-		grounded ? 1.0f : 0.0f, 0.0f, hop_airborne ? 1.0f : 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
++		1.0f, 0.0f, hop_airborne ? 1.0f : 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+ 	static_assert(rl::SNAP_STRIDE == 30, "write_row lists every snapshot field: update the initialiser with the layout");
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/kart_body.cpp	2026-12-04 14:26:20.159708800 -0300
++++ native/src/kart/kart_body.cpp	2026-12-04 14:27:34.262438000 -0300
+@@ -914,3 +914,3 @@
+ 		// the body's: 0 here, RaceSim writes them into the published row.
+-		grounded ? 1.0f : 0.0f, 0.0f, hop_airborne ? 1.0f : 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
++		grounded ? 1.0f : 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+ 	static_assert(rl::SNAP_STRIDE == 30, "write_row lists every snapshot field: update the initialiser with the layout");
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/race_sim.cpp	2026-12-04 14:26:20.135196500 -0300
++++ native/src/race/race_sim.cpp	2026-12-04 14:28:12.590852600 -0300
+@@ -515,3 +515,3 @@
+ 	p_row[rl::SNAP_SINKING] = 0.0f;
+-	p_row[rl::SNAP_HOP_AIRBORNE] = st.hop_airborne;
++	p_row[rl::SNAP_HOP_AIRBORNE] = 1.0f - st.grounded; // MUTATION M4
+ 	p_row[rl::SNAP_DRIFT_STATE] = 0.0f;
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/race_sim.cpp	2026-12-04 14:26:20.135196500 -0300
++++ native/src/race/race_sim.cpp	2026-12-04 14:28:47.966422100 -0300
+@@ -523,3 +523,3 @@
+ 		const DriveState &drive = *drives[(size_t)p_slot].ptr();
+-		boost = (float)drive.get_boost_time();
++		boost = 0.0f; // MUTATION M5
+ 		spin = (float)drive.get_spin_time();
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/race_sim.cpp	2026-12-04 14:26:20.135196500 -0300
++++ native/src/race/race_sim.cpp	2026-12-04 14:31:01.249330900 -0300
+@@ -524,3 +524,3 @@
+ 		boost = (float)drive.get_boost_time();
+-		spin = (float)drive.get_spin_time();
++		spin = (float)drive.get_boost_time(); // MUTATION M6
+ 		steer = (float)drive.get_intent().steer;
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/race_sim.cpp	2026-12-04 14:26:20.135196500 -0300
++++ native/src/race/race_sim.cpp	2026-12-04 14:32:09.731883900 -0300
+@@ -525,3 +525,3 @@
+ 		spin = (float)drive.get_spin_time();
+-		steer = (float)drive.get_intent().steer;
++		steer = (float)drive.get_intent().yaw_rate; // MUTATION M7
+ 		throttle = (float)drive.get_intent().throttle;
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/race_sim.cpp	2026-12-04 14:26:20.135196500 -0300
++++ native/src/race/race_sim.cpp	2026-12-04 14:32:56.382169600 -0300
+@@ -526,3 +526,3 @@
+ 		steer = (float)drive.get_intent().steer;
+-		throttle = (float)drive.get_intent().throttle;
++		throttle = (float)drive.get_intent().steer; // MUTATION M8
+ 	}
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/race_sim.cpp	2026-12-04 14:26:20.135196500 -0300
++++ native/src/race/race_sim.cpp	2026-12-04 14:33:44.306354900 -0300
+@@ -514,3 +514,3 @@
+ 	p_row[rl::SNAP_GROUNDED] = st.grounded;
+-	p_row[rl::SNAP_SINKING] = 0.0f;
++	p_row[rl::SNAP_SINKING] = st.grounded; // MUTATION M9
+ 	p_row[rl::SNAP_HOP_AIRBORNE] = st.hop_airborne;
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/td024_backup/kart_body.cpp	2026-12-04 14:26:20.159708800 -0300
++++ native/src/kart/kart_body.cpp	2026-12-04 14:34:21.939658500 -0300
+@@ -911,3 +911,3 @@
+ 		(float)((events & dk::EV_TELEPORTED) != 0 ? rl::SNAP_FLAG_TELEPORTED : 0), 0.0f, 0.0f, (float)tick,
+-		(float)surface_id, (float)events,
++		(float)events, (float)surface_id, // MUTATION M10
+ 		// TD-024: the body-owned record fields. Sinking and the drive fields (drift state, boost, spin, steer, throttle) are not

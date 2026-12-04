@@ -41,7 +41,7 @@ const DRIVER_HOP: int = 4
 const DRIVER_ITEM_USE: int = 5
 
 ## snapshots(): one row per slot. Basis is three column vectors. Fields no system writes yet are zero.
-const SNAP_STRIDE: int = 22
+const SNAP_STRIDE: int = 30
 const SNAP_POS: int = 0
 const SNAP_BASIS: int = 3
 const SNAP_VEL: int = 12
@@ -53,6 +53,17 @@ const SNAP_TICK: int = 19
 ## Appended by the 2026-11-24 amendment (owner approved, story 010): the body's surface id and its event bits (floats, exact below 2^24).
 const SNAP_SURFACE: int = 20
 const SNAP_EVENTS: int = 21
+## Appended 2026-12-04 (owner decision, TD-024): the VERSION 10 record fields, in wire order. Booleans are 1.0 / 0.0; boost and
+## spin are seconds remaining; steer and throttle (minus brake) are the gated intent values. SNAP_SINKING stays 0 until Fall and
+## Respawn adds a sink state, SNAP_DRIFT_STATE stays 0 until Driving and Drift defines the drift int packing.
+const SNAP_GROUNDED: int = 22
+const SNAP_SINKING: int = 23
+const SNAP_HOP_AIRBORNE: int = 24
+const SNAP_DRIFT_STATE: int = 25
+const SNAP_BOOST: int = 26
+const SNAP_SPIN: int = 27
+const SNAP_STEER: int = 28
+const SNAP_THROTTLE: int = 29
 const SNAP_FLAG_TELEPORTED: int = 1
 const SNAP_FLAG_BUMPED: int = 2
 const SNAP_FLAG_HELD: int = 4
