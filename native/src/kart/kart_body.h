@@ -117,6 +117,9 @@ constexpr double POSE_DET_EPSILON = 1e-12;
 /// follow-up): float32 decay alone stalls at the smallest subnormal and never reaches zero. 1 mm/s moves the kart about
 /// 0.017 mm a tick, below anything visible. A numeric guard, not a tuning value.
 constexpr double KNOCK_SNAP_SPEED = 1e-3;
+/// Bump cooldown remainder (s) at or below which the timer snaps to zero when it ages (story 022): 18 x (1/60) taken from 0.3 s
+/// leaves a float remainder, and the cooldown must clear on the 18th tick. A numeric guard, not a tuning value.
+constexpr double BUMP_TIMER_EPSILON = 1e-9;
 /// Most ground rays (MAX_PROBE_POINTS, as an int for the member arrays).
 constexpr int MAX_RAYS = 4;
 static_assert(MAX_RAYS == MAX_PROBE_POINTS, "ray arrays hold one entry per probe point");
@@ -197,6 +200,9 @@ public:
 	Vector3 contact_position() const { return position; }
 	Vector3 contact_up() const { return up; }
 	Vector3 contact_heading() const { return -basis.get_column(2); }
+	/// Knock and speed for RaceSim's per-tick path (no built guard: RaceSim only holds built bodies).
+	Vector3 contact_knock() const { return knock; }
+	double contact_speed() const { return speed; }
 	/// Total world velocity for the closing speed (GDD 3.1.11, 4.14): velocity + knock, plus support_velocity while grounded
 	/// (velocity is then relative to the support; story 021 carry-over, owner 2026-12-04). support_velocity is zero on static ground.
 	Vector3 contact_velocity() const;
@@ -442,6 +448,10 @@ private:
 	void carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r_heading);
 	/// Adds `p_shove` to `knock` and caps its length at bump_knock_max (GDD 3.1.7, 4.13).
 	void add_knock(const Vector3 &p_shove);
+	/// The velocity in the frame walls and karts see (story 022 review LP6): while grounded, `velocity` is relative to the support,
+	/// so the support's point velocity is added (zero on static ground). One definition for the wall response and the contact
+	/// closing speed; during the wall phase `grounded` and the support are still the ones the tick started on.
+	Vector3 frame_velocity() const { return grounded ? velocity + support_velocity : velocity; }
 
 	bool built = false;
 	dogworks::kart::VehicleParams vehicle;
@@ -464,6 +474,8 @@ private:
 	/// Platform carry displacement of the current tick (zero off a mover).
 	Vector3 carry;
 	/// Kart-vs-kart separation (story 022) swept with the next tick's motion, then cleared. Never written to position.
+	/// Not capped (owner 2026-12-04, story 022 review O3): it goes through the wall slide loop, so it cannot pass a wall, and
+	/// one tick's overlaps bound it.
 	Vector3 pending_push;
 	/// Seconds left of bump_cooldown (story 022): the speed loss and the bumped bit wait for it to reach 0.
 	double bump_timer = 0.0;

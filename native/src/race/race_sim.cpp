@@ -431,6 +431,8 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 				any_body = sim->bodies[(size_t)s].ptr();
 			}
 		}
+		// Lap length (the broadphase wrap) and the course's self_crossing flag are not wired until story 050 (owner 2026-12-04,
+		// story 022 review O2): until then the key does not wrap and the window is always used.
 		if (any_body != nullptr) {
 			sim->contact.configure(reach, any_body->config_params().broadphase_margin, any_body->config_params().bot_push_mult);
 		}
@@ -527,7 +529,7 @@ void RaceSim::write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) c
 	flags |= st.bumped ? rl::SNAP_FLAG_BUMPED : 0;
 	p_row[rl::SNAP_FLAGS] = (float)flags;
 	// Story 022 (owner decision 2026-12-04 asked for the slot to carry knock): |knock| in m/s, after contact.
-	p_row[rl::SNAP_KNOCK] = with_bodies && roles[(size_t)p_slot] != rl::ROLE_REMOTE ? (float)bodies[(size_t)p_slot]->get_knock().length() : 0.0f;
+	p_row[rl::SNAP_KNOCK] = with_bodies && roles[(size_t)p_slot] != rl::ROLE_REMOTE ? (float)bodies[(size_t)p_slot]->contact_knock().length() : 0.0f;
 	p_row[rl::SNAP_STATE] = 0.0f;
 	p_row[rl::SNAP_TICK] = (float)p_tick;
 	p_row[rl::SNAP_SURFACE] = st.surface;
@@ -867,7 +869,7 @@ void RaceSim::hook_contact() {
 	const uint64_t bumped = contact.resolve(bodies.data());
 	for (int64_t s = 0; s < slot_count_; s++) {
 		if (((bumped >> s) & 1) != 0) {
-			slots[(size_t)s].speed = (float)bodies[(size_t)s]->get_speed();
+			slots[(size_t)s].speed = (float)bodies[(size_t)s]->contact_speed();
 			slots[(size_t)s].bumped = true;
 		}
 	}

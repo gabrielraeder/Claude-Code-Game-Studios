@@ -1,0 +1,512 @@
+import sys, re
+p = sys.argv[1] + "/tests/unit/kart/kart_contact_local_test.gd"
+s = open(p, encoding="utf-8", newline="").read()
+
+def rep(old, new):
+    global s
+    n = s.count(old)
+    if n != 1:
+        raise SystemExit("anchor %d: %r" % (n, old[:80]))
+    s = s.replace(old, new)
+
+# Header index of the review tests.
+rep("##   Refusals: test_contact_seams_refuse_outside_their_phase, test_unbuilt_body_refuses_the_contact_accessors\n",
+    "##   Refusals: test_contact_seams_refuse_outside_their_phase, test_unbuilt_body_refuses_the_contact_accessors\n"
+    "##   Review batch (owner 2026-12-04): E-22 test_crossing_segments_fall_back_to_the_centres_offset,\n"
+    "##       test_coincident_centres_fall_back_to_the_right_axis; QL1 test_three_kart_chain_knocks_follow_the_pre_contact_formula,\n"
+    "##       test_permuted_slots_give_the_same_physical_outcome; QL2 test_cooldown_blocks_at_tick_17_and_clears_at_tick_18;\n"
+    "##       QL3 test_pending_push_cannot_pass_a_wall; QL4 test_oblique_knock_into_a_wall_keeps_its_along_wall_part,\n"
+    "##       test_outward_knock_at_a_wall_is_untouched; QL5 test_vertical_gate_mirror_tall_gate_on_the_higher_slot;\n"
+    "##       QL6 test_bike_head_on_knock_caps_at_22, test_two_bumps_exceed_the_cap_only_together; QL7\n"
+    "##       test_windowed_candidate_count_is_exact, test_permuted_pack_finds_the_same_contacts; QL8\n"
+    "##       test_knock_counts_in_the_closing_speed, test_airborne_kart_ignores_its_stale_support_velocity; QL10\n"
+    "##       test_held_kart_is_skipped, test_separating_pair_is_pushed_but_not_bumped, test_each_kart_uses_its_own_full_impact_speed;\n"
+    "##       engine 1 test_bump_ranges_are_refused_with_the_key_name; budget test_contact_stage_p95_for_12_karts_is_within_budget\n")
+
+# Pack run keyed by physical index, with a slot permutation.
+old_pack = s[s.index("## Runs the 12-kart pack for one tick"):s.index("func test_broadphase_finds_the_same_pairs_as_brute_force_over_12_karts")]
+new_pack = '''## Runs the 12-kart pack for one tick with the broadphase on or off. Physical kart k (distance PACK_DISTANCE[k]) sits in slot
+## [param perm][k] (identity when empty). Returns per physical kart [pending_push, knock, speed] and the counts.
+func _pack_run(broadphase: bool, perm: Array = []) -> Dictionary:
+	var count: int = PACK_DISTANCE.size()
+	var slot_of: Array = perm if not perm.is_empty() else range(count)
+	var roles: PackedInt32Array = PackedInt32Array()
+	roles.resize(count)
+	var paths: Array = []
+	paths.resize(count)
+	for k in count:
+		roles[slot_of[k]] = RaceLayout.ROLE_LOCAL if k % 3 != 2 else RaceLayout.ROLE_BOT
+		paths[slot_of[k]] = KartDataLoader.CART_PATH if k % 2 == 0 else KartDataLoader.BIKE_PATH
+	var sim: RaceSim = _make(roles, paths)
+	sim.debug_set_broadphase(broadphase)
+	var positions: Array[Vector3] = []
+	var headings: Array[Vector3] = []
+	var velocities: Array[Vector3] = []
+	positions.resize(count)
+	headings.resize(count)
+	velocities.resize(count)
+	for k in count:
+		positions[slot_of[k]] = Vector3(PACK_LATERAL[k], 0, -PACK_DISTANCE[k])
+		headings[slot_of[k]] = Vector3.FORWARD
+		velocities[slot_of[k]] = Vector3.FORWARD * (PACK_BASE_SPEED + k)
+	_arrange(sim, positions, headings, velocities)
+	for k in count:
+		sim.debug_write_progress(slot_of[k], RaceLayout.PROG_DISTANCE, PACK_DISTANCE[k])
+	sim.step_contact()
+	var out: Dictionary = {"candidates": sim.debug_contact_candidates(), "hits": sim.debug_contact_hits(), "rows": []}
+	for k in count:
+		var body: KartBody = _body(sim, slot_of[k])
+		out["rows"].append([body.get_pending_push(), body.get_knock(), body.get_speed()])
+	_finish(sim)
+	return out
+
+
+'''
+s = s.replace(old_pack, new_pack)
+
+# Wrap test: a third kart far on the course, so the wrap marks exactly one pair.
+rep('''	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	sim.debug_set_lap_length(LAP_LENGTH)
+	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)], [Vector3.FORWARD, Vector3.FORWARD], [Vector3.ZERO, Vector3.ZERO])
+	sim.debug_write_progress(0, RaceLayout.PROG_DISTANCE, BEFORE_LINE)
+	sim.debug_write_progress(1, RaceLayout.PROG_DISTANCE, LAP_LENGTH + AFTER_LINE)''',
+'''	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	sim.debug_set_lap_length(LAP_LENGTH)
+	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0), Vector3(0, 0, -FAR_DISTANCE)], [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD],
+			[Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])
+	sim.debug_write_progress(0, RaceLayout.PROG_DISTANCE, BEFORE_LINE)
+	sim.debug_write_progress(1, RaceLayout.PROG_DISTANCE, LAP_LENGTH + AFTER_LINE)
+	sim.debug_write_progress(2, RaceLayout.PROG_DISTANCE, FAR_DISTANCE)''')
+
+s += '''
+
+# --- Review batch (owner decisions 2026-12-04) ------------------------------------------------------------------------
+
+const SEAMS: StringName = &"debug_set_contact_state"
+## QL1 chain: closing speeds of the left and right karts on the middle one (m/s).
+const CHAIN_FAST: float = 8.0
+const CHAIN_SLOW: float = 5.0
+## Physical karts 0 (left), 1 (middle), 2 (right) in slots 2, 0, 1 for the permuted run.
+const CHAIN_PERM: Array = [2, 0, 1]
+## QL2: the contact ticks either side of the 0.3 s cooldown (18 ticks).
+const COOLDOWN_BLOCKED_TICK: int = 17
+const COOLDOWN_CLEAR_TICK: int = 18
+## QL3: centre distance (m) of the shove into the wall (overlap 1.2 m, 0.6 m each).
+const DEEP_GAP: float = 0.5
+## Slack (m) below the sweep radius a wall-blocked kart may sit (float rounding of the slide loop).
+const WALL_SLACK: float = 1e-3
+## QL4 oblique shover offset from the parked kart (m) and the outward fixture (kart 1 cm off the wall, pressing in at 12 m/s,
+## shover behind and along the wall closing at 1 m/s).
+const OBLIQUE_DX: float = 1.0
+const OBLIQUE_DZ: float = 0.8
+const TOUCH_GAP: float = 0.01
+const PRESS_SPEED: float = 12.0
+const OUTWARD_DX: float = 0.5
+const OUTWARD_DZ: float = 1.2
+const OUTWARD_CLOSING: float = 1.0
+## QL6: twin shovers either side of the target's line (m) and their speed (m/s).
+const TWIN_DZ: float = 0.5
+const TWIN_SPEED: float = 15.0
+## QL8: height (m) the airborne kart starts at (beyond the ground rays' reach).
+const AIR_HEIGHT: float = 10.0
+## E-22: the crossing pose (kart 1's centre offset; it heads -X across kart 0's -Z segment).
+const CROSS_DX: float = 0.3
+const CROSS_DZ: float = 0.2
+## Ticks of the budget run and the contact stage budget (architecture.md: 0.2 ms for 12 karts).
+const BUDGET_TICKS: int = 300
+const BUDGET_USEC: float = 200.0
+const P95: float = 0.95
+## Engine 1: an out-of-range value per bump key (Kart Physics GDD section 7 ranges).
+const BAD_BUMP_VALUES: Dictionary = {
+	"bump_half_length": 0.0, "bump_radius": 0.0, "bump_push_mult": 0.0, "bump_full_impact_speed": 0.0,
+	"bump_max_height_diff": 0.0, "bump_knock_max": 0.0, "bump_knock_decay": 0.0, "bump_speed_loss": 1.5,
+	"bump_restitution": -0.1, "bump_cooldown": -0.1,
+}
+
+
+## Sets the pre-contact state of every slot, with explicit speeds.
+func _set_all(sim: RaceSim, positions: Array[Vector3], velocities: Array[Vector3], speeds: Array[float]) -> void:
+	for slot in positions.size():
+		sim.debug_set_contact_state(slot, positions[slot], velocities[slot], speeds[slot], Vector3.ZERO)
+
+
+func _place_all(sim: RaceSim, positions: Array[Vector3], headings: Array[Vector3]) -> void:
+	for slot in positions.size():
+		sim.place(slot, _pose(positions[slot], headings[slot]))
+
+
+func _e(path: String) -> float:
+	return _stats(path).bump_restitution
+
+
+## The three-kart chain with physical kart k in slot perm[k]; returns per physical kart [knock, pending_push].
+func _chain(perm: Array, paths: Array) -> Array:
+	var slot_paths: Array = [null, null, null]
+	var pos: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
+	var vel: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
+	var physical_pos: Array[Vector3] = [Vector3(-SIDE_GAP, 0, 0), Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)]
+	var physical_vel: Array[Vector3] = [Vector3.RIGHT * CHAIN_FAST, Vector3.ZERO, Vector3.LEFT * CHAIN_SLOW]
+	for k in 3:
+		slot_paths[perm[k]] = paths[k]
+		pos[perm[k]] = physical_pos[k]
+		vel[perm[k]] = physical_vel[k]
+	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), slot_paths)
+	_place_all(sim, pos, [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD])
+	_to_contact(sim, 0)
+	_set_all(sim, pos, vel, [0.0, 0.0, 0.0])
+	sim.step_contact()
+	var out: Array = []
+	for k in 3:
+		out.append([_body(sim, perm[k]).get_knock(), _body(sim, perm[k]).get_pending_push()])
+	_finish(sim)
+	return out
+
+
+func test_three_kart_chain_knocks_follow_the_pre_contact_formula(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange / Act: left closes at 8 m/s, right at 5 m/s on a parked middle kart (all carts, slots in physical order).
+	var cart: String = KartDataLoader.CART_PATH
+	var out: Array = _chain([0, 1, 2], [cart, cart, cart])
+	# Assert: every knock is closing x 0.5 x (1 + e) from the pre-contact velocities (the middle kart's knock from pair 0-1
+	# must not change pair 1-2's closing speed).
+	var k: float = 0.5 * (1.0 + _e(cart))
+	assert_vector(out[0][0]).is_equal_approx(Vector3.LEFT * CHAIN_FAST * k, Vector3.ONE * TOLERANCE)
+	assert_vector(out[1][0]).is_equal_approx(Vector3.RIGHT * (CHAIN_FAST - CHAIN_SLOW) * k, Vector3.ONE * TOLERANCE)
+	assert_vector(out[2][0]).is_equal_approx(Vector3.RIGHT * CHAIN_SLOW * k, Vector3.ONE * TOLERANCE)
+
+
+func test_permuted_slots_give_the_same_physical_outcome(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: cart, bike, cart; once in physical slot order, once permuted.
+	var paths: Array = [KartDataLoader.CART_PATH, KartDataLoader.BIKE_PATH, KartDataLoader.CART_PATH]
+	# Act
+	var ordered: Array = _chain([0, 1, 2], paths)
+	var permuted: Array = _chain(CHAIN_PERM, paths)
+	# Assert: each physical kart takes the same knock and the same push whatever its slot.
+	for k in 3:
+		assert_vector(permuted[k][0]).is_equal_approx(ordered[k][0], Vector3.ONE * TOLERANCE)
+		assert_vector(permuted[k][1]).is_equal_approx(ordered[k][1], Vector3.ONE * TOLERANCE)
+
+
+func test_cooldown_blocks_at_tick_17_and_clears_at_tick_18(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: a bump at tick 0 starts slot 0's 0.3 s cooldown; the karts are apart from tick 1 to 16.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	var cart: VehicleStats = _stats(KartDataLoader.CART_PATH)
+	var touching: Array[Vector3] = [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)]
+	var apart: Array[Vector3] = [Vector3.ZERO, Vector3(0, 0, -FAR_DISTANCE)]
+	var closing: Array[Vector3] = [Vector3.FORWARD * HEAD_ON_SPEED, Vector3.FORWARD * HEAD_ON_SPEED + Vector3.LEFT * SIDE_CLOSING]
+	var speeds: Array[float] = [HEAD_ON_SPEED, HEAD_ON_SPEED]
+	_place_all(sim, touching, [Vector3.FORWARD, Vector3.FORWARD])
+	for tick in COOLDOWN_CLEAR_TICK + 1:
+		_to_contact(sim, tick)
+		var contact: bool = tick == 0 or tick >= COOLDOWN_BLOCKED_TICK
+		_set_all(sim, touching if contact else apart, closing, speeds)
+		sim.step_contact()
+		var speed_after: float = _body(sim, 0).get_speed()
+		_finish(sim)
+		# Assert
+		if tick == COOLDOWN_BLOCKED_TICK:
+			assert_float(speed_after).is_equal(HEAD_ON_SPEED)
+			assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(0)
+		elif tick == COOLDOWN_CLEAR_TICK:
+			var strength: float = SIDE_CLOSING / cart.bump_full_impact_speed
+			assert_float(speed_after).is_equal_approx(HEAD_ON_SPEED * (1.0 - cart.bump_speed_loss * strength), TOLERANCE)
+			assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(RaceLayout.SNAP_FLAG_BUMPED)
+
+
+func test_pending_push_cannot_pass_a_wall(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: slot 0 parked 0.2 m off the x = 0 wall, slot 1 overlapping it deeply: a 0.6 m push toward the wall.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH], _query(Fixtures.ground_with_x_wall()))
+	_arrange(sim, [Vector3(WALL_PARK_X, 0, 0), Vector3(WALL_PARK_X + DEEP_GAP, 0, 0)], [Vector3.FORWARD, Vector3.FORWARD], [Vector3.ZERO, Vector3.ZERO])
+	sim.step_contact()
+	assert_float(-_body(sim, 0).get_pending_push().x).is_greater(WALL_PARK_X - _stats(KartDataLoader.CART_PATH).radius)
+	_finish(sim)
+	# Act: the push is swept with the next motion.
+	_to_contact(sim, 1)
+	# Assert: the wall stops it: the sphere stays outside the wall.
+	assert_float(_body(sim, 0).get_position().x).is_greater_equal(_stats(KartDataLoader.CART_PATH).radius - WALL_SLACK)
+	sim.step_contact()
+	_finish(sim)
+
+
+func test_oblique_knock_into_a_wall_keeps_its_along_wall_part(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: an oblique shove (toward -X and -Z) on a kart parked 0.2 m off the x = 0 wall.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH], _query(Fixtures.ground_with_x_wall()))
+	var a: Vector3 = Vector3(WALL_PARK_X, 0, 0)
+	var b: Vector3 = a + Vector3(OBLIQUE_DX, 0, OBLIQUE_DZ)
+	_arrange(sim, [a, b], [Vector3.FORWARD, Vector3.FORWARD], [Vector3.ZERO, (a - b).normalized() * SIDE_CLOSING])
+	sim.step_contact()
+	var k0: Vector3 = _body(sim, 0).get_knock()
+	assert_float(k0.x).is_less(0.0)
+	assert_float(k0.z).is_less(0.0)
+	_finish(sim)
+	# Act
+	_to_contact(sim, 1)
+	# Assert: only the into-wall part went; the along-wall part decayed as usual.
+	var decay: float = exp(-_stats(KartDataLoader.CART_PATH).bump_knock_decay * DT)
+	assert_bool(_body(sim, 0).has_wall_contact()).is_true()
+	assert_float(_body(sim, 0).get_knock().x).is_equal_approx(0.0, TOLERANCE)
+	assert_float(_body(sim, 0).get_knock().z).is_equal_approx(k0.z * decay, TOLERANCE)
+	sim.step_contact()
+	_finish(sim)
+
+
+func test_outward_knock_at_a_wall_is_untouched(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: slot 0 1 cm off the wall pressing into it; slot 1 behind it along the wall gives it a knock away from the wall.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH], _query(Fixtures.ground_with_x_wall()))
+	var a: Vector3 = Vector3(_stats(KartDataLoader.CART_PATH).radius + TOUCH_GAP, 0, 0)
+	var b: Vector3 = a + Vector3(-OUTWARD_DX, 0, -OUTWARD_DZ)
+	_place_all(sim, [a, b + Vector3.RIGHT * FAR_DISTANCE], [Vector3.FORWARD, Vector3.FORWARD])
+	_to_contact(sim, 0)
+	_set_all(sim, [a, b], [Vector3.LEFT * PRESS_SPEED, (a - b).normalized() * OUTWARD_CLOSING], [0.0, 0.0])
+	sim.step_contact()
+	var k0: Vector3 = _body(sim, 0).get_knock()
+	assert_float(k0.x).is_greater(0.0)
+	_finish(sim)
+	# Act
+	_to_contact(sim, 1)
+	# Assert: the kart touched the wall and its outward knock only decayed.
+	var decay: float = exp(-_stats(KartDataLoader.CART_PATH).bump_knock_decay * DT)
+	assert_bool(_body(sim, 0).has_wall_contact()).is_true()
+	assert_float(_body(sim, 0).get_knock().x).is_equal_approx(k0.x * decay, TOLERANCE)
+	sim.step_contact()
+	_finish(sim)
+
+
+func test_vertical_gate_mirror_tall_gate_on_the_higher_slot(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.BIKE_PATH, KartDataLoader.CART_PATH], null,
+			{1: {"bump_max_height_diff": TALL_GATE}})
+	_arrange(sim, [Vector3.ZERO, Vector3(GATE_LATERAL, TALL_SEPARATION, 0)], [Vector3.FORWARD, Vector3.FORWARD], [Vector3.ZERO, Vector3.ZERO])
+	sim.step_contact()
+	assert_int(sim.debug_contact_hits()).is_equal(0)
+	_finish(sim)
+
+
+func test_bike_head_on_knock_caps_at_22(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.BIKE_PATH, KartDataLoader.BIKE_PATH])
+	var bike: VehicleStats = _stats(KartDataLoader.BIKE_PATH)
+	_arrange(sim, [Vector3.ZERO, Vector3(0, 0, -HEAD_ON_GAP)], [Vector3.FORWARD, Vector3.BACK],
+			[Vector3.FORWARD * HEAD_ON_SPEED, Vector3.BACK * HEAD_ON_SPEED])
+	sim.step_contact()
+	# 40 x 0.5 x 1.7 = 34 > 22: capped at the Bike's own bump_knock_max.
+	assert_float(_body(sim, 0).get_knock().length()).is_equal_approx(bike.bump_knock_max, TOLERANCE)
+	assert_float(_body(sim, 1).get_knock().length()).is_equal_approx(bike.bump_knock_max, TOLERANCE)
+	_finish(sim)
+
+
+## Target cart at the origin hit by the shovers at +-TWIN_DZ behind it on -X; returns the target's knock.
+func _twin_knock(shovers: int) -> Vector3:
+	var roles: PackedInt32Array = PackedInt32Array()
+	var paths: Array = []
+	var pos: Array[Vector3] = [Vector3.ZERO]
+	var vel: Array[Vector3] = [Vector3.ZERO]
+	var speeds: Array[float] = [0.0]
+	for i in shovers + 1:
+		roles.append(RaceLayout.ROLE_LOCAL)
+		paths.append(KartDataLoader.CART_PATH)
+	for i in shovers:
+		pos.append(Vector3(-SIDE_GAP, 0, TWIN_DZ if i == 0 else -TWIN_DZ))
+		vel.append(Vector3.RIGHT * TWIN_SPEED)
+		speeds.append(0.0)
+	var sim: RaceSim = _make(roles, paths)
+	var headings: Array[Vector3] = []
+	for i in pos.size():
+		headings.append(Vector3.FORWARD)
+	_place_all(sim, pos, headings)
+	_to_contact(sim, 0)
+	_set_all(sim, pos, vel, speeds)
+	sim.step_contact()
+	var knock: Vector3 = _body(sim, 0).get_knock()
+	_finish(sim)
+	return knock
+
+
+func test_two_bumps_exceed_the_cap_only_together(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	var cap: float = _stats(KartDataLoader.CART_PATH).bump_knock_max
+	var single: Vector3 = _twin_knock(1)
+	var twin: Vector3 = _twin_knock(2)
+	assert_float(single.length()).is_less(cap)
+	assert_float(2.0 * single.x).is_greater(cap)
+	assert_float(twin.length()).is_equal_approx(cap, TOLERANCE)
+
+
+func test_windowed_candidate_count_is_exact(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase"), skip_reason := NO_SEAMS) -> void:
+	# Arrange: the expected candidates are the pairs within the window on course distance.
+	var expected: int = 0
+	for i in PACK_DISTANCE.size():
+		for j in range(i + 1, PACK_DISTANCE.size()):
+			expected += 1 if absf(PACK_DISTANCE[j] - PACK_DISTANCE[i]) <= WINDOW_WITH_CART else 0
+	# Act
+	var windowed: Dictionary = _pack_run(true)
+	# Assert
+	assert_int(windowed["candidates"]).is_equal(expected)
+
+
+func test_permuted_pack_finds_the_same_contacts(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase"), skip_reason := NO_SEAMS) -> void:
+	# Arrange: slot order reversed against course order.
+	var perm: Array = []
+	for k in PACK_DISTANCE.size():
+		perm.append(PACK_DISTANCE.size() - 1 - k)
+	# Act
+	var ordered: Dictionary = _pack_run(true)
+	var permuted: Dictionary = _pack_run(true, perm)
+	var brute: Dictionary = _pack_run(false, perm)
+	# Assert: the same candidates and hits, and the same pushes and knocks per physical kart (pair order differs, so speeds,
+	# gated by the cooldown order, are not compared).
+	assert_int(permuted["candidates"]).is_equal(ordered["candidates"])
+	assert_int(permuted["hits"]).is_equal(brute["hits"])
+	assert_int(permuted["hits"]).is_equal(ordered["hits"])
+	for k in PACK_DISTANCE.size():
+		assert_vector(permuted["rows"][k][0]).is_equal_approx(ordered["rows"][k][0], Vector3.ONE * TOLERANCE)
+		assert_vector(permuted["rows"][k][1]).is_equal_approx(ordered["rows"][k][1], Vector3.ONE * TOLERANCE)
+
+
+func test_knock_counts_in_the_closing_speed(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: tick 0 knocks slot 0 toward -X; tick 1 parks slot 2 on its -X side with slot 0's velocity zero.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	var far: Vector3 = Vector3(0, 0, -FAR_DISTANCE)
+	_place_all(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0), far], [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD])
+	_to_contact(sim, 0)
+	_set_all(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0), far], [Vector3.ZERO, Vector3.LEFT * SIDE_CLOSING, Vector3.ZERO], [0.0, 0.0, 0.0])
+	sim.step_contact()
+	_finish(sim)
+	_to_contact(sim, 1)
+	_set_all(sim, [Vector3.ZERO, far * 2.0, Vector3(-SIDE_GAP, 0, 0)], [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO], [0.0, 0.0, 0.0])
+	var k1: Vector3 = _body(sim, 0).get_knock()
+	assert_float(k1.x).is_less(0.0)
+	# Act
+	sim.step_contact()
+	# Assert: slot 2 felt the knock-only closing speed |k1.x| x 0.5 x (1 + e).
+	assert_float(_body(sim, 2).get_knock().length()).is_equal_approx(-k1.x * 0.5 * (1.0 + _e(KartDataLoader.CART_PATH)), TOLERANCE)
+	_finish(sim)
+
+
+func test_airborne_kart_ignores_its_stale_support_velocity(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: slot 0 starts high and is airborne after its step; its support velocity is set but must not count.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	_place_all(sim, [Vector3(0, AIR_HEIGHT, 0), Vector3(SIDE_GAP, 0, 0)], [Vector3.FORWARD, Vector3.FORWARD])
+	_to_contact(sim, 0)
+	assert_bool(_body(sim, 0).is_grounded()).is_false()
+	sim.debug_set_contact_state(0, Vector3.ZERO, Vector3.ZERO, 0.0, Vector3.RIGHT * SUPPORT_SPEED)
+	sim.debug_set_contact_state(1, Vector3(SIDE_GAP, 0, 0), Vector3.ZERO, 0.0, Vector3.ZERO)
+	# Act
+	sim.step_contact()
+	# Assert: in contact (pushed) but not closing: no knock.
+	assert_int(sim.debug_contact_hits()).is_equal(1)
+	assert_vector(_body(sim, 1).get_knock()).is_equal(Vector3.ZERO)
+	_finish(sim)
+
+
+func test_held_kart_is_skipped(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	sim.hold(1 << 1)
+	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)], [Vector3.FORWARD, Vector3.FORWARD], [Vector3.ZERO, Vector3.LEFT * SIDE_CLOSING])
+	sim.step_contact()
+	assert_int(sim.debug_contact_candidates()).is_equal(0)
+	assert_vector(_body(sim, 0).get_pending_push()).is_equal(Vector3.ZERO)
+	_finish(sim)
+
+
+func test_separating_pair_is_pushed_but_not_bumped(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	var forward: Vector3 = Vector3.FORWARD * HEAD_ON_SPEED
+	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)], [Vector3.FORWARD, Vector3.FORWARD], [forward, forward + Vector3.RIGHT * SIDE_CLOSING])
+	var speed_b: float = _body(sim, 1).get_speed()
+	sim.step_contact()
+	assert_float(_body(sim, 0).get_pending_push().length()).is_greater(0.0)
+	assert_vector(_body(sim, 0).get_knock()).is_equal(Vector3.ZERO)
+	assert_float(_body(sim, 0).get_speed()).is_equal(HEAD_ON_SPEED)
+	assert_float(_body(sim, 1).get_speed()).is_equal(speed_b)
+	_finish(sim)
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(0)
+
+
+func test_each_kart_uses_its_own_full_impact_speed(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: slot 1's bump_full_impact_speed is doubled (fixture), so its strength halves.
+	var cart: VehicleStats = _stats(KartDataLoader.CART_PATH)
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH], null,
+			{1: {"bump_full_impact_speed": 2.0 * cart.bump_full_impact_speed}})
+	var forward: Vector3 = Vector3.FORWARD * HEAD_ON_SPEED
+	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)], [Vector3.FORWARD, Vector3.FORWARD], [forward, forward + Vector3.LEFT * SIDE_CLOSING])
+	var speed_a: float = _body(sim, 0).get_speed()
+	var speed_b: float = _body(sim, 1).get_speed()
+	sim.step_contact()
+	var strength_a: float = SIDE_CLOSING / cart.bump_full_impact_speed
+	assert_float(_body(sim, 0).get_speed()).is_equal_approx(speed_a * (1.0 - cart.bump_speed_loss * strength_a), TOLERANCE)
+	assert_float(_body(sim, 1).get_speed()).is_equal_approx(speed_b * (1.0 - cart.bump_speed_loss * strength_a * 0.5), TOLERANCE)
+	_finish(sim)
+
+
+func test_crossing_segments_fall_back_to_the_centres_offset(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: slot 1 heads -X across slot 0's -Z segment, centres distinct: the closest-point distance is 0.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	var b: Vector3 = Vector3(CROSS_DX, 0, CROSS_DZ)
+	_arrange(sim, [Vector3.ZERO, b], [Vector3.FORWARD, Vector3.LEFT], [Vector3.ZERO, Vector3.ZERO])
+	# Act
+	sim.step_contact()
+	# Assert: a finite push along the centres' offset (a - b), normalised.
+	var push: Vector3 = _body(sim, 0).get_pending_push()
+	assert_bool(push.is_finite()).is_true()
+	assert_vector(push.normalized()).is_equal_approx((Vector3.ZERO - b).normalized(), Vector3.ONE * TOLERANCE)
+	_finish(sim)
+
+
+func test_coincident_centres_fall_back_to_the_right_axis(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: both centres at the origin, crossing headings.
+	var sim: RaceSim = _make(PackedInt32Array([0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	_arrange(sim, [Vector3.ZERO, Vector3.ZERO], [Vector3.FORWARD, Vector3.LEFT], [Vector3.ZERO, Vector3.ZERO])
+	# Act
+	sim.step_contact()
+	# Assert: kart 0's right axis (heading -Z: +X), finite and unit.
+	var push: Vector3 = _body(sim, 0).get_pending_push()
+	assert_bool(push.is_finite()).is_true()
+	assert_vector(push.normalized()).is_equal_approx(Vector3.RIGHT, Vector3.ONE * TOLERANCE)
+	_finish(sim)
+
+
+func test_bump_ranges_are_refused_with_the_key_name() -> void:
+	for key: String in BAD_BUMP_VALUES:
+		# Arrange
+		var packed: Dictionary = Fixtures.packed(KartDataLoader.CART_PATH)
+		var vehicle: Dictionary = packed["vehicle"]
+		vehicle[key] = BAD_BUMP_VALUES[key]
+		# Act
+		var problem: String = KartBody.validate_packed(packed)
+		# Assert
+		assert_str(problem).override_failure_message("%s = %s was not refused" % [key, BAD_BUMP_VALUES[key]]).contains("'%s'" % key)
+
+
+func test_contact_stage_p95_for_12_karts_is_within_budget(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: the 12-kart pack, re-posed every tick so the contacts happen every tick.
+	var count: int = PACK_DISTANCE.size()
+	var roles: PackedInt32Array = PackedInt32Array()
+	var paths: Array = []
+	var pos: Array[Vector3] = []
+	var vel: Array[Vector3] = []
+	var speeds: Array[float] = []
+	var headings: Array[Vector3] = []
+	for k in count:
+		roles.append(RaceLayout.ROLE_LOCAL)
+		paths.append(KartDataLoader.CART_PATH if k % 2 == 0 else KartDataLoader.BIKE_PATH)
+		pos.append(Vector3(PACK_LATERAL[k], 0, -PACK_DISTANCE[k]))
+		vel.append(Vector3.FORWARD * (PACK_BASE_SPEED + k))
+		speeds.append(PACK_BASE_SPEED + k)
+		headings.append(Vector3.FORWARD)
+	var sim: RaceSim = _make(roles, paths)
+	_place_all(sim, pos, headings)
+	var samples: Array[float] = []
+	# Act
+	for tick in BUDGET_TICKS:
+		_to_contact(sim, tick)
+		_set_all(sim, pos, vel, speeds)
+		for k in count:
+			sim.debug_write_progress(k, RaceLayout.PROG_DISTANCE, PACK_DISTANCE[k])
+		sim.step_contact()
+		_finish(sim)
+		samples.append(sim.stage_usec()[RaceLayout.STAGE_STEP_CONTACT])
+	samples.sort()
+	var p95: float = samples[int(P95 * (samples.size() - 1))]
+	print("CONTACT_STAGE_USEC p50=%.2f p95=%.2f max=%.2f ticks=%d karts=%d" % [samples[samples.size() / 2], p95, samples[-1], BUDGET_TICKS, count])
+	# Assert
+	assert_float(p95).is_less(BUDGET_USEC)
+'''
+open(p, "w", encoding="utf-8", newline="").write(s)
+print("tests revised")

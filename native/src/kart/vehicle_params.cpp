@@ -201,6 +201,30 @@ String parse_vehicle(const Dictionary &p_packed, VehicleParams *r_out) {
 	if (!(out.wall_impact_max_angle > 0.0)) {
 		return where + String(" key 'wall_impact_max_angle' is ") + num(out.wall_impact_max_angle) + " (> 0: the turnback ratio divides by it)";
 	}
+	// Kart Physics GDD section 7 bump ranges (story 022 review, engine item 1): the contact maths divides by
+	// bump_full_impact_speed, sizes the capsule from bump_half_length and bump_radius, and weights the push by bump_push_mult.
+	const struct {
+		const char *key;
+		double value;
+	} positive[] = {
+		{ "bump_half_length", out.bump_half_length }, { "bump_radius", out.bump_radius }, { "bump_push_mult", out.bump_push_mult },
+		{ "bump_full_impact_speed", out.bump_full_impact_speed }, { "bump_max_height_diff", out.bump_max_height_diff },
+		{ "bump_knock_max", out.bump_knock_max }, { "bump_knock_decay", out.bump_knock_decay },
+	};
+	for (const auto &entry : positive) {
+		if (!(entry.value > 0.0)) {
+			return where + String(" key '") + entry.key + "' is " + num(entry.value) + " (> 0)";
+		}
+	}
+	if (!(out.bump_speed_loss >= 0.0 && out.bump_speed_loss <= 1.0)) {
+		return where + String(" key 'bump_speed_loss' is ") + num(out.bump_speed_loss) + " (in [0, 1])";
+	}
+	if (!(out.bump_restitution >= 0.0 && out.bump_restitution <= 1.0)) {
+		return where + String(" key 'bump_restitution' is ") + num(out.bump_restitution) + " (in [0, 1])";
+	}
+	if (!(out.bump_cooldown >= 0.0)) {
+		return where + String(" key 'bump_cooldown' is ") + num(out.bump_cooldown) + " (>= 0)";
+	}
 	if (!(out.wall_impact_min_angle < out.wall_impact_max_angle)) {
 		return where + String(" key 'wall_impact_min_angle' is ") + num(out.wall_impact_min_angle) + ", not below wall_impact_max_angle " + num(out.wall_impact_max_angle);
 	}

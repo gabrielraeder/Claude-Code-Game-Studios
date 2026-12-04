@@ -29,8 +29,9 @@ namespace kart {
 constexpr int CONTACT_MAX_KARTS = 32;
 /// GDD 4.14: share_a = w_b / max(w_a + w_b, CONTACT_WEIGHT_EPSILON). A numeric guard.
 constexpr double CONTACT_WEIGHT_EPSILON = 1e-4;
-/// Closest-point distance (m) below which the contact normal falls back to kart i's right axis (stacked karts). A numeric guard.
-constexpr double CONTACT_NORMAL_EPSILON = 1e-6;
+/// Distance (m) below which a contact normal is undefined (GDD E-22, `dist < 0.0001`): the closest-point normal falls back to
+/// the centres' offset on kart i's up plane, then to kart i's right axis. A numeric guard.
+constexpr double CONTACT_NORMAL_EPSILON = 1e-4;
 /// Squared segment length below which a segment counts as a point in the closest-point helper. A numeric guard.
 constexpr double CONTACT_SEGMENT_EPSILON = 1e-12;
 
@@ -94,7 +95,6 @@ private:
 	std::array<uint64_t, CONTACT_MAX_KARTS> pairs{};
 	/// Captured slots, in capture order, then sorted by (key, slot) by the broadphase.
 	std::array<int64_t, CONTACT_MAX_KARTS> order{};
-	uint64_t captured = 0;
 	int count = 0;
 	double window_ = 0.0;
 	double bot_push_mult = 1.0;

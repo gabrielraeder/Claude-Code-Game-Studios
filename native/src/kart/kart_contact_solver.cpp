@@ -95,7 +95,6 @@ void KartContactSolver::closest_segment_points(const double p_p1[3], const doubl
 }
 
 void KartContactSolver::begin() {
-	captured = 0;
 	count = 0;
 	candidates_ = 0;
 	hits_ = 0;
@@ -129,7 +128,6 @@ void KartContactSolver::capture(int64_t p_slot, const KartBody &p_body, double p
 		}
 	}
 	k.key = key;
-	captured |= (uint64_t)1 << p_slot;
 	order[(size_t)count] = p_slot;
 	count++;
 }
@@ -211,7 +209,19 @@ bool KartContactSolver::resolve_pair(int64_t p_i, int64_t p_j, Ref<KartBody> *p_
 		return false;
 	}
 	// GDD 4.14: n is the unit contact normal on the up plane, from b to a.
-	const Vector3 n = dist > CONTACT_NORMAL_EPSILON ? Vector3((real_t)(diff[0] / dist), (real_t)(diff[1] / dist), (real_t)(diff[2] / dist)) : a.right;
+	// GDD E-22 (owner 2026-12-04): segments that cross or coincide fall back to the centres' offset on kart i's up plane, and
+	// only centres that also coincide fall back to kart i's right axis.
+	Vector3 n = a.right;
+	if (dist > CONTACT_NORMAL_EPSILON) {
+		n = Vector3((real_t)(diff[0] / dist), (real_t)(diff[1] / dist), (real_t)(diff[2] / dist));
+	} else {
+		const Vector3 centres = a.position - bc;
+		const Vector3 flat = centres - up * centres.dot(up);
+		const double flat_len = flat.length();
+		if (flat_len > CONTACT_NORMAL_EPSILON) {
+			n = flat / (real_t)flat_len;
+		}
+	}
 	// Push weights (frozen _push_of): bump_push_mult, x bot_push_mult for a bot against a human.
 	const double wa = a.push_mult * (a.bot && !b.bot ? bot_push_mult : 1.0);
 	const double wb = b.push_mult * (b.bot && !a.bot ? bot_push_mult : 1.0);

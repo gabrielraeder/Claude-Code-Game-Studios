@@ -1,0 +1,9 @@
+CONTACT_STAGE_USEC p50=2.00 p95=2.20 max=17.50 ticks=300 karts=12
+  res://tests/unit/networking/net_event_codec_test.gd > test_each_kind_encodes_to_its_golden_bytes STARTED
+  res://tests/unit/networking/net_event_codec_test.gd > test_each_kind_encodes_to_its_golden_bytes PASSED 5ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 29ms
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden STARTED
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden PASSED 34ms
+Overall Summary: 1224 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+unit_exit=0

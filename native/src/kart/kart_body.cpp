@@ -226,7 +226,7 @@ void KartBody::note_wall_contact(const Vector3 &p_n, int64_t p_attr, const Vecto
 	// Into-wall speed of the velocity relative to the wall (a mover's own velocity is not the kart's).
 	// Story 022 (021 carry-over, owner 2026-12-04): while carried, `velocity` is relative to the platform, so the response reads the
 	// world-frame velocity (velocity + support_velocity): a kart on a ferry hitting a quay. Off a mover it is `velocity` itself.
-	const Vector3 rel = (carried_id != 0 && !left_carried ? velocity + support_velocity : velocity) - p_wall_velocity;
+	const Vector3 rel = frame_velocity() - p_wall_velocity;
 	const double into = -(double)rel.dot(p_n);
 	if (!wall_contact) {
 		wall_contact = true;
@@ -762,8 +762,7 @@ void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r
 }
 
 Vector3 KartBody::contact_velocity() const {
-	const Vector3 total = velocity + knock;
-	return grounded ? total + support_velocity : total;
+	return frame_velocity() + knock;
 }
 
 void KartBody::add_pending_push(const Vector3 &p_push) {
@@ -846,8 +845,7 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	age_wall_timers(dt);
 	// Story 022: the bump cooldown ages with the wall timers. A numeric guard snaps the float remainder of 18 x (1/60) to zero.
 	if (bump_timer > 0.0) {
-		constexpr double BUMP_TIMER_EPSILON = 1e-9;
-		bump_timer = bump_timer - dt > BUMP_TIMER_EPSILON ? bump_timer - dt : 0.0;
+		bump_timer = bump_timer - dt > dk::BUMP_TIMER_EPSILON ? bump_timer - dt : 0.0;
 	}
 	// Step 3.4: the proposed motion (velocity + knock) x dt + pending_push + carry (pending_push is story 022). Knock and carry
 	// are added only when present, so a run without them computes exactly what it did before (signed zeros included).

@@ -1,0 +1,109 @@
+import sys
+root = sys.argv[1]
+
+def patch(rel, pairs):
+    p = root + "/" + rel
+    s = open(p, encoding="utf-8", newline="").read()
+    for old, new in pairs:
+        n = s.count(old)
+        if n != 1:
+            raise SystemExit("%s: anchor found %d times: %r" % (rel, n, old[:90]))
+        s = s.replace(old, new)
+    open(p, "w", encoding="utf-8", newline="").write(s)
+
+patch("native/src/kart/vehicle_params.cpp", [
+    ("\t\treturn where + String(\" key 'wall_impact_max_angle' is \") + num(out.wall_impact_max_angle) + \" (> 0: the turnback ratio divides by it)\";\n\t}\n",
+     "\t\treturn where + String(\" key 'wall_impact_max_angle' is \") + num(out.wall_impact_max_angle) + \" (> 0: the turnback ratio divides by it)\";\n\t}\n"
+     "\t// Kart Physics GDD section 7 bump ranges (story 022 review, engine item 1): the contact maths divides by\n"
+     "\t// bump_full_impact_speed, sizes the capsule from bump_half_length and bump_radius, and weights the push by bump_push_mult.\n"
+     "\tconst struct {\n\t\tconst char *key;\n\t\tdouble value;\n\t} positive[] = {\n"
+     "\t\t{ \"bump_half_length\", out.bump_half_length }, { \"bump_radius\", out.bump_radius }, { \"bump_push_mult\", out.bump_push_mult },\n"
+     "\t\t{ \"bump_full_impact_speed\", out.bump_full_impact_speed }, { \"bump_max_height_diff\", out.bump_max_height_diff },\n"
+     "\t\t{ \"bump_knock_max\", out.bump_knock_max }, { \"bump_knock_decay\", out.bump_knock_decay },\n"
+     "\t};\n"
+     "\tfor (const auto &entry : positive) {\n"
+     "\t\tif (!(entry.value > 0.0)) {\n"
+     "\t\t\treturn where + String(\" key '\") + entry.key + \"' is \" + num(entry.value) + \" (> 0)\";\n"
+     "\t\t}\n\t}\n"
+     "\tif (!(out.bump_speed_loss >= 0.0 && out.bump_speed_loss <= 1.0)) {\n"
+     "\t\treturn where + String(\" key 'bump_speed_loss' is \") + num(out.bump_speed_loss) + \" (in [0, 1])\";\n\t}\n"
+     "\tif (!(out.bump_restitution >= 0.0 && out.bump_restitution <= 1.0)) {\n"
+     "\t\treturn where + String(\" key 'bump_restitution' is \") + num(out.bump_restitution) + \" (in [0, 1])\";\n\t}\n"
+     "\tif (!(out.bump_cooldown >= 0.0)) {\n"
+     "\t\treturn where + String(\" key 'bump_cooldown' is \") + num(out.bump_cooldown) + \" (>= 0)\";\n\t}\n"),
+])
+
+patch("native/src/race/race_layout.h", [
+    ("constexpr int SNAP_VEL = 12;   ///< 3 floats: velocity (zero until story 010)", "constexpr int SNAP_VEL = 12;   ///< 3 floats: velocity (platform-relative while carried, world-frame in the air; story 021)"),
+    ("constexpr int SNAP_SPEED = 15; ///< forward speed (zero until story 010)", "constexpr int SNAP_SPEED = 15; ///< forward speed, after this tick's contact speed loss"),
+    ("constexpr int SNAP_KNOCK = 17; ///< knock strength (zero until story 022)", "constexpr int SNAP_KNOCK = 17; ///< |knock| in m/s after this tick's contact (story 022; 0 for a remote slot or a sim without bodies)"),
+])
+
+patch("native/src/kart/kart_body.h", [
+    ("constexpr double KNOCK_SNAP_SPEED = 1e-3;\n",
+     "constexpr double KNOCK_SNAP_SPEED = 1e-3;\n"
+     "/// Bump cooldown remainder (s) at or below which the timer snaps to zero when it ages (story 022): 18 x (1/60) taken from 0.3 s\n"
+     "/// leaves a float remainder, and the cooldown must clear on the 18th tick. A numeric guard, not a tuning value.\n"
+     "constexpr double BUMP_TIMER_EPSILON = 1e-9;\n"),
+    ("\tVector3 contact_heading() const { return -basis.get_column(2); }\n",
+     "\tVector3 contact_heading() const { return -basis.get_column(2); }\n"
+     "\t/// Knock and speed for RaceSim's per-tick path (no built guard: RaceSim only holds built bodies).\n"
+     "\tVector3 contact_knock() const { return knock; }\n"
+     "\tdouble contact_speed() const { return speed; }\n"),
+    ("\t/// Kart-vs-kart separation (story 022) swept with the next tick's motion, then cleared. Never written to position.\n",
+     "\t/// Kart-vs-kart separation (story 022) swept with the next tick's motion, then cleared. Never written to position.\n"
+     "\t/// Not capped (owner 2026-12-04, story 022 review O3): it goes through the wall slide loop, so it cannot pass a wall, and\n"
+     "\t/// one tick's overlaps bound it.\n"),
+    ("\tvoid add_knock(const Vector3 &p_shove);\n",
+     "\tvoid add_knock(const Vector3 &p_shove);\n"
+     "\t/// The velocity in the frame walls and karts see (story 022 review LP6): while grounded, `velocity` is relative to the support,\n"
+     "\t/// so the support's point velocity is added (zero on static ground). One definition for the wall response and the contact\n"
+     "\t/// closing speed; during the wall phase `grounded` and the support are still the ones the tick started on.\n"
+     "\tVector3 frame_velocity() const { return grounded ? velocity + support_velocity : velocity; }\n"),
+])
+
+patch("native/src/kart/kart_body.cpp", [
+    ("\tconst Vector3 rel = (carried_id != 0 && !left_carried ? velocity + support_velocity : velocity) - p_wall_velocity;\n",
+     "\tconst Vector3 rel = frame_velocity() - p_wall_velocity;\n"),
+    ("\tconst Vector3 total = velocity + knock;\n\treturn grounded ? total + support_velocity : total;\n",
+     "\treturn frame_velocity() + knock;\n"),
+    ("\t\tconstexpr double BUMP_TIMER_EPSILON = 1e-9;\n\t\tbump_timer = bump_timer - dt > BUMP_TIMER_EPSILON ? bump_timer - dt : 0.0;\n",
+     "\t\tbump_timer = bump_timer - dt > dk::BUMP_TIMER_EPSILON ? bump_timer - dt : 0.0;\n"),
+])
+
+patch("native/src/kart/kart_contact_solver.h", [
+    ("/// Closest-point distance (m) below which the contact normal falls back to kart i's right axis (stacked karts). A numeric guard.\nconstexpr double CONTACT_NORMAL_EPSILON = 1e-6;\n",
+     "/// Distance (m) below which a contact normal is undefined (GDD E-22, `dist < 0.0001`): the closest-point normal falls back to\n"
+     "/// the centres' offset on kart i's up plane, then to kart i's right axis. A numeric guard.\nconstexpr double CONTACT_NORMAL_EPSILON = 1e-4;\n"),
+    ("\tuint64_t captured = 0;\n", ""),
+])
+
+patch("native/src/kart/kart_contact_solver.cpp", [
+    ("\tcaptured = 0;\n", ""),
+    ("\tcaptured |= (uint64_t)1 << p_slot;\n", ""),
+    ("\tconst Vector3 n = dist > CONTACT_NORMAL_EPSILON ? Vector3((real_t)(diff[0] / dist), (real_t)(diff[1] / dist), (real_t)(diff[2] / dist)) : a.right;\n",
+     "\t// GDD E-22 (owner 2026-12-04): segments that cross or coincide fall back to the centres' offset on kart i's up plane, and\n"
+     "\t// only centres that also coincide fall back to kart i's right axis.\n"
+     "\tVector3 n = a.right;\n"
+     "\tif (dist > CONTACT_NORMAL_EPSILON) {\n"
+     "\t\tn = Vector3((real_t)(diff[0] / dist), (real_t)(diff[1] / dist), (real_t)(diff[2] / dist));\n"
+     "\t} else {\n"
+     "\t\tconst Vector3 centres = a.position - bc;\n"
+     "\t\tconst Vector3 flat = centres - up * centres.dot(up);\n"
+     "\t\tconst double flat_len = flat.length();\n"
+     "\t\tif (flat_len > CONTACT_NORMAL_EPSILON) {\n"
+     "\t\t\tn = flat / (real_t)flat_len;\n"
+     "\t\t}\n"
+     "\t}\n"),
+    ("\tconst double overlap = reach - dist;\n", "\tconst double overlap = reach - dist;\n"),
+])
+
+patch("native/src/race/race_sim.cpp", [
+    ("(float)bodies[(size_t)p_slot]->get_knock().length() : 0.0f;", "(float)bodies[(size_t)p_slot]->contact_knock().length() : 0.0f;"),
+    ("\t\t\tslots[(size_t)s].speed = (float)bodies[(size_t)s]->get_speed();\n", "\t\t\tslots[(size_t)s].speed = (float)bodies[(size_t)s]->contact_speed();\n"),
+    ("\t\tif (any_body != nullptr) {\n\t\t\tsim->contact.configure(",
+     "\t\t// Lap length (the broadphase wrap) and the course's self_crossing flag are not wired until story 050 (owner 2026-12-04,\n"
+     "\t\t// story 022 review O2): until then the key does not wrap and the window is always used.\n"
+     "\t\tif (any_body != nullptr) {\n\t\t\tsim->contact.configure("),
+])
+print("revised")
