@@ -38,6 +38,8 @@
 ## Implementation Notes
 
 - Read `src/legacy/test_track/lap_counter.gd` as reference only; nothing imported.
+- From story 030 / ADR-0004 §9 (2026-12-04): the QA cases must cover the runtime half of the gate-0 wrap test: a kart whose safe gate is gate 0 on lap n respawns at the gate's wrapped default respawn (behind the line); its lap stays n, its distance does not increase, `max_lap` is unchanged, and its next forward crossing of the line earns no lap (the key groups were not crossed). The wrap allowance covers every group-0 gate (owner decision 2026-12-04).
+- From the story 030 engine check: the builder references `CourseBuildContext`, `CourseAuthoring` and `CourseCheckLine` by `class_name`; ADR-0005 NV-15 (fresh clone, empty class cache) is the risk — the pipeline stories (039/041) must confirm the baker loads them by `preload` path or survive a fresh clone.
 
 ---
 
