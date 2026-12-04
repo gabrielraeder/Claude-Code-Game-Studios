@@ -1,0 +1,12 @@
+head 550f30e story_files_diff_lines 0
+parse src/networking/net_event.gd 0
+parse src/networking/race_slot.gd 0
+parse src/networking/net_event_codec.gd 0
+parse src/networking/race_config.gd 0
+parse tests/unit/networking/net_event_codec_test.gd 0
+parse tests/unit/networking/race_config_test.gd 0
+check 1
+core_greps 0
+unit 105
+regression 1
+finished

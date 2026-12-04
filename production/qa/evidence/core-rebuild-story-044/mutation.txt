@@ -1,0 +1,27 @@
+head 550f30e
+mutant bake_before_source exit 100 killed
+race_config_test.gd > test_check_package_source_mismatch_is_2_even_when_bake_key_also_differs FAILED 3ms
+Statistics: 7 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 83ms
+Overall Summary: 50 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant bump_owner_victim exit 100 killed
+net_event_codec_test.gd > test_owner_slot_is_from_slot_for_bump_not_to_slot FAILED 4ms
+Statistics: 8 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 89ms
+Overall Summary: 50 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_exact_length exit 100 killed
+net_event_codec_test.gd > test_empty_short_or_long_buffers_are_refused_for_every_kind FAILED 4ms
+Statistics: 12 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 133ms
+Overall Summary: 54 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant mirror_dropped exit 100 killed
+race_config_test.gd > test_round_trip_is_exact_for_track_identity_mirror_seed_and_slots FAILED 4ms
+Statistics: 1 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 27ms
+Overall Summary: 44 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant seed_u32 exit 100 killed
+race_config_test.gd > test_round_trip_seed_edges_zero_max_min_and_minus_one FAILED 5ms
+Statistics: 3 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 49ms
+Overall Summary: 46 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+mutant no_version_check exit 100 killed
+race_config_test.gd > test_decode_refuses_wrong_version_and_wrong_lengths FAILED 5ms
+Statistics: 12 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 123ms
+Overall Summary: 55 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+restored diff lines 0
+finished

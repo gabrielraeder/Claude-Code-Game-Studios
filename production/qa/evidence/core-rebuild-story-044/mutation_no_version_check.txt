@@ -1,0 +1,210 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests/unit/networking
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sizes_match_the_adr_table_and_unknown_kinds_have_none[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sizes_match_the_adr_table_and_unknown_kinds_have_none[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kind_of_reads_each_kind_byte_first[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kind_of_reads_each_kind_byte_first[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bump_round_trips_every_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bump_round_trips_every_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bump_round_trips_edge_values_and_clamps_f16_overflow[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bump_round_trips_edge_values_and_clamps_f16_overflow[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_item_hit_round_trips_every_field_with_both_blocked_values_and_edges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_item_hit_round_trips_every_field_with_both_blocked_values_and_edges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_hit_round_trips_every_field_with_edges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_hit_round_trips_every_field_with_edges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_finish_round_trips_f64_time_exactly_with_edges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_finish_round_trips_f64_time_exactly_with_edges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_from_slot_for_bump_not_to_slot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_from_slot_for_bump_not_to_slot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_victim_for_item_hit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_victim_for_item_hit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_slot_for_hazard_hit_and_finish[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_slot_for_hazard_hit_and_finish[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_and_kind_of_return_minus_one_for_unknown_kinds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_and_kind_of_return_minus_one_for_unknown_kinds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_short_or_long_buffers_are_refused_for_every_kind[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_short_or_long_buffers_are_refused_for_every_kind[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_non_finite_floats_and_bad_blocked_and_leaves_out_untouched[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_non_finite_floats_and_bad_blocked_and_leaves_out_untouched[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_encode_refuses_out_of_range_fields_and_wrong_buffer_sizes_and_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_encode_refuses_out_of_range_fields_and_wrong_buffer_sizes_and_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 14 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 136ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_is_exact_for_track_identity_mirror_seed_and_slots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_is_exact_for_track_identity_mirror_seed_and_slots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_mirror_false_and_true_both_survive[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_mirror_false_and_true_both_survive[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_seed_edges_zero_max_min_and_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_seed_edges_zero_max_min_and_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_field_edges_and_the_largest_config_stays_under_1_kb[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_field_edges_and_the_largest_config_stays_under_1_kb[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_ok_when_source_and_bake_match[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_ok_when_source_and_bake_match[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_track_missing_is_1_whatever_the_hashes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_track_missing_is_1_whatever_the_hashes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_source_mismatch_is_2_even_when_bake_key_also_differs[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_source_mismatch_is_2_even_when_bake_key_also_differs[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_bake_mismatch_is_3_when_only_bake_key_differs[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_bake_mismatch_is_3_when_only_bake_key_differs[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_works_on_a_decoded_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_works_on_a_decoded_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_of_returns_the_slot_owner_or_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_of_returns_the_slot_owner_or_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_encode_refuses_invalid_fields_with_empty_bytes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_encode_refuses_invalid_fields_with_empty_bytes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_wrong_version_and_wrong_lengths[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_wrong_version_and_wrong_lengths[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255m<null>[0m' but was [38;2;30;144;255m<RefCounted>[0m[0m[38;2;173;216;230m	at 'test_decode_refuses_wrong_version_and_wrong_lengths' in res://tests/unit/networking/race_config_test.gd:207[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 12 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 123ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sizes_record_41_header_2_and_twelve_records_494[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sizes_record_41_header_2_and_twelve_records_494[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_valid_packets_return_their_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_valid_packets_return_their_count[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_wrong_version_byte_returns_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_wrong_version_byte_returns_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_short_or_inconsistent_buffer_returns_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_short_or_inconsistent_buffer_returns_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_record_short_buffer_or_bad_offset_returns_false[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_record_short_buffer_or_bad_offset_returns_false[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_record_non_finite_f16_or_f32_returns_false_and_leaves_out_untouched[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_record_non_finite_f16_or_f32_returns_false_and_leaves_out_untouched[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_round_trip_keeps_every_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_round_trip_keeps_every_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_flags_hold_every_bit_and_the_full_epoch_range[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_flags_hold_every_bit_and_the_full_epoch_range[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_lap_clamps_and_events_keep_low_byte[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_lap_clamps_and_events_keep_low_byte[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_write_record_refuses_unencodable_fields_and_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_write_record_refuses_unencodable_fields_and_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_write_header_count_outside_u8_returns_minus_one_and_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_write_header_count_outside_u8_returns_minus_one_and_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_bytes_match_the_adr_layout[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_bytes_match_the_adr_layout[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_multi_record_packet_decodes_each_record_at_its_offset[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_multi_record_packet_decodes_each_record_at_its_offset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_clamped_input_on_an_in_range_position_writes_flag_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_clamped_input_on_an_in_range_position_writes_flag_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snorm8_raw_minus_128_decodes_as_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snorm8_raw_minus_128_decodes_as_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_grid_with_both_edges_and_2000_round_trips_within_0_123_mm[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_grid_with_both_edges_and_2000_round_trips_within_0_123_mm[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 66ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_seeded_random_round_trips_within_0_123_mm[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_seeded_random_round_trips_within_0_123_mm[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 90ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_range_edges_decode_exactly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_range_edges_decode_exactly[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_out_of_range_clamps_and_sets_position_clamped[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_out_of_range_clamps_and_sets_position_clamped[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_ten_thousand_seeded_quaternions_within_0_28_deg_with_w_non_negative[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+snapshot_codec measured worst rotation error, 10000 seeded uniform: 0.2111 deg
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_ten_thousand_seeded_quaternions_within_0_28_deg_with_w_non_negative[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_adversarial_corners_within_0_28_deg_with_w_non_negative[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+snapshot_codec measured worst rotation error, 10000 seeded corners: 0.2610 deg
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_adversarial_corners_within_0_28_deg_with_w_non_negative[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 35ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_named_cases_including_w_zero_and_negative_w_input[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_named_cases_including_w_zero_and_negative_w_input[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_hostile_codes_decode_to_finite_unit_quaternions_with_w_non_negative[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_hostile_codes_decode_to_finite_unit_quaternions_with_w_non_negative[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_scaled_basis_encodes_its_rotation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_scaled_basis_encodes_its_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_seeded_sweep_within_bounds_and_mean_signed_error_near_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_seeded_sweep_within_bounds_and_mean_signed_error_near_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 45ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_rounds_to_nearest_even_not_toward_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_rounds_to_nearest_even_not_toward_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_70000_encodes_as_65504_not_inf[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_70000_encodes_as_65504_not_inf[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_u16_milliseconds_bounds_hold[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_u16_milliseconds_bounds_hold[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 89ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snorm8_bounds_hold[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snorm8_bounds_hold[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 90ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 29 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 704ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 55 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (3/3)[0m
+[38;2;233;150;122mExecuted test cases : (55/55)[0m
+[38;2;233;150;122mTotal execution time: 963ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_348/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_348/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
