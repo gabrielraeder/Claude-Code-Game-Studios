@@ -6,8 +6,9 @@
 /// 3.1.3 to 3.1.5, 4.3, 4.4) and the grounded steering yaw outside a drift (GDD 4.3, owner 2026-12-03). Story 017 adds the
 /// drift end conditions (the surface end with its `surface_drift_ends` counter, the end speed), the air yaw (GDD 4.8) and the
 /// air drift (GDD 3.1.5, AC-10 to AC-13). Story 018 adds the control gating (GDD 3.1.1: spin and stall), the spin hit, the hit
-/// slowdown profiles, the hit immunity timer and the race start level (GDD 3.1.8, 3.1.9, 4.9, 4.10, AC-14 to AC-16); trick and
-/// pads are 019, the slick tail and rubble 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
+/// slowdown profiles, the hit immunity timer and the race start level (GDD 3.1.8, 3.1.9, 4.9, 4.10, AC-14 to AC-16). Story 019
+/// adds the since-hop timer, the trick arm and pay from the step 13 air event copy, and the boost pads (GDD 3.1.6, 3.1.10,
+/// E-11, E-20, E-31, E-32, AC-17, AC-18; ADR-0003 sections 3 and 4 step 13). The slick tail and rubble are 020. The frozen control law in src/legacy/vehicle/kart_sim.gd is the reference; nothing is imported from it.
 /// Slope gravity is not here: the body owns it (Driving and Drift AC-5).
 
 #include "drive/surface_params.h"
@@ -36,11 +37,18 @@ constexpr int INTENT_ROW_STRIDE = 6;
 /// Each `drive()` step clears them first, so they hold the events of the last step only. A `hit()` that ends a drift sets
 /// DRIVE_EV_DRIFT_ENDED (tier 0, 0.0 s) at once, outside a step, and also holds it as pending: the next `drive()` clears the
 /// bits, then ORs the pending bits back in and clears them, so that step still reports the hit's end; the step after does
-/// not (story 018 review LP1). A reset clears the pending bits.
+/// not (story 018 review LP1). A reset clears the pending bits. The trick and pad bits (story 019) are raised by the step 13
+/// copies, outside a step, as pending bits only: the next `drive()` step reports them once.
 /// A drift started this step. Payload: `get_drift_started_dir()` (+1 left, -1 right).
 constexpr int64_t DRIVE_EV_DRIFT_STARTED = 1 << 0;
 /// A drift ended this step. Payload: `get_drift_ended_tier()` (0 to 3) and `get_drift_ended_boost()` (seconds paid, 0 at tier 0).
 constexpr int64_t DRIVE_EV_DRIFT_ENDED = 1 << 1;
+/// A landing paid the trick boost (GDD 3.1.10; frozen `trick_boosted`). Raised by `take_air_events`, reported by the next
+/// `drive()` step. No payload.
+constexpr int64_t DRIVE_EV_TRICK_BOOSTED = 1 << 2;
+/// The kart came onto a boost pad (GDD 3.1.6, E-20; frozen `pad_boosted`): the first grounded `take_pad` copy on a pad after a
+/// grounded copy off one (or a reset). Reported by the next `drive()` step. No payload.
+constexpr int64_t DRIVE_EV_PAD_BOOSTED = 1 << 3;
 
 /// What the drive stage reads from the body snapshot (ADR-0003 section 3: Driving reads KartSnapshot only).
 struct DriveSnapshot {
@@ -120,6 +128,26 @@ public:
 	void apply_hit_slowdown_native(int64_t p_index);
 	void apply_start_native(int64_t p_level, bool p_stalled);
 	void start_hit_immunity_native();
+	/// GDScript: `take_air_events(took_off: bool, landed: bool, airtime: float, impact: float, hop_airborne: bool) -> void`.
+	/// The step 13 copy of the body's air events into the drive state (ADR-0003 section 3 and section 4 step 13: the only path
+	/// by which air events reach Driving; RaceSim makes it in stage 7). The takeoff is applied first: it arms the trick when the
+	/// drift button's last grounded rising edge came at most trick_window seconds before (inclusive; frozen `_take_off`). The
+	/// landing then pays boost_time = max(boost_time, trick_boost_time) when the trick is armed, the flight was not a hop-only
+	/// flight (`hop_airborne`, ADR-0003 section 3) and airtime >= trick_min_airtime (inclusive; frozen `_land`), raising
+	/// DRIVE_EV_TRICK_BOOSTED; every landing disarms the trick and forgets the press, so a trick pays once (E-32). The landing
+	/// payload is kept (`get_last_land_*`); no drive rule reads the impact today. Refuses a non-finite or negative airtime or
+	/// impact (state untouched).
+	void take_air_events(bool p_took_off, bool p_landed, double p_airtime, double p_impact, bool p_hop_airborne);
+	/// GDScript: `take_pad(grounded: bool, on_pad: bool, seconds: float) -> void`. The step 13 pad test result (ADR-0003
+	/// section 3; GDD 3.1.6, E-20; frozen pad test): grounded on a pad, boost_time = max(boost_time, seconds) on every call,
+	/// and DRIVE_EV_PAD_BOOSTED on the first one after a grounded call off a pad; grounded off a pad, the on-pad flag clears.
+	/// Airborne, nothing changes (no refresh; the on-pad flag is kept, as the frozen tick returns before its pad test). The
+	/// pad duration comes from the caller (GDD open decision D5). Refuses a non-finite or negative `seconds`.
+	void take_pad(bool p_grounded, bool p_on_pad, double p_seconds);
+	/// Native entries of the two copies above (story 019), for RaceSim stage 7. Not bound. Same rules; the caller passes
+	/// finite values (a NaN airtime never pays). On an unbuilt or disposed object they do nothing; never print or allocate.
+	void take_air_events_native(bool p_took_off, bool p_landed, double p_airtime, double p_impact, bool p_hop_airborne);
+	void take_pad_native(bool p_grounded, bool p_on_pad, double p_seconds);
 	/// GDScript: `reset() -> void`. Clears boost, the drift, the drive events, the spin, stall, slowdown and hit immunity
 	/// timers, the start level, the snapshot and the intent (race start and respawn, GDD 3.2). The unknown
 	/// surface counter is a debug count over the whole race: it survives a reset.
@@ -184,6 +212,12 @@ public:
 	bool is_hit_immune() const;
 	/// The start level the last `apply_start` recorded (0 to 3; 0 after a reset). For logs and the HUD.
 	int64_t get_start_boost_level() const;
+	/// True while a trick is armed: set at a takeoff copy inside trick_window, cleared at the next landing copy or a reset.
+	bool is_trick_armed() const;
+	/// The payload of the last landing copy (airtime s, impact m/s, hop_airborne); 0 / false after a reset.
+	double get_last_land_airtime() const;
+	double get_last_land_impact() const;
+	bool get_last_land_hop_airborne() const;
 
 	DriveState() = default;
 
@@ -239,6 +273,13 @@ private:
 	void clear_air();
 	/// Clears the hit and start state: spin, stall, slowdown, hit immunity, start level (reset, dispose; frozen `reset_to`).
 	void clear_hits();
+	/// The since-hop timer (GDD 3.1.10, E-11, E-31; frozen tick): while grounded, the drift button's rising edge restarts it
+	/// at 0 and any other step adds `p_dt`; in the air it holds. The previous button is kept grounded or not, so a press in
+	/// the air is not an edge on the ground.
+	void track_hop_press(bool p_button, double p_dt);
+	/// Clears the trick and pad state: the press, the timer, the arm, the previous button, the on-pad flag and the landing
+	/// payload (reset, dispose; frozen `reset_to`).
+	void clear_trick_and_pad();
 
 	/// True after a successful `create()`, false after `dispose()`.
 	bool built = false;
@@ -275,6 +316,17 @@ private:
 	int64_t slow_profile = -1;
 	double hit_immunity_time = 0.0;
 	int64_t start_boost_level = 0;
+	/// Trick and pad state (GDD 3.2, story 019): whether a grounded drift press is on record since the last landing and the
+	/// seconds since it (frozen `_since_hop`, INF when none), the previous drift button, the trick arm, the on-pad flag, and
+	/// the last landing payload.
+	bool hop_pressed = false;
+	double since_hop = 0.0;
+	bool prev_drift_button = false;
+	bool trick_armed = false;
+	bool on_pad = false;
+	double land_airtime = 0.0;
+	double land_impact = 0.0;
+	bool land_hop_airborne = false;
 	/// DRIVE_EV_* bits of the last step, and their payloads.
 	int64_t drive_events = 0;
 	int64_t ev_started_dir = 0;

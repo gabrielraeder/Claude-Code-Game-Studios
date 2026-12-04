@@ -69,6 +69,8 @@ void DriveState::drive_native(const float *p_row, int64_t p_surface_id, double p
 	const dd::SurfaceRow &surface = surface_in_force(p_surface_id);
 	// Control (GDD 3.1.1) is read at the start of the step, before this step's countdown (frozen order).
 	const dd::DriveControls in = read_controls(p_row);
+	// The since-hop timer runs before the drift (frozen tick order; story 019).
+	track_hop_press(in.drift, dt);
 
 	// Frozen tick order (GDD 3.1.5): the surface end (no pay), the drift start, then the paying ends (release, end speed,
 	// control lost), all before the speed law, so a boost an end pays this step already sets this step's cap. The surface
@@ -344,6 +346,58 @@ void DriveState::end_drift(bool p_pay) {
 	ev_ended_tier = tier;
 	ev_ended_boost = seconds;
 }
+
+void DriveState::track_hop_press(bool p_button, double p_dt) {
+	// GDD 3.1.10, E-11 (frozen tick: `_since_hop` moves only while grounded; `_prev_drift_btn` always). No press on record
+	// stands for the frozen INF: it never arms.
+	if (snapshot.grounded) {
+		if (p_button && !prev_drift_button) {
+			hop_pressed = true;
+			since_hop = 0.0;
+		} else if (hop_pressed) {
+			since_hop += p_dt;
+		}
+	}
+	prev_drift_button = p_button;
+}
+
+void DriveState::take_air_events_native(bool p_took_off, bool p_landed, double p_airtime, double p_impact, bool p_hop_airborne) {
+	if (!built) {
+		return;
+	}
+	// Takeoff first (frozen `_take_off`, kart_sim.gd:916): the window test is inclusive.
+	if (p_took_off) {
+		trick_armed = hop_pressed && since_hop <= vehicle.trick_window;
+	}
+	if (!p_landed) {
+		return;
+	}
+	land_airtime = p_airtime;
+	land_impact = p_impact;
+	land_hop_airborne = p_hop_airborne;
+	// Landing (frozen `_land`, :931): the airtime test is inclusive; a hop-only flight never counts (ADR-0003 section 3).
+	if (trick_armed && !p_hop_airborne && p_airtime >= vehicle.trick_min_airtime) {
+		boost_time = vehicle.trick_boost_time > boost_time ? vehicle.trick_boost_time : boost_time;
+		pending_events |= dd::DRIVE_EV_TRICK_BOOSTED;
+	}
+	// Every landing disarms and forgets the press (frozen `_trick_pending = false`, `_since_hop = INF`; E-32).
+	trick_armed = false;
+	hop_pressed = false;
+}
+
+void DriveState::take_pad_native(bool p_grounded, bool p_on_pad, double p_seconds) {
+	// GDD 3.1.6, E-20 (frozen pad test): airborne, no refresh and the on-pad flag is kept.
+	if (!built || !p_grounded) {
+		return;
+	}
+	if (p_on_pad) {
+		boost_time = p_seconds > boost_time ? p_seconds : boost_time;
+		if (!on_pad) {
+			pending_events |= dd::DRIVE_EV_PAD_BOOSTED;
+		}
+	}
+	on_pad = p_on_pad;
+}
 // PER_TICK_END
 
 String DriveState::validate_packed(const Dictionary &p_packed) {
@@ -442,12 +496,26 @@ void DriveState::start_hit_immunity() {
 	start_hit_immunity_native();
 }
 
+void DriveState::take_air_events(bool p_took_off, bool p_landed, double p_airtime, double p_impact, bool p_hop_airborne) {
+	ERR_FAIL_COND_MSG(!built, "DriveState.take_air_events: the object is not built (use DriveState.create)");
+	ERR_FAIL_COND_MSG(!std::isfinite(p_airtime) || p_airtime < 0.0, "DriveState.take_air_events: airtime must be finite and >= 0");
+	ERR_FAIL_COND_MSG(!std::isfinite(p_impact) || p_impact < 0.0, "DriveState.take_air_events: impact must be finite and >= 0");
+	take_air_events_native(p_took_off, p_landed, p_airtime, p_impact, p_hop_airborne);
+}
+
+void DriveState::take_pad(bool p_grounded, bool p_on_pad, double p_seconds) {
+	ERR_FAIL_COND_MSG(!built, "DriveState.take_pad: the object is not built (use DriveState.create)");
+	ERR_FAIL_COND_MSG(!std::isfinite(p_seconds) || p_seconds < 0.0, "DriveState.take_pad: seconds must be finite and >= 0");
+	take_pad_native(p_grounded, p_on_pad, p_seconds);
+}
+
 void DriveState::reset() {
 	ERR_FAIL_COND_MSG(!built, "DriveState.reset: the object is not built (use DriveState.create)");
 	boost_time = 0.0;
 	clear_drift();
 	clear_air();
 	clear_hits();
+	clear_trick_and_pad();
 	snapshot = dd::DriveSnapshot();
 	intent.reset();
 }
@@ -479,6 +547,17 @@ void DriveState::clear_hits() {
 	start_boost_level = 0;
 }
 
+void DriveState::clear_trick_and_pad() {
+	hop_pressed = false;
+	since_hop = 0.0;
+	prev_drift_button = false;
+	trick_armed = false;
+	on_pad = false;
+	land_airtime = 0.0;
+	land_impact = 0.0;
+	land_hop_airborne = false;
+}
+
 void DriveState::clear_surface_drift_ends() {
 	ERR_FAIL_COND_MSG(!built, "DriveState.clear_surface_drift_ends: the object is not built (use DriveState.create)");
 	surface_drift_ends = 0;
@@ -497,6 +576,7 @@ void DriveState::dispose() {
 	clear_drift();
 	clear_air();
 	clear_hits();
+	clear_trick_and_pad();
 	vehicle = dk::VehicleParams();
 	surfaces = dd::SurfaceTable();
 }
@@ -540,6 +620,10 @@ int64_t DriveState::get_slowdown_profile() const { DS_GUARD("get_slowdown_profil
 double DriveState::get_hit_immunity_time() const { DS_GUARD("get_hit_immunity_time", 0.0); return hit_immunity_time; }
 bool DriveState::is_hit_immune() const { DS_GUARD("is_hit_immune", false); return hit_immunity_time > 0.0; }
 int64_t DriveState::get_start_boost_level() const { DS_GUARD("get_start_boost_level", 0); return start_boost_level; }
+bool DriveState::is_trick_armed() const { DS_GUARD("is_trick_armed", false); return trick_armed; }
+double DriveState::get_last_land_airtime() const { DS_GUARD("get_last_land_airtime", 0.0); return land_airtime; }
+double DriveState::get_last_land_impact() const { DS_GUARD("get_last_land_impact", 0.0); return land_impact; }
+bool DriveState::get_last_land_hop_airborne() const { DS_GUARD("get_last_land_hop_airborne", false); return land_hop_airborne; }
 
 #undef DS_GUARD
 
@@ -554,6 +638,8 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("apply_hit_slowdown", "index"), &DriveState::apply_hit_slowdown);
 	ClassDB::bind_method(D_METHOD("apply_start", "level", "stalled"), &DriveState::apply_start);
 	ClassDB::bind_method(D_METHOD("start_hit_immunity"), &DriveState::start_hit_immunity);
+	ClassDB::bind_method(D_METHOD("take_air_events", "took_off", "landed", "airtime", "impact", "hop_airborne"), &DriveState::take_air_events);
+	ClassDB::bind_method(D_METHOD("take_pad", "grounded", "on_pad", "seconds"), &DriveState::take_pad);
 	ClassDB::bind_method(D_METHOD("reset"), &DriveState::reset);
 	ClassDB::bind_method(D_METHOD("clear_unknown_surface_count"), &DriveState::clear_unknown_surface_count);
 	ClassDB::bind_method(D_METHOD("clear_surface_drift_ends"), &DriveState::clear_surface_drift_ends);
@@ -584,6 +670,10 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_hit_immunity_time"), &DriveState::get_hit_immunity_time);
 	ClassDB::bind_method(D_METHOD("is_hit_immune"), &DriveState::is_hit_immune);
 	ClassDB::bind_method(D_METHOD("get_start_boost_level"), &DriveState::get_start_boost_level);
+	ClassDB::bind_method(D_METHOD("is_trick_armed"), &DriveState::is_trick_armed);
+	ClassDB::bind_method(D_METHOD("get_last_land_airtime"), &DriveState::get_last_land_airtime);
+	ClassDB::bind_method(D_METHOD("get_last_land_impact"), &DriveState::get_last_land_impact);
+	ClassDB::bind_method(D_METHOD("get_last_land_hop_airborne"), &DriveState::get_last_land_hop_airborne);
 	ClassDB::bind_integer_constant(get_class_static(), "", "INTENT_ROW_STRIDE", dd::INTENT_ROW_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVER_STRIDE", rl::DRIVER_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "SURFACE_ROW_STRIDE", dd::SURFACE_ROW_STRIDE);
@@ -592,4 +682,6 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_integer_constant(get_class_static(), "", "ROAD_SURFACE_ID", dd::ROAD_SURFACE_ID);
 	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVE_EV_DRIFT_STARTED", dd::DRIVE_EV_DRIFT_STARTED);
 	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVE_EV_DRIFT_ENDED", dd::DRIVE_EV_DRIFT_ENDED);
+	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVE_EV_TRICK_BOOSTED", dd::DRIVE_EV_TRICK_BOOSTED);
+	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVE_EV_PAD_BOOSTED", dd::DRIVE_EV_PAD_BOOSTED);
 }

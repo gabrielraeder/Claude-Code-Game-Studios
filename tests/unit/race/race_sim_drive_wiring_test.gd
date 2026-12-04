@@ -644,3 +644,57 @@ func test_dispose_releases_the_bodies_and_leaves_the_query_to_the_caller() -> vo
 	# Assert
 	assert_bool(sim.is_built()).is_false()
 	assert_bool(query.is_built()).is_true()
+
+
+# --- story 019: the step 13 air event copy ----------------------------------------------------------------------------
+
+## Ticks a 5 m drop may take to land (it lands in about 1 s; the bound only stops a broken run).
+const DROP_MAX_TICKS: int = 180
+## The Cart's trick_boost_time and trick_min_airtime (GDD 3.2 table), s.
+const TRICK_BOOST: float = 0.7
+const TRICK_MIN_AIRTIME: float = 0.25
+## Float slack for a value the native copy passes through unchanged.
+const COPY_SLACK: float = 1e-9
+
+
+## Drops slot 0 from TAKEOFF_HEIGHT with the drift button [param held] on every tick from tick 0 (pressed on the grounded
+## placement tick, so a takeoff on that tick is inside the trick window). Returns the landing tick, or -1.
+func _drop(sim: RaceSim, held: bool) -> int:
+	sim.place(0, PackedFloat32Array([0.0, TAKEOFF_HEIGHT, 0.0, 1, 0, 0, 0, 1, 0, 0, 0, 1]))
+	var rows: PackedFloat32Array = _throttle_rows(1)
+	rows[RaceLayout.DRIVER_DRIFT] = 1.0 if held else 0.0
+	for tick in DROP_MAX_TICKS:
+		_tick(sim, tick, rows)
+		if tick > 0 and sim.slot_grounded(0):
+			return tick
+	return -1
+
+
+func test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_drive"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
+	# Arrange: the drift pressed on the placement tick; the body takes off on that tick's step.
+	var sim: RaceSim = _make(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
+	var drive: DriveState = sim.debug_drive(0)
+	# Act
+	var landed_at: int = _drop(sim, true)
+	# Assert: the landing tick's stage 7 copy carried the body's payload and paid the trick once.
+	assert_int(landed_at).is_greater(0)
+	var body: KartBody = sim.debug_body(0)
+	assert_float(drive.get_last_land_airtime()).is_equal_approx(body.get_land_airtime(), COPY_SLACK)
+	assert_float(drive.get_last_land_airtime()).is_greater_equal(TRICK_MIN_AIRTIME)
+	assert_float(drive.get_last_land_impact()).is_equal_approx(body.get_land_impact(), COPY_SLACK)
+	assert_bool(drive.get_last_land_hop_airborne()).is_false()
+	assert_float(drive.get_boost_time()).is_equal_approx(TRICK_BOOST, COPY_SLACK)
+	_tick(sim, landed_at + 1, _throttle_rows(1))
+	assert_int(drive.get_drive_events() & DriveState.DRIVE_EV_TRICK_BOOSTED).is_equal(DriveState.DRIVE_EV_TRICK_BOOSTED)
+
+
+func test_a_flight_without_a_press_pays_no_trick_through_race_sim(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_drive"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
+	# Arrange
+	var sim: RaceSim = _make(PackedInt32Array([0]), _query(DriveFixtures.ROAD_ID))
+	var drive: DriveState = sim.debug_drive(0)
+	# Act: the same drop, the button released.
+	var landed_at: int = _drop(sim, false)
+	# Assert: the landing was copied (airtime above the minimum) and paid nothing.
+	assert_int(landed_at).is_greater(0)
+	assert_float(drive.get_last_land_airtime()).is_greater_equal(TRICK_MIN_AIRTIME)
+	assert_float(drive.get_boost_time()).is_equal(0.0)

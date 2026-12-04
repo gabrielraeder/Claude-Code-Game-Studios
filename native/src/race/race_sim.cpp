@@ -670,6 +670,12 @@ void RaceSim::step_progress_items_hazards() {
 	RS_GUARD_BUILT("step_progress_items_hazards");
 	RS_GUARD_PHASE("step_progress_items_hazards", 6);
 	const double start = now_usec();
+	// ADR-0003 section 4 step 13: the air event copy runs first, in slot order, for the slots stepped this tick (story 019).
+	for (int64_t s = 0; s < slot_count_; s++) {
+		if (roles[(size_t)s] != rl::ROLE_REMOTE && !slots[(size_t)s].held) {
+			hook_air_events(s);
+		}
+	}
 	hook_progress_items_hazards();
 	phase = 7;
 	record_stage(rl::STAGE_PROGRESS_ITEMS_HAZARDS, start);
@@ -787,6 +793,16 @@ void RaceSim::hook_progress_update(int64_t) {}
 void RaceSim::hook_contact() {}
 /// Hook, stage 7: ranking, laps, respawn, items in flight, hazards. Filled by stories 031-032 and 051-053.
 void RaceSim::hook_progress_items_hazards() {}
+void RaceSim::hook_air_events(int64_t p_slot) {
+	if (!with_bodies) {
+		return;
+	}
+	// The body's events were cleared before this tick's step (hook_integrate_body), so these are this tick's bits.
+	const KartBody &body = *bodies[(size_t)p_slot].ptr();
+	const int64_t events = body.get_events();
+	drives[(size_t)p_slot]->take_air_events_native((events & dk::EV_TOOK_OFF) != 0, (events & dk::EV_LANDED) != 0,
+			body.get_land_airtime(), body.get_land_impact(), body.get_land_hop_airborne());
+}
 // PER_TICK_END
 // ---------------------------------------------------------------------------------------------------------------
 

@@ -2,8 +2,9 @@
 /// RaceSim: the native race tick (ADR-0007 section 3; core-rebuild stories 068 and 012). It owns the eight stage
 /// calls and their order assertion, the double-buffered outputs, the event pair, the stage timers, the slot roles and
 /// the race-flow calls. With a body setup (below) it also owns one DriveState and one KartBody per non-remote slot:
-/// `step_drive` feeds each DriveState from its body and `step_bodies` steps each body. Contact, progress and the other
-/// hooks stay empty; the stories named on each hook fill them.
+/// `step_drive` feeds each DriveState from its body, `step_bodies` steps each body and `step_progress_items_hazards` copies
+/// each body's air events into its DriveState (step 13, story 019). Contact, progress and the other hooks stay empty; the
+/// stories named on each hook fill them.
 
 #include "collision/collision_query.h"
 #include "drive/drive_state.h"
@@ -273,6 +274,10 @@ private:
 	void hook_progress_update(int64_t p_slot);
 	void hook_contact();
 	void hook_progress_items_hazards();
+	/// Stage 7, ADR-0003 section 4 step 13 (story 019): copies the slot body's EV_TOOK_OFF / EV_LANDED bits and the landing
+	/// payload (airtime, impact, hop_airborne) into the slot's DriveState through `take_air_events_native`. Called for every
+	/// stepped slot (not remote, not held) before the hazard hook. The pad test is not wired yet (GDD open decision D5). Per tick.
+	void hook_air_events(int64_t p_slot);
 	/// Removes this object from the registry and drops the buffers.
 	void release_buffers();
 
