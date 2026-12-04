@@ -1,0 +1,47 @@
+head 023b79d story_files_diff_lines 0
+parse src/networking/clock_sync.gd 0
+parse tests/unit/networking/clock_sync_test.gd 0
+check 0
+core_greps 0
+unit 100
+clock_sync measured seed 45001 first |err| < 5 ms at 0.133 s, worst after 0.546 ms, samples 31
+  res://tests/unit/networking/clock_sync_test.gd > test_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s PASSED 6ms
+clock_sync measured sweep +/-15 ms each way: 59 / 60 under 5 ms by 8 s; 49 / 60 stay under from <= 8 s to 30 s; median settle 1.850037 s
+clock_sync measured sweep +/-30 ms each way: 14 / 60 stay under from <= 8 s to 30 s; median settle 21.717101 s
+  res://tests/unit/networking/clock_sync_test.gd > test_converges_seed_sweep_median_link_settles_within_8s PASSED 229ms
+  res://tests/unit/networking/clock_sync_test.gd > test_min_rtt_filter_takes_the_least_queued_sample_not_the_average PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_min_rtt_sample_leaves_the_estimate_after_window_newer_samples PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_equal_rtt_prefers_the_newer_sample PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_first_sample_sets_the_offset_exactly PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_first_sample_far_from_zero_sets_directly_without_a_snap_or_slew PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_first_sample_on_the_seeded_link_equals_its_own_ntp_offset PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_before_any_sample_time_is_local_and_step_does_nothing PASSED 4ms
+  res://tests/unit/networking/clock_sync_test.gd > test_impossible_samples_are_refused_and_change_nothing PASSED 5ms
+clock_sync measured monotonic run: least per-frame advance 0.01633365999999 s of 0.016667 ; final err -0.00000366000005
+  res://tests/unit/networking/clock_sync_test.gd > test_race_time_never_decreases_under_slew_over_a_long_seeded_run PASSED 12ms
+  res://tests/unit/networking/clock_sync_test.gd > test_half_second_step_snaps_in_one_step_forward_and_back PASSED 5ms
+clock_sync measured snap at 11.633566 s for a step at 10.0 s; final err 0.00039848
+  res://tests/unit/networking/clock_sync_test.gd > test_seeded_link_half_second_step_snaps_once_within_a_window_span PASSED 7ms
+  res://tests/unit/networking/clock_sync_test.gd > test_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5s PASSED 4ms
+  res://tests/unit/networking/clock_sync_test.gd > test_error_at_the_deadband_is_left_alone_and_just_past_it_slews PASSED 5ms
+  res://tests/unit/networking/clock_sync_test.gd > test_negative_or_non_finite_dt_slews_nothing PASSED 5ms
+  res://tests/unit/networking/net_event_codec_test.gd > test_bump_round_trips_edge_values_and_clamps_f16_overflow FAILED 4ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+Overall Summary: 908 test cases | 0 errors | 11 failures | 0 flaky | 0 skipped | 0 orphans |
+regression 0
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT PASS (10/10 checks) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-045/final_regression)
+finished
+note: unit 100 = 11 assertion failures in one test, tests/unit/networking/net_event_codec_test.gd::test_bump_round_trips_edge_values_and_clamps_f16_overflow (story 044, in progress by another agent; its files were modified in the worktree during this run: git status M src/networking/net_event_codec.gd, race_config.gd and their tests). All 17 clock_sync tests passed; golden hash PASSED; item_net passed first time, no re-run needed.
