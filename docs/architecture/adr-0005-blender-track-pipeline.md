@@ -7,10 +7,10 @@ Accepted (owner, 2026-11-22)
 2026-11-22
 
 ## Last Verified
-2026-11-22
+2026-11-22; v3.1 hash rule checked against `src/networking/race_config.gd` on 2026-12-04
 
 ## Decision Makers
-Drafted v1 by tools-programmer (subagent) from the collision and Blender round-trip spike (`prototypes/collision-spike/REPORT.md` Q4 and Recommendations, `out/q4_post_import.txt`, `out/q4_runtime.txt`) and from a re-run of the spike's read-only `blender/probe_exporter.py` on Blender 5.3, 2026-11-22. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It moves the course derivation into ADR-0004's `CourseBuilder` and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds NV-16, distinct per-object resource ids, a builder-aware `bake_key`, and corrects capsule conversion and stale text.
+Drafted v1 by tools-programmer (subagent) from the collision and Blender round-trip spike (`prototypes/collision-spike/REPORT.md` Q4 and Recommendations, `out/q4_post_import.txt`, `out/q4_runtime.txt`) and from a re-run of the spike's read-only `blender/probe_exporter.py` on Blender 5.3, 2026-11-22. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It moves the course derivation into ADR-0004's `CourseBuilder` and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds NV-16, distinct per-object resource ids, a builder-aware `bake_key`, and corrects capsule conversion and stale text. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-046 (built and reviewed code); status unchanged. It adds one rule to §6: package hashes are lowercase hex, compared case-sensitively by ADR-0006's `check_package`.
 
 **Review status:**
 - **godot-specialist:** probes ran (`prototypes/collision-spike/out/probe_adr45_*`); their verdicts are in the NV table below. The full validation review (step 5.5) is NOT ASSESSED.
@@ -370,6 +370,7 @@ Thresholds live in `TrackImportLimits` (`assets/data/core/track_import_limits.tr
 
   A track that fails loads loudly (Data Flow 5).
 - **`source_sha256` is the track's identity.** ADR-0006 may put it in the race config handshake, so two PCs never race different builds of a track.
+- **Hash format (v3.1, 2026-12-04).** `source_sha256` and `bake_key` are stored as **64 lowercase hex characters**. ADR-0006's `RaceConfig.check_package` compares them **case-sensitively**, and `RaceConfig` refuses any other form on encode and decode, so a package must never write uppercase hex.
 
 ### 7. How track_check validates the package
 The mesh track_check (story 023; working name `tools/track_check_mesh.gd`, headless `SceneTree`, prints `PASS` / `FAIL` lines, exits 1 on a fail) loads the package **through `TrackLoader`**, the same path as the game. It runs every check on the unmirrored **and** the mirrored track.

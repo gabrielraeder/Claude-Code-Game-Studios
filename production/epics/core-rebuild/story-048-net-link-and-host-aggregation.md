@@ -38,6 +38,7 @@
 
 - Integration tests use port 24690 and never kill processes they did not start (story 001 convention).
 - Follow `.claude/rules/godot-refcount.md` for any new `connect(`.
+- From story 043 / ADR-0006 v2.2 (owner-approved 2026-12-04): flags bit 4 is `frozen` (the owner's `BodyState.mode == FROZEN`). `SnapshotCodec` still writes bit 4 as 0 and `NetKartRecord` has no `frozen` field; add the field, write and read bit 4 with a round-trip test, and have `RemoteKartView.contact_eligible` refuse a frozen record, when the host fills records from the sim here.
 
 ---
 

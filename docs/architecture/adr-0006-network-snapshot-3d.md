@@ -8,12 +8,14 @@ Accepted (owner, 2026-11-22)
 
 ## Last Verified
 2026-11-22. v2 checks this ADR against ADR-0003 v4 and the godot-specialist probes on 4.8-beta3 (V1, V2, V3 and V5 verified; V4 still open).
+2026-12-04 (v2.2): Key Interfaces checked against the built `src/networking/` classes (stories 043-046).
 
 ## Decision Makers
 - **v1:** drafted by Claude (network-programmer subagent).
 - **v2:** revised by the same agent, applying two reviews:
   - **TD-ADR v1 (CONCERNS):** ownership per event kind, the view delay over two hops, the semantics of the remote `events` byte, OQ-5, the stale-bump drop, contact eligibility, and small fixes;
   - **godot-specialist probes** on 4.8-beta3: `prototypes/collision-spike/out/probe_adr6_codec.txt`, `probe_adr6_net.txt` and `probe_adr6_net2.txt`.
+- **v2.2 (2026-12-04):** owner-approved alignment with stories 043-047 (built and reviewed code). See the v2.2 note at the end; status unchanged.
 - **Decided provisionally (coordinator, v2):** OQ-1, OQ-2 and OQ-7 still need the owner's decision. OQ-4 is to be revisited before room codes (ADR-0008) open play to strangers.
 - **Acceptance** needs the owner's confirmation.
 
@@ -115,7 +117,7 @@ There is one record per kart: **41 bytes**, little-endian. `SnapshotCodec` write
 |---|---|---|---|---|
 | 0 | `slot` | u8 | `RacerRegistry` slot | registry |
 | 1 | `tick` | u32 | sender's sim tick of this snapshot; time = `tick × SIM_DT` race time | `KartSnapshot.tick` |
-| 5 | `flags` | u8 | bit0 grounded, bit1 sinking, bit2 hop_airborne, bit3 position_clamped, bit4 reserved (0), **bits 5-7 teleport epoch** (mod 8, §5) | snapshot + sender accumulators |
+| 5 | `flags` | u8 | bit0 grounded, bit1 sinking, bit2 hop_airborne, bit3 position_clamped, **bit4 `frozen`** (the owner's `BodyState.mode == FROZEN`; v2.1 note, pinned to bit 4 in v2.2), **bits 5-7 teleport epoch** (mod 8, §5) | snapshot + sender accumulators |
 | 6 | `pos.x`, `pos.y`, `pos.z` | 3 × u24 (each `encode_u16` low + `encode_u8` high) | `q = clamp(roundi((p + 2048) × 4096), 0, 2²⁴−1)`; `p = q / 4096 − 2048` | `position` |
 | 15 | `rot` | u32 | smallest-three quaternion: bits 30-31 hold the index of the dropped largest component; three 10-bit fields hold the others in index order, each mapping [−1/√2, +1/√2] to [0, 1023] | `basis` → `Quaternion` |
 | 19 | `vel.x`, `vel.y`, `vel.z` | 3 × f16 | **pre-rounded half** (below) | `velocity` (**total world velocity**, ADR-0003 §7) |
@@ -153,7 +155,7 @@ Subnormals (|v| < 6.1×10⁻⁵) flush to 0, which is harmless for these fields.
 |---|---|---|---|
 | position (u24, range [−2048, +2048) m) | 2⁻¹² m = 0.244 mm | **0.122 mm** per axis (measured 1.22×10⁻⁴ m) | Covers ±2000 m with 48 m spare. The wire step is twice float32's spacing of 2⁻¹³ near 2 km, so the max error equals one float32 ulp there. Out of range: clamp, set `position_clamped` and log an anomaly. This cannot happen on a valid track: import enforces ±2 km, and fall-respawn fires long before |
 | orientation (smallest-three, 10 bits) | √2/1023 ≈ 1.38×10⁻³ per component | 2·asin(√12·e) with e = 6.9×10⁻⁴: **≈ 0.275°** (measured 0.268°); the test asserts < 0.28° | ≈ 4.8 mm at a 1 m half-length (the contact segment, ADR-0003 §7) |
-| velocity, speed (pre-rounded f16) | relative 2⁻¹⁰ | ≤ 0.0156 m/s below 64 m/s, ≤ 0.031 m/s up to 128 m/s (measured with the fix; unbiased) | Over the 0.25 s extrapolation cap: ≤ 8 mm. Clamped to ±65504 |
+| velocity, speed (pre-rounded f16) | relative 2⁻¹⁰ | ≤ 2⁻⁶ m/s below 64 m/s, ≤ 2⁻⁵ m/s up to 128 m/s (measured with the fix; unbiased). The bounds are exact half-ulps: 2⁻⁶ = 0.015625 and 2⁻⁵ = 0.03125, which earlier text wrote rounded down as "0.0156" and "0.031"; a tie hits them exactly | Over the 0.25 s extrapolation cap: ≤ 8 mm. Clamped to ±65504 |
 | boost, spin (u16 ms) | 1 ms | 0.5 ms; saturates at 65.535 s | the data maxima are 2.0 s and 1.25 s |
 | steer, throttle (snorm8) | 1/127 | 0.0039 | audio and visuals only |
 | distance (f32) | 2⁻⁹ m at 16 km | ≈ 1 mm at 16 km | the resolution ADR-0004 §5 states |
@@ -219,11 +221,11 @@ V3 verified what that means: clients see only peer 1, so every client message go
 - **Logged only (OQ-4, provisional for A2):** speed and finish plausibility.
 
 ### 6. Race handshake: track identity, mirror, seed
-`RaceConfig` is a RefCounted (`encode()` / `decode()` through `StreamPeerBuffer`, unit-tested). It travels reliably on channel 0, host → clients, and carries:
+`RaceConfig` is a RefCounted (`encode()` / `decode()` with `PackedByteArray.encode_*` / `decode_*` at fixed offsets, unit-tested; v2.2: not `StreamPeerBuffer`). It travels reliably on channel 0, host → clients, and carries:
 - `version` (= VERSION);
 - `track_key` (the package path);
-- `source_sha256` (64 hex characters);
-- `bake_key` (64 hex characters);
+- `source_sha256` (64 lowercase hex characters; ADR-0005 v3.1);
+- `bake_key` (64 lowercase hex characters; ADR-0005 v3.1);
 - `mirror` (bool);
 - `race_seed` (s64, ADR-0001 §6);
 - `laps` (u8);
@@ -292,6 +294,8 @@ V3 verified what that means: clients see only peer 1, so every client message go
   - simulation (contact and the remote broadphase, ADR-0003 v4): `n × SIM_DT − view_delay`.
 
   The remote broadphase uses the `distance` **sampled at that tick time**, not the newest record's.
+
+  **Amended v2.2 (2026-12-04): all-pairs for remote karts at A2.** The native remote row that `RaceSim.set_remote` takes carries no `distance` (pose, basis, velocity and speed only). Until it does, remote karts use **all-pairs contact** at A2, the ADR-0003 §7 fallback, and the sampled `distance` above is read only for ranking (`RemoteKartSet.sampled(slot)`). The distance-keyed remote broadphase returns when the remote row gains a `distance` field.
 - **Between records a and b** (a.t ≤ rt ≤ b.t):
   - lerped: position, velocity, `distance`, `speed`, `steer`, `throttle`;
   - slerped (`Quaternion.slerp`): orientation;
@@ -301,16 +305,18 @@ V3 verified what that means: clients see only peer 1, so every client message go
   - If one sample passes several records (a long frame, or a catch-up run), it reports the OR of their `events` and `teleported = true` if any of them was a teleport.
   - Otherwise the sample reports `events = 0` and `teleported = false`.
   - The cursors are independent, so the sim and the presentation each see every event exactly once.
+  - **Amended v2.2 (2026-12-04), pending-OR timing.** If the ring overwrites records before a consumer has sampled them, their `events` and teleport are kept as one pending OR for that consumer. They are reported **together, at the consumer's first sample at or after the newest overwritten record's time**, not at each record's own time. So a full ring loses no event, but the report of the older ones comes later than their `t`.
 - **Past the newest record.** Position is extrapolated along the newest velocity for `min(rt − newest.t, max_extrapolation)` (0.25 s), then held. Orientation is held, because the wire carries no angular velocity.
   - **Remote karts never run collision queries.**
   - The sample reports `extrapolated_for` in seconds.
 - **Before the oldest record:** the oldest is held.
 - **Empty buffer:** EMPTY. The kart is not drawn.
 - **After `peer_left`:** STALE (§10).
-- **Contact eligibility** (ADR-0003 v4 `contact_eligible` mask). `RemoteKartSet.sample_into` writes 0 for a kart that is:
+- **Contact eligibility** (ADR-0003 v4 `contact_eligible` mask). `RemoteKartSet.sample_into_packed` clears the kart's bit in the mask it returns (v2.2: it replaces `sample_into`) for a kart that is:
   - STALE;
   - EMPTY;
-  - extrapolated past `contact_extrapolation_max` (0.1 s, `NetConfig`, owned here).
+  - extrapolated past `contact_extrapolation_max` (0.1 s, `NetConfig`, owned here);
+  - **HELD for longer than `contact_extrapolation_max`** (amended v2.2, 2026-12-04, owner decision): a HELD sample (before the oldest record, or holding a until a teleported b) is contact-eligible only while the held record is at most `contact_extrapolation_max` older than the sample time.
 
   The composition root adds FROZEN for its own karts (ADR-0003).
 - **Ranking and broadphase** read the sampled `lap` and `distance` (ADR-0004 §5). Receivers never recompute remote progress.
@@ -416,6 +422,8 @@ This is about half of `architecture.md`'s estimate (~84 B per kart, ~30 KB/s per
 
 Each `class_name` lives in its own file under `src/networking/`. Only `NetLink` is a `Node`.
 
+**v2.2 (2026-12-04):** `SnapshotCodec`, `NetKartRecord`, `NetEventCodec`, `NetEvent`, `RaceConfig`, `ClockSync`, `RemoteKartView` and `RemoteKartSet` below are the signatures of the built classes (stories 043-046). `HandshakeCodec`, `NetMetrics` and `NetLink` are not built yet and keep their v2 text.
+
 ```gdscript
 class_name SnapshotCodec extends RefCounted
 const VERSION: int = 10
@@ -424,32 +432,49 @@ const RECORD_SIZE: int = 41
 const POS_RANGE: float = 2048.0          ## metres; wire covers [-POS_RANGE, +POS_RANGE)
 const POS_SCALE: float = 4096.0          ## steps per metre (0.244 mm)
 const HALF_MAX: float = 65504.0          ## f16 clamp before the pre-round
-## Writes the packet header for count records; returns the offset of the first record.
+static func packet_size(count: int) -> int               ## HEADER_SIZE + count * RECORD_SIZE
+## Writes the packet header for count records; returns the offset of the first record,
+## or -1 (count outside 0-255, buf shorter than packet_size(count)).
 static func write_header(buf: PackedByteArray, count: int) -> int
-## Writes one record at offset; returns the next offset. buf is preallocated by the caller.
-static func write_record(buf: PackedByteArray, offset: int, slot: int, snap: KartSnapshot,
-        lap: int, events_or: int, teleport_epoch: int) -> int
+## Writes one record of rec at offset; returns the next offset, or -1, writing nothing (does not fit, a field out of
+## range, a non-finite float, a basis with no rotation). buf is preallocated by the caller. An out-of-range position is
+## clamped and flagged, never wrapped.
+static func write_record(buf: PackedByteArray, offset: int, rec: NetKartRecord) -> int
 ## Returns the record count, or -1 (wrong version, short or inconsistent length).
 static func read_header(buf: PackedByteArray) -> int
 ## Decodes one record into out (preallocated); false on non-finite fields.
 static func read_record(buf: PackedByteArray, offset: int, out: NetKartRecord) -> bool
+static func position_in_range(p: Vector3) -> bool        ## the sender logs the clamp anomaly before write_record
 static func encode_half_rounded(buf: PackedByteArray, offset: int, v: float) -> void   ## clamp + pre-round + encode_half
 static func encode_rotation(b: Basis) -> int            ## smallest-three, canonical w >= 0 in
 static func decode_rotation(bits: int) -> Quaternion    ## canonical w >= 0 out
 
-class_name NetKartRecord extends RefCounted      ## one decoded record
-var slot: int; var lap: int; var teleport_epoch: int; var position_clamped: bool
-var snap: KartSnapshot                           ## tick, position, basis, velocity, ..., throttle, events, distance
+class_name NetKartRecord extends RefCounted      ## one record, flat: the §2 fields, no nested KartSnapshot
+var slot: int; var tick: int
+var grounded: bool; var sinking: bool; var hop_airborne: bool; var position_clamped: bool; var teleport_epoch: int
+var position: Vector3; var basis: Basis; var rotation: Quaternion   ## rotation is the source of truth on decode
+var velocity: Vector3; var speed: float; var drift_state: int; var boost: float; var spin: float
+var steer: float; var throttle: float; var surface_id: int; var events: int; var lap: int; var distance: float
+## frozen (flags bit 4, §2) has no field yet; see the v2.2 note.
 
-class_name NetEventCodec extends RefCounted
+class_name NetEventCodec extends RefCounted      ## encoders write into a caller-preallocated buffer, sized with size_of
 enum Kind { BUMP = 1, ITEM_HIT = 2, HAZARD_HIT = 3, FINISH = 4 }
-static func encode_bump(e: KartEvent, pose_tick: int) -> PackedByteArray   ## pose_tick on the victim's timeline (§4)
-static func encode_hazard_hit(slot: int, collider_id: int, outcome: int, tick: int) -> PackedByteArray
-static func encode_item_hit(seq: int, victim: int, blocked: bool, tick: int, item_kind: int) -> PackedByteArray
-static func encode_finish(slot: int, finish_time: float) -> PackedByteArray
-static func kind_of(bytes: PackedByteArray) -> int            ## -1 if empty or unknown
+static func size_of(kind: int) -> int                         ## -1 if not a Kind
+static func encode_bump(buf: PackedByteArray, to_slot: int, from_slot: int, tick: int, impulse: Vector3,
+        strength: float) -> bool                              ## tick = pose tick on the victim's timeline (§4)
+static func encode_item_hit(buf: PackedByteArray, seq: int, victim: int, blocked: bool, tick: int,
+        item_kind: int) -> bool
+static func encode_hazard_hit(buf: PackedByteArray, slot: int, collider_id: int, outcome: int, tick: int) -> bool
+static func encode_finish(buf: PackedByteArray, slot: int, finish_time: float) -> bool   ## false = not written
+static func kind_of(bytes: PackedByteArray) -> int            ## -1 if empty, unknown or the wrong length
 static func owner_slot(bytes: PackedByteArray) -> int         ## the field the host checks: from_slot / victim / slot; -1 if malformed
-static func decode_bump(bytes: PackedByteArray, out: KartEvent) -> bool
+static func decode(bytes: PackedByteArray, out: NetEvent) -> bool   ## every kind; replaces decode_bump
+
+class_name NetEvent extends RefCounted           ## decoded event; replaces KartEvent on the network side
+var kind: int
+var to_slot: int; var from_slot: int; var tick: int; var impulse: Vector3; var strength: float   ## BUMP (tick also ITEM_HIT, HAZARD_HIT)
+var seq: int; var victim: int; var blocked: bool; var item_kind: int                            ## ITEM_HIT
+var slot: int; var collider_id: int; var outcome: int; var finish_time: float                  ## HAZARD_HIT, FINISH
 
 class_name HandshakeCodec extends RefCounted     ## same 8-byte layout as the frozen NetHandshake
 const MAGIC: String = "DWKR"
@@ -457,37 +482,61 @@ static func encode(version: int) -> PackedByteArray
 static func decode(data: PackedByteArray) -> int              ## -1 if not ours
 
 class_name RaceConfig extends RefCounted
-var version: int; var track_key: String; var source_sha256: String; var bake_key: String
+enum ReadyCode { OK = 0, TRACK_MISSING = 1, SOURCE_MISMATCH = 2, BAKE_MISMATCH = 3, CLOCK_NOT_SYNCED = 4, LOAD_FAILED = 5 }
+var version: int; var track_key: String; var source_sha256: String; var bake_key: String   ## hashes: 64 lowercase hex
 var mirror: bool; var race_seed: int; var laps: int; var go_tick: int
 var slots: Array[RaceSlot]                                     ## slot, owner_peer, racer_id, vehicle_id, is_bot
-func encode() -> PackedByteArray
+static func encoded_size(track_key_length: int, slot_count: int) -> int
+func encode() -> PackedByteArray                               ## empty on an invalid field
 static func decode(bytes: PackedByteArray) -> RaceConfig       ## null on bad input
-## 0 OK, 1 TRACK_MISSING, 2 SOURCE_MISMATCH (checked first), 3 BAKE_MISMATCH (4, 5 come from NetLink)
-func check_package(pkg: TrackPackage) -> int
-func owner_of(slot: int) -> int                                ## owner_peer; the only source of ownership
+## ReadyCode 0-3 (4 and 5 come from NetLink). Takes the package's identity fields, not a TrackPackage; source checked
+## first; an empty source hash never matches; both compares are case-sensitive (ADR-0005 v3.1).
+func check_package(found: bool, pkg_source_sha256: String, pkg_bake_key: String) -> int
+func owner_of(slot: int) -> int                                ## owner_peer, -1 if no row; the only source of ownership
 
 class_name ClockSync extends RefCounted          ## pure; times injected for tests
-func _init(config: NetConfig) -> void
-func add_sample(t0_usec: int, t1_host: float, t2_host: float, t3_usec: int) -> void   ## first sample sets offset_applied
-func step(dt: float) -> void                     ## slew or snap toward the min-RTT estimate
+## Parameters are constructor arguments until NetConfig has the clock_* fields (story 047 adds from_config).
+func _init(sample_window: int, deadband: float, slew_rate: float, snap_threshold: float) -> void
+static func sanitise_parameters(sample_window: int, deadband: float, slew_rate: float,
+        snap_threshold: float) -> PackedFloat64Array   ## release-build correction, one push_error per changed value
+func add_sample(t0_usec: int, t1_host: float, t2_host: float, t3_usec: int) -> bool   ## false = impossible sample, unchanged; first accepted sets offset_applied
+func step(dt: float) -> void                     ## slew or snap toward the min-RTT estimate (real dt)
 func synced_session_time(local_usec: int) -> float
 func sample_count() -> int
-var last_error: float                            ## estimate - applied, for NetMetrics
+func snap_count() -> int                         ## snaps since construction; RaceClock watches it
+func offset_applied() -> float
+func estimate() -> float                         ## offset of the min-RTT sample in the window
+var last_error: float                            ## estimate - applied; NOT the true clock error (Validation 3, 9)
 
 class_name RemoteKartView extends RefCounted
 enum SampleState { EMPTY, INTERPOLATED, EXTRAPOLATED, HELD, STALE }
 enum Consumer { SIM, PRESENTATION }
-func _init(slot: int, config: NetConfig, metrics: NetMetrics) -> void
-func push(rec: NetKartRecord, synced_now: float) -> void       ## copies into the ring; first record or epoch change → teleported
-func sample(t: float, consumer: Consumer, out: KartSnapshot) -> SampleState   ## t already minus view_delay; events/teleported once per consumer
-func lap_at(t: float) -> int
+const REFUSED: int = -1
+func _init(slot: int, buffer_size: int, max_extrapolation: float, contact_extrapolation_max: float,
+        tick_dt: float) -> void                  ## values from NetConfig and SIM_DT; no NetMetrics dependency
+func push(rec: NetKartRecord) -> bool            ## copies into the ring; false = other slot, not newer, STALE or bad rotation
+var last_push_teleported: bool                   ## the last accepted push was a teleport (first record or epoch change); NetMetrics reads it
+func sample(t: float, consumer: int, out: NetKartRecord) -> int   ## SampleState or REFUSED; t already minus view_delay; events once per consumer
+var teleported: bool                             ## the last sample passed a teleported record not yet reported to that consumer
 var extrapolated_for: float
+func contact_eligible(state: int) -> bool        ## for the last sample only (§8 rules)
+func lap_at(t: float) -> int
 func mark_stale() -> void
+func is_stale() -> bool
+func buffered_count() -> int
 func clear() -> void
 
 class_name RemoteKartSet extends RefCounted      ## what ADR-0003's tick calls remote_views
-func sample_into(snaps: Array[KartSnapshot], t: float, consumer: int,
-        out_state: PackedByteArray, contact_eligible: PackedByteArray) -> void   ## eligible = 0: STALE, EMPTY, extrap > contact_extrapolation_max
+func _init(remote_slots: PackedInt32Array, buffer_size: int, max_extrapolation: float,
+        contact_extrapolation_max: float, tick_dt: float) -> void
+func is_valid() -> bool
+func remote_count() -> int
+func push(rec: NetKartRecord) -> bool
+## Replaces sample_into: one RaceLayout.REMOTE_STRIDE row per remote slot; returns the contact_eligible mask, or REFUSED.
+func sample_into_packed(t: float, consumer: int, out_snaps: PackedFloat32Array, out_state: PackedByteArray) -> int
+func sampled(slot: int) -> NetKartRecord         ## the last sample of slot: lap, distance, events, discrete fields
+func view_for_slot(slot: int) -> RemoteKartView  ## PRESENTATION samples, teleported
+func mark_stale(slot: int) -> bool
 func clear() -> void                             ## on race_go
 
 class_name NetMetrics extends RefCounted
@@ -521,7 +570,7 @@ func RemoteKartSet.sample_into_packed(t: float, consumer: int, out_snaps: Packed
 # Received BUMP events (decoded by NetEventCodec) go in through RaceSim.apply_events(headers, payload) at the start of the tick.
 # Events out of the sim: RaceSim.event_headers() / event_payload() / event_count() / events_overflowed(), double-buffered.
 ```
-The packed layout of the remote record rows is fixed by the `RaceSim` story. `contact_eligible` keeps its rules (STALE, EMPTY, over-extrapolated, FROZEN give 0). The host's bots go through the same stages as local karts.
+v2.2: `sample_into` no longer exists; `sample_into_packed` is in the block above. The packed layout of the remote record rows is fixed by the `RaceSim` story. `contact_eligible` keeps its rules (STALE, EMPTY, over-extrapolated, FROZEN give 0). The host's bots go through the same stages as local karts.
 
 ### Implementation Guidelines
 - **Serialisation boundary.**
@@ -699,7 +748,7 @@ The packed layout of the remote record rows is fixed by the `RaceSim` story. `co
 4. **Composition root:**
    - wire `ClockSync` → `RaceClock` → target tick;
    - send snapshots on send ticks;
-   - call `RemoteKartSet.sample_into` (SIM cursor, `contact_eligible`) in ADR-0003 v4's tick order;
+   - call `RemoteKartSet.sample_into_packed` (SIM cursor, `contact_eligible` mask; v2.2, it replaces `sample_into`) in ADR-0003 v4's tick order;
      - **Amended 2026-11-22 (ADR-0007):** the root runs the eight `RaceSim` stage calls, and does its network I/O between them: inbox events before `begin_tick`, `sample_into` then `set_remote` between `step_bodies` and `step_contact`, and the send and event encode after `end_tick`. `RaceSim` asserts the stage order.
    - clear the views on `race_go`.
 5. **Frozen game:** untouched. VERSION 9 stays in `src/legacy/net/`.
@@ -717,12 +766,14 @@ The packed layout of the remote record rows is fixed by the `RaceSim` story. `co
    - the record size is 41 and the header size is 2;
    - the position round-trip error is ≤ 0.123 mm over a grid that includes ±2000 m and both range edges, and a clamp sets `position_clamped`;
    - 10,000 seeded random quaternions decode within **0.28°**, with w ≥ 0;
-   - the f16 fields have error ≤ 0.0156 below 64 and ≤ 0.031 up to 128. Their mean signed error over a seeded sweep is ≈ 0 (no truncation bias). ±70000 encodes as ±65504, not inf;
+   - the f16 fields have error ≤ 2⁻⁶ (0.015625) below 64 and ≤ 2⁻⁵ (0.03125) up to 128 (v2.2: "0.0156" and "0.031" were these values rounded down). Their mean signed error over a seeded sweep is ≈ 0 (no truncation bias). ±70000 encodes as ±65504, not inf;
    - the u16 and snorm8 bounds hold;
    - a wrong version byte or a short buffer returns −1.
 2. **Event codec tests:** every kind round-trips. `owner_slot` returns `from_slot` for BUMP, `victim` for ITEM_HIT, and `slot` for HAZARD_HIT and FINISH. An unknown kind returns −1.
-3. **ClockSync test** (injected times, seeded jitter):
-   - at 150 ms RTT ± 30 ms jitter and 5% loss, |err| < 5 ms within 8 s;
+3. **ClockSync test** (injected times, seeded jitter). Amended v2.2 (2026-12-04): the convergence bound is statistical.
+   - **Link:** 75 ms each way with each one-way delay uniform in ±15 ms (150 ms RTT ± 30 ms), 5% loss drawn separately on ping and pong.
+   - **Over 60 seeded links:** at least **57/60** reach |err| < 5 ms within 8 s, and at least **45/60** stay under 5 ms from 8 s to 30 s.
+   - **"Clock err"** is the true error the harness measures (synced session time − true host time, every frame), not `ClockSync.last_error` / NetMetrics' estimate − applied;
    - the first sample sets the offset exactly;
    - race time is monotonic under slew;
    - a 0.5 s step snaps.
@@ -749,7 +800,7 @@ The packed layout of the remote record rows is fixed by the `RaceSim` story. `co
    - **V4:** a frozen host with a new client, and the reverse, both refuse with a message. The log is retained in `production/qa/evidence/`.
 9. **Online run at A2, re-derived from the OQ-7 design point.**
    - **Setup:** 4 PCs, or the net_stress harness, with fake lag 75 ms each way per link (150 ms RTT), 30 ms jitter and 5% loss.
-   - **Clock:** |clock err| < 5 ms at every client after 10 s.
+   - **Clock** (amended v2.2, 2026-12-04: statistical, as Validation 3): over 60 seeded links at ±15 ms each way, at least 57/60 reach |clock err| < 5 ms within 8 s and at least 45/60 stay under from 8 s to 30 s. "Clock err" is the true error measured by the harness, not NetMetrics' estimate − applied.
    - **View delay:** at clients, 0.26 s ± 0.04 (two-hop maximum); at the host, ≤ 0.20 s.
    - **Extrapolated frames:** < 5% at clients and < 2% at the host.
    - **Bandwidth** (`NetMetrics`, IPv4): client download 14.8 KB/s ± 15%; host upload 44.5 KB/s ± 15% with 3 clients.
@@ -785,3 +836,14 @@ The packed layout of the remote record rows is fixed by the `RaceSim` story. `co
 ## v2.1 note (TD-ADR re-review, 2026-11-22)
 - BUMP tick = sampled record's tick (above), mirrored in ADR-0003 §7.
 - **`frozen` on the wire:** a spare bit of the flags byte carries the owner's `BodyState.mode == FROZEN` (sinking/falling, ADR-0003 v4 P6). Receivers set `contact_eligible = 0` for a frozen remote kart, so nobody takes full separation off a sinking ghost. The flags-byte layout is pinned in §3; using the spare bit bumps VERSION only if a released build already used it (none has).
+
+## v2.2 note (owner-approved alignment with stories 043-047, 2026-12-04)
+Status unchanged (Accepted). These edits bring the text in line with code that is built and reviewed; the wire format and VERSION 10 are unchanged.
+- **Key Interfaces:** `SnapshotCodec`, `NetKartRecord`, `NetEventCodec` / `NetEvent`, `RaceConfig`, `ClockSync`, `RemoteKartView` and `RemoteKartSet` now show the built signatures (`src/networking/`). In short: `write_record` takes a flat `NetKartRecord`, and `packet_size` and `position_in_range` are added, with -1 returns on refusal; the event encoders write into a caller buffer and return `bool`, `decode(bytes, out: NetEvent)` replaces `decode_bump` and `KartEvent`; `RaceConfig.check_package(found, source, bake)` takes identity fields, not a `TrackPackage`, and encode/decode use `PackedByteArray`, not `StreamPeerBuffer` (§6); `ClockSync._init` takes the four parameters until `from_config` (story 047), `add_sample` returns `bool`, and `snap_count`, `offset_applied` and `estimate` are added; `RemoteKartView.push(rec) -> bool` has no `synced_now`, `sample` writes a `NetKartRecord`, `last_push_teleported` is added; `RemoteKartSet.sample_into_packed` replaces `sample_into`.
+- **§2 flags bit 4 is `frozen`** (pinning the v2.1 note's "spare bit"; the v2.1 note's "pinned in §3" means the §2 table). Using it does not bump VERSION: no released build used the bit.
+- **§3 / Validation 1 wording:** the f16 bounds are 2⁻⁶ and 2⁻⁵ exactly; "0.0156" and "0.031" were those values rounded down.
+- **Validation 3 and 9 are statistical:** 60 seeded links at ±15 ms each way; ≥ 57/60 reach |err| < 5 ms within 8 s, ≥ 45/60 stay under from 8 s to 30 s; "clock err" is the harness's true error, not estimate − applied.
+- **§8 amendments (decision text, not wording):**
+  - pending-OR timing: events of records overwritten before a consumer sampled them are reported together, at the newest overwritten record's time;
+  - HELD is contact-eligible only up to `contact_extrapolation_max` (owner decision on the story 046 review question);
+  - remote karts use all-pairs contact at A2, the ADR-0003 §7 fallback, until the native remote row carries `distance`.

@@ -7,10 +7,10 @@ Accepted (owner, 2026-11-22)
 2026-11-22
 
 ## Last Verified
-2026-11-22
+2026-11-22; v3.1 text checked against `src/core/course/` on 2026-12-04
 
 ## Decision Makers
-Claude (ai-programmer, autonomous mode, owner-authorized) drafted v1 from `architecture.md`, ADR-0001, ADR-0002 and a read of the frozen code. The frozen code was read as reference only. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It fixes the seam with ADR-0005 (Course Data owns the derivation: §14 `CourseBuilder`), and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds `CourseBuildSettings` (the builder no longer depends on pipeline classes), sources for `closed` and fork/merge, and updates the record of the probes.
+Claude (ai-programmer, autonomous mode, owner-authorized) drafted v1 from `architecture.md`, ADR-0001, ADR-0002 and a read of the frozen code. The frozen code was read as reference only. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It fixes the seam with ADR-0005 (Course Data owns the derivation: §14 `CourseBuilder`), and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds `CourseBuildSettings` (the builder no longer depends on pipeline classes), sources for `closed` and fork/merge, and updates the record of the probes. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-030 (built and reviewed code); status unchanged. It changes: the default `next` link (§3), authored poses in the Godot frame (§3), key coverage, respawn ties, gate 0's wrapped default respawn and reachability (§3, §9, §13; gate 0's respawn is an amendment, §9), the `CourseCheckLine` shape (§14) and `grid_pose` → `grid_pose_at` (Key Interfaces, ADR-0007 keeps-list, diagram).
 - **godot-specialist:** probes ran (`prototypes/collision-spike/out/probe_adr45_*`): the `.res` round trip and cache identity are VERIFIED, with the findings recorded in Engine Compatibility. The full validation review (step 5.5) is NOT ASSESSED.
 - **technical-director (TD-ADR):** v1 CONCERNS (joint review with ADR-0005). v2 addresses every required item; the v2 re-review returned CONCERNS (narrow text edits), applied in v3; a re-review of v3 is NOT ASSESSED. `review_mode` is `full`, so both reviews are required before acceptance.
 - **Owner approval:** the ADR-0001 §9 amendment in §15 (tools may run the frozen game to produce reference data) was approved by the owner on 2026-11-22 (recorded in ADR-0001).
@@ -187,9 +187,9 @@ The defaults marked "—" are not chosen here. Story 023 sets them, starting fro
 
 ### 3. Checkpoint model
 - **Gate.** A gate is a quad in the plane through `gate_xform.origin` with normal `fwd = −basis.z`. Its extents are ±`half.x` along right and ±`half.y` along up.
-  - **Authoring:** a gate is a pose (+Y along travel, ADR-0001 §2, scale always 1) with explicit `width` and `height` (Blender `kk_width`, `kk_height`). Its origin is authored **on the road**.
+  - **Authoring:** a gate is a pose (scale always 1) with explicit `width` and `height` (Blender `kk_width`, `kk_height`). Its origin is authored **on the road**. **Authored poses use the Godot frame** (v3.1, 2026-12-04): travel is −`basis.z` and up is `basis.y`. This replaces the earlier "+Y along travel", which is the Blender-side empty convention (ADR-0001 §2) that ADR-0005's import converts before `CourseAuthoring` holds the pose.
   - **Lift:** `CourseBuilder` sets `gate_xform.origin = authored origin + up × height/2` and `gate_half = (width/2, height/2)`, so the quad stands on the road.
-  - **Links and keys:** `next` is an optional list of gate indices (default: index + 1, wrapping to 0 from the last gate). `key` is a bool, and it must agree across every gate of a group.
+  - **Links and keys:** `next` is an optional list of gate indices (default: the next gate in sorted `kk_index` order, the last wrapping to the first; v3.1: not `index + 1`, because `kk_index` may be non-contiguous, §14). `key` is a bool, and it must agree across every gate of a group.
 - **Sector.** The sector (a, k) is the volume between gate a and its k-th next gate b.
   - **Bake rule:** every corner of b lies in front of a's plane, and every corner of a lies behind b's plane. This keeps the fraction in the next bullet monotone even for gates that are not parallel.
 - **Fraction inside a sector:**
@@ -204,7 +204,7 @@ The defaults marked "—" are not chosen here. Story 023 sets them, starting fro
 - **Groups.**
   - A group is one stage of the lap. Gates on alternative paths at the same stage share a group id.
   - Group ids are non-decreasing along every next link, except at the wrap into group 0.
-  - **Key groups** (`key_groups`, plus group 0) must be crossed by **every** legal path around the lap exactly once. The bake checks this on the link graph. A group's key flag is the shared `gate_key` of its gates; gates of one group that disagree FAIL the bake.
+  - **Key groups** (`key_groups`, plus group 0) must be crossed by **every** legal path around the lap exactly once. The bake checks this on the link graph; two gates of one key group on one path FAIL key coverage (v3.1). A group's key flag is the shared `gate_key` of its gates; gates of one group that disagree FAIL the bake.
   - **`cpu`, `item`, `cut` and `branch` routes need no gates of their own.** Only legal lap paths need gate cover; a bot route that stays on a covered road adds nothing.
   - Non-key gates exist only to resolve progress, so a branch may have more or fewer of them than the main road over the same stretch.
 - **`gate_s`.** On main it is the along of the gate. On a branch it is `s_main` at the gate. Gate 0 has `s` = 0.
@@ -325,7 +325,8 @@ Lap & Position reads these after the call. There are no signals on the per-tick 
 - **Projectile collision** still uses `CollisionQuery` (Items is allowed to).
 
 ### 9. Respawn selection rule
-- **Respawn per gate (KMP CKPT style).** Each gate names its respawn with `kk_respawn`. When absent, `CourseBuilder` picks the nearest respawn **behind** the gate (largest respawn `s` that is ≤ `gate_s`). `respawn_fallback` stays a baked field (below).
+- **Respawn per gate (KMP CKPT style).** Each gate names its respawn with `kk_respawn`. When absent, `CourseBuilder` picks the nearest respawn **behind** the gate (largest respawn `s` that is ≤ `gate_s`; v3.1: a tie goes to the lowest `kk_index`). `respawn_fallback` stays a baked field (below).
+- **Amended v3.1 (2026-12-04), gate 0's default.** Gate 0 has `s` = 0, so no respawn can sit behind it on its own lap. Its default respawn **wraps to the last respawn of the lap** (the largest respawn `s`). For gate 0 only, the first two bake invariants below are read across the wrap: the respawn's `s − lap_length` ≤ 0 = `gate_s`. Story 030 implements the wrap and tests that a respawn at gate 0's wrapped respawn changes neither progress nor `lap`.
 - **Which respawn.** `respawn_pose(p, fallback)` returns `respawn_pose[gate_respawn[p.safe_gate]]`. With `fallback = true` it returns that respawn's `respawn_fallback` entry instead.
 - **Who sets `fallback`.** Fall & Respawn sets it when the previous respawn failed (a sink within the respawn immunity) or when the sink was in a speed-gated hazard. This is the frozen `_repeat_sink` / `_gate_sink` rule.
 - **After the respawn.** The kart is relocated to that respawn's baked sector.
@@ -369,7 +370,8 @@ Because the mirrored gate basis stays a proper rotation (M·B·M), the right axi
 - **At load** (cheap): `format_version`; array lengths consistent; exactly one `main` route; gate 0 in group 0; 12 grid poses; every link index in range. A failure refuses the track and says why.
 - **At bake and in the mesh `track_check`** (authoring time, against `TrackCollisionData`):
   - the gate sector rule;
-  - the key-group coverage of every path;
+  - the key-group coverage of every path (two gates of one key group on one path FAIL);
+  - structure, including **reachability** (v3.1, story 030): a gate that no lap path visits FAILs the structure line;
   - non-decreasing groups and `s_main`;
   - gates covering airborne paths;
   - respawn and grid invariants;
@@ -397,6 +399,8 @@ Course Data owns the derivation. ADR-0005 owns only the Blender-side parse.
 ```gdscript
 func build(authoring: CourseAuthoring, query: CollisionQuery, settings: CourseBuildSettings) -> CourseBuildResult
 # CourseBuildResult: course: CourseData (null unless ok), lines: Array[CourseCheckLine], ok()
+# CourseCheckLine (v3.1): ADR-0005's TrackCheckLine shape without blender_positions:
+#   enum Verdict { PASS, WARN, NOT_ASSESSED, FAIL }; check_id: StringName; verdict: Verdict; message: String
 ```
 - It is **pure** (no file I/O, no state between calls) and deterministic (sorted by index, then id).
 - It does everything §2-§13 call "the bake": the gate lift (§3), defaults for `next` and `respawn`, key groups, sector assignment, route sampling and tables, spans (`PAD` and `RAMP` from surface kinds, `HAZARD` from areas), respawn and grid invariants, and every check of §13 as a PASS / WARN / FAIL / NOT_ASSESSED line.
@@ -425,7 +429,7 @@ Blender empties + curves ──glTF──▶ ADR-0005 import (parse → CourseAu
                        spans (SURFACE, HAZARD, MOVER, RAMP, PAD, OPEN_EDGE, WALL_OPENING, JUNCTION)
   boxes · respawns (+ sector, fallback) · grid[12] (+ sector)
         │                         │                               │                    │
- progress(p, pos, moved, safe)  route_sample / spans_ahead /     item_box_pose      respawn_pose / grid_pose
+ progress(p, pos, moved, safe)  route_sample / spans_ahead /     item_box_pose      respawn_pose / grid_pose_at
         ▼                         RouteCursor.locate                 ▼                    ▼
  CourseProgress (per kart)        ▼                               Items              Fall & Respawn, Race Session
   cursor, s, distance, lap,    CPU Racers (never CollisionQuery)
@@ -467,7 +471,7 @@ func item_box_count() -> int
 func item_box_pose(i: int) -> Transform3D
 func respawn_pose(p: CourseProgress, fallback: bool) -> Transform3D
 func respawn_sector(p: CourseProgress, fallback: bool) -> Vector2i   # (gate, link) for relocate
-func grid_pose(slot: int) -> Transform3D
+func grid_pose_at(slot: int) -> Transform3D        # v3.1: renamed from grid_pose (the field grid_pose is the array)
 
 class_name CourseProgress extends RefCounted   # gate, link, s, distance, lap, key_next, invalid_wraps,
                                                # rejected_crossings, back_run, wrong_way, off_course,
@@ -497,7 +501,7 @@ func CourseRuntime.spans_ahead(r: int, along: float, look: float, kind_mask: int
 func CourseRuntime.along_for_s(r: int, s: float) -> float
 # progress, relocate and respawn_pose run inside RaceSim (CourseProgress updates in step_bodies(), respawn in stage 7); they are also bound for unit tests.
 ```
-- **`CourseData` keeps** `mirrored()`, `validate_load()` and the accessors only tools use (`gate_count`, `checkpoint_into`, `main_route`, `route_count`, `route_at`, `item_box_*`, `grid_pose`). Which of the other runtime accessors (`relocate_search`, `init_grid_progress`, `respawn_sector`) move is decided by the `CourseRuntime` story and recorded here.
+- **`CourseData` keeps** `mirrored()`, `validate_load()` and the accessors only tools use (`gate_count`, `checkpoint_into`, `main_route`, `route_count`, `route_at`, `item_box_*`, `grid_pose_at`). Which of the other runtime accessors (`relocate_search`, `init_grid_progress`, `respawn_sector`) move is decided by the `CourseRuntime` story and recorded here.
 - **Camera, HUD and tools call `CourseRuntime`,** so route sampling has a single implementation, in native code.
 - **`CourseBuilder`'s import-time baking is never reused at run time.** The route arrays it bakes (§6) are read by `CourseRuntime` after packing, and the builder is not called by any per-tick code.
 - `CourseRuntime` takes routes by index, not as `CourseRoute` Resources (no Resource crosses a per-tick call, ADR-0007 §2).
