@@ -294,7 +294,9 @@ func test_disagreeing_kk_key_in_a_group_fails() -> void:
 
 func test_key_coverage_passes_on_the_legal_shortcut_fixture() -> void:
 	var result: CourseBuildResult = _build(BF.shortcut())
-	_expect(result, CourseBuilder.CHECK_KEY_COVERAGE, PASS, "crosses key groups [2, 4, 6] once each")
+	# One start link (0 > 1) and both lap paths cross the same keys: exactly one distinct key sequence was walked.
+	_expect(result, CourseBuilder.CHECK_KEY_COVERAGE, PASS,
+			"every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each")
 	_expect(result, CourseBuilder.CHECK_KEY_AGREEMENT, PASS)
 	assert_array(_ints(result.course.key_groups)).is_equal(BF.KEY_GROUPS)
 	assert_array(_ints(result.course.gate_key)).is_equal([1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0])
