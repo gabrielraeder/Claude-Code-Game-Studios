@@ -111,3 +111,5 @@ Not done here (left to story 012): wiring `KartBody` into `RaceSim.step_bodies` 
 - Ground rays are cast while airborne (`cast_rays`, `step_intent`) · kept 2026-12-03
 - Deferral: the support-velocity fold at takeoff goes to story 021 (`kart_body.cpp` step 5) · kept 2026-12-03
 - Deferral: `intent.hop` goes to story 015 (`kart_body.cpp` step 3) · kept 2026-12-03
+
+- Note 2026-12-04 (story 021, owner-approved): the platform tests in `tests/unit/kart/kart_body_ground_test.gd` / `kart_body_air_test.gd` were re-fixtured for the platform carry (the platform moves during (0, DT/2), then holds); every asserted number is unchanged.

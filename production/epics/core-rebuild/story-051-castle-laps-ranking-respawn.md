@@ -40,6 +40,7 @@
 ## Implementation Notes
 
 - Lap & Position and Fall & Respawn are Feature-layer modules reading `CourseProgress`; neither reads the spline.
+- From story 021 (owner decision 2026-12-04): the platform carry window is `p_t - SIM_DT` (`kart_body.cpp` `carry_on_platform`). A kart held (`hold(slot_mask)`) or frozen on a moving platform for N ticks is carried only one tick of platform motion when released. When hold / freeze lands here, store the last evaluated pose time and carry from it, with a test.
 
 ---
 

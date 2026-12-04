@@ -39,6 +39,10 @@
 
 - `KartContactSolver` re-implements `_resolve_kart_contacts`, `_push_of`, `resolve_kart_contact` and `_take_bump` as ADR-0003 §7 changes them; reference only.
 - Broadphase key is course distance; until Course Data exists, tests supply distances from the fixture.
+- From story 021 (owner decisions 2026-12-04), to land here with tests:
+  - While carried, `velocity` is relative to the platform. The wall response (`note_wall_contact` / `respond_to_wall`: `into`, angle, impact, turnback) must use the world-frame velocity (`velocity + support_velocity`) against a static wall (a kart on a ferry hitting a quay).
+  - Remove the knock component driving into a wall (GDD kart-physics §3.1.5 item 5, `max(knock·n_h, 0)`), so a shove toward a wall does not keep pressing the kart into it.
+  - Snapshot frames: `velocity` / `speed` are platform-relative while carried and world-frame in the air; closing-speed and bump maths must add `support_velocity`. Write the `SNAP_KNOCK` slot (currently 0; it is one float, so decide what it carries, e.g. `|knock|`) and check the golden hash.
 
 ---
 

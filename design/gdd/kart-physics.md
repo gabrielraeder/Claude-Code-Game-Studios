@@ -604,6 +604,10 @@ Example: flat onto a 30° bank: up moves 6.25° on the first tick.
 `knock ← knock × exp(−bump_knock_decay × dt)` = × 0.9048 per tick (`exp(−0.1)`); half-life ln 2 / 6 =
 **0.116 s** (≈ 7 ticks). `|knock| ≤ bump_knock_max` (16 / 22 m/s) after every addition.
 Displacement from a knock k0 until it fades: k0 / 6, e.g. 7 m/s → 1.17 m.
+Owner decisions 2026-12-04 (story 021): a mover shove is added during the wall phase and decays in the
+same tick's decay step, so a snapshot read after that tick shows `cap × 0.9048` (14.48 / 19.91 m/s),
+not the cap itself (a bump, added after the snapshot, shows the full cap). Knock snaps to exactly zero
+once `|knock|` falls below a numeric guard of 1e-3 m/s, so it never lingers as a denormal.
 
 ### 4.14 Bump: share, closing, strength
 

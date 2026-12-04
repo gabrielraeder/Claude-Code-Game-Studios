@@ -99,3 +99,5 @@
 - `air_time` counts the landing tick, as frozen, and resets at landing · kept 2026-12-03
 - AC-11's "launched with 5 m/s along up" uses a hop with `hop_speed` 5 as the launch, since no launch event exists yet (kart_body_air_test.gd) · kept 2026-12-03
 - Story 014 air behaviours unchanged: turnback during wall_slide_time in the air; applied grip reads 0 after an airborne tick · kept 2026-12-03
+
+- Note 2026-12-04 (story 021, owner-approved): the platform tests in `tests/unit/kart/kart_body_ground_test.gd` / `kart_body_air_test.gd` were re-fixtured for the platform carry (the platform moves during (0, DT/2), then holds); every asserted number is unchanged.
