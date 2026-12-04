@@ -22,7 +22,18 @@ extends RefCounted
 ##
 ## Allocation: [method add_sample], [method step] and [method synced_session_time] allocate nothing; the sample ring is
 ## sized once in [method _init]. Threads: single-thread only (the main thread, where networking runs).
-## Logging: never. A refused sample is [method add_sample] returning false; logging it, rate-limited, is the caller's.
+## Logging: none per call. A refused sample is [method add_sample] returning false; logging it, rate-limited, is the
+## caller's. The constructor alone may push_error, once per out-of-range parameter it corrects (see
+## [method sanitise_parameters]), so a bad data file is visible in release builds too.
+##
+## Caller's contract:
+## - [method step] takes the real elapsed time of the frame, not a `time_scale`-scaled delta (slowing the game must not
+##   slow the clock's correction).
+## - In a frame, call [method step] before any [method synced_session_time] read, so every read in that frame sees the
+##   same offset.
+## - The pong handler matches `t0` to a ping it actually sent (and has not matched before) and counts the refusals
+##   itself. [method add_sample] checks only that the times are finite and ordered; it cannot tell a forged or replayed
+##   pong from a real one.
 ##
 ## Usage (client):
 ## [codeblock]
@@ -37,6 +48,9 @@ extends RefCounted
 
 ## Microseconds per second: unit conversion, not tuning.
 const USEC_PER_SEC: float = 1000000.0
+## Highest slew rate the constructor accepts, s/s. A safety cap, not tuning: at 1 s/s or more the synced time could stand
+## still or run backwards under slew. The tuned value (0.02) lives in data.
+const MAX_SLEW_RATE: float = 0.99
 
 ## Estimate minus applied offset, seconds, as of the last [method add_sample] or [method step]. 0 before any sample.
 ## NetMetrics reads it.
@@ -67,17 +81,44 @@ func _init(sample_window: int, deadband: float, slew_rate: float, snap_threshold
 	assert(sample_window >= 1, "ClockSync: sample_window must be at least 1")
 	assert(slew_rate >= 0.0 and slew_rate < 1.0, "ClockSync: slew_rate must be in [0, 1) s/s")
 	assert(deadband >= 0.0 and snap_threshold >= deadband, "ClockSync: need 0 <= deadband <= snap_threshold")
-	_window = maxi(sample_window, 1)
-	_deadband = deadband
-	_slew_rate = slew_rate
-	_snap_threshold = snap_threshold
+	# Debug builds stop at a failed assert above; release builds strip them and correct the values here.
+	var p: PackedFloat64Array = sanitise_parameters(sample_window, deadband, slew_rate, snap_threshold)
+	_window = int(p[0])
+	_deadband = p[1]
+	_slew_rate = p[2]
+	_snap_threshold = p[3]
 	_rtt.resize(_window)
 	_offset.resize(_window)
 
 
+## Returns `[sample_window, deadband, slew_rate, snap_threshold]` corrected to usable values, with one push_error per
+## value it changes: window at least 1; deadband at least 0 (non-finite becomes 0); slew_rate clamped to
+## [0, MAX_SLEW_RATE] (non-finite becomes 0); snap_threshold at least the corrected deadband (non-finite becomes the
+## deadband). The constructor applies it after its asserts, so release builds never run with an unsafe value.
+## [codeblock]
+## var p: PackedFloat64Array = ClockSync.sanitise_parameters(16, 0.002, 1.5, 0.25)   # push_error; p[2] == 0.99
+## [/codeblock]
+static func sanitise_parameters(sample_window: int, deadband: float, slew_rate: float,
+		snap_threshold: float) -> PackedFloat64Array:
+	var window: int = maxi(sample_window, 1)
+	if window != sample_window:
+		push_error("ClockSync: sample_window %d below 1, using %d" % [sample_window, window])
+	var band: float = maxf(deadband, 0.0) if is_finite(deadband) else 0.0
+	if band != deadband:
+		push_error("ClockSync: deadband %s below 0 or not finite, using %s" % [deadband, band])
+	var rate: float = clampf(slew_rate, 0.0, MAX_SLEW_RATE) if is_finite(slew_rate) else 0.0
+	if rate != slew_rate:
+		push_error("ClockSync: slew_rate %s outside [0, %s] or not finite, using %s" % [slew_rate, MAX_SLEW_RATE, rate])
+	var snap: float = maxf(snap_threshold, band) if is_finite(snap_threshold) else band
+	if snap != snap_threshold:
+		push_error("ClockSync: snap_threshold %s below the deadband or not finite, using %s" % [snap_threshold, snap])
+	return PackedFloat64Array([float(window), band, rate, snap])
+
+
 ## Adds one ping/pong sample. t0_usec and t3_usec are local microseconds (send and receive); t1_host and t2_host are host
 ## session seconds (receive and send). Returns false, and changes nothing, when the sample is impossible: a non-finite
-## host time, t3 before t0, t2 before t1, or a negative RTT. The first accepted sample sets the applied offset exactly.
+## host time, t3 before t0, t2 before t1, or a negative RTT. That is all it checks: matching t0 to a ping this client
+## sent, and counting refusals, are the pong handler's. The first accepted sample sets the applied offset exactly.
 ## [codeblock]
 ## clock.add_sample(1_000_000, 5.125, 5.25, 1_250_000)   # rtt 0.125 s, offset 4.0625 s
 ## [/codeblock]
@@ -103,7 +144,8 @@ func add_sample(t0_usec: int, t1_host: float, t2_host: float, t3_usec: int) -> b
 	return true
 
 
-## Moves the applied offset toward the estimate for a frame of dt seconds: no change inside the deadband, a snap above
+## Moves the applied offset toward the estimate for a frame of dt seconds of real elapsed time (not scaled by
+## `Engine.time_scale`); call it before the frame's [method synced_session_time] reads: no change inside the deadband, a snap above
 ## the snap threshold, a slew of at most slew_rate * dt otherwise. A negative or non-finite dt slews nothing. Does
 ## nothing before the first sample.
 ## [codeblock]
@@ -176,7 +218,7 @@ func _min_rtt_offset() -> float:
 	var i: int = (_next - _held + _window) % _window
 	var best_rtt: float = _rtt[i]
 	var best_offset: float = _offset[i]
-	for n: int in range(1, _held):
+	for _n: int in range(1, _held):
 		i = (i + 1) % _window
 		if _rtt[i] <= best_rtt:
 			best_rtt = _rtt[i]

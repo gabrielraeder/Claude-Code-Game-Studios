@@ -3,6 +3,12 @@ extends GdUnitTestSuite
 ## converges, first sample, monotonic and snap; plus the min-RTT filter itself. Times are injected: a simulated link with
 ## a fixed-seed RandomNumberGenerator draws delays and loss in integer microseconds, so every run sees the same numbers.
 ## No test reads a real clock.
+##
+## AC 1 reading (asserted): "150 ms RTT +/- 30 ms jitter, 5% loss" is taken as 75 ms each way with each one-way delay
+## uniform in +/-15 ms (RTT 120-180 ms) and 5% loss drawn separately on the ping and on the pong. The harsher reading,
+## +/-30 ms on each direction (RTT 90-210 ms), is simulated and printed only, never asserted. Which reading, and which
+## pass rate over seeds, AC 1 means is the owner's call; the measured counts are in
+## production/qa/evidence/core-rebuild-story-045/ac1_sweep_counts.txt.
 
 ## ADR-0006 "Sync parameters" values (NetConfig has no clock_* fields yet; story 047), passed to the constructor.
 const WINDOW: int = 16
@@ -52,6 +58,29 @@ const SNAP_STEP_AT_S: float = 10.0
 const SNAP_DURATION_S: float = 30.0
 
 ## Direct-sample tests use dyadic numbers so every result is exact in binary floating point.
+## A clean sample's RTT (0.125 s) and a queued one's (0.25 s), microseconds.
+const RTT_CLEAN_USEC: int = 125000
+const RTT_QUEUED_USEC: int = 250000
+## Offset bias of a queued sample: half its extra 0.125 s of downlink delay.
+const QUEUE_BIAS: float = 0.0625
+## Offset differences between direct samples.
+const DELTA_SMALL: float = 0.125
+const DELTA_LARGE: float = 0.25
+## One pong on the design-point link: up 75 + 12 ms, host 3 ms, down 75 - 9 ms; offset error = (87 - 66) / 2 ms.
+const PONG_UP_USEC: int = 87000
+const PONG_HOST_USEC: int = 3000
+const PONG_DOWN_USEC: int = 66000
+const PONG_ASYMMETRY_ERROR: float = 0.0105
+const PONG_ERROR_TOLERANCE: float = 0.000001
+## A first pong 20 ms off (QL gap 1): t0 2.5 s, host 2.615 s (t1 = t2) + TRUE_OFFSET, t3 2.69 s.
+## rtt = 0.19 s; offset = ((2.615 - 2.5) + (2.615 - 2.69)) / 2 + TRUE_OFFSET = TRUE_OFFSET + 0.02.
+const OFF_PONG_T0_USEC: int = 2500000
+const OFF_PONG_HOST_S: float = 2.615
+const OFF_PONG_T3_USEC: int = 2690000
+const OFF_PONG_ERROR: float = 0.02
+const OFF_PONG_ERROR_TOLERANCE: float = 0.000000001
+## From 20 ms at 0.02 s/s the error cannot be under 5 ms before 0.75 s; 0.5 s leaves room for the first link sample.
+const OFF_PONG_FIRST_HOLD_MIN_S: float = 0.5
 const DT: float = 0.015625
 const BASE_OFFSET: float = 2.0
 ## 2^-16 s: the smallest step past a boundary used here.
@@ -143,8 +172,8 @@ func _simulate(sync: ClockSync, seed_value: int, jitter_usec: int, duration_s: f
 	return {"err": err, "synced": synced, "t": t, "first_snap_frame": first_snap, "first_sample_frame": first_sample}
 
 
-## Seconds at which |err| first drops under the tolerance (-1 if never), and the worst |err| from then to until_s.
-func _first_hold_and_worst(run: Dictionary, until_s: float) -> Vector2:
+## [seconds at which |err| first drops under the tolerance (-1 if never), worst |err| from then to until_s], in float64.
+func _first_hold_and_worst(run: Dictionary, until_s: float) -> PackedFloat64Array:
 	var err: PackedFloat64Array = run["err"]
 	var t: PackedFloat64Array = run["t"]
 	var first: int = -1
@@ -156,7 +185,7 @@ func _first_hold_and_worst(run: Dictionary, until_s: float) -> Vector2:
 			first = f
 		if first >= 0:
 			worst = maxf(worst, absf(err[f]))
-	return Vector2(t[first] if first >= 0 else -1.0, worst)
+	return PackedFloat64Array([t[first] if first >= 0 else -1.0, worst])
 
 
 ## Seconds after which |err| stays under the tolerance to the end of the run (the run length when it never settles).
@@ -176,13 +205,13 @@ func test_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s()
 	var sync: ClockSync = _sync()
 	# Act
 	var run: Dictionary = _simulate(sync, CONVERGE_SEED, ONE_WAY_JITTER_USEC, HOLD_UNTIL_S, HOLD_UNTIL_S, 0.0)
-	var hold: Vector2 = _first_hold_and_worst(run, HOLD_UNTIL_S)
-	prints("clock_sync measured seed", CONVERGE_SEED, "first |err| < 5 ms at", snappedf(hold.x, 0.001), "s, worst after",
-			snappedf(hold.y * 1000.0, 0.001), "ms, samples", sync.sample_count())
+	var hold: PackedFloat64Array = _first_hold_and_worst(run, HOLD_UNTIL_S)
+	prints("clock_sync measured seed", CONVERGE_SEED, "first |err| < 5 ms at", snappedf(hold[0], 0.001), "s, worst after",
+			snappedf(hold[1] * 1000.0, 0.001), "ms, samples", sync.sample_count())
 	# Assert
-	assert_float(hold.x).is_greater_equal(0.0)
-	assert_float(hold.x).is_less_equal(CONVERGE_DEADLINE_S)
-	assert_float(hold.y).is_less(CONVERGE_TOLERANCE)
+	assert_float(hold[0]).is_greater_equal(0.0)
+	assert_float(hold[0]).is_less_equal(CONVERGE_DEADLINE_S)
+	assert_float(hold[1]).is_less(CONVERGE_TOLERANCE)
 	assert_int(sync.snap_count()).is_equal(0)
 
 
@@ -191,16 +220,19 @@ func test_converges_seed_sweep_median_link_settles_within_8s() -> void:
 	var settle: Array[float] = []
 	var held_at_deadline: int = 0
 	var settle_harsh: Array[float] = []
+	var held_at_deadline_harsh: int = 0
 	# Act
 	for s: int in SWEEP_SEEDS:
 		var run: Dictionary = _simulate(_sync(), SWEEP_FIRST_SEED + s, ONE_WAY_JITTER_USEC, SWEEP_DURATION_S,
 				SWEEP_DURATION_S, 0.0)
-		var hold: Vector2 = _first_hold_and_worst(run, CONVERGE_DEADLINE_S)
-		if hold.x >= 0.0:
+		var hold: PackedFloat64Array = _first_hold_and_worst(run, CONVERGE_DEADLINE_S)
+		if hold[0] >= 0.0:
 			held_at_deadline += 1
 		settle.append(_settle_time(run))
 		var harsh: Dictionary = _simulate(_sync(), SWEEP_FIRST_SEED + s, ONE_WAY_JITTER_HARSH_USEC, SWEEP_DURATION_S,
 				SWEEP_DURATION_S, 0.0)
+		if _first_hold_and_worst(harsh, CONVERGE_DEADLINE_S)[0] >= 0.0:
+			held_at_deadline_harsh += 1
 		settle_harsh.append(_settle_time(harsh))
 	settle.sort()
 	settle_harsh.sort()
@@ -208,7 +240,8 @@ func test_converges_seed_sweep_median_link_settles_within_8s() -> void:
 	var within_harsh: int = settle_harsh.filter(func(x: float) -> bool: return x <= CONVERGE_DEADLINE_S).size()
 	prints("clock_sync measured sweep +/-15 ms each way:", held_at_deadline, "/", SWEEP_SEEDS, "under 5 ms by 8 s;",
 			within, "/", SWEEP_SEEDS, "stay under from <= 8 s to 30 s; median settle", settle[int(SWEEP_SEEDS / 2.0)], "s")
-	prints("clock_sync measured sweep +/-30 ms each way:", within_harsh, "/", SWEEP_SEEDS,
+	prints("clock_sync measured sweep +/-30 ms each way:", held_at_deadline_harsh, "/", SWEEP_SEEDS,
+			"under 5 ms by 8 s;", within_harsh, "/", SWEEP_SEEDS,
 			"stay under from <= 8 s to 30 s; median settle", settle_harsh[int(SWEEP_SEEDS / 2.0)], "s")
 	# Assert
 	assert_float(settle[int(SWEEP_SEEDS / 2.0)]).is_less_equal(CONVERGE_DEADLINE_S)
@@ -218,11 +251,11 @@ func test_min_rtt_filter_takes_the_least_queued_sample_not_the_average() -> void
 	# Arrange: 15 samples with 125 ms of downlink queuing (RTT 0.25 s, offset biased by -62.5 ms) around one clean
 	# sample (RTT 0.125 s, the true offset). An average would land near BASE_OFFSET - 0.0586.
 	var sync: ClockSync = _sync()
-	for i: int in 7:
-		_sample(sync, BASE_OFFSET - 0.0625, 250000)
-	_sample(sync, BASE_OFFSET, 125000)
-	for i: int in 8:
-		_sample(sync, BASE_OFFSET - 0.0625, 250000)
+	for _i: int in 7:
+		_sample(sync, BASE_OFFSET - QUEUE_BIAS, RTT_QUEUED_USEC)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	for _i: int in 8:
+		_sample(sync, BASE_OFFSET - QUEUE_BIAS, RTT_QUEUED_USEC)
 	# Assert
 	assert_float(sync.estimate()).is_equal(BASE_OFFSET)
 	assert_int(sync.sample_count()).is_equal(WINDOW)
@@ -231,22 +264,25 @@ func test_min_rtt_filter_takes_the_least_queued_sample_not_the_average() -> void
 func test_min_rtt_sample_leaves_the_estimate_after_window_newer_samples() -> void:
 	# Arrange: the best sample first, then WINDOW - 1 worse ones keep it in the window.
 	var sync: ClockSync = _sync()
-	_sample(sync, BASE_OFFSET, 125000)
-	for i: int in WINDOW - 1:
-		_sample(sync, BASE_OFFSET + 0.125, 250000)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	for _i: int in WINDOW - 1:
+		_sample(sync, BASE_OFFSET + DELTA_SMALL, RTT_QUEUED_USEC)
 	assert_float(sync.estimate()).is_equal(BASE_OFFSET)
 	# Act: one more pushes it out.
-	_sample(sync, BASE_OFFSET + 0.125, 250000)
+	_sample(sync, BASE_OFFSET + DELTA_SMALL, RTT_QUEUED_USEC)
 	# Assert
-	assert_float(sync.estimate()).is_equal(BASE_OFFSET + 0.125)
+	assert_float(sync.estimate()).is_equal(BASE_OFFSET + DELTA_SMALL)
 	assert_int(sync.sample_count()).is_equal(WINDOW + 1)
 
 
 func test_equal_rtt_prefers_the_newer_sample() -> void:
+	# Arrange
 	var sync: ClockSync = _sync()
-	_sample(sync, BASE_OFFSET, 125000)
-	_sample(sync, BASE_OFFSET + 0.125, 125000)
-	assert_float(sync.estimate()).is_equal(BASE_OFFSET + 0.125)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	# Act: a second sample with the same RTT
+	_sample(sync, BASE_OFFSET + DELTA_SMALL, RTT_CLEAN_USEC)
+	# Assert
+	assert_float(sync.estimate()).is_equal(BASE_OFFSET + DELTA_SMALL)
 
 
 # --- AC 2: first sample ---------------------------------------------------------------------------------------------
@@ -272,7 +308,7 @@ func test_first_sample_far_from_zero_sets_directly_without_a_snap_or_slew() -> v
 	var sync: ClockSync = _sync()
 	var far: float = 1234.5
 	# Act
-	_sample(sync, far, 125000)
+	_sample(sync, far, RTT_CLEAN_USEC)
 	sync.step(DT)
 	# Assert
 	assert_float(sync.offset_applied()).is_equal(far)
@@ -283,20 +319,23 @@ func test_first_sample_on_the_seeded_link_equals_its_own_ntp_offset() -> void:
 	# Arrange: one pong with up 75 + 12 ms, host 3 ms, down 75 - 9 ms (asymmetry 10.5 ms).
 	var sync: ClockSync = _sync()
 	var t0: int = LOCAL_START_USEC
-	var t1: float = float(t0 + 87000) / ClockSync.USEC_PER_SEC + TRUE_OFFSET
-	var t2: float = t1 + 0.003
-	var t3: int = t0 + 87000 + 3000 + 66000
+	var t1: float = float(t0 + PONG_UP_USEC) / ClockSync.USEC_PER_SEC + TRUE_OFFSET
+	var t2: float = float(t0 + PONG_UP_USEC + PONG_HOST_USEC) / ClockSync.USEC_PER_SEC + TRUE_OFFSET
+	var t3: int = t0 + PONG_UP_USEC + PONG_HOST_USEC + PONG_DOWN_USEC
 	var expected: float = ((t1 - float(t0) / ClockSync.USEC_PER_SEC) + (t2 - float(t3) / ClockSync.USEC_PER_SEC)) / 2.0
 	# Act
 	sync.add_sample(t0, t1, t2, t3)
 	# Assert: exactly the sample's offset, which is off the true offset by half the path asymmetry.
 	assert_float(sync.offset_applied()).is_equal(expected)
-	assert_float(expected - TRUE_OFFSET).is_equal_approx(0.0105, 0.000001)
+	assert_float(expected - TRUE_OFFSET).is_equal_approx(PONG_ASYMMETRY_ERROR, PONG_ERROR_TOLERANCE)
 
 
 func test_before_any_sample_time_is_local_and_step_does_nothing() -> void:
+	# Arrange
 	var sync: ClockSync = _sync()
+	# Act
 	sync.step(DT)
+	# Assert
 	assert_float(sync.offset_applied()).is_equal(0.0)
 	assert_float(sync.synced_session_time(1500000)).is_equal(1.5)
 	assert_int(sync.sample_count()).is_equal(0)
@@ -305,13 +344,15 @@ func test_before_any_sample_time_is_local_and_step_does_nothing() -> void:
 func test_impossible_samples_are_refused_and_change_nothing() -> void:
 	# Arrange
 	var sync: ClockSync = _sync()
-	_sample(sync, BASE_OFFSET, 125000)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
 	# Act and Assert: non-finite host times, t3 before t0, t2 before t1, negative RTT (host held it longer than the trip).
 	assert_bool(sync.add_sample(0, NAN, 1.0, 1000)).is_false()
+	assert_bool(sync.add_sample(0, 1.0, NAN, 1000)).is_false()
+	assert_bool(sync.add_sample(0, INF, INF, 1000)).is_false()
 	assert_bool(sync.add_sample(0, 1.0, INF, 1000)).is_false()
 	assert_bool(sync.add_sample(1000, 1.0, 1.0, 999)).is_false()
 	assert_bool(sync.add_sample(0, 1.0, 0.5, 1000)).is_false()
-	assert_bool(sync.add_sample(0, 1.0, 1.5, 250000)).is_false()
+	assert_bool(sync.add_sample(0, 1.0, 1.5, RTT_QUEUED_USEC)).is_false()
 	assert_int(sync.sample_count()).is_equal(1)
 	assert_float(sync.estimate()).is_equal(BASE_OFFSET)
 	assert_float(sync.offset_applied()).is_equal(BASE_OFFSET)
@@ -352,10 +393,10 @@ func test_race_time_never_decreases_under_slew_over_a_long_seeded_run() -> void:
 func test_half_second_step_snaps_in_one_step_forward_and_back() -> void:
 	# Arrange
 	var sync: ClockSync = _sync()
-	_sample(sync, BASE_OFFSET, 125000)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
 	var before: float = sync.synced_session_time(1000000)
 	# Act: +0.5 s.
-	_sample(sync, BASE_OFFSET + SNAP_STEP, 125000)
+	_sample(sync, BASE_OFFSET + SNAP_STEP, RTT_CLEAN_USEC)
 	sync.step(DT)
 	# Assert
 	assert_float(sync.offset_applied()).is_equal(BASE_OFFSET + SNAP_STEP)
@@ -363,7 +404,7 @@ func test_half_second_step_snaps_in_one_step_forward_and_back() -> void:
 	assert_float(sync.last_error).is_equal(0.0)
 	assert_int(sync.snap_count()).is_equal(1)
 	# Act: -0.5 s; the only case where race time may run backwards.
-	_sample(sync, BASE_OFFSET, 125000)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
 	sync.step(DT)
 	assert_float(sync.offset_applied()).is_equal(BASE_OFFSET)
 	assert_int(sync.snap_count()).is_equal(2)
@@ -392,8 +433,8 @@ func test_seeded_link_half_second_step_snaps_once_within_a_window_span() -> void
 func test_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps() -> void:
 	# Arrange: err = 0.25 exactly (ADR: snap only when |err| > threshold).
 	var sync: ClockSync = _sync()
-	_sample(sync, BASE_OFFSET, 125000)
-	_sample(sync, BASE_OFFSET + SNAP_THRESHOLD, 125000)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	_sample(sync, BASE_OFFSET + SNAP_THRESHOLD, RTT_CLEAN_USEC)
 	# Act
 	sync.step(DT)
 	# Assert: one slew step
@@ -401,8 +442,8 @@ func test_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps() -> 
 	assert_int(sync.snap_count()).is_equal(0)
 	# Arrange and Act: err just past the threshold
 	var fresh: ClockSync = _sync()
-	_sample(fresh, BASE_OFFSET, 125000)
-	_sample(fresh, BASE_OFFSET + SNAP_THRESHOLD + PAST, 125000)
+	_sample(fresh, BASE_OFFSET, RTT_CLEAN_USEC)
+	_sample(fresh, BASE_OFFSET + SNAP_THRESHOLD + PAST, RTT_CLEAN_USEC)
 	fresh.step(DT)
 	assert_float(fresh.offset_applied()).is_equal(BASE_OFFSET + SNAP_THRESHOLD + PAST)
 	assert_int(fresh.snap_count()).is_equal(1)
@@ -411,8 +452,8 @@ func test_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps() -> 
 func test_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5s() -> void:
 	# Arrange
 	var sync: ClockSync = _sync()
-	_sample(sync, BASE_OFFSET, 125000)
-	sync.add_sample(0, BASE_OFFSET + FIFTY_MS + 0.0625, BASE_OFFSET + FIFTY_MS + 0.0625, 125000)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	_sample(sync, BASE_OFFSET + FIFTY_MS, RTT_CLEAN_USEC)
 	var target: float = sync.estimate()
 	# Act: one frame
 	sync.step(DT)
@@ -420,10 +461,10 @@ func test_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5
 	assert_float(sync.offset_applied() - BASE_OFFSET).is_equal_approx(SLEW_RATE * DT, EXACT)
 	# Act: the rest of 2.5 s; 2.0 s is not enough
 	var steps_2s: int = int(2.0 / DT)
-	for i: int in steps_2s - 1:
+	for _i: int in steps_2s - 1:
 		sync.step(DT)
 	assert_float(absf(target - sync.offset_applied())).is_greater(DEADBAND)
-	for i: int in int(FIFTY_MS_CLOSE_S / DT) - steps_2s:
+	for _i: int in int(FIFTY_MS_CLOSE_S / DT) - steps_2s:
 		sync.step(DT)
 	assert_float(absf(target - sync.offset_applied())).is_less_equal(DEADBAND)
 	assert_int(sync.snap_count()).is_equal(0)
@@ -432,24 +473,161 @@ func test_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5
 func test_error_at_the_deadband_is_left_alone_and_just_past_it_slews() -> void:
 	# Arrange: a dyadic deadband so |err| == deadband is exact.
 	var sync: ClockSync = ClockSync.new(WINDOW, DEADBAND_DYADIC, SLEW_RATE, SNAP_THRESHOLD)
-	_sample(sync, BASE_OFFSET, 125000)
-	_sample(sync, BASE_OFFSET + DEADBAND_DYADIC, 125000)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	_sample(sync, BASE_OFFSET + DEADBAND_DYADIC, RTT_CLEAN_USEC)
 	# Act and Assert
 	sync.step(DT)
 	assert_float(sync.offset_applied()).is_equal(BASE_OFFSET)
 	assert_float(sync.last_error).is_equal(DEADBAND_DYADIC)
-	_sample(sync, BASE_OFFSET + DEADBAND_DYADIC + PAST, 125000)
+	_sample(sync, BASE_OFFSET + DEADBAND_DYADIC + PAST, RTT_CLEAN_USEC)
 	sync.step(DT)
 	assert_float(sync.offset_applied()).is_greater(BASE_OFFSET)
 	assert_float(sync.offset_applied()).is_less_equal(BASE_OFFSET + SLEW_RATE * DT)
 
 
 func test_negative_or_non_finite_dt_slews_nothing() -> void:
+	# Arrange: an error inside the slew band
 	var sync: ClockSync = _sync()
-	_sample(sync, BASE_OFFSET, 125000)
-	_sample(sync, BASE_OFFSET + 0.125, 125000)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	_sample(sync, BASE_OFFSET + DELTA_SMALL, RTT_CLEAN_USEC)
+	# Act
 	sync.step(-DT)
 	sync.step(NAN)
 	sync.step(INF)
+	# Assert
 	assert_float(sync.offset_applied()).is_equal(BASE_OFFSET)
-	assert_float(sync.last_error).is_equal(0.125)
+	assert_float(sync.last_error).is_equal(DELTA_SMALL)
+
+
+# --- Review revisions (LP-CODE-REVIEW, QL-TEST-COVERAGE) --------------------------------------------------------------
+
+func test_converges_from_a_first_pong_20ms_off_on_the_seeded_link() -> void:
+	# Arrange: a first pong whose path asymmetry puts it 20 ms off (QL gap 1); it sets the offset outright, then the
+	# link's better samples must pull the clock in by slewing, not snapping.
+	var sync: ClockSync = _sync()
+	assert_bool(sync.add_sample(OFF_PONG_T0_USEC, OFF_PONG_HOST_S + TRUE_OFFSET, OFF_PONG_HOST_S + TRUE_OFFSET,
+			OFF_PONG_T3_USEC)).is_true()
+	# Act
+	var run: Dictionary = _simulate(sync, CONVERGE_SEED, ONE_WAY_JITTER_USEC, HOLD_UNTIL_S, HOLD_UNTIL_S, 0.0)
+	var hold: PackedFloat64Array = _first_hold_and_worst(run, HOLD_UNTIL_S)
+	var err: PackedFloat64Array = run["err"]
+	prints("clock_sync measured 20 ms first pong: err[0]", err[0], "first |err| < 5 ms at", hold[0], "s, worst after",
+			hold[1])
+	# Assert
+	assert_float(err[0]).is_equal_approx(OFF_PONG_ERROR, OFF_PONG_ERROR_TOLERANCE)
+	assert_float(hold[0]).is_greater_equal(OFF_PONG_FIRST_HOLD_MIN_S)
+	assert_float(hold[0]).is_less_equal(CONVERGE_DEADLINE_S)
+	assert_float(hold[1]).is_less(CONVERGE_TOLERANCE)
+	assert_int(sync.snap_count()).is_equal(0)
+
+
+func test_min_rtt_choice_ignores_host_processing_time() -> void:
+	# Arrange: A has round trip 0.25 s of which the host held 0.125 s (rtt 0.125, offset (2.0625 + 1.9375) / 2 = 2.0);
+	# B has round trip 0.1875 s and no hold (rtt 0.1875, offset (2.21875 + 2.03125) / 2 = 2.125). Counting the hold as
+	# path time would make B look better.
+	var sync: ClockSync = _sync()
+	sync.add_sample(0, 2.0625, 2.1875, 250000)
+	# Act
+	sync.add_sample(0, 2.21875, 2.21875, 187500)
+	# Assert
+	assert_float(sync.estimate()).is_equal(BASE_OFFSET)
+
+
+func test_equal_rtt_after_wrap_prefers_the_newer_sample() -> void:
+	# Arrange: sample 2 (clean, BASE) becomes the oldest held once sample 17 (clean, BASE + DELTA_SMALL) overwrites
+	# ring slot 0; a walk that started at slot 0 instead of the oldest would keep sample 2.
+	var sync: ClockSync = _sync()
+	_sample(sync, BASE_OFFSET + DELTA_LARGE, RTT_QUEUED_USEC)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	for _i: int in WINDOW - 2:
+		_sample(sync, BASE_OFFSET + DELTA_LARGE, RTT_QUEUED_USEC)
+	# Act
+	_sample(sync, BASE_OFFSET + DELTA_SMALL, RTT_CLEAN_USEC)
+	# Assert
+	assert_int(sync.sample_count()).is_equal(WINDOW + 1)
+	assert_float(sync.estimate()).is_equal(BASE_OFFSET + DELTA_SMALL)
+
+
+func test_window_of_one_follows_the_newest_sample_whatever_its_rtt() -> void:
+	# Arrange
+	var sync: ClockSync = ClockSync.new(1, DEADBAND, SLEW_RATE, SNAP_THRESHOLD)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	# Act: a worse sample replaces the only one held
+	_sample(sync, BASE_OFFSET + DELTA_SMALL, RTT_QUEUED_USEC)
+	# Assert
+	assert_float(sync.estimate()).is_equal(BASE_OFFSET + DELTA_SMALL)
+	assert_float(sync.offset_applied()).is_equal(BASE_OFFSET)
+	assert_int(sync.sample_count()).is_equal(2)
+
+
+func test_sanitise_valid_parameters_unchanged_and_no_error() -> void:
+	# Arrange
+	var out: Array[PackedFloat64Array] = []
+	# Act and Assert
+	await assert_error(func() -> void: out.append(ClockSync.sanitise_parameters(WINDOW, DEADBAND, SLEW_RATE,
+			SNAP_THRESHOLD))).is_success()
+	assert_array(Array(out[0])).is_equal([float(WINDOW), DEADBAND, SLEW_RATE, SNAP_THRESHOLD])
+
+
+func test_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each() -> void:
+	# Arrange: given values and their corrections, float64 (a Vector2 would round 0.99 to float32).
+	var given_values: PackedFloat64Array = PackedFloat64Array([1.5, -SLEW_RATE, NAN])
+	var corrected_values: PackedFloat64Array = PackedFloat64Array([ClockSync.MAX_SLEW_RATE, 0.0, 0.0])
+	for k: int in given_values.size():
+		var out: Array[PackedFloat64Array] = []
+		var given: float = given_values[k]
+		var corrected: float = corrected_values[k]
+		# Act and Assert
+		await assert_error(func() -> void: out.append(ClockSync.sanitise_parameters(WINDOW, DEADBAND, given,
+				SNAP_THRESHOLD))).is_push_error("ClockSync: slew_rate %s outside [0, %s] or not finite, using %s"
+				% [given, ClockSync.MAX_SLEW_RATE, corrected])
+		assert_float(out[0][2]).is_equal(corrected)
+		assert_float(out[0][1]).is_equal(DEADBAND)
+		assert_float(out[0][3]).is_equal(SNAP_THRESHOLD)
+
+
+func test_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error() -> void:
+	for given: float in [-DEADBAND, NAN, INF]:
+		# Arrange
+		var out: Array[PackedFloat64Array] = []
+		# Act and Assert
+		await assert_error(func() -> void: out.append(ClockSync.sanitise_parameters(WINDOW, given, SLEW_RATE,
+				SNAP_THRESHOLD))).is_push_error("ClockSync: deadband %s below 0 or not finite, using %s" % [given, 0.0])
+		assert_float(out[0][1]).is_equal(0.0)
+		assert_float(out[0][3]).is_equal(SNAP_THRESHOLD)
+
+
+func test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error() -> void:
+	for given: float in [DEADBAND / 2.0, -SNAP_THRESHOLD, NAN, INF]:
+		# Arrange
+		var out: Array[PackedFloat64Array] = []
+		# Act and Assert
+		await assert_error(func() -> void: out.append(ClockSync.sanitise_parameters(WINDOW, DEADBAND, SLEW_RATE,
+				given))).is_push_error("ClockSync: snap_threshold %s below the deadband or not finite, using %s"
+				% [given, DEADBAND])
+		assert_float(out[0][3]).is_equal(DEADBAND)
+
+
+func test_sanitise_window_below_1_becomes_1_with_one_error() -> void:
+	# Arrange
+	var out: Array[PackedFloat64Array] = []
+	# Act and Assert
+	await assert_error(func() -> void: out.append(ClockSync.sanitise_parameters(0, DEADBAND, SLEW_RATE,
+			SNAP_THRESHOLD))).is_push_error("ClockSync: sample_window 0 below 1, using 1")
+	assert_float(out[0][0]).is_equal(1.0)
+
+
+func test_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_corrected_in_release() -> void:
+	# Arrange
+	var out: Array[ClockSync] = []
+	# Act and Assert: debug builds stop at the assert; release builds strip it, push_error and run with 0.99 s/s.
+	if OS.is_debug_build():
+		await assert_error(func() -> void: out.append(ClockSync.new(WINDOW, DEADBAND, 1.5, SNAP_THRESHOLD))
+				).is_runtime_error("Assertion failed: ClockSync: slew_rate must be in [0, 1) s/s")
+	else:
+		await assert_error(func() -> void: out.append(ClockSync.new(WINDOW, DEADBAND, 1.5, SNAP_THRESHOLD))
+				).is_push_error("ClockSync: slew_rate 1.5 outside [0, 0.99] or not finite, using 0.99")
+		_sample(out[0], BASE_OFFSET, RTT_CLEAN_USEC)
+		_sample(out[0], BASE_OFFSET + DELTA_SMALL, RTT_CLEAN_USEC)
+		out[0].step(DT)
+		assert_float(out[0].offset_applied() - BASE_OFFSET).is_equal_approx(ClockSync.MAX_SLEW_RATE * DT, EXACT)

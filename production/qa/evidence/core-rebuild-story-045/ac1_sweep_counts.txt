@@ -1,0 +1,16 @@
+Story 045 AC 1 seed-sweep counts (ClockSync, ADR-0006 section 7 parameters: window 16, deadband 0.002 s, slew 0.02 s/s,
+snap 0.25 s, ping 0.5 s). Source: tests/unit/networking/clock_sync_test.gd::
+test_converges_seed_sweep_median_link_settles_within_8s, "clock_sync measured sweep" lines (deterministic: seeds
+45100-45159, integer-microsecond link, no wall clock); the same lines are in revise_final_unit.txt.
+
+Link: 75 ms each way, 5% loss drawn separately on ping and pong, host processing uniform 0-10 ms, 60 Hz client frame.
+Error measured: the true error, synced_session_time - true host time, at every frame (not last_error).
+"Reached": |err| < 5 ms at some frame at or before 8.0 s.
+"Stayed": |err| < 5 ms at every frame from 8.0 s (or earlier) to the end of a 30 s run.
+
+Reading                                   | seeds | reached by 8 s | stayed 8 s -> 30 s | median settle
++/-15 ms each way (RTT 120-180), asserted  |  60   |     59 / 60    |      49 / 60       |   1.85 s
++/-30 ms each way (RTT 90-210), printed    |  60   |     53 / 60    |      14 / 60       |  21.72 s
+
+Asserted in the suite: only the median settle of the +/-15 ms reading (<= 8 s). Which reading, which pass rate and which
+error (true error or estimate - applied) AC 1 means is recorded by the coordinator as an owner decision.
