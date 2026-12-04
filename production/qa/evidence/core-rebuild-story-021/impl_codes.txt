@@ -1,0 +1,12 @@
+build 0
+check 0
+parse 0
+unit 100
+  res://tests/unit/kart/kart_body_air_test.gd > test_drop_of_0_46_m_in_one_tick_takes_off_and_0_44_m_does_not FAILED 12ms
+Statistics: 14 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 208ms
+  res://tests/unit/kart/kart_body_ground_test.gd > test_feed_forward_is_clamped_to_ride_max_target_speed FAILED 7ms
+  res://tests/unit/kart/kart_body_ground_test.gd > test_feed_forward_follows_a_rising_plane_when_the_ray_set_is_unchanged FAILED 7ms
+  res://tests/unit/kart/kart_body_ground_test.gd > test_feed_forward_is_zero_on_a_tick_where_the_set_of_hit_rays_changes FAILED 7ms
+Statistics: 37 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 885ms
+Overall Summary: 172 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+finished

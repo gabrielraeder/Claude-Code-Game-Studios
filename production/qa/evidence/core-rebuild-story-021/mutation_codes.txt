@@ -1,0 +1,83 @@
+M1_diff_lines 2
+M1_build 0
+M1_unit 100
+M1   res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_disc_turning_1_rad_s_keeps_radius_and_turns_with_it FAILED 7ms
+M1   res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_translating_platform_has_zero_relative_drift FAILED 7ms
+M1   res://tests/unit/kart/kart_body_platform_test.gd > test_kart_driving_on_a_turning_disc_keeps_its_velocity_relative_to_the_disc FAILED 6ms
+M1 Statistics: 11 test cases | 0 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 175ms
+M1 KILLED_BY_INTENDED test_parked_on_a_disc_turning_1_rad_s_keeps_radius_and_turns_with_it
+M1_restore 0
+M2_diff_lines 2
+M2_build 0
+M2_unit 100
+M2   res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_disc_turning_1_rad_s_keeps_radius_and_turns_with_it FAILED 8ms
+M2 Statistics: 11 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 163ms
+M2 KILLED_BY_INTENDED test_parked_on_a_disc_turning_1_rad_s_keeps_radius_and_turns_with_it
+M2_restore 0
+M3_diff_lines 2
+M3_build 0
+M3_unit 100
+M3   res://tests/unit/kart/kart_body_platform_test.gd > test_kart_driving_on_a_turning_disc_keeps_its_velocity_relative_to_the_disc FAILED 7ms
+M3 Statistics: 11 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 159ms
+M3 KILLED_BY_INTENDED test_kart_driving_on_a_turning_disc_keeps_its_velocity_relative_to_the_disc
+M3_restore 0
+M4_diff_lines 2
+M4_build 0
+M4_unit 100
+M4   res://tests/unit/kart/kart_body_platform_test.gd > test_parked_on_a_translating_platform_has_zero_relative_drift FAILED 8ms
+M4 Statistics: 11 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 159ms
+M4 KILLED_BY_INTENDED test_parked_on_a_translating_platform_has_zero_relative_drift
+M4_restore 0
+M5_diff_lines 2
+M5_build 0
+M5_unit 100
+M5   res://tests/unit/kart/kart_body_platform_test.gd > test_hop_off_a_translating_platform_and_landing_back_keeps_the_relative_speed FAILED 6ms
+M5   res://tests/unit/kart/kart_body_platform_test.gd > test_takeoff_from_a_platform_folds_its_velocity_in_once FAILED 6ms
+M5 Statistics: 11 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 159ms
+M5 KILLED_BY_INTENDED test_takeoff_from_a_platform_folds_its_velocity_in_once
+M5_restore 0
+M6_diff_lines 2
+M6_build 0
+M6_unit 100
+M6   res://tests/unit/kart/kart_body_platform_test.gd > test_hop_off_a_translating_platform_and_landing_back_keeps_the_relative_speed FAILED 6ms
+M6 Statistics: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 156ms
+M6 KILLED_BY_INTENDED test_hop_off_a_translating_platform_and_landing_back_keeps_the_relative_speed
+M6_restore 0
+M7_diff_lines 2
+M7_build 0
+M7_unit 100
+M7   res://tests/unit/kart/kart_body_platform_test.gd > test_mover_moving_into_a_parked_kart_starts_inside_and_shoves_knock_not_velocity FAILED 7ms
+M7   res://tests/unit/kart/kart_body_platform_test.gd > test_fast_mover_shove_is_capped_at_bump_knock_max_for_cart_and_bike FAILED 10ms
+M7   res://tests/unit/kart/kart_body_platform_test.gd > test_place_clears_knock_and_carry FAILED 7ms
+M7 Statistics: 11 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 168ms
+M7   res://tests/unit/kart/kart_body_slide_test.gd > test_mover_moving_into_a_kart_at_rest_does_not_become_kart_velocity FAILED 7ms
+M7 Statistics: 37 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 638ms
+M7 KILLED_BY_INTENDED test_mover_moving_into_a_parked_kart_starts_inside_and_shoves_knock_not_velocity
+M7_restore 0
+M8_diff_lines 2
+M8_build 0
+M8_unit 100
+M8   res://tests/unit/kart/kart_body_platform_test.gd > test_fast_mover_shove_is_capped_at_bump_knock_max_for_cart_and_bike FAILED 10ms
+M8 Statistics: 11 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 164ms
+M8 KILLED_BY_INTENDED test_fast_mover_shove_is_capped_at_bump_knock_max_for_cart_and_bike
+M8_restore 0
+M9_diff_lines 2
+M9_build 0
+M9_unit 100
+M9   res://tests/unit/kart/kart_body_platform_test.gd > test_knock_moves_the_kart_and_decays_after_the_shove FAILED 8ms
+M9 Statistics: 11 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 169ms
+M9 KILLED_BY_INTENDED test_knock_moves_the_kart_and_decays_after_the_shove
+M9_restore 0
+M10_diff_lines 2
+M10_build 0
+M10_unit 100
+M10   res://tests/unit/kart/kart_body_platform_test.gd > test_mover_moving_into_a_parked_kart_starts_inside_and_shoves_knock_not_velocity FAILED 7ms
+M10   res://tests/unit/kart/kart_body_platform_test.gd > test_fast_mover_shove_is_capped_at_bump_knock_max_for_cart_and_bike FAILED 9ms
+M10   res://tests/unit/kart/kart_body_platform_test.gd > test_knock_moves_the_kart_and_decays_after_the_shove FAILED 8ms
+M10 Statistics: 11 test cases | 0 errors | 13 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 177ms
+M10 KILLED_BY_INTENDED test_knock_moves_the_kart_and_decays_after_the_shove
+M10_restore 0
+diff_after_restore_lines 0
+rebuild 0
+recheck 0
+finished

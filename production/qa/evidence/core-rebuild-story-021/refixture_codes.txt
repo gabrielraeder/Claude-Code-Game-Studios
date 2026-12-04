@@ -1,0 +1,5 @@
+parse tests/unit/kart/kart_body_air_test.gd 0
+parse tests/unit/kart/kart_body_ground_test.gd 0
+parse tests/unit/kart/kart_body_platform_test.gd 0
+unit 0
+Overall Summary: 172 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |

@@ -1,0 +1,90 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..fd9da2a 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -750,3 +750,3 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
+ 	if (grounded && support_id != 0) {
+-		carry_on_platform(query, p_t, start_heading);
++		// MUTATION M1: no platform carry
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..177ed17 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -718,3 +718,3 @@ void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r
+ 	carry = to_f(added_d(delta_point(d, pos), scaled_d(pos, -1.0)));
+-	r_heading = to_f(mul_d(d.rot, to_d(r_heading)));
++	// MUTATION M2: heading not turned by D
+ 	last_heading = to_f(mul_d(d.rot, to_d(last_heading)));
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..c379895 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -720,3 +720,3 @@ void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r
+ 	last_heading = to_f(mul_d(d.rot, to_d(last_heading)));
+-	velocity = to_f(mul_d(d.rot, to_d(velocity)));
++	// MUTATION M3: velocity not turned by D
+ 	if (has_prev_contact) {
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..37811c5 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -722,3 +722,3 @@ void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r
+ 	if (has_prev_contact) {
+-		prev_contact_point = to_f(delta_point(d, to_d(prev_contact_point)));
++		// MUTATION M4: contact point not carried
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..3f06860 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -662,3 +662,3 @@ void KartBody::take_off() {
+ 	if (support_id != 0) {
+-		velocity += support_velocity;
++		// MUTATION M5: no fold at takeoff
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..9c8abf9 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -689,3 +689,3 @@ void KartBody::land(const GroundContact &p_c) {
+ 	if (support_id != 0) {
+-		velocity -= support_velocity - new_up * support_velocity.dot(new_up);
++		// MUTATION M6: no landing subtraction
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..b866429 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -422,3 +422,3 @@ bool KartBody::push_out(WallLoop &r_loop, const WallContact &p_c, double p_depth
+ 		if (shove > 0.0) {
+-			add_knock(p_c.n_h * (real_t)shove);
++			velocity += p_c.n_h * (real_t)shove; // MUTATION M7
+ 		}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..e6d2946 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -730,3 +730,3 @@ void KartBody::add_knock(const Vector3 &p_shove) {
+ 	if (len > vehicle.bump_knock_max) {
+-		knock *= (real_t)(vehicle.bump_knock_max / len);
++		// MUTATION M8: no knock cap
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..02e7d44 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -784,3 +784,3 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
+ 	if (knock != Vector3()) {
+-		motion += knock * (real_t)dt;
++		// MUTATION M9: knock not in the motion
+ 	}
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index e38bb5b..a206554 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -855,3 +855,3 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
+ 	if (knock != Vector3()) {
+-		knock *= (real_t)std::exp(-vehicle.bump_knock_decay * dt);
++		// MUTATION M10: no knock decay
+ 	}
