@@ -1,12 +1,12 @@
 # Story 046: RemoteKartView and RemoteKartSet
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-04
 
 ## Context
 
@@ -30,10 +30,10 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Interpolate and cap.** The interpolation midpoint is correct; extrapolation stops at 0.25 s; contact eligibility drops at 0.1 s of extrapolation and when STALE or EMPTY (ADR-0006 Validation 4).
-- [ ] **Teleport epoch.** An epoch change holds, then snaps, even when the flagged record was dropped; the first record is a teleport; `clear()` resets the epoch baselines (ADR-0006 Validation 4).
-- [ ] **Events once.** A record's events are reported exactly once to SIM and once to PRESENTATION, including when one sample passes three records (ADR-0006 Validation 4).
-- [ ] **Ordering.** Duplicate and older ticks are ignored (ADR-0006 Validation 4).
+- [x] **Interpolate and cap.** The interpolation midpoint is correct; extrapolation stops at 0.25 s; contact eligibility drops at 0.1 s of extrapolation and when STALE or EMPTY (ADR-0006 Validation 4).
+- [x] **Teleport epoch.** An epoch change holds, then snaps, even when the flagged record was dropped; the first record is a teleport; `clear()` resets the epoch baselines (ADR-0006 Validation 4).
+- [x] **Events once.** A record's events are reported exactly once to SIM and once to PRESENTATION, including when one sample passes three records (ADR-0006 Validation 4).
+- [x] **Ordering.** Duplicate and older ticks are ignored (ADR-0006 Validation 4).
 
 ---
 
@@ -53,12 +53,9 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/networking/remote_kart_view.gd`, `src/networking/remote_kart_set.gd` (new)
-- `tests/unit/networking/remote_kart_view_test.gd` (new)
-
----
+- `src/networking/remote_kart_view.gd` (new)
+- `src/networking/remote_kart_set.gd` (new)
+- `tests/unit/networking/remote_kart_view_test.gd` (new, 40 tests; view and set)
 
 ## QA Test Cases
 
@@ -70,7 +67,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/networking/remote_kart_view_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (2026-12-04)
 
 ---
 
@@ -78,3 +75,16 @@
 
 - Depends on: `production/epics/core-rebuild/story-043-snapshot-codec-v10.md`
 - Unlocks: `production/epics/core-rebuild/story-047-net-metrics-and-net-config.md`
+
+## Completion Notes
+**Completed**: 2026-12-04
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: Advisory: (1) owner decisions 2026-12-04 written into ADR-0006 v2.2: HELD is contact-eligible only while the held record is <= `contact_extrapolation_max` old (follow-up 9ec3912, `held_for`); events of overwritten records are reported together as one pending OR at the newest overwritten record's time; remote karts use all-pairs contact at A2 until the native remote row carries `distance`; (2) remote distance is held while extrapolating (moot under all-pairs); (3) STALE refuses pushes until `clear()` (ADR §10 OQ-2 provisional, kept); (4) `sample_into_packed` replaces `sample_into`; (5) item_net (TD-014) failed once in the first regression and passed alone.
+**Test Evidence**: tests/unit/networking/remote_kart_view_test.gd (40 tests plus the follow-up's hold-age tests); production/qa/evidence/core-rebuild-story-046/ (revise 30/30 mutants, follow-up 6/6 mutants killed by their named targets; clean re-run 9d7d554 regression 10/10, golden unchanged; follow-up networking suites, item_net and trace compare pass, other failures attributed to other stories' uncommitted files). Commits 27cc863, bf7f6b0, 97b6ec5, 9cfb5c1, 9d7d554, 9ec3912, 3a83c47.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: CONCERNS, no must-fix, revised); qa-lead (QL-TEST-COVERAGE: GAPS, closed in the revise); engine check by godot-gdscript-specialist: no problems
+
+## Calls beyond the design
+- push refuses records while STALE until `clear()`; EMPTY takes precedence over STALE; no stale timeout (STALE only via `mark_stale`) · kept 2026-12-04
+- Extrapolation holds distance, speed and velocity; an EMPTY row is written as zeros with an identity basis · kept 2026-12-04
+- Eligible up to exactly 0.1 s; hold age `held_for` measured from the held record's time, not from when the hold began · kept 2026-12-04
+- push_error once in the RemoteKartSet constructor plus `is_valid()`; a refused push leaves `last_push_teleported` unchanged; the rotation check uses the engine's default `is_normalized` tolerance · kept 2026-12-04
