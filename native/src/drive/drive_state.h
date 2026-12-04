@@ -135,14 +135,15 @@ public:
 	/// landing then pays boost_time = max(boost_time, trick_boost_time) when the trick is armed, the flight was not a hop-only
 	/// flight (`hop_airborne`, ADR-0003 section 3) and airtime >= trick_min_airtime (inclusive; frozen `_land`), raising
 	/// DRIVE_EV_TRICK_BOOSTED; every landing disarms the trick and forgets the press, so a trick pays once (E-32). The landing
-	/// payload is kept (`get_last_land_*`); no drive rule reads the impact today. Refuses a non-finite or negative airtime or
-	/// impact (state untouched).
+	/// payload is kept (`get_last_land_*`); no drive rule reads the impact today. When `landed` is true it refuses a non-finite
+	/// or negative airtime or impact (state untouched); when `landed` is false the two values are not read and not checked.
 	void take_air_events(bool p_took_off, bool p_landed, double p_airtime, double p_impact, bool p_hop_airborne);
 	/// GDScript: `take_pad(grounded: bool, on_pad: bool, seconds: float) -> void`. The step 13 pad test result (ADR-0003
 	/// section 3; GDD 3.1.6, E-20; frozen pad test): grounded on a pad, boost_time = max(boost_time, seconds) on every call,
 	/// and DRIVE_EV_PAD_BOOSTED on the first one after a grounded call off a pad; grounded off a pad, the on-pad flag clears.
 	/// Airborne, nothing changes (no refresh; the on-pad flag is kept, as the frozen tick returns before its pad test). The
-	/// pad duration comes from the caller (GDD open decision D5). Refuses a non-finite or negative `seconds`.
+	/// pad duration comes from the caller (GDD open decision D5). When `on_pad` is true it refuses a non-finite or negative
+	/// `seconds` (state untouched); when `on_pad` is false `seconds` is not read and not checked.
 	void take_pad(bool p_grounded, bool p_on_pad, double p_seconds);
 	/// Native entries of the two copies above (story 019), for RaceSim stage 7. Not bound. Same rules; the caller passes
 	/// finite values (a NaN airtime never pays). On an unbuilt or disposed object they do nothing; never print or allocate.

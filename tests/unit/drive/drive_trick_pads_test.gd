@@ -21,7 +21,7 @@ extends GdUnitTestSuite
 ##       test_leaving_and_reentering_a_pad_emits_pad_boosted_again,
 ##       test_airborne_over_a_pad_neither_refreshes_nor_forgets_the_pad, test_the_pad_boost_merges_by_max,
 ##       test_reset_clears_the_on_pad_flag
-## Plus the refusals of the new bound methods.
+## Plus the refusals of the new bound methods, and (review LP3) values a copy does not read are not checked.
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const Fixtures = preload("res://tests/unit/drive/drive_fixtures.gd")
@@ -422,10 +422,26 @@ func test_bad_copy_values_are_refused_and_change_nothing() -> void:
 	var state: DriveState = _make()
 	_press_then_take_off(state, PRESS_TICKS_IN)
 	# Act / Assert: a NaN or negative airtime, a negative impact and a NaN or negative pad time are refused.
-	await assert_error(func() -> void: state.take_air_events(false, true, NAN, IMPACT, false)).is_push_error("Condition \"!std::isfinite(p_airtime) || p_airtime < 0.0\" is true.")
-	await assert_error(func() -> void: state.take_air_events(false, true, -LONG_AIRTIME, IMPACT, false)).is_push_error("Condition \"!std::isfinite(p_airtime) || p_airtime < 0.0\" is true.")
-	await assert_error(func() -> void: state.take_air_events(false, true, LONG_AIRTIME, -IMPACT, false)).is_push_error("Condition \"!std::isfinite(p_impact) || p_impact < 0.0\" is true.")
-	await assert_error(func() -> void: state.take_pad(true, true, NAN)).is_push_error("Condition \"!std::isfinite(p_seconds) || p_seconds < 0.0\" is true.")
-	await assert_error(func() -> void: state.take_pad(true, true, -PAD_SECONDS)).is_push_error("Condition \"!std::isfinite(p_seconds) || p_seconds < 0.0\" is true.")
+	await assert_error(func() -> void: state.take_air_events(false, true, NAN, IMPACT, false)).is_push_error("Condition \"p_landed && (!std::isfinite(p_airtime) || p_airtime < 0.0)\" is true.")
+	await assert_error(func() -> void: state.take_air_events(false, true, -LONG_AIRTIME, IMPACT, false)).is_push_error("Condition \"p_landed && (!std::isfinite(p_airtime) || p_airtime < 0.0)\" is true.")
+	await assert_error(func() -> void: state.take_air_events(false, true, LONG_AIRTIME, -IMPACT, false)).is_push_error("Condition \"p_landed && (!std::isfinite(p_impact) || p_impact < 0.0)\" is true.")
+	await assert_error(func() -> void: state.take_pad(true, true, NAN)).is_push_error("Condition \"p_on_pad && (!std::isfinite(p_seconds) || p_seconds < 0.0)\" is true.")
+	await assert_error(func() -> void: state.take_pad(true, true, -PAD_SECONDS)).is_push_error("Condition \"p_on_pad && (!std::isfinite(p_seconds) || p_seconds < 0.0)\" is true.")
 	assert_bool(state.is_trick_armed()).is_true()
 	assert_float(state.get_boost_time()).is_equal(0.0)
+
+
+func test_values_a_copy_does_not_read_are_not_checked() -> void:
+	# Arrange (story 019 review LP3): a pad entry reported, and a grounded press.
+	var state: DriveState = _make()
+	state.take_pad(true, true, PAD_SECONDS)
+	_count_events(state, DriveState.DRIVE_EV_PAD_BOOSTED, 1)
+	_step(state, true)
+	# Act / Assert: a takeoff-only copy with a NaN airtime and a negative impact, and an off-pad copy with a NaN pad time,
+	# are accepted and applied.
+	await assert_error(func() -> void: state.take_air_events(true, false, NAN, -IMPACT, false)).is_success()
+	await assert_error(func() -> void: state.take_pad(true, false, NAN)).is_success()
+	assert_bool(state.is_trick_armed()).is_true()
+	assert_float(state.get_last_land_airtime()).is_equal(0.0)
+	state.take_pad(true, true, PAD_SECONDS)
+	assert_int(_count_events(state, DriveState.DRIVE_EV_PAD_BOOSTED, 1)).is_equal(1)

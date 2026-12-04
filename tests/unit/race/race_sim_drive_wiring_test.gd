@@ -698,3 +698,94 @@ func test_a_flight_without_a_press_pays_no_trick_through_race_sim(do_skip := not
 	assert_int(landed_at).is_greater(0)
 	assert_float(drive.get_last_land_airtime()).is_greater_equal(TRICK_MIN_AIRTIME)
 	assert_float(drive.get_boost_time()).is_equal(0.0)
+
+
+# --- story 019 review revisions: which slots get the copy --------------------------------------------------------------
+
+## Ticks over which the trick event is counted on the landing slot (any count well past one tick works).
+const EVENT_COUNT_TICKS: int = 60
+
+
+## The pose of a drop from TAKEOFF_HEIGHT at x = [param x], heading -Z.
+func _drop_pose(x: float) -> PackedFloat32Array:
+	return PackedFloat32Array([x, TAKEOFF_HEIGHT, 0.0, 1, 0, 0, 0, 1, 0, 0, 0, 1])
+
+
+## Ticks [param sim] with [param rows] from tick 0 until [param slot] is grounded on a tick after tick 0. Returns that tick, or -1.
+func _tick_until_landed(sim: RaceSim, slot: int, rows: PackedFloat32Array) -> int:
+	for tick in DROP_MAX_TICKS:
+		_tick(sim, tick, rows)
+		if tick > 0 and sim.slot_grounded(slot):
+			return tick
+	return -1
+
+
+func test_each_slot_gets_its_own_bodys_air_events(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_drive"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
+	# Arrange (review QL1): slot 0 on the ground at x = 0, drift released; slot 1 dropped at x = 4, drift pressed on the
+	# placement tick (its takeoff on tick 0 arms the trick).
+	var sim: RaceSim = _make(PackedInt32Array([RaceLayout.ROLE_LOCAL, RaceLayout.ROLE_LOCAL]), _query(DriveFixtures.ROAD_ID))
+	sim.place(0, PackedFloat32Array([0.0, 0.0, 0.0, 1, 0, 0, 0, 1, 0, 0, 0, 1]))
+	sim.place(1, _drop_pose(4.0))
+	var rows: PackedFloat32Array = _throttle_rows(2)
+	rows[RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_DRIFT] = 1.0
+	var grounded_drive: DriveState = sim.debug_drive(0)
+	var dropped_drive: DriveState = sim.debug_drive(1)
+	# Act
+	var landed_at: int = _tick_until_landed(sim, 1, rows)
+	# Assert: at the landing tick, slot 1 has its own body's landing and the trick; slot 0 has nothing.
+	assert_int(landed_at).is_greater(0)
+	assert_float(dropped_drive.get_boost_time()).is_equal_approx(TRICK_BOOST, COPY_SLACK)
+	assert_float(dropped_drive.get_last_land_airtime()).is_equal(sim.debug_body(1).get_land_airtime())
+	assert_float(dropped_drive.get_last_land_airtime()).is_greater_equal(TRICK_MIN_AIRTIME)
+	assert_float(grounded_drive.get_boost_time()).is_equal(0.0)
+	assert_float(grounded_drive.get_last_land_airtime()).is_equal(0.0)
+	# One tick later the boost has counted down once (0.7 - 1/60), and the trick event shows once over the next ticks.
+	_tick(sim, landed_at + 1, rows)
+	assert_float(dropped_drive.get_boost_time()).is_equal_approx(TRICK_BOOST - DriveFixtures.DT, COPY_SLACK)
+	var tricks: int = 1 if dropped_drive.get_drive_events() & DriveState.DRIVE_EV_TRICK_BOOSTED else 0
+	for tick in range(landed_at + 2, landed_at + 1 + EVENT_COUNT_TICKS):
+		_tick(sim, tick, rows)
+		tricks += 1 if dropped_drive.get_drive_events() & DriveState.DRIVE_EV_TRICK_BOOSTED else 0
+	assert_int(tricks).is_equal(1)
+
+
+func test_a_held_slot_gets_no_air_event_copy(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_body"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
+	# Arrange (review LP1): dropped with the drift pressed on the placement tick, so tick 0 takes off and arms the trick.
+	var query: CollisionQuery = _query(DriveFixtures.ROAD_ID)
+	var sim: RaceSim = _make(PackedInt32Array([RaceLayout.ROLE_LOCAL]), query)
+	sim.place(0, _drop_pose(0.0))
+	var rows: PackedFloat32Array = _throttle_rows(1)
+	rows[RaceLayout.DRIVER_DRIFT] = 1.0
+	_tick(sim, 0, rows)
+	var drive: DriveState = sim.debug_drive(0)
+	assert_bool(drive.is_trick_armed()).is_true()
+	# The slot is held, and its body is stepped to the ground directly (a stand-in for a body that lands while its slot is
+	# held): RaceSim never clears a held body's events, so the landing bits and payload stay in the body.
+	sim.hold(1)
+	var body: KartBody = sim.debug_body(0)
+	for i in DROP_MAX_TICKS:
+		body.step(Fixtures.intent(0.0, 0.0), query, 0.0)
+		if body.is_grounded():
+			break
+	assert_int(body.get_events() & KartBody.EV_LANDED).is_equal(KartBody.EV_LANDED)
+	assert_float(body.get_land_airtime()).is_greater_equal(TRICK_MIN_AIRTIME)
+	# Act: a held tick.
+	_tick(sim, 1, rows)
+	# Assert: no copy reached the drive state: no payload, no trick, still armed.
+	assert_float(drive.get_last_land_airtime()).is_equal(0.0)
+	assert_float(drive.get_boost_time()).is_equal(0.0)
+	assert_bool(drive.is_trick_armed()).is_true()
+
+
+func test_a_bot_slot_gets_the_landing_payload_and_no_trick(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_drive"), skip_reason := "this DLL binds no debug_ seams (the release DLL)") -> void:
+	# Arrange (review LP1): a bot slot dropped from 5 m (bots get no driver row, so no press reaches its drive state).
+	var sim: RaceSim = _make(PackedInt32Array([RaceLayout.ROLE_BOT]), _query(DriveFixtures.ROAD_ID))
+	sim.place(0, _drop_pose(0.0))
+	var drive: DriveState = sim.debug_drive(0)
+	# Act
+	var landed_at: int = _tick_until_landed(sim, 0, PackedFloat32Array())
+	# Assert: the landing was copied (the body's payload) and paid nothing.
+	assert_int(landed_at).is_greater(0)
+	assert_float(drive.get_last_land_airtime()).is_equal(sim.debug_body(0).get_land_airtime())
+	assert_float(drive.get_last_land_airtime()).is_greater_equal(TRICK_MIN_AIRTIME)
+	assert_float(drive.get_boost_time()).is_equal(0.0)

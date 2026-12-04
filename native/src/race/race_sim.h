@@ -275,9 +275,13 @@ private:
 	void hook_contact();
 	void hook_progress_items_hazards();
 	/// Stage 7, ADR-0003 section 4 step 13 (story 019): copies the slot body's EV_TOOK_OFF / EV_LANDED bits and the landing
-	/// payload (airtime, impact, hop_airborne) into the slot's DriveState through `take_air_events_native`. Called for every
-	/// stepped slot (not remote, not held) before the hazard hook. The pad test is not wired yet (GDD open decision D5). Per tick.
+	/// payload (airtime, impact, hop_airborne) into the slot's DriveState through `take_air_events_native`. Called only with
+	/// bodies, for every stepped slot (`slot_is_stepped`) before the hazard hook. The pad test (`take_pad_native`) is not wired
+	/// yet: it waits for story 052 (pads placed on Castle) and GDD open decision D5 (where the pad duration lives). Per tick.
 	void hook_air_events(int64_t p_slot);
+	/// True when the slot's body steps this tick: not remote and not held (story 019 review LP2). Used by `step_bodies` and the
+	/// stage 7 air event copy, so both always pick the same slots. Per tick.
+	bool slot_is_stepped(int64_t p_slot) const;
 	/// Removes this object from the registry and drops the buffers.
 	void release_buffers();
 

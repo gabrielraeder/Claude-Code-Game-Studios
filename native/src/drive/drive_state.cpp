@@ -498,14 +498,16 @@ void DriveState::start_hit_immunity() {
 
 void DriveState::take_air_events(bool p_took_off, bool p_landed, double p_airtime, double p_impact, bool p_hop_airborne) {
 	ERR_FAIL_COND_MSG(!built, "DriveState.take_air_events: the object is not built (use DriveState.create)");
-	ERR_FAIL_COND_MSG(!std::isfinite(p_airtime) || p_airtime < 0.0, "DriveState.take_air_events: airtime must be finite and >= 0");
-	ERR_FAIL_COND_MSG(!std::isfinite(p_impact) || p_impact < 0.0, "DriveState.take_air_events: impact must be finite and >= 0");
+	// The payload is read only with a landing (story 019 review LP3).
+	ERR_FAIL_COND_MSG(p_landed && (!std::isfinite(p_airtime) || p_airtime < 0.0), "DriveState.take_air_events: airtime must be finite and >= 0");
+	ERR_FAIL_COND_MSG(p_landed && (!std::isfinite(p_impact) || p_impact < 0.0), "DriveState.take_air_events: impact must be finite and >= 0");
 	take_air_events_native(p_took_off, p_landed, p_airtime, p_impact, p_hop_airborne);
 }
 
 void DriveState::take_pad(bool p_grounded, bool p_on_pad, double p_seconds) {
 	ERR_FAIL_COND_MSG(!built, "DriveState.take_pad: the object is not built (use DriveState.create)");
-	ERR_FAIL_COND_MSG(!std::isfinite(p_seconds) || p_seconds < 0.0, "DriveState.take_pad: seconds must be finite and >= 0");
+	// The pad time is read only on a pad (story 019 review LP3).
+	ERR_FAIL_COND_MSG(p_on_pad && (!std::isfinite(p_seconds) || p_seconds < 0.0), "DriveState.take_pad: seconds must be finite and >= 0");
 	take_pad_native(p_grounded, p_on_pad, p_seconds);
 }
 
