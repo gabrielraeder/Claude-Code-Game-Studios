@@ -52,7 +52,8 @@ const CORE_PATH: String = "res://assets/data/core/course_build_settings.tres"
 
 ## The problems of these settings, one line each naming the field; empty when every value is usable:
 ## gate_sector_tolerance_m and grid_spacing_margin_m finite and >= 0, first_corner_angle_deg finite and in
-## (0, 180), every other field finite and > 0.
+## (0, 180), every other field finite and > 0; and lateral_scan_range_m >= sample_spacing_m (the lateral scan
+## steps by sample_spacing_m, so a shorter range scans nothing; story 030 review).
 func validate() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	for field in [&"sample_spacing_m", &"fork_merge_tolerance_m", &"lateral_scan_range_m", &"ground_cast_up_m",
@@ -69,4 +70,7 @@ func validate() -> PackedStringArray:
 			out.append("CourseBuildSettings.%s is %s (must be finite and >= 0)" % [field, v])
 	if not (is_finite(first_corner_angle_deg) and first_corner_angle_deg > 0.0 and first_corner_angle_deg < 180.0):
 		out.append("CourseBuildSettings.first_corner_angle_deg is %s (must be finite and in (0, 180))" % first_corner_angle_deg)
+	if is_finite(lateral_scan_range_m) and is_finite(sample_spacing_m) and lateral_scan_range_m < sample_spacing_m:
+		out.append("CourseBuildSettings.lateral_scan_range_m is %s, under sample_spacing_m %s (the scan steps by it)"
+				% [lateral_scan_range_m, sample_spacing_m])
 	return out

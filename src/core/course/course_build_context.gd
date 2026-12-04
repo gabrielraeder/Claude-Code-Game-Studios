@@ -15,7 +15,8 @@ extends RefCounted
 ## The surface registry; null = missing. Road ground is every SurfaceType flagged neutral (owner decision
 ## 2026-12-04).
 var surfaces: SurfaceSet = null
-## The vehicles that may race on the track; empty = missing. Only VehicleStats.radius is read.
+## The vehicles that may race on the track; empty = missing. VehicleStats.radius (footprints, wall sweeps,
+## mover and hazard clearance) and bump_radius / bump_half_length (grid spacing) are read.
 var vehicles: Array[VehicleStats] = []
 ## The track's movers (MoverDef keys and period), solid or not.
 var movers: Array[MoverDef] = []
@@ -43,4 +44,31 @@ func largest_kart_radius() -> float:
 		if v == null or not (is_finite(v.radius) and v.radius > 0.0):
 			return NAN
 		out = maxf(out, v.radius)
+	return out
+
+
+## The largest VehicleStats.bump_radius (m) over vehicles (the kart-to-kart capsule's radius), or NAN when there
+## is no vehicle or any entry is null or has a bump_radius that is not finite and > 0.
+func largest_bump_radius() -> float:
+	if vehicles.is_empty():
+		return NAN
+	var out: float = 0.0
+	for v in vehicles:
+		if v == null or not (is_finite(v.bump_radius) and v.bump_radius > 0.0):
+			return NAN
+		out = maxf(out, v.bump_radius)
+	return out
+
+
+## The largest VehicleStats.bump_half_length (m) over vehicles (half the distance between the capsule's end
+## centres), or NAN when there is no vehicle or any entry is null or has a bump_half_length that is not finite
+## and >= 0.
+func largest_bump_half_length() -> float:
+	if vehicles.is_empty():
+		return NAN
+	var out: float = 0.0
+	for v in vehicles:
+		if v == null or not (is_finite(v.bump_half_length) and v.bump_half_length >= 0.0):
+			return NAN
+		out = maxf(out, v.bump_half_length)
 	return out

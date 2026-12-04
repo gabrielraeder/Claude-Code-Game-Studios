@@ -126,8 +126,26 @@ const _PAIR_AHEAD: int = 1
 const _PAIR_ACROSS: int = 2
 ## Span-run key of a sample in no run.
 const _NO_RUN: int = -2
+## Turn (rad) of a gate whose forward lies along gate 0's up (no heading in gate 0's ground plane): a right angle.
+## Geometry, not tuning.
+const _VERTICAL_TURN: float = PI * 0.5
+## Half a lap, as a fraction of lap_length: the bound of "the shorter way round" for wrapped s (respawn pairs, the
+## projection unwrap, grid_behind). Geometry, not tuning.
+const HALF_LAP_FRACTION: float = 0.5
+## Columns of a span row in _collect_spans (written to the CourseRoute span arrays in this order).
+const _COL_FROM: int = 0
+const _COL_TO: int = 1
+const _COL_LAT_LO: int = 2
+const _COL_LAT_HI: int = 3
+const _COL_VALUE: int = 4
+const _COL_KIND: int = 5
+const _COL_REF: int = 6
+const _COL_SIDE: int = 7
+## Span sort order: from, then kind, then side, then ref.
+const _SPAN_SORT_COLS: Array[int] = [_COL_FROM, _COL_KIND, _COL_SIDE, _COL_REF]
 
 const _PASS: CourseCheckLine.Verdict = CourseCheckLine.Verdict.PASS
+const _WARN: CourseCheckLine.Verdict = CourseCheckLine.Verdict.WARN
 const _NA: CourseCheckLine.Verdict = CourseCheckLine.Verdict.NOT_ASSESSED
 const _FAIL: CourseCheckLine.Verdict = CourseCheckLine.Verdict.FAIL
 
@@ -173,19 +191,26 @@ class BuildState extends RefCounted:
 	var half: PackedVector2Array = PackedVector2Array()
 	## Length (m) of the main polyline.
 	var lap_length: float = 0.0
-	## Per gate: lap-reference distance (m); filled only when respawn_default is assessed.
+	## Per gate: lap-reference distance (m), 32-bit, for CourseData.gate_s; filled only when respawn_default is
+	## assessed.
 	var gate_s: PackedFloat32Array = PackedFloat32Array()
+	## Per gate: the same s in 64 bits, which every check compares (no float32 squeeze).
+	var gate_s64: PackedFloat64Array = PackedFloat64Array()
 	## The query passed in (may be null).
 	var query: CollisionQuery = null
 	## The context passed in (may be null).
 	var context: CourseBuildContext = null
 	## Surface id -> SurfaceType, from the context's SurfaceSet; empty when it is missing.
 	var surface_of: Dictionary = {}
-	## The context's SurfaceSet was given.
+	## The context's SurfaceSet was given and has no null entry.
 	var surfaces_ok: bool = false
-	## The largest kart radius (m), or NAN when the vehicles are missing or unusable.
+	## The largest kart radius (m, VehicleStats.radius), or NAN when the vehicles are missing or unusable.
 	var r_max: float = NAN
-	## The context's movers were given and none is null.
+	## The largest kart-to-kart capsule radius (m, VehicleStats.bump_radius), or NAN.
+	var bump_r: float = NAN
+	## The largest kart-to-kart capsule half length (m, VehicleStats.bump_half_length), or NAN.
+	var bump_hl: float = NAN
+	## The context's movers were given and every one has a valid layout.
 	var movers_ok: bool = false
 	## Per authored route: its geometry (null for a null or unusable entry).
 	var geos: Array[RouteGeo] = []
@@ -193,15 +218,26 @@ class BuildState extends RefCounted:
 	var main_index: int = -1
 	## The main route and gate 0 are usable, so every route's s_main and every point's s are defined.
 	var geo_ok: bool = false
-	## Per gate: the route it lies on (nearest main or branch, ties to the lowest index) and its along there.
+	## Per gate: the route it lies on (nearest main or branch, ties to the lowest index).
 	var gate_route: PackedInt32Array = PackedInt32Array()
+	## Per gate: its along (m) on gate_route.
 	var gate_along: PackedFloat64Array = PackedFloat64Array()
-	## Per respawn: the route it lies on, its along there and its s in [0, lap_length).
+	## Per respawn: the route it lies on (as gate_route).
 	var respawn_route: PackedInt32Array = PackedInt32Array()
+	## Per respawn: its along (m) on respawn_route.
 	var respawn_along: PackedFloat64Array = PackedFloat64Array()
+	## Per respawn: its s (m) in [0, lap_length).
 	var respawn_s: PackedFloat64Array = PackedFloat64Array()
 	## Every area entry is usable (areas passed).
 	var areas_ok: bool = false
+	## The hazard areas (hazard_static, hazard_speed_gated) by area index, with their cached frames (areas passed).
+	var hazard_area: PackedInt32Array = PackedInt32Array()
+	## Per hazard_area entry: the area pose's inverse (world to area frame).
+	var hazard_inv: Array[Transform3D] = []
+	## Per hazard_area entry: the lengths of the pose's basis columns (world metres per local unit, per axis).
+	var hazard_scale: PackedVector3Array = PackedVector3Array()
+	## Per hazard_area entry: the world AABB of the shape, for an early out.
+	var hazard_aabb: Array[AABB] = []
 	## The grid poses sorted by slot (only when the grid part of structure passed).
 	var grid: Array[Transform3D] = []
 	## The grid has exactly GRID_SLOTS usable poses, slots 0 ... 11.
@@ -210,12 +246,55 @@ class BuildState extends RefCounted:
 	var routes: Array[CourseRoute] = []
 	## routes passed.
 	var routes_ok: bool = false
+	## Per authored route: the along (m) of its first sample whose centre ground cast misses (a gap: the speed
+	## check of a min_speed branch), INF when none (only when routes passed).
+	var route_gap: PackedFloat64Array = PackedFloat64Array()
 	## Per respawn: a main-route respawn at or behind it (respawn_main).
 	var respawn_fallback: PackedInt32Array = PackedInt32Array()
-	## Scratch for the bake casts and sweeps (one per build() call).
+	## Scratch cursor of the bake casts and sweeps (one per build() call).
 	var cursor: QueryCursor = null
+	## Scratch hit of the bake ground casts.
 	var ground_hit: GroundHit = null
+	## Scratch hit of the bake wall sweeps.
 	var wall_hit: WallHit = null
+
+
+## A point located on a route by RouteGeo.locate(): the route, the along and squared distance of the nearest
+## point, and its segment. 64-bit floats throughout (ADR-0004 section 3 precision; no Vector packing).
+class Spot extends RefCounted:
+	## Position of the route in authoring.routes, or CourseRoute.NO_ROUTE.
+	var route: int = CourseRoute.NO_ROUTE
+	## Along (m) of the nearest point.
+	var along: float = 0.0
+	## Squared 3D distance (m^2) from the located point to it; INF when nothing was located.
+	var d2: float = INF
+	## Its segment.
+	var seg: int = 0
+
+
+## One route's scratch while _sample_route bakes it (story 030 review F1): the sample alongs and what the scans
+## record per sample, read by _collect_spans. Made per route.
+class SampleScratch extends RefCounted:
+	## Sample alongs (m): i x sample_spacing_m below the length, then the length.
+	var alongs: PackedFloat64Array = PackedFloat64Array()
+	## Per sample: the boost pad surface id on the road run through the line, or -1.
+	var pad_ref: PackedInt32Array = PackedInt32Array()
+	## Per sample: the trick ramp surface id on that road run, or -1.
+	var ramp_ref: PackedInt32Array = PackedInt32Array()
+	## Per sample: the highest trick ramp ground point along the sample's up (the sample point when none).
+	var ramp_top: PackedVector3Array = PackedVector3Array()
+	## Low end (m, + right) of the lateral range per run kind and sample, keyed "kind:sample".
+	var lat_lo: Dictionary = {}
+	## High end of the same ranges.
+	var lat_hi: Dictionary = {}
+	## Per area index: per sample, the area index when a scan point lies in that hazard area, else -1.
+	var hazard_runs: Array[PackedInt32Array] = []
+	## Per side (0 left, 1 right): per sample, that side's EDGE_* flags.
+	var side_flags: Array[PackedInt32Array] = []
+	## Along (m) of the first sample whose centre ground cast misses (a gap), INF when none.
+	var first_gap: float = INF
+	## The route being written.
+	var out: CourseRoute = null
 
 
 ## One authored route's polyline for the bake: the main route restarted at gate 0's projection (so along = s),
@@ -263,10 +342,10 @@ class RouteGeo extends RefCounted:
 	func seg_end(j: int) -> Vector3:
 		return points[(j + 1) % points.size()]
 
-	## The nearest point to [param p] by 3D distance: Vector3(along, squared distance, segment); ties go to the
-	## lowest segment.
-	func locate(p: Vector3) -> Vector3:
-		var best: Vector3 = Vector3(0.0, INF, 0.0)
+	## The nearest point to [param p] by 3D distance (a Spot on this route); ties go to the lowest segment.
+	func locate(p: Vector3) -> Spot:
+		var best: Spot = Spot.new()
+		best.route = index
 		for j in segment_count():
 			var a: Vector3 = points[j]
 			var ab: Vector3 = seg_end(j) - a
@@ -275,8 +354,10 @@ class RouteGeo extends RefCounted:
 			if len2 > 0.0:
 				t = clampf((p - a).dot(ab) / len2, 0.0, 1.0)
 			var d2: float = p.distance_squared_to(a + ab * t)
-			if d2 < best.y:
-				best = Vector3(cum[j] + sqrt(len2) * t, d2, j)
+			if d2 < best.d2:
+				best.d2 = d2
+				best.along = cum[j] + sqrt(len2) * t
+				best.seg = j
 		return best
 
 	## Segment index holding [param along] (clamped to the route).
@@ -444,14 +525,16 @@ static func lifted_pose(pose: Transform3D, height: float) -> Transform3D:
 
 
 ## The lap-reference distance of [param along] on a closed main polyline of [param lap_length] whose line lies at
-## [param origin_along]: fposmod of the difference, in [0, lap_length). An fposmod result that rounds up to
-## lap_length itself (a difference just below 0) is the line, 0.0.
+## [param origin_along]: fposmod of the difference, in [0, lap_length). A result within S_EPSILON of lap_length
+## (a difference just below 0, float noise of the projection) is the line, 0.0, so a point on the line never
+## reads as a full lap.
 ## [codeblock]
 ## CourseBuilder.wrap_s(10.0, 30.0, 100.0)  # 80.0
+## CourseBuilder.wrap_s(99.9995, 0.0, 100.0)  # 0.0
 ## [/codeblock]
 static func wrap_s(along: float, origin_along: float, lap_length: float) -> float:
 	var s: float = fposmod(along - origin_along, lap_length)
-	if s >= lap_length:
+	if s >= lap_length - S_EPSILON:
 		s = 0.0
 	return s
 
@@ -487,37 +570,57 @@ func _check_input_context(st: BuildState) -> CourseCheckLine:
 		return CourseCheckLine.make(CHECK_INPUT_CONTEXT, _NA, "no CourseBuildContext was passed")
 	var problems: PackedStringArray = PackedStringArray()
 	var missing: PackedStringArray = PackedStringArray()
-	if ctx.surfaces == null:
-		missing.append("no SurfaceSet")
-	else:
-		st.surfaces_ok = true
-		for t in ctx.surfaces.types:
-			if t == null:
-				st.surfaces_ok = false
-				problems.append("a SurfaceSet entry is null")
-			elif not st.surface_of.has(t.id):
-				st.surface_of[t.id] = t
-	if ctx.vehicles.is_empty():
-		missing.append("no vehicle")
-	else:
-		st.r_max = ctx.largest_kart_radius()
-		if is_nan(st.r_max):
-			problems.append("a vehicle entry is null or its radius is not finite and > 0")
-	if not ctx.movers_given:
-		missing.append("no movers (set CourseBuildContext.movers_given for a track without movers)")
-	else:
-		st.movers_ok = true
-		for m in ctx.movers:
-			if m == null or not m.layout_error().is_empty():
-				st.movers_ok = false
-				problems.append("a mover entry is null or its layout is not valid")
-				break
+	_context_surfaces(st, problems, missing)
+	_context_vehicles(st, problems, missing)
+	_context_movers(st, problems, missing)
 	if not problems.is_empty():
 		return CourseCheckLine.make(CHECK_INPUT_CONTEXT, _FAIL, _listed(problems))
 	if not missing.is_empty():
 		return CourseCheckLine.make(CHECK_INPUT_CONTEXT, _NA, "; ".join(missing))
-	return CourseCheckLine.make(CHECK_INPUT_CONTEXT, _PASS, "%d surface type(s), %d vehicle(s) (largest radius %.3f m), %d mover(s)"
-			% [ctx.surfaces.types.size(), ctx.vehicles.size(), st.r_max, ctx.movers.size()])
+	return CourseCheckLine.make(CHECK_INPUT_CONTEXT, _PASS,
+			"%d surface type(s), %d vehicle(s) (largest radius %.3f m, bump capsule %.3f / %.3f m), %d mover(s)"
+			% [ctx.surfaces.types.size(), ctx.vehicles.size(), st.r_max, st.bump_r, st.bump_hl, ctx.movers.size()])
+
+
+## The context's SurfaceSet into st.surface_of (first entry of an id wins); a null entry is a problem.
+func _context_surfaces(st: BuildState, problems: PackedStringArray, missing: PackedStringArray) -> void:
+	if st.context.surfaces == null:
+		missing.append("no SurfaceSet")
+		return
+	st.surfaces_ok = true
+	for t in st.context.surfaces.types:
+		if t == null:
+			st.surfaces_ok = false
+			problems.append("a SurfaceSet entry is null")
+		elif not st.surface_of.has(t.id):
+			st.surface_of[t.id] = t
+
+
+## The largest kart radius and bump capsule; a null vehicle or an unusable value is a problem.
+func _context_vehicles(st: BuildState, problems: PackedStringArray, missing: PackedStringArray) -> void:
+	if st.context.vehicles.is_empty():
+		missing.append("no vehicle")
+		return
+	st.r_max = st.context.largest_kart_radius()
+	st.bump_r = st.context.largest_bump_radius()
+	st.bump_hl = st.context.largest_bump_half_length()
+	if is_nan(st.r_max):
+		problems.append("a vehicle entry is null or its radius is not finite and > 0")
+	if is_nan(st.bump_r) or is_nan(st.bump_hl):
+		problems.append("a vehicle entry is null, or its bump_radius is not finite and > 0, or its bump_half_length is not finite and >= 0")
+
+
+## The movers; a null mover or one whose layout_error() is not empty is a problem.
+func _context_movers(st: BuildState, problems: PackedStringArray, missing: PackedStringArray) -> void:
+	if not st.context.movers_given:
+		missing.append("no movers (set CourseBuildContext.movers_given for a track without movers)")
+		return
+	st.movers_ok = true
+	for m in st.context.movers:
+		if m == null or not m.layout_error().is_empty():
+			st.movers_ok = false
+			problems.append("a mover entry is null or its layout is not valid")
+			return
 
 
 func _check_gate_fields(st: BuildState) -> CourseCheckLine:
@@ -737,53 +840,60 @@ func _check_gate_sectors(st: BuildState) -> CourseCheckLine:
 ## every gate without kk_respawn the respawn with the largest s <= its gate_s (ties: the lowest respawn
 ## position). Gate 0's default wraps to the last respawn of the lap (the largest s; ADR-0004 v3.1 section 9).
 func _check_respawn_default(st: BuildState) -> CourseCheckLine:
-	var gates: Array[CourseAuthoring.Gate] = st.gates
-	var main_points: PackedVector3Array = PackedVector3Array()
 	for i in st.authoring.routes.size():
 		var r: CourseAuthoring.Route = st.authoring.routes[i]
 		if r != null and r.kind == CourseRoute.KIND_MAIN:
-			main_points = r.points
 			st.main_index = i
+			st.lap_length = _closed_length(r.points)
 			break
-	st.lap_length = _closed_length(main_points)
-	if not (main_points.size() >= 2 and is_finite(st.lap_length) and st.lap_length > 0.0):
+	if not (st.main_index >= 0 and st.authoring.routes[st.main_index].points.size() >= 2
+			and is_finite(st.lap_length) and st.lap_length > 0.0):
 		return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _NA, "no main route with a finite length > 0, so gate_s is unknown")
 	if not st.poses_ok:
 		return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _NA, "a gate pose is not usable (gate_fields)")
 	_build_geometry(st)
-	var gate_s64: PackedFloat64Array = PackedFloat64Array()
-	for g in gates:
-		var at: Vector2 = _place(st, g.pose.origin)
-		st.gate_route.append(int(at.x))
-		st.gate_along.append(at.y)
-		gate_s64.append(_s_of(st, int(at.x), at.y))
-	for v in gate_s64:
-		st.gate_s.append(v)
+	_place_gates(st)
 	if st.respawns.is_empty():
 		return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _NA, "no respawn is authored")
 	if not st.respawn_map_ok:
 		return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _NA, "the respawns are not usable (respawn_links)")
-	for r in st.respawns:
-		var at: Vector2 = _place(st, r.pose.origin)
-		st.respawn_route.append(int(at.x))
-		st.respawn_along.append(at.y)
-		st.respawn_s.append(_s_of(st, int(at.x), at.y))
+	_place_respawns(st)
 	var problems: PackedStringArray = PackedStringArray()
 	var defaulted: int = 0
-	for i in gates.size():
-		if gates[i].respawn != CourseAuthoring.NONE:
+	for i in st.gates.size():
+		if st.gates[i].respawn != CourseAuthoring.NONE:
 			continue
 		defaulted += 1
 		var best: int = -1
 		for k in st.respawn_s.size():
-			if (i == 0 or st.respawn_s[k] <= gate_s64[i]) and (best < 0 or st.respawn_s[k] > st.respawn_s[best]):
+			if (i == 0 or st.respawn_s[k] <= st.gate_s64[i]) and (best < 0 or st.respawn_s[k] > st.respawn_s[best]):
 				best = k
 		st.gate_respawn[i] = best
 		if best < 0:
 			problems.append("gate %d (s %.3f m): no respawn has s <= the gate's s; author kk_respawn"
-					% [gates[i].index, gate_s64[i]])
+					% [st.gates[i].index, st.gate_s64[i]])
 	return CourseCheckLine.make(CHECK_RESPAWN_DEFAULT, _PASS if problems.is_empty() else _FAIL,
 			"%d gate(s) take the nearest respawn behind them (gate 0 wraps)" % defaulted if problems.is_empty() else _listed(problems))
+
+
+## Per gate: its route, along and s (gate_s64 and the 32-bit gate_s).
+func _place_gates(st: BuildState) -> void:
+	for g in st.gates:
+		var at: Spot = _place(st, g.pose.origin)
+		st.gate_route.append(at.route)
+		st.gate_along.append(at.along)
+		var s_val: float = _s_of(st, at.route, at.along)
+		st.gate_s64.append(s_val)
+		st.gate_s.append(s_val)
+
+
+## Per respawn: its route, along and s.
+func _place_respawns(st: BuildState) -> void:
+	for r in st.respawns:
+		var at: Spot = _place(st, r.pose.origin)
+		st.respawn_route.append(at.route)
+		st.respawn_along.append(at.along)
+		st.respawn_s.append(_s_of(st, at.route, at.along))
 
 
 ## GDD AC2 and reachability (ADR-0004 v3.1 section 13). Also validates the grid entries and fills st.grid.
@@ -900,35 +1010,17 @@ func _check_areas(st: BuildState) -> CourseCheckLine:
 		else:
 			problems.append("area %d: shape %d is unknown" % [k, a.shape])
 	st.areas_ok = problems.is_empty()
+	if st.areas_ok:
+		_cache_hazards(st)
 	return CourseCheckLine.make(CHECK_AREAS, _PASS if st.areas_ok else _FAIL,
 			"%d area(s)" % st.authoring.areas.size() if st.areas_ok else _listed(problems))
 
 
 ## Route problems that need no input first (a FAIL is never hidden), then the fork / merge tolerance, then the
-## bake of every route's tables and spans.
+## bake of every route's tables and spans. WARN (still ok) when a cpu or item route strays off main's road
+## (_projection_warnings).
 func _check_routes(st: BuildState) -> CourseCheckLine:
-	var problems: PackedStringArray = PackedStringArray()
-	var kinds: Array[StringName] = [CourseRoute.KIND_MAIN, CourseRoute.KIND_BRANCH, CourseRoute.KIND_CPU,
-			CourseRoute.KIND_ITEM, CourseRoute.KIND_CUT]
-	for i in st.authoring.routes.size():
-		var r: CourseAuthoring.Route = st.authoring.routes[i]
-		if r == null:
-			problems.append("route entry %d is null" % i)
-			continue
-		if not kinds.has(r.kind):
-			problems.append("route %s: kind %s is unknown" % [r.id, r.kind])
-		if st.geo_ok:
-			var geo: RouteGeo = st.geos[i]
-			if not geo.usable:
-				problems.append("route %s: fewer than 2 points, a point not finite, or length 0" % r.id)
-			elif not geo.s_ok:
-				problems.append("route %s: s_main does not resolve (its fork / merge parents form a cycle)" % r.id)
-			elif _has_fork(geo) and st.settings_ok:
-				var tol: float = st.settings.fork_merge_tolerance_m
-				if geo.fork_dist > tol:
-					problems.append("route %s: no route within %.3f m of its first point (fork; nearest %.3f m)" % [r.id, tol, geo.fork_dist])
-				if geo.merge_dist > tol:
-					problems.append("route %s: no route within %.3f m of its last point (merge; nearest %.3f m)" % [r.id, tol, geo.merge_dist])
+	var problems: PackedStringArray = _route_problems(st)
 	if not problems.is_empty():
 		return CourseCheckLine.make(CHECK_ROUTES, _FAIL, _listed(problems))
 	var missing: PackedStringArray = _missing(st, true, true, true, true)
@@ -939,6 +1031,8 @@ func _check_routes(st: BuildState) -> CourseCheckLine:
 	if not missing.is_empty():
 		return CourseCheckLine.make(CHECK_ROUTES, _NA, "; ".join(missing))
 	_ensure_scratch(st)
+	st.route_gap.resize(st.geos.size())
+	st.route_gap.fill(INF)
 	var samples: int = 0
 	var spans: int = 0
 	for geo in st.geos:
@@ -947,27 +1041,80 @@ func _check_routes(st: BuildState) -> CourseCheckLine:
 		samples += baked.sample_count()
 		spans += baked.span_count()
 	st.routes_ok = true
-	return CourseCheckLine.make(CHECK_ROUTES, _PASS, "%d route(s), %d sample(s) every %.3f m, %d span(s)"
-			% [st.routes.size(), samples, st.settings.sample_spacing_m, spans])
+	var summary: String = "%d route(s), %d sample(s) every %.3f m, %d span(s)" % [st.routes.size(), samples,
+			st.settings.sample_spacing_m, spans]
+	var warns: PackedStringArray = _projection_warnings(st)
+	if not warns.is_empty():
+		return CourseCheckLine.make(CHECK_ROUTES, _WARN, summary + "; " + _listed(warns))
+	return CourseCheckLine.make(CHECK_ROUTES, _PASS, summary)
+
+
+## The route FAILs: null entries, unknown kinds, unusable geometry, an s_main that does not resolve, and a fork or
+## merge farther than fork_merge_tolerance_m from any other route.
+func _route_problems(st: BuildState) -> PackedStringArray:
+	var problems: PackedStringArray = PackedStringArray()
+	var kinds: Array[StringName] = [CourseRoute.KIND_MAIN, CourseRoute.KIND_BRANCH, CourseRoute.KIND_CPU,
+			CourseRoute.KIND_ITEM, CourseRoute.KIND_CUT]
+	for i in st.authoring.routes.size():
+		var r: CourseAuthoring.Route = st.authoring.routes[i]
+		if r == null:
+			problems.append("route entry %d is null" % i)
+			continue
+		if not kinds.has(r.kind):
+			problems.append("route %s: kind %s is unknown" % [r.id, r.kind])
+		if not st.geo_ok:
+			continue
+		var geo: RouteGeo = st.geos[i]
+		if not geo.usable:
+			problems.append("route %s: fewer than 2 points, a point not finite, or length 0" % r.id)
+		elif not geo.s_ok:
+			problems.append("route %s: s_main does not resolve (its fork / merge parents form a cycle)" % r.id)
+		elif _has_fork(geo) and st.settings_ok:
+			var tol: float = st.settings.fork_merge_tolerance_m
+			if geo.fork_dist > tol:
+				problems.append("route %s: no route within %.3f m of its first point (fork; nearest %.3f m)" % [r.id, tol, geo.fork_dist])
+			if geo.merge_dist > tol:
+				problems.append("route %s: no route within %.3f m of its last point (merge; nearest %.3f m)" % [r.id, tol, geo.merge_dist])
+	return problems
+
+
+## cpu and item routes whose s_main is read off main where main has no road: per route, its first sample lying
+## farther from main's point at that s_main than main's half width on that side (story 030 review F7).
+func _projection_warnings(st: BuildState) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	var main: CourseRoute = st.routes[st.main_index]
+	var main_geo: RouteGeo = st.geos[st.main_index]
+	for r in st.routes:
+		if r.kind != CourseRoute.KIND_CPU and r.kind != CourseRoute.KIND_ITEM:
+			continue
+		for s in r.sample_count():
+			var along: float = fposmod(r.s_main[s], st.lap_length)
+			var k: int = clampi(roundi(along / main.spacing), 0, main.sample_count() - 1)
+			var off: Vector3 = r.pos[s] - main_geo.point_at(along)
+			var lat: float = off.dot(main.tangent[k].cross(main.up[k]))
+			var half: float = main.half_right[k] if lat > 0.0 else main.half_left[k]
+			if off.length() > half + S_EPSILON:
+				out.append("route %s sample %d lies %.3f m from main at its s_main, past main's %.3f m half width"
+						% [r.id, s, off.length(), half])
+				break
+	return out
 
 
 ## Respawn pairs: per gate with a resolved respawn, 0 = fine, 1 = ahead of the gate (gains progress), 2 = across
 ## the line. A group-0 gate may use a respawn behind the line (ADR-0004 v3.1 section 9); a respawn that breaks
 ## the rule is "ahead" when the way forward from the gate to it is no longer than the way back over the line.
-func _respawn_verdict(st: BuildState, g: int, r: int) -> Vector3:
+func _respawn_verdict(st: BuildState, g: int, r: int) -> PackedFloat64Array:
 	var lap: float = st.lap_length
-	var sg: float = st.gate_s[g]
+	var sg: float = st.gate_s64[g]
 	var sr: float = st.respawn_s[r]
 	if st.group_ids[g] == CourseData.LAP_GROUP:
 		var ahead_line: float = fposmod(sr - sg, lap)
-		if ahead_line > S_EPSILON and ahead_line <= lap - ahead_line:
-			return Vector3(_PAIR_AHEAD, ahead_line, lap - ahead_line)
-		return Vector3(_PAIR_OK, ahead_line, lap - ahead_line)
+		var code: int = _PAIR_AHEAD if ahead_line > S_EPSILON and ahead_line <= lap * HALF_LAP_FRACTION else _PAIR_OK
+		return PackedFloat64Array([code, ahead_line, lap - ahead_line])
 	if sr <= sg + S_EPSILON:
-		return Vector3(_PAIR_OK, 0.0, 0.0)
+		return PackedFloat64Array([_PAIR_OK, 0.0, 0.0])
 	var ahead: float = sr - sg
-	var behind: float = sg + lap - sr
-	return Vector3(_PAIR_AHEAD if ahead <= behind else _PAIR_ACROSS, ahead, behind)
+	return PackedFloat64Array([_PAIR_AHEAD if ahead <= lap * HALF_LAP_FRACTION else _PAIR_ACROSS, ahead, lap - ahead])
 
 
 ## Why the respawn-pair lines cannot be assessed, or "".
@@ -990,10 +1137,10 @@ func _check_respawn_progress(st: BuildState) -> CourseCheckLine:
 		if r < 0:
 			continue
 		pairs += 1
-		var v: Vector3 = _respawn_verdict(st, g, r)
-		if int(v.x) == _PAIR_AHEAD:
+		var v: PackedFloat64Array = _respawn_verdict(st, g, r)
+		if int(v[0]) == _PAIR_AHEAD:
 			problems.append("gate %d (s %.3f m) uses respawn %d (s %.3f m), %.3f m ahead of it: it gains progress"
-					% [st.gates[g].index, st.gate_s[g], st.respawns[r].index, st.respawn_s[r], v.y])
+					% [st.gates[g].index, st.gate_s64[g], st.respawns[r].index, st.respawn_s[r], v[1]])
 	return CourseCheckLine.make(CHECK_RESPAWN_PROGRESS, _PASS if problems.is_empty() else _FAIL,
 			"%d gate(s): no respawn is ahead of its gate" % pairs if problems.is_empty() else _listed(problems))
 
@@ -1009,10 +1156,10 @@ func _check_respawn_line(st: BuildState) -> CourseCheckLine:
 		if r < 0:
 			continue
 		pairs += 1
-		var v: Vector3 = _respawn_verdict(st, g, r)
-		if int(v.x) == _PAIR_ACROSS:
+		var v: PackedFloat64Array = _respawn_verdict(st, g, r)
+		if int(v[0]) == _PAIR_ACROSS:
 			problems.append("gate %d (s %.3f m) uses respawn %d (s %.3f m), %.3f m behind it across the line: it changes lap"
-					% [st.gates[g].index, st.gate_s[g], st.respawns[r].index, st.respawn_s[r], v.z])
+					% [st.gates[g].index, st.gate_s64[g], st.respawns[r].index, st.respawn_s[r], v[2]])
 	return CourseCheckLine.make(CHECK_RESPAWN_LINE, _PASS if problems.is_empty() else _FAIL,
 			"%d gate(s): no respawn lies across the line from its gate" % pairs if problems.is_empty() else _listed(problems))
 
@@ -1051,10 +1198,10 @@ func _check_respawn_clear(st: BuildState) -> CourseCheckLine:
 	var problems: PackedStringArray = PackedStringArray()
 	for r in st.respawns:
 		var p: Vector3 = r.pose.origin
-		for k in st.authoring.areas.size():
-			var a: CourseAuthoring.Area = st.authoring.areas[k]
-			if _is_hazard(a) and _area_contains(a, p):
-				problems.append("respawn %d is inside hazard area %d (%s)" % [r.index, k, a.kind])
+		for h in st.hazard_area.size():
+			if _hazard_holds(st, h, p, st.r_max):
+				var k: int = st.hazard_area[h]
+				problems.append("respawn %d is within %.3f m of hazard area %d (%s)" % [r.index, st.r_max, k, st.authoring.areas[k].kind])
 		for m in st.context.movers:
 			if m.sweeps_point(p, st.r_max):
 				problems.append("respawn %d is inside mover %d's swept volume (within %.3f m)" % [r.index, m.id, st.r_max])
@@ -1063,8 +1210,9 @@ func _check_respawn_clear(st: BuildState) -> CourseCheckLine:
 			if problems.is_empty() else _listed(problems))
 
 
-## GDD AC8 and respawn_fallback (a main-route respawn at or behind each respawn; itself on main; otherwise
-## the largest main s <= its s, wrapping to the largest main s; ties to the lowest position).
+## GDD AC8 and respawn_fallback. A gate on a min_speed branch before its speed check (the branch's first gap:
+## its first sample whose centre ground cast misses; the whole branch when it has none) is in the run-up and
+## must use a respawn on main; a gate past the gap may use one after it (owner decision 2026-12-04).
 func _check_respawn_main(st: BuildState) -> CourseCheckLine:
 	var why: String = _respawn_pairs_missing(st)
 	if not why.is_empty():
@@ -1072,14 +1220,29 @@ func _check_respawn_main(st: BuildState) -> CourseCheckLine:
 	var problems: PackedStringArray = PackedStringArray()
 	var gated: int = 0
 	for g in st.gates.size():
-		var src: CourseAuthoring.Route = st.geos[st.gate_route[g]].src
+		var route: int = st.gate_route[g]
+		var src: CourseAuthoring.Route = st.geos[route].src
 		if src.kind != CourseRoute.KIND_BRANCH or not (src.min_speed > 0.0):
+			continue
+		if not st.routes_ok:
+			return CourseCheckLine.make(CHECK_RESPAWN_MAIN, _NA, "gate %d is on min_speed branch %s, whose speed check (its first gap) is unknown: the route tables are not baked (routes)"
+					% [st.gates[g].index, src.id])
+		if st.gate_along[g] >= st.route_gap[route] - S_EPSILON:
 			continue
 		gated += 1
 		var r: int = st.gate_respawn[g]
 		if r >= 0 and st.respawn_route[r] != st.main_index:
 			problems.append("gate %d is in the run-up of min_speed branch %s but uses respawn %d on route %s, not main"
 					% [st.gates[g].index, src.id, st.respawns[r].index, st.geos[st.respawn_route[r]].src.id])
+	_fill_fallback(st, problems)
+	return CourseCheckLine.make(CHECK_RESPAWN_MAIN, _PASS if problems.is_empty() else _FAIL,
+			"%d gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback" % gated
+			if problems.is_empty() else _listed(problems))
+
+
+## st.respawn_fallback: itself on main; otherwise the largest main s <= its s, wrapping to the largest main s;
+## ties to the lowest position. A respawn with no main respawn at all is a problem.
+func _fill_fallback(st: BuildState, problems: PackedStringArray) -> void:
 	st.respawn_fallback.resize(st.respawns.size())
 	for k in st.respawns.size():
 		var fb: int = k if st.respawn_route[k] == st.main_index else -1
@@ -1097,9 +1260,6 @@ func _check_respawn_main(st: BuildState) -> CourseCheckLine:
 		st.respawn_fallback[k] = fb
 		if fb < 0:
 			problems.append("respawn %d has no respawn on main for respawn_fallback" % st.respawns[k].index)
-	return CourseCheckLine.make(CHECK_RESPAWN_MAIN, _PASS if problems.is_empty() else _FAIL,
-			"%d gate(s) on min_speed branches use a main respawn; every respawn has a main fallback" % gated
-			if problems.is_empty() else _listed(problems))
 
 
 func _check_respawn_drop(st: BuildState) -> CourseCheckLine:
@@ -1123,7 +1283,7 @@ func _check_respawn_drop(st: BuildState) -> CourseCheckLine:
 			d = st.gate_along[g] - st.respawn_along[r]
 			d = fposmod(d, geo.length) if geo.closed else absf(d)
 		else:
-			d = fposmod(st.gate_s[g] - st.respawn_s[r], st.lap_length)
+			d = fposmod(st.gate_s64[g] - st.respawn_s[r], st.lap_length)
 		if d > max_m + S_EPSILON:
 			problems.append("gate %d on route %s (a DROP / OPEN_EDGE route) is %.3f m from respawn %d (max %.3f m)"
 					% [st.gates[g].index, st.geos[route].src.id, d, st.respawns[r].index, max_m])
@@ -1143,9 +1303,9 @@ func _check_grid_behind(st: BuildState) -> CourseCheckLine:
 	for slot in st.grid.size():
 		var p: Vector3 = st.grid[slot].origin
 		var plane: float = (p - o0).dot(fwd0)
-		var at: Vector2 = _place(st, p)
-		var to_line: float = fposmod(st.lap_length - _s_of(st, int(at.x), at.y), st.lap_length)
-		if not (plane < 0.0 and to_line <= st.lap_length / 2.0):
+		var at: Spot = _place(st, p)
+		var to_line: float = fposmod(st.lap_length - _s_of(st, at.route, at.along), st.lap_length)
+		if not (plane < 0.0 and to_line <= st.lap_length * HALF_LAP_FRACTION):
 			problems.append("grid slot %d is not behind gate 0 (%.3f m from its plane, %.3f m before the line)" % [slot, plane, to_line])
 	return CourseCheckLine.make(CHECK_GRID_BEHIND, _PASS if problems.is_empty() else _FAIL,
 			"%d grid pose(s) behind gate 0" % st.grid.size() if problems.is_empty() else _listed(problems))
@@ -1167,22 +1327,35 @@ func _check_grid_ground(st: BuildState) -> CourseCheckLine:
 			"%d grid pose(s) on road ground" % st.grid.size() if problems.is_empty() else _listed(problems))
 
 
+## Every two grid poses keep the largest kart-to-kart capsules apart (owner decision 2026-12-04): along slot i's
+## heading at least 2 x (bump_radius + bump_half_length) + grid_spacing_margin_m, or across it at least
+## 2 x bump_radius + grid_spacing_margin_m.
 func _check_grid_spacing(st: BuildState) -> CourseCheckLine:
-	var missing: PackedStringArray = _missing(st, false, true, false, true)
+	var missing: PackedStringArray = _missing(st, false, true, false, false)
+	if st.context == null:
+		missing.append("no CourseBuildContext")
+	elif is_nan(st.bump_r) or is_nan(st.bump_hl):
+		missing.append("no usable vehicle bump capsule (input_context)")
 	if not st.grid_ok:
 		missing.append("the grid poses are not usable (structure)")
 	if not missing.is_empty():
 		return CourseCheckLine.make(CHECK_GRID_SPACING, _NA, "; ".join(missing))
-	var min_d: float = 2.0 * st.r_max + st.settings.grid_spacing_margin_m
+	var margin: float = st.settings.grid_spacing_margin_m
+	var need_along: float = 2.0 * (st.bump_r + st.bump_hl) + margin
+	var need_across: float = 2.0 * st.bump_r + margin
 	var problems: PackedStringArray = PackedStringArray()
 	for i in st.grid.size():
+		var fwd: Vector3 = -st.grid[i].basis.z.normalized()
 		for j in range(i + 1, st.grid.size()):
-			var d: float = st.grid[i].origin.distance_to(st.grid[j].origin)
-			if d < min_d - S_EPSILON:
-				problems.append("grid slots %d and %d are %.3f m apart (min %.3f m)" % [i, j, d, min_d])
+			var d: Vector3 = st.grid[j].origin - st.grid[i].origin
+			var along: float = absf(d.dot(fwd))
+			var across: float = (d - fwd * d.dot(fwd)).length()
+			if along < need_along - S_EPSILON and across < need_across - S_EPSILON:
+				problems.append("grid slots %d and %d are %.3f m apart along slot %d's heading and %.3f m across (need %.3f m along or %.3f m across)"
+						% [i, j, along, i, across, need_along, need_across])
 	return CourseCheckLine.make(CHECK_GRID_SPACING, _PASS if problems.is_empty() else _FAIL,
-			"every two grid poses at least %.3f m apart (2 x %.3f + %.3f)" % [min_d, st.r_max, st.settings.grid_spacing_margin_m]
-			if problems.is_empty() else _listed(problems))
+			"every two grid poses at least %.3f m apart along or %.3f m across (bump capsule %.3f / %.3f m, margin %.3f m)"
+			% [need_along, need_across, st.bump_r, st.bump_hl, margin] if problems.is_empty() else _listed(problems))
 
 
 ## On every path from gate 0, the first gate whose forward direction turns more than first_corner_angle_deg
@@ -1193,7 +1366,7 @@ func _check_first_corner(st: BuildState) -> CourseCheckLine:
 		return CourseCheckLine.make(CHECK_FIRST_CORNER, _NA, "no valid CourseBuildSettings (first_corner_*)")
 	if not st.links_ok or not st.poses_ok:
 		return CourseCheckLine.make(CHECK_FIRST_CORNER, _NA, "the gates or links are not usable (gate_fields / next_links)")
-	if st.gate_s.size() != st.gates.size():
+	if st.gate_s64.size() != st.gates.size():
 		return CourseCheckLine.make(CHECK_FIRST_CORNER, _NA, "gate_s is unknown (respawn_default)")
 	var limit: float = deg_to_rad(st.settings.first_corner_angle_deg)
 	var min_s: float = st.settings.first_corner_min_m
@@ -1211,12 +1384,13 @@ func _check_first_corner(st: BuildState) -> CourseCheckLine:
 		if seen[b] == 1 or st.gates[b].group == CourseData.LAP_GROUP:
 			continue
 		seen[b] = 1
-		var turn: float = f0.angle_to(_flat(-st.gates[b].pose.basis.z, up0))
+		var fb: Vector3 = _flat(-st.gates[b].pose.basis.z, up0)
+		var turn: float = _VERTICAL_TURN if fb.length_squared() == 0.0 else f0.angle_to(fb)
 		if turn > limit:
 			corners += 1
-			if st.gate_s[b] < min_s - S_EPSILON:
+			if st.gate_s64[b] < min_s - S_EPSILON:
 				problems.append("gate %d turns %.1f deg from gate 0 at s %.3f m, under %.3f m after the line"
-						% [st.gates[b].index, rad_to_deg(turn), st.gate_s[b], min_s])
+						% [st.gates[b].index, rad_to_deg(turn), st.gate_s64[b], min_s])
 			continue
 		for nx in st.links[b]:
 			stack.append(nx)
@@ -1276,19 +1450,26 @@ func _build_geometry(st: BuildState) -> void:
 		return
 	st.geo_ok = true
 	main_geo.s_ok = true
+	_resolve_s(st)
+
+
+## s_main of every route but main: fork-merge routes interpolated (their parents resolved first), the rest
+## projected onto main; a fork-merge route whose parents never resolve falls back to the projection with s_ok
+## false.
+func _resolve_s(st: BuildState) -> void:
 	var pending: Array[RouteGeo] = []
 	for geo in st.geos:
 		if geo == null or not geo.usable or geo.is_main:
 			continue
 		if _has_fork(geo):
-			var f: Vector3 = _nearest_other(st, geo.index, geo.points[0])
-			var m: Vector3 = _nearest_other(st, geo.index, geo.points[geo.points.size() - 1])
-			geo.fork_route = int(f.x)
-			geo.fork_along = f.y
-			geo.fork_dist = f.z
-			geo.merge_route = int(m.x)
-			geo.merge_along = m.y
-			geo.merge_dist = m.z
+			var f: Spot = _nearest_other(st, geo.index, geo.points[0])
+			var m: Spot = _nearest_other(st, geo.index, geo.points[geo.points.size() - 1])
+			geo.fork_route = f.route
+			geo.fork_along = f.along
+			geo.fork_dist = sqrt(f.d2)
+			geo.merge_route = m.route
+			geo.merge_along = m.along
+			geo.merge_dist = sqrt(m.d2)
 			if geo.fork_route >= 0 and geo.merge_route >= 0:
 				geo.by_fork = true
 				pending.append(geo)
@@ -1368,17 +1549,16 @@ static func _measure(geo: RouteGeo) -> void:
 	geo.usable = is_finite(acc) and acc > 0.0
 
 
-## The nearest point to [param p] on any usable route but [param self_index]: Vector3(route, along, distance);
-## ties to the lowest route index. (-1, -1, INF) when there is none.
-func _nearest_other(st: BuildState, self_index: int, p: Vector3) -> Vector3:
-	var best: Vector3 = Vector3(CourseRoute.NO_ROUTE, -1.0, INF)
+## The nearest point to [param p] on any usable route but [param self_index] (a Spot; ties to the lowest route
+## index). Its route is NO_ROUTE and d2 INF when there is none.
+func _nearest_other(st: BuildState, self_index: int, p: Vector3) -> Spot:
+	var best: Spot = Spot.new()
 	for geo in st.geos:
 		if geo == null or not geo.usable or geo.index == self_index:
 			continue
-		var at: Vector3 = geo.locate(p)
-		var d: float = sqrt(at.y)
-		if d < best.z:
-			best = Vector3(geo.index, at.x, d)
+		var at: Spot = geo.locate(p)
+		if at.d2 < best.d2:
+			best = at
 	return best
 
 
@@ -1391,13 +1571,13 @@ func _project_s(st: BuildState, geo: RouteGeo) -> void:
 	var offset: float = 0.0
 	var prev: float = 0.0
 	for k in geo.cum.size():
-		var raw: float = wrap_s(main_geo.locate(geo.points[k % geo.points.size()]).x, 0.0, lap)
+		var raw: float = wrap_s(main_geo.locate(geo.points[k % geo.points.size()]).along, 0.0, lap)
 		var v: float = raw + offset
 		if k > 0:
-			while v < prev - lap / 2.0:
+			while v < prev - lap * HALF_LAP_FRACTION:
 				offset += lap
 				v += lap
-			while v > prev + lap / 2.0:
+			while v > prev + lap * HALF_LAP_FRACTION:
 				offset -= lap
 				v -= lap
 			v = maxf(v, prev)
@@ -1406,17 +1586,16 @@ func _project_s(st: BuildState, geo: RouteGeo) -> void:
 
 
 ## The route a point lies on (the nearest usable main or branch route, ties to the lowest index) and its along
-## there: Vector2(route, along).
-func _place(st: BuildState, p: Vector3) -> Vector2:
-	var best_d2: float = INF
-	var best: Vector2 = Vector2(st.main_index, 0.0)
+## there, as a Spot (main at along 0 when no route is usable).
+func _place(st: BuildState, p: Vector3) -> Spot:
+	var best: Spot = Spot.new()
+	best.route = st.main_index
 	for geo in st.geos:
 		if geo == null or not geo.usable or not (geo.is_main or geo.src.kind == CourseRoute.KIND_BRANCH):
 			continue
-		var at: Vector3 = geo.locate(p)
-		if at.y < best_d2:
-			best_d2 = at.y
-			best = Vector2(geo.index, at.x)
+		var at: Spot = geo.locate(p)
+		if at.d2 < best.d2:
+			best = at
 	return best
 
 
@@ -1450,20 +1629,21 @@ func _ground(st: BuildState, at: Vector3, up: Vector3) -> bool:
 
 
 ## Lateral distance (m) along [param dir] from [param p] to the first static wall within the scan range, by a
-## sweep of the largest kart sphere resting on the road (stepping past solid movers); INF when clear.
-func _wall_distance(st: BuildState, p: Vector3, up: Vector3, dir: Vector3) -> float:
+## sweep of the largest kart sphere resting on the road at [param base] (the centre ground hit when there is one,
+## else p); after a solid-mover hit the sweep restarts r + SKIP_EPSILON past the hit; INF when clear.
+func _wall_distance(st: BuildState, base: Vector3, p: Vector3, up: Vector3, dir: Vector3) -> float:
 	var r: float = st.r_max
 	var scan: float = st.settings.lateral_scan_range_m
-	var base: Vector3 = p + up * r
+	var centre: Vector3 = base + up * r
 	var start: float = 0.0
 	for _k in MAX_MOVER_SKIPS:
-		var from: Vector3 = base + dir * start
-		var to: Vector3 = base + dir * scan
+		var from: Vector3 = centre + dir * start
+		var to: Vector3 = centre + dir * scan
 		if not st.query.sweep_walls(st.cursor, from, to, r, BAKE_T, st.wall_hit):
 			return INF
 		if st.wall_hit.collider_id == 0:
 			return maxf(0.0, (st.wall_hit.point - p).dot(dir))
-		start += (scan - start) * st.wall_hit.fraction + 2.0 * r
+		start += (scan - start) * st.wall_hit.fraction + r + SKIP_EPSILON
 		if start >= scan:
 			return INF
 	return INF
@@ -1492,154 +1672,155 @@ static func _is_hazard(a: CourseAuthoring.Area) -> bool:
 	return a.kind == AREA_KIND_NAMES[CourseData.AREA_HAZARD_STATIC] or a.kind == AREA_KIND_NAMES[CourseData.AREA_HAZARD_SPEED_GATED]
 
 
-## [param p] is inside area [param a] (box: within the half extents in its frame; cylinder: within the radius
-## of its vertical axis and between its base and base + 2 x half_height).
-static func _area_contains(a: CourseAuthoring.Area, p: Vector3) -> bool:
-	var local: Vector3 = a.pose.affine_inverse() * p
+## Caches each hazard area's inverse pose, basis column lengths and world AABB (areas passed; story 030 review F3).
+func _cache_hazards(st: BuildState) -> void:
+	for k in st.authoring.areas.size():
+		var a: CourseAuthoring.Area = st.authoring.areas[k]
+		if not _is_hazard(a):
+			continue
+		var lo: Vector3 = -a.half_extents
+		var hi: Vector3 = a.half_extents
+		if a.shape == CourseAuthoring.AREA_SHAPE_CYLINDER:
+			lo = Vector3(-a.radius, 0.0, -a.radius)
+			hi = Vector3(a.radius, 2.0 * a.half_height, a.radius)
+		var box: AABB = AABB(a.pose * lo, Vector3.ZERO)
+		for c in 8:
+			box = box.expand(a.pose * Vector3(hi.x if c & 1 else lo.x, hi.y if c & 2 else lo.y, hi.z if c & 4 else lo.z))
+		st.hazard_area.append(k)
+		st.hazard_inv.append(a.pose.affine_inverse())
+		st.hazard_scale.append(Vector3(a.pose.basis.x.length(), a.pose.basis.y.length(), a.pose.basis.z.length()))
+		st.hazard_aabb.append(box)
+
+
+## Hazard entry [param h] (of st.hazard_area) holds [param p] with its shape grown by [param inflate] m: box half
+## extents + inflate per axis; cylinder radius + inflate, height from -inflate to 2 x half_height + inflate. The
+## route scan passes 0; respawn_clear passes the largest kart radius (owner decision 2026-12-04, as for movers).
+## The growth is converted to the area's local units per axis (its basis may be scaled).
+func _hazard_holds(st: BuildState, h: int, p: Vector3, inflate: float) -> bool:
+	if not st.hazard_aabb[h].grow(inflate + S_EPSILON).has_point(p):
+		return false
+	var a: CourseAuthoring.Area = st.authoring.areas[st.hazard_area[h]]
+	var local: Vector3 = st.hazard_inv[h] * p
+	var g: Vector3 = Vector3(inflate, inflate, inflate) / st.hazard_scale[h]
 	if a.shape == CourseAuthoring.AREA_SHAPE_BOX:
-		var h: Vector3 = a.half_extents
-		return absf(local.x) <= h.x and absf(local.y) <= h.y and absf(local.z) <= h.z
-	return Vector2(local.x, local.z).length() <= a.radius and local.y >= 0.0 and local.y <= 2.0 * a.half_height
+		var e: Vector3 = a.half_extents + g
+		return absf(local.x) <= e.x and absf(local.y) <= e.y and absf(local.z) <= e.z
+	return Vector2(local.x, local.z).length() <= a.radius + g.x and local.y >= -g.y and local.y <= 2.0 * a.half_height + g.y
 
 
 ## Samples [param geo] every sample_spacing_m (the last sample at its length) into a CourseRoute: position,
 ## tangent (the segment direction flattened against up), up (the ground normal under the sample, world up on a
 ## miss), s_main, and per side a lateral scan (ground casts every sample_spacing_m out to lateral_scan_range_m,
-## stopped by the first wall or drop): half width = the last scan point of unbroken road ground from the line,
-## clear = the first wall or drop (or the scan range), edge flags WALL (a wall within the scan), OFFROAD
-## (non-road ground before it) and DROP (no ground). Spans: PAD / RAMP from the surface kinds of road scan
-## points, HAZARD from hazard areas holding a scan point, OPEN_EDGE from DROP edges, WALL_OPENING from runs
-## without a wall but with off-road, bounded by walled samples. Lanes and CPU hints are not baked here.
+## stopped by the first wall or drop): half width = the last scan point of unbroken road ground from the line
+## (so widths are floor-quantised to sample_spacing_m), clear = the first wall or drop (or the scan range), edge
+## flags WALL (a wall within the scan), OFFROAD (non-road ground before it) and DROP (no ground). Spans: PAD / RAMP
+## from the surface kinds of road scan points, HAZARD from hazard areas holding a scan point, OPEN_EDGE from DROP
+## edges, WALL_OPENING from runs without a wall but with off-road, bounded by walled samples; spans never cross a
+## closed route's seam. Records the route's first gap in st.route_gap. Lanes and CPU hints are not baked here.
 func _sample_route(st: BuildState, geo: RouteGeo) -> CourseRoute:
+	var sc: SampleScratch = _new_scratch(st, geo)
+	_sample_points(st, geo, sc)
+	_write_spans(sc.out, _collect_spans(st, geo, sc))
+	_span_next_table(sc.out, sc.alongs)
+	st.route_gap[geo.index] = sc.first_gap
+	return sc.out
+
+
+## A SampleScratch for [param geo]: the route header, the sample alongs and empty per-sample tables.
+func _new_scratch(st: BuildState, geo: RouteGeo) -> SampleScratch:
 	var src: CourseAuthoring.Route = geo.src
 	var sp: float = st.settings.sample_spacing_m
-	var out: CourseRoute = CourseRoute.new()
-	out.id = src.id
-	out.kind = src.kind
-	out.branch_type = src.branch_type
-	out.closed = geo.closed
-	out.length = geo.length
-	out.spacing = sp
+	var sc: SampleScratch = SampleScratch.new()
+	sc.out = CourseRoute.new()
+	sc.out.id = src.id
+	sc.out.kind = src.kind
+	sc.out.branch_type = src.branch_type
+	sc.out.closed = geo.closed
+	sc.out.length = geo.length
+	sc.out.spacing = sp
 	if geo.by_fork:
-		out.fork_route = geo.fork_route
-		out.fork_along = geo.fork_along
-		out.merge_route = geo.merge_route
-		out.merge_along = geo.merge_along
-	out.min_speed = src.min_speed
-	out.min_boost = src.min_boost
-	var alongs: PackedFloat64Array = PackedFloat64Array()
+		sc.out.fork_route = geo.fork_route
+		sc.out.fork_along = geo.fork_along
+		sc.out.merge_route = geo.merge_route
+		sc.out.merge_along = geo.merge_along
+	sc.out.min_speed = src.min_speed
+	sc.out.min_boost = src.min_boost
 	var i: int = 0
 	while i * sp < geo.length - S_EPSILON:
-		alongs.append(i * sp)
+		sc.alongs.append(i * sp)
 		i += 1
-	alongs.append(geo.length)
-	var n: int = alongs.size()
-	var pad_ref: PackedInt32Array = PackedInt32Array()
-	var ramp_ref: PackedInt32Array = PackedInt32Array()
-	var lat_lo: Dictionary = {}
-	var lat_hi: Dictionary = {}
-	var ramp_top: PackedVector3Array = PackedVector3Array()
-	var hazard_runs: Array[PackedInt32Array] = []
-	hazard_runs.resize(st.authoring.areas.size())
-	for k in hazard_runs.size():
-		hazard_runs[k].resize(n)
-		hazard_runs[k].fill(-1)
-	var side_flags: Array[PackedInt32Array] = [PackedInt32Array(), PackedInt32Array()]
-	for s in n:
-		var a: float = alongs[s]
-		var p: Vector3 = geo.point_at(a)
-		var up: Vector3 = Vector3.UP
-		var centre_hit: bool = _ground(st, p, up)
-		if centre_hit and st.ground_hit.normal.is_finite() and st.ground_hit.normal.length_squared() > 0.0:
-			up = st.ground_hit.normal.normalized()
-			centre_hit = _ground(st, p, up)
-		var tangent: Vector3 = _flat(geo.dir_at(a), up)
-		if tangent.length_squared() == 0.0:
-			tangent = geo.dir_at(a)
-		var right: Vector3 = tangent.cross(up).normalized()
-		out.pos.append(p)
-		out.tangent.append(tangent)
-		out.up.append(up)
-		out.s_main.append(geo.s_at(a))
-		pad_ref.append(-1)
-		ramp_ref.append(-1)
-		ramp_top.append(p)
-		var centre_road: bool = false
-		if centre_hit:
-			centre_road = _mark_point(st, s, 0.0, st.ground_hit.point, up, true, pad_ref, ramp_ref, ramp_top, lat_lo, lat_hi, hazard_runs)
-		else:
-			_mark_hazards(st, s, 0.0, p, hazard_runs, lat_lo, lat_hi)
-		var flags: int = 0
-		for side_i in 2:
-			var side: float = -1.0 if side_i == 0 else 1.0
-			var scan: Vector3 = _scan_side(st, s, p, up, right * side, side, centre_road, pad_ref, ramp_ref, ramp_top,
-					lat_lo, lat_hi, hazard_runs)
-			if side_i == 0:
-				out.half_left.append(scan.x)
-				out.clear_left.append(scan.y)
-				flags |= int(scan.z)
-			else:
-				out.half_right.append(scan.x)
-				out.clear_right.append(scan.y)
-				flags |= int(scan.z) << CourseRoute.EDGE_RIGHT_SHIFT
-			side_flags[side_i].append(int(scan.z))
-		out.edge_flags.append(flags)
-	var spans: Array = []
-	_runs_to_spans(spans, alongs, pad_ref, CourseRoute.SPAN_PAD, CourseRoute.SIDE_NONE, lat_lo, lat_hi, &"pad", out, ramp_top)
-	_runs_to_spans(spans, alongs, ramp_ref, CourseRoute.SPAN_RAMP, CourseRoute.SIDE_NONE, lat_lo, lat_hi, &"ramp", out, ramp_top)
-	for k in hazard_runs.size():
-		var area: CourseAuthoring.Area = st.authoring.areas[k]
-		var gated: bool = area.kind == AREA_KIND_NAMES[CourseData.AREA_HAZARD_SPEED_GATED]
-		_runs_to_spans(spans, alongs, hazard_runs[k], CourseRoute.SPAN_HAZARD, CourseRoute.SIDE_NONE, lat_lo, lat_hi,
-				StringName("hazard%d" % k), out, ramp_top, area.param if gated else 0.0)
+	sc.alongs.append(geo.length)
+	sc.hazard_runs.resize(st.authoring.areas.size())
+	for k in sc.hazard_runs.size():
+		sc.hazard_runs[k].resize(sc.alongs.size())
+		sc.hazard_runs[k].fill(-1)
+	sc.side_flags = [PackedInt32Array(), PackedInt32Array()]
+	return sc
+
+
+## Every sample's position, frame, s_main, lateral scans and run marks.
+func _sample_points(st: BuildState, geo: RouteGeo, sc: SampleScratch) -> void:
+	for s in sc.alongs.size():
+		_sample_one(st, geo, sc, s)
+
+
+## Sample [param s]: the centre ground cast (re-cast along the ground normal), the frame, then both side scans.
+func _sample_one(st: BuildState, geo: RouteGeo, sc: SampleScratch, s: int) -> void:
+	var a: float = sc.alongs[s]
+	var p: Vector3 = geo.point_at(a)
+	var up: Vector3 = Vector3.UP
+	var centre_hit: bool = _ground(st, p, up)
+	if centre_hit and st.ground_hit.normal.is_finite() and st.ground_hit.normal.length_squared() > 0.0:
+		up = st.ground_hit.normal.normalized()
+		centre_hit = _ground(st, p, up)
+	var base: Vector3 = st.ground_hit.point if centre_hit else p
+	var tangent: Vector3 = _flat(geo.dir_at(a), up)
+	if tangent.length_squared() == 0.0:
+		tangent = geo.dir_at(a)
+	var right: Vector3 = tangent.cross(up).normalized()
+	sc.out.pos.append(p)
+	sc.out.tangent.append(tangent)
+	sc.out.up.append(up)
+	sc.out.s_main.append(geo.s_at(a))
+	sc.pad_ref.append(-1)
+	sc.ramp_ref.append(-1)
+	sc.ramp_top.append(p)
+	var centre_road: bool = false
+	if centre_hit:
+		centre_road = _mark_point(st, sc, s, 0.0, base, up, true)
+	else:
+		if is_inf(sc.first_gap):
+			sc.first_gap = a
+		_mark_hazards(st, sc, s, 0.0, p)
+	_scan_sides(st, sc, s, p, base, up, right, centre_road)
+
+
+## Both side scans of sample [param s] into the half / clear tables, side_flags and edge_flags.
+func _scan_sides(st: BuildState, sc: SampleScratch, s: int, p: Vector3, base: Vector3, up: Vector3, right: Vector3,
+		centre_road: bool) -> void:
+	var flags: int = 0
 	for side_i in 2:
-		var side: int = CourseRoute.SIDE_LEFT if side_i == 0 else CourseRoute.SIDE_RIGHT
-		var drop_key: PackedInt32Array = PackedInt32Array()
-		var open_key: PackedInt32Array = PackedInt32Array()
-		var f: PackedInt32Array = side_flags[side_i]
-		for s in n:
-			drop_key.append(CourseRoute.NO_ROUTE if (f[s] & CourseRoute.EDGE_DROP) != 0 else _NO_RUN)
-			open_key.append(_NO_RUN)
-		for s in n:
-			if (f[s] & CourseRoute.EDGE_WALL) != 0 or (f[s] & CourseRoute.EDGE_OFFROAD) == 0:
-				continue
-			var before: int = _walled_neighbour(f, s, -1, geo.closed)
-			var after: int = _walled_neighbour(f, s, 1, geo.closed)
-			if before >= 0 and after >= 0:
-				open_key[s] = CourseRoute.NO_ROUTE
-		_edge_spans(spans, alongs, drop_key, CourseRoute.SPAN_OPEN_EDGE, side, out)
-		_edge_spans(spans, alongs, open_key, CourseRoute.SPAN_WALL_OPENING, side, out)
-	spans.sort_custom(func(x: Array, y: Array) -> bool:
-		for c in [0, 5, 7, 6]:
-			if x[c] != y[c]:
-				return x[c] < y[c]
-		return false)
-	for sp_row in spans:
-		out.span_from.append(sp_row[0])
-		out.span_to.append(sp_row[1])
-		out.span_lat_lo.append(sp_row[2])
-		out.span_lat_hi.append(sp_row[3])
-		out.span_value.append(sp_row[4])
-		out.span_kind.append(sp_row[5])
-		out.span_ref.append(sp_row[6])
-		out.span_side.append(sp_row[7])
-	for s in n:
-		var first: int = out.span_count()
-		for k in out.span_count():
-			if out.span_to[k] >= alongs[s] - S_EPSILON:
-				first = k
-				break
-		out.span_next.append(first)
-	return out
+		var side: float = -1.0 if side_i == 0 else 1.0
+		var scan: PackedFloat64Array = _scan_side(st, sc, s, p, base, up, right * side, side, centre_road)
+		if side_i == 0:
+			sc.out.half_left.append(scan[0])
+			sc.out.clear_left.append(scan[1])
+			flags |= int(scan[2])
+		else:
+			sc.out.half_right.append(scan[0])
+			sc.out.clear_right.append(scan[1])
+			flags |= int(scan[2]) << CourseRoute.EDGE_RIGHT_SHIFT
+		sc.side_flags[side_i].append(int(scan[2]))
+	sc.out.edge_flags.append(flags)
 
 
-## Scans one side of sample [param s] along [param dir]; returns Vector3(half, clear, edge flags of that side).
-func _scan_side(st: BuildState, s: int, p: Vector3, up: Vector3, dir: Vector3, side: float, centre_road: bool,
-		pad_ref: PackedInt32Array, ramp_ref: PackedInt32Array, ramp_top: PackedVector3Array, lat_lo: Dictionary,
-		lat_hi: Dictionary, hazard_runs: Array[PackedInt32Array]) -> Vector3:
+## Scans one side of sample [param s] along [param dir] from [param p] (walls swept from [param base]); returns
+## [half, clear, edge flags of that side].
+func _scan_side(st: BuildState, sc: SampleScratch, s: int, p: Vector3, base: Vector3, up: Vector3, dir: Vector3,
+		side: float, centre_road: bool) -> PackedFloat64Array:
 	var sp: float = st.settings.sample_spacing_m
 	var scan: float = st.settings.lateral_scan_range_m
-	var wall_d: float = _wall_distance(st, p, up, dir)
+	var wall_d: float = _wall_distance(st, base, p, up, dir)
 	var half: float = 0.0
 	var clear: float = scan
 	var flags: int = 0
@@ -1653,9 +1834,9 @@ func _scan_side(st: BuildState, s: int, p: Vector3, up: Vector3, dir: Vector3, s
 		if not _ground(st, q, up):
 			flags |= CourseRoute.EDGE_DROP
 			clear = d
-			_mark_hazards(st, s, d * side, q, hazard_runs, lat_lo, lat_hi)
+			_mark_hazards(st, sc, s, d * side, q)
 			break
-		var road: bool = _mark_point(st, s, d * side, st.ground_hit.point, up, road_run, pad_ref, ramp_ref, ramp_top, lat_lo, lat_hi, hazard_runs)
+		var road: bool = _mark_point(st, sc, s, d * side, st.ground_hit.point, up, road_run)
 		if road and road_run:
 			half = d
 		elif not road:
@@ -1664,72 +1845,147 @@ func _scan_side(st: BuildState, s: int, p: Vector3, up: Vector3, dir: Vector3, s
 	if wall_d < INF:
 		flags |= CourseRoute.EDGE_WALL
 		clear = minf(clear, wall_d)
-	return Vector3(half, clear, flags)
+	return PackedFloat64Array([half, clear, flags])
 
 
 ## Records the ground point [param hit] at signed lateral [param lat] of sample [param s]: hazard areas holding
 ## it, and (when [param in_road] and it is a boost pad or trick ramp) the pad / ramp run. True when road ground.
-func _mark_point(st: BuildState, s: int, lat: float, hit: Vector3, up: Vector3, in_road: bool, pad_ref: PackedInt32Array,
-		ramp_ref: PackedInt32Array, ramp_top: PackedVector3Array, lat_lo: Dictionary, lat_hi: Dictionary,
-		hazard_runs: Array[PackedInt32Array]) -> bool:
-	_mark_hazards(st, s, lat, hit, hazard_runs, lat_lo, lat_hi)
+func _mark_point(st: BuildState, sc: SampleScratch, s: int, lat: float, hit: Vector3, up: Vector3, in_road: bool) -> bool:
+	_mark_hazards(st, sc, s, lat, hit)
 	var t: SurfaceType = _surface(st, st.ground_hit.surface_id)
 	var road: bool = t != null and t.neutral
 	if road and in_road:
-		if t.kind == KIND_BOOST_PAD and pad_ref[s] < 0:
-			pad_ref[s] = t.id
+		if t.kind == KIND_BOOST_PAD and sc.pad_ref[s] < 0:
+			sc.pad_ref[s] = t.id
 		if t.kind == KIND_TRICK_RAMP:
-			if ramp_ref[s] < 0:
-				ramp_ref[s] = t.id
-				ramp_top[s] = hit
-			elif hit.dot(up) > ramp_top[s].dot(up):
-				ramp_top[s] = hit
+			if sc.ramp_ref[s] < 0:
+				sc.ramp_ref[s] = t.id
+				sc.ramp_top[s] = hit
+			elif hit.dot(up) > sc.ramp_top[s].dot(up):
+				sc.ramp_top[s] = hit
 		if t.kind == KIND_BOOST_PAD or t.kind == KIND_TRICK_RAMP:
-			_widen(lat_lo, lat_hi, StringName("pad" if t.kind == KIND_BOOST_PAD else "ramp"), s, lat)
+			_widen(sc, StringName("pad" if t.kind == KIND_BOOST_PAD else "ramp"), s, lat)
 	return road
 
 
-## Marks every hazard area holding [param q] at lateral [param lat] of sample [param s].
-func _mark_hazards(st: BuildState, s: int, lat: float, q: Vector3, hazard_runs: Array[PackedInt32Array], lat_lo: Dictionary,
-		lat_hi: Dictionary) -> void:
-	for k in st.authoring.areas.size():
-		var a: CourseAuthoring.Area = st.authoring.areas[k]
-		if _is_hazard(a) and _area_contains(a, q):
-			hazard_runs[k][s] = k
-			_widen(lat_lo, lat_hi, StringName("hazard%d" % k), s, lat)
+## Marks every hazard area holding [param q] at lateral [param lat] of sample [param s] (no inflation).
+func _mark_hazards(st: BuildState, sc: SampleScratch, s: int, lat: float, q: Vector3) -> void:
+	for h in st.hazard_area.size():
+		if _hazard_holds(st, h, q, 0.0):
+			var k: int = st.hazard_area[h]
+			sc.hazard_runs[k][s] = k
+			_widen(sc, StringName("hazard%d" % k), s, lat)
 
 
 ## Widens the lateral range of run kind [param key] at sample [param s] to hold [param lat].
-static func _widen(lat_lo: Dictionary, lat_hi: Dictionary, key: StringName, s: int, lat: float) -> void:
+static func _widen(sc: SampleScratch, key: StringName, s: int, lat: float) -> void:
 	var id: String = "%s:%d" % [key, s]
-	lat_lo[id] = minf(lat_lo.get(id, lat), lat)
-	lat_hi[id] = maxf(lat_hi.get(id, lat), lat)
+	sc.lat_lo[id] = minf(sc.lat_lo.get(id, lat), lat)
+	sc.lat_hi[id] = maxf(sc.lat_hi.get(id, lat), lat)
 
 
-## The nearest sample from [param s] in direction [param step] whose flags have EDGE_WALL, crossing only
-## off-road samples without a wall (wrapping on a closed route); -1 when there is none.
-static func _walled_neighbour(f: PackedInt32Array, s: int, step: int, closed: bool) -> int:
+## Every span row of the route, sorted by from, kind, side, ref (_SPAN_SORT_COLS).
+func _collect_spans(st: BuildState, geo: RouteGeo, sc: SampleScratch) -> Array:
+	var rows: Array = []
+	_runs_to_spans(rows, sc, sc.pad_ref, CourseRoute.SPAN_PAD, &"pad", 0.0)
+	_runs_to_spans(rows, sc, sc.ramp_ref, CourseRoute.SPAN_RAMP, &"ramp", 0.0)
+	for k in st.hazard_area:
+		var area: CourseAuthoring.Area = st.authoring.areas[k]
+		var gated: bool = area.kind == AREA_KIND_NAMES[CourseData.AREA_HAZARD_SPEED_GATED]
+		_runs_to_spans(rows, sc, sc.hazard_runs[k], CourseRoute.SPAN_HAZARD, StringName("hazard%d" % k),
+				area.param if gated else 0.0)
+	for side_i in 2:
+		_side_edge_spans(rows, sc, side_i, geo.closed)
+	rows.sort_custom(func(x: Array, y: Array) -> bool:
+		for c in _SPAN_SORT_COLS:
+			if x[c] != y[c]:
+				return x[c] < y[c]
+		return false)
+	return rows
+
+
+## OPEN_EDGE rows (DROP runs) and WALL_OPENING rows (wall-bounded off-road runs) of side [param side_i].
+func _side_edge_spans(rows: Array, sc: SampleScratch, side_i: int, closed: bool) -> void:
+	var side: int = CourseRoute.SIDE_LEFT if side_i == 0 else CourseRoute.SIDE_RIGHT
+	var f: PackedInt32Array = sc.side_flags[side_i]
+	var bounded: PackedByteArray = _wall_bounded(f, closed)
+	var drop_key: PackedInt32Array = PackedInt32Array()
+	var open_key: PackedInt32Array = PackedInt32Array()
+	for s in f.size():
+		drop_key.append(CourseRoute.NO_ROUTE if (f[s] & CourseRoute.EDGE_DROP) != 0 else _NO_RUN)
+		open_key.append(CourseRoute.NO_ROUTE if bounded[s] == 1 else _NO_RUN)
+	_edge_spans(rows, sc, drop_key, CourseRoute.SPAN_OPEN_EDGE, side)
+	_edge_spans(rows, sc, open_key, CourseRoute.SPAN_WALL_OPENING, side)
+
+
+## A span row in _COL_* order.
+static func _span_row(from: float, to: float, lo: float, hi: float, value: float, kind: int, ref: int, side: int) -> Array:
+	return [from, to, lo, hi, value, kind, ref, side]
+
+
+## Writes the sorted [param rows] into [param out]'s span arrays.
+static func _write_spans(out: CourseRoute, rows: Array) -> void:
+	for row in rows:
+		out.span_from.append(row[_COL_FROM])
+		out.span_to.append(row[_COL_TO])
+		out.span_lat_lo.append(row[_COL_LAT_LO])
+		out.span_lat_hi.append(row[_COL_LAT_HI])
+		out.span_value.append(row[_COL_VALUE])
+		out.span_kind.append(row[_COL_KIND])
+		out.span_ref.append(row[_COL_REF])
+		out.span_side.append(row[_COL_SIDE])
+
+
+## span_next per sample: the first span whose span_to >= the sample's along (span_count when none). One pass: that
+## first index never decreases as along grows.
+static func _span_next_table(out: CourseRoute, alongs: PackedFloat64Array) -> void:
+	var k: int = 0
+	var count: int = out.span_count()
+	for s in alongs.size():
+		while k < count and out.span_to[k] < alongs[s] - S_EPSILON:
+			k += 1
+		out.span_next.append(k)
+
+
+## Per sample of one side's flags [param f]: 1 when it is off-road without a wall and the nearest samples past its
+## run of such samples, on both sides, are walled (wrapping on a closed route). Two passes, O(n) (2n when closed;
+## story 030 review F2).
+static func _wall_bounded(f: PackedInt32Array, closed: bool) -> PackedByteArray:
+	var before: PackedByteArray = _walled_behind(f, closed, 1)
+	var after: PackedByteArray = _walled_behind(f, closed, -1)
+	var out: PackedByteArray = PackedByteArray()
+	out.resize(f.size())
+	for s in f.size():
+		var open: bool = (f[s] & CourseRoute.EDGE_WALL) == 0 and (f[s] & CourseRoute.EDGE_OFFROAD) != 0
+		if open and before[s] == 1 and after[s] == 1:
+			out[s] = 1
+	return out
+
+
+## Per sample, walking in direction [param step]: 1 when the samples passed since the last walled one were all
+## off-road without a wall (a walled sample ends a run; a road sample breaks it). A closed route walks twice
+## round so the wrap is seen.
+static func _walled_behind(f: PackedInt32Array, closed: bool, step: int) -> PackedByteArray:
 	var n: int = f.size()
-	var k: int = s
-	for _i in n:
-		k += step
-		if k < 0 or k >= n:
-			if not closed:
-				return -1
-			k = posmod(k, n)
+	var out: PackedByteArray = PackedByteArray()
+	out.resize(n)
+	var walled: bool = false
+	for i in (2 * n if closed else n):
+		var k: int = i % n if step > 0 else n - 1 - (i % n)
+		out[k] = 1 if walled else 0
 		if (f[k] & CourseRoute.EDGE_WALL) != 0:
-			return k
-		if (f[k] & CourseRoute.EDGE_OFFROAD) == 0:
-			return -1
-	return -1
+			walled = true
+		elif (f[k] & CourseRoute.EDGE_OFFROAD) == 0:
+			walled = false
+	return out
 
 
-## Appends one span row per run of equal non-negative [param key] values (pads and ramps: ref = surface id,
-## ramp value = the rise of the ramp's top point along the first sample's up; hazards: ref = area index, value
-## = [param fixed_value], the area's minimum crossing speed for a speed-gated hazard, else 0). A row: [from, to,
-## lat_lo, lat_hi, value, kind, ref, side].
-func _runs_to_spans(spans: Array, alongs: PackedFloat64Array, key: PackedInt32Array, kind: int, side: int, lat_lo: Dictionary,
-		lat_hi: Dictionary, lat_key: StringName, out: CourseRoute, ramp_top: PackedVector3Array, fixed_value: float = 0.0) -> void:
+## Appends one span row per run of equal non-negative [param key] values (pads and ramps: ref = surface id, ramp
+## value = the rise of the ramp's top point from the run's first to its last sample, along the approach road's up
+## (the sample before the run); hazards: ref = area index, value = [param fixed_value], the area's minimum crossing
+## speed for a speed-gated hazard, else 0).
+func _runs_to_spans(rows: Array, sc: SampleScratch, key: PackedInt32Array, kind: int, lat_key: StringName,
+		fixed_value: float) -> void:
 	var n: int = key.size()
 	var s: int = 0
 	while s < n:
@@ -1743,20 +1999,18 @@ func _runs_to_spans(spans: Array, alongs: PackedFloat64Array, key: PackedInt32Ar
 		var hi: float = -INF
 		for k in range(s, e + 1):
 			var id: String = "%s:%d" % [lat_key, k]
-			lo = minf(lo, lat_lo.get(id, INF))
-			hi = maxf(hi, lat_hi.get(id, -INF))
+			lo = minf(lo, sc.lat_lo.get(id, INF))
+			hi = maxf(hi, sc.lat_hi.get(id, -INF))
 		var value: float = fixed_value
 		if kind == CourseRoute.SPAN_RAMP:
-			# Measured along the approach road's up (the sample before the run): the run's own samples carry the
-			# ramp's surface normal, along which the rise does not show.
-			value = (ramp_top[e] - ramp_top[s]).dot(out.up[maxi(s - 1, 0)])
-		spans.append([alongs[s], alongs[e], lo, hi, value, kind, key[s], side])
+			value = (sc.ramp_top[e] - sc.ramp_top[s]).dot(sc.out.up[maxi(s - 1, 0)])
+		rows.append(_span_row(sc.alongs[s], sc.alongs[e], lo, hi, value, kind, key[s], CourseRoute.SIDE_NONE))
 		s = e + 1
 
 
 ## Appends one span row per run of OPEN_EDGE / WALL_OPENING samples on [param side]: the lateral range runs from
 ## the road edge to the clear distance on that side; ref = NO_ROUTE.
-func _edge_spans(spans: Array, alongs: PackedFloat64Array, key: PackedInt32Array, kind: int, side: int, out: CourseRoute) -> void:
+func _edge_spans(rows: Array, sc: SampleScratch, key: PackedInt32Array, kind: int, side: int) -> void:
 	var n: int = key.size()
 	var s: int = 0
 	while s < n:
@@ -1769,15 +2023,13 @@ func _edge_spans(spans: Array, alongs: PackedFloat64Array, key: PackedInt32Array
 		var lo: float = INF
 		var hi: float = -INF
 		for k in range(s, e + 1):
-			var half: float = out.half_left[k] if side == CourseRoute.SIDE_LEFT else out.half_right[k]
-			var clear: float = out.clear_left[k] if side == CourseRoute.SIDE_LEFT else out.clear_right[k]
 			if side == CourseRoute.SIDE_LEFT:
-				lo = minf(lo, -clear)
-				hi = maxf(hi, -half)
+				lo = minf(lo, -sc.out.clear_left[k])
+				hi = maxf(hi, -sc.out.half_left[k])
 			else:
-				lo = minf(lo, half)
-				hi = maxf(hi, clear)
-		spans.append([alongs[s], alongs[e], lo, hi, 0.0, kind, CourseRoute.NO_ROUTE, side])
+				lo = minf(lo, sc.out.half_right[k])
+				hi = maxf(hi, sc.out.clear_right[k])
+		rows.append(_span_row(sc.alongs[s], sc.alongs[e], lo, hi, 0.0, kind, CourseRoute.NO_ROUTE, side))
 		s = e + 1
 
 

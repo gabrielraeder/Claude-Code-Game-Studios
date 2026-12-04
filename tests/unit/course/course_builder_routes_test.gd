@@ -16,10 +16,12 @@ extends GdUnitTestSuite
 ##         test_hazard_spans_come_from_hazard_areas,
 ##         test_lateral_scan_tables_edges_open_edge_and_wall_opening,
 ##         test_routes_fails_on_each_unusable_route, test_routes_fails_when_a_fork_is_beyond_the_tolerance,
-##         test_routes_fails_on_a_fork_cycle, test_areas_fails_on_each_unusable_area
+##         test_routes_fails_on_a_fork_cycle, test_areas_fails_on_each_unusable_area,
+##         test_routes_warns_when_a_cpu_route_leaves_main_road, test_gate_0_off_a_vertex_has_s_exactly_zero,
+##         test_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line
 ##   AC 2  Structure
 ##         test_structure_passes_on_the_legal_courses, test_structure_fails_on_each_rule,
-##         test_structure_fails_on_an_unreachable_gate
+##         test_structure_fails_on_an_unreachable_gate, test_structure_is_not_assessed_with_an_unknown_kk_next
 ##   AC 3  Respawn invariants
 ##         test_gate_0_default_wraps_and_passes_progress_and_line,
 ##         test_respawn_progress_fails_on_a_respawn_ahead_of_its_gate,
@@ -29,16 +31,23 @@ extends GdUnitTestSuite
 ##         test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up,
 ##         test_respawn_main_fails_without_a_main_fallback,
 ##         test_respawn_drop_fails_beyond_the_limit_on_a_drop_route, test_respawn_drop_limit_boundary,
-##         test_sectors_and_fallback_are_baked
+##         test_sectors_and_fallback_are_baked, test_second_group_0_gate_may_use_a_respawn_behind_the_line,
+##         test_respawn_main_allows_a_branch_respawn_past_the_speed_check,
+##         test_hazard_clearance_is_inflated_by_the_kart_radius, test_footprint_reaches_the_kart_radius,
+##         test_mover_clearance_margin_and_rotation, test_respawn_drop_cross_route_and_open_route,
+##         test_fallback_wraps_to_the_last_main_respawn
 ##   AC 4  Grid invariants and watched-failing lines
 ##         test_grid_behind_fails_on_a_pose_past_the_line, test_grid_ground_fails_off_the_ground,
-##         test_grid_spacing_uses_the_largest_vehicle_radius, test_grid_spacing_margin_boundary,
-##         test_first_corner_boundary_and_angle, test_input_context_fails_on_an_unusable_vehicle,
+##         test_grid_behind_fails_on_each_clause_alone, test_grid_spacing_uses_the_bump_capsule,
+##         test_grid_spacing_margin_boundary, test_first_corner_boundary_and_angle,
+##         test_first_corner_two_links_out_and_its_boundary, test_input_context_fails_on_an_unusable_vehicle,
+##         test_input_context_fails_on_each_unusable_entry, test_context_takes_the_largest_vehicle_values,
 ##         test_missing_inputs_are_not_assessed_never_pass, test_every_new_line_passes_on_the_legal_shortcut
 ##   Settings (owner decision 2026-12-04)
 ##         test_settings_defaults_and_the_shipped_tres_hold_the_owner_values,
 ##         test_settings_validate_names_each_new_field_when_unusable,
-##         test_settings_first_corner_angle_range_is_open_and_margin_may_be_zero
+##         test_settings_first_corner_angle_range_is_open_and_margin_may_be_zero,
+##         test_settings_validate_rejects_a_scan_range_under_the_spacing
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const BF = preload("res://tests/unit/course/course_builder_fixtures.gd")
@@ -99,6 +108,55 @@ const TOL_OK: float = 1.0
 const TOL_TOO_SMALL: float = 0.85
 ## A point below the ground plane, out of reach of every bake cast (m below the road).
 const BELOW_GROUND: float = 50.0
+const WARN: CourseCheckLine.Verdict = CourseCheckLine.Verdict.WARN
+## The gap: no ground in this x-z rectangle, crossing the shortcut's segment from R_SHORT vertex 16 (gate 9) to
+## vertex 20 (gate 10) between about 0.38 and 0.61 of it (the min_speed jump; story 030 review O1).
+const GAP_LO: Vector2 = Vector2(-29.0, -13.0)
+const GAP_HI: Vector2 = Vector2(-22.0, -8.0)
+## Respawns on the shortcut, by along (m) back from a branch gate's along: just behind gate 8, gate 9, gate 10.
+const BRANCH_BACK: float = 3.0
+const BRANCH_BACK_LONG: float = 5.0
+## A lateral offset (m) from a respawn / grid slot to the near edge of a feature: inside and outside the kart
+## radius (BF.KART_RADIUS = 1).
+const EDGE_NEAR: float = 0.8
+const EDGE_FAR: float = 1.2
+## Half size (m) of the feature patches beside a footprint.
+const SIDE_PATCH_HALF: float = 2.0
+## Sliding box mover offsets (m) from the respawn: half extents 1 + kart radius 1 = 2 m reach.
+const MOVER_NEAR: float = 1.5
+const MOVER_FAR: float = 2.5
+const MOVER_SLIDE: float = 15.0
+const MOVER_PERIOD: float = 4.0
+const MOVER_KEY_T: float = 2.0
+## Rotating bar: half extents, its swing (degrees) and the respawn's distance (m) from the pivot at a 90-degree yaw.
+const BAR_HALF: Vector3 = Vector3(5.0, 0.5, 0.5)
+const BAR_SWING_DEG: float = 120.0
+const BAR_REACH: float = 4.0
+## Grid capsule cases: bump radii across slots 0 and 1 (5 m apart), a long capsule along a column (slots 0 and 2,
+## about 8.2 m apart), and a collision radius that must not count.
+const BUMP_ACROSS_OK: float = 2.0
+const BUMP_ACROSS_WIDE: float = 2.4
+const HALF_LENGTH_LONG: float = 3.5
+const HALF_LENGTH_OK: float = 2.5
+const WIDE_COLLISION_RADIUS: float = 3.0
+const MARGIN_OK: float = 3.2
+const MARGIN_WIDE: float = 3.4
+## First-corner boundary step (m) and an angle above gate 1's 45-degree turn.
+const CORNER_STEP: float = 0.05
+const ANGLE_ABOVE_GATE_1: float = 46.0
+## Gate 0 yawed (degrees) for the grid_behind clause tests; a pose 1 m behind the line, 5 m outward.
+const LINE_YAW_DEG: float = 30.0
+const BESIDE_LINE: Vector3 = Vector3(5.0, 0.0, -1.0)
+## A main vertex half a lap and more before the line (s = 14 c) yet behind gate 0's yawed plane.
+const HAIRPIN_VERTEX: int = 14
+## Gate 0 moved this fraction of the way from vertex 0 to vertex 1 (off a vertex).
+const LINE_OFF_VERTEX: float = 0.1
+## wrap_s boundary: within and beyond S_EPSILON below the lap.
+const WRAP_LAP: float = 100.0
+const WRAP_IN: float = 0.0005
+const WRAP_OUT: float = 0.002
+## The kick: a small branch from main vertex 1 to vertex 3, bulging KICK_OUT m outward at vertex 2.
+const KICK_OUT: float = 10.0
 
 var _queries: Array[CollisionQuery] = []
 var _settings: CourseBuildSettings = null
@@ -189,18 +247,55 @@ func _strip_ground() -> TrackCollisionData:
 
 ## A road plane with a hole (no ground) for |x| < HOLE_HALF_X, z > HOLE_Z.
 func _holed_ground() -> TrackCollisionData:
-	var data: TrackCollisionData = TrackCollisionData.new()
-	data.ground_faces = PackedVector3Array()
-	data.surface_of_face = PackedInt32Array()
-	var h: float = BF.GROUND_HALF
-	var south_half: float = (HOLE_Z + h) / 2.0
-	BF.add_patch(data, Vector3(0.0, BF.ROAD_Y, HOLE_Z - south_half), Vector3.RIGHT, h, south_half, 0.0, 0.0, BF.ROAD_ID)
-	var north_half: float = (h - HOLE_Z) / 2.0
-	var side_half: float = (h - HOLE_HALF_X) / 2.0
-	for sx in [-1.0, 1.0]:
-		BF.add_patch(data, Vector3(sx * (HOLE_HALF_X + side_half), BF.ROAD_Y, HOLE_Z + north_half), Vector3.RIGHT, side_half,
-				north_half, 0.0, 0.0, BF.ROAD_ID)
-	return data
+	return BF.ground_with_hole(Vector2(-HOLE_HALF_X, HOLE_Z), Vector2(HOLE_HALF_X, BF.GROUND_HALF))
+
+
+## The shortcut's cumulative along (m) per polyline point (gate 8, 9, 10 sit at points 1, 2, 3).
+func _short_cum() -> PackedFloat64Array:
+	var pts: PackedVector3Array = BF.short_points()
+	var out: PackedFloat64Array = PackedFloat64Array([0.0])
+	for j in range(1, pts.size()):
+		out.append(out[j - 1] + pts[j - 1].distance_to(pts[j]))
+	return out
+
+
+## The point at [param along] on the shortcut polyline.
+func _on_short(along: float) -> Vector3:
+	var pts: PackedVector3Array = BF.short_points()
+	var cum: PackedFloat64Array = _short_cum()
+	for j in range(1, pts.size()):
+		if along <= cum[j]:
+			return pts[j - 1].lerp(pts[j], (along - cum[j - 1]) / (cum[j] - cum[j - 1]))
+	return pts[pts.size() - 1]
+
+
+## The shortcut's s at [param along] (its s_main runs from 8 c to 24 c in proportion to along).
+func _short_s(along: float) -> float:
+	var cum: PackedFloat64Array = _short_cum()
+	return _chord() * (BF.SHORT_FORK_VERTEX + along / cum[cum.size() - 1] * (BF.SHORT_MERGE_VERTEX - BF.SHORT_FORK_VERTEX))
+
+
+## A box mover [param id] (half extents 1) sliding along z through [param at] + [param side] (x offset).
+func _slider(id: int, at: Vector3, side: float) -> MoverDef:
+	var m: MoverDef = MoverDef.new()
+	m.id = id
+	m.period = MOVER_PERIOD
+	m.shape = MoverDef.Shape.BOX
+	m.half_extents = Vector3.ONE
+	m.key_t = PackedFloat32Array([0.0, MOVER_KEY_T])
+	m.key_pos = PackedVector3Array([at + Vector3(side, 0.0, MOVER_SLIDE), at + Vector3(side, 0.0, -MOVER_SLIDE)])
+	m.key_rot = PackedVector4Array([Vector4(0, 0, 0, 1), Vector4(0, 0, 0, 1)])
+	return m
+
+
+func _with_movers(movers: Array[MoverDef]) -> CourseBuildContext:
+	var radii: Array[float] = [BF.KART_RADIUS]
+	return BF.context(radii, movers)
+
+
+## A copy of [param pose] yawed [param deg] degrees about its up axis.
+func _yawed(pose: Transform3D, deg: float) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, deg_to_rad(deg)) * pose.basis, pose.origin)
 
 
 func _respawn_pos(_course: CourseData, kk: int, a: CourseAuthoring) -> int:
@@ -637,7 +732,7 @@ func test_respawn_clear_fails_in_a_hazard_and_in_a_mover_swept_volume() -> void:
 	# Hazard over kk 20 (vertex 8).
 	var a: CourseAuthoring = BF.shortcut()
 	a.areas.append(_hazard_area(&"hazard_speed_gated", _vp(8)))
-	_expect(_build(a), CourseBuilder.CHECK_RESPAWN_CLEAR, FAIL, "respawn 20 is inside hazard area 0")
+	_expect(_build(a), CourseBuilder.CHECK_RESPAWN_CLEAR, FAIL, "respawn 20 is within 1.000 m of hazard area 0")
 	# A fall boundary over it is not a hazard.
 	var b: CourseAuthoring = BF.shortcut()
 	b.areas.append(_hazard_area(&"fall_boundary", _vp(8)))
@@ -669,7 +764,7 @@ func test_respawn_main_fails_on_a_branch_respawn_in_a_min_speed_run_up() -> void
 	# Arrange: the shortcut becomes speed-gated; its gates use kk 20 on main.
 	var a: CourseAuthoring = BF.shortcut()
 	a.routes[1].min_speed = GATED_MIN_SPEED
-	_expect(_build(a), CourseBuilder.CHECK_RESPAWN_MAIN, PASS, "3 gate(s) on min_speed branches")
+	_expect(_build(a), CourseBuilder.CHECK_RESPAWN_MAIN, PASS, "3 gate(s) in min_speed run-ups")
 	# A respawn on the branch (between R_SHORT vertices 12 and 16) named by gate 9.
 	var pts: PackedVector3Array = BF.short_points()
 	var on_branch: Vector3 = (pts[1] + pts[2]) / 2.0
@@ -783,21 +878,35 @@ func test_grid_ground_fails_off_the_ground() -> void:
 	_expect(_build(BF.shortcut(), g), CourseBuilder.CHECK_GRID_GROUND, FAIL, "grid slot 8 stands on surface id 1 (grass)")
 
 
-func test_grid_spacing_uses_the_largest_vehicle_radius() -> void:
-	# Slots 0 and 1 are 2 x GRID_LATERAL = 5 m apart: radii (1.0, 1.6) need 3.7 m, (1.0, 2.4) need 5.3 m.
-	var ok_radii: Array[float] = [1.0, 1.6]
-	var wide_radii: Array[float] = [1.0, 2.4]
-	_expect(_build(BF.shortcut(), null, BF.context(ok_radii)), CourseBuilder.CHECK_GRID_SPACING, PASS, "3.700 m")
-	_expect(_build(BF.shortcut(), null, BF.context(wide_radii)), CourseBuilder.CHECK_GRID_SPACING, FAIL,
-			"grid slots 0 and 1 are 5.000 m apart (min 5.300 m)")
+func test_grid_spacing_uses_the_bump_capsule() -> void:
+	# Owner decision 2026-12-04: across 2 x bump_radius + margin, along a column 2 x (bump_radius + half length) +
+	# margin. Slots 0 and 1 are 5 m apart across (2 x GRID_LATERAL), slots 0 and 2 about 8.2 m along.
+	var ctx: CourseBuildContext = BF.context()
+	ctx.vehicles[0].bump_radius = BUMP_ACROSS_OK
+	_expect(_build(BF.shortcut(), null, ctx), CourseBuilder.CHECK_GRID_SPACING, PASS, "4.500 m across")
+	ctx.vehicles[0].bump_radius = BUMP_ACROSS_WIDE
+	_expect(_build(BF.shortcut(), null, ctx), CourseBuilder.CHECK_GRID_SPACING, FAIL,
+			"5.000 m across (need 6.300 m along or 5.300 m across)")
+	# Along a column: half length 3.5 needs 9.2 m along; 2.5 needs 7.2 m.
+	var long_ctx: CourseBuildContext = BF.context()
+	long_ctx.vehicles[0].bump_half_length = HALF_LENGTH_LONG
+	_expect(_build(BF.shortcut(), null, long_ctx), CourseBuilder.CHECK_GRID_SPACING, FAIL, "grid slots 0 and 2 are")
+	long_ctx.vehicles[0].bump_half_length = HALF_LENGTH_OK
+	_expect(_build(BF.shortcut(), null, long_ctx), CourseBuilder.CHECK_GRID_SPACING, PASS)
+	# The largest capsule over every vehicle counts; the collision radius does not.
+	var two: Array[float] = [WIDE_COLLISION_RADIUS, BF.KART_RADIUS]
+	var mixed: CourseBuildContext = BF.context(two)
+	_expect(_build(BF.shortcut(), null, mixed), CourseBuilder.CHECK_GRID_SPACING, PASS)
+	mixed.vehicles[1].bump_radius = BUMP_ACROSS_WIDE
+	_expect(_build(BF.shortcut(), null, mixed), CourseBuilder.CHECK_GRID_SPACING, FAIL, "grid slots 0 and 1 are")
 
 
 func test_grid_spacing_margin_boundary() -> void:
-	# Radius 1: 2 + margin against the 5 m pair.
-	_settings.grid_spacing_margin_m = 2.9
+	# Bump radius 0.85: 1.7 + margin against the 5 m pair across.
+	_settings.grid_spacing_margin_m = MARGIN_OK
 	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_GRID_SPACING, PASS)
-	_settings.grid_spacing_margin_m = 3.1
-	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_GRID_SPACING, FAIL, "min 5.100 m")
+	_settings.grid_spacing_margin_m = MARGIN_WIDE
+	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_GRID_SPACING, FAIL, "or 5.100 m across")
 
 
 func test_first_corner_boundary_and_angle() -> void:
@@ -816,7 +925,7 @@ func test_input_context_fails_on_an_unusable_vehicle() -> void:
 	var zero: Array[float] = [1.0, 0.0]
 	var result: CourseBuildResult = _build(BF.shortcut(), null, BF.context(zero))
 	_expect(result, CourseBuilder.CHECK_INPUT_CONTEXT, FAIL, "radius is not finite and > 0")
-	_expect(result, CourseBuilder.CHECK_GRID_SPACING, NA)
+	_expect(result, CourseBuilder.CHECK_RESPAWN_CLEAR, NA, "no usable vehicle radius")
 	assert_bool(result.ok()).is_false()
 
 
@@ -876,11 +985,299 @@ func test_every_new_line_passes_on_the_legal_shortcut() -> void:
 	assert_int(CourseBuilder.BUILDER_VERSION).is_equal(2)
 	var c: CourseData = result.course
 	assert_int(c.routes.size()).is_equal(2)
-	# Determinism: a second build gives the same routes.
+	# Determinism: a second build gives the same tables on every route.
 	var again: CourseData = _build(BF.shortcut(), _features_ground()).course
-	for f in ["pos", "tangent", "up", "half_left", "half_right", "clear_left", "clear_right", "edge_flags", "s_main",
-			"span_from", "span_to", "span_kind", "span_ref", "span_next"]:
-		assert_bool(c.routes[0].get(f) == again.routes[0].get(f)).override_failure_message(f).is_true()
+	for i in c.routes.size():
+		for f in ["pos", "tangent", "up", "half_left", "half_right", "clear_left", "clear_right", "edge_flags", "s_main",
+				"span_from", "span_to", "span_lat_lo", "span_lat_hi", "span_value", "span_kind", "span_ref", "span_side",
+				"span_next"]:
+			assert_bool(c.routes[i].get(f) == again.routes[i].get(f)).override_failure_message("route %d %s" % [i, f]).is_true()
+
+
+# --- story 030 review (owner decisions 2026-12-04 ~15:00; LP and QL findings) -------------------------
+
+func test_routes_warns_when_a_cpu_route_leaves_main_road() -> void:
+	# Arrange: the strip cpu route lies 270 m off main, so its s_main is read where main has no road.
+	var a: CourseAuthoring = BF.shortcut()
+	a.add_route(&"strip", CourseRoute.KIND_CPU, PackedVector3Array([Vector3(-STRIP_HALF, BF.ROAD_Y, STRIP_Z),
+			Vector3(STRIP_HALF, BF.ROAD_Y, STRIP_Z)]))
+	# Act
+	var result: CourseBuildResult = _build(a, _strip_ground())
+	# Assert: WARN, still a course
+	_expect(result, CourseBuilder.CHECK_ROUTES, WARN, "route strip sample 0 lies")
+	assert_bool(result.ok()).is_true()
+	# A closed cpu route on main's line stays PASS.
+	var b: CourseAuthoring = BF.shortcut()
+	b.add_route(&"cpu_loop", CourseRoute.KIND_CPU, BF.main_points()).closed = true
+	_expect(_build(b), CourseBuilder.CHECK_ROUTES, PASS)
+
+
+func test_gate_0_off_a_vertex_has_s_exactly_zero() -> void:
+	# Arrange: gate 0 and respawn 10 moved off vertex 0 along the first chord.
+	var a: CourseAuthoring = BF.shortcut()
+	var at: Vector3 = _vp(0).lerp(_vp(1), LINE_OFF_VERTEX)
+	BF.gate(a, 0).pose.origin = at
+	a.respawns[BF.RESPAWN_INDICES.find(10)].pose.origin = at
+	# Act
+	var result: CourseBuildResult = _build(a)
+	# Assert: s 0.0 exactly (no float noise read as a full lap), and gate 1 takes respawn 10 at s 0
+	assert_bool(result.ok()).override_failure_message(_all_text(result)).is_true()
+	assert_float(result.course.gate_s[0]).is_equal(0.0)
+	assert_int(result.course.gate_respawn[1]).is_equal(_respawn_pos(result.course, 10, a))
+
+
+func test_wrap_s_snaps_within_s_epsilon_of_the_lap_to_the_line() -> void:
+	assert_float(CourseBuilder.wrap_s(WRAP_LAP - WRAP_IN, 0.0, WRAP_LAP)).is_equal(0.0)
+	assert_float(CourseBuilder.wrap_s(WRAP_LAP - WRAP_OUT, 0.0, WRAP_LAP)).is_equal_approx(WRAP_LAP - WRAP_OUT, 1e-9)
+
+
+func test_structure_is_not_assessed_with_an_unknown_kk_next() -> void:
+	# Arrange: gate 3 links to a gate that does not exist, so reachability cannot be read.
+	var a: CourseAuthoring = BF.shortcut()
+	BF.gate(a, 3).next = PackedInt32Array([77])
+	# Act
+	var result: CourseBuildResult = _build(a)
+	# Assert
+	_expect(result, CourseBuilder.CHECK_NEXT_LINKS, FAIL)
+	_expect(result, CourseBuilder.CHECK_STRUCTURE, NA, "reachability is unknown")
+
+
+func test_second_group_0_gate_may_use_a_respawn_behind_the_line() -> void:
+	# Owner decision 2026-12-04: the wrap allowance covers every group-0 gate. The second line gate (s 0) names
+	# respawn 40 (s 24 c): read across the wrap it is behind the line, not across it.
+	var a: CourseAuthoring = BF.two_line_gates()
+	BF.gate(a, BF.SECOND_LINE_INDEX).respawn = 40
+	var result: CourseBuildResult = _build(a)
+	assert_bool(result.ok()).override_failure_message(_all_text(result)).is_true()
+	_expect(result, CourseBuilder.CHECK_RESPAWN_LINE, PASS)
+	_expect(result, CourseBuilder.CHECK_RESPAWN_PROGRESS, PASS)
+	# The same respawn named by a group-1 gate near the line (gate 1) is across the line.
+	BF.gate(a, 1).respawn = 40
+	_expect(_build(a), CourseBuilder.CHECK_RESPAWN_LINE, FAIL, "gate 1 ")
+
+
+func test_respawn_main_allows_a_branch_respawn_past_the_speed_check() -> void:
+	# Arrange: the shortcut is speed-gated with a gap between gate 9 and gate 10; gate 10 (past the gap) uses a
+	# respawn just behind it on the branch.
+	var cum: PackedFloat64Array = _short_cum()
+	var a: CourseAuthoring = BF.shortcut()
+	a.routes[1].min_speed = GATED_MIN_SPEED
+	a.add_respawn(Transform3D(Basis.IDENTITY, _on_short(cum[3] - BRANCH_BACK)), 63)
+	BF.gate(a, 10).respawn = 63
+	var gap: TrackCollisionData = BF.ground_with_hole(GAP_LO, GAP_HI)
+	# Act / Assert: allowed; gates 8 and 9 are the run-up
+	_expect(_build(a, gap), CourseBuilder.CHECK_RESPAWN_MAIN, PASS, "2 gate(s) in min_speed run-ups")
+	# Gate 9, before the gap, on a branch respawn: FAIL, and gate 10 is still not named.
+	a.add_respawn(Transform3D(Basis.IDENTITY, _on_short(cum[2] - BRANCH_BACK_LONG)), 62)
+	BF.gate(a, 9).respawn = 62
+	var result: CourseBuildResult = _build(a, gap)
+	_expect(result, CourseBuilder.CHECK_RESPAWN_MAIN, FAIL, "gate 9 is in the run-up of min_speed branch shortcut")
+	assert_str(result.line(CourseBuilder.CHECK_RESPAWN_MAIN).message).not_contains("gate 10 ")
+	# Without the gap the whole branch is the run-up, so gate 10 fails too.
+	_expect(_build(a), CourseBuilder.CHECK_RESPAWN_MAIN, FAIL, "gate 10 is in the run-up")
+
+
+func test_hazard_clearance_is_inflated_by_the_kart_radius() -> void:
+	# Owner decision 2026-12-04: hazards grow by the largest kart radius for respawn_clear, as movers do.
+	var at: Vector3 = _vp(2)
+	var cases: Array = [
+		[_box_beside(at, EDGE_NEAR), FAIL], [_box_beside(at, EDGE_FAR), PASS],
+		[_cylinder_beside(at, EDGE_NEAR, 0.0), FAIL], [_cylinder_beside(at, EDGE_FAR, 0.0), PASS],
+		[_cylinder_beside(at, -GATED_RADIUS, 0.0), FAIL],
+		[_cylinder_beside(at, -GATED_RADIUS, EDGE_NEAR), FAIL], [_cylinder_beside(at, -GATED_RADIUS, EDGE_FAR), PASS],
+	]
+	for c in cases:
+		# Arrange: respawn 50 at vertex 2 and the case's hazard
+		var a: CourseAuthoring = BF.shortcut()
+		a.add_respawn(Transform3D(Basis.IDENTITY, at), 50)
+		a.areas.append(c[0])
+		# Act / Assert
+		_expect(_build(a), CourseBuilder.CHECK_RESPAWN_CLEAR, c[1], "respawn 50 is within 1.000 m of hazard area 0" if c[1] == FAIL else "")
+
+
+## A static box hazard (half 2) whose near face lies [param gap] m to the +x side of [param at].
+func _box_beside(at: Vector3, gap: float) -> CourseAuthoring.Area:
+	return _hazard_area(&"hazard_static", at + Vector3(gap + HAZARD_HALF.x, 0.0, 0.0))
+
+
+## A speed-gated cylinder hazard (radius 2, 4 m tall) whose side lies [param gap] m to the +x side of [param at]
+## (a negative gap puts at inside its radius), its base [param above] m above at (0: 1 m below at).
+func _cylinder_beside(at: Vector3, gap: float, above: float) -> CourseAuthoring.Area:
+	var cyl: CourseAuthoring.Area = CourseAuthoring.Area.new()
+	cyl.shape = CourseAuthoring.AREA_SHAPE_CYLINDER
+	var base_y: float = above if above > 0.0 else -BF.KART_RADIUS
+	cyl.pose = Transform3D(Basis.IDENTITY, at + Vector3(gap + GATED_RADIUS, base_y, 0.0))
+	cyl.radius = GATED_RADIUS
+	cyl.half_height = GATED_RADIUS
+	cyl.kind = &"hazard_speed_gated"
+	cyl.param = GATED_MIN_SPEED
+	return cyl
+
+
+func test_footprint_reaches_the_kart_radius() -> void:
+	# A respawn on road with a boost pad EDGE_NEAR m to its right: the footprint point 1 m out is on the pad.
+	for c in [[EDGE_NEAR, FAIL], [EDGE_FAR, PASS]]:
+		var at: Vector3 = _vp(2)
+		var g: TrackCollisionData = BF.ground()
+		BF.add_patch(g, at + Vector3(c[0] + SIDE_PATCH_HALF, 0.0, 0.0), Vector3.RIGHT, SIDE_PATCH_HALF, SIDE_PATCH_HALF,
+				PATCH_LIFT, PATCH_LIFT, BF.PAD_ID)
+		var a: CourseAuthoring = BF.shortcut()
+		a.add_respawn(Transform3D(Basis.IDENTITY, at), 50)
+		_expect(_build(a, g), CourseBuilder.CHECK_RESPAWN_GROUND, c[1], "respawn 50 stands on a boost_pad" if c[1] == FAIL else "")
+	# A grid slot with grass EDGE_NEAR m to its left (outward, away from slot 9 GRID_LATERAL x 2 m to its right).
+	for c in [[EDGE_NEAR, FAIL], [EDGE_FAR, PASS]]:
+		var pose: Transform3D = BF.grid_pose(BF.R_MAIN, 8)
+		var left: Vector3 = -pose.basis.x.normalized()
+		var g: TrackCollisionData = BF.ground()
+		BF.add_patch(g, pose.origin + left * (c[0] + SIDE_PATCH_HALF), left, SIDE_PATCH_HALF, SIDE_PATCH_HALF, PATCH_LIFT,
+				PATCH_LIFT, BF.GRASS_ID)
+		_expect(_build(BF.shortcut(), g), CourseBuilder.CHECK_GRID_GROUND, c[1], "grid slot 8 stands on surface id 1" if c[1] == FAIL else "")
+
+
+func test_mover_clearance_margin_and_rotation() -> void:
+	# A box (half 1) sliding past respawn 30 MOVER_NEAR m to the side comes within the kart radius; MOVER_FAR does not.
+	var at: Vector3 = _vp(16)
+	var near: Array[MoverDef] = [_slider(3, at, MOVER_NEAR)]
+	var far: Array[MoverDef] = [_slider(3, at, MOVER_FAR)]
+	_expect(_build(BF.shortcut(), null, _with_movers(near)), CourseBuilder.CHECK_RESPAWN_CLEAR, FAIL, "respawn 30 is inside mover 3's")
+	_expect(_build(BF.shortcut(), null, _with_movers(far)), CourseBuilder.CHECK_RESPAWN_CLEAR, PASS)
+	# A 10 m bar swinging 0 -> 120 degrees about its centre: a respawn BAR_REACH m out at the 90-degree yaw is clear
+	# of both key poses and is hit only between them.
+	var pivot: Vector3 = _vp(20) + Vector3.UP * BAR_HALF.y
+	var bar: MoverDef = MoverDef.new()
+	bar.id = 4
+	bar.period = MOVER_PERIOD
+	bar.shape = MoverDef.Shape.BOX
+	bar.half_extents = BAR_HALF
+	bar.key_t = PackedFloat32Array([0.0, MOVER_KEY_T])
+	bar.key_pos = PackedVector3Array([pivot, pivot])
+	var q: Quaternion = Quaternion(Vector3.UP, deg_to_rad(BAR_SWING_DEG))
+	bar.key_rot = PackedVector4Array([Vector4(0, 0, 0, 1), Vector4(q.x, q.y, q.z, q.w)])
+	assert_str(bar.layout_error()).is_empty()
+	var a: CourseAuthoring = BF.shortcut()
+	a.add_respawn(Transform3D(Basis.IDENTITY, _vp(20) + Basis(Vector3.UP, deg_to_rad(90.0)) * Vector3.RIGHT * BAR_REACH), 35)
+	var bars: Array[MoverDef] = [bar]
+	_expect(_build(a, null, _with_movers(bars)), CourseBuilder.CHECK_RESPAWN_CLEAR, FAIL, "respawn 35 is inside mover 4's")
+
+
+func test_respawn_drop_cross_route_and_open_route() -> void:
+	var cum: PackedFloat64Array = _short_cum()
+	# Cross-route: main (DROP) gate 5 (s 20 c) on a shortcut respawn: d = gate s - respawn s.
+	var far_along: float = (cum[2] + cum[3]) / 2.0
+	var near_along: float = cum[3] - BRANCH_BACK
+	assert_bool(_chord() * 20.0 - _short_s(far_along) > OWNER_RESPAWN_DROP_MAX_M).is_true()
+	assert_bool(_chord() * 20.0 - _short_s(near_along) < OWNER_RESPAWN_DROP_MAX_M).is_true()
+	for c in [[far_along, FAIL], [near_along, PASS]]:
+		var a: CourseAuthoring = _dense_respawns()
+		a.add_respawn(Transform3D(Basis.IDENTITY, _on_short(c[0])), 64)
+		BF.gate(a, 5).respawn = 64
+		_expect(_build(a, _holed_ground()), CourseBuilder.CHECK_RESPAWN_DROP, c[1], "gate 5 on route main" if c[1] == FAIL else "")
+	# Open route: the gap gives the shortcut DROP edges; its gates on respawns along it, d = |along difference|.
+	var gap: TrackCollisionData = BF.ground_with_hole(GAP_LO, GAP_HI)
+	var b: CourseAuthoring = BF.shortcut()
+	for k in 3:
+		b.add_respawn(Transform3D(Basis.IDENTITY, _on_short(cum[k + 1] - BRANCH_BACK)), 61 + k)
+		BF.gate(b, BF.SHORT_INDICES[k]).respawn = 61 + k
+	_expect(_build(b, gap), CourseBuilder.CHECK_RESPAWN_DROP, PASS)
+	# Gate 9 on the respawn ahead of it (19.9 m, along the open route; no wrap).
+	BF.gate(b, 9).respawn = 63
+	_expect(_build(b, gap), CourseBuilder.CHECK_RESPAWN_DROP, PASS)
+	# Gate 10 on the respawn behind gate 8 (48.9 m back).
+	BF.gate(b, 10).respawn = 61
+	_expect(_build(b, gap), CourseBuilder.CHECK_RESPAWN_DROP, FAIL, "gate 10 on route shortcut")
+
+
+func test_fallback_wraps_to_the_last_main_respawn() -> void:
+	# Arrange: no main respawn on the line (respawn 10 removed); a kick branch off vertices 1 to 3 carries respawn 5
+	# (s 2 c), below every main respawn's s, so its fallback wraps to the last main respawn (40, s 24 c).
+	var a: CourseAuthoring = BF.shortcut()
+	a.respawns.remove_at(BF.RESPAWN_INDICES.find(10))
+	var bump: Vector3 = BF.vertex_point(BF.R_MAIN + KICK_OUT, 2)
+	a.add_route(&"kick", CourseRoute.KIND_BRANCH, PackedVector3Array([_vp(1), bump, _vp(3)]))
+	a.add_respawn(Transform3D(Basis.IDENTITY, bump), 5)
+	# Act
+	var result: CourseBuildResult = _build(a)
+	# Assert
+	assert_bool(result.ok()).override_failure_message(_all_text(result)).is_true()
+	var c: CourseData = result.course
+	assert_int(c.respawn_fallback[_respawn_pos(c, 5, a)]).is_equal(_respawn_pos(c, 40, a))
+
+
+func test_grid_behind_fails_on_each_clause_alone() -> void:
+	# Plane clause: gate 0 yawed 30 degrees; a pose 1 m behind the line and 5 m outward is in front of its plane
+	# though under half a lap before the line. With gate 0 square the same pose passes.
+	var beside: Vector3 = _vp(0) + BESIDE_LINE
+	var a: CourseAuthoring = BF.shortcut()
+	for gp in a.grid:
+		if gp.slot == 3:
+			gp.pose.origin = beside
+	_expect(_build(a), CourseBuilder.CHECK_GRID_BEHIND, PASS)
+	BF.gate(a, 0).pose = _yawed(BF.gate(a, 0).pose, LINE_YAW_DEG)
+	_expect(_build(a), CourseBuilder.CHECK_GRID_BEHIND, FAIL, "grid slot 3 is not behind gate 0 (1.")
+	# Half-lap clause: with the same yawed gate 0, a pose at main vertex 14 lies behind its plane (a negative plane
+	# distance) yet more than half a lap before the line.
+	var b: CourseAuthoring = BF.shortcut()
+	BF.gate(b, 0).pose = _yawed(BF.gate(b, 0).pose, LINE_YAW_DEG)
+	for gp in b.grid:
+		if gp.slot == 5:
+			gp.pose = BF.vertex_pose(BF.R_MAIN, HAIRPIN_VERTEX)
+	_expect(_build(b), CourseBuilder.CHECK_GRID_BEHIND, FAIL, "grid slot 5 is not behind gate 0 (-")
+
+
+func test_first_corner_two_links_out_and_its_boundary() -> void:
+	# Above 45 degrees gate 1 is no corner; gate 2 (90 degrees, 8 c) is, two links from gate 0.
+	_settings.first_corner_angle_deg = ANGLE_ABOVE_GATE_1
+	var eight: float = _chord() * 8.0
+	_settings.first_corner_min_m = eight - CORNER_STEP
+	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_FIRST_CORNER, PASS, "1 first corner(s)")
+	_settings.first_corner_min_m = eight + CORNER_STEP
+	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_FIRST_CORNER, FAIL, "gate 2 turns 90.0 deg from gate 0")
+
+
+func test_input_context_fails_on_each_unusable_entry() -> void:
+	var null_surface: CourseBuildContext = BF.context()
+	null_surface.surfaces.types.append(null)
+	var bad_mover: MoverDef = MoverDef.new()
+	var movers: Array[MoverDef] = [bad_mover]
+	var radii: Array[float] = [BF.KART_RADIUS]
+	var null_vehicle: CourseBuildContext = BF.context()
+	null_vehicle.vehicles.append(null)
+	var bad_bump: CourseBuildContext = BF.context()
+	bad_bump.vehicles[0].bump_radius = 0.0
+	var cases: Array = [
+		[null_surface, "a SurfaceSet entry is null"],
+		[BF.context(radii, movers), "a mover entry is null or its layout is not valid"],
+		[null_vehicle, "a vehicle entry is null or its radius"],
+		[bad_bump, "bump_radius is not finite and > 0"],
+	]
+	for c in cases:
+		var result: CourseBuildResult = _build(BF.shortcut(), null, c[0])
+		_expect(result, CourseBuilder.CHECK_INPUT_CONTEXT, FAIL, c[1])
+		assert_bool(result.ok()).is_false()
+
+
+func test_context_takes_the_largest_vehicle_values() -> void:
+	# Arrange: the larger vehicle first, then a smaller one, with different capsules.
+	var radii: Array[float] = [BUMP_ACROSS_WIDE, BF.KART_RADIUS]
+	var ctx: CourseBuildContext = BF.context(radii)
+	ctx.vehicles[1].bump_radius = BUMP_ACROSS_OK
+	ctx.vehicles[0].bump_half_length = HALF_LENGTH_OK
+	# Assert
+	assert_float(ctx.largest_kart_radius()).is_equal(BUMP_ACROSS_WIDE)
+	assert_float(ctx.largest_bump_radius()).is_equal(BUMP_ACROSS_OK)
+	assert_float(ctx.largest_bump_half_length()).is_equal(HALF_LENGTH_OK)
+	_expect(_build(BF.shortcut(), null, ctx), CourseBuilder.CHECK_INPUT_CONTEXT, PASS, "largest radius 2.400 m")
+	ctx.vehicles.append(null)
+	assert_bool(is_nan(ctx.largest_kart_radius()) and is_nan(ctx.largest_bump_radius())
+			and is_nan(ctx.largest_bump_half_length())).is_true()
+
+
+func test_settings_validate_rejects_a_scan_range_under_the_spacing() -> void:
+	var s: CourseBuildSettings = CourseBuildSettings.new()
+	s.lateral_scan_range_m = s.sample_spacing_m / 2.0
+	assert_str("\n".join(s.validate())).contains("lateral_scan_range_m")
+	s.lateral_scan_range_m = s.sample_spacing_m
+	assert_str(", ".join(s.validate())).is_empty()
 
 
 # --- settings (owner decision 2026-12-04) -------------------------------------------------------

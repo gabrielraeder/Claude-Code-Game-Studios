@@ -82,6 +82,14 @@ const PAD_ID: int = 7
 const RAMP_ID: int = 8
 ## Collision radius (m) of the fixture kart (VehicleStats.radius default).
 const KART_RADIUS: float = 1.0
+## Kart-to-kart capsule of the fixture vehicles (VehicleStats.bump_radius / bump_half_length), set explicitly so
+## the grid spacing tests do not lean on VehicleStats defaults.
+const BUMP_RADIUS: float = 0.85
+const BUMP_HALF_LENGTH: float = 0.5
+## A second group-0 gate (owner decision 2026-12-04: the wrap allowance covers every group-0 gate): its kk_index
+## and its radial offset (m) outward from main's line (a parallel lane through the line).
+const SECOND_LINE_INDEX: int = 50
+const SECOND_LINE_OFFSET: float = 8.0
 
 
 ## The point at [param vertex] of a MAIN_POINTS-gon of [param radius] at ROAD_Y.
@@ -238,10 +246,12 @@ static func surfaces() -> SurfaceSet:
 	return out
 
 
-## A VehicleStats with collision radius [param radius].
+## A VehicleStats with collision radius [param radius] and the BUMP_RADIUS / BUMP_HALF_LENGTH capsule.
 static func vehicle(radius: float) -> VehicleStats:
 	var v: VehicleStats = VehicleStats.new()
 	v.radius = radius
+	v.bump_radius = BUMP_RADIUS
+	v.bump_half_length = BUMP_HALF_LENGTH
 	return v
 
 
@@ -260,6 +270,33 @@ static func ground() -> TrackCollisionData:
 	data.surface_of_face = PackedInt32Array()
 	add_patch(data, Vector3(0.0, ROAD_Y, 0.0), Vector3.BACK, GROUND_HALF, GROUND_HALF, 0.0, 0.0, ROAD_ID)
 	return data
+
+
+## A road plane like ground() with no ground in the rectangle x in [lo.x, hi.x], z in [lo.y, hi.y] (four road
+## rectangles around it; an empty one is skipped).
+static func ground_with_hole(lo: Vector2, hi: Vector2) -> TrackCollisionData:
+	var data: TrackCollisionData = TrackCollisionData.new()
+	data.ground_faces = PackedVector3Array()
+	data.surface_of_face = PackedInt32Array()
+	var h: float = GROUND_HALF
+	for rect in [[Vector2(-h, -h), Vector2(h, lo.y)], [Vector2(-h, hi.y), Vector2(h, h)],
+			[Vector2(-h, lo.y), Vector2(lo.x, hi.y)], [Vector2(hi.x, lo.y), Vector2(h, hi.y)]]:
+		var a: Vector2 = rect[0]
+		var b: Vector2 = rect[1]
+		if b.x > a.x and b.y > a.y:
+			add_patch(data, Vector3((a.x + b.x) / 2.0, ROAD_Y, (a.y + b.y) / 2.0), Vector3.RIGHT, (b.x - a.x) / 2.0,
+					(b.y - a.y) / 2.0, 0.0, 0.0, ROAD_ID)
+	return data
+
+
+## The shortcut course plus a second group-0 gate, SECOND_LINE_INDEX, SECOND_LINE_OFFSET m outward of the line on a
+## parallel lane: gate 7 links to [0, SECOND_LINE_INDEX] and the second line gate links to gate 1. Every line passes.
+static func two_line_gates() -> CourseAuthoring:
+	var a: CourseAuthoring = shortcut()
+	gate(a, MAIN_GATES - 1).next = PackedInt32Array([0, SECOND_LINE_INDEX])
+	a.add_gate(vertex_pose(R_MAIN + SECOND_LINE_OFFSET, 0), SECOND_LINE_INDEX, CourseData.LAP_GROUP, GATE_WIDTH, GATE_HEIGHT,
+			PackedInt32Array([1]), MAIN_KEYS.has(0))
+	return a
 
 
 ## Adds an up-facing quad to [param data]: centred on [param centre], [param half_len] along the horizontal
