@@ -1,6 +1,6 @@
 #pragma once
 /// CourseRuntime: the run-time course (core-rebuild story 031; ADR-0004 section 4 and Key Interfaces as amended by ADR-0007,
-/// ADR-0007 section 1 "Course runtime"). Built with the bound static `create(CourseData.pack_native())`; the progress tuning
+/// ADR-0007 section 1 "Course runtime"; story 032 adds the lap rule's max_lap, respawn, relocate by search and grid setup). Built with the bound static `create(CourseData.pack_native())`; the progress tuning
 /// comes from `reload_config(CourseTuning.pack_native())` (ADR-0007 section 2). Story 031 covers the gate tables and the
 /// progress rule (sector cursor, smoothing, wrong way, off course, relocate); routes, poses, respawn and grid setup are added by
 /// the stories that need them. `progress` and `relocate` are bound for unit tests; in the race they run inside RaceSim.
@@ -13,6 +13,7 @@
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
+#include <godot_cpp/variant/transform3d.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 #include <godot_cpp/variant/vector3.hpp>
 
@@ -52,6 +53,28 @@ public:
 	/// (ADR-0004 section 4 "Relocation"): sets the cursor with no search, credits nothing, keeps lap and key state, snaps distance.
 	/// False (refused) when unbuilt, on a null `p`, an invalid sector or a non-finite position.
 	bool relocate(const Ref<CourseProgress> &p_progress, int64_t p_sector_gate, int64_t p_sector_link, const Vector3 &p_position);
+	/// GDScript: `relocate_search(p: CourseProgress, position: Vector3) -> bool`. A teleport with no baked sector (story 032):
+	/// relocate to the full-search sector at `position`, keeping lap and key state. False (refused) when unbuilt, on a null
+	/// `p` or a non-finite position, or when every sector is degenerate there.
+	bool relocate_search(const Ref<CourseProgress> &p_progress, const Vector3 &p_position);
+	/// GDScript: `respawn_index(p: CourseProgress, fallback: bool) -> int`. The respawn `p` uses (ADR-0004 section 9, GDD
+	/// 3.3.5): gate_respawn[safe_gate], or its fallback on main. -1 (refused) when unbuilt, on a null `p` or a foreign safe gate.
+	int64_t respawn_index(const Ref<CourseProgress> &p_progress, bool p_fallback) const;
+	/// GDScript: `respawn_pose(p: CourseProgress, fallback: bool) -> Transform3D`. The pose of respawn_index (origin on the
+	/// ground, +Y up, -Z travel). Transform3D() (refused) as respawn_index refuses.
+	Transform3D respawn_pose(const Ref<CourseProgress> &p_progress, bool p_fallback) const;
+	/// GDScript: `respawn_sector(p: CourseProgress, fallback: bool) -> Vector2i`. The baked (gate, link) of respawn_index.
+	/// (-1, -1) (refused) as respawn_index refuses.
+	Vector2i respawn_sector(const Ref<CourseProgress> &p_progress, bool p_fallback) const;
+	/// GDScript: `respawn(p: CourseProgress, fallback: bool) -> bool`. Relocates `p` to respawn_index's sector at its pose
+	/// origin: no crossing credited, lap, max_lap and key state kept, distance snapped. False (refused) as respawn_index.
+	bool respawn(const Ref<CourseProgress> &p_progress, bool p_fallback);
+	/// GDScript: `init_grid_progress(p: CourseProgress, slot: int) -> bool`. Resets `p` to grid slot `slot` (0 is pole):
+	/// lap 0, max_lap 0, every key counted, distance = s - lap_length; the first forward line crossing gives lap 1 (ADR-0004
+	/// section 10). False (refused) when unbuilt, on a null `p` or a slot outside [0, GRID_SLOTS).
+	bool init_grid_progress(const Ref<CourseProgress> &p_progress, int64_t p_slot);
+	/// GDScript: `respawn_count() -> int`. -1 (refused) when unbuilt.
+	int64_t respawn_count() const;
 	/// GDScript: `sector_of(position: Vector3) -> Vector2i`. Tools and tests: the full search (gate, link) with the smallest
 	/// outside distance, the builder's `_sector_of` rule. (-1, -1) when every sector is degenerate there, or refused when
 	/// unbuilt or the position is not finite.

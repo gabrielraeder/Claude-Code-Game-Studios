@@ -135,6 +135,17 @@ const CourseKey COURSE_KEYS[] = {
 	{ "gate_prev_start", Variant::PACKED_INT32_ARRAY },
 	{ "gate_prev", Variant::PACKED_INT32_ARRAY },
 	{ "key_groups", Variant::PACKED_INT32_ARRAY },
+	{ "gate_respawn", Variant::PACKED_INT32_ARRAY },
+	{ "respawn_origin", Variant::PACKED_VECTOR3_ARRAY },
+	{ "respawn_x", Variant::PACKED_VECTOR3_ARRAY },
+	{ "respawn_y", Variant::PACKED_VECTOR3_ARRAY },
+	{ "respawn_z", Variant::PACKED_VECTOR3_ARRAY },
+	{ "respawn_sector_gate", Variant::PACKED_INT32_ARRAY },
+	{ "respawn_sector_link", Variant::PACKED_INT32_ARRAY },
+	{ "respawn_fallback", Variant::PACKED_INT32_ARRAY },
+	{ "grid_origin", Variant::PACKED_VECTOR3_ARRAY },
+	{ "grid_sector_gate", Variant::PACKED_INT32_ARRAY },
+	{ "grid_sector_link", Variant::PACKED_INT32_ARRAY },
 };
 
 /// The key and Variant type checks, the schema version and lap_length.
@@ -249,6 +260,84 @@ String key_groups_problem(const Dictionary &p_packed) {
 	return String();
 }
 
+/// True when (p_gate, p_link) is a sector of the packed link table (validated already).
+bool packed_sector_ok(const PackedInt32Array &p_next_start, int64_t p_gates, int64_t p_gate, int64_t p_link) {
+	return p_gate >= 0 && p_gate < p_gates && p_link >= 0 && p_link < (int64_t)p_next_start[p_gate + 1] - (int64_t)p_next_start[p_gate];
+}
+
+/// The respawn tables (story 032): at least one respawn, equal sizes, finite poses, valid sectors, every gate_respawn and
+/// fallback in range, and every fallback its own fallback (a fallback is a main respawn, so a fallback never loops).
+String respawn_tables_problem(const Dictionary &p_packed, int64_t p_gates) {
+	const PackedInt32Array next_start = p_packed["gate_next_start"];
+	const PackedInt32Array gate_respawn = p_packed["gate_respawn"];
+	const PackedVector3Array origin = p_packed["respawn_origin"];
+	const PackedVector3Array bx = p_packed["respawn_x"];
+	const PackedVector3Array by = p_packed["respawn_y"];
+	const PackedVector3Array bz = p_packed["respawn_z"];
+	const PackedInt32Array sg = p_packed["respawn_sector_gate"];
+	const PackedInt32Array sl = p_packed["respawn_sector_link"];
+	const PackedInt32Array fb = p_packed["respawn_fallback"];
+	const int64_t n = origin.size();
+	if (n < 1) {
+		return String("packed key 'respawn_origin' has no respawn, expected at least 1");
+	}
+	if (gate_respawn.size() != p_gates) {
+		return String("packed key 'gate_respawn' has ") + inum(gate_respawn.size()) + " entries for " + inum(p_gates) + " gates";
+	}
+	const struct {
+		const char *name;
+		int64_t size;
+	} sizes[] = { { "respawn_x", bx.size() }, { "respawn_y", by.size() }, { "respawn_z", bz.size() }, { "respawn_sector_gate", sg.size() }, { "respawn_sector_link", sl.size() }, { "respawn_fallback", fb.size() } };
+	for (const auto &entry : sizes) {
+		if (entry.size != n) {
+			return String("packed key '") + entry.name + "' has " + inum(entry.size) + " entries for " + inum(n) + " respawns";
+		}
+	}
+	for (int64_t r = 0; r < n; ++r) {
+		if (!finite_vec(origin[r]) || !finite_vec(bx[r]) || !finite_vec(by[r]) || !finite_vec(bz[r])) {
+			return String("packed key 'respawn_origin' or a respawn axis[") + inum(r) + "] is not finite";
+		}
+		if (!packed_sector_ok(next_start, p_gates, sg[r], sl[r])) {
+			return String("packed key 'respawn_sector_gate'/'respawn_sector_link'[") + inum(r) + "] is not a sector";
+		}
+		if (fb[r] < 0 || fb[r] >= n || fb[fb[r]] != fb[r]) {
+			return String("packed key 'respawn_fallback'[") + inum(r) + "] is not a respawn that is its own fallback";
+		}
+	}
+	for (int64_t g = 0; g < p_gates; ++g) {
+		if (gate_respawn[g] < 0 || gate_respawn[g] >= n) {
+			return String("packed key 'gate_respawn'[") + inum(g) + "] is " + inum(gate_respawn[g]) + ", outside the respawns";
+		}
+	}
+	return String();
+}
+
+/// The grid tables (story 032): exactly GRID_SLOTS finite origins, each in a valid sector that ends on a group-0 gate (every
+/// grid pose is behind the line, so the first forward line crossing gives lap 1).
+String grid_tables_problem(const Dictionary &p_packed, int64_t p_gates) {
+	const PackedInt32Array next_start = p_packed["gate_next_start"];
+	const PackedInt32Array next = p_packed["gate_next"];
+	const PackedInt32Array group = p_packed["gate_group"];
+	const PackedVector3Array origin = p_packed["grid_origin"];
+	const PackedInt32Array sg = p_packed["grid_sector_gate"];
+	const PackedInt32Array sl = p_packed["grid_sector_link"];
+	if (origin.size() != GRID_SLOTS || sg.size() != GRID_SLOTS || sl.size() != GRID_SLOTS) {
+		return String("packed key 'grid_origin', 'grid_sector_gate' or 'grid_sector_link' has ") + inum(origin.size()) + ", " + inum(sg.size()) + ", " + inum(sl.size()) + " entries, expected " + inum(GRID_SLOTS);
+	}
+	for (int64_t k = 0; k < GRID_SLOTS; ++k) {
+		if (!finite_vec(origin[k])) {
+			return String("packed key 'grid_origin'[") + inum(k) + "] is not finite";
+		}
+		if (!packed_sector_ok(next_start, p_gates, sg[k], sl[k])) {
+			return String("packed key 'grid_sector_gate'/'grid_sector_link'[") + inum(k) + "] is not a sector";
+		}
+		if (group[next[next_start[sg[k]] + sl[k]]] != LAP_GROUP) {
+			return String("packed key 'grid_sector_gate'[") + inum(k) + "]: the sector does not end on the line (group 0)";
+		}
+	}
+	return String();
+}
+
 void copy_vec3(const PackedVector3Array &p_src, std::vector<double> &r_dst) {
 	r_dst.assign((size_t)p_src.size() * 3, 0.0);
 	for (int64_t i = 0; i < p_src.size(); ++i) {
@@ -281,7 +370,20 @@ String validate_course(const Dictionary &p_packed) {
 	if (!problem.is_empty()) {
 		return problem;
 	}
-	return key_groups_problem(p_packed);
+	problem = key_groups_problem(p_packed);
+	if (problem.is_empty()) {
+		problem = respawn_tables_problem(p_packed, gates);
+	}
+	if (problem.is_empty()) {
+		problem = grid_tables_problem(p_packed, gates);
+	}
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	// The respawn order needs the sector evaluation, so it runs on loaded tables (load time; allocates).
+	CourseTables tables;
+	load_course(p_packed, tables);
+	return respawn_order_problem(tables);
 }
 
 void load_course(const Dictionary &p_packed, CourseTables &r_tables) {
@@ -308,6 +410,25 @@ void load_course(const Dictionary &p_packed, CourseTables &r_tables) {
 	copy_int(p_packed["gate_prev_start"], r_tables.prev_start);
 	copy_int(p_packed["gate_prev"], r_tables.prev);
 	copy_int(p_packed["key_groups"], r_tables.key_groups);
+	copy_int(p_packed["gate_respawn"], r_tables.gate_respawn);
+	const PackedVector3Array r_origin = p_packed["respawn_origin"];
+	const PackedVector3Array r_x = p_packed["respawn_x"];
+	const PackedVector3Array r_y = p_packed["respawn_y"];
+	const PackedVector3Array r_z = p_packed["respawn_z"];
+	r_tables.respawn_pose.assign((size_t)r_origin.size(), Transform3D());
+	for (int64_t r = 0; r < r_origin.size(); ++r) {
+		r_tables.respawn_pose[(size_t)r] = Transform3D(Basis(r_x[r], r_y[r], r_z[r]), r_origin[r]);
+	}
+	copy_int(p_packed["respawn_sector_gate"], r_tables.respawn_sector_gate);
+	copy_int(p_packed["respawn_sector_link"], r_tables.respawn_sector_link);
+	copy_int(p_packed["respawn_fallback"], r_tables.respawn_fallback);
+	const PackedVector3Array g_origin = p_packed["grid_origin"];
+	r_tables.grid_origin.assign((size_t)g_origin.size(), Vector3());
+	for (int64_t k = 0; k < g_origin.size(); ++k) {
+		r_tables.grid_origin[(size_t)k] = g_origin[k];
+	}
+	copy_int(p_packed["grid_sector_gate"], r_tables.grid_sector_gate);
+	copy_int(p_packed["grid_sector_link"], r_tables.grid_sector_link);
 }
 
 String validate_tuning(const Dictionary &p_packed) {
@@ -404,21 +525,45 @@ inline double raw_distance(const CourseTables &p_c, const ProgressState &p_st) {
 	return (double)(p_st.lap - 1) * p_c.lap_length + p_st.s - (wrapped ? p_c.lap_length : 0.0);
 }
 
+/// The lap rule (ADR-0004 section 5, GDD 3.3.2) for a forward line crossing: with every key crossed the lap counts, and a lap
+/// above max_lap is a new lap (frozen LapCounter: "a lap only counts the first time it is reached"); with a key missing the
+/// crossing is refused and snaps. Either way key_next restarts at 0.
+inline void line_forward(const CourseTables &p_c, ProgressState &r_st, bool &r_snap) {
+	if (r_st.key_next == (int64_t)p_c.key_groups.size()) {
+		r_st.lap += 1;
+		r_st.line_crossed = 1;
+		if (r_st.lap > r_st.max_lap) {
+			r_st.max_lap = r_st.lap;
+			r_st.new_lap = true;
+		}
+	} else {
+		r_st.rejected_crossings += 1;
+		r_st.invalid_wraps += 1;
+		r_st.crossing_rejected = true;
+		r_snap = true;
+	}
+	r_st.key_next = 0;
+}
+
+/// The lap rule for a backward line crossing: undo a refused crossing first, else lower the lap (max_lap stays); key_next
+/// becomes key_groups.size() (every key of the previous lap counts as crossed) and distance snaps.
+inline void line_backward(const CourseTables &p_c, ProgressState &r_st, bool &r_snap) {
+	if (r_st.invalid_wraps > 0) {
+		r_st.invalid_wraps -= 1;
+	} else {
+		r_st.lap -= 1;
+		r_st.line_crossed = -1;
+	}
+	r_st.key_next = (int64_t)p_c.key_groups.size();
+	r_snap = true;
+}
+
 /// The lap rule (ADR-0004 section 5) for a forward crossing of gate p_gate.
 inline void cross_forward(const CourseTables &p_c, ProgressState &r_st, int64_t p_gate, bool &r_snap) {
 	const int64_t keys = (int64_t)p_c.key_groups.size();
 	const int32_t grp = p_c.group[(size_t)p_gate];
 	if (grp == LAP_GROUP) {
-		if (r_st.key_next == keys) {
-			r_st.lap += 1;
-			r_st.line_crossed = 1;
-		} else {
-			r_st.rejected_crossings += 1;
-			r_st.invalid_wraps += 1;
-			r_st.crossing_rejected = true;
-			r_snap = true;
-		}
-		r_st.key_next = 0;
+		line_forward(p_c, r_st, r_snap);
 	} else if (r_st.key_next < keys && grp == p_c.key_groups[(size_t)r_st.key_next]) {
 		r_st.key_next += 1;
 	}
@@ -426,17 +571,9 @@ inline void cross_forward(const CourseTables &p_c, ProgressState &r_st, int64_t 
 
 /// The lap rule (ADR-0004 section 5) for a backward crossing of gate p_gate.
 inline void cross_backward(const CourseTables &p_c, ProgressState &r_st, int64_t p_gate, bool &r_snap) {
-	const int64_t keys = (int64_t)p_c.key_groups.size();
 	const int32_t grp = p_c.group[(size_t)p_gate];
 	if (grp == LAP_GROUP) {
-		if (r_st.invalid_wraps > 0) {
-			r_st.invalid_wraps -= 1;
-		} else {
-			r_st.lap -= 1;
-			r_st.line_crossed = -1;
-		}
-		r_st.key_next = keys;
-		r_snap = true;
+		line_backward(p_c, r_st, r_snap);
 	} else if (r_st.key_next > 0 && grp == p_c.key_groups[(size_t)(r_st.key_next - 1)]) {
 		r_st.key_next -= 1;
 	}
@@ -579,6 +716,23 @@ bool off_course_search(const CourseTables &p_c, const ProgressTuning &p_tuning, 
 	return true;
 }
 
+/// The story 031 L5 decision (story 032): a search recovery credits no gate it skipped, but when the recovered sector's raw
+/// distance (read with the current lap and key state, the group-0 wrap allowance included) differs from the held distance by
+/// more than LINE_JUMP_FRACTION x lap_length, the kart came back on the other side of the line, and the line rule runs once in
+/// that direction (the frozen LapCounter's half-lap wrap test). Forward with every key crossed before the kart got lost counts
+/// the lap; with a key missing it is refused (an illegal jump earns nothing; recoverable as any refused crossing); backward
+/// lowers the lap or undoes a refusal. Without it lap and key_next would stay stale and smoothing would drag distance a lap.
+void recovery_line_rule(const CourseTables &p_c, ProgressState &r_st, const SectorEval &p_e, double p_prev, bool &r_snap) {
+	r_st.s = sector_s(p_c, r_st.gate, r_st.link, p_e.t);
+	const double jump = raw_distance(p_c, r_st) - p_prev;
+	const double half = LINE_JUMP_FRACTION * p_c.lap_length;
+	if (jump < -half) {
+		line_forward(p_c, r_st, r_snap);
+	} else if (jump > half) {
+		line_backward(p_c, r_st, r_snap);
+	}
+}
+
 /// Steps 4-5: raw progress from the cursor's sector, then the smoothed distance (snap on a rejected or backward line crossing).
 void smooth_distance(const CourseTables &p_c, const ProgressTuning &p_tuning, ProgressState &r_st, const SectorEval &p_e, double p_prev, double p_moved, bool p_snap) {
 	r_st.s = sector_s(p_c, r_st.gate, r_st.link, p_e.t);
@@ -688,6 +842,7 @@ void full_search(const CourseTables &p_tables, const Vector3 &p_position, int64_
 void step_progress(const CourseTables &p_c, const ProgressTuning &p_tuning, ProgressState &r_st, const Vector3 &p_position, double p_moved, bool p_safe, int64_t p_tick, int64_t p_slot) {
 	r_st.line_crossed = 0;
 	r_st.crossing_rejected = false;
+	r_st.new_lap = false;
 	r_st.snapped = false;
 	r_st.full_searched = false;
 	if (!std::isfinite((double)p_position.x) || !std::isfinite((double)p_position.y) || !std::isfinite((double)p_position.z) || !std::isfinite(p_moved)) {
@@ -701,6 +856,9 @@ void step_progress(const CourseTables &p_c, const ProgressTuning &p_tuning, Prog
 	SectorEval e;
 	if (r_st.off_course) {
 		held = !off_course_search(p_c, p_tuning, r_st, point, p_tick, p_slot, e);
+		if (!held) {
+			recovery_line_rule(p_c, r_st, e, prev, snap);
+		}
 	} else {
 		held = walk_sectors(p_c, p_tuning.lost_distance, r_st, point, e, snap);
 		r_st.off_course = held;
@@ -724,8 +882,9 @@ bool relocate_progress(const CourseTables &p_c, ProgressState &r_st, int64_t p_g
 	r_st.off_course = false;
 	r_st.line_crossed = 0;
 	r_st.crossing_rejected = false;
+	r_st.new_lap = false;
 	r_st.full_searched = false;
-	// A relocated kart starts the wrong-way rule afresh (story 031 revise, provisional: story 032 owns respawn).
+	// A relocated kart starts the wrong-way rule afresh (story 031 revise; kept by story 032 for respawn and grid).
 	r_st.back_run = 0.0;
 	r_st.forward_run = 0.0;
 	r_st.wrong_way = false;
@@ -734,7 +893,91 @@ bool relocate_progress(const CourseTables &p_c, ProgressState &r_st, int64_t p_g
 	r_st.snapped = true;
 	return true;
 }
+
+int64_t respawn_index(const CourseTables &p_c, const ProgressState &p_st, bool p_fallback) {
+	if (p_st.safe_gate < 0 || p_st.safe_gate >= p_c.gate_count) {
+		return -1;
+	}
+	const int64_t r = p_c.gate_respawn[(size_t)p_st.safe_gate];
+	return p_fallback ? (int64_t)p_c.respawn_fallback[(size_t)r] : r;
+}
+
+bool respawn_progress(const CourseTables &p_c, ProgressState &r_st, bool p_fallback) {
+	const int64_t r = respawn_index(p_c, r_st, p_fallback);
+	if (r < 0) {
+		return false;
+	}
+	return relocate_progress(p_c, r_st, p_c.respawn_sector_gate[(size_t)r], p_c.respawn_sector_link[(size_t)r], p_c.respawn_pose[(size_t)r].origin);
+}
+
+bool relocate_search(const CourseTables &p_c, ProgressState &r_st, const Vector3 &p_position) {
+	if (!p_position.is_finite()) {
+		return false;
+	}
+	int64_t gate = -1;
+	int64_t link = -1;
+	double outside = 0.0;
+	full_search(p_c, p_position, gate, link, outside);
+	return gate >= 0 && relocate_progress(p_c, r_st, gate, link, p_position);
+}
+
+bool init_grid_progress(const CourseTables &p_c, ProgressState &r_st, int64_t p_slot) {
+	if (p_slot < 0 || p_slot >= GRID_SLOTS || (size_t)p_slot >= p_c.grid_origin.size()) {
+		return false;
+	}
+	const int64_t gate = p_c.grid_sector_gate[(size_t)p_slot];
+	const int64_t link = p_c.grid_sector_link[(size_t)p_slot];
+	if (!sector_valid(p_c, gate, link)) {
+		return false;
+	}
+	ProgressState fresh;
+	fresh.gate = gate;
+	fresh.link = link;
+	fresh.lap = 0;
+	fresh.max_lap = 0;
+	fresh.key_next = (int64_t)p_c.key_groups.size();
+	fresh.safe_gate = gate;
+	if (!relocate_progress(p_c, fresh, gate, link, p_c.grid_origin[(size_t)p_slot])) {
+		return false;
+	}
+	r_st = fresh;
+	return true;
+}
+
+double sector_s_at(const CourseTables &p_c, int64_t p_gate, int64_t p_link, const double p_point[3]) {
+	SectorEval e;
+	eval_sector(p_c, p_gate, p_link, p_point, e);
+	return sector_s(p_c, p_gate, p_link, e.t);
+}
 // PER_TICK_END
+
+/// Respawn order (story 032; ADR-0004 section 9 bake invariants, GDD 3.1.4, AC6): for every gate, its respawn and that
+/// respawn's fallback never gain progress: a gate in group 0 uses a respawn whose sector ends on the line (behind it, the
+/// wrapped default respawn), and any other gate one whose s is at most its gate_s. Load time.
+String respawn_order_problem(const CourseTables &p_c) {
+	for (int64_t g = 0; g < p_c.gate_count; ++g) {
+		int64_t r = p_c.gate_respawn[(size_t)g];
+		for (int pass = 0; pass < 2; ++pass) {
+			const int64_t sg = p_c.respawn_sector_gate[(size_t)r];
+			const int64_t sl = p_c.respawn_sector_link[(size_t)r];
+			const int64_t end = (int64_t)p_c.next[(size_t)((int64_t)p_c.next_start[(size_t)sg] + sl)];
+			if (p_c.group[(size_t)g] == LAP_GROUP) {
+				if (p_c.group[(size_t)end] != LAP_GROUP) {
+					return String("packed key 'gate_respawn'[") + inum(g) + "]: respawn " + inum(r) + " of a line gate is not behind the line (its sector does not end on group 0)";
+				}
+			} else {
+				const Vector3 o = p_c.respawn_pose[(size_t)r].origin;
+				const double point[3] = { (double)o.x, (double)o.y, (double)o.z };
+				const double s = sector_s_at(p_c, sg, sl, point);
+				if (s > p_c.s[(size_t)g] + RESPAWN_S_TOLERANCE) {
+					return String("packed key 'gate_respawn'[") + inum(g) + "]: respawn " + inum(r) + " (s " + String::num(s) + ") is ahead of the gate (s " + String::num(p_c.s[(size_t)g]) + ")";
+				}
+			}
+			r = p_c.respawn_fallback[(size_t)r];
+		}
+	}
+	return String();
+}
 
 } // namespace course
 } // namespace dogworks

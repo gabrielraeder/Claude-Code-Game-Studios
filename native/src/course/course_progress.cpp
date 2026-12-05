@@ -10,6 +10,7 @@ void CourseProgress::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_s"), &CourseProgress::get_s);
 	ClassDB::bind_method(D_METHOD("get_distance"), &CourseProgress::get_distance);
 	ClassDB::bind_method(D_METHOD("get_lap"), &CourseProgress::get_lap);
+	ClassDB::bind_method(D_METHOD("get_max_lap"), &CourseProgress::get_max_lap);
 	ClassDB::bind_method(D_METHOD("get_key_next"), &CourseProgress::get_key_next);
 	ClassDB::bind_method(D_METHOD("get_invalid_wraps"), &CourseProgress::get_invalid_wraps);
 	ClassDB::bind_method(D_METHOD("get_rejected_crossings"), &CourseProgress::get_rejected_crossings);
@@ -20,6 +21,7 @@ void CourseProgress::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_safe_gate"), &CourseProgress::get_safe_gate);
 	ClassDB::bind_method(D_METHOD("get_line_crossed"), &CourseProgress::get_line_crossed);
 	ClassDB::bind_method(D_METHOD("is_crossing_rejected"), &CourseProgress::is_crossing_rejected);
+	ClassDB::bind_method(D_METHOD("was_new_lap"), &CourseProgress::was_new_lap);
 	ClassDB::bind_method(D_METHOD("was_snapped"), &CourseProgress::was_snapped);
 	ClassDB::bind_method(D_METHOD("was_full_searched"), &CourseProgress::was_full_searched);
 }
@@ -50,6 +52,10 @@ double CourseProgress::get_distance() const {
 
 int64_t CourseProgress::get_lap() const {
 	return st.lap;
+}
+
+int64_t CourseProgress::get_max_lap() const {
+	return st.max_lap;
 }
 
 int64_t CourseProgress::get_key_next() const {
@@ -90,6 +96,10 @@ int64_t CourseProgress::get_line_crossed() const {
 
 bool CourseProgress::is_crossing_rejected() const {
 	return st.crossing_rejected;
+}
+
+bool CourseProgress::was_new_lap() const {
+	return st.new_lap;
 }
 
 bool CourseProgress::was_snapped() const {

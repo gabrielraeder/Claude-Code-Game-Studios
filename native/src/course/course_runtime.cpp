@@ -20,6 +20,13 @@ void CourseRuntime::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("lap_length"), &CourseRuntime::lap_length);
 	ClassDB::bind_method(D_METHOD("progress", "p", "position", "moved", "safe", "tick", "slot"), &CourseRuntime::progress);
 	ClassDB::bind_method(D_METHOD("relocate", "p", "sector_gate", "sector_link", "position"), &CourseRuntime::relocate);
+	ClassDB::bind_method(D_METHOD("relocate_search", "p", "position"), &CourseRuntime::relocate_search);
+	ClassDB::bind_method(D_METHOD("respawn_index", "p", "fallback"), &CourseRuntime::respawn_index);
+	ClassDB::bind_method(D_METHOD("respawn_pose", "p", "fallback"), &CourseRuntime::respawn_pose);
+	ClassDB::bind_method(D_METHOD("respawn_sector", "p", "fallback"), &CourseRuntime::respawn_sector);
+	ClassDB::bind_method(D_METHOD("respawn", "p", "fallback"), &CourseRuntime::respawn);
+	ClassDB::bind_method(D_METHOD("init_grid_progress", "p", "slot"), &CourseRuntime::init_grid_progress);
+	ClassDB::bind_method(D_METHOD("respawn_count"), &CourseRuntime::respawn_count);
 	ClassDB::bind_method(D_METHOD("sector_of", "position"), &CourseRuntime::sector_of);
 	ClassDB::bind_method(D_METHOD("sector_fraction", "gate", "link", "position"), &CourseRuntime::sector_fraction);
 	ClassDB::bind_method(D_METHOD("sector_outside", "gate", "link", "position"), &CourseRuntime::sector_outside);
@@ -27,6 +34,7 @@ void CourseRuntime::_bind_methods() {
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "TUNING_SCHEMA_VERSION", dc::TUNING_SCHEMA_VERSION);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "MAX_SECTOR_STEPS", dc::MAX_SECTOR_STEPS);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "LOCAL_SEARCH_LINKS", dc::LOCAL_SEARCH_LINKS);
+	ClassDB::bind_integer_constant(get_class_static(), StringName(), "GRID_SLOTS", dc::GRID_SLOTS);
 }
 
 String CourseRuntime::validate_packed(const Dictionary &p_packed) {
@@ -100,6 +108,52 @@ bool CourseRuntime::relocate(const Ref<CourseProgress> &p_progress, int64_t p_se
 	ERR_FAIL_COND_V_MSG(!dc::relocate_progress(tables, p_progress->state(), p_sector_gate, p_sector_link, p_position), false,
 			"CourseRuntime.relocate: the sector is not a sector of this course, or the position is not finite");
 	return true;
+}
+
+bool CourseRuntime::relocate_search(const Ref<CourseProgress> &p_progress, const Vector3 &p_position) {
+	ERR_FAIL_COND_V_MSG(!built, false, "CourseRuntime.relocate_search: the runtime is not built (use CourseRuntime.create)");
+	ERR_FAIL_COND_V_MSG(p_progress.is_null(), false, "CourseRuntime.relocate_search: the CourseProgress is null");
+	ERR_FAIL_COND_V_MSG(!dc::relocate_search(tables, p_progress->state(), p_position), false,
+			"CourseRuntime.relocate_search: the position is not finite, or no sector is usable there");
+	return true;
+}
+
+int64_t CourseRuntime::respawn_index(const Ref<CourseProgress> &p_progress, bool p_fallback) const {
+	ERR_FAIL_COND_V_MSG(!built, -1, "CourseRuntime.respawn_index: the runtime is not built (use CourseRuntime.create)");
+	ERR_FAIL_COND_V_MSG(p_progress.is_null(), -1, "CourseRuntime.respawn_index: the CourseProgress is null");
+	const int64_t r = dc::respawn_index(tables, p_progress->state(), p_fallback);
+	ERR_FAIL_COND_V_MSG(r < 0, -1, "CourseRuntime.respawn_index: the progress safe gate is not a gate of this course");
+	return r;
+}
+
+Transform3D CourseRuntime::respawn_pose(const Ref<CourseProgress> &p_progress, bool p_fallback) const {
+	const int64_t r = respawn_index(p_progress, p_fallback);
+	return r < 0 ? Transform3D() : tables.respawn_pose[(size_t)r];
+}
+
+Vector2i CourseRuntime::respawn_sector(const Ref<CourseProgress> &p_progress, bool p_fallback) const {
+	const int64_t r = respawn_index(p_progress, p_fallback);
+	return r < 0 ? Vector2i(-1, -1) : Vector2i(tables.respawn_sector_gate[(size_t)r], tables.respawn_sector_link[(size_t)r]);
+}
+
+bool CourseRuntime::respawn(const Ref<CourseProgress> &p_progress, bool p_fallback) {
+	if (respawn_index(p_progress, p_fallback) < 0) {
+		return false;
+	}
+	return dc::respawn_progress(tables, p_progress->state(), p_fallback);
+}
+
+bool CourseRuntime::init_grid_progress(const Ref<CourseProgress> &p_progress, int64_t p_slot) {
+	ERR_FAIL_COND_V_MSG(!built, false, "CourseRuntime.init_grid_progress: the runtime is not built (use CourseRuntime.create)");
+	ERR_FAIL_COND_V_MSG(p_progress.is_null(), false, "CourseRuntime.init_grid_progress: the CourseProgress is null");
+	ERR_FAIL_COND_V_MSG(!dc::init_grid_progress(tables, p_progress->state(), p_slot), false,
+			"CourseRuntime.init_grid_progress: the slot is outside [0, GRID_SLOTS)");
+	return true;
+}
+
+int64_t CourseRuntime::respawn_count() const {
+	ERR_FAIL_COND_V_MSG(!built, -1, "CourseRuntime.respawn_count: the runtime is not built (use CourseRuntime.create)");
+	return (int64_t)tables.respawn_pose.size();
 }
 
 Vector2i CourseRuntime::sector_of(const Vector3 &p_position) const {

@@ -246,16 +246,21 @@ static func mirror_poses(poses: Array[Transform3D]) -> Array[Transform3D]:
 	return out
 
 
-## Schema version of pack_native(); the native CourseRuntime asserts it (ADR-0007 section 2). Core-rebuild story 031.
-const NATIVE_SCHEMA_VERSION: int = 1
+## Schema version of pack_native(); the native CourseRuntime asserts it (ADR-0007 section 2). Core-rebuild story 031;
+## version 2 (story 032) adds the respawn and grid tables.
+const NATIVE_SCHEMA_VERSION: int = 2
 
 
 ## Plain data for the native CourseRuntime (ADR-0007 section 2, core-rebuild story 031): the gate tables the progress
 ## rule reads. Keys, in order: schema_version (int), lap_length (float, m), gate_origin, gate_right, gate_up, gate_fwd
 ## (PackedVector3Array: the lifted centre in m, then the unit axes basis.x, basis.y and -basis.z), gate_half
 ## (PackedVector2Array, m), gate_s (PackedFloat32Array, m), gate_group, gate_next_start, gate_next, gate_prev_start,
-## gate_prev and key_groups (PackedInt32Array). Routes and poses join this dictionary, with a schema version bump, in the
-## stories that move them to CourseRuntime. Pinned by tests/unit/course/course_progress_test.gd.
+## gate_prev and key_groups (PackedInt32Array); then (story 032) gate_respawn (PackedInt32Array), respawn_origin, respawn_x,
+## respawn_y and respawn_z (PackedVector3Array: respawn_pose origin in m and basis.x, basis.y, basis.z as stored),
+## respawn_sector_gate, respawn_sector_link and respawn_fallback (PackedInt32Array), grid_origin (PackedVector3Array, m),
+## grid_sector_gate and grid_sector_link (PackedInt32Array). Routes join this dictionary, with a schema version bump, in the
+## stories that move them to CourseRuntime. Pinned by tests/unit/course/course_progress_test.gd and
+## tests/unit/course/course_laps_respawn_test.gd.
 ## [codeblock]
 ## var runtime: CourseRuntime = CourseRuntime.create(course.pack_native())  # null when the data is refused
 ## [/codeblock]
@@ -269,6 +274,18 @@ func pack_native() -> Dictionary:
 		right.append(x.basis.x.normalized())
 		up.append(x.basis.y.normalized())
 		fwd.append(-x.basis.z.normalized())
+	var r_origin: PackedVector3Array = PackedVector3Array()
+	var r_x: PackedVector3Array = PackedVector3Array()
+	var r_y: PackedVector3Array = PackedVector3Array()
+	var r_z: PackedVector3Array = PackedVector3Array()
+	for x: Transform3D in respawn_pose:
+		r_origin.append(x.origin)
+		r_x.append(x.basis.x)
+		r_y.append(x.basis.y)
+		r_z.append(x.basis.z)
+	var g_origin: PackedVector3Array = PackedVector3Array()
+	for x: Transform3D in grid_pose:
+		g_origin.append(x.origin)
 	return {
 		"schema_version": NATIVE_SCHEMA_VERSION,
 		"lap_length": lap_length,
@@ -284,4 +301,15 @@ func pack_native() -> Dictionary:
 		"gate_prev_start": gate_prev_start.duplicate(),
 		"gate_prev": gate_prev.duplicate(),
 		"key_groups": key_groups.duplicate(),
+		"gate_respawn": gate_respawn.duplicate(),
+		"respawn_origin": r_origin,
+		"respawn_x": r_x,
+		"respawn_y": r_y,
+		"respawn_z": r_z,
+		"respawn_sector_gate": respawn_sector_gate.duplicate(),
+		"respawn_sector_link": respawn_sector_link.duplicate(),
+		"respawn_fallback": respawn_fallback.duplicate(),
+		"grid_origin": g_origin,
+		"grid_sector_gate": grid_sector_gate.duplicate(),
+		"grid_sector_link": grid_sector_link.duplicate(),
 	}

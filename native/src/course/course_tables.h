@@ -1,5 +1,5 @@
 #pragma once
-/// Course progress in plain C++ (core-rebuild story 031; ADR-0004 sections 3 and 4, ADR-0007 section 1 "Course runtime";
+/// Course progress in plain C++ (core-rebuild stories 031 and 032; ADR-0004 sections 3 and 4, ADR-0007 section 1 "Course runtime";
 /// design/gdd/course-data.md 3.3.1, 3.3.3, 4.1, 4.3, 4.6, E12-E15, E17). No Godot class lives here: CourseRuntime holds one
 /// CourseTables and one ProgressTuning, CourseProgress holds one ProgressState, and RaceSim (a later story) will hold one
 /// ProgressState per slot and call `step_progress` from step_bodies() in slot order.
@@ -10,6 +10,7 @@
 
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
+#include <godot_cpp/variant/transform3d.hpp>
 #include <godot_cpp/variant/vector3.hpp>
 
 #include <cstdint>
@@ -19,7 +20,8 @@ namespace dogworks {
 namespace course {
 
 /// Schema version of `CourseData.pack_native()`; both sides assert it (ADR-0007 section 2).
-constexpr int64_t COURSE_SCHEMA_VERSION = 1;
+/// Version 2 (story 032): the respawn and grid tables join the gate tables.
+constexpr int64_t COURSE_SCHEMA_VERSION = 2;
 /// Schema version of `CourseTuning.pack_native()`.
 constexpr int64_t TUNING_SCHEMA_VERSION = 1;
 /// Most gate crossings one progress update walks (ADR-0004 section 4 step 2; GDD E15). A safety bound, not tuning.
@@ -29,6 +31,14 @@ constexpr int MAX_SECTOR_STEPS = 8;
 constexpr int LOCAL_SEARCH_LINKS = 2;
 /// The lap line's group id (CourseData.LAP_GROUP).
 constexpr int32_t LAP_GROUP = 0;
+/// Grid poses per course (CourseData.GRID_SLOTS; ADR-0004 section 10). A rule of the format.
+constexpr int64_t GRID_SLOTS = 12;
+/// A search recovery whose raw distance differs from the held distance by more than this fraction of lap_length came back on
+/// the other side of the line (the frozen LapCounter's half-lap wrap test, `ds < -L/2` forward, `ds > L/2` backward). A rule,
+/// not tuning (story 032, the story 031 L5 decision).
+constexpr double LINE_JUMP_FRACTION = 0.5;
+/// Most (m) a respawn's s may exceed the gate_s of a gate that uses it (float32 poses and gate_s). A numeric guard.
+constexpr double RESPAWN_S_TOLERANCE = 1e-3;
 /// |d_a - d_b| at or below which a sector's fraction is undefined (the builder's is_zero_approx): such a sector is never a
 /// candidate (outside is +inf). A numeric guard.
 constexpr double FRACTION_EPSILON = 1e-5;
@@ -64,6 +74,17 @@ struct CourseTables {
 	std::vector<int32_t> prev;
 	/// Key group ids in lap order, excluding group 0.
 	std::vector<int32_t> key_groups;
+	/// Per gate: the respawn it uses (story 032).
+	std::vector<int32_t> gate_respawn;
+	/// Per respawn: its pose (origin on the ground, basis as CourseData.respawn_pose), its baked sector and its fallback on main.
+	std::vector<godot::Transform3D> respawn_pose;
+	std::vector<int32_t> respawn_sector_gate;
+	std::vector<int32_t> respawn_sector_link;
+	std::vector<int32_t> respawn_fallback;
+	/// Per grid slot (GRID_SLOTS): the pose origin and the baked sector, which ends on the line.
+	std::vector<godot::Vector3> grid_origin;
+	std::vector<int32_t> grid_sector_gate;
+	std::vector<int32_t> grid_sector_link;
 };
 
 /// The CourseTuning values (GDD section 7), copied at load or reload_config.
@@ -78,7 +99,7 @@ struct ProgressTuning {
 };
 
 /// One kart's progress (ADR-0004 section 4 "State" and "Per-tick outputs"). The default is a kart on lap 1 just past the line,
-/// in sector (0, 0) with s = 0 and distance = 0; story 032's grid setup and `relocate_progress` place karts.
+/// in sector (0, 0) with s = 0 and distance = 0; `init_grid_progress` (lap 0 on the grid) and `relocate_progress` place karts.
 struct ProgressState {
 	/// The cursor: sector (gate, link) runs from gate `gate` to its `link`-th next gate.
 	int64_t gate = 0;
@@ -88,6 +109,8 @@ struct ProgressState {
 	/// Smoothed race distance (m), continuous across laps.
 	double distance = 0.0;
 	int64_t lap = 1;
+	/// The highest lap reached; a lap counts only the first time it is reached (frozen LapCounter.max_lap, GDD E1, AC13).
+	int64_t max_lap = 1;
 	int64_t key_next = 0;
 	int64_t invalid_wraps = 0;
 	int64_t rejected_crossings = 0;
@@ -103,6 +126,8 @@ struct ProgressState {
 	int64_t line_crossed = 0;
 	/// Per tick: a forward line crossing with a key group missing.
 	bool crossing_rejected = false;
+	/// Per tick: a valid forward line crossing reached a lap above max_lap (Lap & Position's "new lap"; story 032).
+	bool new_lap = false;
 	/// Per tick: distance was set to the raw value without smoothing (a snap event: rejected or backward line crossing, relocate).
 	bool snapped = false;
 	/// Per tick: this update ran the off-course full search (its slot's staggered tick).
@@ -128,6 +153,9 @@ struct SectorEval {
 /// "" when `p_packed` (CourseData.pack_native()) has every key with its type and usable values; else the first problem, naming
 /// the key. Load time.
 godot::String validate_course(const godot::Dictionary &p_packed);
+/// "" when every gate's respawn, and that respawn's fallback, gains no progress (see course_tables.cpp); else the problem.
+/// Load time; validate_course runs it on loaded tables.
+godot::String respawn_order_problem(const CourseTables &p_tables);
 /// Copies a validated packed course into `r_tables`. Load time only (allocates).
 void load_course(const godot::Dictionary &p_packed, CourseTables &r_tables);
 /// "" when `p_packed` (CourseTuning.pack_native()) is usable; else the first problem, naming the key. Load time.
@@ -150,6 +178,21 @@ void step_progress(const CourseTables &p_tables, const ProgressTuning &p_tuning,
 /// Relocation (ADR-0004 section 4 "Relocation"): sets the cursor with no search, credits no crossing, keeps lap and key state,
 /// clears off_course and snaps distance. False (state unchanged) on an invalid sector or a non-finite position.
 bool relocate_progress(const CourseTables &p_tables, ProgressState &r_state, int64_t p_gate, int64_t p_link, const godot::Vector3 &p_position);
+/// The respawn a kart uses (ADR-0004 section 9, GDD 3.3.5): gate_respawn[safe_gate], or that respawn's fallback on main when
+/// `p_fallback`. -1 when safe_gate is not a gate of this course.
+int64_t respawn_index(const CourseTables &p_tables, const ProgressState &p_state, bool p_fallback);
+/// Respawn (story 032): `relocate_progress` to respawn_index's baked sector at its pose origin. Lap, max_lap and key state are
+/// kept; no crossing is credited. False (state unchanged) when respawn_index is -1.
+bool respawn_progress(const CourseTables &p_tables, ProgressState &r_state, bool p_fallback);
+/// Relocation by search (story 032): `relocate_progress` to the full-search sector at `p_position` (ties as full_search). For
+/// a teleport with no baked sector. False (state unchanged) on a non-finite position or when every sector is degenerate there.
+bool relocate_search(const CourseTables &p_tables, ProgressState &r_state, const godot::Vector3 &p_position);
+/// Grid setup (ADR-0004 section 10, GDD 3.1.5): a fresh state in grid slot p_slot's sector at its pose origin with lap 0,
+/// max_lap 0, key_next = key_groups.size() and distance = s - lap_length, so the first forward line crossing gives lap 1.
+/// False (state unchanged) when the slot is outside [0, GRID_SLOTS).
+bool init_grid_progress(const CourseTables &p_tables, ProgressState &r_state, int64_t p_slot);
+/// Raw in-lap s (m) of sector (p_gate, p_link) at `p_point`; load-time validation of respawn order. The sector must be valid.
+double sector_s_at(const CourseTables &p_tables, int64_t p_gate, int64_t p_link, const double p_point[3]);
 
 } // namespace course
 } // namespace dogworks

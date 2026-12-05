@@ -1,8 +1,8 @@
 #pragma once
 /// CourseProgress: one kart's course progress (core-rebuild story 031; ADR-0004 section 4 "State" and "Per-tick outputs",
 /// ADR-0007 section 1 "Course runtime"). A state holder with read-only accessors: CourseRuntime.progress() and relocate()
-/// update it. `.new()` gives a kart on lap 1 just past the line in sector (0, 0) with s = 0 and distance = 0 (story 032's grid
-/// setup places grid karts). It owns no server object, so it has no create() and no built flag.
+/// update it. `.new()` gives a kart on lap 1 just past the line in sector (0, 0) with s = 0 and distance = 0; CourseRuntime.init_grid_progress
+/// (story 032) places grid karts. It owns no server object, so it has no create() and no built flag.
 
 #include "course/course_tables.h"
 
@@ -29,6 +29,8 @@ public:
 	double get_distance() const;
 	/// GDScript: `get_lap() -> int`.
 	int64_t get_lap() const;
+	/// GDScript: `get_max_lap() -> int`. The highest lap reached (story 032).
+	int64_t get_max_lap() const;
 	/// GDScript: `get_key_next() -> int`. Index into key_groups of the next key group to cross.
 	int64_t get_key_next() const;
 	/// GDScript: `get_invalid_wraps() -> int`.
@@ -49,6 +51,8 @@ public:
 	int64_t get_line_crossed() const;
 	/// GDScript: `is_crossing_rejected() -> bool`. Per tick.
 	bool is_crossing_rejected() const;
+	/// GDScript: `was_new_lap() -> bool`. Per tick: a valid forward line crossing reached a lap above max_lap (story 032).
+	bool was_new_lap() const;
 	/// GDScript: `was_snapped() -> bool`. Per tick: distance was set to raw without smoothing.
 	bool was_snapped() const;
 	/// GDScript: `was_full_searched() -> bool`. Per tick: the off-course full search ran.

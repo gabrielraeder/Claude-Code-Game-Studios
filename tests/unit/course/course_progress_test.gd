@@ -41,13 +41,22 @@ const TOL: float = 1e-4
 const LOOSE_TOL: float = 1e-3
 # Kart B of the determinism trace drives this far (m) outside kart A's line, inside the corridor.
 const TRACE_LANE_M: float = 2.0
+# Story 032 (schema 2): fixture respawns sit this far (m) behind their gate; the grid follows the frozen GDD 4.4 layout.
+const RESPAWN_BACK_M: float = 1.0
+const GRID_BEHIND_M: float = 6.0
+const GRID_ROW_M: float = 8.0
+const GRID_LATERAL_M: float = 2.5
 
 const EXPECTED_COURSE_KEYS: Array[String] = ["schema_version", "lap_length", "gate_origin", "gate_right", "gate_up", "gate_fwd",
-	"gate_half", "gate_s", "gate_group", "gate_next_start", "gate_next", "gate_prev_start", "gate_prev", "key_groups"]
+	"gate_half", "gate_s", "gate_group", "gate_next_start", "gate_next", "gate_prev_start", "gate_prev", "key_groups",
+	"gate_respawn", "respawn_origin", "respawn_x", "respawn_y", "respawn_z", "respawn_sector_gate", "respawn_sector_link",
+	"respawn_fallback", "grid_origin", "grid_sector_gate", "grid_sector_link"]
 const EXPECTED_COURSE_TYPES: Array[int] = [TYPE_INT, TYPE_FLOAT, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY,
 	TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR2_ARRAY, TYPE_PACKED_FLOAT32_ARRAY,
 	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY,
-	TYPE_PACKED_INT32_ARRAY]
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY,
+	TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY,
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY]
 const EXPECTED_TUNING_KEYS: Array[String] = ["schema_version", "progress_rate_cap", "progress_slack",
 	"offcourse_search_interval_ticks", "wrong_way_distance", "wrong_way_clear", "lost_distance", "locate_window_m"]
 const EXPECTED_TUNING_TYPES: Array[int] = [TYPE_INT, TYPE_FLOAT, TYPE_FLOAT, TYPE_INT, TYPE_FLOAT, TYPE_FLOAT, TYPE_FLOAT,
@@ -128,6 +137,7 @@ static func ring_course() -> CourseData:
 	c.gate_prev_start = prv[0]
 	c.gate_prev = prv[1]
 	c.key_groups = PackedInt32Array(RING_KEYS)
+	add_respawns_and_grid(c)
 	return c
 
 
@@ -156,7 +166,42 @@ static func straight_course() -> CourseData:
 	c.gate_next = n[1]
 	c.gate_prev_start = p[0]
 	c.gate_prev = p[1]
+	add_respawns_and_grid(c)
 	return c
+
+
+## The first sector (gate, link) that ends at gate [param g]: its first previous gate's link to g.
+static func sector_into(c: CourseData, g: int) -> Vector2i:
+	var a: int = c.gate_prev[c.gate_prev_start[g]]
+	for k in c.gate_next_start[a + 1] - c.gate_next_start[a]:
+		if c.gate_next[c.gate_next_start[a] + k] == g:
+			return Vector2i(a, k)
+	return Vector2i(-1, -1)
+
+
+## Story 032 (schema 2): one respawn RESPAWN_BACK_M behind each gate on the road, in the first sector ending at the gate,
+## each its own fallback, and GRID_SLOTS grid poses behind gate 0 (frozen layout, GDD 4.4) in the first sector ending there.
+static func add_respawns_and_grid(c: CourseData) -> void:
+	var rp: Array[Transform3D] = []
+	for g in c.gate_xform.size():
+		var x: Transform3D = c.gate_xform[g]
+		var sec: Vector2i = sector_into(c, g)
+		rp.append(Transform3D(x.basis, x.origin + x.basis.z * RESPAWN_BACK_M - Vector3.UP * (GATE_Y - DRIVE_Y)))
+		c.respawn_sector_gate.append(sec.x)
+		c.respawn_sector_link.append(sec.y)
+		c.respawn_fallback.append(g)
+		c.gate_respawn.append(g)
+	c.respawn_pose = rp
+	var x0: Transform3D = c.gate_xform[0]
+	var line: Vector2i = sector_into(c, 0)
+	var gp: Array[Transform3D] = []
+	for k in CourseData.GRID_SLOTS:
+		var back: float = GRID_BEHIND_M + GRID_ROW_M * float(k / 2)
+		var side: float = GRID_LATERAL_M * (1.0 if k % 2 == 0 else -1.0)
+		gp.append(Transform3D(x0.basis, x0.origin + x0.basis.z * back + x0.basis.x * side))
+		c.grid_sector_gate.append(line.x)
+		c.grid_sector_link.append(line.y)
+	c.grid_pose = gp
 
 
 static func tuning() -> CourseTuning:
@@ -626,11 +671,12 @@ func test_off_course_threshold_is_lost_distance() -> void:
 
 
 func test_off_course_holds_progress_and_a_full_search_credits_no_gate() -> void:
-	# Arrange: slot 3; off course at the ring centre, then reappearing at 200 degrees, four links from the cursor.
+	# Arrange: slot 3; off course at the ring centre, then reappearing at 200 degrees, four links from the cursor. Held at 30
+	# degrees, so the jump is 170 degrees: under half a lap, where story 032's search-recovery line rule does not run.
 	var slot: int = 3
 	var rt: CourseRuntime = runtime(ring_course())
 	var p: CourseProgress = CourseProgress.new()
-	drive_ring(rt, p, 0.0, deg_to_rad(20.0), RING_R, slot)
+	drive_ring(rt, p, 0.0, deg_to_rad(30.0), RING_R, slot)
 	var held_d: float = p.get_distance()
 	var held_s: float = p.get_s()
 	var centre: Vector3 = Vector3(0.0, DRIVE_Y, 0.0)

@@ -1,12 +1,12 @@
 # Story 032: CourseProgress lap rule, respawn and grid
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -54,12 +54,15 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Changed by `/dev-story` (2026-12-05). ADR-0007 section 1 puts CourseProgress in the native `dogworks_core` core, so the planned `src/core/course/course_progress.gd` is superseded.*
 
-- `src/core/course/course_progress.gd` (laps, respawn)
-- `tests/unit/course/course_laps_respawn_test.gd` (new)
-
----
+- `native/src/course/course_tables.h` / `course_tables.cpp`: schema 2 (respawn and grid tables, validation, respawn order check), `max_lap` and `new_lap`, `line_forward` / `line_backward`, the search-recovery line rule, `respawn_index`, `respawn_progress`, `relocate_search`, `init_grid_progress`
+- `native/src/course/course_runtime.h` / `course_runtime.cpp`: bound `respawn_index`, `respawn_pose`, `respawn_sector`, `respawn`, `relocate_search`, `init_grid_progress`, `respawn_count`, `GRID_SLOTS`
+- `native/src/course/course_progress.h` / `course_progress.cpp`: `get_max_lap`, `was_new_lap`
+- `src/core/course/course_data.gd`: `pack_native()` schema 2 (`NATIVE_SCHEMA_VERSION` 2)
+- `tests/unit/course/course_progress_test.gd`: schema 2 key pins, respawn and grid fixtures, the full-search test held at 30 degrees
+- `tests/unit/course/course_laps_respawn_test.gd` (new, 22 tests)
+- `production/qa/evidence/core-rebuild-story-032/` (gates, mutation pass)
 
 ## QA Test Cases
 
