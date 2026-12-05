@@ -1,0 +1,3 @@
+ok: res://src/core/course/course_data.gd
+ok: res://tests/unit/course/course_progress_test.gd
+ok: res://tests/unit/course/course_laps_respawn_test.gd

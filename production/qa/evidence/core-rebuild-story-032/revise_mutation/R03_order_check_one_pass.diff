@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:05:55.251100400 -0300
+@@ -1001,7 +1001,7 @@
+ String respawn_order_problem(const CourseTables &p_c) {
+ 	for (int64_t g = 0; g < p_c.gate_count; ++g) {
+ 		int64_t r = p_c.gate_respawn[(size_t)g];
+-		for (int pass = 0; pass < 2; ++pass) {
++		for (int pass = 0; pass < 1; ++pass) {
+ 			const int64_t sg = p_c.respawn_sector_gate[(size_t)r];
+ 			const int64_t sl = p_c.respawn_sector_link[(size_t)r];
+ 			const int64_t end = (int64_t)p_c.next[(size_t)((int64_t)p_c.next_start[(size_t)sg] + sl)];

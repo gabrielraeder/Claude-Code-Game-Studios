@@ -41,6 +41,7 @@
 - From story 030 / ADR-0004 §9 (2026-12-04): the QA cases must cover the runtime half of the gate-0 wrap test: a kart whose safe gate is gate 0 on lap n respawns at the gate's wrapped default respawn (behind the line); its lap stays n, its distance does not increase, `max_lap` is unchanged, and its next forward crossing of the line earns no lap (the key groups were not crossed). The wrap allowance covers every group-0 gate (owner decision 2026-12-04).
 - From the story 030 engine check: the builder references `CourseBuildContext`, `CourseAuthoring` and `CourseCheckLine` by `class_name`; ADR-0005 NV-15 (fresh clone, empty class cache) is the risk — the pipeline stories (039/041) must confirm the baker loads them by `preload` path or survive a fresh clone.
 - From story 031 (2026-12-05, LP review L5): an off-course kart recovered by a search (local or full) does not go through the lap rule, so a recovery across the line leaves `lap` and `key_next` stale and smoothing then drags `distance` towards the new sector's raw value; a legitimate recovery is a respawn through `relocate`. Story 032 decides whether a search recovery across the line must run the lap rule.
+- Story 032 revise (QL Q9): the frozen LapCounter's other items (lap times, `lap_completed`, `finished`, `lap_target`, `best_lap`, `total_time`) belong to Lap & Position, story 051; this story ports the lap rule and `max_lap` only.
 
 ---
 

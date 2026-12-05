@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:00:20.691439700 -0300
+@@ -933,7 +933,7 @@
+ 		return -1;
+ 	}
+ 	const int64_t r = p_c.gate_respawn[(size_t)p_st.safe_gate];
+-	return p_fallback ? (int64_t)p_c.respawn_fallback[(size_t)r] : r;
++	return p_fallback ? r : r;
+ }
+ 
+ bool respawn_progress(const CourseTables &p_c, ProgressState &r_st, bool p_fallback) {

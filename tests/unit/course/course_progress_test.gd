@@ -196,7 +196,7 @@ static func add_respawns_and_grid(c: CourseData) -> void:
 	var line: Vector2i = sector_into(c, 0)
 	var gp: Array[Transform3D] = []
 	for k in CourseData.GRID_SLOTS:
-		var back: float = GRID_BEHIND_M + GRID_ROW_M * float(k / 2)
+		var back: float = GRID_BEHIND_M + GRID_ROW_M * float(k >> 1)
 		var side: float = GRID_LATERAL_M * (1.0 if k % 2 == 0 else -1.0)
 		gp.append(Transform3D(x0.basis, x0.origin + x0.basis.z * back + x0.basis.x * side))
 		c.grid_sector_gate.append(line.x)

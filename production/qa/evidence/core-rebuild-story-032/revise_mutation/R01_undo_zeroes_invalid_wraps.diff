@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:04:33.478254500 -0300
+@@ -583,7 +583,7 @@
+ /// becomes key_groups.size() (every key of the previous lap counts as crossed) and distance snaps.
+ inline void line_backward(const CourseTables &p_c, ProgressState &r_st, bool &r_snap) {
+ 	if (r_st.invalid_wraps > 0) {
+-		r_st.invalid_wraps -= 1;
++		r_st.invalid_wraps = 0;
+ 	} else {
+ 		r_st.lap -= 1;
+ 		r_st.line_crossed = -1;

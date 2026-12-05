@@ -27,6 +27,7 @@ void CourseRuntime::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("respawn", "p", "fallback"), &CourseRuntime::respawn);
 	ClassDB::bind_method(D_METHOD("init_grid_progress", "p", "slot"), &CourseRuntime::init_grid_progress);
 	ClassDB::bind_method(D_METHOD("respawn_count"), &CourseRuntime::respawn_count);
+	ClassDB::bind_static_method(get_class_static(), D_METHOD("s_tolerance", "s"), &CourseRuntime::s_tolerance);
 	ClassDB::bind_method(D_METHOD("sector_of", "position"), &CourseRuntime::sector_of);
 	ClassDB::bind_method(D_METHOD("sector_fraction", "gate", "link", "position"), &CourseRuntime::sector_fraction);
 	ClassDB::bind_method(D_METHOD("sector_outside", "gate", "link", "position"), &CourseRuntime::sector_outside);
@@ -118,29 +119,35 @@ bool CourseRuntime::relocate_search(const Ref<CourseProgress> &p_progress, const
 	return true;
 }
 
-int64_t CourseRuntime::respawn_index(const Ref<CourseProgress> &p_progress, bool p_fallback) const {
-	ERR_FAIL_COND_V_MSG(!built, -1, "CourseRuntime.respawn_index: the runtime is not built (use CourseRuntime.create)");
-	ERR_FAIL_COND_V_MSG(p_progress.is_null(), -1, "CourseRuntime.respawn_index: the CourseProgress is null");
+int64_t CourseRuntime::respawn_lookup(const Ref<CourseProgress> &p_progress, bool p_fallback, const char *p_method) const {
+	ERR_FAIL_COND_V_MSG(!built, -1, String("CourseRuntime.") + p_method + ": the runtime is not built (use CourseRuntime.create)");
+	ERR_FAIL_COND_V_MSG(p_progress.is_null(), -1, String("CourseRuntime.") + p_method + ": the CourseProgress is null");
 	const int64_t r = dc::respawn_index(tables, p_progress->state(), p_fallback);
-	ERR_FAIL_COND_V_MSG(r < 0, -1, "CourseRuntime.respawn_index: the progress safe gate is not a gate of this course");
+	ERR_FAIL_COND_V_MSG(r < 0, -1, String("CourseRuntime.") + p_method + ": the progress safe gate is not a gate of this course");
 	return r;
 }
 
+int64_t CourseRuntime::respawn_index(const Ref<CourseProgress> &p_progress, bool p_fallback) const {
+	return respawn_lookup(p_progress, p_fallback, "respawn_index");
+}
+
 Transform3D CourseRuntime::respawn_pose(const Ref<CourseProgress> &p_progress, bool p_fallback) const {
-	const int64_t r = respawn_index(p_progress, p_fallback);
+	const int64_t r = respawn_lookup(p_progress, p_fallback, "respawn_pose");
 	return r < 0 ? Transform3D() : tables.respawn_pose[(size_t)r];
 }
 
 Vector2i CourseRuntime::respawn_sector(const Ref<CourseProgress> &p_progress, bool p_fallback) const {
-	const int64_t r = respawn_index(p_progress, p_fallback);
+	const int64_t r = respawn_lookup(p_progress, p_fallback, "respawn_sector");
 	return r < 0 ? Vector2i(-1, -1) : Vector2i(tables.respawn_sector_gate[(size_t)r], tables.respawn_sector_link[(size_t)r]);
 }
 
 bool CourseRuntime::respawn(const Ref<CourseProgress> &p_progress, bool p_fallback) {
-	if (respawn_index(p_progress, p_fallback) < 0) {
-		return false;
-	}
-	return dc::respawn_progress(tables, p_progress->state(), p_fallback);
+	const int64_t r = respawn_lookup(p_progress, p_fallback, "respawn");
+	return r >= 0 && dc::respawn_progress_at(tables, p_progress->state(), r);
+}
+
+double CourseRuntime::s_tolerance(double p_s) {
+	return dc::s_tolerance(p_s);
 }
 
 bool CourseRuntime::init_grid_progress(const Ref<CourseProgress> &p_progress, int64_t p_slot) {

@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.h	2026-12-05 07:11:50.445954100 -0300
++++ native/src/course/course_tables.h	2026-12-05 09:58:57.325174900 -0300
+@@ -36,7 +36,7 @@
+ /// A search recovery whose raw distance differs from the held distance by more than this fraction of lap_length came back on
+ /// the other side of the line (the frozen LapCounter's half-lap wrap test, `ds < -L/2` forward, `ds > L/2` backward). A rule,
+ /// not tuning (story 032, the story 031 L5 decision).
+-constexpr double LINE_JUMP_FRACTION = 0.5;
++constexpr double LINE_JUMP_FRACTION = 0.45;
+ /// |d_a - d_b| at or below which a sector's fraction is undefined (the builder's is_zero_approx): such a sector is never a
+ /// candidate (outside is +inf). A numeric guard.
+ constexpr double FRACTION_EPSILON = 1e-5;

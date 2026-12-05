@@ -52,7 +52,12 @@ static func lap_len() -> float:
 
 ## Angle (rad) of grid slot k on the arc behind the line (negative: before gate 0).
 static func grid_angle(k: int) -> float:
-	return -(GRID_BEHIND_M + GRID_ROW_M * float(k / 2)) / _P.RING_R
+	return -(GRID_BEHIND_M + GRID_ROW_M * float(k >> 1)) / _P.RING_R
+
+
+## Ring angle (rad) of a point (atan2 of z over x, as ring_point places it).
+static func angle_of(v: Vector3) -> float:
+	return atan2(v.z, v.x)
 
 
 ## Story 031's ring, with the grid on the arc in sector (7, 0) and the branch respawn falling back to main respawn 2.
@@ -137,7 +142,7 @@ func lose_and_recover(rt: CourseRuntime, p: CourseProgress, pos: Vector3) -> Dic
 
 
 static func only(recs: Array, key: String) -> Array:
-	return recs.filter(func(r: Dictionary) -> bool: return r[key] if r[key] is bool else r[key] != 0)
+	return recs.filter(func(r: Dictionary) -> bool: return bool(r[key]) if r[key] is bool else int(r[key]) != 0)
 
 
 # --- packed schema 2 ------------------------------------------------------------------------------------------------------
@@ -191,7 +196,13 @@ func test_validation_refuses_bad_respawn_and_grid_tables() -> void:
 	cases["no respawn"] = p
 	p = laps_course().pack_native()
 	p["grid_origin"].remove_at(11)
-	cases["grid_origin"] = p
+	cases["has 11"] = p
+	p = laps_course().pack_native()
+	p["grid_origin"].append(Vector3.ZERO)
+	cases["has 13"] = p
+	p = laps_course().pack_native()
+	p["respawn_fallback"][3] = 4  # gate 3's respawn falls back to respawn 4 (behind gate 4, so ahead of gate 3)
+	cases["is ahead of the gate"] = p
 	p = laps_course().pack_native()
 	p["grid_sector_gate"][4] = 6  # sector (6, 0) ends on gate 7, not on the line
 	cases["does not end on the line"] = p
@@ -387,6 +398,7 @@ func test_an_illegal_cut_missing_a_key_is_refused_undone_by_reversing_and_recove
 	assert_int(refused.size()).is_equal(1)
 	assert_bool(refused[0]["snap"]).is_true()
 	assert_int(refused[0]["line"]).is_equal(0)
+	assert_int(refused[0]["key"]).is_equal(0)
 	assert_int(p.get_rejected_crossings()).is_equal(1)
 	assert_int(p.get_invalid_wraps()).is_equal(1)
 	assert_int(p.get_lap()).is_equal(1)
@@ -457,6 +469,7 @@ func test_search_recovery_forward_over_the_line_with_a_key_missing_is_refused() 
 	# Assert: refused: lap unchanged, invalid wrap and rejection counted, snapped to the raw value of lap 1.
 	assert_bool(r["rejected"]).is_true()
 	assert_int(r["line"]).is_equal(0)
+	assert_int(r["key"]).is_equal(0)
 	assert_int(r["lap"]).is_equal(1)
 	assert_int(r["inv"]).is_equal(1)
 	assert_int(r["rej_n"]).is_equal(1)
@@ -497,7 +510,7 @@ func test_search_recovery_backward_over_the_line_lowers_the_lap() -> void:
 	assert_bool(r["snap"]).is_true()
 
 
-func test_search_recovery_behind_the_line_with_keys_reads_the_wrap_and_keeps_the_lap() -> void:
+func test_search_recovery_behind_the_line_reads_the_story_030_wrap_allowance_and_keeps_the_lap() -> void:
 	# Arrange: keys present, lap 2 at 10 degrees (key_next 0: the wrap allowance applies behind the line).
 	var rt: CourseRuntime = runtime(laps_course())
 	var p: CourseProgress = grid_kart(rt)
@@ -554,7 +567,8 @@ func test_fallback_respawn_is_on_main_and_a_main_respawn_is_its_own_fallback() -
 	assert_int(p.get_safe_gate()).is_equal(_P.BRANCH_GATE)
 	var lap: int = p.get_lap()
 	var key: int = p.get_key_next()
-	# Act / Assert: the branch respawn, its fallback on main.
+	# Act / Assert: the branch respawn, its fallback. That the fallback lies on main is verified at bake (story 030's
+	# track_check); the runtime only checks it structurally (a fallback is its own fallback), and this fixture puts it on main.
 	assert_int(rt.respawn_index(p, false)).is_equal(BRANCH_RESPAWN)
 	assert_int(rt.respawn_index(p, true)).is_equal(MAIN_FALLBACK)
 	assert_bool(rt.respawn(p, true)).is_true()
@@ -594,8 +608,9 @@ func test_gate0_wrapped_respawn_keeps_lap_and_distance_and_the_next_crossing_ear
 	var origin: Vector3 = c.respawn_pose[0].origin
 	var th: float = atan2(origin.z, origin.x) + TAU
 	var recs: Array[Dictionary] = drive_ring(rt, p, th, TAU + deg(10.0))
-	# Assert: refused (the keys were not crossed again): no lap, no new lap, max_lap unchanged.
+	# Assert: refused (the keys were not crossed again): no lap, no new lap, max_lap unchanged, key_next back to 0.
 	assert_int(only(recs, "rejected").size()).is_equal(1)
+	assert_int(only(recs, "rejected")[0]["key"]).is_equal(0)
 	assert_int(only(recs, "line").size()).is_equal(0)
 	assert_int(only(recs, "new").size()).is_equal(0)
 	assert_int(p.get_lap()).is_equal(2)
@@ -637,6 +652,192 @@ func test_respawn_refuses_a_progress_whose_safe_gate_is_not_a_gate_of_this_cours
 	assert_int(ring.respawn_index(p, false)).is_equal(-1)
 	assert_bool(ring.respawn(p, false)).is_false()
 	assert_int(p.get_gate()).is_equal(10)
+
+
+# --- story 032 revise -----------------------------------------------------------------------------------------------------
+
+## OWNER DECISION PENDING (story 032 revise, QL "wiggle"). This characterises the CURRENT rule, the frozen LapCounter's
+## (lap_counter.gd update(), ADR-0004 section 5, GDD 3.3.2): undoing a refused crossing sets key_next = key_groups.size(), so
+## crossing forward again counts the lap. Path A is the plain line wiggle after a refused crossing; path B starts from the
+## gate-0 wrapped respawn (lap n, safe gate 0): forward (refused), back (undo), forward again gives lap n + 1 and a new lap.
+## If the owner changes the rule, replace this test with the two in
+## production/qa/evidence/core-rebuild-story-032/wiggle_if_fixed_tests.gd.txt (options in revise_wiggle_options.md there).
+func test_refused_crossing_wiggle_current_frozen_behaviour_pending_owner_decision() -> void:
+	# Arrange (A): lap 1 at 250 degrees, teleported past key 6 (never crossed).
+	var rt: CourseRuntime = runtime(laps_course())
+	var p: CourseProgress = grid_kart(rt)
+	drive_ring(rt, p, grid_angle(0), deg(250.0))
+	assert_bool(rt.relocate(p, 6, 0, _P.ring_point(deg(300.0)))).is_true()
+	# Act (A): over the line (refused), back over it (undo), over it again.
+	var a1: Array[Dictionary] = drive_ring(rt, p, deg(300.0), deg(365.0))
+	drive_ring(rt, p, deg(365.0), deg(355.0))
+	var a2: Array[Dictionary] = drive_ring(rt, p, deg(355.0), deg(365.0))
+	# Assert (A): the refusal, then lap 2 as a new lap.
+	assert_int(only(a1, "rejected").size()).is_equal(1)
+	assert_int(p.get_lap()).is_equal(2)
+	assert_int(p.get_max_lap()).is_equal(2)
+	assert_int(only(a2, "new").size()).is_equal(1)
+	# Arrange (B): lap 2, safe at gate 0, then on unsafe; respawn behind the line.
+	_tick = 0
+	var c: CourseData = laps_course()
+	var rt2: CourseRuntime = runtime(c)
+	var q: CourseProgress = grid_kart(rt2)
+	drive_ring(rt2, q, grid_angle(0), TAU + deg(5.0))
+	drive_ring(rt2, q, TAU + deg(5.0), TAU + deg(25.0), _P.RING_R, false)
+	assert_bool(rt2.respawn(q, false)).is_true()
+	# Act (B): forward (refused), back (undo), forward again.
+	var b1: Array[Dictionary] = drive_ring(rt2, q, angle_of(c.respawn_pose[0].origin) + TAU, TAU + deg(5.0))
+	drive_ring(rt2, q, TAU + deg(5.0), TAU - deg(5.0))
+	var b2: Array[Dictionary] = drive_ring(rt2, q, TAU - deg(5.0), TAU + deg(5.0))
+	# Assert (B): lap n + 1 = 3 and a new lap.
+	assert_int(only(b1, "rejected").size()).is_equal(1)
+	assert_int(q.get_lap()).is_equal(3)
+	assert_int(q.get_max_lap()).is_equal(3)
+	assert_int(only(b2, "new").size()).is_equal(1)
+
+
+func test_two_refused_crossings_need_two_reverses_before_the_lap_lowers() -> void:
+	# Arrange: lap 1, two refused crossings (relocated behind the line between them, which keeps key_next 0).
+	var rt: CourseRuntime = runtime(laps_course())
+	var p: CourseProgress = grid_kart(rt)
+	drive_ring(rt, p, grid_angle(0), deg(250.0))
+	assert_bool(rt.relocate(p, 6, 0, _P.ring_point(deg(300.0)))).is_true()
+	drive_ring(rt, p, deg(300.0), deg(365.0))
+	assert_bool(rt.relocate(p, 7, 0, _P.ring_point(deg(340.0)))).is_true()
+	drive_ring(rt, p, deg(340.0), deg(365.0))
+	assert_int(p.get_invalid_wraps()).is_equal(2)
+	assert_int(p.get_rejected_crossings()).is_equal(2)
+	assert_int(p.get_lap()).is_equal(1)
+	# Act / Assert: the first reverse undoes one refusal.
+	var r1: Array[Dictionary] = drive_ring(rt, p, deg(365.0), deg(355.0))
+	assert_int(p.get_invalid_wraps()).is_equal(1)
+	assert_int(p.get_lap()).is_equal(1)
+	assert_int(only(r1, "line").size()).is_equal(0)
+	# Placed past the line again with no crossing, the second reverse undoes the other.
+	assert_bool(rt.relocate(p, 0, 0, _P.ring_point(deg(5.0)))).is_true()
+	var r2: Array[Dictionary] = drive_ring(rt, p, deg(5.0), deg(-5.0))
+	assert_int(p.get_invalid_wraps()).is_equal(0)
+	assert_int(p.get_lap()).is_equal(1)
+	assert_int(only(r2, "line").size()).is_equal(0)
+	# Only the third reverse lowers the lap.
+	assert_bool(rt.relocate(p, 0, 0, _P.ring_point(deg(5.0)))).is_true()
+	var r3: Array[Dictionary] = drive_ring(rt, p, deg(5.0), deg(-5.0))
+	assert_int(p.get_lap()).is_equal(0)
+	assert_int(only(r3, "line").size()).is_equal(1)
+	assert_int(p.get_max_lap()).is_equal(1)
+
+
+## Probes of the search-recovery line rule just inside and just past half a lap (0.49 and 0.51 lap), both ways, on the keyless
+## ring (no wrap allowance, so raw = (lap - 1) x L + s). A jump of exactly 0.5 lap needs a double exactly equal to L / 2 and
+## is unreachable in practice, so `<` against `<=` in the rule is equivalent and is not probed.
+func test_search_recovery_line_rule_threshold_probes_at_0_49_and_0_51_lap_both_ways() -> void:
+	for frac: float in [0.49, 0.51]:
+		var past: bool = frac > 0.5
+		# Forward: lap 1 held at 10 degrees + frac x 360, found at 10 degrees (jump = -frac x L).
+		_tick = 0
+		var rt: CourseRuntime = runtime(laps_course(false))
+		var p: CourseProgress = grid_kart(rt)
+		drive_ring(rt, p, grid_angle(0), deg(10.0) + frac * TAU)
+		var jump_f: float = (_P.RING_R * deg(10.0) - p.get_distance()) / lap_len()
+		assert_float(jump_f).is_equal_approx(-frac, 0.005)
+		var f: Dictionary = lose_and_recover(rt, p, _P.ring_point(deg(10.0)))
+		assert_int(f["line"]).is_equal(1 if past else 0)
+		assert_int(f["lap"]).is_equal(2 if past else 1)
+		# Backward: lap 2 held at 10 degrees, found at 10 degrees + frac x 360 (jump = +frac x L).
+		_tick = 0
+		var rt2: CourseRuntime = runtime(laps_course(false))
+		var q: CourseProgress = grid_kart(rt2)
+		drive_ring(rt2, q, grid_angle(0), TAU + deg(10.0))
+		var target: float = deg(10.0) + frac * TAU
+		var jump_b: float = (lap_len() + _P.RING_R * target - q.get_distance()) / lap_len()
+		assert_float(jump_b).is_equal_approx(frac, 0.005)
+		var b: Dictionary = lose_and_recover(rt2, q, _P.ring_point(target))
+		assert_int(b["line"]).is_equal(-1 if past else 0)
+		assert_int(b["lap"]).is_equal(1 if past else 2)
+
+
+func test_respawn_order_tolerance_probes_at_2x_refused_and_0_5x_accepted() -> void:
+	# Arrange: respawn 3 moved into sector (3, 0) just past gate 3, where s = s_3 + (s_4 - s_3) t; the offset per metre of s
+	# comes from the runtime's own fraction.
+	var c: CourseData = laps_course()
+	var rt: CourseRuntime = runtime(c)
+	var x3: Transform3D = c.gate_xform[3]
+	var fwd: Vector3 = -x3.basis.z
+	var tol: float = CourseRuntime.s_tolerance(c.gate_s[3])
+	var span: float = c.gate_s[4] - c.gate_s[3]
+	var rate: float = span * rt.sector_fraction(3, 0, x3.origin + fwd * ORDER_PROBE_M) / ORDER_PROBE_M
+	for mult: float in [2.0, 0.5]:
+		var pos: Vector3 = x3.origin + fwd * (mult * tol / rate)
+		var ahead: float = span * rt.sector_fraction(3, 0, pos)
+		assert_float(ahead / tol).is_between(mult * 0.8, mult * 1.2)
+		var packed: Dictionary = c.pack_native()
+		packed["respawn_sector_gate"][3] = 3
+		packed["respawn_origin"][3] = pos
+		# Act / Assert
+		var msg: String = CourseRuntime.validate_packed(packed)
+		if mult > 1.0:
+			assert_str(msg).contains("is ahead of the gate")
+		else:
+			assert_str(msg).is_empty()
+
+
+func test_s_tolerance_scales_with_the_float32_ulp_so_long_laps_load() -> void:
+	# 9000 m lies in [8192, 16384), where ulp32 = 2^(13 - 23) = 1 / 1024 m.
+	const ULP_9000: float = 1.0 / 1024.0
+	const LONG_LAP: float = 9000.0
+	# Arrange / Act / Assert: the floor below about 2 km, 4 ulps above it.
+	assert_float(CourseRuntime.s_tolerance(100.0)).is_equal(1e-3)
+	assert_float(CourseRuntime.s_tolerance(LONG_LAP)).is_equal(4.0 * ULP_9000)
+	# A 9000 m lap: a gate_s 2 ulps past lap_length (over the old fixed 1e-3 m) loads; 5 ulps is refused.
+	for ulps: int in [2, 5]:
+		var packed: Dictionary = laps_course().pack_native()
+		packed["lap_length"] = LONG_LAP
+		packed["gate_s"][7] = LONG_LAP + ulps * ULP_9000
+		var msg: String = CourseRuntime.validate_packed(packed)
+		if ulps == 2:
+			assert_str(msg).is_empty()
+		else:
+			assert_str(msg).contains("gate_s")
+
+
+func test_each_grid_slot_is_placed_at_its_own_pose_and_rows_step_back() -> void:
+	# Arrange
+	var c: CourseData = laps_course()
+	var rt: CourseRuntime = runtime(c)
+	var s_by_slot: Array[float] = []
+	for k in CourseData.GRID_SLOTS:
+		# Act: the grid kart against a plain relocate of a fresh progress to that slot's pose.
+		var p: CourseProgress = grid_kart(rt, k)
+		var q: CourseProgress = CourseProgress.new()
+		assert_bool(rt.relocate(q, c.grid_sector_gate[k], c.grid_sector_link[k], c.grid_pose[k].origin)).is_true()
+		# Assert: same s, so the kart stands at its own slot.
+		assert_float(p.get_s()).is_equal(q.get_s())
+		s_by_slot.append(p.get_s())
+	# Each row stands behind the one before it, on both sides.
+	for row in range(1, CourseData.GRID_SLOTS / 2):
+		assert_float(s_by_slot[2 * row]).is_less(s_by_slot[2 * row - 2])
+		assert_float(s_by_slot[2 * row + 1]).is_less(s_by_slot[2 * row - 1])
+
+
+## The lap is not clamped, as in the frozen LapCounter (lap starts at 0 and a backward wrap does lap -= 1): a grid kart that
+## drives the whole lap backwards and crosses the line backwards is on lap -1. Pinned deliberately (story 032 revise E6).
+func test_grid_kart_driving_a_whole_lap_backwards_reaches_lap_minus_1_unclamped() -> void:
+	# Arrange
+	var rt: CourseRuntime = runtime(laps_course())
+	var p: CourseProgress = grid_kart(rt)
+	# Act: backwards through every key and over the line backwards.
+	var back: Array[Dictionary] = drive_ring(rt, p, grid_angle(0), -TAU - deg(10.0))
+	# Assert: lap -1, max_lap 0, every key counted again.
+	assert_int(only(back, "line").size()).is_equal(1)
+	assert_int(only(back, "line")[0]["line"]).is_equal(-1)
+	assert_int(p.get_lap()).is_equal(-1)
+	assert_int(p.get_max_lap()).is_equal(0)
+	assert_int(p.get_key_next()).is_equal(RING_KEY_COUNT())
+	# Forward over the line again: lap 0, still no new lap.
+	var fwd: Array[Dictionary] = drive_ring(rt, p, -TAU - deg(10.0), -TAU + deg(10.0))
+	assert_int(p.get_lap()).is_equal(0)
+	assert_int(p.get_max_lap()).is_equal(0)
+	assert_int(only(back + fwd, "new").size()).is_equal(0)
 
 
 # --- determinism ----------------------------------------------------------------------------------------------------------

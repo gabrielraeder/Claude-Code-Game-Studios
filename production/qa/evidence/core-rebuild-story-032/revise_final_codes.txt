@@ -1,0 +1,5 @@
+check rc=0
+core_greps rc=0
+exit_safety rc=0
+unit rc=100
+regression rc=1

@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.h	2026-12-05 07:11:50.445954100 -0300
++++ native/src/course/course_tables.h	2026-12-05 10:09:28.991381400 -0300
+@@ -50,7 +50,7 @@
+ constexpr double S_TOLERANCE_FLOOR = 1e-3;
+ /// Float32 ulps of s that s_tolerance allows above the floor: 1e-3 m is under 2 ulps past 8192 m, where float32 gate_s
+ /// rounding alone exceeds it (story 032 revise E1). A numeric guard.
+-constexpr double S_TOLERANCE_ULPS = 4.0;
++constexpr double S_TOLERANCE_ULPS = 8.0;
+ 
+ /// The gate tables of one course, copied from the packed CourseData at load time. Never read from a Variant per tick.
+ struct CourseTables {

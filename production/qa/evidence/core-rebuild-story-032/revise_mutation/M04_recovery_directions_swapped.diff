@@ -1,0 +1,14 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 09:58:12.282115700 -0300
+@@ -760,9 +760,9 @@
+ 	r_st.s = sector_s(p_c, r_st.gate, r_st.link, p_e.t);
+ 	const double jump = raw_distance(p_c, r_st) - p_prev;
+ 	const double half = LINE_JUMP_FRACTION * p_c.lap_length;
+-	if (jump < -half) {
++	if (jump > half) {
+ 		line_forward(p_c, r_st, r_snap);
+-	} else if (jump > half) {
++	} else if (jump < -half) {
+ 		line_backward(p_c, r_st, r_snap);
+ 	}
+ }

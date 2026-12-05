@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:08:47.642006800 -0300
+@@ -216,7 +216,7 @@
+ 		if (!std::isfinite((double)half[g].x) || !std::isfinite((double)half[g].y) || half[g].x <= 0.0f || half[g].y <= 0.0f) {
+ 			return String("packed key 'gate_half'[") + inum(g) + "] is not finite and > 0";
+ 		}
+-		if (!std::isfinite((double)s[g]) || (double)s[g] < 0.0 || (double)s[g] > lap + s_tolerance(lap)) {
++		if (!std::isfinite((double)s[g]) || (double)s[g] < 0.0 || (double)s[g] > lap + S_TOLERANCE_FLOOR) {
+ 			return String("packed key 'gate_s'[") + inum(g) + "] is outside [0, lap_length]";
+ 		}
+ 		if (group[g] < 0) {

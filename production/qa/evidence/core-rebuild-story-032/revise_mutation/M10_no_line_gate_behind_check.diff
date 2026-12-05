@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:01:46.369003600 -0300
+@@ -1006,7 +1006,7 @@
+ 			const int64_t sl = p_c.respawn_sector_link[(size_t)r];
+ 			const int64_t end = (int64_t)p_c.next[(size_t)((int64_t)p_c.next_start[(size_t)sg] + sl)];
+ 			if (p_c.group[(size_t)g] == LAP_GROUP) {
+-				if (p_c.group[(size_t)end] != LAP_GROUP) {
++				if (false) {
+ 					return String("packed key 'gate_respawn'[") + inum(g) + "]: respawn " + inum(r) + " of a line gate is not behind the line (its sector does not end on group 0)";
+ 				}
+ 			} else {

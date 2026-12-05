@@ -1,9 +1,10 @@
 #pragma once
-/// CourseRuntime: the run-time course (core-rebuild story 031; ADR-0004 section 4 and Key Interfaces as amended by ADR-0007,
-/// ADR-0007 section 1 "Course runtime"; story 032 adds the lap rule's max_lap, respawn, relocate by search and grid setup). Built with the bound static `create(CourseData.pack_native())`; the progress tuning
-/// comes from `reload_config(CourseTuning.pack_native())` (ADR-0007 section 2). Story 031 covers the gate tables and the
-/// progress rule (sector cursor, smoothing, wrong way, off course, relocate); routes, poses, respawn and grid setup are added by
-/// the stories that need them. `progress` and `relocate` are bound for unit tests; in the race they run inside RaceSim.
+/// CourseRuntime: the run-time course (core-rebuild stories 031 and 032; ADR-0004 sections 4, 5, 9 and 10 and Key Interfaces as
+/// amended by ADR-0007, ADR-0007 section 1 "Course runtime"). Built with the bound static `create(CourseData.pack_native())`;
+/// the progress tuning comes from `reload_config(CourseTuning.pack_native())` (ADR-0007 section 2). Story 031 covers the gate
+/// tables and the progress rule (sector cursor, smoothing, wrong way, off course, relocate); story 032 adds the lap rule's
+/// max_lap, the respawn tables and respawn, relocate by search and grid setup. Routes and item-box poses are added by the
+/// stories that need them. `progress` and `relocate` are bound for unit tests; in the race they run inside RaceSim.
 /// `.new()` gives an unbuilt runtime whose bound methods refuse. No server objects, so no RID registry.
 
 #include "course/course_progress.h"
@@ -75,6 +76,9 @@ public:
 	bool init_grid_progress(const Ref<CourseProgress> &p_progress, int64_t p_slot);
 	/// GDScript: `respawn_count() -> int`. -1 (refused) when unbuilt.
 	int64_t respawn_count() const;
+	/// GDScript: `CourseRuntime.s_tolerance(s: float) -> float`. Tools and tests: the loader's float32 slack (m) at s, as used by
+	/// the gate_s <= lap_length and respawn s <= gate_s checks: max(1e-3, 4 ulp32(|s|)).
+	static double s_tolerance(double p_s);
 	/// GDScript: `sector_of(position: Vector3) -> Vector2i`. Tools and tests: the full search (gate, link) with the smallest
 	/// outside distance, the builder's `_sector_of` rule. (-1, -1) when every sector is degenerate there, or refused when
 	/// unbuilt or the position is not finite.
@@ -90,6 +94,9 @@ protected:
 	static void _bind_methods();
 
 private:
+	/// respawn_index with the refusals named after the bound method the caller used.
+	int64_t respawn_lookup(const Ref<CourseProgress> &p_progress, bool p_fallback, const char *p_method) const;
+
 	bool built = false;
 	bool configured = false;
 	dogworks::course::CourseTables tables;

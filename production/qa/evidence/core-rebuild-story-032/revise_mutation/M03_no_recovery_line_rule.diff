@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 09:57:31.948749700 -0300
+@@ -891,7 +891,7 @@
+ 	if (r_st.off_course) {
+ 		held = !off_course_search(p_c, p_tuning, r_st, point, p_tick, p_slot, e);
+ 		if (!held) {
+-			recovery_line_rule(p_c, r_st, e, prev, snap);
++			(void)prev;
+ 		}
+ 	} else {
+ 		held = walk_sectors(p_c, p_tuning.lost_distance, r_st, point, e, snap);

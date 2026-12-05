@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:02:27.912488800 -0300
+@@ -352,7 +352,7 @@
+ 		if (!packed_sector_ok(next_start, p_gates, sg[k], sl[k])) {
+ 			return String("packed key 'grid_sector_gate'/'grid_sector_link'[") + inum(k) + "] is not a sector";
+ 		}
+-		if (group[next[next_start[sg[k]] + sl[k]]] != LAP_GROUP) {
++		if (false) {
+ 			return String("packed key 'grid_sector_gate'[") + inum(k) + "]: the sector does not end on the line (group 0)";
+ 		}
+ 	}

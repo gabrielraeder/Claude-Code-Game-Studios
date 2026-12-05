@@ -37,8 +37,6 @@ constexpr int64_t GRID_SLOTS = 12;
 /// the other side of the line (the frozen LapCounter's half-lap wrap test, `ds < -L/2` forward, `ds > L/2` backward). A rule,
 /// not tuning (story 032, the story 031 L5 decision).
 constexpr double LINE_JUMP_FRACTION = 0.5;
-/// Most (m) a respawn's s may exceed the gate_s of a gate that uses it (float32 poses and gate_s). A numeric guard.
-constexpr double RESPAWN_S_TOLERANCE = 1e-3;
 /// |d_a - d_b| at or below which a sector's fraction is undefined (the builder's is_zero_approx): such a sector is never a
 /// candidate (outside is +inf). A numeric guard.
 constexpr double FRACTION_EPSILON = 1e-5;
@@ -46,8 +44,13 @@ constexpr double FRACTION_EPSILON = 1e-5;
 constexpr double AXIS_UNIT_TOLERANCE = 1e-3;
 /// Length below which an interpolated gate axis is not renormalised (gate a's axis is used). A numeric guard.
 constexpr double AXIS_LENGTH_EPSILON = 1e-12;
-/// Most (m) a packed gate_s may exceed lap_length: gate_s is float32, lap_length double. A numeric guard.
-constexpr double GATE_S_LAP_TOLERANCE = 1e-3;
+/// Floor (m) of s_tolerance: the float32 slack the loader allows when it compares a gate_s with lap_length, or a respawn's s
+/// with the gate_s of a gate that uses it. A numeric guard (story 031's GATE_S_LAP_TOLERANCE and story 032's
+/// RESPAWN_S_TOLERANCE, merged by the story 032 revise).
+constexpr double S_TOLERANCE_FLOOR = 1e-3;
+/// Float32 ulps of s that s_tolerance allows above the floor: 1e-3 m is under 2 ulps past 8192 m, where float32 gate_s
+/// rounding alone exceeds it (story 032 revise E1). A numeric guard.
+constexpr double S_TOLERANCE_ULPS = 4.0;
 
 /// The gate tables of one course, copied from the packed CourseData at load time. Never read from a Variant per tick.
 struct CourseTables {
@@ -153,6 +156,9 @@ struct SectorEval {
 /// "" when `p_packed` (CourseData.pack_native()) has every key with its type and usable values; else the first problem, naming
 /// the key. Load time.
 godot::String validate_course(const godot::Dictionary &p_packed);
+/// The loader's float32 slack (m) for a comparison at s = `p_s`: max(S_TOLERANCE_FLOOR, S_TOLERANCE_ULPS x ulp32(|p_s|)).
+/// Used by the gate_s <= lap_length and respawn s <= gate_s checks, so neither breaks on a long lap. Load time.
+double s_tolerance(double p_s);
 /// "" when every gate's respawn, and that respawn's fallback, gains no progress (see course_tables.cpp); else the problem.
 /// Load time; validate_course runs it on loaded tables.
 godot::String respawn_order_problem(const CourseTables &p_tables);
@@ -184,6 +190,8 @@ int64_t respawn_index(const CourseTables &p_tables, const ProgressState &p_state
 /// Respawn (story 032): `relocate_progress` to respawn_index's baked sector at its pose origin. Lap, max_lap and key state are
 /// kept; no crossing is credited. False (state unchanged) when respawn_index is -1.
 bool respawn_progress(const CourseTables &p_tables, ProgressState &r_state, bool p_fallback);
+/// respawn_progress for a respawn index already looked up (`p_respawn` from respawn_index). False when it is out of range.
+bool respawn_progress_at(const CourseTables &p_tables, ProgressState &r_state, int64_t p_respawn);
 /// Relocation by search (story 032): `relocate_progress` to the full-search sector at `p_position` (ties as full_search). For
 /// a teleport with no baked sector. False (state unchanged) on a non-finite position or when every sector is degenerate there.
 bool relocate_search(const CourseTables &p_tables, ProgressState &r_state, const godot::Vector3 &p_position);
@@ -191,8 +199,6 @@ bool relocate_search(const CourseTables &p_tables, ProgressState &r_state, const
 /// max_lap 0, key_next = key_groups.size() and distance = s - lap_length, so the first forward line crossing gives lap 1.
 /// False (state unchanged) when the slot is outside [0, GRID_SLOTS).
 bool init_grid_progress(const CourseTables &p_tables, ProgressState &r_state, int64_t p_slot);
-/// Raw in-lap s (m) of sector (p_gate, p_link) at `p_point`; load-time validation of respawn order. The sector must be valid.
-double sector_s_at(const CourseTables &p_tables, int64_t p_gate, int64_t p_link, const double p_point[3]);
 
 } // namespace course
 } // namespace dogworks

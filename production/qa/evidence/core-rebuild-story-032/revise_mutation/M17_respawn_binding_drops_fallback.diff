@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_runtime.cpp	2026-12-05 07:11:50.447458200 -0300
++++ native/src/course/course_runtime.cpp	2026-12-05 10:03:52.350271000 -0300
+@@ -142,7 +142,7 @@
+ }
+ 
+ bool CourseRuntime::respawn(const Ref<CourseProgress> &p_progress, bool p_fallback) {
+-	const int64_t r = respawn_lookup(p_progress, p_fallback, "respawn");
++	const int64_t r = respawn_lookup(p_progress, false, "respawn");
+ 	return r >= 0 && dc::respawn_progress_at(tables, p_progress->state(), r);
+ }
+ 

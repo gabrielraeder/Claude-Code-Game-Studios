@@ -1,0 +1,12 @@
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_on_first_point_and_a_defaulted_header_key_is_presence_based FAILED 6ms
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_on_first_point_and_route_header_fails FAILED 6ms
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_two_route_headers_fail FAILED 6ms
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_vertex_at_2001_m_fails_and_1999_m_passes FAILED 7ms
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_post_import_returns_null_on_refusal_and_the_scene_on_pass_and_writes_no_file FAILED 26ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 18ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine STARTED
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden PASSED 16ms
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden STARTED
+Executed test cases : (1436/1436)
+Executed test suites: (53/53)
+Overall Summary: 1436 test cases | 1 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans |

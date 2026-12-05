@@ -216,7 +216,7 @@ String gate_values_problem(const Dictionary &p_packed, int64_t p_gates) {
 		if (!std::isfinite((double)half[g].x) || !std::isfinite((double)half[g].y) || half[g].x <= 0.0f || half[g].y <= 0.0f) {
 			return String("packed key 'gate_half'[") + inum(g) + "] is not finite and > 0";
 		}
-		if (!std::isfinite((double)s[g]) || (double)s[g] < 0.0 || (double)s[g] > lap + GATE_S_LAP_TOLERANCE) {
+		if (!std::isfinite((double)s[g]) || (double)s[g] < 0.0 || (double)s[g] > lap + s_tolerance(lap)) {
 			return String("packed key 'gate_s'[") + inum(g) + "] is outside [0, lap_length]";
 		}
 		if (group[g] < 0) {
@@ -265,11 +265,8 @@ bool packed_sector_ok(const PackedInt32Array &p_next_start, int64_t p_gates, int
 	return p_gate >= 0 && p_gate < p_gates && p_link >= 0 && p_link < (int64_t)p_next_start[p_gate + 1] - (int64_t)p_next_start[p_gate];
 }
 
-/// The respawn tables (story 032): at least one respawn, equal sizes, finite poses, valid sectors, every gate_respawn and
-/// fallback in range, and every fallback its own fallback (a fallback is a main respawn, so a fallback never loops).
-String respawn_tables_problem(const Dictionary &p_packed, int64_t p_gates) {
-	const PackedInt32Array next_start = p_packed["gate_next_start"];
-	const PackedInt32Array gate_respawn = p_packed["gate_respawn"];
+/// The respawn table sizes (story 032): at least one respawn, and every per-respawn key as long as respawn_origin.
+String respawn_sizes_problem(const Dictionary &p_packed) {
 	const PackedVector3Array origin = p_packed["respawn_origin"];
 	const PackedVector3Array bx = p_packed["respawn_x"];
 	const PackedVector3Array by = p_packed["respawn_y"];
@@ -281,9 +278,6 @@ String respawn_tables_problem(const Dictionary &p_packed, int64_t p_gates) {
 	if (n < 1) {
 		return String("packed key 'respawn_origin' has no respawn, expected at least 1");
 	}
-	if (gate_respawn.size() != p_gates) {
-		return String("packed key 'gate_respawn' has ") + inum(gate_respawn.size()) + " entries for " + inum(p_gates) + " gates";
-	}
 	const struct {
 		const char *name;
 		int64_t size;
@@ -293,6 +287,22 @@ String respawn_tables_problem(const Dictionary &p_packed, int64_t p_gates) {
 			return String("packed key '") + entry.name + "' has " + inum(entry.size) + " entries for " + inum(n) + " respawns";
 		}
 	}
+	return String();
+}
+
+/// Per respawn (sizes checked): finite pose, a valid sector, and a fallback in range that is its own fallback (a fallback is a
+/// main respawn, so a fallback never loops). That it lies on main is checked at bake (story 030's track_check); this check is
+/// structural only.
+String respawn_rows_problem(const Dictionary &p_packed, int64_t p_gates) {
+	const PackedInt32Array next_start = p_packed["gate_next_start"];
+	const PackedVector3Array origin = p_packed["respawn_origin"];
+	const PackedVector3Array bx = p_packed["respawn_x"];
+	const PackedVector3Array by = p_packed["respawn_y"];
+	const PackedVector3Array bz = p_packed["respawn_z"];
+	const PackedInt32Array sg = p_packed["respawn_sector_gate"];
+	const PackedInt32Array sl = p_packed["respawn_sector_link"];
+	const PackedInt32Array fb = p_packed["respawn_fallback"];
+	const int64_t n = origin.size();
 	for (int64_t r = 0; r < n; ++r) {
 		if (!finite_vec(origin[r]) || !finite_vec(bx[r]) || !finite_vec(by[r]) || !finite_vec(bz[r])) {
 			return String("packed key 'respawn_origin' or a respawn axis[") + inum(r) + "] is not finite";
@@ -303,6 +313,17 @@ String respawn_tables_problem(const Dictionary &p_packed, int64_t p_gates) {
 		if (fb[r] < 0 || fb[r] >= n || fb[fb[r]] != fb[r]) {
 			return String("packed key 'respawn_fallback'[") + inum(r) + "] is not a respawn that is its own fallback";
 		}
+	}
+	return String();
+}
+
+/// gate_respawn: one entry per gate, each a respawn index.
+String gate_respawn_problem(const Dictionary &p_packed, int64_t p_gates) {
+	const PackedInt32Array gate_respawn = p_packed["gate_respawn"];
+	const PackedVector3Array origin = p_packed["respawn_origin"];
+	const int64_t n = origin.size();
+	if (gate_respawn.size() != p_gates) {
+		return String("packed key 'gate_respawn' has ") + inum(gate_respawn.size()) + " entries for " + inum(p_gates) + " gates";
 	}
 	for (int64_t g = 0; g < p_gates; ++g) {
 		if (gate_respawn[g] < 0 || gate_respawn[g] >= n) {
@@ -356,6 +377,13 @@ void copy_int(const PackedInt32Array &p_src, std::vector<int32_t> &r_dst) {
 
 } // namespace
 
+double s_tolerance(double p_s) {
+	const float f = (float)std::fabs(p_s);
+	const double ulp = (double)std::nextafter(f, std::numeric_limits<float>::infinity()) - (double)f;
+	const double scaled = S_TOLERANCE_ULPS * ulp;
+	return std::isfinite(scaled) && scaled > S_TOLERANCE_FLOOR ? scaled : S_TOLERANCE_FLOOR;
+}
+
 String validate_course(const Dictionary &p_packed) {
 	String problem = course_keys_problem(p_packed);
 	if (!problem.is_empty()) {
@@ -372,7 +400,13 @@ String validate_course(const Dictionary &p_packed) {
 	}
 	problem = key_groups_problem(p_packed);
 	if (problem.is_empty()) {
-		problem = respawn_tables_problem(p_packed, gates);
+		problem = respawn_sizes_problem(p_packed);
+	}
+	if (problem.is_empty()) {
+		problem = respawn_rows_problem(p_packed, gates);
+	}
+	if (problem.is_empty()) {
+		problem = gate_respawn_problem(p_packed, gates);
 	}
 	if (problem.is_empty()) {
 		problem = grid_tables_problem(p_packed, gates);
@@ -903,11 +937,15 @@ int64_t respawn_index(const CourseTables &p_c, const ProgressState &p_st, bool p
 }
 
 bool respawn_progress(const CourseTables &p_c, ProgressState &r_st, bool p_fallback) {
-	const int64_t r = respawn_index(p_c, r_st, p_fallback);
-	if (r < 0) {
+	return respawn_progress_at(p_c, r_st, respawn_index(p_c, r_st, p_fallback));
+}
+
+bool respawn_progress_at(const CourseTables &p_c, ProgressState &r_st, int64_t p_respawn) {
+	if (p_respawn < 0 || (size_t)p_respawn >= p_c.respawn_pose.size()) {
 		return false;
 	}
-	return relocate_progress(p_c, r_st, p_c.respawn_sector_gate[(size_t)r], p_c.respawn_sector_link[(size_t)r], p_c.respawn_pose[(size_t)r].origin);
+	const size_t r = (size_t)p_respawn;
+	return relocate_progress(p_c, r_st, p_c.respawn_sector_gate[r], p_c.respawn_sector_link[r], p_c.respawn_pose[r].origin);
 }
 
 bool relocate_search(const CourseTables &p_c, ProgressState &r_st, const Vector3 &p_position) {
@@ -944,12 +982,18 @@ bool init_grid_progress(const CourseTables &p_c, ProgressState &r_st, int64_t p_
 	return true;
 }
 
+// PER_TICK_END
+
+namespace {
+
+/// Raw in-lap s (m) of sector (p_gate, p_link) at `p_point`. Load time (the respawn order check); the sector must be valid.
 double sector_s_at(const CourseTables &p_c, int64_t p_gate, int64_t p_link, const double p_point[3]) {
 	SectorEval e;
 	eval_sector(p_c, p_gate, p_link, p_point, e);
 	return sector_s(p_c, p_gate, p_link, e.t);
 }
-// PER_TICK_END
+
+} // namespace
 
 /// Respawn order (story 032; ADR-0004 section 9 bake invariants, GDD 3.1.4, AC6): for every gate, its respawn and that
 /// respawn's fallback never gain progress: a gate in group 0 uses a respawn whose sector ends on the line (behind it, the
@@ -969,7 +1013,7 @@ String respawn_order_problem(const CourseTables &p_c) {
 				const Vector3 o = p_c.respawn_pose[(size_t)r].origin;
 				const double point[3] = { (double)o.x, (double)o.y, (double)o.z };
 				const double s = sector_s_at(p_c, sg, sl, point);
-				if (s > p_c.s[(size_t)g] + RESPAWN_S_TOLERANCE) {
+				if (s > p_c.s[(size_t)g] + s_tolerance(p_c.s[(size_t)g])) {
 					return String("packed key 'gate_respawn'[") + inum(g) + "]: respawn " + inum(r) + " (s " + String::num(s) + ") is ahead of the gate (s " + String::num(p_c.s[(size_t)g]) + ")";
 				}
 			}

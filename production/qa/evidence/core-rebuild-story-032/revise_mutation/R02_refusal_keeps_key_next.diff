@@ -1,0 +1,10 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:05:17.364454500 -0300
+@@ -575,6 +575,7 @@
+ 		r_st.invalid_wraps += 1;
+ 		r_st.crossing_rejected = true;
+ 		r_snap = true;
++		return;
+ 	}
+ 	r_st.key_next = 0;
+ }

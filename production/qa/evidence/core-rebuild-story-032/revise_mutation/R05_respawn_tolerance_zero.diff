@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:07:24.237290200 -0300
+@@ -1013,7 +1013,7 @@
+ 				const Vector3 o = p_c.respawn_pose[(size_t)r].origin;
+ 				const double point[3] = { (double)o.x, (double)o.y, (double)o.z };
+ 				const double s = sector_s_at(p_c, sg, sl, point);
+-				if (s > p_c.s[(size_t)g] + s_tolerance(p_c.s[(size_t)g])) {
++				if (s > p_c.s[(size_t)g]) {
+ 					return String("packed key 'gate_respawn'[") + inum(g) + "]: respawn " + inum(r) + " (s " + String::num(s) + ") is ahead of the gate (s " + String::num(p_c.s[(size_t)g]) + ")";
+ 				}
+ 			}

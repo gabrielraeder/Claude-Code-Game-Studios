@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:06:41.747900500 -0300
+@@ -975,7 +975,7 @@
+ 	fresh.max_lap = 0;
+ 	fresh.key_next = (int64_t)p_c.key_groups.size();
+ 	fresh.safe_gate = gate;
+-	if (!relocate_progress(p_c, fresh, gate, link, p_c.grid_origin[(size_t)p_slot])) {
++	if (!relocate_progress(p_c, fresh, gate, link, p_c.grid_origin[0])) {
+ 		return false;
+ 	}
+ 	r_st = fresh;

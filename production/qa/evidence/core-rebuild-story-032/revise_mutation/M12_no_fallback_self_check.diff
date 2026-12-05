@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncr/course_tables.cpp	2026-12-05 07:11:50.446458400 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 10:03:08.989573200 -0300
+@@ -310,7 +310,7 @@
+ 		if (!packed_sector_ok(next_start, p_gates, sg[r], sl[r])) {
+ 			return String("packed key 'respawn_sector_gate'/'respawn_sector_link'[") + inum(r) + "] is not a sector";
+ 		}
+-		if (fb[r] < 0 || fb[r] >= n || fb[fb[r]] != fb[r]) {
++		if (fb[r] < 0 || fb[r] >= n) {
+ 			return String("packed key 'respawn_fallback'[") + inum(r) + "] is not a respawn that is its own fallback";
+ 		}
+ 	}

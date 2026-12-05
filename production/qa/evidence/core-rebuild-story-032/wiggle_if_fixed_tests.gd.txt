@@ -1,0 +1,40 @@
+# Story 032 revise: the two "if fixed" tests for the refused-crossing wiggle (QL review). NOT in the suite: the owner has not
+# decided. If the owner picks option (a) or (b) in revise_wiggle_options.md, paste these into
+# tests/unit/course/course_laps_respawn_test.gd in place of
+# test_refused_crossing_wiggle_current_frozen_behaviour_pending_owner_decision. They use that suite's helpers
+# (runtime, laps_course, grid_kart, drive_ring, only, angle_of, deg, grid_angle, _P).
+
+
+func test_refused_crossing_then_reverse_then_forward_earns_no_lap() -> void:
+	# Arrange: lap 1 at 250 degrees, teleported past key 6 (never crossed).
+	var rt: CourseRuntime = runtime(laps_course())
+	var p: CourseProgress = grid_kart(rt)
+	drive_ring(rt, p, grid_angle(0), deg(250.0))
+	assert_bool(rt.relocate(p, 6, 0, _P.ring_point(deg(300.0)))).is_true()
+	# Act: over the line (refused), back over it (undo), over it again.
+	drive_ring(rt, p, deg(300.0), deg(365.0))
+	drive_ring(rt, p, deg(365.0), deg(355.0))
+	var again: Array[Dictionary] = drive_ring(rt, p, deg(355.0), deg(365.0))
+	# Assert: still lap 1, no new lap; key 6 must still be crossed.
+	assert_int(p.get_lap()).is_equal(1)
+	assert_int(p.get_max_lap()).is_equal(1)
+	assert_int(only(again, "new").size()).is_equal(0)
+	assert_int(only(again, "line").size()).is_equal(0)
+
+
+func test_gate0_wrapped_respawn_wiggle_earns_no_lap() -> void:
+	# Arrange: lap 2, safe at gate 0, then on unsafe; respawn behind the line.
+	var c: CourseData = laps_course()
+	var rt: CourseRuntime = runtime(c)
+	var q: CourseProgress = grid_kart(rt)
+	drive_ring(rt, q, grid_angle(0), TAU + deg(5.0))
+	drive_ring(rt, q, TAU + deg(5.0), TAU + deg(25.0), _P.RING_R, false)
+	assert_bool(rt.respawn(q, false)).is_true()
+	# Act: forward (refused), back (undo), forward again.
+	drive_ring(rt, q, angle_of(c.respawn_pose[0].origin) + TAU, TAU + deg(5.0))
+	drive_ring(rt, q, TAU + deg(5.0), TAU - deg(5.0))
+	var again: Array[Dictionary] = drive_ring(rt, q, TAU - deg(5.0), TAU + deg(5.0))
+	# Assert: still lap 2, max_lap 2, no new lap.
+	assert_int(q.get_lap()).is_equal(2)
+	assert_int(q.get_max_lap()).is_equal(2)
+	assert_int(only(again, "new").size()).is_equal(0)
