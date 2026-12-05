@@ -1,0 +1,16 @@
+parity run solo_castle_circuit_cart: 2767 rows
+parity run solo_castle_circuit_bike: 2856 rows
+parity run solo_dungeon_depths_cart: 2521 rows
+parity run solo_dungeon_depths_bike: 2533 rows
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.116667, 3.916667, 4.116667, 3.283333, 4.15, 4.483333, 3.666667, 3.8, 3.65, 3.833333] | [4.116667, 3.933333, 4.116667, 3.3, 4.133333, 4.466667, 3.683333, 3.8, 3.65, 3.816667] | 0.005076 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+BELOW-FLOOR sector_splits self_error=0.029046 tolerance=0.03
+FAIL

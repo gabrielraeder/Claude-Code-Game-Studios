@@ -1,0 +1,429 @@
+{
+ "all_above_floor": true,
+ "all_within": true,
+ "floor": {
+  "drift_boosts": {
+   "above_floor": true,
+   "kind": "abs",
+   "self_error": 0.0,
+   "tolerance": 1,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "landings": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "lap_time": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.001727,
+   "tolerance": 0.02,
+   "worst_trace": "solo_dungeon_depths_bike"
+  },
+  "laps": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "sector_splits": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.010638,
+   "tolerance": 0.03,
+   "worst_trace": "solo_dungeon_depths_bike"
+  },
+  "stuck_intervals": {
+   "above_floor": true,
+   "kind": "max",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "takeoffs": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "top_speed": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.0,
+   "tolerance": 0.01,
+   "worst_trace": "solo_castle_circuit_bike"
+  }
+ },
+ "headroom_ratio": 2.0,
+ "traces": {
+  "solo_castle_circuit_bike": {
+   "compensation": {
+    "cross_track_rms_m": 0.085423,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2675,
+    "steer_saturated_ticks": 681,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.000758,
+    "laps": 0.0,
+    "sector_splits": 0.005128,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      12,
+      1,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     43.983333
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.5,
+     3.516667,
+     4.1,
+     6.5,
+     6.166667,
+     4.366667,
+     4.0,
+     4.016667,
+     3.516667,
+     3.883333
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 33.696
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      12,
+      1,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     44.016667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.5,
+     3.516667,
+     4.1,
+     6.533333,
+     6.166667,
+     4.383333,
+     4.0,
+     4.016667,
+     3.5,
+     3.883333
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 33.696
+   },
+   "sha1": {
+    "parity_config.json": "6c8b44e20c3e58f1009c67664995df2ec1a360bc",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_castle_circuit_cart": {
+   "compensation": {
+    "cross_track_rms_m": 0.084014,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2577,
+    "steer_saturated_ticks": 753,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.000789,
+    "laps": 0.0,
+    "sector_splits": 0.004149,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      8,
+      0,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     42.266667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.383333,
+     3.866667,
+     4.15,
+     4.766667,
+     5.633333,
+     4.483333,
+     4.116667,
+     4.016667,
+     3.5,
+     4.016667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 35.1
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      8,
+      0,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     42.3
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.383333,
+     3.866667,
+     4.166667,
+     4.75,
+     5.65,
+     4.483333,
+     4.116667,
+     4.016667,
+     3.5,
+     4.033333
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 35.1
+   },
+   "sha1": {
+    "parity_config.json": "6c8b44e20c3e58f1009c67664995df2ec1a360bc",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_dungeon_depths_bike": {
+   "compensation": {
+    "cross_track_rms_m": 0.106229,
+    "guard_hold_ticks": 4,
+    "racing_ticks": 2356,
+    "steer_saturated_ticks": 508,
+    "tier_cap_ticks": 2
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.001727,
+    "laps": 0.0,
+    "sector_splits": 0.010638,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      11,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.6
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.0,
+     3.866667,
+     4.183333,
+     3.1,
+     4.7,
+     4.133333,
+     3.65,
+     3.816667,
+     3.766667,
+     4.0
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 33.696
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      11,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.666667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     3.983333,
+     3.883333,
+     4.166667,
+     3.116667,
+     4.75,
+     4.133333,
+     3.65,
+     3.833333,
+     3.75,
+     4.016667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 33.696
+   },
+   "sha1": {
+    "parity_config.json": "6c8b44e20c3e58f1009c67664995df2ec1a360bc",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_dungeon_depths_cart": {
+   "compensation": {
+    "cross_track_rms_m": 0.052126,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2339,
+    "steer_saturated_ticks": 408,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.0,
+    "laps": 0.0,
+    "sector_splits": 0.004545,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      6,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.316667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.116667,
+     3.916667,
+     4.116667,
+     3.283333,
+     4.15,
+     4.483333,
+     3.666667,
+     3.8,
+     3.65,
+     3.833333
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 35.1
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      6,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.316667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.116667,
+     3.916667,
+     4.1,
+     3.283333,
+     4.15,
+     4.483333,
+     3.683333,
+     3.8,
+     3.65,
+     3.816667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 35.1
+   },
+   "sha1": {
+    "parity_config.json": "6c8b44e20c3e58f1009c67664995df2ec1a360bc",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  }
+ }
+}

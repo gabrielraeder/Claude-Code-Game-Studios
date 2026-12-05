@@ -1,0 +1,1728 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/integration/parity
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/parity/parity_harness_test.gd
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_drift_cue_follows_golden_path_distance_not_call_order STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_drift_cue_follows_golden_path_distance_not_call_order PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_cues_ignore_race_time_and_track_s STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_cues_ignore_race_time_and_track_s PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_steers_back_toward_golden_path STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_steers_back_toward_golden_path PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_hop_pressed_by_distance_before_golden_takeoff STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_hop_pressed_by_distance_before_golden_takeoff PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_countdown_press_waits_for_start_window STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_countdown_press_waits_for_start_window PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_throttle_cue_applies_on_its_distance_range STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_throttle_cue_applies_on_its_distance_range PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_reads_golden_takeoffs_from_log STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_reads_golden_takeoffs_from_log PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_required_columns_pinned_and_missing_yaw_rejected STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_required_columns_pinned_and_missing_yaw_rejected PASSED 11ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_optional_state_keys_may_be_absent STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_optional_state_keys_may_be_absent PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_unknown_config_key_is_reported STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_unknown_config_key_is_reported PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_feed_forward_turns_left_for_increasing_golden_yaw STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_feed_forward_turns_left_for_increasing_golden_yaw PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_drift_maps_yaw_rate_onto_drift_range STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_drift_maps_yaw_rate_onto_drift_range PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_drift_land_mode_lands_on_golden_yaw_one_tick_ahead STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_drift_land_mode_lands_on_golden_yaw_one_tick_ahead PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_airborne_steers_on_heading_error_alone STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_airborne_steers_on_heading_error_alone PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_tier_guard_holds_until_golden_tier_reached STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_tier_guard_holds_until_golden_tier_reached PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_cue_tier_zero_when_golden_release_paid_nothing STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_cue_tier_zero_when_golden_release_paid_nothing PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_drift_start_steer_lands_on_golden_yaw STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_drift_start_steer_lands_on_golden_yaw PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_late_drift_start_aims_at_pre_drift_golden_yaw STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_late_drift_start_aims_at_pre_drift_golden_yaw PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_tier_cap_releases_before_charging_past_paid_tier STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_tier_cap_releases_before_charging_past_paid_tier PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_compensation_counts_racing_ticks_and_cross_track STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_compensation_counts_racing_ticks_and_cross_track PASSED 1ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_identical_run_has_zero_floor_and_passes STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_identical_run_has_zero_floor_and_passes PASSED 156ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_lap_time_over_two_percent STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_lap_time_over_two_percent FAILED 155ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_report_flags_lap_time_over_two_percent' in res://tests/integration/parity/parity_harness_test.gd:498  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [44.38] | 0.05 | NO |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart lap_time error=0.05 tolerance=0.02
+PASS
+'
+ do contains
+ 'BELOW-FLOOR lap_time'	at 'test_report_flags_lap_time_over_two_percent' in res://tests/integration/parity/parity_harness_test.gd:499
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_top_speed_over_one_percent STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_top_speed_over_one_percent FAILED 154ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_report_flags_top_speed_over_one_percent' in res://tests/integration/parity/parity_harness_test.gd:506  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 40.0 | 0.139601 | NO |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart top_speed error=0.139601 tolerance=0.01
+PASS
+'
+ do contains
+ 'BELOW-FLOOR top_speed'	at 'test_report_flags_top_speed_over_one_percent' in res://tests/integration/parity/parity_harness_test.gd:507
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_drift_boost_tier_change STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_drift_boost_tier_change FAILED 155ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_report_flags_drift_boost_tier_change' in res://tests/integration/parity/parity_harness_test.gd:514  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [7, 1, 0]} | 1 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+PASS
+'
+ do contains
+ 'BELOW-FLOOR drift_boosts'	at 'test_report_flags_drift_boost_tier_change' in res://tests/integration/parity/parity_harness_test.gd:515
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_drift_release_with_zero_boost_is_not_counted STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_drift_release_with_zero_boost_is_not_counted FAILED 153ms
+  Report:
+  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [7, 0, 0]} | 1 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+PASS
+'
+ do contains
+ 'BELOW-FLOOR drift_boosts'	at 'test_report_drift_release_with_zero_boost_is_not_counted' in res://tests/integration/parity/parity_harness_test.gd:524
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_extra_takeoff_and_stuck_interval STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_extra_takeoff_and_stuck_interval FAILED 154ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_report_flags_extra_takeoff_and_stuck_interval' in res://tests/integration/parity/parity_harness_test.gd:533  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 2 | 1 | NO |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 1 | 1.0 | NO |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart takeoffs error=1 tolerance=0
+OUTSIDE solo_castle_circuit_cart stuck_intervals error=1.0 tolerance=0
+PASS
+'
+ do contains
+ 'BELOW-FLOOR takeoffs'	at 'test_report_flags_extra_takeoff_and_stuck_interval' in res://tests/integration/parity/parity_harness_test.gd:534  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 2 | 1 | NO |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 1 | 1.0 | NO |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart takeoffs error=1 tolerance=0
+OUTSIDE solo_castle_circuit_cart stuck_intervals error=1.0 tolerance=0
+PASS
+'
+ do contains
+ 'BELOW-FLOOR stuck_intervals'	at 'test_report_flags_extra_takeoff_and_stuck_interval' in res://tests/integration/parity/parity_harness_test.gd:534
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_missing_landing_alone STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_flags_missing_landing_alone FAILED 155ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_report_flags_missing_landing_alone' in res://tests/integration/parity/parity_harness_test.gd:547  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 0 | 1 | NO |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart landings error=1 tolerance=0
+PASS
+'
+ do contains
+ 'BELOW-FLOOR landings'	at 'test_report_flags_missing_landing_alone' in res://tests/integration/parity/parity_harness_test.gd:548
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_unfinished_run_fails_both_modes STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_unfinished_run_fails_both_modes FAILED 283ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_report_unfinished_run_fails_both_modes' in res://tests/integration/parity/parity_harness_test.gd:563  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [] | inf | NO |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5] | inf | NO |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 0 | 1 | NO |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart lap_time error=inf tolerance=0.02
+OUTSIDE solo_castle_circuit_cart sector_splits error=inf tolerance=0.03
+OUTSIDE solo_castle_circuit_cart laps error=1 tolerance=0
+PASS
+'
+ do contains
+ 'BELOW-FLOOR lap_time self_error=inf'	at 'test_report_unfinished_run_fails_both_modes' in res://tests/integration/parity/parity_harness_test.gd:564  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [] | inf | NO |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5] | inf | NO |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 0 | 1 | NO |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart lap_time error=inf tolerance=0.02
+OUTSIDE solo_castle_circuit_cart sector_splits error=inf tolerance=0.03
+OUTSIDE solo_castle_circuit_cart laps error=1 tolerance=0
+PASS
+'
+ do contains
+ 'BELOW-FLOOR laps'	at 'test_report_unfinished_run_fails_both_modes' in res://tests/integration/parity/parity_harness_test.gd:564
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_sector_delay_over_three_percent_is_flagged STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_sector_delay_over_three_percent_is_flagged FAILED 156ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_report_sector_delay_over_three_percent_is_flagged' in res://tests/integration/parity/parity_harness_test.gd:573  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.883333, 3.366667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.12931 | NO |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart sector_splits error=0.12931 tolerance=0.03
+PASS
+'
+ do contains
+ 'BELOW-FLOOR sector_splits'	at 'test_report_sector_delay_over_three_percent_is_flagged' in res://tests/integration/parity/parity_harness_test.gd:574
+
+  res://tests/integration/parity/parity_harness_test.gd > test_report_sector_delay_of_one_tick_is_within STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_report_sector_delay_of_one_tick_is_within PASSED 157ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_gate_drift_boosts_off_by_one_passes_and_by_two_fails STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_gate_drift_boosts_off_by_one_passes_and_by_two_fails PASSED 306ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_gate_lap_time_one_and_a_half_percent_passes_two_and_a_half_fails STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_gate_lap_time_one_and_a_half_percent_passes_two_and_a_half_fails PASSED 311ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_stuck_rule_counts_61_ticks_not_60 STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_stuck_rule_counts_61_ticks_not_60 FAILED 304ms
+  Report:
+  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 1 | 1.0 | NO |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart stuck_intervals error=1.0 tolerance=0
+PASS
+'
+ do contains
+ 'BELOW-FLOOR stuck_intervals'	at 'test_stuck_rule_counts_61_ticks_not_60' in res://tests/integration/parity/parity_harness_test.gd:613
+
+  res://tests/integration/parity/parity_harness_test.gd > test_stuck_rule_speed_exactly_two_is_not_stuck STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_stuck_rule_speed_exactly_two_is_not_stuck PASSED 151ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_stuck_rule_counts_interval_running_to_the_finish STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_stuck_rule_counts_interval_running_to_the_finish FAILED 159ms
+  Report:
+  Expecting:
+ '# Parity noise floor (core-rebuild story 025)
+
+Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < tolerance).
+
+| metric | self-error (max over traces) | worst trace | AC-P2 tolerance | above floor |
+|---|---|---|---|---|
+| lap_time | 0.0 | solo_castle_circuit_cart | rel 0.02 | yes |
+| sector_splits | 0.0 | solo_castle_circuit_cart | rel 0.03 | yes |
+| top_speed | 0.0 | solo_castle_circuit_cart | rel 0.01 | yes |
+| drift_boosts | 0.0 | solo_castle_circuit_cart | abs 1 | yes |
+| takeoffs | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| landings | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| laps | 0.0 | solo_castle_circuit_cart | exact 0 | yes |
+| stuck_intervals | 0.0 | solo_castle_circuit_cart | max 0 | yes |
+
+## Pilot compensation (meta.json)
+
+| trace | racing_ticks | guard_hold_ticks | tier_cap_ticks | steer_saturated_ticks | cross_track_rms_m |
+|---|---|---|---|---|---|
+| solo_castle_circuit_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+| solo_dungeon_depths_cart | 2578 | 0 | 0 | 718 | 0.061655 |
+
+## solo_castle_circuit_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [42.266667] | [42.266667] | 0.0 | yes |
+| sector_splits | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | [4.383333, 3.866667, 4.15, 4.766667, 5.633333, 4.483333, 4.116667, 4.016667, 3.5, 4.016667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [8, 0, 0]} | {"1": [8, 0, 0]} | 0.0 | yes |
+| takeoffs | 1 | 1 | 0.0 | yes |
+| landings | 1 | 1 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 1 | 1.0 | NO |
+
+## solo_dungeon_depths_cart
+
+| metric | golden | run | error | within |
+|---|---|---|---|---|
+| lap_time | [38.316667] | [38.316667] | 0.0 | yes |
+| sector_splits | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | [4.266667, 4.15, 4.166667, 3.95, 4.333333, 4.35, 3.85, 4.033333, 3.65, 2.266667] | 0.0 | yes |
+| top_speed | 35.1 | 35.1 | 0.0 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+OUTSIDE solo_castle_circuit_cart stuck_intervals error=1.0 tolerance=0
+PASS
+'
+ do contains
+ 'BELOW-FLOOR stuck_intervals'	at 'test_stuck_rule_counts_interval_running_to_the_finish' in res://tests/integration/parity/parity_harness_test.gd:627
+
+  res://tests/integration/parity/parity_harness_test.gd > test_noise_floor_report_covers_every_metric_of_four_solo_traces STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_noise_floor_report_covers_every_metric_of_four_solo_traces PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_noise_floor_golden_metrics_match_frozen_debug_counters STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_noise_floor_golden_metrics_match_frozen_debug_counters PASSED 3ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_noise_floor_meta_records_sha1_of_pilot_and_config STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_noise_floor_meta_records_sha1_of_pilot_and_config PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_noise_floor_report_rerun_equals_stored_report STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_noise_floor_report_rerun_equals_stored_report FAILED 183ms
+  Report:
+  Expecting:
+ '{
+ "all_above_floor": true,
+ "all_within": true,
+ "floor": {
+  "drift_boosts": {
+   "above_floor": true,
+   "kind": "abs",
+   "self_error": 0.0,
+   "tolerance": 1,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "landings": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "lap_time": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.001183,
+   "tolerance": 0.02,
+   "worst_trace": "solo_castle_circuit_cart"
+  },
+  "laps": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "sector_splits": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.008032,
+   "tolerance": 0.03,
+   "worst_trace": "solo_castle_circuit_cart"
+  },
+  "stuck_intervals": {
+   "above_floor": true,
+   "kind": "max",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "takeoffs": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "top_speed": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.0,
+   "tolerance": 0.01,
+   "worst_trace": "solo_castle_circuit_bike"
+  }
+ },
+ "headroom_ratio": 2.0,
+ "traces": {
+  "solo_castle_circuit_bike": {
+   "compensation": {
+    "cross_track_rms_m": 0.084424,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2676,
+    "steer_saturated_ticks": 763,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.001137,
+    "laps": 0.0,
+    "sector_splits": 0.005128,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      12,
+      1,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     43.983333
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.5,
+     3.516667,
+     4.1,
+     6.5,
+     6.166667,
+     4.366667,
+     4.0,
+     4.016667,
+     3.516667,
+     3.883333
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 33.696
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      12,
+      1,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     44.033333
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.5,
+     3.516667,
+     4.1,
+     6.533333,
+     6.166667,
+     4.366667,
+     4.0,
+     4.033333,
+     3.5,
+     3.9
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 33.696
+   },
+   "sha1": {
+    "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_castle_circuit_cart": {
+   "compensation": {
+    "cross_track_rms_m": 0.061655,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2578,
+    "steer_saturated_ticks": 718,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.001183,
+    "laps": 0.0,
+    "sector_splits": 0.008032,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      8,
+      0,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     42.266667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.383333,
+     3.866667,
+     4.15,
+     4.766667,
+     5.633333,
+     4.483333,
+     4.116667,
+     4.016667,
+     3.5,
+     4.016667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 35.1
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      8,
+      0,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     42.316667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.383333,
+     3.866667,
+     4.183333,
+     4.766667,
+     5.633333,
+     4.5,
+     4.116667,
+     4.016667,
+     3.5,
+     4.016667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 35.1
+   },
+   "sha1": {
+    "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_dungeon_depths_bike": {
+   "compensation": {
+    "cross_track_rms_m": 0.135098,
+    "guard_hold_ticks": 1,
+    "racing_ticks": 2352,
+    "steer_saturated_ticks": 605,
+    "tier_cap_ticks": 1
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.0,
+    "laps": 0.0,
+    "sector_splits": 0.005376,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      11,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.6
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.0,
+     3.866667,
+     4.183333,
+     3.1,
+     4.7,
+     4.133333,
+     3.65,
+     3.816667,
+     3.766667,
+     4.0
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 33.696
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      11,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.6
+    ],
+    "laps": 1,
+    "sector_splits": [
+     3.983333,
+     3.883333,
+     4.183333,
+     3.116667,
+     4.683333,
+     4.133333,
+     3.65,
+     3.833333,
+     3.75,
+     4.0
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 33.696
+   },
+   "sha1": {
+    "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_dungeon_depths_cart": {
+   "compensation": {
+    "cross_track_rms_m": 0.037723,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2340,
+    "steer_saturated_ticks": 585,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.0,
+    "laps": 0.0,
+    "sector_splits": 0.005076,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      6,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.316667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.116667,
+     3.916667,
+     4.116667,
+     3.283333,
+     4.15,
+     4.483333,
+     3.666667,
+     3.8,
+     3.65,
+     3.833333
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 35.1
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      6,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.316667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.116667,
+     3.916667,
+     4.116667,
+     3.3,
+     4.133333,
+     4.483333,
+     3.683333,
+     3.8,
+     3.65,
+     3.816667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 35.1
+   },
+   "sha1": {
+    "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  }
+ }
+}
+'
+ but was
+ '{
+ "all_above_floor": true,
+ "all_within": true,
+ "floor": {
+  "drift_boosts": {
+   "above_floor": true,
+   "kind": "abs",
+   "self_error": 0.0,
+   "tolerance": 1,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "landings": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "lap_time": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.001183,
+   "tolerance": 0.02,
+   "worst_trace": "solo_castle_circuit_cart"
+  },
+  "laps": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "sector_splits": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.008503276,
+   "tolerance": 0.03,
+   "worst_trace": "solo_castle_circuit_cart"
+  },
+  "stuck_intervals": {
+   "above_floor": true,
+   "kind": "max",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "takeoffs": {
+   "above_floor": true,
+   "kind": "exact",
+   "self_error": 0.0,
+   "tolerance": 0,
+   "worst_trace": "solo_castle_circuit_bike"
+  },
+  "top_speed": {
+   "above_floor": true,
+   "kind": "rel",
+   "self_error": 0.0,
+   "tolerance": 0.01,
+   "worst_trace": "solo_castle_circuit_bike"
+  }
+ },
+ "headroom_ratio": 2.0,
+ "traces": {
+  "solo_castle_circuit_bike": {
+   "compensation": {
+    "cross_track_rms_m": 0.084424,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2676,
+    "steer_saturated_ticks": 763,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.001137,
+    "laps": 0.0,
+    "sector_splits": 0.005128,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      12,
+      1,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     43.983333
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.5,
+     3.516667,
+     4.1,
+     6.5,
+     6.166667,
+     4.366667,
+     4.0,
+     4.016667,
+     3.516667,
+     3.883333
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 33.696
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      12,
+      1,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     44.033333
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.5,
+     3.516667,
+     4.1,
+     6.533333,
+     6.166667,
+     4.366667,
+     4.0,
+     4.033333,
+     3.5,
+     3.9
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 33.696
+   },
+   "sha1": {
+    "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_castle_circuit_cart": {
+   "compensation": {
+    "cross_track_rms_m": 0.061655,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2578,
+    "steer_saturated_ticks": 718,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.001183,
+    "laps": 0.0,
+    "sector_splits": 0.008032,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      8,
+      0,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     42.266667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.383333,
+     3.866667,
+     4.15,
+     4.766667,
+     5.633333,
+     4.483333,
+     4.116667,
+     4.016667,
+     3.5,
+     4.016667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 35.1
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      8,
+      0,
+      0
+     ]
+    },
+    "landings": 1,
+    "lap_time": [
+     42.316667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.383333,
+     3.866667,
+     4.183333,
+     4.766667,
+     5.633333,
+     4.5,
+     4.116667,
+     4.016667,
+     3.5,
+     4.016667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 1,
+    "top_speed": 35.1
+   },
+   "sha1": {
+    "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_dungeon_depths_bike": {
+   "compensation": {
+    "cross_track_rms_m": 0.135098,
+    "guard_hold_ticks": 1,
+    "racing_ticks": 2352,
+    "steer_saturated_ticks": 605,
+    "tier_cap_ticks": 1
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.0,
+    "laps": 0.0,
+    "sector_splits": 0.005376,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      11,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.6
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.0,
+     3.866667,
+     4.183333,
+     3.1,
+     4.7,
+     4.133333,
+     3.65,
+     3.816667,
+     3.766667,
+     4.0
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 33.696
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      11,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.6
+    ],
+    "laps": 1,
+    "sector_splits": [
+     3.983333,
+     3.883333,
+     4.183333,
+     3.116667,
+     4.683333,
+     4.133333,
+     3.65,
+     3.833333,
+     3.75,
+     4.0
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 33.696
+   },
+   "sha1": {
+    "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  },
+  "solo_dungeon_depths_cart": {
+   "compensation": {
+    "cross_track_rms_m": 0.037723,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2340,
+    "steer_saturated_ticks": 585,
+    "tier_cap_ticks": 0
+   },
+   "error": {
+    "drift_boosts": 0.0,
+    "landings": 0.0,
+    "lap_time": 0.0,
+    "laps": 0.0,
+    "sector_splits": 0.005076,
+    "stuck_intervals": 0.0,
+    "takeoffs": 0.0,
+    "top_speed": 0.0
+   },
+   "golden": {
+    "drift_boosts": {
+     "1": [
+      6,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.316667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.116667,
+     3.916667,
+     4.116667,
+     3.283333,
+     4.15,
+     4.483333,
+     3.666667,
+     3.8,
+     3.65,
+     3.833333
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 35.1
+   },
+   "run": {
+    "drift_boosts": {
+     "1": [
+      6,
+      0,
+      0
+     ]
+    },
+    "landings": 0,
+    "lap_time": [
+     38.316667
+    ],
+    "laps": 1,
+    "sector_splits": [
+     4.116667,
+     3.916667,
+     4.116667,
+     3.3,
+     4.133333,
+     4.483333,
+     3.683333,
+     3.8,
+     3.65,
+     3.816667
+    ],
+    "stuck_intervals": 0,
+    "takeoffs": 0,
+    "top_speed": 35.1
+   },
+   "sha1": {
+    "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+   },
+   "within": {
+    "drift_boosts": true,
+    "landings": true,
+    "lap_time": true,
+    "laps": true,
+    "sector_splits": true,
+    "stuck_intervals": true,
+    "takeoffs": true,
+    "top_speed": true
+   }
+  }
+ }
+}
+'	at 'test_noise_floor_report_rerun_equals_stored_report' in res://tests/integration/parity/parity_harness_test.gd:688
+
+  res://tests/integration/parity/parity_harness_test.gd > test_every_ac_p2_tolerance_sits_above_measured_floor STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_every_ac_p2_tolerance_sits_above_measured_floor PASSED 2ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_two_frozen_runs_give_identical_reports_and_traces STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_two_frozen_runs_give_identical_reports_and_traces PASSED 7ms
+
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_same_states_give_identical_commands STARTED
+  res://tests/integration/parity/parity_harness_test.gd > test_pilot_same_states_give_identical_commands PASSED 3ms
+
+Statistics: 42 test cases | 0 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 3s 186ms
+
+
+Overall Summary: 42 test cases | 0 errors | 20 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (42/42)
+Total execution time: 3s 186ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_918/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_918/index.html
+Exit code: 100
+Run dispose test resources
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+WARNING: [parity] unknown pilot config key 'bogus_gain' ignored
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _load_config (res://tools/parity/trace_pilot.gd:290)
+       [1] setup (res://tools/parity/trace_pilot.gd:173)
+       [2] _pilot (res://tests/integration/parity/parity_harness_test.gd:62)
+       [3] test_pilot_unknown_config_key_is_reported (res://tests/integration/parity/parity_harness_test.gd:179)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)

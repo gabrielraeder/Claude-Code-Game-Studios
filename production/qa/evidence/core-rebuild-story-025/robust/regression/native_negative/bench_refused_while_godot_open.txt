@@ -1,0 +1,3 @@
+refusing --bench: a Godot process is open (an editor counts):
+pid 22364 Godot_v4.8-beta3_win64
+pid 23076 Godot_v4.8-beta3_win64_console

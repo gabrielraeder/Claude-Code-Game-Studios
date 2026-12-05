@@ -1,0 +1,3 @@
+# diff -r run1 run2 over traces, meta and reports (logs name their own output path, so they are excluded)
+IDENTICAL: no difference
+report.txt identical too

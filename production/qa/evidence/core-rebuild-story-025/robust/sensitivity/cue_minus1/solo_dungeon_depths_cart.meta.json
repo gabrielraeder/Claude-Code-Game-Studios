@@ -1,0 +1,26 @@
+{
+  "checkpoint_s": [
+    109.560218811035,
+    219.12043762207,
+    328.6806640625,
+    438.240875244141,
+    547.801086425781,
+    657.361328125,
+    766.921508789063,
+    876.481750488281,
+    986.041931152344
+  ],
+  "config_warnings": [],
+  "pilot": {
+    "cross_track_rms_m": 0.0521261583241322,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2339,
+    "steer_saturated_ticks": 408,
+    "tier_cap_ticks": 0
+  },
+  "sha1": {
+    "parity_config.json": "6c8b44e20c3e58f1009c67664995df2ec1a360bc",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+  },
+  "track_length": 1095.60217285156
+}
