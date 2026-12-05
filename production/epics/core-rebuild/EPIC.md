@@ -53,7 +53,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 33 | 030 | CourseBuilder: routes, spans, respawn and grid checks | Logic | Complete | ADR-0004 |
 | 34 | 031 | CourseProgress sector cursor, smoothing, wrong way and off course | Logic | Complete | ADR-0004 |
 | 35 | 032 | CourseProgress lap rule, respawn and grid | Logic | Complete | ADR-0004 |
-| 36 | 033 | Race ranking, progress determinism and benchmark | Integration | Ready | ADR-0004 |
+| 36 | 033 | Race ranking, progress determinism and benchmark | Integration | Complete | ADR-0004 |
 | 37 | 034 | Generator-course equivalence oracle | Integration | Ready | ADR-0004 |
 | 38 | 035 | Mesh track_check | Integration | Ready | ADR-0004, ADR-0005, ADR-0003 |
 | 39 | 036 | Track pipeline pins, limits and schema | Integration | Complete | ADR-0005 |
