@@ -1,0 +1,7 @@
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine STARTED
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden PASSED 16ms
+  res://tests/unit/race/race_sim_snapshot_fields_test.gd > test_scripted_run_row_prefix_hashes_to_the_pre_td024_golden STARTED
+Executed test cases : (1438/1438)
+Executed test suites: (53/53)
+Overall Summary: 1438 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |

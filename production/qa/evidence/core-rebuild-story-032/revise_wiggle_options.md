@@ -1,4 +1,6 @@
-# Story 032 revise: the refused-crossing "wiggle" (owner decision pending)
+# Story 032 revise: the refused-crossing "wiggle"
+
+**Owner decision 2026-12-05: option (a)**, implemented in `course_tables.h/.cpp` (`refused_key_next`), single field, stacked refusals restore 0.
 
 **What happens today.** The rule is the frozen `LapCounter` rule, ported exactly (ADR-0004 §5, GDD §3.3.2).
 

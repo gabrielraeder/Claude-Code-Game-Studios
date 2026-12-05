@@ -1,3 +1,6 @@
+# SUPERSEDED 2026-12-05: the owner chose option (a); these cases now live, adapted, in
+# tests/unit/course/course_laps_respawn_test.gd (test_refused_crossing_wiggle_earns_no_lap_until_the_missed_key_is_crossed,
+# test_gate0_wrapped_respawn_wiggle_earns_no_lap_until_a_full_lap_of_keys, test_stacked_refusals_restore_key_next_0_the_single_field_limit).
 # Story 032 revise: the two "if fixed" tests for the refused-crossing wiggle (QL review). NOT in the suite: the owner has not
 # decided. If the owner picks option (a) or (b) in revise_wiggle_options.md, paste these into
 # tests/unit/course/course_laps_respawn_test.gd in place of

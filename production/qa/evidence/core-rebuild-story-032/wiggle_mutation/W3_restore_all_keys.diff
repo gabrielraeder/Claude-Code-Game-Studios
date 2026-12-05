@@ -1,0 +1,11 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncw/course_tables.cpp	2026-12-05 11:36:28.859448100 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 12:47:48.134908000 -0300
+@@ -587,7 +587,7 @@
+ inline void line_backward(const CourseTables &p_c, ProgressState &r_st, bool &r_snap) {
+ 	if (r_st.invalid_wraps > 0) {
+ 		r_st.invalid_wraps -= 1;
+-		r_st.key_next = r_st.refused_key_next;
++		r_st.key_next = (int64_t)p_c.key_groups.size();
+ 	} else {
+ 		r_st.lap -= 1;
+ 		r_st.line_crossed = -1;

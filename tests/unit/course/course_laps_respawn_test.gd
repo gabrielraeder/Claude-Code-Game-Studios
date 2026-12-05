@@ -656,44 +656,93 @@ func test_respawn_refuses_a_progress_whose_safe_gate_is_not_a_gate_of_this_cours
 
 # --- story 032 revise -----------------------------------------------------------------------------------------------------
 
-## OWNER DECISION PENDING (story 032 revise, QL "wiggle"). This characterises the CURRENT rule, the frozen LapCounter's
-## (lap_counter.gd update(), ADR-0004 section 5, GDD 3.3.2): undoing a refused crossing sets key_next = key_groups.size(), so
-## crossing forward again counts the lap. Path A is the plain line wiggle after a refused crossing; path B starts from the
-## gate-0 wrapped respawn (lap n, safe gate 0): forward (refused), back (undo), forward again gives lap n + 1 and a new lap.
-## If the owner changes the rule, replace this test with the two in
-## production/qa/evidence/core-rebuild-story-032/wiggle_if_fixed_tests.gd.txt (options in revise_wiggle_options.md there).
-func test_refused_crossing_wiggle_current_frozen_behaviour_pending_owner_decision() -> void:
-	# Arrange (A): lap 1 at 250 degrees, teleported past key 6 (never crossed).
+## The wiggle rule (owner decision 2026-12-05, option (a)): undoing a refused crossing restores the key state saved at the
+## refusal, so reversing over the line and crossing it again earns no lap; the kart must cross the key it missed, then the lap
+## counts. Path A: a plain line wiggle after a cut past key 6.
+func test_refused_crossing_wiggle_earns_no_lap_until_the_missed_key_is_crossed() -> void:
+	# Arrange: lap 1 at 250 degrees (keys 2 and 4 crossed), teleported past key 6 (never crossed).
 	var rt: CourseRuntime = runtime(laps_course())
 	var p: CourseProgress = grid_kart(rt)
 	drive_ring(rt, p, grid_angle(0), deg(250.0))
 	assert_bool(rt.relocate(p, 6, 0, _P.ring_point(deg(300.0)))).is_true()
-	# Act (A): over the line (refused), back over it (undo), over it again.
+	# Act: over the line (refused), back over it (undo), over it again.
 	var a1: Array[Dictionary] = drive_ring(rt, p, deg(300.0), deg(365.0))
-	drive_ring(rt, p, deg(365.0), deg(355.0))
+	var undo: Array[Dictionary] = drive_ring(rt, p, deg(365.0), deg(355.0))
+	var key_after_undo: int = p.get_key_next()
 	var a2: Array[Dictionary] = drive_ring(rt, p, deg(355.0), deg(365.0))
-	# Assert (A): the refusal, then lap 2 as a new lap.
+	# Assert: the undo restores key_next 2 (not every key), so the second crossing is refused too: no lap, no new lap.
 	assert_int(only(a1, "rejected").size()).is_equal(1)
+	assert_int(only(undo, "line").size()).is_equal(0)
+	assert_int(key_after_undo).is_equal(2)
+	assert_int(only(a2, "rejected").size()).is_equal(1)
+	assert_int(only(a2, "line").size()).is_equal(0)
+	assert_int(only(a1 + undo + a2, "new").size()).is_equal(0)
+	assert_int(p.get_lap()).is_equal(1)
+	assert_int(p.get_max_lap()).is_equal(1)
+	assert_int(p.get_rejected_crossings()).is_equal(2)
+	# Act: undo again, back past key 6, then a legal run over key 6 and the line.
+	drive_ring(rt, p, deg(365.0), deg(260.0))
+	assert_int(p.get_key_next()).is_equal(2)
+	var legal: Array[Dictionary] = drive_ring(rt, p, deg(260.0), deg(365.0))
+	# Assert: now the lap counts.
+	assert_int(only(legal, "rejected").size()).is_equal(0)
 	assert_int(p.get_lap()).is_equal(2)
-	assert_int(p.get_max_lap()).is_equal(2)
-	assert_int(only(a2, "new").size()).is_equal(1)
-	# Arrange (B): lap 2, safe at gate 0, then on unsafe; respawn behind the line.
-	_tick = 0
+	assert_int(only(legal, "new").size()).is_equal(1)
+	assert_int(p.get_invalid_wraps()).is_equal(0)
+
+
+## The wiggle rule, path B: from the gate-0 wrapped respawn (lap n, safe gate 0, every key crossed before the fall), forward
+## (refused), back (undo restores key_next 0), forward again (refused again): no lap; a full lap of keys earns lap n + 1.
+func test_gate0_wrapped_respawn_wiggle_earns_no_lap_until_a_full_lap_of_keys() -> void:
+	# Arrange: lap 2, safe at gate 0, then on unsafe; respawn behind the line.
 	var c: CourseData = laps_course()
-	var rt2: CourseRuntime = runtime(c)
-	var q: CourseProgress = grid_kart(rt2)
-	drive_ring(rt2, q, grid_angle(0), TAU + deg(5.0))
-	drive_ring(rt2, q, TAU + deg(5.0), TAU + deg(25.0), _P.RING_R, false)
-	assert_bool(rt2.respawn(q, false)).is_true()
-	# Act (B): forward (refused), back (undo), forward again.
-	var b1: Array[Dictionary] = drive_ring(rt2, q, angle_of(c.respawn_pose[0].origin) + TAU, TAU + deg(5.0))
-	drive_ring(rt2, q, TAU + deg(5.0), TAU - deg(5.0))
-	var b2: Array[Dictionary] = drive_ring(rt2, q, TAU - deg(5.0), TAU + deg(5.0))
-	# Assert (B): lap n + 1 = 3 and a new lap.
+	var rt: CourseRuntime = runtime(c)
+	var q: CourseProgress = grid_kart(rt)
+	drive_ring(rt, q, grid_angle(0), TAU + deg(5.0))
+	drive_ring(rt, q, TAU + deg(5.0), TAU + deg(25.0), _P.RING_R, false)
+	assert_bool(rt.respawn(q, false)).is_true()
+	# Act: forward (refused), back (undo), forward again.
+	var b1: Array[Dictionary] = drive_ring(rt, q, angle_of(c.respawn_pose[0].origin) + TAU, TAU + deg(5.0))
+	drive_ring(rt, q, TAU + deg(5.0), TAU - deg(5.0))
+	var key_after_undo: int = q.get_key_next()
+	var b2: Array[Dictionary] = drive_ring(rt, q, TAU - deg(5.0), TAU + deg(5.0))
+	# Assert: still lap 2, max_lap 2, no new lap; the undo restored key_next 0.
 	assert_int(only(b1, "rejected").size()).is_equal(1)
+	assert_int(key_after_undo).is_equal(0)
+	assert_int(only(b2, "rejected").size()).is_equal(1)
+	assert_int(only(b1 + b2, "new").size()).is_equal(0)
+	assert_int(q.get_lap()).is_equal(2)
+	assert_int(q.get_max_lap()).is_equal(2)
+	# Act / Assert: a full lap over keys 2, 4 and 6 and the line counts lap 3.
+	var lap: Array[Dictionary] = drive_ring(rt, q, TAU + deg(5.0), 2.0 * TAU + deg(5.0))
+	assert_int(only(lap, "rejected").size()).is_equal(0)
 	assert_int(q.get_lap()).is_equal(3)
-	assert_int(q.get_max_lap()).is_equal(3)
-	assert_int(only(b2, "new").size()).is_equal(1)
+	assert_int(only(lap, "new").size()).is_equal(1)
+
+
+## The documented limit of the single refused_key_next field: with two refusals stacked, the second save holds 0 (key_next is
+## 0 after the first refusal), so undoing either restores 0, not the 2 keys the kart had before the first refusal. Never more
+## keys than the kart had.
+func test_stacked_refusals_restore_key_next_0_the_single_field_limit() -> void:
+	# Arrange: lap 1 at 250 degrees (key_next 2), cut past key 6, refused; relocated behind the line, refused again.
+	var rt: CourseRuntime = runtime(laps_course())
+	var p: CourseProgress = grid_kart(rt)
+	drive_ring(rt, p, grid_angle(0), deg(250.0))
+	assert_bool(rt.relocate(p, 6, 0, _P.ring_point(deg(300.0)))).is_true()
+	drive_ring(rt, p, deg(300.0), deg(365.0))
+	assert_bool(rt.relocate(p, 7, 0, _P.ring_point(deg(340.0)))).is_true()
+	drive_ring(rt, p, deg(340.0), deg(365.0))
+	assert_int(p.get_invalid_wraps()).is_equal(2)
+	# Act / Assert: the first undo restores 0.
+	drive_ring(rt, p, deg(365.0), deg(355.0))
+	assert_int(p.get_invalid_wraps()).is_equal(1)
+	assert_int(p.get_key_next()).is_equal(0)
+	# Placed past the line with no crossing, the second undo restores 0 as well (not 2).
+	assert_bool(rt.relocate(p, 0, 0, _P.ring_point(deg(5.0)))).is_true()
+	drive_ring(rt, p, deg(5.0), deg(-5.0))
+	assert_int(p.get_invalid_wraps()).is_equal(0)
+	assert_int(p.get_key_next()).is_equal(0)
+	assert_int(p.get_lap()).is_equal(1)
 
 
 func test_two_refused_crossings_need_two_reverses_before_the_lap_lowers() -> void:

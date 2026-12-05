@@ -1,0 +1,10 @@
+--- C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/ncw/course_tables.cpp	2026-12-05 11:36:28.859448100 -0300
++++ native/src/course/course_tables.cpp	2026-12-05 12:47:02.591894700 -0300
+@@ -571,7 +571,6 @@
+ 			r_st.new_lap = true;
+ 		}
+ 	} else {
+-		r_st.refused_key_next = r_st.key_next;
+ 		r_st.rejected_crossings += 1;
+ 		r_st.invalid_wraps += 1;
+ 		r_st.crossing_rejected = true;

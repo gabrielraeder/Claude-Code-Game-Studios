@@ -571,6 +571,7 @@ inline void line_forward(const CourseTables &p_c, ProgressState &r_st, bool &r_s
 			r_st.new_lap = true;
 		}
 	} else {
+		r_st.refused_key_next = r_st.key_next;
 		r_st.rejected_crossings += 1;
 		r_st.invalid_wraps += 1;
 		r_st.crossing_rejected = true;
@@ -579,16 +580,19 @@ inline void line_forward(const CourseTables &p_c, ProgressState &r_st, bool &r_s
 	r_st.key_next = 0;
 }
 
-/// The lap rule for a backward line crossing: undo a refused crossing first, else lower the lap (max_lap stays); key_next
-/// becomes key_groups.size() (every key of the previous lap counts as crossed) and distance snaps.
+/// The lap rule for a backward line crossing, then a snap. Undoing a refused crossing restores the key state saved at the refusal
+/// (refused_key_next; owner decision 2026-12-05, option (a)), so reversing over the line and crossing it again earns no lap
+/// until the missed key is crossed. Otherwise the lap is lowered (max_lap stays) and key_next becomes key_groups.size()
+/// (every key of the previous lap counts as crossed), as in the frozen LapCounter.
 inline void line_backward(const CourseTables &p_c, ProgressState &r_st, bool &r_snap) {
 	if (r_st.invalid_wraps > 0) {
 		r_st.invalid_wraps -= 1;
+		r_st.key_next = r_st.refused_key_next;
 	} else {
 		r_st.lap -= 1;
 		r_st.line_crossed = -1;
+		r_st.key_next = (int64_t)p_c.key_groups.size();
 	}
-	r_st.key_next = (int64_t)p_c.key_groups.size();
 	r_snap = true;
 }
 

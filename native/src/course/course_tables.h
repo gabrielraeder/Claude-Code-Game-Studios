@@ -116,6 +116,11 @@ struct ProgressState {
 	int64_t max_lap = 1;
 	int64_t key_next = 0;
 	int64_t invalid_wraps = 0;
+	/// key_next just before the latest refused forward line crossing; the backward crossing that undoes a refusal restores it,
+	/// so a refused crossing undone by reversing credits no key (owner decision 2026-12-05, option (a) of the story 032 revise
+	/// wiggle note). One field, by design: with stacked refusals (invalid_wraps > 1) the later save holds 0 (key_next is 0 after
+	/// the first refusal), so undoing either restores 0, never more keys than the kart had. 0 on the grid; relocate keeps it.
+	int64_t refused_key_next = 0;
 	int64_t rejected_crossings = 0;
 	/// Backward distance accumulated for the wrong-way rule (m).
 	double back_run = 0.0;
