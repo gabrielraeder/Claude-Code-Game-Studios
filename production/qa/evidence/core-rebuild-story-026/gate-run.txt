@@ -1,17 +1,17 @@
-parity run solo_castle_circuit_cart: 2766 rows
-parity run solo_castle_circuit_bike: 2768 rows
-parity run solo_dungeon_depths_cart: 2663 rows
-parity run solo_dungeon_depths_bike: 2679 rows
+parity run solo_castle_circuit_cart: 2764 rows
+parity run solo_castle_circuit_bike: 2863 rows
+parity run solo_dungeon_depths_cart: 2522 rows
+parity run solo_dungeon_depths_bike: 2533 rows
+| sector_splits | [4.116667, 3.916667, 4.116667, 3.283333, 4.15, 4.483333, 3.666667, 3.8, 3.65, 3.833333] | [4.133333, 3.933333, 4.116667, 3.283333, 4.133333, 4.483333, 3.666667, 3.816667, 3.633333, 3.833333] | 0.004566 | yes |
+| top_speed | 35.1 | 35.102364 | 6.7e-05 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
 
-BELOW-FLOOR lap_time self_error=0.054836 tolerance=0.02
-BELOW-FLOOR sector_splits self_error=0.310651 tolerance=0.03
-BELOW-FLOOR drift_boosts self_error=1 tolerance=1
-OUTSIDE solo_castle_circuit_bike lap_time error=0.040167 tolerance=0.02
-OUTSIDE solo_castle_circuit_bike sector_splits error=0.275676 tolerance=0.03
-OUTSIDE solo_castle_circuit_cart sector_splits error=0.310651 tolerance=0.03
-OUTSIDE solo_dungeon_depths_bike lap_time error=0.054836 tolerance=0.02
-OUTSIDE solo_dungeon_depths_bike sector_splits error=0.2875 tolerance=0.03
-OUTSIDE solo_dungeon_depths_cart lap_time error=0.053067 tolerance=0.02
-OUTSIDE solo_dungeon_depths_cart sector_splits error=0.234818 tolerance=0.03
+BELOW-FLOOR sector_splits self_error=0.091667 tolerance=0.03
+OUTSIDE solo_castle_circuit_bike sector_splits error=0.091667 tolerance=0.03
+OUTSIDE solo_castle_circuit_cart sector_splits error=0.036437 tolerance=0.03
 FAIL
 run exit 1

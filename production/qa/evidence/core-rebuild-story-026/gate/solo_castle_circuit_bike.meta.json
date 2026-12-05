@@ -19,18 +19,29 @@
     "depenetrated_count": 1,
     "depenetrated_ticks": 1,
     "unfinished": false,
-    "unusable_face_count": 0
+    "unusable_face_count": 0,
+    "wall_impact_ticks": 6,
+    "wall_touch_ticks": 3
   },
   "dll": "debug",
+  "injected": {
+    "pad_onsets": 1,
+    "pad_ticks": 10,
+    "pads_planned": 1,
+    "spins_fired": 2,
+    "spins_planned": 2,
+    "start_level": 3,
+    "start_press_time_to_go": 0.0666666666666667
+  },
   "pilot": {
-    "cross_track_rms_m": 0.644374061286846,
-    "guard_hold_ticks": 2,
-    "racing_ticks": 2588,
-    "steer_saturated_ticks": 738,
+    "cross_track_rms_m": 0.509670434234134,
+    "guard_hold_ticks": 1,
+    "racing_ticks": 2683,
+    "steer_saturated_ticks": 784,
     "tier_cap_ticks": 0
   },
   "sha1": {
-    "new_kart_adapter.gd": "05dd086c1e44f2fd2661fdeb71976a180b4bf997",
+    "new_kart_adapter.gd": "3b14d76521f995df2e5c955ed321f60071a1eb38",
     "parity_config.json": "f08c166f955bd34f893c4d1b35943eec10a59700",
     "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
   },

@@ -13,4 +13,13 @@ M10 new_kart_adapter.gd KILLED by test_frozen_frame_projects_golden_rows_onto_go
 M11 new_kart_diagnostics.gd KILLED by test_diagnostics_finish_spread_over_finished_karts_only -> if most > 0:
 M12 new_kart_diagnostics.gd KILLED by test_diagnostics_sum_counters_per_track_over_vehicles, test_gate_run_follows_the_adapter_contract -> var cut: int = rest.find("_")
 M13 new_kart_diagnostics.gd KILLED by test_diagnostics_sum_counters_per_track_over_vehicles -> t[k] = int(diag.get(k, 0))
+M14 new_kart_adapter.gd KILLED by test_injector_applies_the_golden_start_level_only_after_a_countdown_press -> if false:
+M15 new_kart_adapter.gd KILLED by test_injector_applies_the_golden_start_level_only_after_a_countdown_press -> if start_level > 0:
+M16 new_kart_adapter.gd KILLED by test_injector_fires_each_spin_once_at_its_golden_distance -> while _next_spin < spin_d.size() and d >= spin_d[_next_spin] + 10.0:
+M17 new_kart_adapter.gd KILLED by test_injector_takes_the_pad_inside_a_golden_stretch_and_clears_it_outside -> drive.take_pad(grounded, false, maxf(seconds, 0.0))
+M18 new_kart_adapter.gd KILLED by test_injector_takes_the_pad_inside_a_golden_stretch_and_clears_it_outside -> if p.x <= d and d < p.x:
+M19 new_kart_adapter.gd KILLED by test_golden_plan_finds_the_start_spins_and_pads_of_each_solo_trace -> and b > float(prev["boost"]) + BOOST_EPS and not release:
+M20 new_kart_adapter.gd KILLED by test_golden_spin_distance_is_the_row_of_the_logged_hit -> if float(rows[i]["race_time"]) >= t + LOG_T_MATCH + 0.02:
+M21 new_kart_adapter.gd KILLED by test_golden_plan_finds_the_start_spins_and_pads_of_each_solo_trace, test_golden_start_level_spins_and_tricks_parse_from_the_golden_log -> if false:
 
+mutants exit 0

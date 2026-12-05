@@ -27,6 +27,17 @@ MUTANTS = [
     ("M11", DIAG, "if most > 0 and int(laps[k][0]) == most:", "if most > 0:"),
     ("M12", DIAG, "var cut: int = rest.rfind(\"_\")", "var cut: int = rest.find(\"_\")"),
     ("M13", DIAG, "t[k] = int(t[k]) + int(diag.get(k, 0))", "t[k] = int(diag.get(k, 0))"),
+    # Story 026 revise: the event injection.
+    ("M14", ADAPTER, "if pressed and start_level > 0:", "if false:"),
+    ("M15", ADAPTER, "if pressed and start_level > 0:", "if start_level > 0:"),
+    ("M16", ADAPTER, "while _next_spin < spin_d.size() and d >= spin_d[_next_spin]:",
+     "while _next_spin < spin_d.size() and d >= spin_d[_next_spin] + 10.0:"),
+    ("M17", ADAPTER, "drive.take_pad(grounded, on, maxf(seconds, 0.0))", "drive.take_pad(grounded, false, maxf(seconds, 0.0))"),
+    ("M18", ADAPTER, "if p.x <= d and d <= p.y:", "if p.x <= d and d < p.x:"),
+    ("M19", ADAPTER, "and b > float(prev[\"boost\"]) + BOOST_EPS and not release and not trick:",
+     "and b > float(prev[\"boost\"]) + BOOST_EPS and not release:"),
+    ("M20", ADAPTER, "if float(rows[i][\"race_time\"]) >= t - LOG_T_MATCH:", "if float(rows[i][\"race_time\"]) >= t + LOG_T_MATCH + 0.02:"),
+    ("M21", ADAPTER, "if line.begins_with(\"[debug] finished\") and at >= 0:", "if false:"),
 ]
 FAIL_LINE = re.compile(r"(test_[a-z0-9_]+)\b.*\b(FAILED|ERROR)")
 

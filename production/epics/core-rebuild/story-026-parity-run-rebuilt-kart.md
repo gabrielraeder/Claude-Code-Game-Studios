@@ -55,14 +55,15 @@
 
 ## Files
 
-Changed by the story (commit `feat: Parity run of the rebuilt kart ... (core-rebuild story 026)`):
+Changed by the story (commits `572ee80` and the revise `fix: story 026 revise - event injection and sector 7 diagnosis`):
 
-- `tests/integration/parity/new_kart_adapter.gd` (new, + `.uid`): the new-kart adapter (README contract). Under `tests/`, not `tools/`, as a provisional own call (option (a)): it reads DriveState drift state and KartBody guard counters through RaceSim `debug_` seams, which story 068's grep allows only under `tests/` and `native/`.
-- `tests/integration/parity/parity_gate_test.gd` (new, + `.uid`): 17 tests (adapter parts, diagnostics, contract, the three criteria on the retained run).
+- `tests/integration/parity/new_kart_adapter.gd` (new, + `.uid`): the new-kart adapter (README contract), under `tests/` (owner decision: it reads DriveState drift state and KartBody guard counters through RaceSim `debug_` seams, which story 068's grep allows only under `tests/` and `native/`). Revise: `EventInjector` (golden start level, spins, pads through `apply_start`, `hit`, `take_pad`), `[wall]` and `[surface]` log lines.
+- `tests/integration/parity/parity_gate_test.gd` (new, + `.uid`): 24 tests (adapter parts, injection, diagnostics, contract, the three criteria on the retained run).
 - `tools/parity/new_kart_diagnostics.gd` (new, + `.uid`): depenetrated per track, bot finish spread (advisory). No debug seam.
+- `tools/parity/parity_report.py`: prints a meta's `injected` counters (only when present; frozen-kart reports unchanged).
 - `tools/parity/run_parity.sh`: `new-kart` mode (new adapter, gate report, diagnostics); unknown modes exit 2.
 - `tools/parity/README.md`: where the new-kart adapter lives and why; the two new rows.
-- `production/qa/evidence/core-rebuild-story-026/`: `parity-report.md` (verdict and diagnosis), `gap-diagnosis.md` + `gap_diagnosis.py`, `gate/` (the run, report, diagnostics), `gate-run1-lap-column-bug/` (history), `mutants.py` + `mutants1..3/`, `regression2/` + `regression2.txt`, `build_check.txt`, `core_greps.txt`, `parse.txt`, `gdunit-*.txt`.
+- `production/qa/evidence/core-rebuild-story-026/`: `parity-report.md` (verdict, sector 7 diagnosis, gates), `sector7-diagnosis.md` + `sector7_diagnosis.py`, `gate/` (the run, report, diagnostics), `gate-run1-lap-column-bug/` and `gate-run2-no-injection/` (history, with `gap-diagnosis.md`), `mutants.py` + `mutants1..4/`, `regression2/`, `regression3/` (+ `.txt`), `build_check.txt`, `core_greps.txt`, `parse.txt`, `gdunit-*.txt`, `gap_diagnosis.py`.
 
 ## QA Test Cases
 

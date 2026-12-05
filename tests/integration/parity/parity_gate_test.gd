@@ -7,6 +7,9 @@ extends GdUnitTestSuite
 ##   criterion 2 (counts)       test_counts_gate_boosts_air_laps_and_stuck_within_tolerance
 ##   criterion 3 (diagnostics)  test_diagnostics_count_depenetrated_per_track_and_bot_spread_is_advisory
 ## and the contract checks that keep the run honest: test_gate_run_follows_the_adapter_contract.
+## Story 026 revise (owner decision 2026-12-05): the golden start boost, spins and pads are injected through DriveState
+## (EventInjector); test_injector_* and test_golden_* pin the injection, test_gate_report_prints_injection_matching_the_golden_plan
+## checks it ran in the retained gate run.
 
 const Adapter := preload("res://tests/integration/parity/new_kart_adapter.gd")
 const Diag := preload("res://tools/parity/new_kart_diagnostics.gd")
@@ -32,6 +35,140 @@ const FRAME_ROW_PAD: int = 2
 const LOOP: float = 100.0
 const CPS: PackedFloat64Array = [25.0, 50.0, 75.0]
 const DT: float = 1.0 / 60.0
+const Pilot := preload("res://tools/parity/trace_pilot.gd")
+## Golden events per solo trace (story 001 logs and traces): start level, spins, pads.
+const GOLDEN_EVENTS: Dictionary = {
+	"solo_castle_circuit_bike": [3, 2, 1], "solo_castle_circuit_cart": [3, 1, 1],
+	"solo_dungeon_depths_bike": [3, 0, 3], "solo_dungeon_depths_cart": [3, 0, 3],
+}
+## Golden pad seconds (the onset boost values of the golden traces).
+const CASTLE_PAD_S: float = 1.1
+const DUNGEON_PAD_S: float = 0.8
+const PAD_EPS: float = 1e-6
+
+
+## A DriveState stand-in that records the injector's calls.
+class FakeDrive extends RefCounted:
+	var calls: Array = []
+
+	func apply_start(level: int, stalled: bool) -> void:
+		calls.append(["start", level, stalled])
+
+	func hit() -> bool:
+		calls.append(["hit"])
+		return true
+
+	func take_pad(grounded: bool, on_pad: bool, seconds: float) -> void:
+		calls.append(["pad", grounded, on_pad, seconds])
+
+
+func _named(drive: FakeDrive, kind: String) -> Array:
+	return drive.calls.filter(func(c: Array) -> bool: return c[0] == kind)
+
+
+func _golden(n: String) -> Array:
+	return Pilot.parse_trace_csv(FileAccess.get_file_as_string(GOLDEN_DIR.path_join(n + ".csv")))
+
+
+func _golden_log(n: String) -> String:
+	return FileAccess.get_file_as_string(GOLDEN_DIR.path_join(n + ".log"))
+
+
+func test_golden_start_level_spins_and_tricks_parse_from_the_golden_log() -> void:
+	var log_text: String = _golden_log("solo_castle_circuit_bike")
+	assert_int(Adapter.parse_start_level(log_text)).is_equal(3)
+	assert_array(Array(Adapter.parse_log_times(log_text, Adapter.SPIN_TAG))).is_equal([16.47, 19.07])
+	assert_array(Array(Adapter.parse_log_times(log_text, Adapter.TRICK_TAG))).is_equal([37.85])
+	assert_int(Adapter.parse_start_level("[debug] finished: laps [1.0] boosts [0, 0, 0]")).is_equal(0)
+
+
+func test_golden_plan_finds_the_start_spins_and_pads_of_each_solo_trace() -> void:
+	for n: String in GOLDEN_EVENTS:
+		var inj: Adapter.EventInjector = Adapter.event_injector(_golden(n), _golden_log(n))
+		var want: Array = GOLDEN_EVENTS[n]
+		assert_int(inj.start_level).override_failure_message(n).is_equal(want[0])
+		assert_int(inj.spin_d.size()).override_failure_message(n).is_equal(want[1])
+		assert_int(inj.pads.size()).override_failure_message(n).is_equal(want[2])
+		var pad_s: float = CASTLE_PAD_S if n.contains("castle") else DUNGEON_PAD_S
+		for p: Vector3 in inj.pads:
+			assert_float(p.z).is_equal_approx(pad_s, PAD_EPS)
+			assert_float(p.y).is_greater(p.x)
+
+
+func test_golden_spin_distance_is_the_row_of_the_logged_hit() -> void:
+	var rows: Array = _golden("solo_castle_circuit_cart")
+	var row_d: PackedFloat64Array = Adapter.golden_row_distances(rows)
+	var d: PackedFloat64Array = Adapter.golden_spin_distances(rows, row_d, PackedFloat64Array([17.93]))
+	var i: int = -1
+	for k in rows.size():
+		if float(rows[k]["race_time"]) >= 17.925:
+			i = k
+			break
+	assert_float(d[0]).is_equal(row_d[i])
+	assert_float(row_d[i]).is_greater(row_d[i - 1])
+
+
+func test_injector_applies_the_golden_start_level_only_after_a_countdown_press() -> void:
+	var inj := Adapter.EventInjector.new()
+	inj.start_level = 3
+	var pressed := FakeDrive.new()
+	inj.start(pressed, true)
+	assert_array(pressed.calls).is_equal([["start", 3, false]])
+	assert_int(inj.counters()["start_level"]).is_equal(3)
+	var idle := FakeDrive.new()
+	var inj2 := Adapter.EventInjector.new()
+	inj2.start_level = 3
+	inj2.start(idle, false)
+	assert_array(idle.calls).is_empty()
+	assert_int(inj2.counters()["start_level"]).is_equal(0)
+
+
+func test_injector_fires_each_spin_once_at_its_golden_distance() -> void:
+	var inj := Adapter.EventInjector.new()
+	inj.spin_d = PackedFloat64Array([100.0, 200.0])
+	var drive := FakeDrive.new()
+	inj.after_tick(drive, 99.9, true)
+	assert_int(_named(drive, "hit").size()).is_equal(0)
+	inj.after_tick(drive, 100.0, true)
+	assert_int(_named(drive, "hit").size()).is_equal(1)
+	inj.after_tick(drive, 150.0, true)
+	assert_int(_named(drive, "hit").size()).is_equal(1)
+	inj.after_tick(drive, 200.5, true)
+	assert_int(_named(drive, "hit").size()).is_equal(2)
+	assert_int(inj.counters()["spins_fired"]).is_equal(2)
+
+
+func test_injector_takes_the_pad_inside_a_golden_stretch_and_clears_it_outside() -> void:
+	var inj := Adapter.EventInjector.new()
+	inj.pads = [Vector3(50.0, 52.0, 0.8)]
+	var drive := FakeDrive.new()
+	for d in [49.5, 50.0, 51.0, 52.0, 52.5]:
+		inj.after_tick(drive, d, true)
+	var pads: Array = _named(drive, "pad")
+	assert_int(pads.size()).is_equal(5)
+	assert_array(pads.map(func(c: Array) -> bool: return c[2])).is_equal([false, true, true, true, false])
+	assert_float(float(pads[1][3])).is_equal_approx(0.8, PAD_EPS)
+	assert_int(inj.counters()["pad_ticks"]).is_equal(3)
+	assert_int(inj.counters()["pad_onsets"]).is_equal(1)
+	# Airborne over the pad: take_pad is told so (DriveState ignores it) and no pad tick is counted.
+	inj.after_tick(drive, 51.0, false)
+	assert_bool(bool(_named(drive, "pad")[5][1])).is_false()
+	assert_int(inj.counters()["pad_ticks"]).is_equal(3)
+
+
+func test_gate_report_prints_injection_matching_the_golden_plan() -> void:
+	var rep: Dictionary = _report()
+	for n: String in GOLDEN_EVENTS:
+		var want: Array = GOLDEN_EVENTS[n]
+		var got: Dictionary = rep["traces"][n]["injection"]
+		assert_int(int(got["start_level"])).override_failure_message(n).is_equal(want[0])
+		assert_int(int(got["spins_planned"])).is_equal(want[1])
+		assert_int(int(got["spins_fired"])).override_failure_message(n).is_equal(want[1])
+		assert_int(int(got["pads_planned"])).is_equal(want[2])
+		assert_int(int(got["pad_onsets"])).override_failure_message(n).is_equal(want[2])
+		assert_float(float(got["start_press_time_to_go"])).is_greater(0.0)
+	var md: String = FileAccess.get_file_as_string(EVIDENCE_DIR.path_join("report.md"))
+	assert_bool(md.contains("## Injected golden events")).is_true()
 ## JSON round trip of a checkpoint position (float text), metres: a float compare tolerance, not tuning.
 const CP_EPS: float = 1e-6
 

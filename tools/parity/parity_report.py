@@ -53,6 +53,10 @@ WRAP_SHARE = 0.5
 # Compensation counters the pilot writes into meta.json (tools/parity/README.md).
 COMPENSATION = ("racing_ticks", "guard_hold_ticks", "tier_cap_ticks", "steer_saturated_ticks",
                 "cross_track_rms_m")
+# Story 026 revise (owner decision 2026-12-05): golden events the new-kart adapter injects (meta.json "injected"); printed
+# only when a meta carries them, so a frozen-kart report is unchanged.
+INJECTION = ("start_level", "start_press_time_to_go", "spins_fired", "spins_planned", "pad_onsets", "pad_ticks",
+             "pads_planned")
 
 
 def read_trace(path):
@@ -205,10 +209,13 @@ def _trace(golden_dir, run_dir, n, tols, stuck):
     rm = metrics(read_trace(os.path.join(run_dir, n + ".csv")),
                  *air_counts(os.path.join(run_dir, n + ".log")), meta, stuck)
     errs = {m: error(gm[m], rm[m], tols[m]["kind"]) for m in METRICS}
-    return {"golden": gm, "run": rm, "error": errs,
-            "within": {m: errs[m] <= tols[m]["max"] for m in METRICS},
-            "compensation": {k: meta.get("pilot", {}).get(k) for k in COMPENSATION},
-            "sha1": meta.get("sha1", {})}
+    out = {"golden": gm, "run": rm, "error": errs,
+           "within": {m: errs[m] <= tols[m]["max"] for m in METRICS},
+           "compensation": {k: meta.get("pilot", {}).get(k) for k in COMPENSATION},
+           "sha1": meta.get("sha1", {})}
+    if "injected" in meta:
+        out["injection"] = {k: meta["injected"].get(k) for k in INJECTION}
+    return out
 
 
 def build(golden_dir, run_dir, config, prefix, headroom):
@@ -244,6 +251,12 @@ def markdown(rep):
             "|---" * (len(COMPENSATION) + 1) + "|"]
     for n, t in rep["traces"].items():
         out.append("| %s | %s |" % (n, " | ".join(str(_num(t["compensation"][k])) for k in COMPENSATION)))
+    injected = [n for n, t in rep["traces"].items() if "injection" in t]
+    if injected:
+        out += ["", "## Injected golden events (story 026, owner decision 2026-12-05)", "",
+                "| trace | " + " | ".join(INJECTION) + " |", "|---" * (len(INJECTION) + 1) + "|"]
+        for n in injected:
+            out.append("| %s | %s |" % (n, " | ".join(str(_num(rep["traces"][n]["injection"][k])) for k in INJECTION)))
     for n, t in rep["traces"].items():
         out += ["", "## %s" % n, "", "| metric | golden | run | error | within |", "|---|---|---|---|---|"]
         for m in METRICS:

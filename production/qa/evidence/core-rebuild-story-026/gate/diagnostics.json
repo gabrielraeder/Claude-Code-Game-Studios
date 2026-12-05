@@ -44,8 +44,8 @@
       "depen_guard_count": 0,
       "depen_guard_ticks": 0,
       "depen_mover_ticks": 0,
-      "depenetrated_count": 2,
-      "depenetrated_ticks": 2,
+      "depenetrated_count": 3,
+      "depenetrated_ticks": 3,
       "traces": [
         "solo_castle_circuit_bike",
         "solo_castle_circuit_cart"

@@ -1,0 +1,68 @@
+{
+  "bot_finish_spread": {
+    "bots_castle_circuit": {
+      "golden": {
+        "finish_s": {
+          "0": 42.3833333333322,
+          "2": 43.3666666666654,
+          "3": 43.6666666666654,
+          "4": 42.3833333333321,
+          "5": 40.8666666666656,
+          "6": 43.9166666666654,
+          "8": 43.0666666666654
+        },
+        "finished": 7,
+        "gating": false,
+        "karts": 12,
+        "laps": 1,
+        "spread_s": 3.04999999999981
+      },
+      "rebuilt": "not run: no rebuilt bots before stories 054-055"
+    },
+    "bots_dungeon_depths": {
+      "golden": {
+        "finish_s": {
+          "0": 38.6666666666657,
+          "1": 39.5333333333323,
+          "10": 39.5999999999989,
+          "2": 39.6833333333323,
+          "3": 39.1666666666657,
+          "4": 37.7499999999991,
+          "8": 40.1166666666656
+        },
+        "finished": 7,
+        "gating": false,
+        "karts": 12,
+        "laps": 1,
+        "spread_s": 2.36666666666652
+      },
+      "rebuilt": "not run: no rebuilt bots before stories 054-055"
+    }
+  },
+  "depenetrated_by_track": {
+    "castle_circuit": {
+      "depen_guard_count": 0,
+      "depen_guard_ticks": 0,
+      "depen_mover_ticks": 0,
+      "depenetrated_count": 2,
+      "depenetrated_ticks": 2,
+      "traces": [
+        "solo_castle_circuit_bike",
+        "solo_castle_circuit_cart"
+      ],
+      "unusable_face_count": 0
+    },
+    "dungeon_depths": {
+      "depen_guard_count": 0,
+      "depen_guard_ticks": 0,
+      "depen_mover_ticks": 0,
+      "depenetrated_count": 0,
+      "depenetrated_ticks": 0,
+      "traces": [
+        "solo_dungeon_depths_bike",
+        "solo_dungeon_depths_cart"
+      ],
+      "unusable_face_count": 0
+    }
+  }
+}

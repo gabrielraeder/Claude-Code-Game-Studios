@@ -4,7 +4,7 @@
 
 | track | traces | depenetrated_ticks | depen_guard_ticks | depen_mover_ticks | depenetrated_count | depen_guard_count | unusable_face_count |
 |---|---|---|---|---|---|---|---|
-| castle_circuit | solo_castle_circuit_bike, solo_castle_circuit_cart | 2 | 0 | 0 | 2 | 0 | 0 |
+| castle_circuit | solo_castle_circuit_bike, solo_castle_circuit_cart | 3 | 0 | 0 | 3 | 0 | 0 |
 | dungeon_depths | solo_dungeon_depths_bike, solo_dungeon_depths_cart | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Bot traces' finish spread (advisory, not gating; ADR-0003 Validation Criteria)

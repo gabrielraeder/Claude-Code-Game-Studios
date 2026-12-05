@@ -7,8 +7,13 @@ extends SceneTree
 ## generator-baked mesh of the track (tools/legacy_test_bake.gd from the extractor JSON in build/legacy_tracks/). The kart is
 ## placed at the golden trace's first pose, held for the countdown (VehicleStats.start_countdown_time), then released; every
 ## tick the pilot is asked for the intent from the kart's state before the tick, and the eight RaceSim stages run in order.
-## Only what RaceSim itself runs is measured: its start logic, progress, item and hazard hooks are still stubs (stories
-## 016-020 start logic, 031-032 and 051-053), so no start boost, pad boost, item or hazard reaches this kart. The report says so.
+## RaceSim's start logic, pad test and hazard hooks are still stubs (stories 016-020 start logic, 031-032 and 051-053). Owner
+## decision 2026-12-05 (story 026 revise): the adapter injects the three golden events those stubs would produce, through
+## DriveState's own entry points, never by setting speed ([EventInjector]): the start result (apply_start with the golden
+## start level, at GO, when the pilot pressed during the countdown), the hazard spins (hit() where the golden kart was hit, by
+## distance along the golden path) and the boost pads (take_pad every tick, on the golden on-pad stretches, with the golden pad
+## seconds). Every injection is counted in meta.json ("injected") and printed by the report. Items are not injected (none of
+## the solo golden traces pays an item effect; the golden spins are hazard hits).
 ##
 ## The run's track_s is the frozen course frame: the kart's position projected on the extractor's sampled centre lines
 ## ([FrozenFrame]). Laps are counted on that frame by [FrozenLapCounter] (all interior checkpoints in order, then the line).
@@ -46,6 +51,17 @@ const MAX_TICKS_FACTOR: int = 2
 const WRAP_SHARE: float = 0.5
 ## The kart slot of this single-kart race.
 const SLOT: int = 0
+## Golden log tags the injection reads (story 001 golden logs: the frozen debug harness and item log formats).
+const START_LEVEL_TAG: String = "start_boost "
+const SPIN_TAG: String = " SPIN kart=0"
+const TRICK_TAG: String = "[air] TRICK t="
+const LOG_TIME_TAG: String = " t="
+## Logged times have two decimals: a golden row matches a logged time within half of 0.01 s (trace_pilot.gd TAKEOFF_T_MATCH).
+const LOG_T_MATCH: float = 0.005
+## A golden trick boost shows on a row at most this many seconds after its TRICK line (one or two ticks).
+const TRICK_MATCH_S: float = 0.03
+## Boost seconds compare tolerance (float text), not tuning.
+const BOOST_EPS: float = 0.000001
 
 var _pilot: RefCounted
 var _sim: RaceSim
@@ -71,6 +87,11 @@ var _prev_s: float = 0.0
 var _diag: Dictionary = {}
 var _meta: Dictionary = {}
 var _written: bool = false
+var _injector: EventInjector
+var _golden_log_text: String = ""
+## time_to_go of the pilot's first countdown press (-1: no press).
+var _press_ttg: float = -1.0
+var _last_surface: int = -1
 
 
 ## The extractor's sampled centre lines as the frozen course frame: track_s of a world position (Godot Y-up, metres).
@@ -153,6 +174,58 @@ class FrozenLapCounter extends RefCounted:
 		lap += 1
 		next_checkpoint = 0
 		return true
+
+
+## The golden events RaceSim's stub hooks do not produce yet, injected through DriveState's entry points (owner decision
+## 2026-12-05). [param drive] arguments are the slot's DriveState (any object with apply_start, hit and take_pad).
+class EventInjector extends RefCounted:
+	## Golden start level (0 to 3; 0 = no start boost), golden spin distances (ascending, along the golden path) and golden
+	## pad stretches (x = from, y = to along the golden path, z = pad seconds).
+	var start_level: int = 0
+	var spin_d: PackedFloat64Array = PackedFloat64Array()
+	var pads: Array[Vector3] = []
+	## Counters written to meta.json "injected".
+	var start_level_applied: int = 0
+	var spins_fired: int = 0
+	var pad_ticks: int = 0
+	var pad_onsets: int = 0
+	var _next_spin: int = 0
+	var _was_on_pad: bool = false
+
+	## At GO, before the first racing tick: the golden start result, when the pilot pressed during the countdown.
+	func start(drive: Object, pressed: bool) -> void:
+		if pressed and start_level > 0:
+			drive.apply_start(start_level, false)
+			start_level_applied = start_level
+
+	## After a racing tick (the step 13 place), with the kart at [param d] along the golden path: the spins it has reached,
+	## then the pad test (take_pad every tick, on a pad inside a golden on-pad stretch).
+	func after_tick(drive: Object, d: float, grounded: bool) -> void:
+		while _next_spin < spin_d.size() and d >= spin_d[_next_spin]:
+			if drive.hit():
+				spins_fired += 1
+			_next_spin += 1
+		var seconds: float = pad_seconds_at(d)
+		var on: bool = seconds >= 0.0
+		drive.take_pad(grounded, on, maxf(seconds, 0.0))
+		if on and grounded:
+			pad_ticks += 1
+			if not _was_on_pad:
+				pad_onsets += 1
+		if grounded:
+			_was_on_pad = on
+
+	## Pad seconds of the golden on-pad stretch holding [param d], or -1 when none does.
+	func pad_seconds_at(d: float) -> float:
+		for p: Vector3 in pads:
+			if p.x <= d and d <= p.y:
+				return p.z
+		return -1.0
+
+	## The counters and the plan sizes.
+	func counters() -> Dictionary:
+		return {"start_level": start_level_applied, "spins_fired": spins_fired, "spins_planned": spin_d.size(),
+				"pad_ticks": pad_ticks, "pad_onsets": pad_onsets, "pads_planned": pads.size()}
 
 
 ## Calls [member on_tick] every physics tick.
@@ -249,6 +322,89 @@ static func count_guard_events(diag: Dictionary, events: int) -> void:
 		diag["depen_mover_ticks"] = int(diag.get("depen_mover_ticks", 0)) + 1
 
 
+## Golden start level from the golden log's "[debug] finished" line ("start_boost N"), 0 when absent.
+static func parse_start_level(log_text: String) -> int:
+	for line in log_text.split("\n"):
+		var at: int = line.find(START_LEVEL_TAG)
+		if line.begins_with("[debug] finished") and at >= 0:
+			return int(line.substr(at + START_LEVEL_TAG.length()).get_slice(" ", 0))
+	return 0
+
+
+## Times (s) of the golden log lines containing [param tag] (their " t=" field), in log order.
+static func parse_log_times(log_text: String, tag: String) -> PackedFloat64Array:
+	var out := PackedFloat64Array()
+	for line in log_text.split("\n"):
+		var at: int = line.find(LOG_TIME_TAG)
+		if line.find(tag) >= 0 and at >= 0:
+			out.append(float(line.substr(at + LOG_TIME_TAG.length()).get_slice(" ", 0)))
+	return out
+
+
+## Distance along the golden path of every golden row (tools/parity/trace_pilot.gd _build_path: x, height, z points, the
+## held countdown points merged).
+static func golden_row_distances(rows: Array) -> PackedFloat64Array:
+	var out := PackedFloat64Array()
+	var total: float = 0.0
+	var last := Vector3.INF
+	for r: Dictionary in rows:
+		var p := Vector3(float(r["x"]), float(r["height"]), float(r["z"]))
+		if last == Vector3.INF or p.distance_to(last) > Pilot.SAME_POINT_EPS:
+			if last != Vector3.INF:
+				total += p.distance_to(last)
+			last = p
+		out.append(total)
+	return out
+
+
+## Golden path distance of each golden spin: the row of the tick the hit landed in (the first row at the logged time).
+static func golden_spin_distances(rows: Array, row_d: PackedFloat64Array, times: PackedFloat64Array) -> PackedFloat64Array:
+	var out := PackedFloat64Array()
+	for t in times:
+		for i in rows.size():
+			if float(rows[i]["race_time"]) >= t - LOG_T_MATCH:
+				out.append(row_d[i])
+				break
+	return out
+
+
+## Golden on-pad stretches: a boost onset that is not the start (first racing row), a drift release or a trick, and the rows
+## after it whose boost stays refreshed at the onset value. x = from, y = to (golden path distance), z = pad seconds.
+static func golden_pads(rows: Array, row_d: PackedFloat64Array, tricks: PackedFloat64Array) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var first_racing: int = -1
+	var i: int = 1
+	while i < rows.size():
+		var r: Dictionary = rows[i]
+		var prev: Dictionary = rows[i - 1]
+		var t: float = float(r["race_time"])
+		if t > 0.0 and first_racing < 0:
+			first_racing = i
+		var b: float = float(r["boost"])
+		var release: bool = float(prev["drifting"]) > 0.5 and float(r["drifting"]) < 0.5
+		var trick: bool = false
+		for tt in tricks:
+			trick = trick or absf(t - tt) <= TRICK_MATCH_S
+		if t > 0.0 and i != first_racing and b > float(prev["boost"]) + BOOST_EPS and not release and not trick:
+			var j: int = i
+			while j + 1 < rows.size() and absf(float(rows[j + 1]["boost"]) - b) < BOOST_EPS:
+				j += 1
+			out.append(Vector3(row_d[i], row_d[j], b))
+			i = j
+		i += 1
+	return out
+
+
+## The injector of one golden trace (rows from Pilot.parse_trace_csv, the golden log text).
+static func event_injector(rows: Array, log_text: String) -> EventInjector:
+	var inj := EventInjector.new()
+	var row_d: PackedFloat64Array = golden_row_distances(rows)
+	inj.start_level = parse_start_level(log_text)
+	inj.spin_d = golden_spin_distances(rows, row_d, parse_log_times(log_text, SPIN_TAG))
+	inj.pads = golden_pads(rows, row_d, parse_log_times(log_text, TRICK_TAG))
+	return inj
+
+
 ## SHA-1 (hex) of a file's bytes, or "" when it cannot be read.
 static func file_sha1(path: String) -> String:
 	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(path)
@@ -306,8 +462,9 @@ func _start_pilot(golden_text: String, golden_log: String) -> String:
 	if not config is Dictionary:
 		return "cannot read the config %s" % _config_path
 	_pilot = Pilot.new()
+	_golden_log_text = FileAccess.get_file_as_string(golden_log)
 	var err: String = _pilot.setup(Pilot.parse_trace_csv(golden_text),
-			Pilot.parse_takeoff_times(FileAccess.get_file_as_string(golden_log)), config.get("pilot", {}))
+			Pilot.parse_takeoff_times(_golden_log_text), config.get("pilot", {}))
 	if err != "":
 		return "golden: %s" % err
 	print("[parity] pilot: %d drift cues, %d takeoffs, path %.1f m" % [
@@ -364,6 +521,9 @@ func _start_sim(golden_text: String) -> String:
 	_state = {"x": pos.x, "z": pos.z, "height": pos.y, "yaw": float(first["yaw"]), "speed": 0.0, "drifting": false,
 			"drift_dir": 0, "grounded": true, "drift_tier": 0, "drift_charge": 0.0}
 	_diag = {"depenetrated_ticks": 0, "depen_guard_ticks": 0, "depen_mover_ticks": 0}
+	_injector = event_injector(golden_rows, _golden_log_text)
+	print("[parity] injection plan: start level %d, %d spins, %d pads" % [_injector.start_level, _injector.spin_d.size(),
+			_injector.pads.size()])
 	print("[parity] new kart: track %s vehicle %s countdown %d ticks dll %s" % [_track, _vehicle, _countdown_ticks,
 			DogworksCore.build_target()])
 	return ""
@@ -375,12 +535,15 @@ func _on_tick() -> void:
 		return
 	if _tick == _countdown_ticks:
 		_sim.hold(0)
+		_injector.start(_drive, _press_ttg >= 0.0)
 	var time_to_go: float = maxf(float(_countdown_ticks - _tick) * _dt, 0.0)
 	var speed: float = float(_state["speed"])
 	_pilot.set_vehicle_model(Vector2(_stats.drift_yaw_base, _stats.drift_yaw_range), full_steer_yaw_rate(_stats, speed),
 			_stats.drift_start_steer)
 	_pilot.set_drift_charge_model(PackedFloat64Array(Array(_stats.drift_tier_times)), _stats.drift_charge_steer_bonus)
 	var cmd: Dictionary = _pilot.command(_state, time_to_go)
+	if time_to_go > 0.0 and float(cmd["throttle"]) > 0.0 and _press_ttg < 0.0:
+		_press_ttg = time_to_go
 	var row := PackedFloat32Array()
 	row.resize(RaceLayout.DRIVER_STRIDE)
 	row[RaceLayout.DRIVER_STEER] = float(cmd["steer"])
@@ -418,9 +581,12 @@ func _record() -> void:
 	var race_time: float = race_time_of(_tick, _countdown_ticks, _dt)
 	var s: float = _frame.track_s(pos)
 	var racing: bool = _tick >= _countdown_ticks
+	var grounded: bool = snap[b + RaceLayout.SNAP_GROUNDED] > 0.5
 	if racing:
+		_injector.after_tick(_drive, _pilot.project(pos), grounded)
 		_laps.step(_prev_s, s, race_time)
 		count_guard_events(_diag, _body.get_events())
+		_log_contacts(events, int(snap[b + RaceLayout.SNAP_SURFACE]), race_time, s, pos, speed)
 		if (events & KartBody.EV_TOOK_OFF) != 0:
 			print("[air] TAKEOFF t=%.2f s=%.1f h=%.2f speed=%.1f" % [race_time, s, pos.y, speed])
 		if (events & KartBody.EV_LANDED) != 0:
@@ -428,11 +594,24 @@ func _record() -> void:
 					_body.get_land_airtime(), _body.get_land_impact(), pos.y, speed])
 	_prev_s = s
 	_state = {"x": pos.x, "z": pos.z, "height": pos.y, "yaw": yaw, "speed": speed, "drifting": _drive.is_drifting(),
-			"drift_dir": _drive.get_drift_dir(), "grounded": snap[b + RaceLayout.SNAP_GROUNDED] > 0.5,
+			"drift_dir": _drive.get_drift_dir(), "grounded": grounded,
 			"drift_tier": _drive.get_drift_tier(), "drift_charge": _drive.get_drift_time()}
 	_rows.append(row_text({"tick": _tick, "race_time": race_time, "pos": pos, "speed": speed, "yaw": yaw, "track_s": s,
 			"drifting": _drive.is_drifting(), "drift_dir": _drive.get_drift_dir(), "drift_tier": _drive.get_drift_tier(),
 			"boost": _drive.get_boost_time(), "lap": _laps.lap, "lap_times": _laps.lap_times}))
+
+
+# Diagnostic lines (story 026 revise, sector 7 diagnosis): every wall touch or impact tick and every surface change.
+func _log_contacts(events: int, surface: int, race_time: float, s: float, pos: Vector3, speed: float) -> void:
+	if (events & KartBody.EV_WALL_IMPACT) != 0:
+		_diag["wall_impact_ticks"] = int(_diag.get("wall_impact_ticks", 0)) + 1
+		print("[wall] IMPACT t=%.2f s=%.1f x=%.2f z=%.2f speed=%.2f" % [race_time, s, pos.x, pos.z, speed])
+	elif (events & KartBody.EV_WALL_TOUCH) != 0:
+		_diag["wall_touch_ticks"] = int(_diag.get("wall_touch_ticks", 0)) + 1
+		print("[wall] TOUCH t=%.2f s=%.1f x=%.2f z=%.2f speed=%.2f" % [race_time, s, pos.x, pos.z, speed])
+	if surface != _last_surface:
+		print("[surface] t=%.2f s=%.1f id=%d" % [race_time, s, surface])
+		_last_surface = surface
 
 
 # Writes the trace and the meta JSON (contract item 6, plus the guard diagnostics).
@@ -455,6 +634,7 @@ func _finish() -> void:
 				"new_kart_adapter.gd": file_sha1(ADAPTER_SCRIPT)},
 		"adapter": "new_kart", "track": _track, "vehicle": _vehicle, "dll": DogworksCore.build_target(),
 		"diagnostics": _diag,
+		"injected": _injected_meta(),
 	}
 	_store(_trace_out, "\n".join(_rows) + "\n")
 	_store(_meta_out, JSON.stringify(_meta, "  ", true) + "\n")
@@ -462,6 +642,13 @@ func _finish() -> void:
 			_trace_out, _diag["depenetrated_ticks"], _diag["depen_guard_ticks"], _diag["depen_mover_ticks"],
 			_diag["unusable_face_count"]])
 	_dispose()
+
+
+# The injection counters and the countdown press (meta.json "injected").
+func _injected_meta() -> Dictionary:
+	var out: Dictionary = _injector.counters()
+	out["start_press_time_to_go"] = _press_ttg
+	return out
 
 
 # Frees the native objects this run made.
