@@ -1,12 +1,12 @@
 # Story 024: Kart determinism, boundary greps and contact budget
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -51,14 +51,12 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `tools/bench_kart.gd` (contact stage)
-- `tools/core_greps.sh` (kart rules)
-- `tests/integration/kart/kart_determinism_test.gd` (new)
-- `production/qa/evidence/core-rebuild-story-024/` (bench report)
-
----
+- `tools/core_greps.sh` (story 024 kart rules: boundary words, world-down, random sources, delta, Dictionary / closest-points, literals in the kart per-tick code; C++ mapping in the rule comment)
+- `tools/native_negative_checks.sh` (kart stub in every scratch tree; 23 `greps_kart_*` cases)
+- `tools/bench_first_slice.gd`, `tools/bench_first_slice.sh` (the story 012 bench, re-used: `--full` turns contact, surfaces, walls, air, platforms and drift on; `--require-dll=NAME` / `REQUIRE_DLL`; `BODY_DRIVE`, `FEATURES` and `BUDGET_INPUTS` lines; the planned `tools/bench_kart.gd` was never made)
+- `tools/bench_track_fixture.gd` (additive `add_platform_discs`; `build()` unchanged)
+- `tests/integration/kart/kart_determinism_test.gd` (new), `tests/integration/kart/race_sim_air_surface_carry_test.gd` (new; story 020 carry-over)
+- `production/qa/evidence/core-rebuild-story-024/` (budget report `kart-budget-bench.md`, bench runs, suites, mutation pass, gates)
 
 ## QA Test Cases
 

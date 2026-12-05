@@ -1,0 +1,3 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+BOOT_CHECK problem='stale native DLL: sources hash 74a839a3d99738842a087cd88b4c0aaf58707476423c44c7e36e6c662b2f95d3 but the loaded DLL says f1f35e6e18ef4153ef1aaf368eb8c487d2bbb429d1abbbe379a0701c1a78a234; run tools/build_native.sh' hash_usec=11783

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Story 024 run 2 (one lock session): build --check, the kart suites, the budget bench (debug DLL, --full, spread and cluster, 3
+# runs each), then the native mutation pass (which restores, rebuilds and checks), then the suites again on the restored DLL.
+LOCK=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/godot.lock
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+S=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s024
+E=production/qa/evidence/core-rebuild-story-024
+cd /c/writechoice/Claude-Code-Game-Studios
+mkdir -p "$E/bench" "$E/mutation" "$E/suites"
+until mkdir "$LOCK" 2>/dev/null; do sleep 5; done
+echo "lock taken $(date)" > "$S/run2_status.txt"
+bash tools/build_native.sh --check > "$E/bench/pre_check.txt" 2>&1; echo "check $?" >> "$S/run2_status.txt"
+"$G" --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/kart --continue --ignoreHeadlessMode > "$E/suites/kart_integration_pre.txt" 2>&1; echo "suites $?" >> "$S/run2_status.txt"
+REQUIRE_DLL=debug bash tools/bench_first_slice.sh "$E/bench" full-spread 3 --full > "$E/bench/full-spread-sh.txt" 2>&1; echo "bench spread $?" >> "$S/run2_status.txt"
+REQUIRE_DLL=debug bash tools/bench_first_slice.sh "$E/bench" full-cluster 3 --full --cluster > "$E/bench/full-cluster-sh.txt" 2>&1; echo "bench cluster $?" >> "$S/run2_status.txt"
+python "$S/mutate024.py" "$E/mutation" > "$E/mutation/driver.txt" 2>&1; echo "mutation $?" >> "$S/run2_status.txt"
+git status --porcelain native/ >> "$S/run2_status.txt"
+"$G" --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/kart --continue --ignoreHeadlessMode > "$E/suites/kart_integration_post_mutation.txt" 2>&1; echo "suites post $?" >> "$S/run2_status.txt"
+rmdir "$LOCK"; echo "lock released $(date)" >> "$S/run2_status.txt"

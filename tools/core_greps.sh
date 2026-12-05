@@ -376,5 +376,105 @@ else
 	echo "PASS $nai_rule (native/src/ai/ does not exist yet: no native bot code to scan)"
 fi
 
+# ---------------------------------------------------------------------------------------------------
+# Story 024 (Kart Physics AC-27; ADR-0003 Validation Criteria "grep"). The GDD names src/core/kart/; since ADR-0007 the kart sim is
+# C++ under native/src/kart/ (KartBody, KartContactSolver, the vehicle parsing) and only the loaders stay in src/core/kart/. Both are
+# scanned; either one missing FAILS (NOT RUN). Each GDScript form of the criterion and its C++ form (own call, story 024):
+#   src/legacy, src/gameplay, src/networking -> the same text (an #include path or a string literal);
+#   Vector3.DOWN  -> also Vector3::DOWN and a literal Vector3(0, -1, 0) in any spelling of 0 and -1 (the kart's down is -up);
+#   randf, randi  -> also rand( / srand( / the *_range forms / rand_from_seed( / Math::random / #include <random>;
+#   delta         -> the word delta and get_process_delta_time / get_physics_process_delta_time (the native step takes SIM_DT);
+#   Dictionary( in per-tick paths -> any Dictionary in a native kart PER_TICK region; in src/core/kart, Dictionary( anywhere;
+#   Geometry3D.get_closest_points_between_segments -> that name anywhere (the solver has its own allocation-free closest_segment_points);
+#   numeric tuning literals -> in the native kart PER_TICK regions and on src/core/kart code lines (const and @export lines are the
+#     named-const and data homes, tuning-values.md), any number but 0, 1, 0.0 and 1.0 (-1 is a unary minus on 1). Array subscripts and
+#     sizes [N], basis indices get_column(N) / get_row(N), static_assert lines and the three-axis loop header
+#     "for (int i = 0; i < 3; i++)" are geometry, not tuning, and are skipped. Kart headers are out of scope of the literal scan (as
+#     the drive rule of story 020); the named numeric guards (GDD 3.2) live there as constexpr.
+kart_native=native/src/kart
+kart_gd=src/core/kart
+# kart_scan NAME GD_REGEX CPP_REGEX: FAIL on a non-comment line of a .gd under src/core/kart that matches GD_REGEX, or of a .cpp/.h
+# under native/src/kart that matches CPP_REGEX (extended regexes). A grep error FAILS with the error.
+kart_scan() {
+	local name="$1" gd_re="$2" cpp_re="$3" raw rc hits="" err=""
+	if [ ! -d "$kart_native" ] || [ ! -d "$kart_gd" ]; then
+		echo "FAIL $name (NOT RUN: $kart_native or $kart_gd is missing, so the kart code was not scanned)"; fails=$((fails + 1)); return
+	fi
+	raw=$(grep -rnE --include='*.gd' "$gd_re" "$kart_gd" 2>&1); rc=$?
+	if [ $rc -ge 2 ]; then err="grep error on $kart_gd (exit $rc): $raw"; else
+		hits=$(printf '%s\n' "$raw" | grep -vE '^[^:]+:[0-9]+:[[:space:]]*#' | grep -v '^$'); fi
+	raw=$(grep -rnE --include='*.cpp' --include='*.h' "$cpp_re" "$kart_native" 2>&1); rc=$?
+	if [ $rc -ge 2 ]; then err="$err grep error on $kart_native (exit $rc): $raw"; else
+		hits="$hits
+$(printf '%s\n' "$raw" | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|/\*|\*)' | grep -v '^$')"; fi
+	hits=$(printf '%s\n' "$hits" | grep -v '^$')
+	if [ -n "$err" ]; then echo "FAIL $name ($err)"; fails=$((fails + 1)); return; fi
+	if [ -z "$hits" ]; then echo "PASS $name (scanned: $kart_gd $kart_native)"; else
+		echo "FAIL $name ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
+}
+kart_scan "no src/legacy, src/gameplay or src/networking reference in the kart code (AC-27, story 024)" \
+	'src/(legacy|gameplay|networking)' 'src/(legacy|gameplay|networking)'
+kart_scan "no world-down constant (Vector3.DOWN or its C++ spellings) in the kart code (AC-27, story 024)" \
+	'Vector3\.DOWN' \
+	'Vector3(\.|::)DOWN|Vector3[[:space:]]*\([[:space:]]*\+?0(\.0*)?[fF]?[[:space:]]*,[[:space:]]*-[[:space:]]*1(\.0*)?[fF]?[[:space:]]*,[[:space:]]*\+?0(\.0*)?[fF]?[[:space:]]*\)'
+kart_scan "no randf, randi or other random source in the kart code (AC-27, story 024)" \
+	'\b(randf|randi)' \
+	'(^|[^A-Za-z0-9_])(randf|randi|randf_range|randi_range|rand|srand|rand_from_seed)[[:space:]]*\(|Math::random|#include[[:space:]]*<random>'
+kart_scan "no delta in the kart code (AC-27, story 024)" \
+	'\bdelta\b' \
+	'(^|[^A-Za-z0-9_])delta([^A-Za-z0-9_]|$)|get_(physics_)?process_delta_time'
+kart_scan "no Dictionary constructor or get_closest_points_between_segments in the kart code (AC-27, story 024)" \
+	'(^|[^A-Za-z0-9_])Dictionary[[:space:]]*\(|get_closest_points_between_segments' \
+	'get_closest_points_between_segments'
+
+# The literal and Dictionary scan of the kart per-tick code. It FAILS (NOT RUN) when native/src/kart has no .cpp with a region or
+# src/core/kart is missing, and it FAILS unless KartBody::step_intent and KartContactSolver::resolve are each defined once inside a
+# region, so it cannot pass by scanning an empty region.
+klit_rule="no numeric tuning literal and no Dictionary in the kart per-tick code (AC-27, story 024)"
+kart_cpp=$(find "$kart_native" -name '*.cpp' 2>/dev/null | sort)
+if [ -z "$kart_cpp" ] || ! grep -qE '^// PER_TICK_BEGIN' $kart_cpp 2>/dev/null || [ ! -d "$kart_gd" ]; then
+	echo "FAIL $klit_rule (NOT RUN: no .cpp with a PER_TICK region under $kart_native, or $kart_gd is missing)"; fails=$((fails + 1))
+else
+	klit_num='(^|[^A-Za-z0-9_.])(0[xX][0-9a-fA-F]+|[0-9][0-9.]*([eE][-+]?[0-9]+)?|\.[0-9]+([eE][-+]?[0-9]+)?)[fFuUlL]*'
+	hits=$(NUM_RE="$klit_num" awk '
+		/^\/\/ PER_TICK_BEGIN/ { inr = 1; next }
+		/^\/\/ PER_TICK_END/ { inr = 0; next }
+		inr && $0 !~ /^[[:space:]]*(\/\/|\/\*|\*)/ && $0 !~ /^[[:space:]]*static_assert/ {
+			line = $0; sub(/\/\/.*$/, "", line); gsub(/"([^"\\]|\\.)*"/, "\"\"", line)
+			if (line ~ /(^|[^A-Za-z0-9_])Dictionary([^A-Za-z0-9_]|$)/) print FILENAME ":" FNR ": Dictionary in: " $0
+			gsub(/for[[:space:]]*\(int [A-Za-z_]+ = 0; [A-Za-z_]+ < 3; [A-Za-z_]+\+\+\)/, "for ()", line)
+			gsub(/\[[0-9]+\]/, "[]", line)
+			gsub(/get_(column|row)\([0-9]+\)/, "get_column()", line)
+			while (match(line, ENVIRON["NUM_RE"])) {
+				tok = substr(line, RSTART, RLENGTH); sub(/^[^0-9.]/, "", tok); sub(/[fFuUlL]+$/, "", tok); line = substr(line, RSTART + RLENGTH)
+				if (tok != "0" && tok != "1" && tok != "0.0" && tok != "1.0") print FILENAME ":" FNR ": literal " tok " in: " $0
+			}
+		}' $kart_cpp 2>&1); klit_rc=$?
+	if [ $klit_rc != 0 ]; then hits="awk failed (exit $klit_rc): $hits"; fi
+	gd_files=$(find "$kart_gd" -name '*.gd' 2>/dev/null | sort)
+	if [ -n "$gd_files" ]; then
+		gd_hits=$(NUM_RE="$klit_num" awk '
+			/^[[:space:]]*#/ { next }
+			/^[[:space:]]*(static[[:space:]]+)?(const|@export)[[:space:]]/ { next }
+			{
+				line = $0; gsub(/"([^"\\]|\\.)*"/, "\"\"", line); sub(/#.*$/, "", line)
+				while (match(line, ENVIRON["NUM_RE"])) {
+					tok = substr(line, RSTART, RLENGTH); sub(/^[^0-9.]/, "", tok); sub(/[fFuUlL]+$/, "", tok); line = substr(line, RSTART + RLENGTH)
+					if (tok != "0" && tok != "1" && tok != "0.0" && tok != "1.0") print FILENAME ":" FNR ": literal " tok " in: " $0
+				}
+			}' $gd_files 2>&1); gd_rc=$?
+		if [ $gd_rc != 0 ]; then gd_hits="awk failed (exit $gd_rc): $gd_hits"; fi
+		[ -n "$gd_hits" ] && hits="${hits:+$hits
+}$gd_hits"
+	fi
+	cover=$(awk '/^\/\/ PER_TICK_BEGIN/ { inr = 1; next } /^\/\/ PER_TICK_END/ { inr = 0; next }
+		inr && /^[A-Za-z].*[[:space:]]KartBody::step_intent\(/ { a++ } inr && /^[A-Za-z].*[[:space:]]KartContactSolver::resolve\(/ { b++ }
+		END { print a + 0, b + 0 }' $kart_cpp)
+	if [ "$cover" != "1 1" ]; then hits="${hits:+$hits
+}KartBody::step_intent and KartContactSolver::resolve must each be defined once inside a PER_TICK region (found: $cover)"; fi
+	if [ -z "$hits" ]; then echo "PASS $klit_rule ($(printf '%s\n' "$kart_cpp" | grep -c .) .cpp file(s) and $(printf '%s\n' "$gd_files" | grep -c .) .gd file(s); step_intent and resolve inside a region)"; else
+		echo "FAIL $klit_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
+fi
+
 if [ $fails != 0 ]; then exit 1; fi
 exit 0

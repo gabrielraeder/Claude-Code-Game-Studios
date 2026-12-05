@@ -1,0 +1,11 @@
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_runs_are_bit_identical PASSED 164ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_exercises_every_feature PASSED 78ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_a_run_in_between_does_not_change_a_rerun PASSED 303ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_bots_runs_are_bit_identical PASSED 166ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_a_remote_kart_runs_are_bit_identical PASSED 162ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_client_replaying_recorded_remote_events_is_bit_identical PASSED 229ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_replayed_events_change_the_client_stream PASSED 209ms
+Statistics: 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 397ms
+  res://tests/integration/kart/race_sim_air_surface_carry_test.gd > test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing PASSED 11ms
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 65ms
+Overall Summary: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |

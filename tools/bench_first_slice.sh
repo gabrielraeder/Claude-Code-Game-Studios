@@ -10,9 +10,12 @@
 # ALLOW_ANY_DLL=1 passes --allow-any-dll (smoke runs only). Without it each run must print "dll=bench" (DogworksCore.build_target()),
 # otherwise the script stops with a FAIL and writes no aggregate: a timing never comes from the wrong DLL.
 # Extra args such as --cluster (every kart in one segment) go to the bench.
+# Story 024: REQUIRE_DLL (default "bench") is the DogworksCore.build_target() every run must print (passed as --require-dll); story 024
+# measures the debug DLL with --full (every feature on). BODY_DRIVE lines join the aggregate, FEATURES and BUDGET_INPUTS lines are copied.
 # GODOT overrides the binary (default C:/Godot/Godot_v4.8-beta3_win64_console.exe).
 set -u
 GODOT="${GODOT:-C:/Godot/Godot_v4.8-beta3_win64_console.exe}"
+REQUIRE_DLL="${REQUIRE_DLL:-bench}"
 OUTDIR="${1:?outdir}"; LABEL="${2:?label}"; RUNS="${3:-3}"
 shift 3 2>/dev/null || shift $#
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,18 +27,18 @@ for n in $(seq 1 "$RUNS"); do
 	out="$OUTABS/$LABEL-$n.txt"
 	echo "== $LABEL run $n"
 	extra=""; [ "${ALLOW_ANY_DLL:-0}" = 1 ] && extra="--allow-any-dll"
-	(cd "$ROOT" && "$GODOT" --headless --path . -s res://tools/bench_first_slice.gd -- --out="$(win "$out")" $extra "$@") > "$OUTABS/$LABEL-$n.log" 2>&1
+	(cd "$ROOT" && "$GODOT" --headless --path . -s res://tools/bench_first_slice.gd -- --out="$(win "$out")" --require-dll="$REQUIRE_DLL" $extra "$@") > "$OUTABS/$LABEL-$n.log" 2>&1
 	code=$?
 	echo "   exit $code"
-	if [ "${ALLOW_ANY_DLL:-0}" != 1 ] && { [ "$code" != 0 ] || ! grep -q "dll=bench" "$out" 2>/dev/null || ! grep -q "dll=bench" "$OUTABS/$LABEL-$n.log" 2>/dev/null; }; then
-		echo "FAIL run $n did not run on the bench DLL (exit $code, no dll=bench in $out and the log); see $OUTABS/$LABEL-$n.log" >&2
+	if [ "${ALLOW_ANY_DLL:-0}" != 1 ] && { [ "$code" != 0 ] || ! grep -q "dll=$REQUIRE_DLL " "$out" 2>/dev/null || ! grep -q "dll=$REQUIRE_DLL " "$OUTABS/$LABEL-$n.log" 2>/dev/null; }; then
+		echo "FAIL run $n did not run on the $REQUIRE_DLL DLL (exit $code, no dll=$REQUIRE_DLL in $out and the log); see $OUTABS/$LABEL-$n.log" >&2
 		exit 1
 	fi
 done
 agg="$OUTABS/$LABEL-aggregate.txt"
 {
 	echo "# $LABEL: median across $RUNS runs of each run's median_us and p95_us"
-	cat "$OUTABS/$LABEL-"[0-9]*.txt | grep -E '^(BENCH|STAGE|COLLISION|BODY_OTHER) ' | awk '
+	cat "$OUTABS/$LABEL-"[0-9]*.txt | grep -E '^(BENCH|STAGE|COLLISION|BODY_OTHER|BODY_DRIVE) ' | awk '
 		{
 			key = $1 " " $2; if (!(key in seen)) { seen[key] = 1; order[++n] = key }
 			for (i = 3; i <= NF; i++) { split($i, kv, "="); if (kv[1] == "median_us") meds[key] = meds[key] " " kv[2]; if (kv[1] == "p95_us") p95s[key] = p95s[key] " " kv[2]; if (kv[1] == "max_us") maxs[key] = maxs[key] " " kv[2] }
@@ -46,6 +49,6 @@ agg="$OUTABS/$LABEL-aggregate.txt"
 			return a[int((k + 1) / 2)]
 		}
 		END { for (i = 1; i <= n; i++) printf "AGG %s median_of_medians_us=%s median_of_p95_us=%s runs_median=[%s ] runs_p95=[%s ] runs_max=[%s ]\n", order[i], med(meds[order[i]]), med(p95s[order[i]]), meds[order[i]], p95s[order[i]], maxs[order[i]] }'
-	grep -h '^GROUNDED\|^VERDICT_INPUTS' "$OUTABS/$LABEL-"[0-9]*.txt
+	grep -h '^GROUNDED\|^VERDICT_INPUTS\|^FEATURES\|^BUDGET_INPUTS' "$OUTABS/$LABEL-"[0-9]*.txt
 } > "$agg"
 cat "$agg"

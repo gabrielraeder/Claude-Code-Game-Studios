@@ -1,0 +1,13 @@
+Story 024 evidence notes (2026-12-05).
+- suites/kart_integration_pre.txt and kart_integration_post_mutation.txt (run 2) show test_replayed_events_change_the_client_stream
+  FAILED: the test then asserted equal stream sizes, but the replayed KNOCK rows change how many events the client emits, so the
+  sizes differ (522108 vs 523332) - the rows did act; the assertion was wrong. The test now asserts the victim's knock at the first
+  recorded event tick differs and the streams differ (suites/kart_integration_after_replay_fix.txt: 8/8; final_kart_integration.txt: 8/8).
+- mutation/summary.txt (run 2): M1-M4 and M6 were killed by their intended tests, which passed at baseline. M5's intended test was
+  failing at baseline then, so its verdict there does not count; mutation_rerun/summary.txt reruns M5 (and M3) against the fixed
+  test: both KILLED by their intended tests, sources restored, rebuild 0, --check 0.
+- grep_mutation/: 10 mutants of tools/core_greps.sh's story 024 rules, each run against the 23 greps_kart_* cases in a scratch
+  harness (mini_harness.sh.txt, extracted from tools/native_negative_checks.sh): 10/10 killed; baseline 23/23 PASS.
+- final_native_status.txt: native/src/register_types.cpp (modified) and native/src/course/ (untracked) belong to another story's
+  agent; they were already built into the DLL (--check passed before and after) and are not part of this story's commit.
+- final_cpu.txt: the machine of the bench (AMD Ryzen 7 7800X3D).

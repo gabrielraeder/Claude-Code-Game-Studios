@@ -1,0 +1,20 @@
+[bench] first slice karts=12 timed_ticks=4500 engine=4.8-beta3 (official) dll=debug start=spread editor_binary=true editor_debug=true
+BENCH section=whole_tick median_us=67.00 p95_us=107.00 p99_us=141.00 max_us=447.00 mean_us=73.45
+STAGE name=begin_tick median_us=0.10 p95_us=0.10 p99_us=0.20 max_us=0.50 mean_us=0.06
+STAGE name=apply_events median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.40 mean_us=0.03
+STAGE name=step_drive median_us=1.70 p95_us=3.40 p99_us=5.50 max_us=19.60 mean_us=1.92
+STAGE name=step_bodies median_us=59.40 p95_us=94.00 p99_us=124.60 max_us=438.60 mean_us=65.40
+STAGE name=set_remote median_us=0.10 p95_us=0.10 p99_us=0.10 max_us=2.00 mean_us=0.05
+STAGE name=step_contact median_us=2.10 p95_us=3.10 p99_us=3.90 max_us=22.70 mean_us=2.26
+STAGE name=step_progress_items_hazards median_us=0.20 p95_us=0.30 p99_us=0.40 max_us=1.00 mean_us=0.18
+STAGE name=end_tick median_us=0.40 p95_us=0.80 p99_us=1.10 max_us=12.90 mean_us=0.44
+COLLISION section=inside_step_bodies median_us=52.60 p95_us=83.70 p99_us=113.00 max_us=431.30 mean_us=57.98
+STAGE_SUM section=sum_of_the_8_native_stages median_us=64.20 p95_us=101.20 max_us=443.60 (whole tick minus this is the GDScript call cost)
+BODY_OTHER section=step_bodies_minus_collision median_us=6.90 p95_us=10.70
+BODY_DRIVE section=step_drive_plus_step_bodies median_us=61.20 p95_us=97.00 p99_us=129.60 max_us=440.30 mean_us=67.32
+BODY_DRIVE section=step_drive_plus_step_bodies_minus_collision median_us=8.60 p95_us=13.90 p99_us=20.30 max_us=47.10 mean_us=9.34
+FEATURES kart_ticks=54000 bumped=1242 knock=33652 wall=1359 offroad=24855 airborne=79 landed=3 mover_depenetrations=0 disc_starts=24 movers=6
+BUDGET_INPUTS dll=debug start=spread full=true body_drive_p95_us=97.00 body_drive_budget_us=300 contact_p95_us=3.10 contact_budget_us=200
+SPEED kart0_max_mps=14.15 (the cart's top speed is 26 m/s on road)
+GROUNDED airborne_kart_ticks=79 TOOK_OFF tick 1578 kart 6 at (47.15784, 1.320851, -48.75261)
+VERDICT_INPUTS dll=debug start=spread whole_tick_p95_us=107.00 collision_p95_us=83.70 budget_us=300

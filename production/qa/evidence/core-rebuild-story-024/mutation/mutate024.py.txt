@@ -1,0 +1,56 @@
+"""Story 024 native mutation pass. Run from the repo root while holding the godot lock (run2.sh takes it). Each mutant: one
+replacement in one native file, build, run the integration kart suites with gdUnit --continue, record the failing tests, restore.
+Ends with a rebuild and --check of the real tree."""
+import re, subprocess, sys, os
+EV = sys.argv[1]
+G = "C:/Godot/Godot_v4.8-beta3_win64_console.exe"
+SOL = "native/src/kart/kart_contact_solver.cpp"
+KB = "native/src/kart/kart_body.cpp"
+RS = "native/src/race/race_sim.cpp"
+M = [
+ ("M1_hidden_static_state_in_body", KB, "\trun_wall_phase(query, motion, dt, p_t);\n",
+  "\trun_wall_phase(query, motion, dt, p_t);\n\t{ static int64_t m1_calls = 0; m1_calls++; position.x += (real_t)((m1_calls % 7) == 0 ? 0.001 : 0.0); }\n",
+  "test_offline_runs_are_bit_identical (state carried between runs)"),
+ ("M2_contact_order_depends_on_hidden_state", SOL, "\tfor (int64_t i = 0; i < CONTACT_MAX_KARTS; i++) {\n\t\tuint64_t mask = pairs[(size_t)i];",
+  "\tstatic int64_t m2_calls = 0;\n\tm2_calls++;\n\tfor (int64_t ii = 0; ii < CONTACT_MAX_KARTS; ii++) {\n\t\tconst int64_t i = m2_calls > 400 ? CONTACT_MAX_KARTS - 1 - ii : ii;\n\t\tuint64_t mask = pairs[(size_t)i];",
+  "test_offline_runs_are_bit_identical (nondeterministic pair iteration)"),
+ ("M3_racesim_passes_road_while_airborne", RS, "drive.drive_native(p_row, body.get_surface_id(), DogworksCore::SIM_DT);",
+  "drive.drive_native(p_row, body.is_grounded() ? body.get_surface_id() : (int64_t)0, DogworksCore::SIM_DT);",
+  "test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing (missing surface carry-over)"),
+ ("M4_body_drops_surface_at_takeoff", KB, "void KartBody::take_off(CollisionQuery &p_query, double p_t) {\n\tgrounded = false;\n",
+  "void KartBody::take_off(CollisionQuery &p_query, double p_t) {\n\tgrounded = false;\n\tsurface_id = 0;\n",
+  "test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing (body forgets the last ground surface)"),
+ ("M5_received_knock_ignored", RS, "\tKartBody &body = *bodies[(size_t)p_slot].ptr();\n\tconst Vector3 impulse(p_payload[rl::EVENT_KNOCK_X]",
+  "\tif (true) {\n\t\treturn;\n\t}\n\tKartBody &body = *bodies[(size_t)p_slot].ptr();\n\tconst Vector3 impulse(p_payload[rl::EVENT_KNOCK_X]",
+  "test_replayed_events_change_the_client_stream (replayed rows do nothing)"),
+ ("M6_remote_never_contact_eligible", RS, "if (st.contact_eligible && remote_has_shape[(size_t)s] != 0) {",
+  "if (false && st.contact_eligible && remote_has_shape[(size_t)s] != 0) {",
+  "test_host_with_a_remote_kart_runs_are_bit_identical (no KNOCK row recorded)"),
+]
+only = sys.argv[2:]
+os.makedirs(EV, exist_ok=True)
+summary = open(EV + "/summary.txt", "a", encoding="utf-8")
+def run(cmd, out):
+    with open(out, "w", encoding="utf-8") as f:
+        return subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT, shell=True)
+for mid, path, old, new, killer in M:
+    if only and mid not in only:
+        continue
+    orig = open(path, encoding="utf-8", newline="").read()
+    if orig.count(old) != 1:
+        summary.write("%s ANCHOR_COUNT=%d (not applied)\n" % (mid, orig.count(old))); summary.flush(); continue
+    try:
+        open(path, "w", encoding="utf-8", newline="").write(orig.replace(old, new))
+        b = run("bash tools/build_native.sh", "%s/%s_build.txt" % (EV, mid))
+        if b != 0:
+            summary.write("%s BUILD_FAILED exit=%d\n" % (mid, b)); summary.flush(); continue
+        u = run('%s --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/kart --continue --ignoreHeadlessMode' % G, "%s/%s_suites.txt" % (EV, mid))
+        txt = re.sub(r"\x1b\[[0-9;]*m", "", open("%s/%s_suites.txt" % (EV, mid), encoding="utf-8", errors="replace").read())
+        failed = sorted(set(re.findall(r"> (test_\w+)\S* FAILED", txt)))
+        verdict = "KILLED" if failed else "SURVIVED"
+        summary.write("%s %s exit=%d intended=%s failed=%s\n" % (mid, verdict, u, killer, ",".join(failed))); summary.flush()
+    finally:
+        open(path, "w", encoding="utf-8", newline="").write(orig)
+r = run("bash tools/build_native.sh", EV + "/rebuild.txt")
+c = run("bash tools/build_native.sh --check", EV + "/recheck.txt")
+summary.write("RESTORED rebuild=%d check=%d\n" % (r, c)); summary.close()

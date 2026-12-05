@@ -1,0 +1,45 @@
+import sys, subprocess, re
+d, GB = sys.argv[1], sys.argv[2]
+src = open("tools/core_greps.sh", encoding="utf-8", newline="").read()
+mini = open(d + "/mini.sh", encoding="utf-8").read()
+lit = r'if (tok != "0" && tok != "1" && tok != "0.0" && tok != "1.0") print FILENAME ":" FNR ": literal "'
+def nth(s, old, new, n):
+    idx = -1
+    for _ in range(n):
+        idx = s.index(old, idx + 1)
+    return s[:idx] + new + s[idx + len(old):]
+def drop_legacy(s):
+    lines = s.split("\n"); i = [k for k, l in enumerate(lines) if l.startswith('kart_scan "no src/legacy')][0]
+    return "\n".join(lines[:i] + lines[i + 2:])
+down_re = r"'Vector3(\.|::)DOWN|Vector3[[:space:]]*\([[:space:]]*\+?0(\.0*)?[fF]?[[:space:]]*,[[:space:]]*-[[:space:]]*1(\.0*)?[fF]?[[:space:]]*,[[:space:]]*\+?0(\.0*)?[fF]?[[:space:]]*\)'"
+rand_re = r"'(^|[^A-Za-z0-9_])(randf|randi|randf_range|randi_range|rand|srand|rand_from_seed)[[:space:]]*\(|Math::random|#include[[:space:]]*<random>'"
+M = [
+ ("G1_legacy_rule_removed", drop_legacy, "greps_kart_legacy_cpp, greps_kart_networking_gd, greps_kart_gameplay_cpp"),
+ ("G2_cpp_down_literal_form_dropped", lambda s: s.replace(down_re, r"'Vector3(\.|::)DOWN'"), "greps_kart_down_cpp"),
+ ("G3_delta_time_call_dropped", lambda s: s.replace("|get_(physics_)?process_delta_time'", "'"), "greps_kart_delta_time_cpp"),
+ ("G4a_cpp_literal_check_off", lambda s: nth(s, lit, 'if (0) print FILENAME ":" FNR ": literal "', 2), "greps_kart_literal_cpp, greps_kart_literal_exp_cpp"),
+ ("G4b_gd_literal_check_off", lambda s: nth(s, lit, 'if (0) print FILENAME ":" FNR ": literal "', 3), "greps_kart_literal_gd"),
+ ("G5_region_cover_check_off", lambda s: s.replace('if [ "$cover" != "1 1" ]; then', 'if false; then'), "greps_kart_step_intent_outside"),
+ ("G6_missing_dir_check_off", lambda s: s.replace('if [ ! -d "$kart_native" ] || [ ! -d "$kart_gd" ]; then', 'if false; then'), "greps_kart_missing_dir_fails"),
+ ("G7_region_dictionary_check_off", lambda s: s.replace(r'if (line ~ /(^|[^A-Za-z0-9_])Dictionary([^A-Za-z0-9_]|$)/) print', 'if (0) print'), "greps_kart_dict_region_cpp"),
+ ("G8_cpp_rand_forms_dropped", lambda s: s.replace(rand_re, "'Math::random'"), "greps_kart_rand_cpp, greps_kart_rand_include"),
+ ("G9_geometry_skip_too_broad", lambda s: s.replace(r'gsub(/\[[0-9]+\]/, "[]", line)', r'gsub(/[0-9.]+/, "0", line)'), "greps_kart_literal_cpp, greps_kart_literal_exp_cpp"),
+]
+summ = open(d + "/summary.txt", "w", encoding="utf-8")
+out = subprocess.run([GB, d + "/mini.sh"], capture_output=True, text=True).stdout
+open(d + "/baseline_out.txt", "w", encoding="utf-8").write(out)
+summ.write("BASELINE kart cases FAIL=%d PASS=%d\n" % (len(re.findall(r"^FAIL native_negative greps_kart", out, re.M)), len(re.findall(r"^PASS native_negative greps_kart", out, re.M))))
+for mid, f, killer in M:
+    m = f(src)
+    if m == src:
+        summ.write("%s NOT_APPLIED\n" % mid); continue
+    mp = d + "/" + mid + ".sh"
+    open(mp, "w", encoding="utf-8", newline="").write(m)
+    hp = d + "/" + mid + "_harness.sh"
+    open(hp, "w", encoding="utf-8", newline="").write(mini.replace("bash tools/core_greps.sh", "bash '" + mp + "'"))
+    out = subprocess.run([GB, hp], capture_output=True, text=True).stdout
+    open(d + "/" + mid + "_out.txt", "w", encoding="utf-8").write(out)
+    failed = re.findall(r"^FAIL native_negative (greps_kart_\w+)", out, re.M)
+    summ.write("%s %s intended=%s failed=%s\n" % (mid, "KILLED" if failed else "SURVIVED", killer, ",".join(failed))); summ.flush()
+summ.close()
+print(open(d + "/summary.txt").read())

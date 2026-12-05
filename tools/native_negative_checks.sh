@@ -156,6 +156,11 @@ mk_tree() {  # name registered(1/0) suite_text
 void DriveState::drive_native(const float *p_row) {}
 // PER_TICK_END
 ' > "$d/native/src/drive/stub.cpp"
+	# Story 024: the kart rules FAIL on a tree without native/src/kart or src/core/kart, so every scratch tree carries a kart
+	# region with KartBody::step_intent and KartContactSolver::resolve, and a placeholder script.
+	mkdir -p "$d/native/src/kart" "$d/src/core/kart"
+	printf '// PER_TICK_BEGIN\nvoid KartBody::step_intent() {}\nuint64_t KartContactSolver::resolve() {}\n// PER_TICK_END\n' > "$d/native/src/kart/stub.cpp"
+	printf 'extends RefCounted\n' > "$d/src/core/kart/placeholder.gd"
 	# Story 068: the race-stage rule FAILS on a tree without race_sim.cpp, so every scratch tree carries one with all eight stages in a region.
 	mkdir -p "$d/native/src/race"
 	{ printf '// PER_TICK_BEGIN\n'; for st in begin_tick apply_events step_drive step_bodies set_remote step_contact step_progress_items_hazards end_tick write_snapshots write_snapshot_row project_progress; do printf 'void RaceSim::%s() {}\n' "$st"; done; printf '// PER_TICK_END\n'; printf '// PER_TICK_BEGIN\ndouble now_usec() {}\nbool all_finite() {}\nBasis basis_from() {}\n// PER_TICK_END\n'; printf 'ClassDB::bind_method(D_METHOD("debug_emit_event", "slot"), &RaceSim::x);\n'; } > "$d/native/src/race/race_sim.cpp"
@@ -252,6 +257,66 @@ printf 'const char *p = "res://src/legacy/vehicle/kart_sim.gd";
 ' > "$G/drive_legacy/native/src/drive/stub.h"
 case_run greps_drive_names_collision_query 1 "FAIL native/src/drive names no CollisionQuery, KartBody" bash tools/core_greps.sh "$G/drive_query"
 case_run greps_drive_names_src_legacy 1 "FAIL native/src/drive names no CollisionQuery, KartBody" bash tools/core_greps.sh "$G/drive_legacy"
+
+# Story 024 (Kart Physics AC-27): the kart rules over native/src/kart and src/core/kart. Each plant FAILS its own rule; comment-only
+# mentions, the geometry forms the literal rule skips and const / @export lines PASS (exit 0: the clean real_call tree plus the plant).
+kplant() {  # name relpath content(%b): a copy of the real_call tree plus one planted file
+	mkdir -p "$G/$1"; cp -R "$G/real_call/." "$G/$1/"
+	mkdir -p "$(dirname "$G/$1/$2")"; printf '%b' "$3" > "$G/$1/$2"
+}
+K_PATHS="FAIL no src/legacy, src/gameplay or src/networking reference in the kart code"
+K_DOWN="FAIL no world-down constant"
+K_RAND="FAIL no randf, randi or other random source in the kart code"
+K_DELTA="FAIL no delta in the kart code"
+K_GEOM="FAIL no Dictionary constructor or get_closest_points_between_segments in the kart code"
+K_LIT="FAIL no numeric tuning literal and no Dictionary in the kart per-tick code"
+kplant kart_legacy_cpp native/src/kart/plant.h '#include "src/legacy/vehicle/kart_sim.h"\n'
+kplant kart_networking_gd src/core/kart/plant.gd 'extends RefCounted\nconst N = preload("res://src/networking/net.gd")\n'
+kplant kart_gameplay_cpp native/src/kart/plant.cpp 'const char *p = "res://src/gameplay/kart.gd";\n'
+kplant kart_down_cpp native/src/kart/plant.cpp 'Vector3 g = Vector3(0.0f, -1.0f, 0.0f);\n'
+kplant kart_down_static_cpp native/src/kart/plant.cpp 'Vector3 g = Vector3::DOWN;\n'
+kplant kart_down_gd src/core/kart/plant.gd 'extends RefCounted\nvar d: Vector3 = Vector3.DOWN\n'
+kplant kart_rand_cpp native/src/kart/plant.cpp 'double r = randf();\n'
+kplant kart_rand_include native/src/kart/plant.h '#include <random>\n'
+kplant kart_rand_gd src/core/kart/plant.gd 'extends RefCounted\nvar r: int = randi()\n'
+kplant kart_delta_cpp native/src/kart/plant.cpp 'void f(double delta) {}\n'
+kplant kart_delta_time_cpp native/src/kart/plant.cpp 'double d = get_physics_process_delta_time();\n'
+kplant kart_delta_gd src/core/kart/plant.gd 'extends RefCounted\nfunc f(delta: float) -> void:\n\tpass\n'
+kplant kart_closest_cpp native/src/kart/plant.cpp 'void f() { Geometry3D::get_singleton()->get_closest_points_between_segments(a, b, c, d); }\n'
+kplant kart_dict_gd src/core/kart/plant.gd 'extends RefCounted\nvar d: Dictionary = Dictionary()\n'
+kplant kart_literal_cpp native/src/kart/plant.cpp '// PER_TICK_BEGIN\nvoid f() { double x = 0.5; }\n// PER_TICK_END\n'
+kplant kart_literal_exp_cpp native/src/kart/plant.cpp '// PER_TICK_BEGIN\nvoid f() { double x = 1e-4; }\n// PER_TICK_END\n'
+kplant kart_dict_region_cpp native/src/kart/plant.cpp '// PER_TICK_BEGIN\nvoid f() { Dictionary d; }\n// PER_TICK_END\n'
+kplant kart_literal_gd src/core/kart/plant.gd 'extends RefCounted\nfunc f() -> float:\n\treturn 2.5\n'
+kplant kart_step_outside native/src/kart/stub.cpp '// PER_TICK_BEGIN\nuint64_t KartContactSolver::resolve() {}\n// PER_TICK_END\nvoid KartBody::step_intent() {}\n'
+kplant kart_comment_only native/src/kart/plant.h '// src/legacy/ Vector3::DOWN Vector3(0, -1, 0) randf() delta get_closest_points_between_segments 0.5\n'
+printf '# Vector3.DOWN randf() delta src/networking Dictionary() 2.5\n' > "$G/kart_comment_only/src/core/kart/comment.gd"
+kplant kart_geometry_forms native/src/kart/plant.cpp '// PER_TICK_BEGIN\nvoid f(const Basis &b) {\n\tdouble m[3][3];\n\tfor (int i = 0; i < 3; i++) { m[i][2] = 0.0; }\n\tVector3 z = b.get_column(2);\n\tstatic_assert(sizeof(double) == 8, "x");\n\tVector3 up = Vector3(0, 1, 0) * -1.0;\n}\n// PER_TICK_END\n'
+kplant kart_gd_const_export src/core/kart/plant.gd 'extends Resource\nconst V: int = 7\n@export var w: float = 0.02\n'
+mkdir -p "$G/kart_none"; (cd "$G/real_call" && tar cf - --exclude=./native/src/kart .) | (cd "$G/kart_none" && tar xf -)
+case_run greps_kart_legacy_cpp 1 "$K_PATHS" bash tools/core_greps.sh "$G/kart_legacy_cpp"
+case_run greps_kart_networking_gd 1 "$K_PATHS" bash tools/core_greps.sh "$G/kart_networking_gd"
+case_run greps_kart_gameplay_cpp 1 "$K_PATHS" bash tools/core_greps.sh "$G/kart_gameplay_cpp"
+case_run greps_kart_down_cpp 1 "$K_DOWN" bash tools/core_greps.sh "$G/kart_down_cpp"
+case_run greps_kart_down_static_cpp 1 "$K_DOWN" bash tools/core_greps.sh "$G/kart_down_static_cpp"
+case_run greps_kart_down_gd 1 "$K_DOWN" bash tools/core_greps.sh "$G/kart_down_gd"
+case_run greps_kart_rand_cpp 1 "$K_RAND" bash tools/core_greps.sh "$G/kart_rand_cpp"
+case_run greps_kart_rand_include 1 "$K_RAND" bash tools/core_greps.sh "$G/kart_rand_include"
+case_run greps_kart_rand_gd 1 "$K_RAND" bash tools/core_greps.sh "$G/kart_rand_gd"
+case_run greps_kart_delta_cpp 1 "$K_DELTA" bash tools/core_greps.sh "$G/kart_delta_cpp"
+case_run greps_kart_delta_time_cpp 1 "$K_DELTA" bash tools/core_greps.sh "$G/kart_delta_time_cpp"
+case_run greps_kart_delta_gd 1 "$K_DELTA" bash tools/core_greps.sh "$G/kart_delta_gd"
+case_run greps_kart_closest_cpp 1 "$K_GEOM" bash tools/core_greps.sh "$G/kart_closest_cpp"
+case_run greps_kart_dict_gd 1 "$K_GEOM" bash tools/core_greps.sh "$G/kart_dict_gd"
+case_run greps_kart_literal_cpp 1 "$K_LIT" bash tools/core_greps.sh "$G/kart_literal_cpp"
+case_run greps_kart_literal_exp_cpp 1 "$K_LIT" bash tools/core_greps.sh "$G/kart_literal_exp_cpp"
+case_run greps_kart_dict_region_cpp 1 "$K_LIT" bash tools/core_greps.sh "$G/kart_dict_region_cpp"
+case_run greps_kart_literal_gd 1 "$K_LIT" bash tools/core_greps.sh "$G/kart_literal_gd"
+case_run greps_kart_step_intent_outside 1 "step_intent and KartContactSolver::resolve must each be defined once inside a PER_TICK region" bash tools/core_greps.sh "$G/kart_step_outside"
+case_run greps_kart_comment_only_pass 0 "PASS no delta in the kart code" bash tools/core_greps.sh "$G/kart_comment_only"
+case_run greps_kart_geometry_forms_pass 0 "PASS no numeric tuning literal and no Dictionary in the kart per-tick code" bash tools/core_greps.sh "$G/kart_geometry_forms"
+case_run greps_kart_const_export_pass 0 "PASS no numeric tuning literal and no Dictionary in the kart per-tick code" bash tools/core_greps.sh "$G/kart_gd_const_export"
+case_run greps_kart_missing_dir_fails 1 "FAIL no delta in the kart code .*NOT RUN" bash tools/core_greps.sh "$G/kart_none"
 
 echo "== story 067: the native core_greps rules fail on planted violations, and a clean tree passes"
 P="$TMP/plants"

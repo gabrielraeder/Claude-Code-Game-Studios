@@ -1,0 +1,41 @@
+kart name            finish   laps                       stuck(longest) enters  misses rubber ai_us
+   1 Careful           45.62  45.1                       0(0.0)       0       0      0.9413 96.9
+   2 Wide Wanderer     46.45  45.5                       0(0.0)       1       0      0.9568 84.7
+   3 Shortcut Hunter   44.12  43.2                       0(0.0)       1       0      0.9651 81.7
+   4 Apex Ace          45.93  44.9                       0(0.0)       1       0      0.9757 81.0
+   5 Outside Swinger   45.23  44.1                       0(0.0)       1       0      0.9608 80.0
+   6 Item Hoarder      47.83  46.5                       0(0.0)       1       0      0.9552 79.5
+   7 Steady Eddie      47.10  45.8                       0(0.0)       2       0      0.9372 80.5
+   8 Hothead           43.82  42.2                       0(0.0)       1       0      0.9702 79.6
+   9 Careful           47.43  45.9                       0(0.0)       1       0      0.9457 79.7
+  10 Wide Wanderer     47.72  45.8                       0(0.0)       1       0      0.9617 79.6
+  11 Shortcut Hunter   47.22  45.4                       0(0.0)       1       1      0.9735 80.3
+
+bots finished: 11/11  first 43.82  last 47.83  spread 9.2% of winner
+bots with a stuck event: 0, total events 0, longest stuck 0.00 s
+
+SINKS: 0 total, 0 self-caused (no bump and no hit in the last second)
+  per personality: {}
+  per location: {}
+  SEED 3970369622; karts sinking again within 5 s: 0
+  shortcuts skipped because crowded: 10
+
+shortcut enters by name/branch:
+  Careful         planned {'village_lane': 3, 'drawbridge': 2} entered {} missed {}
+  Wide Wanderer   planned {'village_lane': 3, 'drawbridge': 2, 'secret_passage': 3} entered {'village_lane': 1} missed {}
+  Shortcut Hunter planned {'village_lane': 3, 'drawbridge': 3, 'secret_passage': 3} entered {'village_lane': 1} missed {}
+  Apex Ace        planned {'village_lane': 3, 'drawbridge': 2, 'secret_passage': 2} entered {'village_lane': 1} missed {}
+  Outside Swinger planned {'village_lane': 3, 'drawbridge': 2, 'secret_passage': 2} entered {'village_lane': 1} missed {}
+  Item Hoarder    planned {'village_lane': 3, 'secret_passage': 2, 'drawbridge': 2} entered {'village_lane': 1} missed {}
+  Steady Eddie    planned {'village_lane': 3, 'drawbridge': 1, 'secret_passage': 2} entered {'village_lane': 1, 'secret_passage': 1} missed {}
+  Hothead         planned {'village_lane': 3, 'secret_passage': 3, 'drawbridge': 1} entered {'village_lane': 1} missed {}
+  Careful         planned {'village_lane': 3, 'secret_passage': 2, 'drawbridge': 1} entered {'village_lane': 1} missed {}
+  Wide Wanderer   planned {'village_lane': 3, 'drawbridge': 2} entered {'village_lane': 1} missed {}
+  Shortcut Hunter planned {'village_lane': 3, 'drawbridge': 2, 'secret_passage': 3} entered {'village_lane': 1} missed {'secret_passage': 1}
+
+host autopilot: [debug] finished: laps [42.5166666666655] boosts [6, 1, 0] start_boost 3 max_speed 35.10 cap 35.10
+[net-summary] role=host peer=1 place=1 finish=43.18 karts=12 | rtt_avg=0ms rtt_max=0ms view_delay=100ms | snaps/s=0.0 | extrap=0.0% | pred_err avg=0.000m max=0.000m | lag=0 jitter=0 loss=0% | lead_changes=6 lead_seq=0>1>0>1>0>3>0 | kb_out/s=0.0 kb_in/s=0.0
+
+bot item use: {'shield': 2, 'stone': 1, 'horn': 1}
+hits by bot items: {('stone', 'hit'): 1}
+items used per bot: {'Wide Wanderer': 1, 'Shortcut Hunter': 1, 'Apex Ace': 1, 'Hothead': 1}

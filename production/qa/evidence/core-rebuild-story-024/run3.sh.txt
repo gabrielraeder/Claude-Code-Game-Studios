@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Story 024 final gates (one lock session, after run 2 has released): parse, build --check, core_greps, native_exit_safety,
+# full tests/unit, the kart integration suites, regression.sh into a new outdir (PORT 24690).
+LOCK=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/godot.lock
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+S=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s024
+TAG="${1:-final}"
+E=production/qa/evidence/core-rebuild-story-024
+C="$E/${TAG}_codes.txt"
+cd /c/writechoice/Claude-Code-Game-Studios
+until grep -q 'lock released' "$S/run2_status.txt" 2>/dev/null; do sleep 15; done
+until mkdir "$LOCK" 2>/dev/null; do sleep 5; done
+echo "lock taken $(date +%T)" > "$C"
+powershell -NoProfile -Command "(Get-CimInstance Win32_Processor).Name" > "$E/${TAG}_cpu.txt" 2>&1
+python "$S/mutate024.py" "$E/mutation_rerun" M5_received_knock_ignored M3_racesim_passes_road_while_airborne > "$E/mutation_rerun_driver.txt" 2>&1; echo "mutation_rerun $?" >> "$C"
+git status --porcelain native/ > "$E/${TAG}_native_status.txt"
+"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tools/bench_first_slice.gd res://tools/bench_track_fixture.gd res://tests/integration/kart/kart_determinism_test.gd res://tests/integration/kart/race_sim_air_surface_carry_test.gd > "$E/${TAG}_parse.txt" 2>&1; echo "parse $?" >> "$C"
+bash tools/build_native.sh --check > "$E/${TAG}_check.txt" 2>&1; echo "build_check $?" >> "$C"
+bash tools/core_greps.sh > "$E/${TAG}_core_greps.txt" 2>&1; echo "core_greps $?" >> "$C"
+bash tools/native_exit_safety.sh "$E/${TAG}_exit_safety" > "$E/${TAG}_exit_safety.txt" 2>&1; echo "native_exit_safety $?" >> "$C"
+"$G" --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit --continue --ignoreHeadlessMode > "$S/${TAG}_unit_full.txt" 2>&1; echo "unit $?" >> "$C"
+sed 's/\x1b\[[0-9;]*m//g' "$S/${TAG}_unit_full.txt" | grep -E 'Statistics|Overall Summary|FAILED' > "$E/${TAG}_unit_summary.txt"
+"$G" --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/kart --continue --ignoreHeadlessMode > "$S/${TAG}_kart_integration_full.txt" 2>&1; echo "kart_integration $?" >> "$C"
+sed 's/\x1b\[[0-9;]*m//g' "$S/${TAG}_kart_integration_full.txt" | grep -E ' PASSED| FAILED|Statistics|Overall Summary' > "$E/${TAG}_kart_integration.txt"
+PORT=24690 bash tools/regression.sh "$E/${TAG}_regression" > "$E/${TAG}_regression.txt" 2>&1; echo "regression $?" >> "$C"
+rmdir "$LOCK"; echo "lock released $(date +%T)" >> "$C"
+echo done >> "$C"

@@ -63,6 +63,14 @@ const SURF_RAMP: int = 8
 ## Wall attribute ids (assets/data/core/wall_attr_set.tres): standard 0, rough 1.
 const LEFT_WALL_ATTR: int = 0
 const RIGHT_WALL_ATTR: int = 1
+## Story 024 platform discs (add_platform_discs): radius (m), half height (m), lift of the top over the road plane at the
+## centre (m), spin rate (rad/s), keys per turn and the first mover id (mover ids are >= 1).
+const DISC_RADIUS: float = 3.0
+const DISC_HALF_HEIGHT: float = 0.25
+const DISC_LIFT: float = 0.03
+const DISC_SPIN_RATE: float = 0.5
+const DISC_KEYS: int = 4
+const DISC_FIRST_ID: int = 1
 ## Height of the load-probe point over the road at s = 0 (m).
 const PROBE_LIFT: float = 2.0
 
@@ -235,6 +243,49 @@ static func _facing_tri(faces: PackedVector3Array, a: Vector3, b: Vector3, c: Ve
 		faces.append(a)
 		faces.append(c)
 		faces.append(b)
+
+
+## Story 024 (moving platforms on, ADR-0003 section 9): appends one solid CYLINDER mover per arc length in [param arcs], centred
+## [param lateral] m off the centre line, its axis along the road up there, its top DISC_LIFT m over the road plane, turning about
+## that axis at DISC_SPIN_RATE (keyed every quarter turn, as the story 021 platform test). Road surface, wall attribute
+## LEFT_WALL_ATTR. Call after build() and before the query is built; build() alone never adds a mover (story 007's bench is
+## unchanged). Keep the discs clear of probe_point (lateral 0 at s = 0). Allocates: load time only.
+## [codeblock]
+## fixture.build()
+## fixture.add_platform_discs(PackedFloat32Array([0.0, 200.0]), -4.5)
+## [/codeblock]
+func add_platform_discs(arcs: PackedFloat32Array, lateral: float) -> void:
+	var frame: PackedVector3Array = PackedVector3Array()
+	frame.resize(4)
+	var movers: Array[MoverDef] = []
+	movers.assign(data.movers)
+	for k in arcs.size():
+		frame_at(arcs[k], lateral, frame)
+		var axis: Vector3 = frame[2]
+		var tilt: Quaternion = Quaternion(Vector3.UP, axis)
+		var centre: Vector3 = frame[0] + axis * (DISC_LIFT - DISC_HALF_HEIGHT)
+		var disc: MoverDef = MoverDef.new()
+		disc.id = DISC_FIRST_ID + movers.size()
+		disc.shape = MoverDef.Shape.CYLINDER
+		disc.period = TAU / DISC_SPIN_RATE
+		disc.radius = DISC_RADIUS
+		disc.half_height = DISC_HALF_HEIGHT
+		disc.surface_id = SURF_ROAD
+		disc.wall_attr_id = LEFT_WALL_ATTR
+		var key_t: PackedFloat32Array = PackedFloat32Array()
+		var key_pos: PackedVector3Array = PackedVector3Array()
+		var key_rot: PackedVector4Array = PackedVector4Array()
+		for j in DISC_KEYS:
+			var angle: float = TAU * float(j) / float(DISC_KEYS)
+			var q: Quaternion = Quaternion(axis, angle) * tilt
+			key_t.append(angle / DISC_SPIN_RATE)
+			key_pos.append(centre)
+			key_rot.append(Vector4(q.x, q.y, q.z, q.w))
+		disc.key_t = key_t
+		disc.key_pos = key_pos
+		disc.key_rot = key_rot
+		movers.append(disc)
+	data.movers = movers
 
 
 ## The track frame at arc length [param s] (wraps) and lateral offset [param lateral] (m, + right),
