@@ -67,10 +67,12 @@ static func import_track(scene: Node, source_file: String, ctx: Dictionary) -> D
 	var err: Error = ResourceSaver.save(report["package"], package_path)
 	if err != OK:
 		remove_package(package_path)
-		var result: String = lines[lines.size() - 1]
+		# The RESULT line is rebuilt from the counts with this FAIL added, never edited as text.
+		var counts: Dictionary = (report["counts"] as Dictionary).duplicate()
+		counts[_Checks.FAIL] = int(counts.get(_Checks.FAIL, 0)) + 1
 		lines.remove_at(lines.size() - 1)
 		lines.append("%s FAIL %s: ResourceSaver.save(%s) returned %s" % [_Checks.PREFIX, SAVE_CHECK, _Checks.printable(package_path), error_string(err)])
-		lines.append(result.replace("%s RESULT %s 0 fail" % [_Checks.PREFIX, _Checks.PASS], "%s RESULT %s 1 fail" % [_Checks.PREFIX, _Checks.FAIL]))
+		lines.append(_Checks.result_line(counts))
 		return {"lines": lines, "scene": null, "package_path": package_path}
 	strip(scene, (report["package"] as _Package).render_collision)
 	return {"lines": lines, "scene": scene, "package_path": package_path}

@@ -238,6 +238,9 @@ static func _parse_routes(root: Node, a: _Authoring) -> void:
 		for p: Array in list:
 			poly.append(p[1])
 		var h: Dictionary = headers.get(id, {})
+		# The kind is read from the route's first point (lowest kk_index). I3 guarantees kk_route_kind on every
+		# route_point (a required key of the schema), so it is present; I3 does not check that the points of one
+		# route agree on it (story 039 report).
 		var route: _Authoring.Route = a.add_route(StringName(id), StringName(list[0][2][_Checks.KEY_ROUTE_KIND]), poly)
 		route.closed = bool(h.get(_Checks.KEY_CLOSED, false))
 		route.branch_type = StringName(str(h.get(KEY_BRANCH_TYPE, "")))

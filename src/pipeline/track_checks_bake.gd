@@ -498,10 +498,9 @@ static func check_i14_no_collision_nodes(root: Node) -> Dictionary:
 # --- I15 Course -----------------------------------------------------------------------------------------------
 
 ## I15: CourseBuilder.build (ADR-0004 section 14) on [param authoring] with [param query], the build settings
-## and a CourseBuildContext of the SurfaceSet, the vehicles and [param movers]. Every builder line is printed
-## as "TRACK_IMPORT <verdict> I15.<check_id> <message>"; its FAIL, NOT_ASSESSED and WARN lines count.
-## Returns {result, course} (course null unless every line passed). NOT_ASSESSED when [param blocked] names
-## a failed earlier check (I5, I11) or without an authoring.
+## and a CourseBuildContext of the SurfaceSet, the vehicles and [param movers]. The builder's lines are printed
+## and counted by builder_lines(). Returns {result, course} (course null unless every line passed).
+## NOT_ASSESSED when [param blocked] names a failed earlier check (I5, I11) or without an authoring.
 static func check_i15_course(ctx: Dictionary, authoring: _Authoring, query: Object, movers: Array[_MoverDef], blocked: String) -> Dictionary:
 	var r: Dictionary = _Checks.new_result()
 	var why: String = blocked if not blocked.is_empty() else ("" if authoring != null else "the CourseAuthoring parse did not run")
@@ -514,18 +513,41 @@ static func check_i15_course(ctx: Dictionary, authoring: _Authoring, query: Obje
 	var surfaces: _SurfaceSet = ctx.get(CTX_SURFACE_SET) as _SurfaceSet
 	var context: _BuildContext = _BuildContext.make(surfaces, vehicles, movers) if surfaces != null else null
 	var result: RefCounted = _Builder.new().build(authoring, query, ctx.get(CTX_BUILD_SETTINGS) as _BuildSettings, context)
-	var lines: PackedStringArray = PackedStringArray()
-	for line: _CheckLine in result.lines:
-		var v: String = _CheckLine.Verdict.keys()[line.verdict]
-		var msg: String = _Checks.printable("%s %s" % [line.check_id, line.message])
-		lines.append("%s %s I15.%s %s" % [_Checks.PREFIX, v, _Checks.printable(String(line.check_id)), _Checks.printable(line.message)])
-		if r.has(v) and v != _Checks.PASS:
-			r[v].append(msg)
+	var lines: PackedStringArray = builder_lines(r, result.lines)
 	if lines.is_empty():
 		_na(r, "CourseBuilder returned no line")
 		lines = _Checks.format_lines("I15", r, CHECKS["I15"])
 	r[_Checks.LINES] = lines
 	return {"result": r, "course": result.course}
+
+
+## The printed I15 lines of CourseBuilder's [param check_lines], and their count into [param r], from one
+## walk of one list (so what is counted and what is printed cannot disagree): each line is
+## "TRACK_IMPORT <verdict> I15.<check_id> <message>" (escaped by printable()) in the builder's order, at most
+## track_checks.gd MAX_LINES per FAIL, NOT_ASSESSED and WARN verdict, then one "TRACK_IMPORT <verdict> I15
+## Course: ... and N more" per verdict with lines left out, as format_lines() caps every other check (story
+## 038's 20-line cap). PASS lines are not capped: CourseBuilder prints one line per check of its CHECK_ORDER,
+## a fixed number, and format_lines() caps only the ranked verdicts. Every FAIL, NOT_ASSESSED and WARN line is
+## appended to r[verdict], printed or not, so the RESULT counts hold all of them. Pure.
+static func builder_lines(r: Dictionary, check_lines: Array) -> PackedStringArray:
+	var verdicts: Array = _CheckLine.Verdict.keys()
+	var shown: Dictionary = {}
+	var hidden: Dictionary = {}
+	var out: PackedStringArray = PackedStringArray()
+	for line: _CheckLine in check_lines:
+		var v: String = verdicts[line.verdict]
+		var text: String = "%s %s" % [_Checks.printable(String(line.check_id)), _Checks.printable(line.message)]
+		if v != _Checks.PASS and r.has(v):
+			r[v].append(text)
+		if v == _Checks.PASS or int(shown.get(v, 0)) < _Checks.MAX_LINES:
+			out.append("%s %s I15.%s" % [_Checks.PREFIX, v, text])
+			shown[v] = int(shown.get(v, 0)) + 1
+		else:
+			hidden[v] = int(hidden.get(v, 0)) + 1
+	for v: String in verdicts:
+		if hidden.has(v):
+			out.append("%s %s I15 %s: ... and %d more" % [_Checks.PREFIX, v, CHECKS["I15"], hidden[v]])
+	return out
 
 
 # --- I16 Climbable --------------------------------------------------------------------------------------------
@@ -535,9 +557,11 @@ static func check_i15_course(ctx: Dictionary, authoring: _Authoring, query: Obje
 ## ground_cast_down_m long, the builder's cast) must not rise more than max_step_up between two consecutive
 ## samples; max_step_up is ADR-0003's probe_lift, the smallest of the vehicles'. A FAIL names the route, the
 ## sample and the height; such a step must be on the wall layer. Samples without ground are left to
-## CourseBuilder's route checks. NOT_ASSESSED when [param blocked] names a failed earlier check, or without a
-## query, authoring, settings or vehicles. The slope part of ADR-0005 I16 is not checked: no data field
-## holds a ground slope limit (story 039 report).
+## CourseBuilder's route checks. Wall faces are not ground (cast_ground sees the ground layer only), so a
+## rise built from wall faces passes. NOT_ASSESSED when [param blocked] names a failed earlier check, or
+## without a query, authoring, settings or vehicles.
+## I16 is step-only, pending ADR-0003: the slope part of ADR-0005 I16 is not checked, because no ADR or data
+## field holds a ground slope limit (story 039 decision D5, open for the owner).
 static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: Object, blocked: String) -> Dictionary:
 	var r: Dictionary = _Checks.new_result()
 	var why: String = blocked + settings_problem(ctx)

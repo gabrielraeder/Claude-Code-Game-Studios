@@ -116,9 +116,17 @@ static func summarize(results: Dictionary, order: Dictionary) -> Dictionary:
 		for v: String in RANKED:
 			counts[v] += (r[v] as PackedStringArray).size()
 	var refused: bool = counts[FAIL] > 0 or counts[NOT_ASSESSED] > 0
-	lines.append("%s RESULT %s %d fail, %d not assessed, %d warn" % [PREFIX, FAIL if refused else PASS,
-			counts[FAIL], counts[NOT_ASSESSED], counts[WARN]])
+	lines.append(result_line(counts))
 	return {"lines": lines, "refused": refused, "verdicts": verdicts, "counts": counts}
+
+
+## The one "TRACK_IMPORT RESULT PASS|FAIL <n> fail, <n> not assessed, <n> warn" line of [param counts]
+## (verdict -> number of messages, as summarize() gives them): FAIL when any FAIL or NOT_ASSESSED is counted.
+## track_post_import.gd rebuilds it from the counts when the package does not save. Pure.
+static func result_line(counts: Dictionary) -> String:
+	var refused: bool = int(counts.get(FAIL, 0)) > 0 or int(counts.get(NOT_ASSESSED, 0)) > 0
+	return "%s RESULT %s %d fail, %d not assessed, %d warn" % [PREFIX, FAIL if refused else PASS,
+			int(counts.get(FAIL, 0)), int(counts.get(NOT_ASSESSED, 0)), int(counts.get(WARN, 0))]
 
 
 ## The verdict of one check result: the worst verdict that has a line (RANKED order), else PASS.

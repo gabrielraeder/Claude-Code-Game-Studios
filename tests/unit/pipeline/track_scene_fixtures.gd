@@ -102,11 +102,20 @@ static func ground_quad(centre: Vector3, half: float) -> PackedVector3Array:
 	return data.ground_faces
 
 
+## The second wall (a second wall attribute, the determinism fixture): its main-polyline vertices.
+const WALL_B_FROM_VERTEX: int = 12
+const WALL_B_TO_VERTEX: int = 14
+## The off-route ground node of the determinism fixture: this far (m) under the road at the ring's centre (no
+## ground cast from above the road reaches it), half size (m).
+const UNDER_ROAD_DROP: float = 3.0
+const UNDER_ROAD_HALF: float = 5.0
+
+
 ## The outer wall's faces, facing the route ([param inward] false flips it to face away).
-static func wall_faces(inward: bool) -> PackedVector3Array:
+static func wall_faces(inward: bool, from_vertex: int = WALL_FROM_VERTEX, to_vertex: int = WALL_TO_VERTEX) -> PackedVector3Array:
 	var data: TrackCollisionData = TrackCollisionData.new()
-	var a: Vector3 = BF.vertex_point(WALL_RADIUS, WALL_FROM_VERTEX)
-	var b: Vector3 = BF.vertex_point(WALL_RADIUS, WALL_TO_VERTEX)
+	var a: Vector3 = BF.vertex_point(WALL_RADIUS, from_vertex)
+	var b: Vector3 = BF.vertex_point(WALL_RADIUS, to_vertex)
 	var mid: Vector3 = (a + b) * 0.5
 	var facing: Vector3 = Vector3(-mid.x, 0.0, -mid.z) if inward else Vector3(mid.x, 0.0, mid.z)
 	BF.add_wall(data, a, b, WALL_HEIGHT, facing)
@@ -172,3 +181,12 @@ static func set_extra(root: Node, name: String, key: String, value: Variant) -> 
 	var e: Dictionary = node(root, name).get_meta("extras")
 	e[key] = value
 	node(root, name).set_meta("extras", e)
+
+
+## Adds a second ground node of another surface (grass, off every route: under the road at the ring's
+## centre) and a second wall of another wall attribute (rough, facing the route), appended after the good
+## scene's nodes, so a reversed tree order permutes both layers' concatenation (story 039 review QL1).
+static func add_second_ground_and_wall(root: Node) -> void:
+	var c: Vector3 = Vector3(0.0, BF.ROAD_Y - UNDER_ROAD_DROP, 0.0)
+	mesh_node(root, "ground_b", "ground", mesh(ground_quad(c, UNDER_ROAD_HALF), "surf_grass"))
+	mesh_node(root, "wall_b", "walls", mesh(wall_faces(true, WALL_B_FROM_VERTEX, WALL_B_TO_VERTEX), "wall_rough"))

@@ -5,7 +5,10 @@ extends GdUnitTestSuite
 ##
 ## Story criteria -> tests:
 ##   Watched failing  test_i9_* .. test_i16_* (fixed twin: test_good_scene_passes_every_check_and_bakes and
-##                    the *_passes twins)
+##                    the *_passes twins); I16 boundary and wall exemption
+##                    test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails,
+##                    test_i16_rise_made_of_wall_faces_passes; the I15 20-line cap
+##                    test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all
 ##   Import refusals  test_ac19_* (Track Collision AC-19: x = 2000.5, surf_lava2, a wall facing away, a 0.6 m
 ##                    ledge, 160,001 triangles, each refused with its I4 / I5 / I9 / I16 / I12 line)
 ##   (Deterministic bake and Package: tests/unit/pipeline/track_bake_test.gd)
@@ -16,6 +19,41 @@ const Checks = preload("res://src/pipeline/track_checks.gd")
 const Bake = preload("res://src/pipeline/track_checks_bake.gd")
 const Limits = preload("res://src/pipeline/track_import_limits.gd")
 const BootCheck = preload("res://src/core/collision/collision_boot_check.gd")
+const Route = preload("res://src/core/course/course_route.gd")
+const CheckLine = preload("res://src/core/course/course_check_line.gd")
+
+## The I16 boundary: ADR-0003 probe_lift (max_step_up, m) of the stand-in vehicle, and a rise one float32 step
+## class above it (2^-20 m; 0.5 and 0.5 + 2^-20 are both exact in float32 and float64).
+const STEP_UP: float = 0.5
+const JUST_ABOVE: float = 0.5 + 1.0 / 1048576.0
+## The I16 stand-in route: an open branch from x = 0 to x = ROUTE_END_X (m), the ground stepping up at STEP_X.
+const ROUTE_END_X: float = 10.0
+const STEP_X: float = 4.5
+## The I9 back-half-space case: a wall facing +x at the origin, a route sample BEHIND_X m behind it (the
+## nearest) and one FRONT_X m in front.
+const BEHIND_X: float = -3.0
+const FRONT_X: float = 8.0
+## The I15 cap case: builder FAIL lines and PASS lines, both over MAX_LINES 20 (PASS lines are not capped).
+const MANY_FAILS: int = 25
+const MANY_PASSES: int = 22
+
+
+## A stand-in CollisionQuery for I16 (duck-typed, as check_i16_climbable calls it): the ground is at [member low]
+## before x = [member step_x] and at [member high] from it, so the heights are exact.
+class StepGround extends RefCounted:
+	var step_x: float = 0.0
+	var low: float = 0.0
+	var high: float = 0.0
+
+	func _init(at_x: float, low_y: float, high_y: float) -> void:
+		step_x = at_x
+		low = low_y
+		high = high_y
+
+	func cast_ground(_cursor: Object, from: Vector3, _dir: Vector3, _max_dist: float, _t: float, hit: Object) -> bool:
+		hit.set_point(Vector3(from.x, low if from.x < step_x else high, from.z))
+		hit.set_collider_id(0)
+		return true
 
 
 func _bake(root: Node3D, ctx: Dictionary = TF.ctx()) -> Dictionary:
@@ -85,6 +123,25 @@ func test_i9_flat_wall_warns() -> void:
 	var r: Dictionary = Bake.check_i9_wall_normals(root, TF.ctx(), TF.baker().parse_authoring(root))
 	assert_str(Checks.verdict(r)).is_equal(Checks.WARN)
 	assert_str((r[Checks.WARN] as PackedStringArray)[0]).contains("too flat for a wall")
+
+
+## Story 039 review QL3: a wall whose front half-space holds a route sample, but whose nearest sample is behind
+## it, WARNs (a possibly flipped median face) and does not FAIL.
+func test_i9_nearest_route_sample_behind_the_wall_warns() -> void:
+	var root: Node3D = auto_free(Node3D.new())
+	# Front face (c - a) x (b - a) = +x.
+	var faces: PackedVector3Array = PackedVector3Array([Vector3.ZERO, Vector3(0, 0, 1), Vector3(0, 1, 0)])
+	TF.mesh_node(root, "wall_median", "walls", TF.mesh(faces, "wall_standard"))
+	var a: CourseAuthoring = CourseAuthoring.new()
+	a.add_route(&"behind", Route.KIND_ITEM, PackedVector3Array([Vector3(BEHIND_X, 0, 0)]))
+	a.add_route(&"front", Route.KIND_ITEM, PackedVector3Array([Vector3(FRONT_X, 0, 0)]))
+	var r: Dictionary = Bake.check_i9_wall_normals(root, TF.ctx(), a)
+	assert_str(Checks.verdict(r)).override_failure_message(str(r)).is_equal(Checks.WARN)
+	assert_str("\n".join(r[Checks.WARN])).contains("the nearest route sample is behind it")
+	assert_int((r[Checks.FAIL] as PackedStringArray).size()).is_equal(0)
+	var front_only: CourseAuthoring = CourseAuthoring.new()
+	front_only.add_route(&"front", Route.KIND_ITEM, PackedVector3Array([Vector3(FRONT_X, 0, 0)]))
+	assert_str(Checks.verdict(Bake.check_i9_wall_normals(root, TF.ctx(), front_only))).is_equal(Checks.PASS)
 
 
 func test_i9_without_authoring_or_routes_is_not_assessed() -> void:
@@ -264,7 +321,66 @@ func test_i15_prints_one_line_per_builder_check() -> void:
 	assert_int(count).is_equal(CourseBuilder.CHECK_ORDER.size())
 
 
+## Story 039 review LP2 and LP5: I15 prints at most MAX_LINES FAIL, NOT_ASSESSED and WARN lines each with
+## "... and N more", like format_lines() for every other check, and counts every builder line (printed or not)
+## from the same walk. PASS lines, one per CourseBuilder check, are all printed.
+func test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all() -> void:
+	var builder: Array = []
+	for i: int in MANY_FAILS:
+		builder.append(CheckLine.make(StringName("check_%02d" % i), CheckLine.Verdict.FAIL, "problem %d" % i))
+	for i: int in MANY_PASSES:
+		builder.append(CheckLine.make(StringName("fine_%d" % i), CheckLine.Verdict.PASS, "ok"))
+	var r: Dictionary = Checks.new_result()
+	var lines: PackedStringArray = Bake.builder_lines(r, builder)
+	var fails: int = 0
+	var passes: int = 0
+	for line: String in lines:
+		fails += 1 if line.begins_with("TRACK_IMPORT FAIL I15.") else 0
+		passes += 1 if line.begins_with("TRACK_IMPORT PASS I15.") else 0
+	assert_int(fails).is_equal(Checks.MAX_LINES)
+	assert_int(passes).is_equal(MANY_PASSES)
+	assert_array(Array(lines)).contains(["TRACK_IMPORT FAIL I15 Course: ... and %d more" % (MANY_FAILS - Checks.MAX_LINES)])
+	assert_int(lines.size()).is_equal(Checks.MAX_LINES + 1 + MANY_PASSES)
+	assert_int((r[Checks.FAIL] as PackedStringArray).size()).is_equal(MANY_FAILS)
+	r[Checks.LINES] = lines
+	var report: Dictionary = Checks.summarize({"I15": r}, {"I15": Bake.CHECKS["I15"]})
+	assert_str(report["lines"][report["lines"].size() - 1]).is_equal("TRACK_IMPORT RESULT FAIL %d fail, 0 not assessed, 0 warn" % MANY_FAILS)
+
+
 # --- I16 Climbable ------------------------------------------------------------------------------------------
+
+## I16 on an open branch over StepGround (exact heights), with one vehicle of probe_lift STEP_UP.
+func _i16_over_step(rise: float) -> Dictionary:
+	var ctx: Dictionary = TF.ctx()
+	var v: VehicleStats = BF.vehicle(BF.KART_RADIUS)
+	v.probe_lift = STEP_UP
+	ctx[Bake.CTX_VEHICLES] = [v]
+	var a: CourseAuthoring = CourseAuthoring.new()
+	a.add_route(&"branch", Route.KIND_BRANCH, PackedVector3Array([Vector3.ZERO, Vector3(ROUTE_END_X, 0, 0)]))
+	return Bake.check_i16_climbable(ctx, a, StepGround.new(STEP_X, 0.0, rise), "")
+
+
+## Story 039 review LP4 and QL2: the boundary on exactly representable heights: a rise equal to max_step_up
+## passes, one float step above it fails.
+func test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails() -> void:
+	var at: Dictionary = _i16_over_step(STEP_UP)
+	assert_str(Checks.verdict(at)).override_failure_message(str(at)).is_equal(Checks.PASS)
+	assert_str(at[Checks.PASS]).contains("rise at most 0.500 m")
+	var above: Dictionary = _i16_over_step(JUST_ABOVE)
+	assert_str(Checks.verdict(above)).is_equal(Checks.FAIL)
+	assert_int((above[Checks.FAIL] as PackedStringArray).size()).is_equal(1)
+	assert_str((above[Checks.FAIL] as PackedStringArray)[0]).contains("route branch sample 5")
+
+
+## Story 039 review QL4: a 0.6 m rise made of wall faces is not ground, so I16 passes (the ground twin,
+## test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes, refuses). The level wall patch also fails I9 (it faces away
+## from the route below it), which does not block I16.
+func test_i16_rise_made_of_wall_faces_passes() -> void:
+	var root: Node3D = _good()
+	var c: Vector3 = BF.vertex_point(BF.R_MAIN, TF.LEDGE_VERTEX) + Vector3.UP * 0.6
+	TF.mesh_node(root, "wall_ledge", "walls", TF.mesh(TF.ground_quad(c, TF.LEDGE_HALF), "wall_standard"))
+	_expect(_bake(root), "I16", Checks.PASS)
+
 
 func test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes() -> void:
 	var root: Node3D = _good()
