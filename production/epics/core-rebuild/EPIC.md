@@ -58,7 +58,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 38 | 035 | Mesh track_check | Integration | Ready | ADR-0004, ADR-0005, ADR-0003 |
 | 39 | 036 | Track pipeline pins, limits and schema | Integration | Complete | ADR-0005 |
 | 40 | 037 | Blender exporter and fixture .glb files | Integration | Complete | ADR-0005, ADR-0001 |
-| 41 | 038 | Post-import checks I1-I8 | Logic | In Progress | ADR-0005 |
+| 41 | 038 | Post-import checks I1-I8 | Logic | In Review | ADR-0005 |
 | 42 | 039 | Post-import checks I9-I16 and TrackPackage bake | Logic | Ready | ADR-0005, ADR-0002, ADR-0004 |
 | 43 | 040 | TrackLoader and tools/track_build.sh | Integration | Ready | ADR-0005, ADR-0001 |
 | 44 | 041 | Fresh-clone import (NV-15) and a Blender test track end to end | Integration | Ready | ADR-0005 |

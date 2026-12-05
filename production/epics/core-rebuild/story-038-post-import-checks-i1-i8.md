@@ -1,7 +1,7 @@
 # Story 038: Post-import checks I1-I8
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: In Review
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
