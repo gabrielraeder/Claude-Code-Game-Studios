@@ -7,10 +7,10 @@ Accepted (owner, 2026-11-22)
 2026-11-22
 
 ## Last Verified
-2026-11-22; v3.1 hash rule checked against `src/networking/race_config.gd` on 2026-12-04; v3.2 flag list and shared start frame checked against `tools/blender/export_track.py` (`EXPORT_FLAGS`, the movers check) on 2026-12-05
+2026-11-22; v3.1 hash rule checked against `src/networking/race_config.gd` on 2026-12-04; v3.2 flag list and shared start frame checked against `tools/blender/export_track.py` (`EXPORT_FLAGS`, the movers check) on 2026-12-05; v3.3 preset pins checked against `tools/track_import_preset.gd` (`PRESET`) on 2026-12-05
 
 ## Decision Makers
-Drafted v1 by tools-programmer (subagent) from the collision and Blender round-trip spike (`prototypes/collision-spike/REPORT.md` Q4 and Recommendations, `out/q4_post_import.txt`, `out/q4_runtime.txt`) and from a re-run of the spike's read-only `blender/probe_exporter.py` on Blender 5.3, 2026-11-22. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It moves the course derivation into ADR-0004's `CourseBuilder` and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds NV-16, distinct per-object resource ids, a builder-aware `bake_key`, and corrects capsule conversion and stale text. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-046 (built and reviewed code); status unchanged. It adds one rule to §6: package hashes are lowercase hex, compared case-sensitively by ADR-0006's `check_package`. **v3.2 (2026-12-05)** records an owner decision of 2026-12-05 from story 037 (status unchanged, still Accepted): `export_current_frame=True` joins the §3 export flag list, and every mover is exported at the shared start frame (movers share the start frame; §2 Movers, §3).
+Drafted v1 by tools-programmer (subagent) from the collision and Blender round-trip spike (`prototypes/collision-spike/REPORT.md` Q4 and Recommendations, `out/q4_post_import.txt`, `out/q4_runtime.txt`) and from a re-run of the spike's read-only `blender/probe_exporter.py` on Blender 5.3, 2026-11-22. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It moves the course derivation into ADR-0004's `CourseBuilder` and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds NV-16, distinct per-object resource ids, a builder-aware `bake_key`, and corrects capsule conversion and stale text. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-046 (built and reviewed code); status unchanged. It adds one rule to §6: package hashes are lowercase hex, compared case-sensitively by ADR-0006's `check_package`. **v3.2 (2026-12-05)** records an owner decision of 2026-12-05 from story 037 (status unchanged, still Accepted): `export_current_frame=True` joins the §3 export flag list, and every mover is exported at the shared start frame (movers share the start frame; §2 Movers, §3). **v3.3 (2026-12-05)** records a second owner decision from story 037 (status unchanged): §4's import preset also pins `gltf/naming_version=2`, `nodes/root_scale=1.0` and `nodes/apply_root_scale=true`.
 
 **Review status:**
 - **godot-specialist:** probes ran (`prototypes/collision-spike/out/probe_adr45_*`); their verdicts are in the NV table below. The full validation review (step 5.5) is NOT ASSESSED.
@@ -293,8 +293,11 @@ LoadedTrack: TrackCollisionData (mirrored() if asked) · CourseData (mirrored() 
   meshes/generate_lods=false
   meshes/create_shadow_meshes=false
   animation/import=false
+  gltf/naming_version=2          # v3.3
+  nodes/root_scale=1.0           # v3.3
+  nodes/apply_root_scale=true    # v3.3
   ```
-  The spike ran with suffixes and compression on. Both are wrong for a track (NV-3, NV-4).
+  The spike ran with suffixes and compression on. Both are wrong for a track (NV-3, NV-4). **v3.3 (owner decision 2026-12-05, story 037):** the last three are pinned so node naming and 1:1 scale do not depend on Godot's defaults, which may change between versions; `tests/integration/pipeline/pipeline_pins_test.gd` checks them.
 - **`project.godot`** pins `filesystem/import/blender/enabled=false` (NV-1). `art_src/.gdignore` is committed.
 - **`TrackPostImport._post_import(scene)` is thin:**
   1. load the registries, the limits and the `CourseBuildSettings`; **delete any existing `*.track.res` before baking** (not only on a fail);
