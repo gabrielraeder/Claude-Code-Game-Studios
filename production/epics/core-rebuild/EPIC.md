@@ -44,21 +44,21 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 24 | 021 | KartBody moving platforms | Logic | Complete | ADR-0003, ADR-0002 |
 | 25 | 022 | Kart contact solver: local pairs and broadphase | Logic | Complete | ADR-0003 |
 | 26 | 023 | Kart contact solver: remote karts, events, merge and freeze | Logic | Complete | ADR-0003 |
-| 27 | 024 | Kart determinism, boundary greps and contact budget | Integration | Ready | ADR-0003 |
+| 27 | 024 | Kart determinism, boundary greps and contact budget | Integration | Complete | ADR-0003 |
 | 28 | 025 | Parity harness: trace pilot and frozen-kart noise floor | Integration | Complete | ADR-0003, ADR-0001 |
-| 29 | 026 | Parity run: rebuilt kart against the golden traces | Integration | Ready | ADR-0003, ADR-0004 |
+| 29 | 026 | Parity run: rebuilt kart against the golden traces | Integration | In Progress | ADR-0003, ADR-0004 |
 | 30 | 027 | Checkpoint A1: owner drift and feel sign-off | Visual/Feel | Ready | ADR-0003, ADR-0002 |
 | 31 | 028 | CourseData schema, tuning, build settings and mirror | Logic | Complete | ADR-0004 |
 | 32 | 029 | CourseBuilder: gates, key groups and defaults | Logic | Complete | ADR-0004 |
 | 33 | 030 | CourseBuilder: routes, spans, respawn and grid checks | Logic | Complete | ADR-0004 |
-| 34 | 031 | CourseProgress sector cursor, smoothing, wrong way and off course | Logic | Ready | ADR-0004 |
-| 35 | 032 | CourseProgress lap rule, respawn and grid | Logic | Ready | ADR-0004 |
+| 34 | 031 | CourseProgress sector cursor, smoothing, wrong way and off course | Logic | In Review | ADR-0004 |
+| 35 | 032 | CourseProgress lap rule, respawn and grid | Logic | In Review | ADR-0004 |
 | 36 | 033 | Race ranking, progress determinism and benchmark | Integration | Ready | ADR-0004 |
 | 37 | 034 | Generator-course equivalence oracle | Integration | Ready | ADR-0004 |
 | 38 | 035 | Mesh track_check | Integration | Ready | ADR-0004, ADR-0005, ADR-0003 |
 | 39 | 036 | Track pipeline pins, limits and schema | Integration | Complete | ADR-0005 |
-| 40 | 037 | Blender exporter and fixture .glb files | Integration | Ready | ADR-0005, ADR-0001 |
-| 41 | 038 | Post-import checks I1-I8 | Logic | Ready | ADR-0005 |
+| 40 | 037 | Blender exporter and fixture .glb files | Integration | In Progress | ADR-0005, ADR-0001 |
+| 41 | 038 | Post-import checks I1-I8 | Logic | In Progress | ADR-0005 |
 | 42 | 039 | Post-import checks I9-I16 and TrackPackage bake | Logic | Ready | ADR-0005, ADR-0002, ADR-0004 |
 | 43 | 040 | TrackLoader and tools/track_build.sh | Integration | Ready | ADR-0005, ADR-0001 |
 | 44 | 041 | Fresh-clone import (NV-15) and a Blender test track end to end | Integration | Ready | ADR-0005 |
@@ -68,8 +68,8 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 48 | 045 | ClockSync (min-RTT filter and slew) | Logic | Complete | ADR-0006, ADR-0001 |
 | 49 | 046 | RemoteKartView and RemoteKartSet | Logic | Complete | ADR-0006, ADR-0003 |
 | 50 | 047 | NetMetrics (TD-010) and NetConfig fork | Logic | Complete | ADR-0006 |
-| 51 | 048 | NetLink, events channel and host aggregation | Integration | Ready | ADR-0006 |
-| 52 | 049 | Version coexistence and track-package mismatch | Integration | Ready | ADR-0006 |
+| 51 | 048 | NetLink, events channel and host aggregation | Integration | Complete | ADR-0006 |
+| 52 | 049 | Version coexistence and track-package mismatch | Integration | In Review | ADR-0006 |
 | 53 | 050 | Castle: race clock, kart registry and tick order | Integration | Ready | ADR-0001, ADR-0003, ADR-0004 |
 | 54 | 051 | Castle: laps, ranking and respawn | Integration | Ready | ADR-0004, ADR-0001 |
 | 55 | 052 | Castle: track features and hazards | Integration | Ready | ADR-0002, ADR-0004 |
