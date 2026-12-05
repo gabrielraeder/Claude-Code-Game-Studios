@@ -62,7 +62,7 @@
 - `native/src/course/course_progress.h` / `course_progress.cpp`: `get_max_lap`, `was_new_lap`
 - `src/core/course/course_data.gd`: `pack_native()` schema 2 (`NATIVE_SCHEMA_VERSION` 2)
 - `tests/unit/course/course_progress_test.gd`: schema 2 key pins, respawn and grid fixtures, the full-search test held at 30 degrees
-- `tests/unit/course/course_laps_respawn_test.gd` (new, 22 tests)
+- `tests/unit/course/course_laps_respawn_test.gd` (new, 31 tests)
 - `production/qa/evidence/core-rebuild-story-032/` (gates, mutation pass)
 
 ## QA Test Cases
