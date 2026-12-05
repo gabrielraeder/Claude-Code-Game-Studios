@@ -41,6 +41,7 @@
 > **From story 006:** build collision only through `CollisionBootCheck.checked_query(data, surfaces, walls, probe_max_drop)` (it runs the load check and disposes on failure; `core_greps.sh` forbids a bare `CollisionQuery.new(` outside it), and call `CollisionBootCheck.assert_boot_settings()` at boot, refusing to start on a non-empty result (release builds strip the assert).
 
 - Staleness compares the package's `source_sha256` to the current `.glb`.
+- From story 039 (coordinator decision for the owner, 2026-12-05; story 038 engine review F1): a refused FIRST import leaves a dangling `<file>.glb.import` whose remap names a `.scn` that does not exist (`_post_import` returns null, the importer still writes the `.import`; evidence `production/qa/evidence/core-rebuild-story-038/revise/fixture_import/import_remap_after_first.txt`). It belongs to this story: `tools/track_build.sh` and `TrackLoader` must treat a missing `.scn` or a missing `*.track.res` as "not imported" with a "re-import `<path>`" message, never as a load crash, and `track_build.sh` decides only from the one anchored `^TRACK_IMPORT RESULT` line after its forced reimport.
 
 ---
 

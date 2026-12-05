@@ -30,6 +30,12 @@ const STAT_VISUAL_TRIS: String = "visual_tris"
 ## The res:// path of the source .glb, a string so the package does not depend on its own source during
 ## import (ADR-0005 NV-10).
 @export var source_glb: String = ""
+## The visual scene: the source .glb as an ext_resource (ADR-0005 NV-10, owner decision 2026-12-04). It is
+## saved as an external reference to [member source_glb] (a PackedScene whose path is the .glb, which resolves
+## through the .glb.import remap to the imported scene), so a selective export ("resources" filter) that lists
+## only the package also packs the imported scene and its remap. The baker sets the path only
+## ([method visual_reference]): the imported .scn does not exist yet while _post_import runs.
+@export var visual_scene: PackedScene = null
 ## SHA-256 of the .glb bytes, lowercase hex: the track's identity (ADR-0005 section 6, NV-13).
 @export var source_sha256: String = ""
 ## SHA-256 over every bake input (TrackBaker.bake_key), lowercase hex; a mismatch makes the package stale.
@@ -42,6 +48,18 @@ const STAT_VISUAL_TRIS: String = "visual_tris"
 @export var render_collision: bool = false
 ## Triangle counts per layer (STAT_* keys), for reports.
 @export var stats: Dictionary = {}
+
+
+## An external reference to the scene imported from [param glb_path], for [member visual_scene]: an empty
+## PackedScene whose path is [param glb_path], set with Resource.set_path_cache (outside the resource cache,
+## so nothing is loaded and no cached resource is replaced). ResourceSaver writes it as an ext_resource to
+## that path; loading the package loads the imported scene. null for an empty path.
+static func visual_reference(glb_path: String) -> PackedScene:
+	if glb_path.is_empty():
+		return null
+	var ref: PackedScene = PackedScene.new()
+	ref.set_path_cache(glb_path)
+	return ref
 
 
 ## The package path of the track .glb at [param glb_path] (same folder, EXTENSION).

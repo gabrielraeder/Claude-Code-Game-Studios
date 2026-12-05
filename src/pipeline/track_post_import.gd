@@ -132,25 +132,35 @@ static func load_context(source_file: String) -> Dictionary:
 	}
 
 
-## The text of every bake_key input (TrackBaker.KEY_TEXTS order), read as files; "" for one that does not read.
+## The text of every bake_key input, read as files; "" for one that does not read: the TrackBaker.KEY_TEXTS
+## files, plus "vehicles/<file name>" for every .tres of VEHICLES_DIR (the files load_vehicles reads).
 static func key_texts() -> Dictionary:
 	var paths: Array[String] = [SCHEMA_PATH, SURFACES_PATH, WALLS_PATH, LIMITS_PATH, _BuildSettings.CORE_PATH]
 	var out: Dictionary = {}
 	for i: int in paths.size():
 		out[_Baker.KEY_TEXTS[i]] = FileAccess.get_file_as_string(paths[i]) if FileAccess.file_exists(paths[i]) else ""
+	for f: String in vehicle_files():
+		out[_Baker.KEY_VEHICLE_PREFIX + f] = FileAccess.get_file_as_string(VEHICLES_DIR.path_join(f))
+	return out
+
+
+## The .tres file names of VEHICLES_DIR, sorted (the bake_key inputs and the vehicles the checks read).
+static func vehicle_files() -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for f: String in DirAccess.get_files_at(VEHICLES_DIR):
+		if f.get_extension() == "tres":
+			out.append(f)
+	out.sort()
 	return out
 
 
 ## Every VehicleStats .tres of VEHICLES_DIR, sorted by file name.
 static func load_vehicles() -> Array:
 	var out: Array = []
-	var files: PackedStringArray = DirAccess.get_files_at(VEHICLES_DIR)
-	files.sort()
-	for f: String in files:
-		if f.get_extension() == "tres":
-			var v: _VehicleStats = load(VEHICLES_DIR.path_join(f)) as _VehicleStats
-			if v != null:
-				out.append(v)
+	for f: String in vehicle_files():
+		var v: _VehicleStats = load(VEHICLES_DIR.path_join(f)) as _VehicleStats
+		if v != null:
+			out.append(v)
 	return out
 
 

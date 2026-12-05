@@ -5,7 +5,11 @@ extends GdUnitTestSuite
 ## Story criteria -> tests:
 ##   Deterministic bake  test_bake_twice_gives_identical_arrays, test_shuffled_node_order_gives_identical_arrays
 ##   Package             test_package_holds_collision_course_and_hashes, test_saved_package_reloads_identical,
-##                       test_bake_key_* (LF-normalised text inputs: a CRLF checkout gives the same key)
+##                       test_bake_key_* (LF-normalised text inputs: a CRLF checkout gives the same key; the
+##                       core VehicleStats files by name, decision D3)
+##   Visual scene (NV-10) test_package_references_the_visual_scene_as_an_ext_resource,
+##                       test_visual_reference_sets_the_path_outside_the_cache; the selective export and the
+##                       no-import-cycle proof run on the real fixtures (evidence gates/fixture_import/)
 ##   Story 038 notes     test_refusal_after_a_good_import_leaves_no_package (stale package delete)
 ##   Strip               test_strip_*
 
@@ -41,7 +45,11 @@ static func _dump(v: Variant) -> String:
 		var out: PackedStringArray = PackedStringArray()
 		for p: Dictionary in (v as Resource).get_property_list():
 			if p["usage"] & PROPERTY_USAGE_STORAGE and p["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
-				out.append("%s=%s" % [p["name"], _dump((v as Resource).get(p["name"]))])
+				var value: Variant = (v as Resource).get(p["name"])
+				if value is Resource and _is_external(value):
+					out.append("%s=ext(%s)" % [p["name"], (value as Resource).resource_path])
+				else:
+					out.append("%s=%s" % [p["name"], _dump(value)])
 		return "{%s}" % ", ".join(out)
 	if v is Array:
 		var items: PackedStringArray = PackedStringArray()
@@ -49,6 +57,26 @@ static func _dump(v: Variant) -> String:
 			items.append(_dump(x))
 		return "[%s]" % ", ".join(items)
 	return var_to_str(v)
+
+
+## True when [param res] would be saved as an ext_resource (a file path, not a "file::id" sub-resource).
+static func _is_external(res: Resource) -> bool:
+	return not res.resource_path.is_empty() and not res.resource_path.contains("::")
+
+
+## Saves a one-node scene at <scratch>/<id>/<id>.tscn, the stand-in for the imported .glb scene, and returns
+## its path (the package's ext_resource must resolve to a real file when it loads).
+func _save_visual_stand_in() -> String:
+	var dir: String = _scratch.path_join(TF.TRACK_ID)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
+	var root: Node3D = Node3D.new()
+	root.name = "visual"
+	var scene: PackedScene = PackedScene.new()
+	scene.pack(root)
+	root.free()
+	var path: String = dir.path_join(TF.TRACK_ID + ".tscn")
+	assert_int(ResourceSaver.save(scene, path)).is_equal(OK)
+	return path
 
 
 # --- Deterministic bake ---------------------------------------------------------------------------------------
@@ -92,6 +120,9 @@ func test_package_holds_collision_course_and_hashes() -> void:
 	assert_int(pkg.course.grid_pose.size()).is_equal(CourseData.GRID_SLOTS)
 	assert_str(String(pkg.track_id)).is_equal(TF.TRACK_ID)
 	assert_str(pkg.source_glb).is_equal(TF.SOURCE)
+	assert_object(pkg.visual_scene).is_not_null()
+	assert_str(pkg.visual_scene.resource_path).is_equal(TF.SOURCE)
+	assert_bool(_is_external(pkg.visual_scene)).is_true()
 	assert_str(pkg.source_sha256).is_equal(Baker.sha256_hex(TF.GLB_TEXT.to_utf8_buffer()))
 	for h: String in [pkg.source_sha256, pkg.bake_key]:
 		assert_int(h.length()).is_equal(64)
@@ -101,8 +132,12 @@ func test_package_holds_collision_course_and_hashes() -> void:
 
 
 func test_saved_package_reloads_identical() -> void:
-	var pkg: Package = _package(auto_free(TF.good_scene()))
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_scratch.path_join(TF.TRACK_ID)))
+	var visual: String = _save_visual_stand_in()
+	var ctx: Dictionary = TF.ctx()
+	ctx[Checks.CTX_SOURCE] = visual
+	var report: Dictionary = TF.baker().bake(auto_free(TF.good_scene()), ctx)
+	assert_bool(report["refused"]).override_failure_message("\n".join(report["lines"])).is_false()
+	var pkg: Package = report["package"]
 	var path: String = _scratch.path_join(TF.TRACK_ID).path_join("saved" + Package.EXTENSION)
 	assert_int(ResourceSaver.save(pkg, path)).is_equal(OK)
 	var loaded: Package = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as Package
@@ -110,11 +145,36 @@ func test_saved_package_reloads_identical() -> void:
 	assert_str(_dump(loaded)).is_equal(_dump(pkg))
 
 
+## NV-10 (owner decision 2026-12-04, story 038 record (a)): the visual scene is saved as an ext_resource to the
+## source path, not embedded, and loading the package loads the scene behind that path.
+func test_package_references_the_visual_scene_as_an_ext_resource() -> void:
+	var visual: String = _save_visual_stand_in()
+	var ctx: Dictionary = TF.ctx()
+	ctx[Checks.CTX_SOURCE] = visual
+	var pkg: Package = TF.baker().bake(auto_free(TF.good_scene()), ctx)["package"]
+	assert_object(pkg).is_not_null()
+	var path: String = _scratch.path_join(TF.TRACK_ID).path_join("ext" + Package.EXTENSION)
+	assert_int(ResourceSaver.save(pkg, path)).is_equal(OK)
+	var deps: PackedStringArray = ResourceLoader.get_dependencies(path)
+	assert_str("\n".join(deps)).contains(visual)
+	var loaded: Package = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as Package
+	assert_str(loaded.visual_scene.resource_path).is_equal(visual)
+	var node: Node = auto_free(loaded.visual_scene.instantiate())
+	assert_str(String(node.name)).is_equal("visual")
+
+
+func test_visual_reference_sets_the_path_outside_the_cache() -> void:
+	assert_object(Package.visual_reference("")).is_null()
+	var ref: PackedScene = Package.visual_reference(TF.SOURCE)
+	assert_str(ref.resource_path).is_equal(TF.SOURCE)
+	assert_bool(ResourceLoader.has_cached(TF.SOURCE)).is_false()
+
+
 func test_bake_key_ignores_crlf_line_endings() -> void:
 	var glb: PackedByteArray = TF.GLB_TEXT.to_utf8_buffer()
 	var lf: Dictionary = {}
 	var crlf: Dictionary = {}
-	for name: String in Baker.KEY_TEXTS:
+	for name: String in Baker.KEY_TEXTS + [Baker.KEY_VEHICLE_PREFIX + "kart.tres"]:
 		lf[name] = "[resource]\nvalue = 1\n%s\n" % name
 		crlf[name] = (lf[name] as String).replace("\n", "\r\n")
 	assert_str(Baker.bake_key(glb, crlf)).is_equal(Baker.bake_key(glb, lf))
@@ -125,10 +185,47 @@ func test_bake_key_changes_with_every_input() -> void:
 	var texts: Dictionary = TF.ctx()[Baker.CTX_KEY_TEXTS]
 	var base: String = Baker.bake_key(glb, texts)
 	assert_str(Baker.bake_key("other glb".to_utf8_buffer(), texts)).is_not_equal(base)
-	for name: String in Baker.KEY_TEXTS:
+	var vehicles: Array[String] = Baker.vehicle_key_names(texts)
+	assert_int(vehicles.size()).is_greater(0)
+	for name: String in Baker.KEY_TEXTS + vehicles:
 		var changed: Dictionary = texts.duplicate()
 		changed[name] = (texts[name] as String) + " "
 		assert_str(Baker.bake_key(glb, changed)).override_failure_message(name).is_not_equal(base)
+
+
+## Story 039 (coordinator decision D3): the core VehicleStats files are bake_key inputs by file name. I16's
+## max_step_up and CourseBuilder read them, so a changed, added, removed or renamed vehicle makes the package stale.
+func test_bake_key_hashes_every_core_vehicle_file_by_name() -> void:
+	var texts: Dictionary = PostImport.key_texts()
+	var names: Array[String] = Baker.vehicle_key_names(texts)
+	var expected: Array[String] = []
+	for f: String in PostImport.vehicle_files():
+		expected.append(Baker.KEY_VEHICLE_PREFIX + f)
+	assert_array(names).is_equal(expected)
+	assert_array(names).contains([Baker.KEY_VEHICLE_PREFIX + "armored_cart.tres", Baker.KEY_VEHICLE_PREFIX + "war_bike.tres"])
+	var glb: PackedByteArray = TF.GLB_TEXT.to_utf8_buffer()
+	var base: String = Baker.bake_key(glb, texts)
+	var renamed: Dictionary = texts.duplicate()
+	renamed[Baker.KEY_VEHICLE_PREFIX + "renamed.tres"] = renamed[names[0]]
+	renamed.erase(names[0])
+	assert_str(Baker.bake_key(glb, renamed)).is_not_equal(base)
+	var added: Dictionary = texts.duplicate()
+	added[Baker.KEY_VEHICLE_PREFIX + "zz_new.tres"] = texts[names[0]]
+	assert_str(Baker.bake_key(glb, added)).is_not_equal(base)
+	var removed: Dictionary = texts.duplicate()
+	removed.erase(names[names.size() - 1])
+	assert_str(Baker.bake_key(glb, removed)).is_not_equal(base)
+
+
+func test_bake_key_does_not_depend_on_dictionary_order() -> void:
+	var glb: PackedByteArray = TF.GLB_TEXT.to_utf8_buffer()
+	var texts: Dictionary = TF.ctx()[Baker.CTX_KEY_TEXTS]
+	var reversed: Dictionary = {}
+	var keys: Array = texts.keys()
+	keys.reverse()
+	for k: Variant in keys:
+		reversed[k] = texts[k]
+	assert_str(Baker.bake_key(glb, reversed)).is_equal(Baker.bake_key(glb, texts))
 
 
 func test_missing_bake_key_input_refuses() -> void:
@@ -142,6 +239,19 @@ func test_missing_bake_key_input_refuses() -> void:
 	ctx[Baker.CTX_SOURCE_BYTES] = PackedByteArray()
 	ctx[Baker.CTX_KEY_TEXTS] = TF.ctx()[Baker.CTX_KEY_TEXTS]
 	assert_bool(TF.baker().bake(auto_free(TF.good_scene()), ctx)["refused"]).is_true()
+	var no_vehicles: Dictionary = TF.ctx()
+	var vtexts: Dictionary = (no_vehicles[Baker.CTX_KEY_TEXTS] as Dictionary).duplicate()
+	for name: String in Baker.vehicle_key_names(vtexts):
+		vtexts.erase(name)
+	no_vehicles[Baker.CTX_KEY_TEXTS] = vtexts
+	var no_vehicle_report: Dictionary = TF.baker().bake(auto_free(TF.good_scene()), no_vehicles)
+	assert_bool(no_vehicle_report["refused"]).is_true()
+	assert_str("\n".join(no_vehicle_report["lines"])).contains("VehicleStats bake_key input")
+	var empty_vehicle: Dictionary = TF.ctx()
+	var etexts: Dictionary = (empty_vehicle[Baker.CTX_KEY_TEXTS] as Dictionary).duplicate()
+	etexts[Baker.vehicle_key_names(etexts)[0]] = ""
+	empty_vehicle[Baker.CTX_KEY_TEXTS] = etexts
+	assert_bool(TF.baker().bake(auto_free(TF.good_scene()), empty_vehicle)["refused"]).is_true()
 
 
 # --- post-import: save, stale delete, strip -------------------------------------------------------------------

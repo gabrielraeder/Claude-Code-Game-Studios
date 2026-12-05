@@ -39,6 +39,10 @@ const CTX_KEY_TEXTS: String = "key_texts"
 ## The bake_key text inputs in hash order (ADR-0005 section 6): the schema, the registry instances, the
 ## limits and the CourseBuildSettings instance. Their text is hashed after removing every carriage return.
 const KEY_TEXTS: Array[String] = ["track_schema", "surface_set", "wall_attr_set", "track_import_limits", "course_build_settings"]
+## Name prefix of the VehicleStats bake_key inputs in CTX_KEY_TEXTS: "vehicles/<file name>.tres" -> text, one
+## per core VehicleStats file (I16 and CourseBuilder read them). Hashed after KEY_TEXTS, sorted by name, the
+## name included, so a changed, added, removed or renamed vehicle file makes the package stale (story 039).
+const KEY_VEHICLE_PREFIX: String = "vehicles/"
 ## Every check in print order (ADR-0005 section 5).
 const ORDER: Dictionary = {
 	"I1": "Origin", "I2": "Schema", "I3": "Fields", "I4": "Bounds", "I5": "Ids known",
@@ -132,7 +136,8 @@ static func sha256_hex(bytes: PackedByteArray) -> String:
 
 
 ## The bake_key (ADR-0005 section 6): SHA-256 (64 lowercase hex) over the .glb bytes, each KEY_TEXTS text in
-## that order with every carriage return removed (a CRLF checkout gives the same key), and the versions
+## that order, then every KEY_VEHICLE_PREFIX text sorted by name, each with every carriage return removed (a
+## CRLF checkout gives the same key), and the versions
 ## CourseBuilder.BUILDER_VERSION, BAKER_VERSION, CourseData.FORMAT_VERSION and
 ## TrackCollisionData.FORMAT_VERSION. Each input is framed by its name and byte length, so no two input
 ## sets hash the same stream. Pure.
@@ -140,11 +145,21 @@ static func bake_key(glb: PackedByteArray, texts: Dictionary) -> String:
 	var h: HashingContext = HashingContext.new()
 	h.start(HashingContext.HASH_SHA256)
 	_frame(h, "glb", glb)
-	for name: String in KEY_TEXTS:
+	for name: String in KEY_TEXTS + vehicle_key_names(texts):
 		_frame(h, name, str(texts.get(name, "")).replace("\r", "").to_utf8_buffer())
 	var versions: String = "%d,%d,%d,%d" % [_Builder.BUILDER_VERSION, BAKER_VERSION, _CourseData.FORMAT_VERSION, _CollisionData.FORMAT_VERSION]
 	_frame(h, "versions", versions.to_utf8_buffer())
 	return h.finish().hex_encode()
+
+
+## The KEY_VEHICLE_PREFIX names of [param texts], sorted.
+static func vehicle_key_names(texts: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	for name: Variant in texts.keys():
+		if name is String and (name as String).begins_with(KEY_VEHICLE_PREFIX):
+			out.append(name)
+	out.sort()
+	return out
 
 
 static func _frame(h: HashingContext, name: String, bytes: PackedByteArray) -> void:
@@ -159,6 +174,12 @@ static func _key_inputs_problem(ctx: Dictionary) -> String:
 	var texts: Variant = ctx.get(CTX_KEY_TEXTS)
 	for name: String in KEY_TEXTS:
 		if not (texts is Dictionary) or not ((texts as Dictionary).get(name) is String) or (texts[name] as String).is_empty():
+			return "bake_key input %s did not load" % name
+	var vehicles: Array[String] = vehicle_key_names(texts)
+	if vehicles.is_empty():
+		return "no VehicleStats bake_key input (%s*.tres) loaded" % KEY_VEHICLE_PREFIX
+	for name: String in vehicles:
+		if not ((texts as Dictionary)[name] is String) or ((texts as Dictionary)[name] as String).is_empty():
 			return "bake_key input %s did not load" % name
 	return ""
 
@@ -339,6 +360,7 @@ static func _package(root: Node, ctx: Dictionary, data: _CollisionData, course: 
 	pkg.schema = _int(track, _Checks.KEY_SCHEMA)
 	pkg.track_id = StringName(str(track[_Checks.KEY_TRACK_ID]))
 	pkg.source_glb = str(ctx.get(_Checks.CTX_SOURCE, ""))
+	pkg.visual_scene = _Package.visual_reference(pkg.source_glb)
 	pkg.source_sha256 = sha256_hex(ctx[CTX_SOURCE_BYTES])
 	pkg.bake_key = bake_key(ctx[CTX_SOURCE_BYTES], ctx[CTX_KEY_TEXTS])
 	pkg.render_collision = bool(track.get(KEY_RENDER_COLLISION, false))
