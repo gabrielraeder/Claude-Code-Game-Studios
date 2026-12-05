@@ -1,0 +1,32 @@
+"""Story 036 mutation pass: apply one mutant, run the pipeline suite (gdUnit --continue), restore."""
+import subprocess, sys, os, re, pathlib
+R = pathlib.Path("C:/writechoice/Claude-Code-Game-Studios")
+OUT = R / "production/qa/evidence/core-rebuild-story-036/revise/mutation"
+OUT.mkdir(parents=True, exist_ok=True)
+G = "C:/Godot/Godot_v4.8-beta3_win64_console.exe"
+import json
+M = [tuple(x) for x in json.load(open(r"C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/nvkit/mut036b.json", encoding="utf-8"))]
+rows = []
+only = set(sys.argv[1:])
+for mid, rel, old, new, killer in M:
+    if only and mid not in only: continue
+    p = R / rel
+    raw = p.read_bytes()
+    text = raw.decode("utf-8")
+    crlf = "\r\n" in text
+    t = text.replace("\r\n", "\n")
+    if t.count(old) != 1:
+        rows.append(f"{mid} NOT APPLIED ({rel}: {t.count(old)} matches)"); continue
+    try:
+        m = t.replace(old, new)
+        p.write_bytes((m.replace("\n", "\r\n") if crlf else m).encode("utf-8"))
+        r = subprocess.run([G, "--headless", "-s", "-d", "--remote-debug", "tcp://127.0.0.1:24690", "res://addons/gdUnit4/bin/GdUnitCmdTool.gd", "-a", "res://tests/integration/pipeline", "--ignoreHeadlessMode", "--continue"], cwd=R, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+        log = r.stdout + r.stderr
+        (OUT / f"{mid}.txt").write_text(log, encoding="utf-8")
+        failed = sorted(set(re.findall(r"(test_\w+)[^\n]*FAILED", log)))
+        verdict = "KILLED" if r.returncode != 0 else "SURVIVED"
+        rows.append(f"{mid} {verdict} exit={r.returncode} intended={killer} intended_failed={killer in failed} failed={','.join(failed)} | {rel}: {old.strip()[:60]!r} -> {new.strip()[:60]!r}")
+    finally:
+        p.write_bytes(raw)
+    print(rows[-1], flush=True)
+(OUT / "summary.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")

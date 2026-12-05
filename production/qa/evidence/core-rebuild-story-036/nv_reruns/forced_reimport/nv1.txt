@@ -1,0 +1,10 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+setting filesystem/import/blender/enabled has=true value=false default=true
+control nv1_plain/control.glb.import exists=true (expect true: a .glb outside art_src imports)
+guard art_src/tracks/guard.glb.import exists=false (expect false: .gdignore hides art_src)
+guard art_src/tracks/t.blend.import exists=false (expect false)
+setting nv1_plain/t.blend.import exists=false (expect false with the setting off)
+ResourceLoader.exists(art_src guard.glb)=false ResourceLoader.exists(control.glb)=true
+NV1 RESULT PASS
+nv1 exit=0

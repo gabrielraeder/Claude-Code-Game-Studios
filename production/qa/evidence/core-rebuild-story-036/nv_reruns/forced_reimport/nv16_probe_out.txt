@@ -1,0 +1,46 @@
+=== NV16 run 2026-12-04T22:20:17 source=res://assets/tracks/core/nv_probe/nv_probe.glb engine=4.8-beta3 (official) editor_hint=true main_thread=true face_index=true
+native CollisionQuery class_exists=true
+meshes=7 ground_triangles=16
+checked_query problem='' query_null=false (probe cast 2.0 m, TrackImportLimits)
+  OK tri 0 centre=(30.66667, 0.0, -55.33333) hit=true point=(30.66667, 0.0, -55.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 1 centre=(30.33333, 0.0, -55.66667) hit=true point=(30.33333, 0.0, -55.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 2 centre=(30.66667, 0.0, -25.33333) hit=true point=(30.66667, 0.0, -25.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 3 centre=(30.33333, 0.0, -25.66667) hit=true point=(30.33333, 0.0, -25.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 4 centre=(30.66667, 0.0, -50.33333) hit=true point=(30.66667, 0.0, -50.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 5 centre=(30.33333, 0.0, -50.66667) hit=true point=(30.33333, 0.0, -50.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 6 centre=(2.333333, 0.0, -13.33333) hit=true point=(2.333333, 0.0, -13.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 7 centre=(-2.333333, 0.0, -26.66667) hit=true point=(-2.333333, 0.0, -26.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 8 centre=(1998.366, 3.333333, -1903.75) hit=true point=(1998.366, 3.333333, -1903.75) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 9 centre=(1996.745, 3.333333, -1907.0) hit=true point=(1996.745, 3.333333, -1907.0) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 10 centre=(-8.666667, 0.0, -13.33333) hit=true point=(-8.666667, 0.0, -13.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 11 centre=(-10.33333, 0.0, -26.66667) hit=true point=(-10.33333, 0.0, -26.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 12 centre=(-1996.996, 0.0, 1996.5) hit=true point=(-1996.996, 0.0, 1996.5) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 13 centre=(-1998.492, 0.0, 1993.25) hit=true point=(-1998.492, 0.0, 1993.25) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 14 centre=(30.66667, 0.0, -55.33333) hit=true point=(30.66667, 0.0, -55.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 15 centre=(30.33333, 0.0, -55.66667) hit=true point=(30.33333, 0.0, -55.66667) normal=(0.0, 1.0, 0.0) surface=0
+query disposed
+package save=OK rename=OK path=res://assets/tracks/core/nv_probe/nv_probe.track.res (source_glb as a path string only)
+NV16 RESULT PASS 17 checks, 0 fails
+=== NV16 run 2026-12-04T22:20:21 source=res://assets/tracks/core/nv_probe/nv_probe.glb engine=4.8-beta3 (official) editor_hint=true main_thread=true face_index=true
+native CollisionQuery class_exists=true
+meshes=7 ground_triangles=16
+checked_query problem='' query_null=false (probe cast 2.0 m, TrackImportLimits)
+  OK tri 0 centre=(30.66667, 0.0, -55.33333) hit=true point=(30.66667, 0.0, -55.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 1 centre=(30.33333, 0.0, -55.66667) hit=true point=(30.33333, 0.0, -55.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 2 centre=(30.66667, 0.0, -25.33333) hit=true point=(30.66667, 0.0, -25.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 3 centre=(30.33333, 0.0, -25.66667) hit=true point=(30.33333, 0.0, -25.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 4 centre=(30.66667, 0.0, -50.33333) hit=true point=(30.66667, 0.0, -50.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 5 centre=(30.33333, 0.0, -50.66667) hit=true point=(30.33333, 0.0, -50.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 6 centre=(2.333333, 0.0, -13.33333) hit=true point=(2.333333, 0.0, -13.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 7 centre=(-2.333333, 0.0, -26.66667) hit=true point=(-2.333333, 0.0, -26.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 8 centre=(1998.366, 3.333333, -1903.75) hit=true point=(1998.366, 3.333333, -1903.75) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 9 centre=(1996.745, 3.333333, -1907.0) hit=true point=(1996.745, 3.333333, -1907.0) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 10 centre=(-8.666667, 0.0, -13.33333) hit=true point=(-8.666667, 0.0, -13.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 11 centre=(-10.33333, 0.0, -26.66667) hit=true point=(-10.33333, 0.0, -26.66667) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 12 centre=(-1996.996, 0.0, 1996.5) hit=true point=(-1996.996, 0.0, 1996.5) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 13 centre=(-1998.492, 0.0, 1993.25) hit=true point=(-1998.492, 0.0, 1993.25) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 14 centre=(30.66667, 0.0, -55.33333) hit=true point=(30.66667, 0.0, -55.33333) normal=(0.0, 1.0, 0.0) surface=0
+  OK tri 15 centre=(30.33333, 0.0, -55.66667) hit=true point=(30.33333, 0.0, -55.66667) normal=(0.0, 1.0, 0.0) surface=0
+query disposed
+package save=OK rename=OK path=res://assets/tracks/core/nv_probe/nv_probe.track.res (source_glb as a path string only)
+NV16 RESULT PASS 17 checks, 0 fails

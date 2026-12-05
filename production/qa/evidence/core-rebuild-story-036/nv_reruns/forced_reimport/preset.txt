@@ -1,0 +1,4 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_PRESET WRITTEN res://assets/tracks/core/nv_probe/nv_probe.glb.import
+preset exit=0
