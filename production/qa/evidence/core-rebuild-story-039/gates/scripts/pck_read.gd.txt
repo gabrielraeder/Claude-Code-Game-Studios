@@ -1,0 +1,39 @@
+extends SceneTree
+## Story 039 NV-10: loads a .pck into an empty project and reports whether the package, the .glb.import remap
+## and the imported scene it names were packed. Args: <pck> <track id> <report file>. Each line is printed and
+## written to the report file, closed before quit (a hang at exit cannot lose the lines). The caller wraps the
+## run in a timeout.
+var _out: FileAccess
+
+
+func _line(s: String) -> void:
+	print(s)
+	if _out != null:
+		_out.store_line(s)
+		_out.flush()
+
+
+func _initialize() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.size() < 3:
+		print("PCK usage: <pck> <track id> <report file>")
+		quit(2)
+		return
+	_out = FileAccess.open(args[2], FileAccess.WRITE)
+	var id: String = args[1]
+	var loaded: bool = ProjectSettings.load_resource_pack(args[0], false)
+	_line("PCK loaded=%s" % loaded)
+	var base: String = "res://tracks/%s/%s" % [id, id]
+	for p: String in [base + ".track.res", base + ".glb.import", base + ".glb"]:
+		_line("PCK %s file_exists=%s resource_exists=%s" % [p, FileAccess.file_exists(p), ResourceLoader.exists(p)])
+	var remap: ConfigFile = ConfigFile.new()
+	if remap.load(base + ".glb.import") == OK:
+		var scn: String = str(remap.get_value("remap", "path", ""))
+		_line("PCK remap path=%s file_exists=%s" % [scn, FileAccess.file_exists(scn)])
+	else:
+		_line("PCK remap: the .glb.import does not read")
+	_line("PCK package dependencies=%s" % [ResourceLoader.get_dependencies(base + ".track.res")])
+	_line("PCK done")
+	_out.close()
+	_out = null
+	quit(0)

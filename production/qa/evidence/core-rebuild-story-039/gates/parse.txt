@@ -1,0 +1,16 @@
+HEAD e16d537736081be225096f22137ed5119880b5ca
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+---
+ok: res://src/pipeline/track_baker.gd
+ok: res://src/pipeline/track_checks.gd
+ok: res://src/pipeline/track_checks_bake.gd
+ok: res://src/pipeline/track_import_limits.gd
+ok: res://src/pipeline/track_package.gd
+ok: res://src/pipeline/track_post_import.gd
+ok: res://src/pipeline/track_schema.gd
+ok: res://tests/unit/pipeline/track_scene_fixtures.gd
+ok: res://tests/unit/pipeline/import_checks_i1_i8_test.gd
+ok: res://tests/unit/pipeline/import_checks_i9_i16_test.gd
+ok: res://tests/unit/pipeline/track_bake_test.gd

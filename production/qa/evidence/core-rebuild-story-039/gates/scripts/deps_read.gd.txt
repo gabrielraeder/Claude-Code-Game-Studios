@@ -1,0 +1,19 @@
+extends SceneTree
+## Story 039 NV-10: what each track .glb and its package depend on (ResourceLoader.get_dependencies), in the
+## scratch project after the import. The package must list the .glb; the .glb (its imported scene) must not
+## list the package (no import cycle).
+func _initialize() -> void:
+	for id: String in OS.get_cmdline_user_args():
+		var glb: String = "res://tracks/%s/%s.glb" % [id, id]
+		var pkg: String = "res://tracks/%s/%s.track.res" % [id, id]
+		print("DEPS %s glb_deps=%s" % [id, ResourceLoader.get_dependencies(glb)])
+		var pkg_deps: PackedStringArray = ResourceLoader.get_dependencies(pkg) if FileAccess.file_exists(pkg) else PackedStringArray()
+		print("DEPS %s package_exists=%s package_deps=%s" % [id, FileAccess.file_exists(pkg), pkg_deps])
+		var cycle: bool = false
+		for d: String in ResourceLoader.get_dependencies(glb):
+			cycle = cycle or d.contains(".track.res")
+		var refs_glb: bool = false
+		for d: String in pkg_deps:
+			refs_glb = refs_glb or d.ends_with(glb)
+		print("DEPS %s glb_depends_on_package=%s package_references_glb=%s" % [id, cycle, refs_glb])
+	quit(0)

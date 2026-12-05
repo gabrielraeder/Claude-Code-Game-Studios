@@ -1,0 +1,12 @@
+HEAD e16d537736081be225096f22137ed5119880b5ca
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+---
+SH f50d8eb30fface3c055432cd6b2bf6efaa10c745cc7dbb593c839cd211e8640c
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+exit 0

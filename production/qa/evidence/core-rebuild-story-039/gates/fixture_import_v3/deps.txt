@@ -1,0 +1,61 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ERROR: Cannot open file 'res://.godot/imported/asymmetric_track.glb-844c7227de45d76a9e974a4bb2a63750.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:9)
+DEPS asymmetric_track glb_deps=[]
+DEPS asymmetric_track package_exists=false package_deps=[]
+ERROR: Cannot open file 'res://.godot/imported/asymmetric_track.glb-844c7227de45d76a9e974a4bb2a63750.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:13)
+DEPS asymmetric_track glb_depends_on_package=false package_references_glb=false
+ERROR: Cannot open file 'res://.godot/imported/far_vertex.glb-bfffb176fe4ccdbc0e73c536483648de.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:9)
+DEPS far_vertex glb_deps=[]
+DEPS far_vertex package_exists=false package_deps=[]
+ERROR: Cannot open file 'res://.godot/imported/far_vertex.glb-bfffb176fe4ccdbc0e73c536483648de.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:13)
+DEPS far_vertex glb_depends_on_package=false package_references_glb=false
+ERROR: Cannot open file 'res://.godot/imported/mover_track.glb-7bcc66799a5150afd3fda6788b2fe798.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:9)
+DEPS mover_track glb_deps=[]
+DEPS mover_track package_exists=false package_deps=[]
+ERROR: Cannot open file 'res://.godot/imported/mover_track.glb-7bcc66799a5150afd3fda6788b2fe798.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:13)
+DEPS mover_track glb_depends_on_package=false package_references_glb=false
+ERROR: Cannot open file 'res://.godot/imported/failing_unknown_surface.glb-9860ca69404ffb97a89950c978873e88.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:9)
+DEPS failing_unknown_surface glb_deps=[]
+DEPS failing_unknown_surface package_exists=false package_deps=[]
+ERROR: Cannot open file 'res://.godot/imported/failing_unknown_surface.glb-9860ca69404ffb97a89950c978873e88.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:13)
+DEPS failing_unknown_surface glb_depends_on_package=false package_references_glb=false
+ERROR: Cannot open file 'res://.godot/imported/wrong_folder.glb-8d746699993fa17db7bbd6d5f627678a.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:9)
+DEPS wrong_folder glb_deps=[]
+DEPS wrong_folder package_exists=false package_deps=[]
+ERROR: Cannot open file 'res://.godot/imported/wrong_folder.glb-8d746699993fa17db7bbd6d5f627678a.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:13)
+DEPS wrong_folder glb_depends_on_package=false package_references_glb=false
+DEPS test_track glb_deps=[]
+DEPS test_track package_exists=false package_deps=[]
+DEPS test_track glb_depends_on_package=false package_references_glb=false
+deps rc=0

@@ -1,0 +1,92 @@
+import_1_first: 5 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb wrong_folder.glb asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb wrong_folder.glb 
+import_2_plain: 5 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb wrong_folder.glb 
+import_3_forced: 5 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb wrong_folder.glb 
+import_3p_plain_after_forced: 5 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb wrong_folder.glb 
+import_4_stale: 5 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb test_track.glb wrong_folder.glb 
+--- make_pass_glb:
+make rc=124
+--- expectation, first import:
+EXPECT asymmetric_track OK: RESULT ['FAIL'], non-pass ['FAIL I15.grid_spacing', 'FAIL I15.respawn_drop', 'FAIL I15.respawn_progress']
+EXPECT far_vertex OK: RESULT ['FAIL'], non-pass ['FAIL I15.grid_spacing', 'FAIL I15.respawn_drop', 'FAIL I15.respawn_progress']
+EXPECT mover_track OK: RESULT ['FAIL'], non-pass ['FAIL I15.grid_spacing', 'FAIL I15.respawn_drop', 'FAIL I15.respawn_progress']
+EXPECT failing_unknown_surface OK: RESULT ['FAIL'], non-pass ['FAIL I5', 'NOT_ASSESSED I11', 'NOT_ASSESSED I15', 'NOT_ASSESSED I16']
+EXPECT wrong_folder OK: RESULT ['FAIL'], non-pass ['FAIL I15.grid_spacing', 'FAIL I15.respawn_drop', 'FAIL I15.respawn_progress', 'FAIL I2']
+EXPECT test_track MISMATCH: RESULT [], non-pass [] (want RESULT PASS, [])
+EXPECT ALL MISMATCH
+--- expectation, forced reimport:
+EXPECT asymmetric_track OK: RESULT ['FAIL'], non-pass ['FAIL I15.grid_spacing', 'FAIL I15.respawn_drop', 'FAIL I15.respawn_progress']
+EXPECT far_vertex OK: RESULT ['FAIL'], non-pass ['FAIL I15.grid_spacing', 'FAIL I15.respawn_drop', 'FAIL I15.respawn_progress']
+EXPECT mover_track OK: RESULT ['FAIL'], non-pass ['FAIL I15.grid_spacing', 'FAIL I15.respawn_drop', 'FAIL I15.respawn_progress']
+EXPECT failing_unknown_surface OK: RESULT ['FAIL'], non-pass ['FAIL I5', 'NOT_ASSESSED I11', 'NOT_ASSESSED I15', 'NOT_ASSESSED I16']
+EXPECT wrong_folder OK: RESULT ['FAIL'], non-pass ['FAIL I15.grid_spacing', 'FAIL I15.respawn_drop', 'FAIL I15.respawn_progress', 'FAIL I2']
+EXPECT test_track MISMATCH: RESULT [], non-pass [] (want RESULT PASS, [])
+EXPECT ALL MISMATCH
+--- forced: RESULT, FAIL and NOT_ASSESSED lines
+TRACK_IMPORT FAIL I15.respawn_progress gate 0 (s 0.000 m) uses respawn 0 (s 5.000 m), 5.000 m ahead of it: it gains progress
+TRACK_IMPORT FAIL I15.respawn_drop gate 0 on route main (a DROP / OPEN_EDGE route) is 267.717 m from respawn 0 (max 40.000 m); gate 1 on route main (a DROP / OPEN_EDGE route) is 87.164 m from respawn 0 (max 40.000 m); gate 2 on route main (
+TRACK_IMPORT FAIL I15.grid_spacing grid slots 0 and 2 are 3.000 m apart along slot 0's heading and 0.000 m across (need 3.500 m along or 2.200 m across); grid slots 1 and 3 are 3.000 m apart along slot 1's heading and 0.000 m across (need 3
+TRACK_IMPORT RESULT FAIL 3 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I5 Ids known: ground_bad_patch surface 0 material 'surf_not_registered': 'not_registered' is not registered (SurfaceSet)
+TRACK_IMPORT NOT_ASSESSED I11 Probe: I5 did not pass
+TRACK_IMPORT NOT_ASSESSED I15 Course: I5, I11 did not pass
+TRACK_IMPORT NOT_ASSESSED I16 Climbable: I5, I11 did not pass
+TRACK_IMPORT RESULT FAIL 1 fail, 3 not assessed, 0 warn
+TRACK_IMPORT FAIL I15.respawn_progress gate 0 (s 0.000 m) uses respawn 0 (s 5.000 m), 5.000 m ahead of it: it gains progress
+TRACK_IMPORT FAIL I15.respawn_drop gate 0 on route main (a DROP / OPEN_EDGE route) is 267.717 m from respawn 0 (max 40.000 m); gate 1 on route main (a DROP / OPEN_EDGE route) is 87.164 m from respawn 0 (max 40.000 m); gate 2 on route main (
+TRACK_IMPORT FAIL I15.grid_spacing grid slots 0 and 2 are 3.000 m apart along slot 0's heading and 0.000 m across (need 3.500 m along or 2.200 m across); grid slots 1 and 3 are 3.000 m apart along slot 1's heading and 0.000 m across (need 3
+TRACK_IMPORT RESULT FAIL 3 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I15.respawn_progress gate 0 (s 0.000 m) uses respawn 0 (s 5.000 m), 5.000 m ahead of it: it gains progress
+TRACK_IMPORT FAIL I15.respawn_drop gate 0 on route main (a DROP / OPEN_EDGE route) is 267.717 m from respawn 0 (max 40.000 m); gate 1 on route main (a DROP / OPEN_EDGE route) is 87.164 m from respawn 0 (max 40.000 m); gate 2 on route main (
+TRACK_IMPORT FAIL I15.grid_spacing grid slots 0 and 2 are 3.000 m apart along slot 0's heading and 0.000 m across (need 3.500 m along or 2.200 m across); grid slots 1 and 3 are 3.000 m apart along slot 1's heading and 0.000 m across (need 3
+TRACK_IMPORT RESULT FAIL 3 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'asymmetric_track' differs from its folder name 'wrong_folder' (the file is <root>/<id>/<id>.glb)
+TRACK_IMPORT FAIL I15.respawn_progress gate 0 (s 0.000 m) uses respawn 0 (s 5.000 m), 5.000 m ahead of it: it gains progress
+TRACK_IMPORT FAIL I15.respawn_drop gate 0 on route main (a DROP / OPEN_EDGE route) is 267.717 m from respawn 0 (max 40.000 m); gate 1 on route main (a DROP / OPEN_EDGE route) is 87.164 m from respawn 0 (max 40.000 m); gate 2 on route main (
+TRACK_IMPORT FAIL I15.grid_spacing grid slots 0 and 2 are 3.000 m apart along slot 0's heading and 0.000 m across (need 3.500 m along or 2.200 m across); grid slots 1 and 3 are 3.000 m apart along slot 1's heading and 0.000 m across (need 3
+TRACK_IMPORT RESULT FAIL 4 fail, 0 not assessed, 0 warn
+--- packages after first:
+--- packages after forced:
+--- NV-10 dependencies (deps.txt):
+DEPS asymmetric_track glb_deps=[]
+DEPS asymmetric_track package_exists=false package_deps=[]
+DEPS asymmetric_track glb_depends_on_package=false package_references_glb=false
+DEPS far_vertex glb_deps=[]
+DEPS far_vertex package_exists=false package_deps=[]
+DEPS far_vertex glb_depends_on_package=false package_references_glb=false
+DEPS mover_track glb_deps=[]
+DEPS mover_track package_exists=false package_deps=[]
+DEPS mover_track glb_depends_on_package=false package_references_glb=false
+DEPS failing_unknown_surface glb_deps=[]
+DEPS failing_unknown_surface package_exists=false package_deps=[]
+DEPS failing_unknown_surface glb_depends_on_package=false package_references_glb=false
+DEPS wrong_folder glb_deps=[]
+DEPS wrong_folder package_exists=false package_deps=[]
+DEPS wrong_folder glb_depends_on_package=false package_references_glb=false
+DEPS test_track glb_deps=[]
+DEPS test_track package_exists=false package_deps=[]
+DEPS test_track glb_depends_on_package=false package_references_glb=false
+deps rc=0
+--- NV-10 selective export:
+export rc=1 pck_exists=yes
+reader rc=124
+--- stale phase (test_track replaced by a failing file):
+TRACK_IMPORT FAIL I15.respawn_progress gate 0 (s 0.000 m) uses respawn 0 (s 5.000 m), 5.000 m ahead of it: it gains progress
+TRACK_IMPORT FAIL I15.respawn_drop gate 0 on route main (a DROP / OPEN_EDGE route) is 267.717 m from respawn 0 (max 40.000 m); gate 1 on route main (a DROP / OPEN_EDGE route) is 87.164 m from respawn 0 (max 40.000 m); gate 2 on route main (
+TRACK_IMPORT FAIL I15.grid_spacing grid slots 0 and 2 are 3.000 m apart along slot 0's heading and 0.000 m across (need 3.500 m along or 2.200 m across); grid slots 1 and 3 are 3.000 m apart along slot 1's heading and 0.000 m across (need 3
+TRACK_IMPORT RESULT FAIL 3 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I5 Ids known: ground_bad_patch surface 0 material 'surf_not_registered': 'not_registered' is not registered (SurfaceSet)
+TRACK_IMPORT RESULT FAIL 1 fail, 3 not assessed, 0 warn
+TRACK_IMPORT FAIL I15.respawn_progress gate 0 (s 0.000 m) uses respawn 0 (s 5.000 m), 5.000 m ahead of it: it gains progress
+TRACK_IMPORT FAIL I15.respawn_drop gate 0 on route main (a DROP / OPEN_EDGE route) is 267.717 m from respawn 0 (max 40.000 m); gate 1 on route main (a DROP / OPEN_EDGE route) is 87.164 m from respawn 0 (max 40.000 m); gate 2 on route main (
+TRACK_IMPORT FAIL I15.grid_spacing grid slots 0 and 2 are 3.000 m apart along slot 0's heading and 0.000 m across (need 3.500 m along or 2.200 m across); grid slots 1 and 3 are 3.000 m apart along slot 1's heading and 0.000 m across (need 3
+TRACK_IMPORT RESULT FAIL 3 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I15.respawn_progress gate 0 (s 0.000 m) uses respawn 0 (s 5.000 m), 5.000 m ahead of it: it gains progress
+TRACK_IMPORT FAIL I15.respawn_drop gate 0 on route main (a DROP / OPEN_EDGE route) is 267.717 m from respawn 0 (max 40.000 m); gate 1 on route main (a DROP / OPEN_EDGE route) is 87.164 m from respawn 0 (max 40.000 m); gate 2 on route main (
+TRACK_IMPORT FAIL I15.grid_spacing grid slots 0 and 2 are 3.000 m apart along slot 0's heading and 0.000 m across (need 3.500 m along or 2.200 m across); grid slots 1 and 3 are 3.000 m apart along slot 1's heading and 0.000 m across (need 3
+TRACK_IMPORT RESULT FAIL 3 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'asymmetric_track' differs from its folder name 'wrong_folder' (the file is <root>/<id>/<id>.glb)
+TRACK_IMPORT FAIL I15.respawn_progress gate 0 (s 0.000 m) uses respawn 0 (s 5.000 m), 5.000 m ahead of it: it gains progress
+TRACK_IMPORT FAIL I15.respawn_drop gate 0 on route main (a DROP / OPEN_EDGE route) is 267.717 m from respawn 0 (max 40.000 m); gate 1 on route main (a DROP / OPEN_EDGE route) is 87.164 m from respawn 0 (max 40.000 m); gate 2 on route main (
+TRACK_IMPORT FAIL I15.grid_spacing grid slots 0 and 2 are 3.000 m apart along slot 0's heading and 0.000 m across (need 3.500 m along or 2.200 m across); grid slots 1 and 3 are 3.000 m apart along slot 1's heading and 0.000 m across (need 3
+TRACK_IMPORT RESULT FAIL 4 fail, 0 not assessed, 0 warn
+--- packages after stale:

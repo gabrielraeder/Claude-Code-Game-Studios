@@ -1,0 +1,29 @@
+extends SceneTree
+## Story 039 NV-10: writes a track .glb that passes I1-I16 with the shipped inputs, for the real --import, the
+## selective export and the no-import-cycle proof. It is the unit suites' good scene
+## (tests/unit/pipeline/track_scene_fixtures.gd good_scene(), kk_* fields as node meta "extras") written by
+## GLTFDocument, which turns meta "extras" into glTF node extras; the importer turns them back. The story 037
+## Blender fixtures cannot serve here: they fail I15 (respawn_progress, respawn_drop, grid_spacing).
+## Args: <res:// path of the .glb>. Always quits; the caller wraps the run in a timeout.
+const TF = preload("res://tests/unit/pipeline/track_scene_fixtures.gd")
+
+
+func _initialize() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.is_empty():
+		print("MAKE_PASS_GLB usage: <res:// path>")
+		quit(2)
+		return
+	var out: String = args[0]
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out.get_base_dir()))
+	var root: Node3D = TF.good_scene()
+	for n: Node in root.find_children("*", "", true, false):
+		n.owner = root
+	var doc: GLTFDocument = GLTFDocument.new()
+	var state: GLTFState = GLTFState.new()
+	var err: Error = doc.append_from_scene(root, state)
+	if err == OK:
+		err = doc.write_to_filesystem(state, out)
+	print("MAKE_PASS_GLB %s %s" % [out, error_string(err)])
+	root.free()
+	quit(0 if err == OK else 1)

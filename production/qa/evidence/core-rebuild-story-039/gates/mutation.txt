@@ -1,0 +1,35 @@
+HEAD e16d537736081be225096f22137ed5119880b5ca
+git status --short src tests tools native:
+ M native/src/race/kart_ranking.cpp
+ M native/src/race/kart_ranking.h
+ M tests/integration/course/course_progress_bench_test.gd
+ M tests/unit/race/race_ranking_test.gd
+ M tools/bench_course.gd
+ M tools/bench_course_fixture.gd
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+---
+M01 I9 front half-space sign [src/pipeline/track_checks_bake.gd]: KILLED by test_ac19_wall_facing_away_refuses_with_i9, test_bake_twice_gives_identical_arrays, test_good_scene_passes_every_check_and_bakes, test_i9_flat_wall_warns, test_i9_flipped_wall_fails, test_i9_wall_out_of_reach_fails_and_route_within_reach_passes, test_package_holds_collision_course_and_hashes, test_package_references_the_visual_scene_as_an_ext_resource, test_refusal_after_a_good_import_leaves_no_package, test_saved_package_reloads_identical, test_shuffled_node_order_gives_identical_arrays, test_sub_resource_ids_are_derived_and_unique (script error seen)
+M02 I9 flat-wall WARN off [src/pipeline/track_checks_bake.gd]: KILLED by test_i9_flat_wall_warns (script error seen)
+M03 I10 count_min off by one [src/pipeline/track_checks_bake.gd]: KILLED by test_i10_missing_grid_slot_fails
+M04 I10 grid slots not checked [src/pipeline/track_checks_bake.gd]: KILLED by test_i10_repeated_grid_slot_and_checkpoint_gap_fail
+M05 I11 face-index check inverted [src/pipeline/track_checks_bake.gd]: KILLED by test_ac19_ground_ledge_of_0_6_m_refuses_with_i16, test_bake_twice_gives_identical_arrays, test_good_scene_passes_every_check_and_bakes, test_i11_face_index_setting_off_fails, test_i15_course_builder_fail_refuses_with_an_i15_line, test_i15_prints_one_line_per_builder_check, test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes, test_package_holds_collision_course_and_hashes, test_package_references_the_visual_scene_as_an_ext_resource, test_refusal_after_a_good_import_leaves_no_package, test_saved_package_reloads_identical, test_shuffled_node_order_gives_identical_arrays, test_sub_resource_ids_are_derived_and_unique (script error seen)
+M06 I12 fail boundary >= [src/pipeline/track_checks_bake.gd]: KILLED by test_i12_budget_boundaries
+M07 I13 duplicate ids not checked [src/pipeline/track_checks_bake.gd]: KILLED by test_i13_duplicate_mover_id_fails
+M08 I13 Blender axes not converted [src/pipeline/track_checks_bake.gd]: KILLED by test_ac19_ground_ledge_of_0_6_m_refuses_with_i16, test_bake_twice_gives_identical_arrays, test_good_scene_passes_every_check_and_bakes, test_i11_face_index_setting_off_fails, test_i11_probe_over_grass_fails, test_i13_key_conversion_matches_adr_axes, test_i15_course_builder_fail_refuses_with_an_i15_line, test_i15_prints_one_line_per_builder_check, test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes, test_package_holds_collision_course_and_hashes, test_package_references_the_visual_scene_as_an_ext_resource, test_refusal_after_a_good_import_leaves_no_package, test_saved_package_reloads_identical, test_shuffled_node_order_gives_identical_arrays, test_sub_resource_ids_are_derived_and_unique (script error seen)
+M09 I13 rotation gap ignored [src/pipeline/track_checks_bake.gd]: KILLED by test_i13_times_not_increasing_and_t0_key_off_node_fail
+M10 I14 CollisionShape3D allowed [src/pipeline/track_checks_bake.gd]: KILLED by test_i14_collision_shape_node_fails
+M11 I15 builder verdicts not counted [src/pipeline/track_checks_bake.gd]: KILLED by test_i15_course_builder_fail_refuses_with_an_i15_line (script error seen)
+M12 I16 step limit loosened [src/pipeline/track_checks_bake.gd]: KILLED by test_ac19_ground_ledge_of_0_6_m_refuses_with_i16, test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes
+M13 I16 max_step_up takes the largest [src/pipeline/track_checks_bake.gd]: KILLED by test_i16_max_step_up_is_the_smallest_probe_lift
+M14 bake_key keeps carriage returns [src/pipeline/track_baker.gd]: KILLED by test_bake_key_ignores_crlf_line_endings
+M15 nodes visited in tree order [src/pipeline/track_checks.gd]: KILLED by test_i3_header_on_first_point_and_route_header_fails, test_shuffled_node_order_gives_identical_arrays
+M16 stale package not deleted [src/pipeline/track_post_import.gd]: KILLED by test_refusal_after_a_good_import_leaves_no_package
+M17 sub-resource ids not set [src/pipeline/track_baker.gd]: KILLED by test_sub_resource_ids_are_derived_and_unique
+M18 bake_key skips a text input [src/pipeline/track_baker.gd]: KILLED by test_bake_key_changes_with_every_input
+M19 visual scene not referenced [src/pipeline/track_baker.gd]: KILLED by test_package_holds_collision_course_and_hashes, test_package_references_the_visual_scene_as_an_ext_resource (script error seen)
+M20 visual reference goes through the cache [src/pipeline/track_package.gd]: KILLED by test_bake_twice_gives_identical_arrays, test_package_references_the_visual_scene_as_an_ext_resource, test_visual_reference_sets_the_path_outside_the_cache (script error seen)
+M21 bake_key skips the vehicle files [src/pipeline/track_baker.gd]: KILLED by test_bake_key_changes_with_every_input, test_bake_key_hashes_every_core_vehicle_file_by_name
+M22 vehicle names not sorted [src/pipeline/track_baker.gd]: KILLED by test_bake_key_does_not_depend_on_dictionary_order
+M23 no vehicle bake_key input accepted [src/pipeline/track_baker.gd]: KILLED by test_missing_bake_key_input_refuses
+M24 key_texts drops the vehicle prefix [src/pipeline/track_post_import.gd]: KILLED by test_bake_key_changes_with_every_input, test_bake_key_hashes_every_core_vehicle_file_by_name, test_bake_twice_gives_identical_arrays, test_good_scene_passes_every_check_and_bakes, test_missing_bake_key_input_refuses, test_package_holds_collision_course_and_hashes, test_package_references_the_visual_scene_as_an_ext_resource, test_refusal_after_a_good_import_leaves_no_package, test_saved_package_reloads_identical, test_shuffled_node_order_gives_identical_arrays, test_sub_resource_ids_are_derived_and_unique (script error seen)

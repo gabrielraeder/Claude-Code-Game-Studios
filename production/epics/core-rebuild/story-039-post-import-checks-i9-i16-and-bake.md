@@ -1,12 +1,12 @@
 # Story 039: Post-import checks I9-I16 and TrackPackage bake
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -57,6 +57,92 @@
   - **Stale packages.** On every refusal, this story also deletes the stale `*.track.res` (ADR-0005
     section 4). It needs an acceptance test: a refusal after a good import leaves no package.
 
+### Story 039 implementation record (2026-12-05; open: gates run, not closed)
+
+Code: 63530884 (checks I9-I16, baker, package, post-import) and a29edb1b (NV-10 visual scene, vehicle
+`bake_key` inputs). Decisions D1-D6 were taken by the coordinator for the owner (owner away) and are applied here.
+
+**(a) NV-10 (D1, owner decision 2026-12-04): built, and it holds.** `TrackPackage.visual_scene` is a
+`PackedScene` whose path is the source `.glb` (`TrackPackage.visual_reference`, `Resource.set_path_cache`,
+outside the resource cache). `ResourceSaver` writes it as an `ext_resource` to the `.glb` path, which resolves
+through the `.glb.import` remap. `source_glb` stays as the ADR's string. Evidence, a real `--import` of a passing
+track in a scratch project (`gates/fixture_import_v4/`, summary.txt):
+- the package lists `res://tracks/test_track/test_track.glb` (uid and path) as a dependency; the `.glb`'s
+  imported scene lists nothing, so the package is not a dependency of the `.glb`'s own import (deps.txt);
+- no import cycle: a plain `--import` after the package exists does not reimport the track (phases 2 and 3p);
+  a forced reimport works and prints exactly one RESULT line for it, PASS (phase 3, kit/expect.py);
+- a selective export (`export_filter="resources"`, only the package listed) packs the package, the
+  `.glb.import` remap and the imported `.scn` it names; `res://…/test_track.glb` resolves as a resource from
+  the pack (pck_report.txt);
+- stale package: replacing the passing `.glb` with a failing one and forcing the reimport leaves no package.
+
+The passing track is the unit suites' good scene written as a `.glb` by `GLTFDocument` (node meta `extras`
+becomes glTF extras), because no story 037 fixture passes (b).
+
+**(b) The story 037 fixtures fail I15; the fixtures are wrong, not the checks.** asymmetric_track, far_vertex
+and mover_track (and the wrong_folder copy) FAIL three CourseBuilder checks (ADR-0004, story 030/032 code):
+- `respawn_progress`: `make_fixtures.py` puts respawn_0 at Blender (0, 5, 0), 5 m ahead of gate 0, so a
+  respawn gains progress;
+- `respawn_drop`: the road ring has no inner wall, so `main` has DROP / OPEN_EDGE spans, and one respawn serves
+  gates up to 268 m away (max `respawn_drop_max_m` 40 m);
+- `grid_spacing`: grid rows are 3.0 m apart in one lane; the owner rule (2026-12-04) needs 3.5 m along or
+  2.2 m across.
+No check was changed. The fixture run states the expectation per track (`kit/expect.py`): these three FAIL
+lines and nothing else, failing_unknown_surface FAIL I5 with I11/I15/I16 NOT_ASSESSED, wrong_folder the same
+three plus I2, test_track PASS. All held on the first and the forced import. Regenerating the fixtures
+(`tools/blender/make_fixtures.py`: a respawn behind each gate, or walls on both edges; grid rows 3.5 m apart)
+needs Blender and changes story 037's evidence. Proposed as a follow-up for the owner; not done here.
+
+**(c) Theme (D2): ADR-0005 section 6 wins.** No theme field; the theme comes from the TrackDef catalog. The
+Package criterion's "and the theme" conflicts with the ADR. Advisory deviation. Proposed AC text: "The baked
+`TrackPackage` `.res` holds `TrackCollisionData`, `CourseData` and the visual scene (an `ext_resource` to the
+`.glb`, NV-10), plus `source_glb`, `source_sha256` and a `bake_key` that hashes LF-normalised text inputs; it has
+no theme field (the theme comes from the `TrackDef` catalog, ADR-0005 section 6)."
+
+**(d) `bake_key` and the vehicles (D3).** 63530884 did not hash them. `bake_key` now also hashes every
+`assets/data/core/vehicles/*.tres` by file name (`vehicles/<file>`, sorted, LF-normalised, after the ADR's
+text inputs); a missing one is NOT_ASSESSED under I2. Proposed ADR-0005 section 6 list addition, for the owner
+(the ADR was not edited): "… the `CourseBuildSettings` instance, **the core `VehicleStats` instances
+(`assets/data/core/vehicles/*.tres`, by file name; I16's `max_step_up` and CourseBuilder read them)**,
+`CourseBuilder.BUILDER_VERSION`, …".
+
+**(e) I16 slope (D5): not checked; open for the owner.** No data field or ADR holds a ground slope limit.
+Proposed ADR-0003 question: "What is the steepest ground slope a kart may drive (degrees, or normal.y), and
+where does it live (`VehicleStats` or `TrackImportLimits`)? ADR-0005 I16 needs it to refuse ground steeper than
+it on a drivable route."
+
+**(f) F1 (D6).** The dangling `.import` after a refused first import is story 040's; a note is in its
+Implementation Notes. **(g) D4:** the `core_greps.sh` exception for `m.key_pos = pos` in
+`track_checks_bake.gd` is accepted.
+
+**(h) Provisional numbers.** Unchanged: `wall_route_max_dist_m` 30, `wall_route_max_dy_m` 5,
+`wall_flat_normal_y` 0.5 (I9) and `probe_max_drop_m` 2 (I11). Against the real imports: the story 037 walls
+pass I9 at 4 m from the route and vertical; the probe stands 0.5 m above the road; test_track passes with the
+unit fixture's 92 m wall ring. `visual_gap_max_m` has no data yet (story 023's check). No value change proposed.
+
+**Calls beyond the design (story 039).** Previous agent (63530884), read from the code:
+- I9 front face is Godot's `(c - a) x (b - a)`; degenerate wall triangles (normal length < `NORMAL_EPSILON`
+  1e-12) are skipped; a track without wall triangles PASSes (`track_checks_bake.gd` `check_i9_wall_normals`, `_wall_triangle`)
+- I9 samples every route densified at `CourseBuildSettings.sample_spacing_m`, authored points kept (`densify`, `route_samples`)
+- I10 reads its counts from the schema's `count_min`/`count_max`; checkpoint `kk_index` and grid `kk_slot` must be 0..n-1 each once; `main` needs `MIN_MAIN_POINTS` = 3 contiguous points; a repeated `kk_mover_id` FAILs I10 and I13 (`check_i10_required`, `_contiguous`)
+- I11 builds the query through `CollisionBootCheck.checked_query`, checks the face-index setting from the context's physics settings, and keeps the query only on a PASS for I15/I16 (`check_i11_probe`; `track_baker.gd` disposes it)
+- I13: a capsule needs `kk_height >= 2 kk_radius`, the period must exceed the last key time, the t = 0 key is compared within `mover_key_pos_tol_m` / `mover_key_rot_tol_deg`, the angle by `2 atan2(|v|, |w|)` (`_mover_problems`, `rotation_gap_deg`)
+- I14 refuses subclasses too and checks the root; it is never NOT_ASSESSED (`check_i14_no_collision_nodes`)
+- I15 prints each builder line as `TRACK_IMPORT <verdict> I15.<id>`; I15 and I16 are NOT_ASSESSED when I5 or I11 did not pass (`check_i15_course`, `track_baker.gd` `bake`)
+- I16: drivable = every route kind but `item`; ground heights from the builder's static cast at t = 0; samples without ground are left to CourseBuilder; `max_step_up` = the smallest `probe_lift` of the vehicles (`check_i16_climbable`, `max_step_up`)
+- A missing `bake_key` input is a NOT_ASSESSED line of I2 (`track_baker.gd` `_key_inputs_problem`)
+- Sub-resource ids `package`, `collision`, `course`, `course_route_<i>`, `mover_<i>` (ADR example `course/route_3`) (`track_baker.gd` `_package`)
+- A failed `ResourceSaver.save` adds `FAIL Package` and turns RESULT into FAIL (`track_post_import.gd` `import_track`)
+- The strip moves a removed node's children to its parent, keeping their transforms (`track_post_import.gd` `_remove_keeping_children`)
+- `track_checks.gd` gained `summarize(results, order)` and a `LINES` result key so I15 prints its own lines; story 038's test now checks the refusal through `import_track`'s return (`import_checks_i1_i8_test.gd`)
+
+This run (a29edb1b and the gates):
+- The visual scene reference is an empty `PackedScene` with `set_path_cache(glb)`, made in the pure baker (`track_package.gd` `visual_reference`, `track_baker.gd` `_package`)
+- Vehicle inputs are keyed `vehicles/<file name>`, hashed after `KEY_TEXTS` in name order; none at all is NOT_ASSESSED (`track_baker.gd` `KEY_VEHICLE_PREFIX`, `vehicle_key_names`, `_key_inputs_problem`; `track_post_import.gd` `key_texts`, `vehicle_files`)
+- `BAKER_VERSION` stays 1: no package was ever shipped, and the new `bake_key` differs anyway (`track_baker.gd`)
+- The NV-10 proof uses a GLTFDocument-written track, not a Blender export (`gates/scripts/make_pass_glb.gd.txt`)
+- The story 037 fixture expectation is explicit in the gate script, not in a gdUnit test (`gates/scripts/expect.py`)
+
 ---
 
 ## Out of Scope
@@ -86,7 +172,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/pipeline/import_checks_i9_i16_test.gd`, `tests/unit/pipeline/track_bake_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing on HEAD e16d5377 (2026-12-05, gates run, story not closed): `tests/unit/pipeline/import_checks_i9_i16_test.gd` (27 tests) and `tests/unit/pipeline/track_bake_test.gd` (16 tests); evidence in `production/qa/evidence/core-rebuild-story-039/gates/`
 
 ---
 

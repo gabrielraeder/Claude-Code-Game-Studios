@@ -1,0 +1,8 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+MAKE_PASS_GLB res://tracks/test_track/test_track.glb OK
+make rc=0 (124 = killed by the timeout after its work; success is the file below)
+total 20
+drwxr-xr-x 1 gabri 197609     0 Dec  5 20:09 .
+drwxr-xr-x 1 gabri 197609     0 Dec  5 20:09 ..
+-rw-r--r-- 1 gabri 197609 13516 Dec  5 20:09 test_track.glb
