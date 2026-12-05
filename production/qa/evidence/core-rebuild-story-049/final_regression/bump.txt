@@ -1,0 +1,2 @@
+[bump-summary] role=client frames=1581 contact_frames=148 deep_frames=0 pen_max=0.000m (own-vs-any 0.000m, remote-vs-remote 0.000m, deep remote frames 0) bumps=15 knock_max=16.00m/s moved=206.34m
+errors host,client: 1 0

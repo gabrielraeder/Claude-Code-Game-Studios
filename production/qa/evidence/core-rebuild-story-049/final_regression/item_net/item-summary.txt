@@ -1,0 +1,49 @@
+== host: uses=12 box_events=3 hits=0 errors=1
+t=3.02 USE spill seq=1 owner=0 target=-1
+t=6.03 USE spill seq=2 owner=0 target=-1
+t=9.05 USE spill seq=3 owner=0 target=-1
+t=12.07 USE horn kart=0 boost=1.80
+t=15.08 USE spill seq=4 owner=0 target=-1
+t=18.10 USE spill seq=5 owner=0 target=-1
+t=23.00 END spill seq=1 (expired)
+t=24.13 USE spill seq=6 owner=0 target=-1
+t=26.02 END spill seq=2 (expired)
+t=27.15 USE spill seq=7 owner=0 target=-1
+t=29.03 END spill seq=3 (expired)
+t=30.17 USE spill seq=8 owner=0 target=-1
+t=33.18 USE spill seq=9 owner=0 target=-1
+t=35.07 END spill seq=4 (expired)
+t=36.20 USE spill seq=10 owner=0 target=-1
+t=38.08 END spill seq=5 (expired)
+t=39.22 USE spill seq=11 owner=0 target=-1
+== client1: uses=5 box_events=9 hits=3 errors=0
+t=11.22 USE spill seq=400001 owner=4 target=-1
+t=11.22 HIT seq=400001 item=spill victim=2 blocked=0 t=11.22
+t=23.69 USE spill seq=400002 owner=4 target=-1
+t=24.14 HIT seq=400002 item=spill victim=1 blocked=0 t=24.13
+t=29.42 USE spill seq=400003 owner=4 target=-1
+t=29.44 HIT seq=400003 item=spill victim=0 blocked=0 t=29.43
+t=31.82 USE falcon seq=600004 owner=6 target=0
+t=31.84 END falcon seq=600004 (missed)
+t=37.37 USE shield seq=800005 owner=8 target=-1
+== client2: uses=5 box_events=9 hits=3 errors=0
+t=11.22 USE spill seq=400001 owner=4 target=-1
+t=11.22 HIT seq=400001 item=spill victim=2 blocked=0 t=11.22
+t=23.69 USE spill seq=400002 owner=4 target=-1
+t=24.12 HIT seq=400002 item=spill victim=1 blocked=0 t=24.13
+t=29.44 USE spill seq=400003 owner=4 target=-1
+t=29.44 HIT seq=400003 item=spill victim=0 blocked=0 t=29.43
+t=31.82 USE falcon seq=600004 owner=6 target=0
+t=31.84 END falcon seq=600004 (missed)
+t=37.36 USE shield seq=800005 owner=8 target=-1
+== cross-PC hit consistency
+host vs client1: DIFFERENT
+0a1,3
+> HIT seq=400001 item=spill victim=2 blocked=0 t=11.22
+> HIT seq=400002 item=spill victim=1 blocked=0 t=24.13
+> HIT seq=400003 item=spill victim=0 blocked=0 t=29.43
+host vs client2: DIFFERENT
+0a1,3
+> HIT seq=400001 item=spill victim=2 blocked=0 t=11.22
+> HIT seq=400002 item=spill victim=1 blocked=0 t=24.13
+> HIT seq=400003 item=spill victim=0 blocked=0 t=29.43

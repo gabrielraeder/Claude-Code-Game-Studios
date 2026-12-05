@@ -1,0 +1,4 @@
+regression: out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-049/rerun_regression port=24690 golden=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-001/golden checks=native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces
+FAIL native_check (tools/build_native.sh --check) (exit 1, see native_check.txt)
+RESULT FAIL: stale or missing native DLL, nothing else ran; run tools/build_native.sh (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-049/rerun_regression)
+rerun regression 1

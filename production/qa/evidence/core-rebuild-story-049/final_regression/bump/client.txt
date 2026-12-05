@@ -1,0 +1,69 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[prewarm] 61 mesh/material pairs drawn for 4 frames
+[loadout] kart=0 peer=1 bot=false racer=0 vehicle=cart
+[loadout] kart=1 peer=95157306 bot=false racer=0 vehicle=cart
+[loadout] kart=2 peer=441810288 bot=false racer=0 vehicle=cart
+[loadout] kart=3 peer=1059038049 bot=false racer=0 vehicle=cart
+[net] built 4 karts in 12.9 ms
+[net] race start: 4 karts, 1 laps, role=client peer=95157306 kart=1
+[item] t=3.00 USE falcon seq=200001 owner=2 target=3
+[item] t=3.02 USE spill seq=1 owner=0 target=-1
+[item] t=3.02 USE stone seq=300001 owner=3 target=-1
+[item] t=3.24 HIT seq=1 item=spill victim=2 blocked=0 t=3.24
+[item] t=3.30 SPIN kart=2
+[item] t=3.30 HIT seq=200001 item=falcon victim=3 blocked=0 t=3.29
+[item] t=3.37 SPIN kart=3
+[item] t=4.40 SPINEND kart=2 dur=1.10
+[item] t=4.47 SPINEND kart=3 dur=1.10
+[item] t=6.02 USE falcon seq=200002 owner=2 target=3
+[item] t=6.02 USE stone seq=300002 owner=3 target=-1
+[item] t=6.04 END stone seq=300001 (bounces)
+[item] t=6.04 USE spill seq=2 owner=0 target=-1
+[item] t=6.32 HIT seq=200002 item=falcon victim=3 blocked=0 t=6.32
+[item] t=6.40 SPIN kart=3
+[item] t=7.50 SPINEND kart=3 dur=1.10
+[item] t=7.94 HIT seq=2 item=spill victim=2 blocked=0 t=7.94
+[item] t=8.00 SPIN kart=2
+[item] t=9.04 USE stone seq=300003 owner=3 target=-1
+[item] t=9.04 USE falcon seq=200003 owner=2 target=0
+[item] t=9.05 USE spill seq=3 owner=0 target=-1
+[item] t=9.10 SPINEND kart=2 dur=1.10
+[item] t=9.22 BOX 2 kart=0 item=stone at=9.22
+[item] t=9.47 HIT seq=300003 item=stone victim=2 blocked=0 t=9.47
+[item] t=9.54 SPIN kart=2
+[item] t=10.64 SPINEND kart=2 dur=1.10
+[item] t=12.05 USE falcon seq=200004 owner=2 target=3
+[item] t=12.05 USE stone seq=4 owner=0 target=-1
+[item] t=12.05 USE stone seq=300004 owner=3 target=-1
+[item] t=12.15 END falcon seq=200004 (missed)
+[item] t=12.32 END stone seq=300002 (bounces)
+[item] t=12.42 HIT seq=200003 item=falcon victim=0 blocked=0 t=12.42
+[item] t=12.49 SPIN kart=0
+[item] t=13.59 SPINEND kart=0 dur=1.10
+[item] t=14.97 HIT seq=3 item=spill victim=2 blocked=0 t=14.97
+[item] t=15.02 SPIN kart=2
+[item] t=15.07 USE falcon seq=200005 owner=2 target=0
+[item] t=15.07 USE stone seq=300005 owner=3 target=-1
+[item] t=15.09 USE spill seq=5 owner=0 target=-1
+[item] t=15.37 END stone seq=4 (bounces)
+[item] t=15.51 BOX 3 kart=2 item=spill at=15.50
+[item] t=16.12 SPINEND kart=2 dur=1.10
+[item] t=16.92 END stone seq=300004 (bounces)
+[item] t=16.94 HIT seq=300005 item=stone victim=2 blocked=0 t=16.94
+[item] t=16.99 SPIN kart=2
+[item] t=17.26 BOX 2 kart=3 item=stone at=17.25
+[item] t=18.09 SPINEND kart=2 dur=1.10
+[item] t=18.09 USE spill seq=200006 owner=2 target=-1
+[item] t=18.11 USE spill seq=6 owner=0 target=-1
+[item] t=19.77 HIT seq=200005 item=falcon victim=0 blocked=0 t=19.75
+[item] t=19.82 SPIN kart=0
+[item] t=20.94 SPINEND kart=0 dur=1.12
+[item] t=21.12 USE stone seq=300006 owner=3 target=-1
+[item] t=21.12 USE falcon seq=200007 owner=2 target=3
+[item] t=21.14 USE spill seq=7 owner=0 target=-1
+[item] t=21.56 HIT seq=5 item=spill victim=3 blocked=0 t=21.54
+[item] t=21.61 SPIN kart=3
+[item] t=22.31 END falcon seq=200007 (missed)
+[item] t=22.71 SPINEND kart=3 dur=1.10
+[bump-summary] role=client frames=1581 contact_frames=148 deep_frames=0 pen_max=0.000m (own-vs-any 0.000m, remote-vs-remote 0.000m, deep remote frames 0) bumps=15 knock_max=16.00m/s moved=206.34m

@@ -656,3 +656,26 @@ func test_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_correcte
 		_sample(out[0], BASE_OFFSET + DELTA_SMALL, RTT_CLEAN_USEC)
 		out[0].step(DT)
 		assert_float(out[0].offset_applied() - BASE_OFFSET).is_equal_approx(ClockSync.MAX_SLEW_RATE * DT, EXACT)
+
+
+# --- Story 049: rtt_max for race_ready ---------------------------------------------------------------------------------
+
+## Round trips compare to this tolerance (seconds; float division of whole microseconds).
+const RTT_TOLERANCE: float = 0.000000001
+
+
+func test_rtt_max_is_the_largest_round_trip_the_window_holds() -> void:
+	# Arrange
+	var sync: ClockSync = _sync()
+	assert_float(sync.rtt_max()).is_equal(0.0)
+	# Act: a queued sample between two clean ones
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	_sample(sync, BASE_OFFSET, RTT_QUEUED_USEC)
+	_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	# Assert
+	assert_float(sync.rtt_max()).is_equal_approx(float(RTT_QUEUED_USEC) / ClockSync.USEC_PER_SEC, RTT_TOLERANCE)
+	# Act: WINDOW clean samples push the queued one out of the window
+	for _i: int in WINDOW:
+		_sample(sync, BASE_OFFSET, RTT_CLEAN_USEC)
+	# Assert
+	assert_float(sync.rtt_max()).is_equal_approx(float(RTT_CLEAN_USEC) / ClockSync.USEC_PER_SEC, RTT_TOLERANCE)

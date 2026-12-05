@@ -1,0 +1,7 @@
+DIVERGED bots_castle_circuit.csv tick=0 kart=0 field=race_time golden=-2.9833333333333334 new=0
+DIVERGED bots_dungeon_depths.csv tick=0 kart=0 field=race_time golden=-2.9833333333333334 new=0
+IDENTICAL solo_castle_circuit_bike.csv (2854 rows)
+IDENTICAL solo_castle_circuit_cart.csv (2756 rows)
+IDENTICAL solo_dungeon_depths_bike.csv (2533 rows)
+IDENTICAL solo_dungeon_depths_cart.csv (2521 rows)
+DIVERGED

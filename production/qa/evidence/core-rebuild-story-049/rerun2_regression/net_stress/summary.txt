@@ -1,0 +1,25 @@
+== [net-summary] lines ==
+role=client peer=928407253 place=0 finish=-1.00 karts=13 | rtt_avg=7ms rtt_max=67ms view_delay=50ms | snaps/s=354.5 | extrap=2.4% | pred_err avg=0.005m max=1.492m | lag=0 jitter=0 loss=0% | lead_changes=1 lead_seq=0>3 | kb_out/s=0.1 kb_in/s=41.6
+role=client peer=1649779576 place=0 finish=-1.00 karts=13 | rtt_avg=7ms rtt_max=59ms view_delay=50ms | snaps/s=361.6 | extrap=0.1% | pred_err avg=0.005m max=0.732m | lag=0 jitter=0 loss=0% | lead_changes=1 lead_seq=0>3 | kb_out/s=0.1 kb_in/s=42.3
+role=client peer=266213705 place=0 finish=-1.00 karts=13 | rtt_avg=7ms rtt_max=60ms view_delay=50ms | snaps/s=361.1 | extrap=0.0% | pred_err avg=0.004m max=0.732m | lag=0 jitter=0 loss=0% | lead_changes=1 lead_seq=0>3 | kb_out/s=0.1 kb_in/s=42.3
+
+processes with a summary: 3
+extrap %      avg 0.833   max 2.400
+pred_err avg  avg 0.005 m   max-of-avgs 0.005 m
+pred_err max  worst 1.492 m
+rtt avg (ms)  avg 7.000   rtt max worst 67.000
+view delay ms avg 50.000   max 50.000
+snaps/s       avg 359.067
+kb_out/s      host    client avg 0.100
+kb_in/s       host    client avg 42.067
+
+== lead-change agreement ==
+      3 1 0>3
+(distinct 'lead_changes lead_seq' values above; one line = all processes agree)
+
+== finished places ==
+0 -1.00;0 -1.00;0 -1.00;
+
+== errors / warnings in logs ==
+host.log:4:ERROR: Couldn't create an ENet host.
+(count: 1)

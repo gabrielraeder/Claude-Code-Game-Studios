@@ -200,6 +200,20 @@ func sample_count() -> int:
 	return _accepted
 
 
+## The largest round trip, seconds, among the samples the window holds (the last sample_window accepted); 0 before any
+## sample. A client reports it in race_ready so the host can check race_epoch_lead (ADR-0006 sections 6 and 7;
+## core-rebuild story 049).
+## [codeblock]
+## var rtt: float = clock.rtt_max()
+## [/codeblock]
+func rtt_max() -> float:
+	var out: float = 0.0
+	# The ring fills from index 0, so the first _held entries are the samples held.
+	for i: int in _held:
+		out = maxf(out, _rtt[i])
+	return out
+
+
 ## Snaps since construction (the first sample is not a snap). RaceClock (story 050) watches it for a change to apply
 ## ADR-0001's catch-up or resync.
 ## [codeblock]

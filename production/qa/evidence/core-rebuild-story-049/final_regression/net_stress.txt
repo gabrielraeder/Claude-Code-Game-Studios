@@ -1,0 +1,27 @@
+host + 3 clients, 1 laps, out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-049/final_regression/net_stress
+done in 53 s
+== [net-summary] lines ==
+role=client peer=1907394439 place=0 finish=-1.00 karts=4 | rtt_avg=10ms rtt_max=19ms view_delay=50ms | snaps/s=91.1 | extrap=0.0% | pred_err avg=0.014m max=0.445m | lag=0 jitter=0 loss=0% | lead_changes=0 lead_seq=0 | kb_out/s=0.1 kb_in/s=11.1
+role=client peer=249480812 place=0 finish=-1.00 karts=4 | rtt_avg=5ms rtt_max=29ms view_delay=50ms | snaps/s=83.8 | extrap=5.4% | pred_err avg=0.018m max=0.508m | lag=0 jitter=0 loss=0% | lead_changes=0 lead_seq=0 | kb_out/s=0.1 kb_in/s=10.3
+role=client peer=1580336379 place=0 finish=-1.00 karts=4 | rtt_avg=10ms rtt_max=18ms view_delay=50ms | snaps/s=92.5 | extrap=0.0% | pred_err avg=0.014m max=0.445m | lag=0 jitter=0 loss=0% | lead_changes=0 lead_seq=0 | kb_out/s=0.1 kb_in/s=11.1
+
+processes with a summary: 3
+extrap %      avg 1.800   max 5.400
+pred_err avg  avg 0.015 m   max-of-avgs 0.018 m
+pred_err max  worst 0.508 m
+rtt avg (ms)  avg 8.333   rtt max worst 29.000
+view delay ms avg 50.000   max 50.000
+snaps/s       avg 89.133
+kb_out/s      host    client avg 0.100
+kb_in/s       host    client avg 10.833
+
+== lead-change agreement ==
+      3 0 0
+(distinct 'lead_changes lead_seq' values above; one line = all processes agree)
+
+== finished places ==
+0 -1.00;0 -1.00;0 -1.00;
+
+== errors / warnings in logs ==
+host.log:4:ERROR: Couldn't create an ENet host.
+(count: 1)

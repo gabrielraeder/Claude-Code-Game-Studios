@@ -1,12 +1,12 @@
 # Story 049: Version coexistence and track-package mismatch
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -50,12 +50,13 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Files changed by `/dev-story` (2026-12-05).*
 
-- `tests/integration/networking/net_coexistence_test.gd` (new)
-- `production/qa/evidence/core-rebuild-story-049/` (logs)
-
----
+- `src/networking/net_link.gd`: the race-ready flow (ADR-0006 section 6): `report_package` (client; OK held until `clock_min_samples`), `rpc_race_ready` (code, round trip, bake_key; the host compares the bake_key itself), `rpc_race_excluded` (the host's reason), exclusion with a message on both sides then the peer-left path, `race_ready_timeout` honoured, `race_epoch_lead` checked against the clients' reported round trips at ready completion; signals `peer_excluded`, `race_ready_complete`, `race_excluded`; `race_rtt_max`, `is_waiting_for_ready`; records and events from an excluded peer dropped; no `host_lost` after an exclusion.
+- `src/networking/clock_sync.gd`: `rtt_max()` (largest round trip the window holds).
+- `tests/integration/networking/net_coexistence_test.gd` (new): package mismatch, forged OK, timeout, held OK and round trip, V4 both ways against the frozen game run unchanged as a separate process (`res://src/legacy/main.tscn`, `--log-file`).
+- `tests/unit/networking/clock_sync_test.gd`: `test_rtt_max_is_the_largest_round_trip_the_window_holds`.
+- `production/qa/evidence/core-rebuild-story-049/` (V4 logs in `v4/`, gate script, mutation results, regression runs).
 
 ## QA Test Cases
 

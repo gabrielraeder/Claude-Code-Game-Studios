@@ -1,0 +1,15 @@
+regression: out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-049/rerun2_regression port=24690 golden=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-001/golden checks=native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+FAIL native_negative (the guards fail on what they guard) (exit 1, 1 FAIL/NOT RUN case(s), see native_negative.txt)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+FAIL net_stress_test (4 racers, 1 lap) (exit 0, script errors 0, log errors 1, 3/4 summaries, places '0 0 0 ', 1 distinct lead sequences)
+PASS trace capture (6 runs)
+FAIL trace compare vs golden (exit 1; DIVERGED bots_castle_circuit.csv tick=0 kart=0 field=race_time golden=-2.9833333333333334 new=0)
+RESULT FAIL: 3 check(s) failed (10/10: native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-049/rerun2_regression)
+rerun2 regression 1
