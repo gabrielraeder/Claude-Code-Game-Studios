@@ -1,0 +1,2906 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/exporter_round_trip_test.gd
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_manifest_lists_the_four_fixtures STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_manifest_lists_the_four_fixtures PASSED 1ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_fixture_imports_use_the_preset_without_post_import_script STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_fixture_imports_use_the_preset_without_post_import_script PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_exported_node_carries_the_kk_layer_of_its_collection STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_exported_node_carries_the_kk_layer_of_its_collection PASSED 23ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_pose_empties_face_godot_minus_z_with_plus_y_up STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_pose_empties_face_godot_minus_z_with_plus_y_up PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_recorded_node_round_trips_its_blender_transform STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_recorded_node_round_trips_its_blender_transform PASSED 11ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_route_curve_is_expanded_at_curve_expand_spacing STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_route_curve_is_expanded_at_curve_expand_spacing PASSED 20ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_scratch_and_curve_objects_are_not_exported STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_scratch_and_curve_objects_are_not_exported PASSED 7ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_extras_carry_the_schema_and_kk_values STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_extras_carry_the_schema_and_kk_values PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_asymmetric_track_g4_positions_reproduce STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_asymmetric_track_g4_positions_reproduce PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_far_vertex_round_trips_within_1mm STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_far_vertex_round_trips_within_1mm PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_t0_key_equals_its_node STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_t0_key_equals_its_node PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_at_half_period_matches_blender_sample STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_at_half_period_matches_blender_sample PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_exports_no_animation_and_keeps_its_visual_child STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_exports_no_animation_and_keeps_its_visual_child PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_failing_fixture_differs_from_its_twin_only_by_its_named_reason STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_failing_fixture_differs_from_its_twin_only_by_its_named_reason PASSED 10ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender PASSED 8s 29ms
+
+Statistics: 16 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 8s 166ms
+
+
+Run Test Suite: res://tests/integration/pipeline/blender_export_test.gd
+  res://tests/integration/pipeline/blender_export_test.gd > test_blender_is_the_pinned_5_3 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_blender_is_the_pinned_5_3 PASSED 106ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte FAILED 4ms
+  Report:
+  Expecting:
+ 0
+ but was
+ 1	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:129  Expecting:
+ 4
+ but was
+ 0	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:134  Expecting to be greater than:
+ 0 but was 0	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:137  asymmetric_track.glb differs from the committed fixture: rerun tools/blender/make_fixtures.py and commit	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:138  Expecting to be greater than:
+ 0 but was 0	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:137  far_vertex.glb differs from the committed fixture: rerun tools/blender/make_fixtures.py and commit	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:138  Expecting to be greater than:
+ 0 but was 0	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:137  mover_track.glb differs from the committed fixture: rerun tools/blender/make_fixtures.py and commit	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:138  Expecting to be greater than:
+ 0 but was 0	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:137  failing_unknown_surface.glb differs from the committed fixture: rerun tools/blender/make_fixtures.py and commit	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:138  Expecting:
+ '{
+ "blender": "5.3.0",
+ "curve_expand_spacing_m": 1.0,
+ "fixtures": {
+  "asymmetric_track": {
+   "expect": "pass",
+   "file": "asymmetric_track.glb",
+   "g4": {
+    "marker": "g4_marker",
+    "mast_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     5.0,
+     20.0,
+     1.0
+    ],
+    "tip_local": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "turned": "turned_marker",
+    "turned_yaw_deg": 30.0
+   },
+   "nodes": {
+    "area_hazard": {
+     "layer": "course",
+     "matrix": [
+      0.9396926164627075,
+      -0.3420201241970062,
+      0.0,
+      49.5,
+      0.3420201241970062,
+      0.9396926164627075,
+      0.0,
+      49.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_1": {
+     "layer": "course",
+     "matrix": [
+      -0.21693049371242523,
+      0.9761870503425598,
+      0.0,
+      47.5,
+      -0.9761870503425598,
+      -0.21693049371242523,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_2": {
+     "layer": "course",
+     "matrix": [
+      -0.9938837289810181,
+      0.11043143272399902,
+      0.0,
+      72.5,
+      -0.11043143272399902,
+      -0.9938837289810181,
+      0.0,
+      22.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_3": {
+     "layer": "course",
+     "matrix": [
+      -0.5299990177154541,
+      -0.8479982614517212,
+      0.0,
+      55.0,
+      0.8479982614517212,
+      -0.5299990177154541,
+      0.0,
+      -12.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "g4_marker": {
+     "layer": "visual",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      5.0,
+      0.0,
+      1.0,
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_00": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -3.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_01": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -3.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_02": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_03": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_04": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -9.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_05": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -9.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_06": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -12.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_07": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -12.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_08": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -15.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_09": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -15.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_10": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -18.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_11": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -18.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_grass": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_road": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "item_box_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "probe": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "respawn_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      5.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "track": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "turned_marker": {
+     "layer": "visual",
+     "matrix": [
+      0.8660253882408142,
+      -0.5,
+      0.0,
+      60.0,
+      0.5,
+      0.8660253882408142,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      1.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "walls_outer": {
+     "layer": "walls",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "routes": {
+    "main": {
+     "closed": true,
+     "curve": "route_main",
+     "points": [
+      [
+       0.0,
+       -30.0,
+       0.0
+      ],
+      [
+       0.0,
+       40.0,
+       0.0
+      ],
+      [
+       25.0,
+       55.0,
+       0.0
+      ],
+      [
+       70.0,
+       45.0,
+       0.0
+      ],
+      [
+       75.0,
+       0.0,
+       0.0
+      ],
+      [
+       35.0,
+       -25.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "scratch": [
+    "scratch_note"
+   ],
+   "track_id": "asymmetric_track"
+  },
+  "failing_unknown_surface": {
+   "expect": "fail",
+   "failure": {
+    "check": "I5",
+    "material": "surf_not_registered",
+    "node": "ground_bad_patch",
+    "reason": "I5 Ids known: surf_not_registered is not a SurfaceType kind in assets/data/core/surface_set.tres"
+   },
+   "file": "failing_unknown_surface.glb",
+   "g4": {
+    "marker": "g4_marker",
+    "mast_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     5.0,
+     20.0,
+     1.0
+    ],
+    "tip_local": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "turned": "turned_marker",
+    "turned_yaw_deg": 30.0
+   },
+   "nodes": {
+    "area_hazard": {
+     "layer": "course",
+     "matrix": [
+      0.9396926164627075,
+      -0.3420201241970062,
+      0.0,
+      49.5,
+      0.3420201241970062,
+      0.9396926164627075,
+      0.0,
+      49.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_1": {
+     "layer": "course",
+     "matrix": [
+      -0.21693049371242523,
+      0.9761870503425598,
+      0.0,
+      47.5,
+      -0.9761870503425598,
+      -0.21693049371242523,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_2": {
+     "layer": "course",
+     "matrix": [
+      -0.9938837289810181,
+      0.11043143272399902,
+      0.0,
+      72.5,
+      -0.11043143272399902,
+      -0.9938837289810181,
+      0.0,
+      22.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_3": {
+     "layer": "course",
+     "matrix": [
+      -0.5299990177154541,
+      -0.8479982614517212,
+      0.0,
+      55.0,
+      0.8479982614517212,
+      -0.5299990177154541,
+      0.0,
+      -12.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "g4_marker": {
+     "layer": "visual",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      5.0,
+      0.0,
+      1.0,
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_00": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -3.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_01": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -3.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_02": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_03": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_04": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -9.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_05": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -9.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_06": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -12.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_07": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -12.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_08": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -15.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_09": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -15.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_10": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -18.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_11": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -18.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_bad_patch": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_grass": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_road": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "item_box_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "probe": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "respawn_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      5.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "track": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "turned_marker": {
+     "layer": "visual",
+     "matrix": [
+      0.8660253882408142,
+      -0.5,
+      0.0,
+      60.0,
+      0.5,
+      0.8660253882408142,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      1.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "walls_outer": {
+     "layer": "walls",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "routes": {
+    "main": {
+     "closed": true,
+     "curve": "route_main",
+     "points": [
+      [
+       0.0,
+       -30.0,
+       0.0
+      ],
+      [
+       0.0,
+       40.0,
+       0.0
+      ],
+      [
+       25.0,
+       55.0,
+       0.0
+      ],
+      [
+       70.0,
+       45.0,
+       0.0
+      ],
+      [
+       75.0,
+       0.0,
+       0.0
+      ],
+      [
+       35.0,
+       -25.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "scratch": [
+    "scratch_note"
+   ],
+   "track_id": "failing_unknown_surface"
+  },
+  "far_vertex": {
+   "expect": "pass",
+   "far_vertices": {
+    "x": [
+     1900.1234130859375,
+     12.345678329467773,
+     3.210987091064453
+    ],
+    "y": [
+     -7.654321193695068,
+     -1900.9876708984375,
+     1.5
+    ]
+   },
+   "file": "far_vertex.glb",
+   "g4": {
+    "marker": "g4_marker",
+    "mast_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     5.0,
+     20.0,
+     1.0
+    ],
+    "tip_local": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "turned": "turned_marker",
+    "turned_yaw_deg": 30.0
+   },
+   "nodes": {
+    "area_hazard": {
+     "layer": "course",
+     "matrix": [
+      0.9396926164627075,
+      -0.3420201241970062,
+      0.0,
+      49.5,
+      0.3420201241970062,
+      0.9396926164627075,
+      0.0,
+      49.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_1": {
+     "layer": "course",
+     "matrix": [
+      -0.21693049371242523,
+      0.9761870503425598,
+      0.0,
+      47.5,
+      -0.9761870503425598,
+      -0.21693049371242523,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_2": {
+     "layer": "course",
+     "matrix": [
+      -0.9938837289810181,
+      0.11043143272399902,
+      0.0,
+      72.5,
+      -0.11043143272399902,
+      -0.9938837289810181,
+      0.0,
+      22.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_3": {
+     "layer": "course",
+     "matrix": [
+      -0.5299990177154541,
+      -0.8479982614517212,
+      0.0,
+      55.0,
+      0.8479982614517212,
+      -0.5299990177154541,
+      0.0,
+      -12.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "g4_marker": {
+     "layer": "visual",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      5.0,
+      0.0,
+      1.0,
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_00": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -3.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_01": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -3.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_02": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_03": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_04": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -9.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_05": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -9.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_06": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -12.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_07": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -12.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_08": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -15.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_09": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -15.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_10": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -18.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_11": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -18.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_far": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_grass": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_road": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "item_box_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "probe": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "respawn_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      5.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "track": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "turned_marker": {
+     "layer": "visual",
+     "matrix": [
+      0.8660253882408142,
+      -0.5,
+      0.0,
+      60.0,
+      0.5,
+      0.8660253882408142,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      1.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "walls_outer": {
+     "layer": "walls",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "routes": {
+    "main": {
+     "closed": true,
+     "curve": "route_main",
+     "points": [
+      [
+       0.0,
+       -30.0,
+       0.0
+      ],
+      [
+       0.0,
+       40.0,
+       0.0
+      ],
+      [
+       25.0,
+       55.0,
+       0.0
+      ],
+      [
+       70.0,
+       45.0,
+       0.0
+      ],
+      [
+       75.0,
+       0.0,
+       0.0
+      ],
+      [
+       35.0,
+       -25.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "scratch": [
+    "scratch_note"
+   ],
+   "track_id": "far_vertex"
+  },
+  "mover_track": {
+   "expect": "pass",
+   "file": "mover_track.glb",
+   "g4": {
+    "marker": "g4_marker",
+    "mast_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     5.0,
+     20.0,
+     1.0
+    ],
+    "tip_local": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "turned": "turned_marker",
+    "turned_yaw_deg": 30.0
+   },
+   "mover": {
+    "fps": 24,
+    "frame_end": 49,
+    "frame_start": 1,
+    "half_frame": 25,
+    "id": 1,
+    "matrix_half": [
+     0.3623577058315277,
+     -0.8904109597206116,
+     0.2754364013671875,
+     46.0,
+     0.9320390820503235,
+     0.34617355465888977,
+     -0.10708402842283249,
+     51.0,
+     0.0,
+     0.29552021622657776,
+     0.9553365111351013,
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "matrix_t0": [
+     1.0,
+     0.0,
+     0.0,
+     40.0,
+     0.0,
+     1.0,
+     0.0,
+     50.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "node": "mover_gate",
+    "period": 2.0,
+    "size": [
+     4.0,
+     1.0,
+     2.0
+    ]
+   },
+   "nodes": {
+    "area_hazard": {
+     "layer": "course",
+     "matrix": [
+      0.9396926164627075,
+      -0.3420201241970062,
+      0.0,
+      49.5,
+      0.3420201241970062,
+      0.9396926164627075,
+      0.0,
+      49.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_1": {
+     "layer": "course",
+     "matrix": [
+      -0.21693049371242523,
+      0.9761870503425598,
+      0.0,
+      47.5,
+      -0.9761870503425598,
+      -0.21693049371242523,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_2": {
+     "layer": "course",
+     "matrix": [
+      -0.9938837289810181,
+      0.11043143272399902,
+      0.0,
+      72.5,
+      -0.11043143272399902,
+      -0.9938837289810181,
+      0.0,
+      22.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "cp_3": {
+     "layer": "course",
+     "matrix": [
+      -0.5299990177154541,
+      -0.8479982614517212,
+      0.0,
+      55.0,
+      0.8479982614517212,
+      -0.5299990177154541,
+      0.0,
+      -12.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "g4_marker": {
+     "layer": "visual",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      5.0,
+      0.0,
+      1.0,
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_00": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -3.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_01": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -3.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_02": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_03": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_04": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -9.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_05": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -9.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_06": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -12.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_07": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -12.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_08": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -15.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_09": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -15.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_10": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      -18.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grid_11": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      -18.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_grass": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ground_road": {
+     "layer": "ground",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "item_box_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "mover_gate": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      40.0,
+      0.0,
+      1.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "mover_gate_visual": {
+     "layer": "visual",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      40.0,
+      0.0,
+      1.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "probe": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "respawn_0": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      5.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "track": {
+     "layer": "course",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "turned_marker": {
+     "layer": "visual",
+     "matrix": [
+      0.8660253882408142,
+      -0.5,
+      0.0,
+      60.0,
+      0.5,
+      0.8660253882408142,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      1.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "walls_outer": {
+     "layer": "walls",
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "routes": {
+    "main": {
+     "closed": true,
+     "curve": "route_main",
+     "points": [
+      [
+       0.0,
+       -30.0,
+       0.0
+      ],
+      [
+       0.0,
+       40.0,
+       0.0
+      ],
+      [
+       25.0,
+       55.0,
+       0.0
+      ],
+      [
+       70.0,
+       45.0,
+       0.0
+      ],
+      [
+       75.0,
+       0.0,
+       0.0
+      ],
+      [
+       35.0,
+       -25.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "scratch": [
+    "scratch_note"
+   ],
+   "track_id": "mover_track"
+  }
+ },
+ "generator": "tools/blender/make_fixtures.py"
+}
+'
+ but was
+ '{<LF> "blender": "5.3.0",<LF> "curve_expand_spacing_m": 1.0,<LF> "fixtures": {<LF>  "asymmetric_track": {<LF>   "expect": "pass",<LF>   "file": "asymmetric_track.glb",<LF>   "g4": {<LF>    "marker": "g4_marker",<LF>    "mast_local": [<LF>     0.0,<LF>     0.0,<LF>     1.0<LF>    ],<LF>    "origin": [<LF>     5.0,<LF>     20.0,<LF>     1.0<LF>    ],<LF>    "tip_local": [<LF>     0.0,<LF>     2.0,<LF>     0.0<LF>    ],<LF>    "turned": "turned_marker",<LF>    "turned_yaw_deg": 30.0<LF>   },<LF>   "nodes": {<LF>    "area_hazard": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      0.9396926164627075,<LF>      -0.3420201241970062,<LF>      0.0,<LF>      49.5,<LF>      0.3420201241970062,<LF>      0.9396926164627075,<LF>      0.0,<LF>      49.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_1": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.21693049371242523,<LF>      0.9761870503425598,<LF>      0.0,<LF>      47.5,<LF>      -0.9761870503425598,<LF>      -0.21693049371242523,<LF>      0.0,<LF>      50.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_2": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.9938837289810181,<LF>      0.11043143272399902,<LF>      0.0,<LF>      72.5,<LF>      -0.11043143272399902,<LF>      -0.9938837289810181,<LF>      0.0,<LF>      22.5,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_3": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.5299990177154541,<LF>      -0.8479982614517212,<LF>      0.0,<LF>      55.0,<LF>      0.8479982614517212,<LF>      -0.5299990177154541,<LF>      0.0,<LF>      -12.5,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "g4_marker": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      5.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      20.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_00": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -3.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_01": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -3.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_02": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -6.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_03": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -6.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_04": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -9.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_05": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -9.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_06": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -12.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_07": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -12.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_08": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -15.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_09": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -15.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_10": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -18.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_11": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -18.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_grass": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_road": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "item_box_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      20.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "probe": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      10.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "respawn_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      5.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "track": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "turned_marker": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      0.8660253882408142,<LF>      -0.5,<LF>      0.0,<LF>      60.0,<LF>      0.5,<LF>      0.8660253882408142,<LF>      0.0,<LF>      10.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      2.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "walls_outer": {<LF>     "layer": "walls",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    }<LF>   },<LF>   "routes": {<LF>    "main": {<LF>     "closed": true,<LF>     "curve": "route_main",<LF>     "points": [<LF>      [<LF>       0.0,<LF>       -30.0,<LF>       0.0<LF>      ],<LF>      [<LF>       0.0,<LF>       40.0,<LF>       0.0<LF>      ],<LF>      [<LF>       25.0,<LF>       55.0,<LF>       0.0<LF>      ],<LF>      [<LF>       70.0,<LF>       45.0,<LF>       0.0<LF>      ],<LF>      [<LF>       75.0,<LF>       0.0,<LF>       0.0<LF>      ],<LF>      [<LF>       35.0,<LF>       -25.0,<LF>       0.0<LF>      ]<LF>     ]<LF>    }<LF>   },<LF>   "scratch": [<LF>    "scratch_note"<LF>   ],<LF>   "track_id": "asymmetric_track"<LF>  },<LF>  "failing_unknown_surface": {<LF>   "expect": "fail",<LF>   "failure": {<LF>    "check": "I5",<LF>    "material": "surf_not_registered",<LF>    "node": "ground_bad_patch",<LF>    "reason": "I5 Ids known: surf_not_registered is not a SurfaceType kind in assets/data/core/surface_set.tres"<LF>   },<LF>   "file": "failing_unknown_surface.glb",<LF>   "g4": {<LF>    "marker": "g4_marker",<LF>    "mast_local": [<LF>     0.0,<LF>     0.0,<LF>     1.0<LF>    ],<LF>    "origin": [<LF>     5.0,<LF>     20.0,<LF>     1.0<LF>    ],<LF>    "tip_local": [<LF>     0.0,<LF>     2.0,<LF>     0.0<LF>    ],<LF>    "turned": "turned_marker",<LF>    "turned_yaw_deg": 30.0<LF>   },<LF>   "nodes": {<LF>    "area_hazard": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      0.9396926164627075,<LF>      -0.3420201241970062,<LF>      0.0,<LF>      49.5,<LF>      0.3420201241970062,<LF>      0.9396926164627075,<LF>      0.0,<LF>      49.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_1": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.21693049371242523,<LF>      0.9761870503425598,<LF>      0.0,<LF>      47.5,<LF>      -0.9761870503425598,<LF>      -0.21693049371242523,<LF>      0.0,<LF>      50.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_2": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.9938837289810181,<LF>      0.11043143272399902,<LF>      0.0,<LF>      72.5,<LF>      -0.11043143272399902,<LF>      -0.9938837289810181,<LF>      0.0,<LF>      22.5,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_3": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.5299990177154541,<LF>      -0.8479982614517212,<LF>      0.0,<LF>      55.0,<LF>      0.8479982614517212,<LF>      -0.5299990177154541,<LF>      0.0,<LF>      -12.5,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "g4_marker": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      5.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      20.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_00": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -3.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_01": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -3.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_02": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -6.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_03": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -6.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_04": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -9.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_05": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -9.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_06": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -12.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_07": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -12.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_08": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -15.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_09": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -15.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_10": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -18.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_11": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -18.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_bad_patch": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_grass": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_road": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "item_box_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      20.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "probe": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      10.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "respawn_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      5.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "track": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "turned_marker": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      0.8660253882408142,<LF>      -0.5,<LF>      0.0,<LF>      60.0,<LF>      0.5,<LF>      0.8660253882408142,<LF>      0.0,<LF>      10.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      2.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "walls_outer": {<LF>     "layer": "walls",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    }<LF>   },<LF>   "routes": {<LF>    "main": {<LF>     "closed": true,<LF>     "curve": "route_main",<LF>     "points": [<LF>      [<LF>       0.0,<LF>       -30.0,<LF>       0.0<LF>      ],<LF>      [<LF>       0.0,<LF>       40.0,<LF>       0.0<LF>      ],<LF>      [<LF>       25.0,<LF>       55.0,<LF>       0.0<LF>      ],<LF>      [<LF>       70.0,<LF>       45.0,<LF>       0.0<LF>      ],<LF>      [<LF>       75.0,<LF>       0.0,<LF>       0.0<LF>      ],<LF>      [<LF>       35.0,<LF>       -25.0,<LF>       0.0<LF>      ]<LF>     ]<LF>    }<LF>   },<LF>   "scratch": [<LF>    "scratch_note"<LF>   ],<LF>   "track_id": "failing_unknown_surface"<LF>  },<LF>  "far_vertex": {<LF>   "expect": "pass",<LF>   "far_vertices": {<LF>    "x": [<LF>     1900.1234130859375,<LF>     12.345678329467773,<LF>     3.210987091064453<LF>    ],<LF>    "y": [<LF>     -7.654321193695068,<LF>     -1900.9876708984375,<LF>     1.5<LF>    ]<LF>   },<LF>   "file": "far_vertex.glb",<LF>   "g4": {<LF>    "marker": "g4_marker",<LF>    "mast_local": [<LF>     0.0,<LF>     0.0,<LF>     1.0<LF>    ],<LF>    "origin": [<LF>     5.0,<LF>     20.0,<LF>     1.0<LF>    ],<LF>    "tip_local": [<LF>     0.0,<LF>     2.0,<LF>     0.0<LF>    ],<LF>    "turned": "turned_marker",<LF>    "turned_yaw_deg": 30.0<LF>   },<LF>   "nodes": {<LF>    "area_hazard": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      0.9396926164627075,<LF>      -0.3420201241970062,<LF>      0.0,<LF>      49.5,<LF>      0.3420201241970062,<LF>      0.9396926164627075,<LF>      0.0,<LF>      49.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_1": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.21693049371242523,<LF>      0.9761870503425598,<LF>      0.0,<LF>      47.5,<LF>      -0.9761870503425598,<LF>      -0.21693049371242523,<LF>      0.0,<LF>      50.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_2": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.9938837289810181,<LF>      0.11043143272399902,<LF>      0.0,<LF>      72.5,<LF>      -0.11043143272399902,<LF>      -0.9938837289810181,<LF>      0.0,<LF>      22.5,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_3": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.5299990177154541,<LF>      -0.8479982614517212,<LF>      0.0,<LF>      55.0,<LF>      0.8479982614517212,<LF>      -0.5299990177154541,<LF>      0.0,<LF>      -12.5,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "g4_marker": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      5.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      20.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_00": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -3.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_01": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -3.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_02": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -6.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_03": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -6.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_04": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -9.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_05": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -9.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_06": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -12.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_07": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -12.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_08": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -15.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_09": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -15.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_10": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -18.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_11": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -18.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_far": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_grass": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_road": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "item_box_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      20.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "probe": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      10.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "respawn_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      5.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "track": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "turned_marker": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      0.8660253882408142,<LF>      -0.5,<LF>      0.0,<LF>      60.0,<LF>      0.5,<LF>      0.8660253882408142,<LF>      0.0,<LF>      10.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      2.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "walls_outer": {<LF>     "layer": "walls",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    }<LF>   },<LF>   "routes": {<LF>    "main": {<LF>     "closed": true,<LF>     "curve": "route_main",<LF>     "points": [<LF>      [<LF>       0.0,<LF>       -30.0,<LF>       0.0<LF>      ],<LF>      [<LF>       0.0,<LF>       40.0,<LF>       0.0<LF>      ],<LF>      [<LF>       25.0,<LF>       55.0,<LF>       0.0<LF>      ],<LF>      [<LF>       70.0,<LF>       45.0,<LF>       0.0<LF>      ],<LF>      [<LF>       75.0,<LF>       0.0,<LF>       0.0<LF>      ],<LF>      [<LF>       35.0,<LF>       -25.0,<LF>       0.0<LF>      ]<LF>     ]<LF>    }<LF>   },<LF>   "scratch": [<LF>    "scratch_note"<LF>   ],<LF>   "track_id": "far_vertex"<LF>  },<LF>  "mover_track": {<LF>   "expect": "pass",<LF>   "file": "mover_track.glb",<LF>   "g4": {<LF>    "marker": "g4_marker",<LF>    "mast_local": [<LF>     0.0,<LF>     0.0,<LF>     1.0<LF>    ],<LF>    "origin": [<LF>     5.0,<LF>     20.0,<LF>     1.0<LF>    ],<LF>    "tip_local": [<LF>     0.0,<LF>     2.0,<LF>     0.0<LF>    ],<LF>    "turned": "turned_marker",<LF>    "turned_yaw_deg": 30.0<LF>   },<LF>   "mover": {<LF>    "fps": 24,<LF>    "frame_end": 49,<LF>    "frame_start": 1,<LF>    "half_frame": 25,<LF>    "id": 1,<LF>    "matrix_half": [<LF>     0.3623577058315277,<LF>     -0.8904109597206116,<LF>     0.2754364013671875,<LF>     46.0,<LF>     0.9320390820503235,<LF>     0.34617355465888977,<LF>     -0.10708402842283249,<LF>     51.0,<LF>     0.0,<LF>     0.29552021622657776,<LF>     0.9553365111351013,<LF>     2.0,<LF>     0.0,<LF>     0.0,<LF>     0.0,<LF>     1.0<LF>    ],<LF>    "matrix_t0": [<LF>     1.0,<LF>     0.0,<LF>     0.0,<LF>     40.0,<LF>     0.0,<LF>     1.0,<LF>     0.0,<LF>     50.0,<LF>     0.0,<LF>     0.0,<LF>     1.0,<LF>     1.0,<LF>     0.0,<LF>     0.0,<LF>     0.0,<LF>     1.0<LF>    ],<LF>    "node": "mover_gate",<LF>    "period": 2.0,<LF>    "size": [<LF>     4.0,<LF>     1.0,<LF>     2.0<LF>    ]<LF>   },<LF>   "nodes": {<LF>    "area_hazard": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      0.9396926164627075,<LF>      -0.3420201241970062,<LF>      0.0,<LF>      49.5,<LF>      0.3420201241970062,<LF>      0.9396926164627075,<LF>      0.0,<LF>      49.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_1": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.21693049371242523,<LF>      0.9761870503425598,<LF>      0.0,<LF>      47.5,<LF>      -0.9761870503425598,<LF>      -0.21693049371242523,<LF>      0.0,<LF>      50.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_2": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.9938837289810181,<LF>      0.11043143272399902,<LF>      0.0,<LF>      72.5,<LF>      -0.11043143272399902,<LF>      -0.9938837289810181,<LF>      0.0,<LF>      22.5,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "cp_3": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      -0.5299990177154541,<LF>      -0.8479982614517212,<LF>      0.0,<LF>      55.0,<LF>      0.8479982614517212,<LF>      -0.5299990177154541,<LF>      0.0,<LF>      -12.5,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "g4_marker": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      5.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      20.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_00": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -3.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_01": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -3.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_02": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -6.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_03": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -6.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_04": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -9.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_05": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -9.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_06": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -12.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_07": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -12.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_08": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -15.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_09": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -15.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_10": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      -1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -18.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "grid_11": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      1.5,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      -18.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_grass": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "ground_road": {<LF>     "layer": "ground",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "item_box_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      20.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "mover_gate": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      40.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      50.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "mover_gate_visual": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      40.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      50.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "probe": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      10.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.5,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "respawn_0": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      5.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "track": {<LF>     "layer": "course",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "turned_marker": {<LF>     "layer": "visual",<LF>     "matrix": [<LF>      0.8660253882408142,<LF>      -0.5,<LF>      0.0,<LF>      60.0,<LF>      0.5,<LF>      0.8660253882408142,<LF>      0.0,<LF>      10.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      2.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    },<LF>    "walls_outer": {<LF>     "layer": "walls",<LF>     "matrix": [<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      0.0,<LF>      1.0<LF>     ]<LF>    }<LF>   },<LF>   "routes": {<LF>    "main": {<LF>     "closed": true,<LF>     "curve": "route_main",<LF>     "points": [<LF>      [<LF>       0.0,<LF>       -30.0,<LF>       0.0<LF>      ],<LF>      [<LF>       0.0,<LF>       40.0,<LF>       0.0<LF>      ],<LF>      [<LF>       25.0,<LF>       55.0,<LF>       0.0<LF>      ],<LF>      [<LF>       70.0,<LF>       45.0,<LF>       0.0<LF>      ],<LF>      [<LF>       75.0,<LF>       0.0,<LF>       0.0<LF>      ],<LF>      [<LF>       35.0,<LF>       -25.0,<LF>       0.0<LF>      ]<LF>     ]<LF>    }<LF>   },<LF>   "scratch": [<LF>    "scratch_note"<LF>   ],<LF>   "track_id": "mover_track"<LF>  }<LF> },<LF> "generator": "tools/blender/make_fixtures.py"<LF>}<LF>'	at 'test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte' in res://tests/integration/pipeline/blender_export_test.gd:141
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_exports_the_saved_blend_identically STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_exports_the_saved_blend_identically FAILED 2s 307ms
+  Report:
+  Expecting:
+ 0
+ but was
+ 1	at 'test_exporter_cli_exports_the_saved_blend_identically' in res://tests/integration/pipeline/blender_export_test.gd:150  Expecting:
+ 'EXPORTED C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/blender_export_test/12510942/cli/asymmetric_track.glb'
+ but was
+ 'EXPORTED _TRAC:/Users/gabri/AppData/Roaming/Godot/app_userdata/DogworksK Racing-ESULT KennelFAIL Kingdom/blender_export_test/12510942/cli/ fasymmetric_track.glb(s)'	at 'test_exporter_cli_exports_the_saved_blend_identically' in res://tests/integration/pipeline/blender_export_test.gd:151  asymmetric_track	at 'test_exporter_cli_exports_the_saved_blend_identically' in res://tests/integration/pipeline/blender_export_test.gd:152  Expecting:
+ 0
+ but was
+ 1	at 'test_exporter_cli_exports_the_saved_blend_identically' in res://tests/integration/pipeline/blender_export_test.gd:150  Expecting:
+ 'EXPORTED C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/blender_export_test/12510942/cli/mover_track.glb'
+ but was
+ 'EXPORTED C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/blender_export_test/12510942/cli/mover_track.glb'	at 'test_exporter_cli_exports_the_saved_blend_identically' in res://tests/integration/pipeline/blender_export_test.gd:151  mover_track	at 'test_exporter_cli_exports_the_saved_blend_identically' in res://tests/integration/pipeline/blender_export_test.gd:152
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_check_without_out_writes_nothing STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_check_without_out_writes_nothing FAILED 1s 170ms
+  Report:
+  Expecting:
+ 0
+ but was
+ 1	at 'test_exporter_cli_check_without_out_writes_nothing' in res://tests/integration/pipeline/blender_export_test.gd:160  Expecting:
+ 'EXPORT_TRACK RESULT PASS 0 fail(s)'
+ but was
+ 'EXPORT_TRACK RESULT PFASSIL 01 fail(s)'	at 'test_exporter_cli_check_without_out_writes_nothing' in res://tests/integration/pipeline/blender_export_test.gd:161
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failing_scene_exits_1_and_writes_nothing STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failing_scene_exits_1_and_writes_nothing FAILED 1s 170ms
+  Report:
+  Expecting:
+ 'EXPORT_TRACK RESULT FAIL 1 fail(s)'
+ but was
+ 'EXPORT_TRACK RESULT FAIL 12 fail(s)'	at 'test_exporter_cli_failing_scene_exits_1_and_writes_nothing' in res://tests/integration/pipeline/blender_export_test.gd:173
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_unknown_argument_exits_2 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_unknown_argument_exits_2 PASSED 1s 178ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_track_schema_reader_runs_under_blender_python STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_track_schema_reader_runs_under_blender_python PASSED 1s 158ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_every_case_is_expected_and_ran STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_every_case_is_expected_and_ran PASSED 3ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_base_scene_exports STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_base_scene_exports FAILED 1ms
+  Report:
+  Expecting:
+ 'CASE_END base code=0 wrote=1 tmp=0'
+ but was
+ 'CASE_END base code=01 wrote=10 tmp=0'	at 'test_base_scene_exports' in res://tests/integration/pipeline/blender_export_test.gd:230  Expecting:
+ 'EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK FAIL collections scratch_note is in no known collection (Ground, Walls, Visual, Course or a skipped _scratch collection)
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)'
+ do contains
+ 'use_selection=True'	at 'test_base_scene_exports' in res://tests/integration/pipeline/blender_export_test.gd:234  Expecting:
+ 'EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK FAIL collections scratch_note is in no known collection (Ground, Walls, Visual, Course or a skipped _scratch collection)
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)'
+ do contains
+ 'export_extras=True'	at 'test_base_scene_exports' in res://tests/integration/pipeline/blender_export_test.gd:235  Expecting:
+ 'EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK FAIL collections scratch_note is in no known collection (Ground, Walls, Visual, Course or a skipped _scratch collection)
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)'
+ do contains
+ 'export_animations=False'	at 'test_base_scene_exports' in res://tests/integration/pipeline/blender_export_test.gd:236
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_schema STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_schema PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_scale_length STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_scale_length FAILED 1ms
+  Report:
+  scale_length: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_scale_length' in res://tests/integration/pipeline/blender_export_test.gd:244
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_collections STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_collections PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_object_type STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_object_type FAILED 1ms
+  Report:
+  object_type: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_object_type' in res://tests/integration/pipeline/blender_export_test.gd:252
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_name_suffix STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_name_suffix FAILED 1ms
+  Report:
+  name_suffix: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_name_suffix' in res://tests/integration/pipeline/blender_export_test.gd:256
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_materials STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_materials FAILED 1ms
+  Report:
+  material_duplicate: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_materials' in res://tests/integration/pipeline/blender_export_test.gd:260  material_pattern: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_materials' in res://tests/integration/pipeline/blender_export_test.gd:260  material_mixup: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_materials' in res://tests/integration/pipeline/blender_export_test.gd:260
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_transforms STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_transforms FAILED 2ms
+  Report:
+  transform_unapplied: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_transforms' in res://tests/integration/pipeline/blender_export_test.gd:264  transform_parent: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_transforms' in res://tests/integration/pipeline/blender_export_test.gd:264  transform_animated: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_transforms' in res://tests/integration/pipeline/blender_export_test.gd:264
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_negative_determinant STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_negative_determinant FAILED 2ms
+  Report:
+  negative_determinant: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_negative_determinant' in res://tests/integration/pipeline/blender_export_test.gd:268
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_empties STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_empties FAILED 2ms
+  Report:
+  empty_display: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_empties' in res://tests/integration/pipeline/blender_export_test.gd:272  empty_scale: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_empties' in res://tests/integration/pipeline/blender_export_test.gd:272
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_kk_keys STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_kk_keys FAILED 1ms
+  Report:
+  unknown_key: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_kk_keys' in res://tests/integration/pipeline/blender_export_test.gd:276  unknown_type: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_kk_keys' in res://tests/integration/pipeline/blender_export_test.gd:276  exporter_written_key: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_kk_keys' in res://tests/integration/pipeline/blender_export_test.gd:276
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_movers STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_movers FAILED 1ms
+  Report:
+  mover_no_animation: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_movers' in res://tests/integration/pipeline/blender_export_test.gd:280  mover_open_loop: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_movers' in res://tests/integration/pipeline/blender_export_test.gd:280  mover_scaled: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_movers' in res://tests/integration/pipeline/blender_export_test.gd:280  mover_parent: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_movers' in res://tests/integration/pipeline/blender_export_test.gd:280  mover_start_frames: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_movers' in res://tests/integration/pipeline/blender_export_test.gd:280
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_curves STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_curves FAILED 1ms
+  Report:
+  curve_no_route: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_curves' in res://tests/integration/pipeline/blender_export_test.gd:284  curve_closed_mismatch: a FAIL of another check	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:214
+	at 'test_case_curves' in res://tests/integration/pipeline/blender_export_test.gd:284
+
+Statistics: 21 test cases | 0 errors | 46 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 822ms
+
+
+Overall Summary: 37 test cases | 0 errors | 46 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (2/2)
+Executed test cases : (37/37)
+Total execution time: 18s 988ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1056/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1056/index.html
+Exit code: 100
+Run dispose test resources
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)

@@ -1,0 +1,149 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_manifest_lists_the_four_fixtures[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_manifest_lists_the_four_fixtures[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_imports_use_the_preset_without_post_import_script[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_imports_use_the_preset_without_post_import_script[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_exported_node_carries_the_kk_layer_of_its_collection[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_exported_node_carries_the_kk_layer_of_its_collection[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 26ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pose_empties_face_godot_minus_z_with_plus_y_up[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pose_empties_face_godot_minus_z_with_plus_y_up[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_recorded_node_round_trips_its_blender_transform[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_recorded_node_round_trips_its_blender_transform[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_route_curve_is_expanded_at_curve_expand_spacing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_route_curve_is_expanded_at_curve_expand_spacing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 24ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scratch_and_curve_objects_are_not_exported[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scratch_and_curve_objects_are_not_exported[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_extras_carry_the_schema_and_kk_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_extras_carry_the_schema_and_kk_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_asymmetric_track_g4_positions_reproduce[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_asymmetric_track_g4_positions_reproduce[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_far_vertex_round_trips_within_1mm[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_far_vertex_round_trips_within_1mm[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_t0_key_equals_its_node[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_t0_key_equals_its_node[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_pose_at_half_period_matches_blender_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_pose_at_half_period_matches_blender_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_exports_no_animation_and_keeps_its_visual_child[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_exports_no_animation_and_keeps_its_visual_child[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_failing_fixture_differs_from_its_twin_only_by_its_named_reason[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_failing_fixture_differs_from_its_twin_only_by_its_named_reason[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/exporter_round_trip_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8s 61ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 16 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8s 316ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_blender_is_the_pinned_5_3[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_blender_is_the_pinned_5_3[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 109ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_exports_the_saved_blend_identically[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_exports_the_saved_blend_identically[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 321ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_check_without_out_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_check_without_out_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 187ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_failing_scene_exits_1_and_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_failing_scene_exits_1_and_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 188ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_unknown_argument_exits_2[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_unknown_argument_exits_2[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 226ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_schema_reader_runs_under_blender_python[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_schema_reader_runs_under_blender_python[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 163ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_case_is_expected_and_ran[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_case_is_expected_and_ran[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_base_scene_exports[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_base_scene_exports[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_schema[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_schema[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_scale_length[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_scale_length[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_collections[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_collections[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_object_type[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_object_type[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_name_suffix[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_name_suffix[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_materials[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_materials[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_transforms[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_transforms[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_negative_determinant[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_negative_determinant[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_empties[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_empties[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_kk_keys[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_kk_keys[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_movers[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_movers[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_curves[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_curves[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 21 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13s 998ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 37 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (2/2)[0m
+[38;2;233;150;122mExecuted test cases : (37/37)[0m
+[38;2;233;150;122mTotal execution time: 22s 314ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1050/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1050/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources
+pipeline exit 0

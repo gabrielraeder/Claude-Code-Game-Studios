@@ -1,12 +1,12 @@
 # Story 037: Blender exporter and fixture .glb files
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -55,13 +55,16 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Changed by story 037 (replaces the planned list).*
 
-- `tools/blender/export_track.py`, `tools/blender/common.py`, `tools/blender/make_fixtures.py` (new)
-- `tests/integration/pipeline/fixtures/*.glb` (new, committed)
-- `tests/integration/pipeline/exporter_round_trip_test.gd` (new)
-
----
+- `tools/blender/export_track.py` (new): the exporter (checks, kk_layer stamp, curve expansion, mover keys, atomic write)
+- `tools/blender/make_fixtures.py` (new): the fixture script and the exporter's broken scenes (`--cases`)
+- `tools/blender/common.py` (changed): `user_args`, `read_tres_numbers`, `write_text_atomic` appended
+- `tools/core_greps.sh` (changed): rule "no export_scene.gltf call outside tools/blender/"
+- `tests/integration/pipeline/fixtures/` (new, committed): `asymmetric_track.glb`, `far_vertex.glb`, `mover_track.glb`, `failing_unknown_surface.glb`, each with its `.glb.import` (story 036 preset minus `import_script/path`), and `fixtures.json` (Blender-side values)
+- `tests/integration/pipeline/exporter_round_trip_test.gd` (new, + `.uid`): round trips on the imported fixtures, and the grep rule
+- `tests/integration/pipeline/blender_export_test.gd` (new, + `.uid`): Blender runs (regeneration, CLI, broken scenes, schema reader under Blender's Python)
+- `production/qa/evidence/core-rebuild-story-037/` (new): run outputs, Blender logs, mutation pass
 
 ## QA Test Cases
 

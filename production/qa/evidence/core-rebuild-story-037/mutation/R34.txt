@@ -1,0 +1,185 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/exporter_round_trip_test.gd
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_manifest_lists_the_four_fixtures STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_manifest_lists_the_four_fixtures PASSED 1ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_fixture_imports_use_the_preset_without_post_import_script STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_fixture_imports_use_the_preset_without_post_import_script PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_exported_node_carries_the_kk_layer_of_its_collection STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_exported_node_carries_the_kk_layer_of_its_collection PASSED 27ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_pose_empties_face_godot_minus_z_with_plus_y_up STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_pose_empties_face_godot_minus_z_with_plus_y_up PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_recorded_node_round_trips_its_blender_transform STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_recorded_node_round_trips_its_blender_transform PASSED 12ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_route_curve_is_expanded_at_curve_expand_spacing STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_route_curve_is_expanded_at_curve_expand_spacing PASSED 24ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_scratch_and_curve_objects_are_not_exported STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_scratch_and_curve_objects_are_not_exported PASSED 10ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_extras_carry_the_schema_and_kk_values STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_extras_carry_the_schema_and_kk_values PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_asymmetric_track_g4_positions_reproduce STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_asymmetric_track_g4_positions_reproduce PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_far_vertex_round_trips_within_1mm STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_far_vertex_round_trips_within_1mm PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_t0_key_equals_its_node STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_t0_key_equals_its_node PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_at_half_period_matches_blender_sample STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_at_half_period_matches_blender_sample PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_exports_no_animation_and_keeps_its_visual_child STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_exports_no_animation_and_keeps_its_visual_child PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_failing_fixture_differs_from_its_twin_only_by_its_named_reason STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_failing_fixture_differs_from_its_twin_only_by_its_named_reason PASSED 12ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender FAILED 6s 801ms
+  Report:
+  Expecting:
+ 'PASS no export_scene.gltf call outside tools/blender/ (ADR-0005, story 037) (allowed in: tools/blender/, tools/core_greps.sh; not scanned: prototypes/)'
+ to start with
+ 'FAIL '	at 'test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender' in res://tests/integration/pipeline/exporter_round_trip_test.gd:491  Expecting:
+ 'FAIL no Dictionary query forms in src/core src/gameplay (ADR-0002) (none of the dirs exist: src/core src/gameplay)
+PASS CollisionQuery.new( / .create( only in CollisionBootCheck under src (story 006, 067) (scanned: src; allowed in: src/core/collision/collision_boot_check\.gd)
+FAIL native suites call the shared hash helper (native/src/register_types.cpp is missing, so the class list cannot be read)
+FAIL ToolchainProbe.crash_for_test is not called from tests (story 066) (none of the dirs exist: tests)
+PASS nothing under src/ outside src/legacy/ loads the legacy tools, their output or src/legacy/ (story 008) (src/legacy/ is gone: nothing left to load)
+FAIL no project.godot autoload names the legacy tools, their output or src/legacy/ (story 008) (project.godot is missing)
+FAIL no Dictionary query forms in native/ (ADR-0002, story 067) (native/src is missing)
+FAIL CollisionQuery is constructed only in collision_query.cpp (story 067) (native/src is missing)
+FAIL no allocation, *_create( or String/Variant/Dictionary in native per-tick regions (story 067) (native/src is missing)
+FAIL mover keys (key_pos) are read only inside the collision code (story 067) (src or native/src is missing)
+FAIL no class_name under src/ or tests/ matches a native class name (story 067) (NOT RUN: the native class list is empty; source: register_types.cpp)
+FAIL no <random>, std::random_device or std engine in native/src (story 068) (native/src is missing)
+FAIL every RaceSim stage method and per-tick helper sits inside a PER_TICK region of native/src/race/race_sim.cpp (story 068) (native/src/race/race_sim.cpp is missing)
+FAIL no unordered container anywhere in native/src, headers included (story 068) (native/src is missing)
+FAIL RaceSim debug_ test seams are named only under tests/ and native/, never src/ or tools/ (story 068) (native/src/race/race_sim.cpp is missing, so the seam names cannot be read)
+FAIL no autoload script names a native class or preloads kart_data_loader.gd (story 009) (project.godot is missing, so the autoload list cannot be read)
+FAIL no numeric tuning literal in the native drive per-tick region (AC-21, story 011) (NOT RUN: no .cpp with a PER_TICK region under native/src/drive)
+FAIL native/src/drive names no CollisionQuery, KartBody or src/legacy (AC-21, story 011) (native/src/drive is missing)
+FAIL no src/legacy/ reference under src/core/course/ (ADR-0004, story 028) (none of the dirs exist: src/core/course)
+FAIL no TrackImportLimits or src/pipeline/ reference under src/core/course/ (ADR-0004 section 14, story 029) (none of the dirs exist: src/core/course)
+PASS no CollisionQuery reference under src/ai/ (ADR-0004, story 028) (src/ai/ does not exist yet: no bot code to scan)
+PASS no CollisionQuery reference under native/src/ai/ (ADR-0004, story 028) (native/src/ai/ does not exist yet: no native bot code to scan)
+FAIL no src/legacy, src/gameplay or src/networking reference in the kart code (AC-27, story 024) (NOT RUN: native/src/kart or src/core/kart is missing, so the kart code was not scanned)
+FAIL no world-up or world-down constant (Vector3.DOWN, Vector3.UP or their C++ spellings) in the kart code (AC-27, story 024) (NOT RUN: native/src/kart or src/core/kart is missing, so the kart code was not scanned)
+FAIL no randf, randi or other random source in the kart code (AC-27, story 024) (NOT RUN: native/src/kart or src/core/kart is missing, so the kart code was not scanned)
+FAIL no delta in the kart code (AC-27, story 024) (NOT RUN: native/src/kart or src/core/kart is missing, so the kart code was not scanned)
+FAIL no Dictionary constructor or get_closest_points_between_segments in the kart code (AC-27, story 024) (NOT RUN: native/src/kart or src/core/kart is missing, so the kart code was not scanned)
+FAIL no numeric tuning literal and no Dictionary in the kart per-tick code (AC-27, story 024) (NOT RUN: no .cpp with a PER_TICK region under native/src/kart, or src/core/kart is missing)
+FAIL every numeric constexpr in the native/src/kart headers is listed in core_greps_kart_consts.txt (AC-27, story 024) (NOT RUN: native/src/kart is missing)
+PASS no export_scene.gltf call outside tools/blender/ (ADR-0005, story 037) (allowed in: tools/blender/, tools/core_greps.sh; not scanned: prototypes/)'
+ do contains
+ 'tools/other.py'	at 'test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender' in res://tests/integration/pipeline/exporter_round_trip_test.gd:492
+
+Statistics: 16 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 6s 963ms
+
+
+Run Test Suite: res://tests/integration/pipeline/blender_export_test.gd
+  res://tests/integration/pipeline/blender_export_test.gd > test_blender_is_the_pinned_5_3 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_blender_is_the_pinned_5_3 PASSED 102ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte PASSED 3ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_exports_the_saved_blend_identically STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_exports_the_saved_blend_identically PASSED 3s 344ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_check_without_out_writes_nothing STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_check_without_out_writes_nothing PASSED 1s 297ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failing_scene_exits_1_and_writes_nothing STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failing_scene_exits_1_and_writes_nothing PASSED 1s 299ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_unknown_argument_exits_2 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_unknown_argument_exits_2 PASSED 1s 272ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_track_schema_reader_runs_under_blender_python STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_track_schema_reader_runs_under_blender_python PASSED 1s 264ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_every_case_is_expected_and_ran STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_every_case_is_expected_and_ran PASSED 2ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_base_scene_exports STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_base_scene_exports PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_schema STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_schema PASSED 2ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_scale_length STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_scale_length PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_collections STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_collections PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_object_type STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_object_type PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_name_suffix STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_name_suffix PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_materials STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_materials PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_transforms STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_transforms PASSED 2ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_negative_determinant STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_negative_determinant PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_empties STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_empties PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_kk_keys STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_kk_keys PASSED 2ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_movers STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_movers PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_curves STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_curves PASSED 1ms
+
+Statistics: 21 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 13s 547ms
+
+
+Overall Summary: 37 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (2/2)
+Executed test cases : (37/37)
+Total execution time: 20s 510ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1088/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1088/index.html
+Exit code: 100
+Run dispose test resources
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)

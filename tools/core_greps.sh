@@ -476,5 +476,22 @@ else
 		echo "FAIL $klit_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 fi
 
+# Story 037 (ADR-0005 Validation Criteria "Grep", Implementation Guidelines): Blender exports a track only
+# through tools/blender/export_track.py, so no export_scene.gltf call exists outside tools/blender/. Scans .py,
+# .gd, .sh and .bat files under the root; comment lines (first non-blank '#', '//' or 'REM ') are skipped.
+# Not scanned: .git/, .godot/ and prototypes/ (the throwaway collision spike's probe scripts, outside the code
+# root; ADR-0005 cites them as reference only). This file is allowed (it names the call in the rule's own
+# name). A grep error is a FAIL.
+gltf_rule="no export_scene.gltf call outside tools/blender/ (ADR-0005, story 037)"
+gltf_raw=$(grep -rnE --include='*.py' --include='*.gd' --include='*.sh' --include='*.bat' --exclude-dir=.git \
+	--exclude-dir=.godot --exclude-dir=prototypes 'export_scene\.gltf' . 2>&1); gltf_rc=$?
+if [ $gltf_rc -ge 2 ]; then
+	echo "FAIL $gltf_rule (grep error, exit $gltf_rc)"; printf '%s\n' "$gltf_raw" | sed 's/^/  /'; fails=$((fails + 1))
+else
+	hits=$(printf '%s\n' "$gltf_raw" | grep -vE '^(\./)?(tools/blender/|tools/core_greps\.sh:)' \
+		| grep -vE '^[^:]+:[0-9]+:[[:space:]]*(#|//|REM )' | grep -v '^$')
+	if [ -z "$hits" ]; then echo "PASS $gltf_rule (allowed in: tools/blender/, tools/core_greps.sh; not scanned: prototypes/)"; else
+		echo "FAIL $gltf_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
+fi
 if [ $fails != 0 ]; then exit 1; fi
 exit 0

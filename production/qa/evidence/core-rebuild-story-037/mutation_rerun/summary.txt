@@ -1,0 +1,2 @@
+R04 KILLED exit=100 intended=test_case_collections intended_failed=True failed=test_case_collections | tools/blender/export_track.py: '        elif len(cols) > 1:' -> '        elif False:'
+R25 KILLED exit=100 intended=test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte intended_failed=True failed=test_exporter_cli_exports_the_saved_blend_identically,test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte | tools/blender/export_track.py: '    if frame is not None:\n        scene.frame_set(frame)' -> '    if False:\n        scene.frame_set(frame)'

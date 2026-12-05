@@ -1,4 +1,6 @@
-"""Shared helpers for the Dogworks Racing Blender model scripts (story 006).
+"""Shared helpers for the Dogworks Racing Blender model scripts (story 006) and the track pipeline
+scripts export_track.py / make_fixtures.py (core-rebuild story 037: user_args, read_tres_numbers,
+write_text_atomic; export_glb below is NOT used for tracks, ADR-0005 section 3).
 
 Run through headless Blender, e.g.
   blender --background --python tools/blender/make_vehicles.py
@@ -261,3 +263,45 @@ def export_glb(path, scene_objs=None):
         export_normals=True, export_animations=False, export_skins=False,
     )
     print("EXPORTED", path)
+
+
+# --- Track pipeline helpers (core-rebuild story 037: export_track.py, make_fixtures.py) --------------
+
+def user_args(argv=None):
+    """The arguments after the first "--" of Blender's command line (sys.argv when argv is None); an
+    empty list when there is no "--"."""
+    argv = sys.argv if argv is None else argv
+    return list(argv[argv.index("--") + 1:]) if "--" in argv else []
+
+
+def read_tres_numbers(path):
+    """The numeric fields of the [resource] section of a text .tres file, as {name: float}.
+
+    Only "name = <number>" lines are read; any other value is skipped. Raises OSError when the file
+    cannot be read."""
+    out = {}
+    in_resource = False
+    with open(path, "r", encoding="utf-8") as f:
+        for raw in f:
+            line = raw.strip()
+            if line.startswith("["):
+                in_resource = line == "[resource]"
+                continue
+            if not in_resource or " = " not in line:
+                continue
+            key, value = line.split(" = ", 1)
+            try:
+                out[key.strip()] = float(value)
+            except ValueError:
+                pass
+    return out
+
+
+def write_text_atomic(path, text):
+    """Writes text (UTF-8, LF line ends) to path through <path>.tmp and os.replace, creating the
+    folder when missing."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    os.replace(tmp, path)
