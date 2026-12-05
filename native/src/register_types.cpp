@@ -11,6 +11,7 @@
 #include "drive/drive_state.h"
 #include "kart/kart_body.h"
 #include "kart/kart_data_check.h"
+#include "race/kart_ranking.h"
 #include "race/race_sim.h"
 
 #include <godot_cpp/core/class_db.hpp>
@@ -40,6 +41,7 @@ static void initialize_dogworks_core(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(DriveState);
 	GDREGISTER_CLASS(CourseProgress);
 	GDREGISTER_CLASS(CourseRuntime);
+	GDREGISTER_CLASS(KartRanking);
 	GDREGISTER_CLASS(RaceSim);
 	dogworks::g_servers_alive = true;
 }
