@@ -82,6 +82,10 @@ var last_bots_us: int = 0
 var last_total_us: int = 0
 ## Spans the bots saw in the last step (keeps the reads observable).
 var last_spans_seen: int = 0
+## Determinism trace only: slot reverse_slot drives its path backwards (time mirrored) after tick reverse_from, so it turns
+## wrong way. -1 (the bench phases) means no kart reverses.
+var reverse_slot: int = -1
+var reverse_from: int = 0
 
 
 ## Builds the course, the runtime (tuning from CourseTuning.CORE_PATH) and the 12 karts on the grid. "" on success.
@@ -127,7 +131,10 @@ func dispose() -> void:
 
 ## Kart [param slot]'s position at tick [param t]; [param off] puts it OFF_COURSE_M outside the ring.
 func position_at(slot: int, t: int, off: bool) -> Vector3:
-	var time: float = float(t) * SIM_DT
+	var te: int = t
+	if slot == reverse_slot and t > reverse_from:
+		te = 2 * reverse_from - t
+	var time: float = float(te) * SIM_DT
 	var speed: float = KART_SPEED + SPEED_STEP * float(slot)
 	var lat: float = _lat0[slot] + WEAVE_M * sin(WEAVE_RATE * time + WEAVE_PHASE_STEP * float(slot))
 	if off:

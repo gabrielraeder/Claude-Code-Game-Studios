@@ -30,3 +30,5 @@ PASS release (1 marker, sh and fh match)
 PASS bench (1 marker, sh and fh match)
 CHECK PASS
 DONE
+(from mutation_run1_badpath.txt) MUTANT M7_bench_never_off_course exit=100 killed_by=[Statistics: 1 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |,test_two_runs_give_identical_progress_traces]
+(from mutation_run1_badpath.txt) MUTANT M8_bench_progress_all_slot_0_(no_stagger) exit=100 killed_by=[Statistics: 2 test cases | 0 errors | 372 failures | 0 flaky | 0 skipped | 0 orphans |,test_bench_in_a_running_tree_stays_inside_the_race_logic_budget]

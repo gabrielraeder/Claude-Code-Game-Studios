@@ -41,6 +41,7 @@
 - From story 048 (2026-12-05): when the root fills `NetKartRecord`s from `RaceSim.snapshots()` for sending, set `frozen` from the body's `BodyState.mode == FROZEN` (flags bit 4, ADR-0006 v2.2), with a test that a FROZEN body sends bit 4 = 1; `RemoteKartView.contact_eligible` already refuses a frozen record. Send ticks call `NetLink.send_host_snapshots(local_records)` on the host and `send_snapshots(bytes, 1)` on a client.
 - From story 049 (2026-12-05): a client the host refuses (version) or excludes from a race (package mismatch, error code, no race_ready in time) is disconnected, not kept in the lobby (owner call pending against ADR-0006 section 6 step 4): the UI shows the reason (`NetLink.race_excluded` / `handshake_failed`) and the player must join again. The root loads the track package and calls `NetLink.report_package`; `LOAD_FAILED` has no sender yet, so a load failure is reported here. A client that joins during the race_ready wait gets no config (see `NetLink.start_race`).
 - From story 045 (2026-12-04): stamp the clock samples' t1 / t3 at packet receive time, not at frame time, or the frame period adds to the RTT and biases the offset.
+- From story 033: re-run the race-logic row together with net send (0.15 ms p95), which story 033 could not measure.
 
 ---
 

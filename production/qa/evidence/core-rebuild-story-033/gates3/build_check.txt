@@ -1,0 +1,18 @@
+HEAD e16d537736081be225096f22137ed5119880b5ca
+git status --short src tests tools native:
+ M native/src/race/kart_ranking.cpp
+ M native/src/race/kart_ranking.h
+ M tests/integration/course/course_progress_bench_test.gd
+ M tests/unit/race/race_ranking_test.gd
+ M tools/bench_course.gd
+ M tools/bench_course_fixture.gd
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+---
+SH d721950dcf8c5217e32554c38cfca04bccedf7af01ee3b8cb1ba7000e1f6c5b3
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+exit 0

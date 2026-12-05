@@ -36,6 +36,7 @@
 ## Implementation Notes
 
 - Report into `production/qa/evidence/core-rebuild-story-055/`.
+- From story 033: re-run `tools/bench_course.gd` with the native route reads (`route_sample` / `spans_ahead` / `RouteCursor`) in place of the GDScript stand-in, and report the race-logic row; story 033's Benchmark AC is met only as a debug upper bound with a stand-in.
 
 ---
 

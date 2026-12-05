@@ -1,0 +1,32 @@
+HEAD e16d537736081be225096f22137ed5119880b5ca
+ M native/src/race/kart_ranking.cpp
+ M native/src/race/kart_ranking.h
+ M tests/integration/course/course_progress_bench_test.gd
+ M tests/unit/race/race_ranking_test.gd
+ M tools/bench_course.gd
+ M tools/bench_course_fixture.gd
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+---
+MUTANT M1_drop_lap_key exit=100 killed_by=[Statistics: 2 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |,test_a_higher_lap_ranks_first_even_with_less_distance]
+MUTANT M2_distance_ascending exit=100 killed_by=[Statistics: 1 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |,test_racing_karts_order_by_distance_descending]
+MUTANT M3_racing_tie_higher_slot exit=100 killed_by=[Statistics: 4 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |,test_ties_go_to_the_lower_slot]
+MUTANT M4_unfinished_first exit=100 killed_by=[Statistics: 5 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |,test_a_finished_kart_ranks_first_whatever_its_distance]
+MUTANT M5_later_finish_first exit=100 killed_by=[Statistics: 6 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |,test_finished_karts_order_by_finish_tick_then_slot]
+MUTANT M6_rank_values_accepts_non_finite exit=100 killed_by=[Statistics: 10 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |,test_rank_values_refuses_mismatched_sizes_a_bad_finish_tick_and_a_non_finite_distance]
+MUTANT M7_bench_never_off_course exit=100 killed_by=[Statistics: 1 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |,test_two_runs_give_identical_progress_traces]
+MUTANT M8_bench_progress_all_slot_0_(no_stagger) exit=100 killed_by=[Statistics: 2 test cases | 0 errors | 372 failures | 0 flaky | 0 skipped | 0 orphans |,test_bench_in_a_running_tree_staggers_full_searches_under_a_gross_ceiling]
+MUTANT M9_per_run_counter_in_a_traced_field exit=100 killed_by=[Statistics: 1 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |,test_two_runs_give_identical_progress_traces]
+MUTANT M10_no_reversing_kart_in_the_trace exit=100 killed_by=[Statistics: 1 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |,test_two_runs_give_identical_progress_traces]
+final rebuild exit 0
+SH d721950dcf8c5217e32554c38cfca04bccedf7af01ee3b8cb1ba7000e1f6c5b3
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+ native/src/race/kart_ranking.cpp | 1 +
+ native/src/race/kart_ranking.h   | 4 ++++
+ tools/bench_course_fixture.gd    | 9 ++++++++-
+ 3 files changed, 13 insertions(+), 1 deletion(-)
+DONE

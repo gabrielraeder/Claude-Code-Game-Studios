@@ -38,6 +38,7 @@
 ## Implementation Notes
 
 - `UiTheme` is shared data in `src/data/`; port layouts, do not redesign them.
+- From story 033: ranking is the native class `KartRanking` (not `RaceRanking` — the legacy `class_name` clash).
 
 ---
 

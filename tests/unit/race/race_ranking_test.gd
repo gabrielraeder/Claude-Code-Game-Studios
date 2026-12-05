@@ -164,3 +164,20 @@ func test_rank_values_refuses_mismatched_sizes_a_bad_finish_tick_and_a_non_finit
 	assert_int(KartRanking.rank_values(racing(1), one, PackedFloat64Array([INF])).size()).is_equal(0)
 	assert_int(KartRanking.rank_values(racing(13), PackedInt64Array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
 		PackedFloat64Array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])).size()).is_equal(0)
+
+
+func test_progress_never_gives_rank_a_non_finite_distance() -> void:
+	# CourseProgress cannot hold a non-finite distance through the bound API (step_progress refuses a non-finite position or
+	# moved, relocate a non-finite position), so rank()'s finite check is defensive, for RaceSim's direct state access.
+	# Arrange
+	var k: CourseProgress = kart_at(AT_A)
+	var before: float = k.get_distance()
+	# Act
+	_rt.progress(k, ring_at(AT_A), NAN, true, 0, 0)
+	_rt.progress(k, Vector3(NAN, 0.0, 0.0), 1.0, true, 1, 0)
+	var moved: bool = _rt.relocate(k, 0, 0, Vector3(INF, 0.0, 0.0))
+	# Assert
+	assert_bool(moved).is_false()
+	assert_float(k.get_distance()).is_equal(before)
+	assert_bool(is_finite(k.get_distance())).is_true()
+	assert_array(KartRanking.rank([k], racing(1))).is_equal(PackedInt32Array([0]))

@@ -4,6 +4,9 @@
 /// CourseProgress only, plus Lap & Position's own finish ticks. Order: finished karts first by finish tick, then the rest by
 /// lap (descending), then distance (descending); every tie goes to the lower RacerRegistry slot. The wrong-way flag plays no
 /// part: a wrong-way kart ranks by its lap and distance like any other.
+/// The lap key (the story 033 criterion) is a guard: `distance` is continuous across laps, so lap and distance agree except
+/// around a refused line crossing (the kart keeps its lap, so it ranks behind a kart that earned the lap) and on wire values
+/// where the two disagree. ADR-0004 section 5 says distance only; an amendment was proposed to the owner on 2026-12-05.
 /// `rank_karts` is the allocation-free rule RaceSim's stage 7 calls; the bound static `rank` is the tools and tests entry.
 
 #include "course/course_tables.h"
@@ -36,6 +39,7 @@ struct RankKey {
 bool ranks_ahead(const RankKey &a, const RankKey &b);
 
 /// Writes the slots of `keys[0 .. count)` into `out_order` (leader first). Insertion sort: count is at most MAX_RANKED.
+/// `keys[i].slot` must equal i (the array index is the RacerRegistry slot); the slot is the final tie-break.
 /// Allocation-free and deterministic (no randomness, no time, no hash container).
 void rank_karts(const RankKey *keys, int64_t count, int32_t *out_order);
 

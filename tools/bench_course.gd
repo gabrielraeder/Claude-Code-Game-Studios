@@ -77,6 +77,10 @@ func _tick() -> void:
 	var off: bool = _phase == 1
 	_bench.step(_t, off)
 	_t += 1
+	if _bench.order.size() != BenchCourse.KARTS:
+		push_error("bench_course: KartRanking.rank refused at tick %d; a refusal must never be timed" % _t)
+		quit(1)
+		return
 	if _phase == 0 and _t <= WARMUP_TICKS:
 		_phase_start = _t
 		return
@@ -101,7 +105,7 @@ func _report(name: String) -> void:
 	for p in PARTS:
 		var s: PackedInt64Array = _series[p].duplicate()
 		s.sort()
-		parts.append("%s_p50_us=%d %s_p95_us=%d %s_max_us=%d" % [p, s[s.size() / 2], p, s[int(s.size() * 0.95)], p, s[-1]])
+		parts.append("%s_p50_us=%d %s_p95_us=%d %s_max_us=%d" % [p, s[s.size() >> 1], p, s[int(s.size() * 0.95)], p, s[-1]])
 	var total: PackedInt64Array = _series["total"].duplicate()
 	total.sort()
 	var p95: int = total[int(total.size() * 0.95)]

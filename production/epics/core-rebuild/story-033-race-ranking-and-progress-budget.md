@@ -37,6 +37,7 @@
 ## Implementation Notes
 
 - `RaceRanking` belongs to Lap & Position (Feature layer) and reads `CourseProgress` only.
+- From story 033 (2026-12-05, revise): the story's `RaceRanking` is the native class `KartRanking` (`native/src/race/kart_ranking.h`): ADR-0007 section 1 puts ranking in the native per-tick core, and the name `RaceRanking` is the frozen game's `src/legacy/race/race_ranking.gd` `class_name` (a native class of that name broke `src/legacy/main.gd`). `KartRanking.rank_values(finish_tick, lap, distance)` serves wire-sourced (remote) karts, ADR-0004 section 5. Lap before distance is kept (story criterion); ADR-0004 section 5 says distance only, amendment proposed to the owner 2026-12-05.
 
 ---
 

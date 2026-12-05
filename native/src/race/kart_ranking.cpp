@@ -30,6 +30,7 @@ bool ranks_ahead(const RankKey &a, const RankKey &b) {
 	return a.slot < b.slot;
 }
 
+// keys[i].slot must equal i: the sort works on indices and the tie-break reads slot, so the two must name the same kart.
 void rank_karts(const RankKey *keys, int64_t count, int32_t *out_order) {
 	for (int64_t i = 0; i < count; i++) {
 		int64_t j = i;

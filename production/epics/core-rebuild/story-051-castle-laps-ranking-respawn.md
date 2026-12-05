@@ -42,6 +42,7 @@
 - Lap & Position and Fall & Respawn are Feature-layer modules reading `CourseProgress`; neither reads the spline.
 - From story 021 (owner decision 2026-12-04): the platform carry window is `p_t - SIM_DT` (`kart_body.cpp` `carry_on_platform`). A kart held (`hold(slot_mask)`) or frozen on a moving platform for N ticks is carried only one tick of platform motion when released. When hold / freeze lands here, store the last evaluated pose time and carry from it, with a test.
 - From story 032 (2026-12-05, LP review L5/L9): after a respawn behind the line (the gate-0 wrapped respawn), the next forward line crossing is refused and `invalid_wraps` / `rejected_crossings` increment; Lap & Position must not show it as a cheat event. The native grid packs origins only (`CourseRuntime.init_grid_progress`), so a grid kart's heading comes from `CourseData.grid_pose`.
+- From story 033: ranking is the native class `KartRanking` (not `RaceRanking` — the legacy `class_name` clash).
 
 ---
 

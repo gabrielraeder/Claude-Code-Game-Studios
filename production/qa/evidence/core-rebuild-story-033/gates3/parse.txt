@@ -1,0 +1,23 @@
+HEAD e16d537736081be225096f22137ed5119880b5ca
+git status --short src tests tools native:
+ M native/src/race/kart_ranking.cpp
+ M native/src/race/kart_ranking.h
+ M tests/integration/course/course_progress_bench_test.gd
+ M tests/unit/race/race_ranking_test.gd
+ M tools/bench_course.gd
+ M tools/bench_course_fixture.gd
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+---
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/bench_course_fixture.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/bench_course.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_ranking_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/course/course_progress_bench_test.gd
