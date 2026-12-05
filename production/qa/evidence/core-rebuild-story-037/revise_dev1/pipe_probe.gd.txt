@@ -1,0 +1,17 @@
+extends SceneTree
+func _initialize() -> void:
+	var b: String = "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
+	var d: Dictionary = OS.execute_with_pipe(b, PackedStringArray(["--background", "--factory-startup", "--version"]), false)
+	var pid: int = d["pid"]
+	var io: FileAccess = d["stdio"]
+	var t0: int = Time.get_ticks_msec()
+	var total: int = 0
+	for i in range(400):
+		var running: bool = OS.is_process_running(pid)
+		var c: PackedByteArray = io.get_buffer(65536)
+		total += c.size()
+		if i < 5 or c.size() > 0 or (not running and i % 50 == 0):
+			print("i=%d ms=%d running=%s chunk=%d err=%d eof=%s code=%d" % [i, Time.get_ticks_msec() - t0, running, c.size(), io.get_error(), io.eof_reached(), OS.get_process_exit_code(pid)])
+		OS.delay_msec(10)
+	print("total ", total)
+	quit(0)

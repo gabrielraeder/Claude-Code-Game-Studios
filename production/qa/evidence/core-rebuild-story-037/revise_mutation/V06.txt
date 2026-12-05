@@ -1,0 +1,176 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/exporter_round_trip_test.gd
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_manifest_lists_the_four_fixtures STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_manifest_lists_the_four_fixtures PASSED 2ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_fixture_imports_use_the_preset_without_post_import_script STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_fixture_imports_use_the_preset_without_post_import_script PASSED 2ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_exported_node_carries_the_kk_layer_of_its_collection STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_exported_node_carries_the_kk_layer_of_its_collection PASSED 23ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one PASSED 2ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_pose_empties_face_godot_minus_z_with_plus_y_up STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_pose_empties_face_godot_minus_z_with_plus_y_up PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_recorded_node_round_trips_its_blender_transform STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_recorded_node_round_trips_its_blender_transform PASSED 14ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_route_curve_is_expanded_at_curve_expand_spacing STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_route_curve_is_expanded_at_curve_expand_spacing PASSED 24ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_scratch_and_curve_objects_are_not_exported STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_scratch_and_curve_objects_are_not_exported PASSED 9ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_extras_carry_the_schema_and_kk_values STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_extras_carry_the_schema_and_kk_values PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_asymmetric_track_g4_positions_reproduce STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_asymmetric_track_g4_positions_reproduce PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_far_vertex_round_trips_within_1mm STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_far_vertex_round_trips_within_1mm PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_t0_key_equals_its_node STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_t0_key_equals_its_node PASSED 5ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_at_half_period_matches_blender_sample STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_at_half_period_matches_blender_sample PASSED 4ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_between_keys_matches_blender_subframe_sample STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_between_keys_matches_blender_subframe_sample PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_is_continuous_across_the_full_turn_wrap STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_is_continuous_across_the_full_turn_wrap PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_exports_no_animation_and_keeps_its_visual_child STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_exports_no_animation_and_keeps_its_visual_child PASSED 3ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_failing_fixture_differs_from_its_twin_only_by_its_named_reason STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_failing_fixture_differs_from_its_twin_only_by_its_named_reason PASSED 9ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender PASSED 11s 712ms
+
+Statistics: 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 11s 871ms
+
+
+Run Test Suite: res://tests/integration/pipeline/blender_export_test.gd
+  res://tests/integration/pipeline/blender_export_test.gd > test_blender_is_the_pinned_5_3 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_blender_is_the_pinned_5_3 PASSED 613ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_make_fixtures_reproduces_the_committed_fixtures STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_make_fixtures_reproduces_the_committed_fixtures PASSED 5ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_exports_the_saved_blend_identically STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_exports_the_saved_blend_identically PASSED 4s 180ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_check_writes_nothing STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_check_writes_nothing PASSED 1s 616ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failing_scene_exits_1_and_writes_nothing STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failing_scene_exits_1_and_writes_nothing PASSED 1s 722ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failed_replace_leaves_no_tmp_and_no_file STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failed_replace_leaves_no_tmp_and_no_file PASSED 2s 91ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_internal_error_exits_1 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_internal_error_exits_1 PASSED 1s 596ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_unknown_argument_exits_2 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_unknown_argument_exits_2 PASSED 1s 619ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_track_schema_reader_runs_under_blender_python STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_track_schema_reader_runs_under_blender_python PASSED 1s 597ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_every_case_is_expected_and_ran STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_every_case_is_expected_and_ran PASSED 8ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_passing_cases_export STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_passing_cases_export PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_run_twice_on_one_scene_gives_identical_files STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_run_twice_on_one_scene_gives_identical_files PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_schema STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_schema PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_limits STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_limits PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_out STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_out PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_scale_length STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_scale_length PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_collections STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_collections PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_object_type STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_object_type PASSED 2ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_name_suffix STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_name_suffix FAILED 1ms
+  Report:
+  mesh_name_hint	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:284
+	at 'test_case_name_suffix' in res://tests/integration/pipeline/blender_export_test.gd:346  mesh_name_hint: no FAIL name_suffix line contains 'mesh data turned-convcol ends in the Godot import hint 'convcol''	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:290
+	at 'test_case_name_suffix' in res://tests/integration/pipeline/blender_export_test.gd:346
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_materials STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_materials PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_transforms STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_transforms PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_negative_determinant STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_negative_determinant PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_empties STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_empties PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_kk_keys STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_kk_keys PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_movers STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_movers PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_curves STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_curves PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_boundary_pairs_pass_inside_and_fail_outside STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_boundary_pairs_pass_inside_and_fail_outside PASSED 1ms
+
+Statistics: 27 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 23s 202ms
+
+
+Overall Summary: 45 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (2/2)
+Executed test cases : (45/45)
+Total execution time: 35s 73ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1234/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1234/index.html
+Exit code: 100
+Run dispose test resources
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)

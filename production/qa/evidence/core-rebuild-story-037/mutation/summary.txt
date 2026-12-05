@@ -32,3 +32,7 @@ R31 KILLED exit=100 intended=test_exporter_cli_unknown_argument_exits_2 intended
 R32 KILLED exit=100 intended=test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte intended_failed=True failed=test_exporter_cli_exports_the_saved_blend_identically,test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte | tools/blender/export_track.py: '            o["kk_layer"] = layer' -> '            o["kk_layer"] = "visual"'
 R34 KILLED exit=100 intended=test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender intended_failed=True failed=test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender | tools/core_greps.sh: "'^(\\./)?(tools/blender/|tools/core_greps\\.sh:)'" -> "'^(\\./)?(tools/|tools/core_greps\\.sh:)'"
 R35 KILLED exit=100 intended=test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte intended_failed=True failed=test_exporter_cli_exports_the_saved_blend_identically,test_make_fixtures_reproduces_the_committed_fixtures_byte_for_byte | tools/blender/export_track.py: '    right = tangent.cross(Vector((0.0, 0.0, 1.0)))' -> '    right = Vector((0.0, 0.0, 1.0)).cross(tangent)'
+
+R33 (drop the vertical-tangent guard in _pose) is absent from this pass: in the first run no fixture or case had
+a vertical route segment, so no test could kill it and it was left out rather than reported as a survivor.
+The revise added the curve_vertical case; the same mutant is run there as V16 (revise_mutation/summary.txt).

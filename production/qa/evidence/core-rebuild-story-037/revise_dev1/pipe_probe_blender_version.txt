@@ -1,0 +1,17 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+i=0 ms=0 running=true chunk=0 err=14 eof=false code=-1
+i=1 ms=11 running=true chunk=0 err=14 eof=false code=-1
+i=2 ms=22 running=true chunk=0 err=14 eof=false code=-1
+i=3 ms=34 running=true chunk=0 err=14 eof=false code=-1
+i=4 ms=45 running=true chunk=0 err=14 eof=false code=-1
+i=10 ms=109 running=false chunk=1422 err=14 eof=false code=0
+i=50 ms=530 running=false chunk=0 err=14 eof=false code=0
+i=100 ms=1056 running=false chunk=0 err=14 eof=false code=0
+i=150 ms=1580 running=false chunk=0 err=14 eof=false code=0
+i=200 ms=2105 running=false chunk=0 err=14 eof=false code=0
+i=250 ms=2631 running=false chunk=0 err=14 eof=false code=0
+i=300 ms=3157 running=false chunk=0 err=14 eof=false code=0
+i=350 ms=3679 running=false chunk=0 err=14 eof=false code=0
+total 1422
+
+[exited with code 0]

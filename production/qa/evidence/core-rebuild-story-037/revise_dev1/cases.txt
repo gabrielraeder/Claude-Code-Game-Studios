@@ -1,0 +1,1247 @@
+CASE_BEGIN base
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+07:09:02 | INFO: Starting glTF 2.0 export
+07:09:02 | INFO: Extracting primitive: g4_marker_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: ground_grass_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: ground_road_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: turned_marker_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: walls_outer_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Finished glTF 2.0 export in 0.06471705436706543 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/base.glb
+CASE_END base code=0 wrote=1 tmp=0
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+07:09:02 | INFO: Starting glTF 2.0 export
+07:09:02 | INFO: Extracting primitive: g4_marker_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: ground_grass_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: ground_road_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: turned_marker_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: walls_outer_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Finished glTF 2.0 export in 0.032646894454956055 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/run_twice_first.glb
+CASE_BEGIN run_twice
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+07:09:02 | INFO: Starting glTF 2.0 export
+07:09:02 | INFO: Extracting primitive: g4_marker_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: ground_grass_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: ground_road_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: turned_marker_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: walls_outer_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Finished glTF 2.0 export in 0.03876948356628418 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/run_twice.glb
+CASE_END run_twice code=0 wrote=1 tmp=0
+CASE_BEGIN curve_bezier_route
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 290 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+07:09:02 | INFO: Starting glTF 2.0 export
+07:09:02 | INFO: Extracting primitive: g4_marker_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: ground_grass_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: ground_road_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: turned_marker_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Extracting primitive: walls_outer_mesh
+07:09:02 | INFO: Primitives created: 1
+07:09:02 | INFO: Finished glTF 2.0 export in 0.05444765090942383 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/curve_bezier_route.glb
+CASE_END curve_bezier_route code=0 wrote=1 tmp=0
+CASE_BEGIN no_collection
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK FAIL collections loose_empty is in no known collection (Ground, Walls, Visual, Course or a skipped _scratch collection)
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END no_collection code=1 wrote=0 tmp=0
+CASE_BEGIN two_collections
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK FAIL collections g4_marker is in Course and Visual (must be in exactly one of Ground, Walls, Visual, Course)
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END two_collections code=1 wrote=0 tmp=0
+CASE_BEGIN hidden_object
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK FAIL collections g4_marker cannot be selected (hidden, disabled or in an excluded collection)
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END hidden_object code=1 wrote=0 tmp=0
+CASE_BEGIN excluded_collection
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK FAIL collections g4_marker cannot be selected (hidden, disabled or in an excluded collection)
+EXPORT_TRACK FAIL collections turned_marker cannot be selected (hidden, disabled or in an excluded collection)
+EXPORT_TRACK RESULT FAIL 2 fail(s)
+CASE_END excluded_collection code=1 wrote=0 tmp=0
+CASE_BEGIN scale_length
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK FAIL scale_length scene Scene scale_length is 0.01 (must be 1.0)
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END scale_length code=1 wrote=0 tmp=0
+CASE_BEGIN unit_system
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK FAIL scale_length scene Scene unit system is IMPERIAL (must be METRIC)
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END unit_system code=1 wrote=0 tmp=0
+CASE_BEGIN object_type
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 3, Walls 1, Visual 2, Course 22
+EXPORT_TRACK FAIL object_type ground_empty in ground is a EMPTY (must be a mesh)
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END object_type code=1 wrote=0 tmp=0
+CASE_BEGIN mesh_in_course
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 23
+EXPORT_TRACK FAIL object_type course_mesh in Course is a MESH (must be an empty or a route curve)
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mesh_in_course code=1 wrote=0 tmp=0
+CASE_BEGIN name_suffix
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK FAIL name_suffix g4_marker-col ends in the Godot import hint 'col' (rename it)
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END name_suffix code=1 wrote=0 tmp=0
+CASE_BEGIN name_suffix_dotted
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK FAIL name_suffix cp_1-col.001 ends in the Godot import hint 'col' (rename it)
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END name_suffix_dotted code=1 wrote=0 tmp=0
+CASE_BEGIN mesh_name_hint
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK FAIL name_suffix turned_marker mesh data turned-convcol ends in the Godot import hint 'convcol' (rename it)
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mesh_name_hint code=1 wrote=0 tmp=0
+CASE_BEGIN material_duplicate
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK FAIL materials ground_grass material surf_grass.001 has a Blender duplicate suffix
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END material_duplicate code=1 wrote=0 tmp=0
+CASE_BEGIN material_pattern
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK FAIL materials ground_grass material surf_Grass does not match ^(surf|wall)_[a-z0-9_]+$
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END material_pattern code=1 wrote=0 tmp=0
+CASE_BEGIN material_mixup
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK FAIL materials ground_grass in ground uses wall_standard (must be surf_<name>)
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END material_mixup code=1 wrote=0 tmp=0
+CASE_BEGIN material_hint
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK FAIL materials ground_grass material surf_grass_alpha ends in the Godot material import hint 'alpha' (Godot would rename it)
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END material_hint code=1 wrote=0 tmp=0
+CASE_BEGIN ground_no_material
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 3, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK FAIL materials ground_bare has no material (needs surf_<name>)
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END ground_no_material code=1 wrote=0 tmp=0
+CASE_BEGIN ground_empty_slot
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK FAIL materials ground_grass material slot 0 is empty
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END ground_empty_slot code=1 wrote=0 tmp=0
+CASE_BEGIN transform_unapplied
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK FAIL transforms ground_road transform is not applied (off identity by 1 > 1e-05; Ctrl+A, All Transforms)
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END transform_unapplied code=1 wrote=0 tmp=0
+CASE_BEGIN transform_inside
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+07:09:03 | INFO: Starting glTF 2.0 export
+07:09:03 | INFO: Extracting primitive: g4_marker_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: ground_grass_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: ground_road_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: turned_marker_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: walls_outer_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Finished glTF 2.0 export in 0.03069281578063965 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/transform_inside.glb
+CASE_END transform_inside code=0 wrote=1 tmp=0
+CASE_BEGIN transform_outside
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK FAIL transforms ground_road transform is not applied (off identity by 1.1e-05 > 1e-05; Ctrl+A, All Transforms)
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END transform_outside code=1 wrote=0 tmp=0
+CASE_BEGIN transform_at_limit
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=7.62939e-06, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+07:09:03 | INFO: Starting glTF 2.0 export
+07:09:03 | INFO: Extracting primitive: g4_marker_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: ground_grass_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: ground_road_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: turned_marker_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: walls_outer_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Finished glTF 2.0 export in 0.030373573303222656 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/transform_at_limit.glb
+CASE_END transform_at_limit code=0 wrote=1 tmp=0
+CASE_BEGIN transform_parent
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK FAIL transforms walls_outer has a parent (track); Ground and Walls meshes are root-level
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END transform_parent code=1 wrote=0 tmp=0
+CASE_BEGIN transform_animated
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK FAIL transforms ground_road is animated; Ground and Walls meshes are static (use a mover)
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END transform_animated code=1 wrote=0 tmp=0
+CASE_BEGIN negative_determinant
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK FAIL negative_determinant turned_marker has a negative determinant (-1); use a Mirror modifier
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END negative_determinant code=1 wrote=0 tmp=0
+CASE_BEGIN empty_display
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK FAIL empties cp_1 displays as PLAIN_AXES (pose empties must be ARROWS)
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END empty_display code=1 wrote=0 tmp=0
+CASE_BEGIN empty_scale
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK FAIL empties respawn_0 has scale (1.5, 1.5, 1.5) (|s - 1| 0.5 > 0.0001; pose empties keep scale 1)
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END empty_scale code=1 wrote=0 tmp=0
+CASE_BEGIN empty_scale_inside
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+07:09:03 | INFO: Starting glTF 2.0 export
+07:09:03 | INFO: Extracting primitive: g4_marker_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: ground_grass_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: ground_road_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: turned_marker_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:03 | INFO: Extracting primitive: walls_outer_mesh
+07:09:03 | INFO: Primitives created: 1
+07:09:04 | INFO: Finished glTF 2.0 export in 0.04472851753234863 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/empty_scale_inside.glb
+CASE_END empty_scale_inside code=0 wrote=1 tmp=0
+CASE_BEGIN empty_scale_outside
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK FAIL empties respawn_0 has scale (1.00011, 1.0, 1.0) (|s - 1| 0.00011003 > 0.0001; pose empties keep scale 1)
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END empty_scale_outside code=1 wrote=0 tmp=0
+CASE_BEGIN unknown_key
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK FAIL kk_keys cp_1 has unknown key kk_colour
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END unknown_key code=1 wrote=0 tmp=0
+CASE_BEGIN unknown_type
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK FAIL kk_keys item_box_0 has unknown kk_type 'item_crate' (known: area, checkpoint, grid, item_box, mover, probe, respawn, route_header, route_point, track)
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END unknown_type code=1 wrote=0 tmp=0
+CASE_BEGIN exporter_written_key
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK FAIL kk_keys mover_gate sets kk_keys, which only the exporter writes
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 1 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END exporter_written_key code=1 wrote=0 tmp=0
+CASE_BEGIN curve_kk_type
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK FAIL kk_keys route_main is a route curve with kk_type 'checkpoint' (absent or route_point)
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_kk_type code=1 wrote=0 tmp=0
+CASE_BEGIN curve_no_route
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_main is a Course curve without string kk_route_kind and kk_route
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_no_route code=1 wrote=0 tmp=0
+CASE_BEGIN curve_closed_mismatch
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_main kk_closed is False but its spline is cyclic
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_closed_mismatch code=1 wrote=0 tmp=0
+CASE_BEGIN curve_header_type
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_main kk_closed is 'false' (must be a bool)
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_header_type code=1 wrote=0 tmp=0
+CASE_BEGIN curve_two_splines
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_main has 2 splines (a route curve has exactly one)
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_two_splines code=1 wrote=0 tmp=0
+CASE_BEGIN curve_bevel
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_main has bevel, extrude or a bevel object (a route curve is a bare centre line)
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_bevel code=1 wrote=0 tmp=0
+CASE_BEGIN curve_filled
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_main evaluates to 4 faces / 9 edges, not a line of 6 points
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_filled code=1 wrote=0 tmp=0
+CASE_BEGIN curve_zero_length
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_dot has no length
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_zero_length code=1 wrote=0 tmp=0
+CASE_BEGIN curve_vertical
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_up runs vertically at point 0 (no travel direction on the ground plane)
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_vertical code=1 wrote=0 tmp=0
+CASE_BEGIN curve_name_taken
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 2 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK FAIL curves route_main: the generated name route_main_p0003 is taken
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END curve_name_taken code=1 wrote=0 tmp=0
+CASE_BEGIN mover_no_animation
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover_still has no animation (a mover is an animated empty)
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_no_animation code=1 wrote=0 tmp=0
+CASE_BEGIN mover_empty_range
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover_gate action frame range 5..5 is empty
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_empty_range code=1 wrote=0 tmp=0
+CASE_BEGIN mover_open_loop
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover_gate does not loop: frames 1 and 49 differ by 0.00999832 m and 0 deg (limits 0.001 m, 0.1 deg)
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_open_loop code=1 wrote=0 tmp=0
+CASE_BEGIN mover_loop_pos_inside
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 1 mover(s) baked at 24 fps
+07:09:04 | INFO: Starting glTF 2.0 export
+07:09:04 | INFO: Extracting primitive: g4_marker_mesh
+07:09:04 | INFO: Primitives created: 1
+07:09:04 | INFO: Extracting primitive: ground_grass_mesh
+07:09:04 | INFO: Primitives created: 1
+07:09:04 | INFO: Extracting primitive: ground_road_mesh
+07:09:04 | INFO: Primitives created: 1
+07:09:04 | INFO: Extracting primitive: mover_gate_visual_mesh
+07:09:04 | INFO: Primitives created: 1
+07:09:04 | INFO: Extracting primitive: turned_marker_mesh
+07:09:04 | INFO: Primitives created: 1
+07:09:04 | INFO: Extracting primitive: walls_outer_mesh
+07:09:04 | INFO: Primitives created: 1
+07:09:04 | INFO: Finished glTF 2.0 export in 0.0326845645904541 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/mover_loop_pos_inside.glb
+CASE_END mover_loop_pos_inside code=0 wrote=1 tmp=0
+CASE_BEGIN mover_loop_pos_outside
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover_gate does not loop: frames 1 and 49 differ by 0.00109863 m and 0 deg (limits 0.001 m, 0.1 deg)
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_loop_pos_outside code=1 wrote=0 tmp=0
+CASE_BEGIN mover_loop_pos_at_limit
+EXPORT_TRACK PASS schema schema 1 from mover_loop_pos_at_limit_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 1 mover(s) baked at 24 fps
+07:09:05 | INFO: Starting glTF 2.0 export
+07:09:05 | INFO: Extracting primitive: g4_marker_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: ground_grass_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: ground_road_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: mover_gate_visual_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: turned_marker_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: walls_outer_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Finished glTF 2.0 export in 0.032006025314331055 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/mover_loop_pos_at_limit.glb
+CASE_END mover_loop_pos_at_limit code=0 wrote=1 tmp=0
+CASE_BEGIN mover_loop_rot_inside
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 1 mover(s) baked at 24 fps
+07:09:05 | INFO: Starting glTF 2.0 export
+07:09:05 | INFO: Extracting primitive: g4_marker_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: ground_grass_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: ground_road_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: mover_gate_visual_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: turned_marker_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Extracting primitive: walls_outer_mesh
+07:09:05 | INFO: Primitives created: 1
+07:09:05 | INFO: Finished glTF 2.0 export in 0.03204059600830078 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases/mover_loop_rot_inside.glb
+CASE_END mover_loop_rot_inside code=0 wrote=1 tmp=0
+CASE_BEGIN mover_loop_rot_outside
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover_gate does not loop: frames 1 and 49 differ by 0 m and 0.11 deg (limits 0.001 m, 0.1 deg)
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_loop_rot_outside code=1 wrote=0 tmp=0
+CASE_BEGIN mover_scaled
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover_gate has scale (1.001013, 1.001013, 1.001013) at frame 2 (movers keep scale 1 at every frame; size lives in kk_size_* / kk_radius / kk_height)
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_scaled code=1 wrote=0 tmp=0
+CASE_BEGIN mover_mirrored
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover_gate is mirrored (negative determinant) at frame 25
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_mirrored code=1 wrote=0 tmp=0
+CASE_BEGIN mover_parent
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 23
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover_gate has a parent (track); movers are root-level
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_parent code=1 wrote=0 tmp=0
+CASE_BEGIN mover_start_frames
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 4, Course 24
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK FAIL movers mover actions start on different frames (mover_gate 1, mover_late 3); the export frame must be every mover's t = 0
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END mover_start_frames code=1 wrote=0 tmp=0
+CASE_BEGIN no_out_no_track
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 21
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK FAIL out no --out and no single track empty with a valid kk_track_id to name the file
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END no_out_no_track code=1 wrote=0 tmp=0
+CASE_BEGIN no_out_bad_id
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 22
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+EXPORT_TRACK FAIL out no --out and no single track empty with a valid kk_track_id to name the file
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END no_out_bad_id code=1 wrote=0 tmp=0
+CASE_BEGIN bad_schema
+EXPORT_TRACK FAIL schema schema: types must be an object
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END bad_schema code=1 wrote=0 tmp=0
+CASE_BEGIN bad_schema_layers
+EXPORT_TRACK FAIL schema layers lacks visual (the exporter stamps them)
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END bad_schema_layers code=1 wrote=0 tmp=0
+CASE_BEGIN bad_schema_material
+EXPORT_TRACK FAIL schema patterns.material is missing
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END bad_schema_material code=1 wrote=0 tmp=0
+CASE_BEGIN limits_missing
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK FAIL limits C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases\no_such_limits.tres cannot be read: [Errno 2] No such file or directory: 'C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases\\no_such_limits.tres'
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END limits_missing code=1 wrote=0 tmp=0
+CASE_BEGIN limit_nonpositive
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK FAIL limits pose_scale_tol in C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s037r/dev1/cases\limit_nonpositive_limits.tres is 0.0 (must be a number > 0)
+EXPORT_TRACK RESULT FAIL 1 fail(s)
+CASE_END limit_nonpositive code=1 wrote=0 tmp=0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+cases exit 0

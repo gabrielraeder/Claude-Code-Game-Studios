@@ -41,6 +41,8 @@
 
 - Route curves are expanded into points by the exporter at `curve_expand_spacing_m`; the builder re-samples at `sample_spacing_m` (ADR-0004 §14).
 - `export_track.py` imports `tools/blender/track_schema.py` (the story 036 reader; `load()`, `problems()`, `full_match()`), and that reader is run under Blender 5.3's own Python (`blender --background --python ...`), not only system Python.
+- Godot import hints (revise): `GODOT_NODE_HINTS`, `GODOT_MATERIAL_HINTS`, `GODOT_MESH_HINTS`, the strip rule and the node-name sanitising were verified against `editor/import/3d/resource_importer_scene.cpp` @ c51ff06e8 (4.8-beta3), read only. `_pre_fix_node` returns at once when `nodes/use_name_suffixes` is false, so the preset already turns every hint off and the exporter's checks are a second guard; `use_node_type_suffixes` gates only the node-type hints.
+- Grep rule exemptions (owner question, rule not tightened): the "no export_scene.gltf call outside tools/blender/" rule in `tools/core_greps.sh` does not scan `prototypes/` (excluded dir), and skips commented-out calls (lines starting with `#`, `//` or `REM `). It scans `*.py`, `*.gd`, `*.sh` and `*.bat` only.
 
 ---
 
@@ -57,14 +59,16 @@
 
 *Changed by story 037 (replaces the planned list).*
 
-- `tools/blender/export_track.py` (new): the exporter (checks, kk_layer stamp, curve expansion, mover keys, atomic write)
-- `tools/blender/make_fixtures.py` (new): the fixture script and the exporter's broken scenes (`--cases`)
+- `tools/blender/export_track.py` (new): the exporter (checks, kk_layer stamp, curve expansion, mover keys, atomic write, scene state restored after each run)
+- `tools/blender/make_fixtures.py` (new): the fixture script (`--cases` hands over to `make_fixture_cases.py`)
+- `tools/blender/make_fixture_cases.py` (new): the exporter's test scenes (broken scenes, boundary pairs, pass cases)
 - `tools/blender/common.py` (changed): `user_args`, `read_tres_numbers`, `write_text_atomic` appended
 - `tools/core_greps.sh` (changed): rule "no export_scene.gltf call outside tools/blender/"
 - `tests/integration/pipeline/fixtures/` (new, committed): `asymmetric_track.glb`, `far_vertex.glb`, `mover_track.glb`, `failing_unknown_surface.glb`, each with its `.glb.import` (story 036 preset minus `import_script/path`), and `fixtures.json` (Blender-side values)
+- `tests/integration/pipeline/pipeline_test_tools.gd` (new, + `.uid`): shared tool paths, a process runner with a deadline, scratch removal, the .glb normaliser
 - `tests/integration/pipeline/exporter_round_trip_test.gd` (new, + `.uid`): round trips on the imported fixtures, and the grep rule
-- `tests/integration/pipeline/blender_export_test.gd` (new, + `.uid`): Blender runs (regeneration, CLI, broken scenes, schema reader under Blender's Python)
-- `production/qa/evidence/core-rebuild-story-037/` (new): run outputs, Blender logs, mutation pass
+- `tests/integration/pipeline/blender_export_test.gd` (new, + `.uid`): Blender runs (regeneration, CLI, test scenes, schema reader under Blender's Python)
+- `production/qa/evidence/core-rebuild-story-037/` (new): run outputs, Blender logs, mutation passes (first run and `revise_*`)
 
 ## QA Test Cases
 
