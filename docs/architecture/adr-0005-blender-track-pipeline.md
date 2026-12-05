@@ -7,10 +7,10 @@ Accepted (owner, 2026-11-22)
 2026-11-22
 
 ## Last Verified
-2026-11-22; v3.1 hash rule checked against `src/networking/race_config.gd` on 2026-12-04
+2026-11-22; v3.1 hash rule checked against `src/networking/race_config.gd` on 2026-12-04; v3.2 flag list and shared start frame checked against `tools/blender/export_track.py` (`EXPORT_FLAGS`, the movers check) on 2026-12-05
 
 ## Decision Makers
-Drafted v1 by tools-programmer (subagent) from the collision and Blender round-trip spike (`prototypes/collision-spike/REPORT.md` Q4 and Recommendations, `out/q4_post_import.txt`, `out/q4_runtime.txt`) and from a re-run of the spike's read-only `blender/probe_exporter.py` on Blender 5.3, 2026-11-22. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It moves the course derivation into ADR-0004's `CourseBuilder` and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds NV-16, distinct per-object resource ids, a builder-aware `bake_key`, and corrects capsule conversion and stale text. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-046 (built and reviewed code); status unchanged. It adds one rule to §6: package hashes are lowercase hex, compared case-sensitively by ADR-0006's `check_package`.
+Drafted v1 by tools-programmer (subagent) from the collision and Blender round-trip spike (`prototypes/collision-spike/REPORT.md` Q4 and Recommendations, `out/q4_post_import.txt`, `out/q4_runtime.txt`) and from a re-run of the spike's read-only `blender/probe_exporter.py` on Blender 5.3, 2026-11-22. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It moves the course derivation into ADR-0004's `CourseBuilder` and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds NV-16, distinct per-object resource ids, a builder-aware `bake_key`, and corrects capsule conversion and stale text. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-046 (built and reviewed code); status unchanged. It adds one rule to §6: package hashes are lowercase hex, compared case-sensitively by ADR-0006's `check_package`. **v3.2 (2026-12-05)** records an owner decision of 2026-12-05 from story 037 (status unchanged, still Accepted): `export_current_frame=True` joins the §3 export flag list, and every mover is exported at the shared start frame (movers share the start frame; §2 Movers, §3).
 
 **Review status:**
 - **godot-specialist:** probes ran (`prototypes/collision-spike/out/probe_adr45_*`); their verdicts are in the NV table below. The full validation review (step 5.5) is NOT ASSESSED.
@@ -235,6 +235,7 @@ LoadedTrack: TrackCollisionData (mirrored() if asked) · CourseData (mirrored() 
 
   Sampling every frame keeps Blender's curves within one frame's linear segment. ADR-0002 evaluates movers as piecewise linear in position and slerp in rotation.
 - **The exporter fails** when the first and last poses differ (loop closure) by more than `loop_pos_m` / `loop_rot_deg`, or when the empty has no animation.
+- **Movers share the start frame** (v3.2, owner decision 2026-12-05): every mover is exported at the shared start frame, so all mover actions start on the same frame (§3, `export_current_frame`).
 - **glTF animation is not exported** (`export_animations=False`). Keys travel in the extras only, so the imported scene has no `AnimationPlayer` to fight `mover_pose`.
 - **The baker converts the keys** to Godot space with the same basis change as glTF. Position `(x, y, z)` → `(x, z, −y)`; basis B → C·B·C⁻¹, with C the map `(x, y, z) → (x, z, −y)`.
 - **Size conversion.** Blender full size `(sx, sy, sz)` becomes Godot half extents `(sx/2, sz/2, sy/2)` (the axis swap of the basis change). A **cylinder** keeps `radius` and `half_height = kk_height / 2`. A **capsule** converts as `half_height = (kk_height - 2 * kk_radius) / 2`, because ADR-0002's `half_height` is the half-length of the segment between the cap centres; `kk_height` is the total height including the caps, and a capsule with `kk_height < 2 * kk_radius` FAILs.
@@ -260,7 +261,7 @@ LoadedTrack: TrackCollisionData (mirrored() if asked) · CourseData (mirrored() 
   - `.NNN` material suffixes and the material pattern;
   - applied transforms on Ground and Walls; negative determinant;
   - `ARROWS` empties, empty scale (including `area` and mover empties; a mover with scale ≠ 1 at any sampled frame);
-  - mover animation and loop closure;
+  - mover animation and loop closure; one shared start frame for every mover action (v3.2);
   - object names ending in a Godot hint suffix (`-col`, `-colonly`, `-noimp`, …; NV-3);
   - unknown `kk_` keys (from `track_schema.json`);
   - the Blender version (WARN if not 5.3).
@@ -274,8 +275,10 @@ LoadedTrack: TrackCollisionData (mirrored() if asked) · CourseData (mirrored() 
   export_animations=False, export_skins=False, export_morph=False,
   export_cameras=False, export_lights=False,
   export_materials='EXPORT', export_texcoords=True, export_normals=True,
-  export_hierarchy_full_collections=False
+  export_hierarchy_full_collections=False,
+  export_current_frame=True      # v3.2: export at the frame the exporter sets, the movers' shared start frame
   ```
+- **Movers share the start frame (v3.2, owner decision 2026-12-05).** Every mover is exported at the shared start frame: all mover actions must start on the same frame, the exporter sets the scene to that frame before export, and `export_current_frame=True` makes each mover node its t = 0 key (the default, False, evaluates frame 0). Mover actions that start on different frames FAIL (`EXPORT_TRACK FAIL movers`). This is what makes §2's cross-check (the converted key at t = 0 equals the imported mover node) hold.
 - **Atomic write:** it writes `<out>.tmp.glb`, then `os.replace` onto `<out>`. A failed check writes nothing.
 - **`--check`** runs the checks without exporting.
 - **Exit status:** 1 on any FAIL (NV-9). The wrapper reads the lines anyway.

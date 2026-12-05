@@ -7,10 +7,10 @@ Accepted (owner, 2026-11-22)
 2026-11-22
 
 ## Last Verified
-2026-11-22; v3.1 text checked against `src/core/course/` on 2026-12-04; v3.2 §14 signature checked against `src/core/course/course_builder.gd` and `course_build_context.gd` on 2026-12-04; v3.3 notes (§6, §9, §10, §14) checked against `src/core/course/course_builder.gd` on 2026-12-04
+2026-11-22; v3.1 text checked against `src/core/course/` on 2026-12-04; v3.2 §14 signature checked against `src/core/course/course_builder.gd` and `course_build_context.gd` on 2026-12-04; v3.3 notes (§6, §9, §10, §14) checked against `src/core/course/course_builder.gd` on 2026-12-04; v3.4 §4 step 6 and the `max_lap` / `new_lap` rule (§5) checked against `native/src/course/course_tables.cpp` (`wrong_way_update`, `relocate_progress`, `line_forward`) on 2026-12-05; the v3.4 refused-crossing restore (§5) is ahead of the code on 2026-12-05 (`line_backward` still sets `key_next = key_groups.size()`)
 
 ## Decision Makers
-Claude (ai-programmer, autonomous mode, owner-authorized) drafted v1 from `architecture.md`, ADR-0001, ADR-0002 and a read of the frozen code. The frozen code was read as reference only. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It fixes the seam with ADR-0005 (Course Data owns the derivation: §14 `CourseBuilder`), and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds `CourseBuildSettings` (the builder no longer depends on pipeline classes), sources for `closed` and fork/merge, and updates the record of the probes. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-030 (built and reviewed code); status unchanged. It changes: the default `next` link (§3), authored poses in the Godot frame (§3), key coverage, respawn ties, gate 0's wrapped default respawn and reachability (§3, §9, §13; gate 0's respawn is an amendment, §9), the `CourseCheckLine` shape (§14) and `grid_pose` → `grid_pose_at` (Key Interfaces, ADR-0007 keeps-list, diagram). **v3.2 (2026-12-04)** is an owner-approved amendment from story 030; status unchanged. `build()` takes an optional fourth argument, a `CourseBuildContext` (the `SurfaceSet`, the vehicles for the largest kart radius, the mover definitions), and `CourseBuildSettings` gains the four story-030 fields (§14). **v3.3 (2026-12-04)** records the owner's decisions from the story 030 review (status unchanged, still Accepted). It covers: how route widths and edge spans are baked (§6); the run-up rule, hazard inflation and the group-0 wrap allowance (§9); the grid spacing capsule (§10); and the bump capsule read from the build context (§14).
+Claude (ai-programmer, autonomous mode, owner-authorized) drafted v1 from `architecture.md`, ADR-0001, ADR-0002 and a read of the frozen code. The frozen code was read as reference only. **v2 (2026-11-22)** is the revision after the joint TD-ADR review of ADR-0004 and ADR-0005 (technical-director: CONCERNS on both). It fixes the seam with ADR-0005 (Course Data owns the derivation: §14 `CourseBuilder`), and applies the owner-side decisions logged with that review. **v3** applies the TD re-review of v2. It adds `CourseBuildSettings` (the builder no longer depends on pipeline classes), sources for `closed` and fork/merge, and updates the record of the probes. **v3.1 (2026-12-04)** is an owner-approved alignment with stories 028-030 (built and reviewed code); status unchanged. It changes: the default `next` link (§3), authored poses in the Godot frame (§3), key coverage, respawn ties, gate 0's wrapped default respawn and reachability (§3, §9, §13; gate 0's respawn is an amendment, §9), the `CourseCheckLine` shape (§14) and `grid_pose` → `grid_pose_at` (Key Interfaces, ADR-0007 keeps-list, diagram). **v3.2 (2026-12-04)** is an owner-approved amendment from story 030; status unchanged. `build()` takes an optional fourth argument, a `CourseBuildContext` (the `SurfaceSet`, the vehicles for the largest kart radius, the mover definitions), and `CourseBuildSettings` gains the four story-030 fields (§14). **v3.3 (2026-12-04)** records the owner's decisions from the story 030 review (status unchanged, still Accepted). It covers: how route widths and edge spans are baked (§6); the run-up rule, hazard inflation and the group-0 wrap allowance (§9); the grid spacing capsule (§10); and the bump capsule read from the build context (§14). **v3.4 (2026-12-05)** records three owner decisions of 2026-12-05 (status unchanged, still Accepted): wrong way is latched and `relocate` resets it (§4 step 6 and Relocation, story 031); the undo of a refused line crossing restores the saved `refused_key_next` instead of every key, so a wiggle no longer earns the lap (§5, story 032); `CourseProgress` holds `max_lap` and `new_lap`, and Lap & Position consumes them (§5, story 032).
 - **godot-specialist:** probes ran (`prototypes/collision-spike/out/probe_adr45_*`): the `.res` round trip and cache identity are VERIFIED, with the findings recorded in Engine Compatibility. The full validation review (step 5.5) is NOT ASSESSED.
 - **technical-director (TD-ADR):** v1 CONCERNS (joint review with ADR-0005). v2 addresses every required item; the v2 re-review returned CONCERNS (narrow text edits), applied in v3; a re-review of v3 is NOT ASSESSED. `review_mode` is `full`, so both reviews are required before acceptance.
 - **Owner approval:** the ADR-0001 §9 amendment in §15 (tools may run the frozen game to produce reference data) was approved by the owner on 2026-11-22 (recorded in ADR-0001).
@@ -221,14 +221,15 @@ The defaults marked "—" are not chosen here. Story 023 sets them, starting fro
 - the cursor (`gate`, `link`);
 - `s` (the raw in-lap value from the sector, in [0, `lap_length`));
 - `distance` (smoothed race distance, continuous across laps);
-- `lap`, `key_next`, `invalid_wraps`, `rejected_crossings`;
-- `back_run` and `wrong_way`;
+- `lap`, `max_lap`, `key_next`, `refused_key_next`, `invalid_wraps`, `rejected_crossings` (v3.4: `max_lap` and `refused_key_next`, §5);
+- `back_run`, `forward_run` and `wrong_way` (v3.4: `forward_run`, step 6);
 - `off_course`;
 - `safe_gate`.
 
 **Per-tick outputs**
 - `line_crossed`: +1, −1 or 0;
-- `crossing_rejected`: bool.
+- `crossing_rejected`: bool;
+- `new_lap`: bool (v3.4, §5).
 
 Lap & Position reads these after the call. There are no signals on the per-tick path, which also avoids RefCounted signal cycles (`.claude/rules/godot-refcount.md`).
 
@@ -249,15 +250,18 @@ Lap & Position reads these after the call. There are no signals on the per-tick 
    - distance = prev + clamp(raw − prev, −allow, +allow), where allow = `progress_rate_cap` × moved + `progress_slack`. This is the frozen `limit_progress` rule.
    - It is applied to a quantity that is already continuous across a valid line crossing, so no wrap handling is needed.
    - Smoothing is **skipped (snap)** on a lap-rule event that is not a valid forward crossing (rejected crossing, backward line crossing) and on `relocate`.
-6. **Wrong way.**
-   - Δ = distance − prev.
-   - Δ < 0 adds −Δ to `back_run`.
-   - Forward travel subtracts from `back_run`, and passing `wrong_way_clear` resets it.
-   - `wrong_way = back_run ≥ wrong_way_distance`.
+6. **Wrong way** (amended v3.4, 2026-12-05, owner decision 2026-12-05, story 031: the flag is **latched**). Two per-kart runs, `back_run` and `forward_run`, both ≥ 0:
+   - Δ = distance − prev. A tick that snapped or was held off course adds nothing (Δ is not applied).
+   - **Δ < 0:** `back_run += −Δ` and `forward_run = 0`.
+   - **Δ > 0:** `back_run = max(0, back_run − Δ)` and `forward_run += Δ`. If `forward_run ≥ wrong_way_clear`, then `back_run = 0` and `wrong_way = false`.
+   - **Set:** after either branch, if `back_run ≥ wrong_way_distance`, then `wrong_way = true`.
+   - **Latched:** once set, `wrong_way` stays true until it is cleared by the `forward_run ≥ wrong_way_clear` rule above. Falling below `wrong_way_distance` does not clear it.
+   - `relocate` resets `back_run`, `forward_run` and `wrong_way` (to 0, 0, false).
    - It is computed from distance only, so a kart sliding backwards counts and a kart turned around but standing still does not.
+   - Source: `native/src/course/course_tables.cpp` `wrong_way_update` and `relocate_progress`. This replaces the v3.3 reading `wrong_way = back_run ≥ wrong_way_distance`, which was not latched.
 7. **Safe gate.** If `safe`, `safe_gate` is set to the cursor's gate.
 
-**Relocation.** `relocate(p, sector_gate, sector_link, position)` is used on respawn and teleport. It sets the cursor with no search, credits no crossings, keeps the key state (the frozen `LapCounter.resync` rule: a kart placed past a key it never crossed must still cross it) and snaps `distance`. `relocate_search(p, position)` does a full search for cases without a baked sector.
+**Relocation.** `relocate(p, sector_gate, sector_link, position)` is used on respawn and teleport. It sets the cursor with no search, credits no crossings, keeps the key state (the frozen `LapCounter.resync` rule: a kart placed past a key it never crossed must still cross it) and snaps `distance`. It resets the wrong-way state: `back_run = 0`, `forward_run = 0`, `wrong_way = false` (v3.4, owner decision 2026-12-05, step 6). `relocate_search(p, position)` does a full search for cases without a baked sector.
 
 **Cost.** In the common tick, a kart stays in one sector and pays two plane distances and one frame lerp. Crossing a gate adds one candidate evaluation per link, so the update is O(1) amortised.
 
@@ -265,16 +269,21 @@ Lap & Position reads these after the call. There are no signals on the per-tick 
 **The lap rule** ports `LapCounter` (stories 001 and 003), driven by gate crossings instead of an `s` wrap:
 - **Forward across a key group** that equals `key_groups[key_next]`: `key_next += 1`.
 - **Forward across group 0:**
-  - if `key_next == key_groups.size()`, then `lap += 1` and `line_crossed = +1`;
-  - otherwise `rejected_crossings += 1`, `invalid_wraps += 1` and `crossing_rejected = true`.
+  - if `key_next == key_groups.size()`, then `lap += 1` and `line_crossed = +1`; if now `lap > max_lap`, then `max_lap = lap` and `new_lap = true` (v3.4, below);
+  - otherwise (refused) `refused_key_next = key_next`, then `rejected_crossings += 1`, `invalid_wraps += 1` and `crossing_rejected = true`.
   - Either way, `key_next = 0`.
 - **Backward across group 0:**
-  - if `invalid_wraps > 0`, then `invalid_wraps −= 1`;
-  - otherwise `lap −= 1` and `line_crossed = −1`.
-  - Then `key_next = key_groups.size()`.
+  - if `invalid_wraps > 0` (undoing a refused crossing), then `invalid_wraps −= 1` and `key_next = refused_key_next`;
+  - otherwise `lap −= 1`, `line_crossed = −1` and `key_next = key_groups.size()` (`max_lap` is unchanged).
 - **Backward across** `key_groups[key_next − 1]`: `key_next −= 1`.
 
-**Lap & Position** (Feature) owns everything built on these counts: `max_lap` ("a lap counts only the first time it is reached"), lap times, finish and events.
+**Amended v3.4 (2026-12-05, owner decision 2026-12-05, story 032), the refused-crossing wiggle.** The undo of a refused forward line crossing restores the key state the kart had before the refusal, so the kart must still cross the key it missed.
+- `CourseProgress` holds one saved value, `refused_key_next` (starts at 0 on a fresh state and on the grid).
+- **Deliberate change from the frozen game.** The frozen `LapCounter` set `key_next = key_groups.size()` on that undo, so a wiggle (cut past a key, cross the line and be refused, reverse over it, cross again) earned the lap. That rule is not ported.
+- **Stacked refusals.** There is one saved value, not a stack. With two refusals in a row the second save holds 0, so undoing both restores 0. This never gives the kart more keys than it had.
+- Reference: `production/qa/evidence/core-rebuild-story-032/revise_wiggle_options.md`, option (a).
+
+**Amended v3.4 (2026-12-05, owner decision 2026-12-05, story 032), `max_lap` ownership.** Course Data's `CourseProgress` holds `max_lap` ("a lap counts only the first time it is reached", the frozen `LapCounter.max_lap`) and the per-tick `new_lap` flag (a valid forward line crossing reached a lap above `max_lap`). A backward line crossing lowers `lap` but never `max_lap`. **Lap & Position** (Feature) consumes `max_lap` and `new_lap` and owns lap times, finish, ranking and their events.
 
 **Ranking** (Lap & Position):
 - Finished karts come first, ordered by finish time.
@@ -451,9 +460,10 @@ Blender empties + curves ──glTF──▶ ADR-0005 import (parse → CourseAu
         ▼                         RouteCursor.locate                 ▼                    ▼
  CourseProgress (per kart)        ▼                               Items              Fall & Respawn, Race Session
   cursor, s, distance, lap,    CPU Racers (never CollisionQuery)
-  key_next, wrong_way, safe_gate
+  max_lap, new_lap, key_next,
+  wrong_way, safe_gate
         ▼
- Lap & Position (max_lap, times, finish, ranking) ──▶ HUD · wire (lap, distance via ADR-0006) · broadphase
+ Lap & Position (times, finish, ranking) ──▶ HUD · wire (lap, distance via ADR-0006) · broadphase
 ```
 
 ### Key Interfaces
@@ -491,9 +501,9 @@ func respawn_pose(p: CourseProgress, fallback: bool) -> Transform3D
 func respawn_sector(p: CourseProgress, fallback: bool) -> Vector2i   # (gate, link) for relocate
 func grid_pose_at(slot: int) -> Transform3D        # v3.1: renamed from grid_pose (the field grid_pose is the array)
 
-class_name CourseProgress extends RefCounted   # gate, link, s, distance, lap, key_next, invalid_wraps,
-                                               # rejected_crossings, back_run, wrong_way, off_course,
-                                               # safe_gate; per tick: line_crossed, crossing_rejected
+class_name CourseProgress extends RefCounted   # gate, link, s, distance, lap, max_lap, key_next, refused_key_next,
+                                               # invalid_wraps, rejected_crossings, back_run, forward_run, wrong_way,
+                                               # off_course, safe_gate; per tick: line_crossed, crossing_rejected, new_lap (v3.4)
 class_name RouteCursor extends RefCounted      # sample hint; func locate(r, position, out: RouteLocation) -> void
 class_name RouteLocation extends RefCounted    # along, lateral, vertical, outside, sample
 class_name RouteSample extends RefCounted      # position, tangent, up, right, half_left, half_right,

@@ -8,7 +8,7 @@ Accepted (owner, 2026-11-22)
 
 ## Last Verified
 2026-11-22. v2 checks this ADR against ADR-0003 v4 and the godot-specialist probes on 4.8-beta3 (V1, V2, V3 and V5 verified; V4 still open).
-2026-12-04 (v2.2): Key Interfaces checked against the built `src/networking/` classes (stories 043-046). 2026-12-04 (v2.3): `NetMetrics` and `ClockSync.from_config` checked against the built classes (story 047).
+2026-12-04 (v2.2): Key Interfaces checked against the built `src/networking/` classes (stories 043-046). 2026-12-04 (v2.3): `NetMetrics` and `ClockSync.from_config` checked against the built classes (story 047). 2026-12-05 (v2.4): the exclusion path (`NetLink._exclude`: reason sent, then the peer dropped) and LOAD_FAILED's missing sender checked against `src/networking/net_link.gd`.
 
 ## Decision Makers
 - **v1:** drafted by Claude (network-programmer subagent).
@@ -17,6 +17,7 @@ Accepted (owner, 2026-11-22)
   - **godot-specialist probes** on 4.8-beta3: `prototypes/collision-spike/out/probe_adr6_codec.txt`, `probe_adr6_net.txt` and `probe_adr6_net2.txt`.
 - **v2.2 (2026-12-04):** owner-approved alignment with stories 043-047 (built and reviewed code). See the v2.2 note at the end; status unchanged.
 - **v2.3 (2026-12-04):** owner-approved alignment with story 047 (NetMetrics built, two NetConfig fields added). See the v2.3 note at the end; status unchanged.
+- **v2.4 (2026-12-05):** owner decision 2026-12-05 on OQ-1's interim behaviour (§6 step 4): until a lobby exists, a client refused or excluded at race start is sent the reason and disconnected. See the v2.4 note at the end; status unchanged.
 - **Decided provisionally (coordinator, v2):** OQ-1, OQ-2 and OQ-7 still need the owner's decision. OQ-4 is to be revisited before room codes (ADR-0008) open play to strangers.
 - **Acceptance** needs the owner's confirmation.
 
@@ -252,6 +253,8 @@ V3 verified what that means: clients see only peer 1, so every client message go
    - `finished` lists (slot, finish_time) for karts that have already finished; it is empty at a normal start;
    - `results_so_far` is also empty at a normal start. Both are filled for late joiners and spectators.
 4. **Refused or silent clients** (OQ-1, provisional, owner decision): their slots are excluded from that race, and they stay in the lobby with the reason shown.
+   - **v2.4 (2026-12-05, owner decision 2026-12-05): until a lobby exists**, a client refused or excluded at race start (a package mismatch, a version mismatch, no reply) receives the reason and is then **disconnected**. It must join again; story 056 carries this. Staying in the lobby with the reason shown returns when the lobby is built.
+   - **LOAD_FAILED (code 5) has no sender yet** (v2.4 note). The host maps it to a reason, but no client path sends it; the composition root that loads the package (story 056) will.
 5. **On receiving `race_go`**, every PC clears all `RemoteKartView`s (`RemoteKartSet.clear()`), so no record or epoch baseline from a previous race survives.
 6. **Race time** = synced session time − `race_epoch`.
    - **Tick 0 is the grid tick**, at race time 0, and racing starts at **`go_tick`**.
@@ -820,7 +823,7 @@ v2.2: `sample_into` no longer exists; `sample_into_packed` is in the block above
 
 | ID | Question | v2 answer | Status |
 |---|---|---|---|
-| OQ-1 | A client refused at race start | Exclude it from that race; it stays in the lobby with the reason shown | **Owner decision**, provisional |
+| OQ-1 | A client refused at race start | Exclude it from that race; it stays in the lobby with the reason shown. Interim until a lobby exists (v2.4, owner decision 2026-12-05): it receives the reason and is disconnected, and must join again (story 056) | **Owner decision**, provisional |
 | OQ-2 | A client that disconnects mid-race | Park the kart for A2 (drawn disconnected, contact-ineligible); a bot takeover may come later | **Owner decision**, provisional |
 | OQ-3 | Contact eligibility of an extrapolated remote kart | Accepted in ADR-0003 v4: `contact_eligible` = 0 for STALE, EMPTY, extrapolated > `contact_extrapolation_max` (0.1 s) | Resolved |
 | OQ-4 | Validation boundary under owner authority | For A2, plausibility is logged only, plus the hard drops (ownership per kind, finite values, tick skew) | Provisional; **revisit with security-engineer before room codes open play to strangers** |
@@ -862,3 +865,8 @@ Status unchanged (Accepted). The wire format and VERSION 10 are unchanged.
 - **NetConfig:** `teleport_jump_speed` (120 m/s) and `anomaly_log_interval` (1 s) are NetConfig fields (core `net_config.tres`), as the Sync parameters table planned; `NetMetrics` reads them from the config at use (owner decision on the story 047 review).
 - **Key Interfaces:** `NetMetrics` now shows the built class: `record_prediction` takes a 4th `now` argument (the rate limit needs it, the class reads no clock); `forget_peer`, `note_anomaly -> bool`, `flush_anomaly_log` and an injected `log_line` Callable are added. `record_bytes` and `close_window` are still to come in story 048. `ClockSync.from_config(cfg)` replaces "constructor args until story 047".
 - `race_ready_timeout`, `race_epoch_lead` and `max_tick_skew` (§7) are not in NetConfig yet; story 048 confirms them with the owner.
+
+## v2.4 note (owner decision, 2026-12-05)
+Status unchanged (Accepted). The wire format and VERSION 10 are unchanged.
+- **§6 step 4, OQ-1 interim (owner decision 2026-12-05):** there is no lobby yet. Until there is, a client refused or excluded at race start (package mismatch, version mismatch, no `race_ready` reply) receives the reason (`race_excluded` with the host's wording, or the version answer of the handshake) and is then **disconnected**. It must join again; story 056 carries this. The OQ-1 answer (stay in the lobby with the reason shown) returns when the lobby is built.
+- **LOAD_FAILED (code 5) has no sender yet.** `NetLink` maps the code to a reason on the host, but no client path sends it; the composition root that loads the package (story 056) is where it will come from.

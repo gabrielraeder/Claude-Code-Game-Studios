@@ -3,7 +3,7 @@
 ---
 **Status**: Draft (level-designer view, partly reverse-documented; pending owner review)
 **Source**: `src/legacy/test_track/lap_counter.gd` (`update`, `_pass_forward`, `_pass_backward`, `reset`, `resync`); `src/legacy/test_track/track_model.gd` (checkpoint placement lines 430-432, `respawn_pose`, `limit_progress`); `src/legacy/test_track/track_data.gd` (respawn, fall and progress fields); `src/legacy/vehicle/kart_sim.gd` (`_respawn`, `_start_sinking`, safe-point update in `tick`, `_fell_off`); `src/legacy/main.gd` (grid placement, lines 1121-1123); `assets/data/net/net_config.tres` (`grid_row_spacing`, `grid_lateral`); `assets/data/ai/bot_set.tres` (`shortcut_chance`, `branch_factor`); `assets/tracks/castle_circuit/castle_circuit.tres`, `assets/tracks/dungeon_depths/dungeon_depths.tres` (branches, hazards, surfaces, respawn values); generators `tools/gen_castle_circuit.py`, `tools/gen_dungeon_depths.py`; evidence `production/qa/evidence/story-008-elevation-evidence.md`, `story-009-moving-hazards-evidence.md`
-**Rebuild contract**: `docs/architecture/adr-0004-course-data-format.md` (v3, Proposed) — the source of truth for every rule in §3.1-§3.3; `docs/architecture/adr-0005-blender-track-pipeline.md` (Proposed) — the `kk_*` authoring table, curve expansion, auto-gates
+**Rebuild contract**: `docs/architecture/adr-0004-course-data-format.md` (v3.4, Accepted) — the source of truth for every rule in §3.1-§3.3; `docs/architecture/adr-0005-blender-track-pipeline.md` (v3.2, Accepted) — the `kk_*` authoring table, curve expansion, auto-gates
 **Date**: 2026-11-22
 **Verified By**: pending owner review
 **Implementation Status**: The frozen 2.5D game answers these questions from one spline (`TrackModel`). The new-core `CourseData` is Not Started (systems-index row 3; story 023 builds it, story 024 the Blender path, story 025 migrates Castle and Dungeon)
@@ -260,22 +260,38 @@ A full search credits no gate it skipped, **so an illegal jump earns nothing** (
 | Event | Effect |
 |---|---|
 | Forward across the key group `key_groups[key_next]` | `key_next += 1` |
-| Forward across group 0, all keys crossed | `lap += 1`, `line_crossed = +1` |
-| Forward across group 0, a key missing | `rejected_crossings += 1`, `invalid_wraps += 1`, `crossing_rejected = true` |
+| Forward across group 0, all keys crossed | `lap += 1`, `line_crossed = +1`; if `lap > max_lap`: `max_lap = lap`, `new_lap = true` |
+| Forward across group 0, a key missing (refused) | `refused_key_next = key_next`; `rejected_crossings += 1`, `invalid_wraps += 1`, `crossing_rejected = true` |
 | Either forward crossing of group 0 | `key_next = 0` |
-| Backward across group 0 | if `invalid_wraps > 0`: `invalid_wraps −= 1`; else `lap −= 1`, `line_crossed = −1`. Then `key_next = key_groups.size()` |
+| Backward across group 0, `invalid_wraps > 0` (undoing a refusal) | `invalid_wraps −= 1`, `key_next = refused_key_next` |
+| Backward across group 0, `invalid_wraps = 0` | `lap −= 1`, `line_crossed = −1`, `key_next = key_groups.size()`; `max_lap` unchanged |
 | Backward across `key_groups[key_next − 1]` | `key_next −= 1` |
 
-Lap & Position owns `max_lap` ("a lap counts only the first time it is reached"), lap times and finish
-(frozen `LapCounter._reached_new_lap`). Lap count per race is **not** Course Data: the frozen value is
+**The refused-crossing wiggle (owner decision 2026-12-05, story 032; ADR-0004 v3.4 §5).** Undoing a
+refused line crossing puts the kart back in the key state it had before the refusal, so it must still
+cross the key it missed. This deliberately changes the frozen game's rule, which restored
+`key_next = key_groups.size()` (every key) on that undo and so let a wiggle — cut past a key, cross the
+line (refused), reverse over it, cross again — earn the lap. There is one saved value, not a stack: with
+two stacked refusals the restore is 0, never more keys than the kart had. Reference:
+`production/qa/evidence/core-rebuild-story-032/revise_wiggle_options.md`, option (a).
+
+**`max_lap` ownership (owner decision 2026-12-05, story 032; ADR-0004 v3.4 §5).** Course Data's
+`CourseProgress` holds `max_lap` ("a lap counts only the first time it is reached", the frozen
+`LapCounter.max_lap`) and `new_lap` (per tick: a valid forward line crossing reached a lap above
+`max_lap`, the frozen `LapCounter._reached_new_lap`). Lap & Position consumes them and owns lap times,
+finish and ranking events. Lap count per race is **not** Course Data: the frozen value is
 `lap_count = 3` on both tracks (`castle_circuit.tres`, `dungeon_depths.tres`); on the new core it lives
 in the `TrackDef` catalog or Race Flow (INTENT UNKNOWN which; see Open decisions).
 
 #### 3.3.3 Wrong way
 
-Computed from race `distance` only (ADR-0004 §4 step 6): backward movement accumulates `back_run`;
-forward travel reduces it and passing `wrong_way_clear` resets it; `wrong_way = back_run ≥
-wrong_way_distance`. A kart sliding backwards counts; one turned around but standing still does not.
+Computed from race `distance` only (ADR-0004 v3.4 §4 step 6; **latched**, owner decision 2026-12-05,
+story 031). Backward movement adds to `back_run` and zeroes `forward_run`. Forward movement reduces
+`back_run` (never below 0) and adds to `forward_run`; once `forward_run ≥ wrong_way_clear`, `back_run`
+is reset to 0 and `wrong_way` is cleared. `wrong_way` becomes true when `back_run ≥ wrong_way_distance`
+and then **stays true** until it is cleared that way. A respawn or teleport (`relocate`) resets
+`back_run`, `forward_run` and `wrong_way`. A kart sliding backwards counts; one turned around but
+standing still does not.
 The two distances are not chosen yet (story 023 sets them, ADR-0004 §2).
 
 #### 3.3.4 Ranking
@@ -527,7 +543,7 @@ cost* = time lost versus the main line when the attempt fails (sink and respawn,
 
 | Consumer | Reads | Notes |
 |---|---|---|
-| Lap & Position (row 11) | `CourseProgress` `lap`, `distance`, `line_crossed`, `crossing_rejected`, `wrong_way` | Owns `max_lap`, lap times, finish, ranking events |
+| Lap & Position (row 11) | `CourseProgress` `lap`, `max_lap`, `new_lap`, `distance`, `line_crossed`, `crossing_rejected`, `wrong_way` | Course Data holds `max_lap` and `new_lap` (owner decision 2026-12-05, story 032); Lap & Position consumes them and owns lap times, finish, ranking events |
 | Fall & Respawn (row 12) | `respawn_pose`, `safe_gate`, `relocate`, `FALL_BOUNDARY` areas | Decides `safe` and `fallback`; owns sink, fall and immunity timings |
 | CPU Racers (row 16) | Routes, samples, spans, `branch_type`, `min_speed`, `min_boost`, hints | Never `CollisionQuery` |
 | Items (row 15) | `box_pose`, `box_route`, `box_along`, `item` routes, `along_for_s` | Projectile collision uses `CollisionQuery` |
@@ -649,18 +665,29 @@ pure execution skill: a blind attempt succeeds with p = 1 − 0.43 = 0.57 — th
 the cycle — so blind use loses: EV = 0.57 × 1.09 − 0.43 × 3.8 = 0.62 − 1.63 = −1.01 s. "Blind use
 loses, by design", story 009.)
 
-### 4.6 Wrong way (ADR-0004 §4 step 6)
+### 4.6 Wrong way (ADR-0004 v3.4 §4 step 6; latched, owner decision 2026-12-05)
 
 ```
-Δ = distance − prev
-if Δ < 0: back_run += −Δ
-else:     back_run = max(0, back_run − Δ); passing wrong_way_clear resets back_run to 0
-wrong_way = back_run ≥ wrong_way_distance
+Δ = distance − prev                      # not applied on a snapped or held (off-course) tick
+if Δ < 0:
+    back_run   += −Δ
+    forward_run = 0
+elif Δ > 0:
+    back_run    = max(0, back_run − Δ)
+    forward_run += Δ
+    if forward_run ≥ wrong_way_clear:
+        back_run  = 0
+        wrong_way = false
+if back_run ≥ wrong_way_distance:
+    wrong_way = true                     # latched: stays true until cleared by the forward_run rule
+
+relocate:  back_run = 0, forward_run = 0, wrong_way = false
 ```
 
-INTENT UNKNOWN: whether "passing `wrong_way_clear`" means cumulative forward travel since the last
-backward step; ADR-0004 does not say. `wrong_way_distance` and `wrong_way_clear` defaults are set by
-story 023.
+`forward_run` is the forward travel since the last backward step, so "passing `wrong_way_clear`"
+means that much unbroken forward travel (resolved by the owner decision of 2026-12-05, story 031;
+source `native/src/course/course_tables.cpp` `wrong_way_update` and `relocate_progress`).
+`wrong_way_distance` and `wrong_way_clear` defaults are set by story 023.
 
 ---
 
@@ -670,7 +697,7 @@ story 023.
 |---|---|---|---|
 | E1 | A kart reverses over the line and drives forward again | Backward crossing: `lap −= 1`, `key_next = key_groups.size()`; forward again: `lap += 1`, but `max_lap` does not grow, so no new lap is reached | ADR-0004 §5; `lap_counter.gd` |
 | E2 | A kart cuts across an infield, skipping a key group | It goes off course (outside > `lost_distance`), progress is held, and a full search credits no skipped gate; if it reaches the line, the crossing is rejected (`invalid_wraps += 1`) | ADR-0004 §4-§5 |
-| E3 | After a rejected crossing, the kart backs over the line | `invalid_wraps −= 1`, lap unchanged (the rejected crossing is undone, not a real lap) | ADR-0004 §5; `lap_counter.gd` lines 121-122 |
+| E3 | After a rejected crossing, the kart backs over the line | `invalid_wraps −= 1`, lap unchanged (the rejected crossing is undone, not a real lap); `key_next` is restored to the saved `refused_key_next` (see E21) | ADR-0004 §5; `lap_counter.gd` lines 121-122 |
 | E4 | A kart is respawned past a key it never crossed (bad authoring) | `relocate` keeps the key state, so it must still cross that key; the bake prevents it (respawn `s` ≤ `gate_s`) | ADR-0004 §4, §9 |
 | E5 | A shortcut bypasses a key group and its chain lacks that group | Bake FAIL (key coverage of every path); the track is refused at import | ADR-0004 §3, §13 |
 | E6 | A branch's first or last point is more than `fork_merge_tolerance_m` from any route | Bake FAIL | ADR-0004 §2 |
@@ -688,6 +715,7 @@ story 023.
 | E18 | Course crosses itself at the same height and `kk_self_crossing` is false | Story 022's brute-force cross-check reports it; the author sets the flag | ADR-0004 Decision preamble |
 | E19 | Fewer or more than 12 grid empties, or a duplicate slot | Import FAIL | ADR-0005 §2 |
 | E20 | Two shortcuts' timed hazards would close together | Authoring rule 3.5.3-4 (≥ 2.75 s apart, frozen portcullis rule); not a bake check — Track Hazards' `track_check` check (17) covers it today (story 009) | story 009 evidence |
+| E21 | Wiggle at the line: a kart cuts past a key, crosses the line (refused), reverses over it and crosses again (also after a respawn behind the line) | The refusal saves `refused_key_next`; the backward undo does `invalid_wraps −= 1` and restores `key_next` to it, so the second forward crossing is refused again unless the kart has since crossed the missed key. The wiggle earns no lap (a deliberate change from the frozen game, where it did). With stacked refusals the restore is 0 | ADR-0004 v3.4 §5; owner decision 2026-12-05 (story 032) |
 
 ---
 
@@ -770,8 +798,8 @@ Each is verifiable by `track_check`, a `tests/unit/course/` test, or a scripted 
   shortcut is continuous (no step larger than `allow`, §4.3).
 - AC12. A scripted cut that skips a key group (teleport-free path across an infield) earns no lap at the
   line: `crossing_rejected = true`, `lap` unchanged.
-- AC13. Reverse over the line and forward again: `lap` goes n → n − 1 → n; `max_lap` unchanged; Lap &
-  Position emits no new lap.
+- AC13. Reverse over the line and forward again: `lap` goes n → n − 1 → n; `max_lap` unchanged;
+  `CourseProgress.new_lap` stays false on the second forward crossing (so Lap & Position emits no new lap).
 - AC14. Drive off each open edge: the kart respawns at the respawn of its last safe gate, `lap`
   unchanged, `distance` not greater than before the fall.
 - AC15. Fail the speed-gated jump: the kart respawns on main (fallback).
@@ -835,3 +863,4 @@ Each is verifiable by `track_check`, a `tests/unit/course/` test, or a scripted 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-11-22 | First draft (level-designer view): ADR-0004 v3 / ADR-0005 restated for authors; Castle and Dungeon course behaviour reverse-documented; MVP-cup authoring rules proposed |
+| 0.2 | 2026-12-05 | Owner decisions 2026-12-05 (ADR-0004 v3.4): wrong way is latched and `relocate` resets it (§3.3.3, §4.6; the §4.6 INTENT UNKNOWN is resolved, story 031); undoing a refused line crossing restores the saved `refused_key_next`, so a wiggle earns no lap (§3.3.2, Edge Case E21, story 032); `CourseProgress` holds `max_lap` and `new_lap`, Lap & Position consumes them (§3.3.2, §3.6, story 032) |
