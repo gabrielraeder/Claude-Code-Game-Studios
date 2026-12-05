@@ -42,6 +42,7 @@
 
 - I9 runs after the `CourseAuthoring` parse; I15 calls `CourseBuilder.build` (ADR-0004 §14).
 - I16 enforces ADR-0003's step-up rule (`max_step_up` = `probe_lift`, 0.5 m).
+- (d) Provisional numbers from story 036 must be confirmed or tuned here, with the reason recorded: those this story's checks use (`wall_route_max_dist_m`, `wall_route_max_dy_m`, `wall_flat_normal_y` for I9; `probe_max_drop_m` for I11; `visual_gap_max_m` for the mesh track_check) in `assets/data/core/track_import_limits.tres`.
 
 ---
 

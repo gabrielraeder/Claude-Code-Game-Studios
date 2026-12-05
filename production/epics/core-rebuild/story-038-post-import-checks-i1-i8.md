@@ -38,6 +38,10 @@
 ## Implementation Notes
 
 - `track_post_import.gd` is an `EditorScenePostImport`; it loads core scripts by `preload("res://...")` path, never by `class_name` (NV-7).
+- (a) NV-10 (owner decision 2026-12-04): the package references the visual scene as an `ext_resource`, not only a path string, after checking it creates no import cycle; a test exports selectively (`export_filter="resources"` listing the package) and asserts the visual scene is packed (story 036 evidence: `production/qa/evidence/core-rebuild-story-036/nv_reruns/`).
+- (b) The baker reads key presence, not the defaulted value, for `kk_closed` (a route with header fields on both its first point and a `route_header` fails, ADR-0005 §2); the schema's `defaults` must not mask an absent key.
+- (c) `TrackBaker` and `track_post_import.gd` read the schema through `TrackSchema` by `preload("res://src/pipeline/track_schema.gd")`; add a grep (tools/core_greps.sh) that no `kk_*` key list or enum is restated outside the two readers (`src/pipeline/track_schema.gd`, `tools/blender/track_schema.py`).
+- (d) Provisional numbers from story 036 must be confirmed or tuned here, with the reason recorded: `min_extent_m`, `degenerate_area_m2`, `wall_route_max_dist_m`, `wall_route_max_dy_m`, `wall_flat_normal_y`, `probe_max_drop_m`, `visual_gap_max_m` (`assets/data/core/track_import_limits.tres`) and `loop_pos_m`, `loop_rot_deg`, `curve_expand_spacing_m` (`src/pipeline/track_schema.json`).
 
 ---
 

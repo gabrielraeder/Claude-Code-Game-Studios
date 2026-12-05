@@ -77,7 +77,7 @@ This ADR chooses an **editor-time import**:
 | NV-7 | **VERIFIED (probe):** instance methods of non-`@tool` data scripts run from the post-import script, so `@tool` is not required for that. **Decision kept:** every script the baker touches is still marked `@tool` (`src/core/course/*`, `src/data/surface_set.gd`, `surface_type.gd`, `wall_attr_set.gd`; additive per ADR-0001 §9), only as cheap insurance for the fresh-clone case (NV-15), where script classes are not yet registered. The post-import script loads them by `preload("res://…")` path, not by `class_name`. Story 024 proves it on a clean clone in CI. If NV-15 passes without `@tool`, drop the marks | If a script cannot be `@tool`, the baker gets that data through a `@tool` adapter that the post-import script constructs |
 | NV-8 | A string extra of about 40 KB (`kk_keys`) arrives intact. This design uses scalar and string extras only; arrays are avoided because they were not exercised | Split keys across `kk_keys_0..n` |
 | NV-9 | Blender: `scene.frame_set` + `matrix_world` sampling, collection iteration, and a non-zero process exit on failure (`--python-exit-code`, `sys.exit`) | The wrapper greps the `FAIL` lines whatever the exit code |
-| NV-10 | An export preset includes the visual `.glb` scene that the package references only by path string | Reference it as an `ext_resource`, after checking that this causes no dependency cycle during import |
+| NV-10 | An export preset includes the visual `.glb` scene that the package references only by path string. **FALSE for a selective export (story 036, `production/qa/evidence/core-rebuild-story-036/nv_reruns/`):** with `export_filter="resources"` path-string references are not followed, so the imported scene (`.godot/imported/<glb>-<hash>.scn`) and the `.glb.import` remap are not packed; the claim holds only under `all_resources` or an explicit include | **Taken (owner decision 2026-12-04):** story 038's baker references the visual scene as an `ext_resource`, after checking that this creates no import cycle |
 | NV-11 | `.glb.import` `[params]` written by a tool before the first import are honoured by `--import` | The author sets the preset once in the Import dock; track_check still verifies it |
 | NV-12 | Runtime `GLTFDocument` for user tracks: cost at 150k triangles, and the safety of loading untrusted files | Deferred. Its own ADR before user tracks ship |
 | NV-13 | `FileAccess.get_sha256(path)` on `res://` paths in editor and headless runs | `HashingContext` over the file bytes |
@@ -91,7 +91,7 @@ This ADR chooses an **editor-time import**:
 - **NV-14 observed:** a negative-scale object flips winding. The forbid rule is right.
 - **NV-5 settled as a silent failure:** returning `null` from `_post_import` prints no error and `--import` exits 0. Over an earlier good import the old imported scene stays and keeps loading. Success is decided **only** from the `TRACK_IMPORT RESULT` line (§4).
 - **NV-6 correction:** `ResourceSaver.save` to a temporary path then rename inside headless `_post_import` works. **Resource-valued meta does persist**, embedded in the imported scene, so the meta fallback is real.
-- **Unverified:** NV-1 (keep `art_src/.gdignore` as the real guard; re-test the setting in story 024), NV-10. **Deferred:** NV-12. **Open until story 024:** NV-15.
+- **Unverified:** NV-1 (keep `art_src/.gdignore` as the real guard; re-test the setting in story 024). **NV-10 FALSE for a selective export** (story 036 re-run, 2026-12-04): under `export_filter="resources"` a path-string reference is not followed, and neither the imported scene (`.godot/imported/<glb>-<hash>.scn`) nor the `.glb.import` remap is packed; it holds only under `all_resources` or an explicit include. Owner decision 2026-12-04: the fallback applies, story 038's baker references the visual scene as an `ext_resource` after checking it creates no import cycle. **Deferred:** NV-12. **Open until story 024:** NV-15.
 - **Surface names verified:** per-surface arrays with `surface_get_material(i).resource_name` give the material name per surface.
 - **Byte determinism:** fresh bakes differ by about 15 bytes when sub-resource ids are random and are byte-identical when `resource_scene_unique_id` is set per object from its position (§4). A re-save of a *loaded* copy is not byte-equal to the first save, so determinism is asserted on fresh bakes.
 
@@ -321,7 +321,7 @@ LoadedTrack: TrackCollisionData (mirrored() if asked) · CourseData (mirrored() 
 
 ### 5. Validation at import (every check runs; any FAIL or NOT ASSESSED refuses the file)
 
-Thresholds live in `TrackImportLimits` (`assets/data/core/track_import_limits.tres`), shared with track_check. The ±2 km bound is ADR-0001's constant, not a tunable.
+Thresholds live in `TrackImportLimits` (`assets/data/core/track_import_limits.tres`), shared with track_check. The ±2 km bound is ADR-0001's constant, not a tunable. The exporter-side numbers `loop_pos_m`, `loop_rot_deg` and `curve_expand_spacing_m` live in `src/pipeline/track_schema.json` instead (the Python exporter reads JSON, not a `.tres`; story 036).
 
 | ID | Check | FAIL when | WARN when |
 |---|---|---|---|

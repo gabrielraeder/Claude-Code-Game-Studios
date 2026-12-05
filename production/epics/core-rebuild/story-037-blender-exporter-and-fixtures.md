@@ -40,6 +40,7 @@
 ## Implementation Notes
 
 - Route curves are expanded into points by the exporter at `curve_expand_spacing_m`; the builder re-samples at `sample_spacing_m` (ADR-0004 §14).
+- `export_track.py` imports `tools/blender/track_schema.py` (the story 036 reader; `load()`, `problems()`, `full_match()`), and that reader is run under Blender 5.3's own Python (`blender --background --python ...`), not only system Python.
 
 ---
 
