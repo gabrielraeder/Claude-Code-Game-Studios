@@ -7,6 +7,7 @@
     "steer_gain": 6.0,
     "yaw_rate_gain": 15.0,
     "drift_rate_gain": 15.0,
+    "drift_land_ticks": 1.0,
     "tier_hold_ticks": 2.0,
     "hop_lead_m": 4.0,
     "hop_release_m": 6.0,
@@ -28,5 +29,5 @@
     "stuck_intervals": {"kind": "max", "max": 0}
   },
   "stuck": {"speed_below": 2.0, "longer_than_ticks": 60},
-  "headroom_ratio": 1.0
+  "headroom_ratio": 2.0
 }

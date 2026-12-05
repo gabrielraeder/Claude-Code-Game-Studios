@@ -51,7 +51,8 @@ PLACES = 6
 # A track_s step longer than this share of the loop is a wrap of the line, not a crossing.
 WRAP_SHARE = 0.5
 # Compensation counters the pilot writes into meta.json (tools/parity/README.md).
-COMPENSATION = ("racing_ticks", "guard_hold_ticks", "steer_saturated_ticks", "cross_track_rms_m")
+COMPENSATION = ("racing_ticks", "guard_hold_ticks", "tier_cap_ticks", "steer_saturated_ticks",
+                "cross_track_rms_m")
 
 
 def read_trace(path):

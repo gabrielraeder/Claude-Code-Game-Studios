@@ -40,11 +40,13 @@ class PilotDriver extends KartDriver:
 		# The frozen grounded yaw rate per unit steer (src/legacy/vehicle/kart_sim.gd tick, not drifting).
 		var low_speed: float = clampf(absf(sim.speed) / st.full_steer_speed, 0.0, 1.0)
 		var damp: float = 1.0 - st.high_speed_steer_damp * clampf(sim.speed / st.max_speed, 0.0, 1.0)
-		pilot.set_vehicle_model(Vector2(st.drift_yaw_base, st.drift_yaw_range), st.turn_rate * low_speed * damp)
+		pilot.set_vehicle_model(Vector2(st.drift_yaw_base, st.drift_yaw_range), st.turn_rate * low_speed * damp,
+				st.drift_start_steer)
+		pilot.set_drift_charge_model(PackedFloat64Array(Array(st.drift_tier_times)), st.drift_charge_steer_bonus)
 		var cmd: Dictionary = pilot.command({
 			"x": sim.position.x, "z": sim.position.y, "height": sim.height, "yaw": sim.yaw,
 			"speed": sim.speed, "drifting": sim.drifting, "drift_dir": sim.drift_dir,
-			"grounded": sim.grounded, "drift_tier": sim.drift_tier,
+			"grounded": sim.grounded, "drift_tier": sim.drift_tier, "drift_charge": sim.drift_time,
 		}, time_to_go)
 		input.throttle = float(cmd["throttle"])
 		input.brake = float(cmd["brake"])

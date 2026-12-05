@@ -9,7 +9,7 @@ const Pilot := preload("res://tools/parity/trace_pilot.gd")
 const Adapter := preload("res://tools/parity/frozen_kart_adapter.gd")
 const GOLDEN_DIR: String = "res://production/qa/evidence/core-rebuild-story-001/golden"
 ## The retained frozen-kart runs this suite checks (earlier attempts stay one level up as history).
-const EVIDENCE_DIR: String = "res://production/qa/evidence/core-rebuild-story-025/revise"
+const EVIDENCE_DIR: String = "res://production/qa/evidence/core-rebuild-story-025/robust"
 const REPORT_PY: String = "res://tools/parity/parity_report.py"
 const CONFIG_PATH: String = "res://tools/parity/parity_config.json"
 const PILOT_PATH: String = "res://tools/parity/trace_pilot.gd"
@@ -27,6 +27,12 @@ const DRIFT_OFF: int = 30
 const SPEED: float = 20.0
 const DRIFT_YAW: Vector2 = Vector2(1.25, 0.85)
 const TURN_RATE: float = 0.5
+## Synthetic drift start threshold and charge model (Bike: tier times, inward-steer bonus).
+const START_STEER: float = 0.3
+const TIER_TIMES: PackedFloat64Array = [0.7, 1.5, 2.4]
+const CHARGE_BONUS: float = 0.9
+## Owner decision 2026-12-04: a tolerance must sit at least twice above its floor.
+const HEADROOM: float = 2.0
 ## Fixture traces the report tests vary (two, so a per-trace aggregation error shows).
 const FIXTURE_TRACES: PackedStringArray = ["solo_castle_circuit_cart", "solo_dungeon_depths_cart"]
 const FIXTURE_ROOT: String = "user://parity_harness_test"
@@ -201,6 +207,19 @@ func test_pilot_drift_maps_yaw_rate_onto_drift_range() -> void:
 	assert_float(float(cmd["steer"])).is_equal_approx(0.15 / 0.85, 0.0001)
 
 
+func test_pilot_drift_land_mode_lands_on_golden_yaw_one_tick_ahead() -> void:
+	# Arrange: golden yaw rises 0.07 rad/m; the kart drifts left 0.01 rad behind it, on the line.
+	var p: RefCounted = _pilot(_rows(0.1, 0.0, 0.07), PackedFloat64Array(), {"drift_land_ticks": 1.0})
+	var s: Dictionary = _state(-10.0)
+	s["yaw"] = 0.69
+	s["drifting"] = true
+	s["drift_dir"] = 1
+	# Act
+	var cmd: Dictionary = p.command(s, 0.0)
+	# Assert: lands on the golden yaw one tick ahead (0.7 + 0.07 x 20/60) from 0.69 in one tick: 2.0 rad/s,
+	# mapped onto the drift range: (2.0 - 1.25) / 0.85.
+	assert_float(float(cmd["steer"])).is_equal_approx(0.75 / 0.85, 0.0001)
+
 func test_pilot_airborne_steers_on_heading_error_alone() -> void:
 	# Arrange: turn map given, but the kart is in the air, 0.05 rad right of the golden yaw.
 	var p: RefCounted = _pilot(_rows(0.1, 0.0), PackedFloat64Array())
@@ -236,6 +255,62 @@ func test_pilot_cue_tier_zero_when_golden_release_paid_nothing() -> void:
 	var p: RefCounted = _pilot(_rows(0.1, 0.0, 0.0, 1, 0.0), PackedFloat64Array())
 	# Assert
 	assert_array(Array(p.get("drift_cue_tier"))).is_equal([0])
+
+
+func test_pilot_drift_start_steer_lands_on_golden_yaw() -> void:
+	# Arrange: the kart at the drift cue (dir -1), heading on the golden yaw; once with a start
+	# threshold, once with a golden right turn (0.2 rad/m, 4 rad/s) beyond the drift range, once without.
+	var flat: RefCounted = _pilot(_rows(0.1, 0.0), PackedFloat64Array())
+	flat.set_vehicle_model(DRIFT_YAW, 0.0, START_STEER)
+	var turn: RefCounted = _pilot(_rows(0.1, 0.0, -0.2), PackedFloat64Array())
+	turn.set_vehicle_model(DRIFT_YAW, 0.0, START_STEER)
+	var unknown: RefCounted = _pilot(_rows(0.1, 0.0), PackedFloat64Array())
+	var s: Dictionary = _state(-19.0)
+	var st: Dictionary = s.duplicate()
+	st["yaw"] = -19.0 * 0.2
+	# Act
+	var c_flat: Dictionary = flat.command(s, 0.0)
+	var c_turn: Dictionary = turn.command(st, 0.0)
+	var c_unknown: Dictionary = unknown.command(s, 0.0)
+	# Assert: a straight golden yaw asks the least drift yaw (just above the threshold); a sharp one,
+	# full steer; no threshold known, full steer.
+	assert_bool(c_flat["drift"]).is_true()
+	assert_float(float(c_flat["steer"])).is_equal_approx(-(START_STEER + float(Pilot.START_STEER_MARGIN)), 0.000001)
+	assert_float(float(c_turn["steer"])).is_equal(-1.0)
+	assert_float(float(c_unknown["steer"])).is_equal(-1.0)
+
+
+func test_pilot_late_drift_start_aims_at_pre_drift_golden_yaw() -> void:
+	# Arrange: the golden yaw jumps 0.5 rad right on the drift's first row; the cue fires 1.5 ticks
+	# late, so the kart is 0.2 m past the cue start (19 m) and not yet drifting, on the pre-drift yaw.
+	var rows: Array[Dictionary] = _rows(0.1, 0.0)
+	for i in range(DRIFT_ON, PATH_ROWS):
+		rows[i]["yaw"] = -0.5
+	var p: RefCounted = _pilot(rows, PackedFloat64Array(), {"cue_offset_ticks": -1.5})
+	p.set_vehicle_model(DRIFT_YAW, TURN_RATE)
+	# Act
+	var cmd: Dictionary = p.command(_state(-19.2), 0.0)
+	# Assert: no drift yet, and no steer toward the golden drift's yaw jump.
+	assert_bool(cmd["drift"]).is_false()
+	assert_float(float(cmd["steer"])).is_equal_approx(0.0, 0.000001)
+
+
+func test_pilot_tier_cap_releases_before_charging_past_paid_tier() -> void:
+	# Arrange: the golden drift paid tier 1; the kart drifts at tier 1 inside the cue.
+	var p: RefCounted = _pilot(_rows(0.1, 0.0), PackedFloat64Array())
+	p.set_drift_charge_model(TIER_TIMES, CHARGE_BONUS)
+	var early: Dictionary = _state(-25.0, 0.0, true)
+	early["drift_tier"] = 1
+	early["drift_charge"] = TIER_TIMES[1] - 0.1
+	var edge: Dictionary = early.duplicate()
+	edge["drift_charge"] = TIER_TIMES[1] - 0.01
+	# Act
+	var held: Dictionary = p.command(early, 0.0)
+	var released: Dictionary = p.command(edge, 0.0)
+	# Assert: one more tick from the edge would reach tier 2, which the golden drift never paid.
+	assert_bool(held["drift"]).is_true()
+	assert_bool(released["drift"]).is_false()
+	assert_int(int(p.compensation()["tier_cap_ticks"])).is_equal(1)
 
 
 func test_pilot_compensation_counts_racing_ticks_and_cross_track() -> void:
@@ -440,6 +515,13 @@ func test_report_flags_drift_boost_tier_change() -> void:
 	assert_str(r[1]).contains("BELOW-FLOOR drift_boosts")
 
 
+func test_report_floor_equal_to_tolerance_is_below_floor_at_headroom_one() -> void:
+	# Arrange / Act: a drift_boosts floor of exactly 1 against its tolerance 1, with a plain comparison.
+	var r: Array = _report(_fixture("drift_h1", _retier(1)), PackedStringArray(["--headroom", "1"]))
+	# Assert: a tolerance equal to its floor is not above it.
+	assert_int(r[0]).is_equal(1)
+	assert_str(r[1]).contains("BELOW-FLOOR drift_boosts")
+
 func test_report_drift_release_with_zero_boost_is_not_counted() -> void:
 	# Arrange / Act: the first paid release's boost set to 0 (as a hit would): one boost fewer.
 	var r: Array = _report(_fixture("boost0", func(l: PackedStringArray, t: String) -> Array:
@@ -618,7 +700,10 @@ func test_every_ac_p2_tolerance_sits_above_measured_floor() -> void:
 	# Arrange
 	var rep: Dictionary = _evidence_report("run1")
 	var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CONFIG_PATH))
-	# Act / Assert: the report used the AC-P2 tolerances of the config, and each is above its floor.
+	# Act / Assert: the report used the AC-P2 tolerances and the owner's headroom ratio of the config,
+	# and each tolerance is above its floor times that ratio.
+	assert_float(float(config["headroom_ratio"])).is_equal(HEADROOM)
+	assert_float(float(rep["headroom_ratio"])).is_equal(HEADROOM)
 	for m in METRICS:
 		var f: Dictionary = rep["floor"][m]
 		assert_float(float(f["tolerance"])).is_equal(float(config["tolerances"][m]["max"]))

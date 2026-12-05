@@ -12,6 +12,11 @@ extends RefCounted
 ## move, is keyed to the countdown's time_to_go. Every compensation is counted ([method
 ## compensation]) and the adapter writes the counts into its meta.json.
 ##
+## Robustness to cue timing (owner decision 2026-12-04): a drift's first tick steers to land on the
+## golden yaw rather than at full steer, a drift that starts late is aimed at the golden yaw before
+## the drift, and with the adapter's drift-charge model the tier cap releases a drift before it
+## charges past the tier the golden drift paid (the tier guard is the other side of the same rule).
+##
 ## The adapter contract is documented once, in tools/parity/README.md.
 ## No class_name: tools load it with preload, so the global class cache is not touched.
 
@@ -20,7 +25,7 @@ const NEEDED_COLUMNS: PackedStringArray = ["kart", "x", "z", "height", "yaw", "d
 		"drift_tier", "boost", "race_time"]
 ## Pilot settings read from the config's "pilot" object as floats / ints; any other key is reported.
 const FLOAT_KEYS: PackedStringArray = ["yaw_lead_s", "cross_gain", "min_speed", "steer_gain", "yaw_rate_gain",
-		"drift_rate_gain", "tick_s", "release_lead_s", "tier_hold_ticks", "cue_offset_ticks", "hop_lead_m",
+		"drift_rate_gain", "drift_land_ticks", "tick_s", "release_lead_s", "tier_hold_ticks", "cue_offset_ticks", "hop_lead_m",
 		"hop_release_m", "start_press_time_to_go", "default_throttle", "default_brake"]
 const INT_KEYS: PackedStringArray = ["search_back", "search_ahead"]
 const LIST_KEYS: PackedStringArray = ["throttle_cues"]
@@ -42,6 +47,12 @@ const MIN_FF_SPEED: float = 1.0
 const OPEN_CUE_TAIL_M: float = 1.0
 ## |steer| at or above this counts as saturated (a float compare, not tuning).
 const SATURATED: float = 0.999999
+## A modulated drift start keeps |steer| this far above the vehicle's drift_start_steer (the frozen
+## kart starts a drift only when |steer| is strictly above it).
+const START_STEER_MARGIN: float = 0.01
+## A drift cue the kart has passed without drifting stays "not started" for this many ticks of
+## travel: heading target and feed-forward stay on the golden yaw before the drift.
+const LATE_START_TICKS: float = 2.0
 
 ## Heading target: the golden yaw this many seconds of travel ahead (speed * yaw_lead_s metres).
 var yaw_lead_s: float = 0.0
@@ -56,6 +67,9 @@ var steer_gain: float = 6.0
 var yaw_rate_gain: float = 15.0
 ## While drifting: yaw rate asked = golden yaw rate (feed-forward) + drift_rate_gain * heading error.
 var drift_rate_gain: float = 15.0
+## While drifting, when above 0: yaw rate asked = the rate that lands the kart on the golden yaw
+## (with the cross-track correction) this many ticks of travel ahead, instead of the line above.
+var drift_land_ticks: float = 0.0
 ## One simulation tick in seconds (ADR-0001 pins 60 Hz).
 var tick_s: float = 1.0 / 60.0
 ## A drift cue ends early by this much travel time (seconds x speed), so a drift is never held past
@@ -64,7 +78,7 @@ var release_lead_s: float = 1.0 / 60.0
 ## Tier guard: a drifting kart whose tier is still below the tier the golden drift paid keeps
 ## holding up to this many ticks of travel past the release point. 0 = off.
 var tier_hold_ticks: float = 2.0
-## Sensitivity pass only: every cue fires this many ticks of travel later (+) or earlier (-).
+## Sensitivity pass only: every cue fires this many ticks of travel earlier (+) or later (-).
 var cue_offset_ticks: float = 0.0
 ## The hop (drift press for the trick) starts this far (metres of golden path) before a golden
 ## takeoff, and the drift button is released for hop_release_m before that.
@@ -84,6 +98,12 @@ var search_ahead: int = 240
 var drift_map: Vector2 = Vector2.ZERO
 ## Grounded yaw rate (rad/s) of a full steer at the kart's current speed; 0 = unknown.
 var turn_rate_per_steer: float = 0.0
+## |steer| the driven vehicle needs to start a drift; below 0 = unknown (a drift starts at full steer).
+var drift_start_steer: float = -1.0
+## Drift charge model of the driven vehicle: charge seconds of each tier, and the charge bonus of
+## an inward steer (charge rate 1 + bonus * max(steer * dir, 0)). Empty = no tier cap.
+var charge_tier_times: PackedFloat64Array = PackedFloat64Array()
+var charge_steer_bonus: float = 0.0
 ## Drift cues: [d_on, d_off, dir] in golden-path metres, the button held on [d_on, d_off).
 var drift_cues: Array[Vector3] = []
 ## Golden drift tier paid at each drift cue's release (0 when the release paid no boost).
@@ -103,6 +123,7 @@ var _yaw: PackedFloat64Array = PackedFloat64Array()
 var _seg: int = 0
 var _ticks: int = 0
 var _guard_ticks: int = 0
+var _cap_ticks: int = 0
 var _saturated_ticks: int = 0
 var _cross_sq: float = 0.0
 
@@ -160,10 +181,19 @@ func setup(rows: Array[Dictionary], takeoff_times: PackedFloat64Array, config: D
 
 
 ## The adapter's vehicle model: drift yaw (x = drift_yaw_base, y = drift_yaw_range, rad/s) and the
-## grounded yaw rate of a full steer at the kart's current speed (0 = unknown). Call before [method command].
-func set_vehicle_model(drift_yaw: Vector2, turn_rate: float) -> void:
+## grounded yaw rate of a full steer at the kart's current speed (0 = unknown), and the |steer| a
+## drift start needs (below 0 = unknown). Call before [method command].
+func set_vehicle_model(drift_yaw: Vector2, turn_rate: float, start_steer: float = -1.0) -> void:
 	drift_map = drift_yaw
 	turn_rate_per_steer = turn_rate
+	drift_start_steer = start_steer
+
+
+## The adapter's drift charge model (enables the tier cap; the state then carries drift_charge):
+## [param tier_times] charge seconds of tiers 1, 2, ..; [param steer_bonus] inward-steer charge bonus.
+func set_drift_charge_model(tier_times: PackedFloat64Array, steer_bonus: float) -> void:
+	charge_tier_times = tier_times
+	charge_steer_bonus = steer_bonus
 
 
 ## Puts the projection back at the start of the golden path and clears the compensation counters.
@@ -172,14 +202,17 @@ func reset() -> void:
 	progress = 0.0
 	_ticks = 0
 	_guard_ticks = 0
+	_cap_ticks = 0
 	_saturated_ticks = 0
 	_cross_sq = 0.0
 
 
 ## Compensation counters since [method reset], over racing ticks: ticks the tier guard held a drift
-## past the golden release, ticks the steer was saturated, and the cross-track RMS in metres.
+## past the golden release, ticks the tier cap released one early, ticks the steer was saturated,
+## and the cross-track RMS in metres.
 func compensation() -> Dictionary:
-	return {"racing_ticks": _ticks, "guard_hold_ticks": _guard_ticks, "steer_saturated_ticks": _saturated_ticks,
+	return {"racing_ticks": _ticks, "guard_hold_ticks": _guard_ticks, "tier_cap_ticks": _cap_ticks,
+			"steer_saturated_ticks": _saturated_ticks,
 			"cross_track_rms_m": sqrt(_cross_sq / float(_ticks)) if _ticks > 0 else 0.0}
 
 
@@ -239,6 +272,8 @@ func command(state: Dictionary, time_to_go: float) -> Dictionary:
 		_saturated_ticks += 1
 	if bool(k["guard"]):
 		_guard_ticks += 1
+	if bool(k["cap"]):
+		_cap_ticks += 1
 	return cmd
 
 
@@ -323,7 +358,7 @@ func _kinematics(state: Dictionary) -> Dictionary:
 	var shift: float = speed * tick_s * cue_offset_ticks
 	return {"d": d, "speed": speed, "v": maxf(speed, min_speed), "drifting": bool(state["drifting"]),
 			"offset": Vector2(pos.x - near.x, pos.z - near.z).dot(Vector2(fwd.y, -fwd.x)),
-			"step": maxf(speed, MIN_FF_SPEED) * tick_s, "guard": false,
+			"step": maxf(speed, MIN_FF_SPEED) * tick_s, "guard": false, "cap": false,
 			"dc": d + speed * tick_s * CUE_ROUND + shift, "de": d + speed * release_lead_s + shift}
 
 
@@ -331,34 +366,52 @@ func _kinematics(state: Dictionary) -> Dictionary:
 func _steer(state: Dictionary, k: Dictionary) -> float:
 	var d: float = k["d"]
 	var lead_d: float = d + float(k["v"]) * yaw_lead_s
-	if not bool(k["drifting"]):
-		for c in drift_cues:
-			if c.x > float(k["dc"]) and c.x < lead_d:
-				lead_d = c.x  # never aim at a drift's first-tick yaw jump before the drift
-				break
+	lead_d = minf(lead_d, _pending_drift_start(k, lead_d - d))  # never aim past a drift not started
 	var want: float = yaw_at(lead_d) - atan(cross_gain * float(k["offset"]) / float(k["v"]))
 	var diff: float = wrapf(want - float(state["yaw"]), -PI, PI)
 	var step: float = k["step"]
 	if bool(k["drifting"]) and drift_map.y > 0.0:
 		var ddir: float = float(int(state["drift_dir"]))
-		var ff_drift: float = (yaw_at(d + step * DRIFT_FF_TO) - yaw_at(d + step * DRIFT_FF_FROM)) / tick_s
-		var rate: float = ff_drift + drift_rate_gain * diff
+		var rate: float = (yaw_at(d + step * DRIFT_FF_TO) - yaw_at(d + step * DRIFT_FF_FROM)) / tick_s \
+				+ drift_rate_gain * diff
+		if drift_land_ticks > 0.0:
+			rate = _land_rate(state, k, drift_land_ticks)
 		return clampf((rate * ddir - drift_map.x) / drift_map.y, -1.0, 1.0) * ddir
 	if turn_rate_per_steer > 0.0 and bool(state.get("grounded", true)):
-		return clampf((_grounded_ff(d, step, bool(k["drifting"])) + yaw_rate_gain * diff) / turn_rate_per_steer,
+		return clampf((_grounded_ff(k) + yaw_rate_gain * diff) / turn_rate_per_steer,
 				-1.0, 1.0)
 	return clampf(diff * steer_gain, -1.0, 1.0)
 
 
 # Golden yaw change over this tick of travel (rad/s); the window stops short of a drift start.
-func _grounded_ff(d: float, step: float, drifting: bool) -> float:
+func _grounded_ff(k: Dictionary) -> float:
+	var d: float = k["d"]
+	var step: float = k["step"]
 	var from: float = d
-	if not drifting:
-		for c in drift_cues:
-			if c.x > d and c.x < d + step:
-				from = d - step
-				break
+	var start: float = _pending_drift_start(k, step)
+	if start < INF:
+		from = minf(d, start) - step
 	return (yaw_at(from + step) - yaw_at(from)) / tick_s
+
+
+# Start of a drift cue the kart has not started drifting on: one that starts within [param ahead]
+# metres, or that it passed less than LATE_START_TICKS ticks of travel ago. INF when none.
+func _pending_drift_start(k: Dictionary, ahead: float) -> float:
+	if bool(k["drifting"]):
+		return INF
+	var d: float = k["d"]
+	for c in drift_cues:
+		if c.x < d + ahead and d < c.x + float(k["step"]) * LATE_START_TICKS:
+			return c.x
+	return INF
+
+
+# Drift yaw rate (rad/s) that lands the kart on the golden yaw, cross-track corrected, [param ticks]
+# ticks of travel ahead.
+func _land_rate(state: Dictionary, k: Dictionary, ticks: float) -> float:
+	var n: float = maxf(ticks, 1.0)
+	var want: float = yaw_at(float(k["d"]) + float(k["step"]) * n) - atan(cross_gain * float(k["offset"]) / float(k["v"]))
+	return wrapf(want - float(state["yaw"]), -PI, PI) / (tick_s * n)
 
 
 func _apply_throttle(cmd: Dictionary, k: Dictionary) -> void:
@@ -379,11 +432,33 @@ func _apply_drift(cmd: Dictionary, state: Dictionary, k: Dictionary) -> void:
 		if not held and _guard_holds(ci, k, tier):
 			held = true
 			k["guard"] = true
+		if held and _cap_releases(ci, cmd, state):
+			k["cap"] = true
+			return
 		if held:
 			cmd["drift"] = true
 			if not bool(k["drifting"]):
-				cmd["steer"] = float(int(c.z))  # a drift locks in the steer's side when it starts
+				cmd["steer"] = _start_steer(state, k, int(c.z))  # the steer's side locks the drift in
 			return
+
+
+# Steer of a drift's first tick: the drift yaw rate that lands on the golden yaw one tick ahead, on
+# the cue's side and above the start threshold; full steer when the threshold or drift map is unknown.
+func _start_steer(state: Dictionary, k: Dictionary, dir: int) -> float:
+	if drift_start_steer < 0.0 or drift_map.y <= 0.0:
+		return float(dir)
+	var low: float = minf(drift_start_steer + START_STEER_MARGIN, 1.0)
+	return clampf((_land_rate(state, k, 1.0) * float(dir) - drift_map.x) / drift_map.y, low, 1.0) * float(dir)
+
+
+# Tier cap: release now when one more drifting tick at this steer would charge the kart past the tier
+# the golden drift paid (needs the charge model and the state's drift_charge).
+func _cap_releases(ci: int, cmd: Dictionary, state: Dictionary) -> bool:
+	var paid: int = drift_cue_tier[ci]
+	if not bool(state["drifting"]) or paid >= charge_tier_times.size() or not state.has("drift_charge"):
+		return false
+	var inward: float = maxf(float(cmd["steer"]) * float(int(state["drift_dir"])), 0.0)
+	return float(state["drift_charge"]) + tick_s * (1.0 + charge_steer_bonus * inward) >= charge_tier_times[paid]
 
 
 # Tier guard: drifting past the release point while below the tier the golden drift paid.

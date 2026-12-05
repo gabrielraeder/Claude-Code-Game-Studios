@@ -23,7 +23,12 @@ An adapter is a SceneTree script run as
 2. **Every tick, before the kart's tick**: call `pilot.set_vehicle_model(drift_yaw, turn_rate)` with
    - `drift_yaw = Vector2(drift_yaw_base, drift_yaw_range)` (rad/s) of the driven vehicle,
    - `turn_rate` = grounded yaw rate (rad/s) of a full steer at the kart's current speed
-     (0 = unknown: the pilot then steers on the heading error alone);
+     (0 = unknown: the pilot then steers on the heading error alone),
+   - optional third argument `start_steer` = the |steer| a drift start needs (omit: unknown, a drift
+     starts at full steer);
+
+   and, optionally, `pilot.set_drift_charge_model(tier_times, steer_bonus)` (charge seconds of tiers
+   1, 2, ..; charge rate `1 + steer_bonus * max(steer * drift_dir, 0)`), which turns on the tier cap;
 
    then `pilot.command(state, time_to_go)` and apply the returned
    `{throttle: float, brake: float, steer: float (-1..1, + = left), drift: bool}` to the kart.
@@ -38,6 +43,7 @@ An adapter is a SceneTree script run as
    | `drift_dir` | int | yes | -1, 0, +1 |
    | `grounded` | bool | no (default true) | false: the pilot steers on heading error alone |
    | `drift_tier` | int | no | enables the tier guard |
+   | `drift_charge` | float | no | drift charge (s); with the charge model, enables the tier cap |
 
    `time_to_go` is the countdown's seconds to GO, 0 once racing.
 4. **Write the trace** with `tools/capture_traces.gd`'s `TRACE_HEADER` and number text, one row per
@@ -51,6 +57,13 @@ An adapter is a SceneTree script run as
 ## Compensation (owner decision 2026-12-04, "keep, prove and log")
 
 The pilot reads the golden `yaw` (heading target, yaw-rate feed-forward) and the golden
-`drift_tier` paid at each release (tier guard). `pilot.compensation()` counts, over racing ticks:
-`guard_hold_ticks` (drift held past the golden release by the tier guard), `steer_saturated_ticks`
-(|steer| = 1) and `cross_track_rms_m`. The report prints them per trace.
+`drift_tier` paid at each release (tier guard and tier cap). `pilot.compensation()` counts, over racing
+ticks: `guard_hold_ticks` (drift held past the golden release by the tier guard), `tier_cap_ticks`
+(drift released early so it does not charge past the paid tier), `steer_saturated_ticks` (|steer| = 1)
+and `cross_track_rms_m`. The report prints them per trace.
+
+Cue-timing robustness (owner decision 2026-12-04): a drift's first tick steers to land on the golden
+yaw (not full steer) when `start_steer` is known, and a drift the kart has not started yet (up to 2
+ticks past its cue) is aimed at the golden yaw before the drift. The sensitivity pass re-runs the
+frozen kart with the cues 1 tick early and late, `tier_hold_ticks` 0, `release_lead_s` 0 and
+`cross_gain` +-30%.
