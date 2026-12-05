@@ -5,12 +5,15 @@
 #include <algorithm>
 #include <cmath>
 
+using godot::Basis;
 using godot::KartBody;
 using godot::Ref;
 using godot::Vector3;
 
 namespace dogworks {
 namespace kart {
+
+static_assert(BUMP_PAIR_SLOTS == CONTACT_MAX_KARTS, "the body's pair memory holds one entry per slot the solver holds");
 
 void KartContactSolver::configure(double p_max_reach, double p_broadphase_margin, double p_bot_push_mult) {
 	window_ = 2.0 * p_max_reach + p_broadphase_margin;
@@ -35,6 +38,14 @@ int64_t KartContactSolver::candidates() const {
 
 int64_t KartContactSolver::hits() const {
 	return hits_;
+}
+
+int KartContactSolver::event_count() const {
+	return event_count_;
+}
+
+const ContactBump &KartContactSolver::event_at(int p_index) const {
+	return events_[(size_t)p_index];
 }
 
 // PER_TICK_BEGIN
@@ -98,6 +109,7 @@ void KartContactSolver::begin() {
 	count = 0;
 	candidates_ = 0;
 	hits_ = 0;
+	event_count_ = 0;
 	pairs.fill(0);
 }
 
@@ -106,19 +118,48 @@ void KartContactSolver::capture(int64_t p_slot, const KartBody &p_body, double p
 		return;
 	}
 	Kart &k = karts[(size_t)p_slot];
-	const VehicleParams &v = p_body.vehicle_params();
 	k.position = p_body.contact_position();
 	k.up = p_body.contact_up();
 	k.heading = flat_unit(p_body.contact_heading(), k.up);
 	k.right = k.heading.cross(k.up);
 	k.velocity = p_body.contact_velocity();
+	k.bot = p_bot;
+	k.local = true;
+	k.pose_tick = 0;
+	fill(k, p_body.vehicle_params(), p_distance);
+	order[(size_t)count] = p_slot;
+	count++;
+}
+
+void KartContactSolver::capture_remote(int64_t p_slot, const Vector3 &p_position, const Basis &p_basis, const Vector3 &p_velocity, const VehicleParams &p_vehicle, double p_distance, int64_t p_pose_tick) {
+	if (p_slot < 0 || p_slot >= CONTACT_MAX_KARTS || count >= CONTACT_MAX_KARTS) {
+		return;
+	}
+	Kart &k = karts[(size_t)p_slot];
+	k.position = p_position;
+	const Vector3 up = p_basis.get_column(1);
+	const double up_len = up.length();
+	k.up = up_len > CONTACT_NORMAL_EPSILON ? up / (real_t)up_len : Vector3(0, 1, 0);
+	k.heading = flat_unit(-p_basis.get_column(2), k.up);
+	k.right = k.heading.cross(k.up);
+	k.velocity = p_velocity;
+	k.bot = false;
+	k.local = false;
+	k.pose_tick = p_pose_tick;
+	fill(k, p_vehicle, p_distance);
+	order[(size_t)count] = p_slot;
+	count++;
+}
+
+void KartContactSolver::fill(Kart &r_kart, const VehicleParams &p_vehicle, double p_distance) const {
+	Kart &k = r_kart;
+	const VehicleParams &v = p_vehicle;
 	k.half_length = v.bump_half_length;
 	k.radius = v.bump_radius;
 	k.push_mult = v.bump_push_mult;
 	k.restitution = v.bump_restitution;
 	k.max_height_diff = v.bump_max_height_diff;
 	k.full_impact_speed = v.bump_full_impact_speed;
-	k.bot = p_bot;
 	k.key_valid = std::isfinite(p_distance);
 	double key = k.key_valid ? p_distance : 0.0;
 	if (k.key_valid && lap_length > 0.0) {
@@ -128,8 +169,6 @@ void KartContactSolver::capture(int64_t p_slot, const KartBody &p_body, double p
 		}
 	}
 	k.key = key;
-	order[(size_t)count] = p_slot;
-	count++;
 }
 
 void KartContactSolver::mark(int64_t p_a, int64_t p_b) {
@@ -154,6 +193,10 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
 		const Kart &ka = karts[(size_t)order[(size_t)a]];
 		for (int b = a + 1; b < count; b++) {
 			const Kart &kb = karts[(size_t)order[(size_t)b]];
+			// Story 023 (ADR-0003 section 7): a pair needs at least one kart simulated here; two remote karts are skipped.
+			if (!ka.local && !kb.local) {
+				continue;
+			}
 			if (!broadphase || !ka.key_valid || !kb.key_valid || kb.key - ka.key <= window_) {
 				mark(order[(size_t)a], order[(size_t)b]);
 			} else if (ka.key_valid && kb.key_valid && lap_length > 0.0 && ka.key + lap_length - kb.key <= window_) {
@@ -181,6 +224,10 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
 bool KartContactSolver::resolve_pair(int64_t p_i, int64_t p_j, Ref<KartBody> *p_bodies, uint64_t &r_bumped) {
 	const Kart &a = karts[(size_t)p_i];
 	const Kart &b = karts[(size_t)p_j];
+	// Story 023: the broadphase never pairs two remote karts; a guard, so neither kart's null body can be reached.
+	if (!a.local && !b.local) {
+		return false;
+	}
 	// Vertical gate (GDD 3.1.11, P8 frozen rule): the separation along kart i's up against the smaller of the two values.
 	const Vector3 up = a.up;
 	const double h = (double)(b.position - a.position).dot(up);
@@ -227,24 +274,56 @@ bool KartContactSolver::resolve_pair(int64_t p_i, int64_t p_j, Ref<KartBody> *p_
 	const double wb = b.push_mult * (b.bot && !a.bot ? bot_push_mult : 1.0);
 	const double share_a = wb / std::max(wa + wb, CONTACT_WEIGHT_EPSILON);
 	const double overlap = reach - dist;
-	KartBody &body_a = *p_bodies[p_i].ptr();
-	KartBody &body_b = *p_bodies[p_j].ptr();
-	// Separation into pending_push (GDD 4.15), never position: it is swept with the next tick's motion.
-	body_a.add_pending_push(n * (real_t)(overlap * share_a));
-	body_b.add_pending_push(n * (real_t)(-overlap * (1.0 - share_a)));
+	// Only the karts simulated here have a body (a remote slot's entry is null and is never dereferenced).
+	KartBody *body_a = a.local ? p_bodies[p_i].ptr() : nullptr;
+	KartBody *body_b = b.local ? p_bodies[p_j].ptr() : nullptr;
+	// Separation into pending_push (GDD 4.15), never position: it is swept with the next tick's motion. Both local: split by
+	// weight share. Against a remote kart (story 023, GDD 4.14 "overlap x 1 (b remote)"): the local kart takes all of it.
+	if (body_a != nullptr && body_b != nullptr) {
+		body_a->add_pending_push(n * (real_t)(overlap * share_a));
+		body_b->add_pending_push(n * (real_t)(-overlap * (1.0 - share_a)));
+	} else if (body_a != nullptr) {
+		body_a->add_pending_push(n * (real_t)overlap);
+	} else {
+		body_b->add_pending_push(n * (real_t)(-overlap));
+	}
 	// Knock and speed loss only when closing (GDD 4.14), each kart with its own restitution and full-impact speed (P4 frozen).
+	// A local kart takes its share through the max-merge keyed by the other slot; a remote kart's share goes out as one bump.
 	const double closing = (double)(a.velocity - b.velocity).dot(n);
 	if (closing < 0.0) {
 		const double strength_a = std::max(0.0, std::min(1.0, -closing / a.full_impact_speed));
 		const double strength_b = std::max(0.0, std::min(1.0, -closing / b.full_impact_speed));
-		if (body_a.take_bump(n * (real_t)(-closing * share_a * (1.0 + a.restitution)), strength_a)) {
-			r_bumped |= (uint64_t)1 << p_i;
+		const Vector3 knock_a = n * (real_t)(-closing * share_a * (1.0 + a.restitution));
+		const Vector3 knock_b = n * (real_t)(closing * (1.0 - share_a) * (1.0 + b.restitution));
+		if (body_a != nullptr) {
+			if (body_a->take_bump(knock_a, strength_a, p_j)) {
+				r_bumped |= (uint64_t)1 << p_i;
+			}
+		} else {
+			record(p_i, p_j, a.pose_tick, knock_a, strength_a);
 		}
-		if (body_b.take_bump(n * (real_t)(closing * (1.0 - share_a) * (1.0 + b.restitution)), strength_b)) {
-			r_bumped |= (uint64_t)1 << p_j;
+		if (body_b != nullptr) {
+			if (body_b->take_bump(knock_b, strength_b, p_i)) {
+				r_bumped |= (uint64_t)1 << p_j;
+			}
+		} else {
+			record(p_j, p_i, b.pose_tick, knock_b, strength_b);
 		}
 	}
 	return true;
+}
+
+void KartContactSolver::record(int64_t p_to, int64_t p_from, int64_t p_tick, const Vector3 &p_impulse, double p_strength) {
+	if (event_count_ >= CONTACT_MAX_EVENTS) {
+		return;
+	}
+	ContactBump &e = events_[(size_t)event_count_];
+	e.to_slot = p_to;
+	e.from_slot = p_from;
+	e.tick = p_tick;
+	e.impulse = p_impulse;
+	e.strength = p_strength;
+	event_count_++;
 }
 // PER_TICK_END
 

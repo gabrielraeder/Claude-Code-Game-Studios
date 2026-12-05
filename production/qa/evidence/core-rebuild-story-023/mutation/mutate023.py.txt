@@ -1,0 +1,57 @@
+"""Story 023 mutation pass. Run from the repo root while holding the godot lock (mut023.sh takes it). Each mutant: one
+replacement in one native file, build, run the named suites with gdUnit --continue, record the failing tests, restore. Ends
+with a rebuild and --check of the real tree."""
+import re, subprocess, sys, os
+EV = "production/qa/evidence/core-rebuild-story-023/mutation"
+G = "C:/Godot/Godot_v4.8-beta3_win64_console.exe"
+SOL = "native/src/kart/kart_contact_solver.cpp"
+KB = "native/src/kart/kart_body.cpp"
+RS = "native/src/race/race_sim.cpp"
+R = "res://tests/unit/kart/kart_contact_remote_test.gd"
+L = "res://tests/unit/kart/kart_contact_local_test.gd"
+M = [
+ ("M1_max_merge", KB, "\t\tif (m > already) {\n\t\t\tadd_knock(p_knock * (real_t)((m - already) / m));", "\t\tif (true) {\n\t\t\tadd_knock(p_knock);",
+  "test_max_merge_3_locally_then_5_by_event_adds_5_not_8_not_3, test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss (local)", [R, L]),
+ ("M2_pair_memory_clear", KB, "\t\t\t\tpair_bump_mag[(size_t)k] = 0.0;", "\t\t\t\t(void)0;", "test_pair_memory_is_clear_after_bump_cooldown", [R]),
+ ("M3_remote_remote_skip", SOL, "\t\t\tif (!ka.local && !kb.local) {\n\t\t\t\tcontinue;", "\t\t\tif (false) {\n\t\t\t\tcontinue;", "test_pair_of_two_remote_karts_is_skipped", [R]),
+ ("M4_full_separation", SOL, "body_a->add_pending_push(n * (real_t)overlap);", "body_a->add_pending_push(n * (real_t)(overlap * share_a));", "test_local_vs_remote_local_takes_full_separation_and_only_its_knock_share", [R]),
+ ("M5_one_event", SOL, "\t\t\trecord(p_j, p_i, b.pose_tick, knock_b, strength_b);", "\t\t\t(void)0;", "test_local_vs_remote_produces_exactly_one_knock_event_for_the_remote_owner", [R]),
+ ("M6a_frozen_no_queries", KB, "\tif (frozen) {\n\t\tspeed = 0.0;\n\t\tvelocity = Vector3();\n\t\tknock = Vector3();\n\t\tpending_push = Vector3();\n\t\ttick += 1;", "\tif (false) {\n\t\tspeed = 0.0;\n\t\tvelocity = Vector3();\n\t\tknock = Vector3();\n\t\tpending_push = Vector3();\n\t\ttick += 1;", "test_frozen_body_runs_no_queries_and_holds_zero_speed", [R]),
+ ("M6b_frozen_excluded_from_contact", RS, "} else if (slot_is_stepped(s) && !bodies[(size_t)s]->contact_frozen()) {", "} else if (slot_is_stepped(s)) {", "test_frozen_kart_is_excluded_from_contact", [R]),
+ ("M6c_frozen_drops_bumps", KB, "if (frozen || p_tick < last_teleport_tick) {", "if (p_tick < last_teleport_tick) {", "test_frozen_body_drops_received_bumps", [R]),
+ ("M7a_teleport_boundary", KB, "if (frozen || p_tick < last_teleport_tick) {", "if (frozen || p_tick <= last_teleport_tick) {", "test_received_bump_older_than_last_teleport_tick_is_dropped", [R]),
+ ("M7b_teleport_drop_removed", KB, "if (frozen || p_tick < last_teleport_tick) {", "if (frozen) {", "test_received_bump_older_than_last_teleport_tick_is_dropped", [R]),
+ ("M8_contact_eligible", RS, "if (st.contact_eligible && remote_has_shape[(size_t)s] != 0) {", "if (remote_has_shape[(size_t)s] != 0) {", "test_contact_eligible_zero_removes_the_kart_from_every_pair", [R]),
+ ("M9_remote_key", RS, "remote_shapes[(size_t)s], st.remote_key, st.remote_pose_tick);", "remote_shapes[(size_t)s], st.prog[rl::PROG_DISTANCE], st.remote_pose_tick);", "test_remote_broadphase_key_is_the_distance_at_the_drawn_pose", [R]),
+ ("M10_drive_reads_refreshed_speed", RS, "drive.set_snapshot(body.get_speed(), body.is_grounded(), body.get_up());", "drive.set_snapshot((double)snap_buf[published].ptr()[p_slot * rl::SNAP_STRIDE + rl::SNAP_SPEED], body.is_grounded(), body.get_up());", "test_received_bump_reduced_speed_is_read_by_the_drive_and_bumped_is_in_the_snapshot", [R]),
+ ("M11a_received_bumped_flag", RS, "\t\tst.bumped = true;\n\t}\n\tst.speed = (float)body.contact_speed();", "\t\t(void)0;\n\t}\n\tst.speed = (float)body.contact_speed();", "test_received_bump_reduced_speed_is_read_by_the_drive_and_bumped_is_in_the_snapshot", [R]),
+ ("M11b_ev_bumped_in_row", RS, "p_row[rl::SNAP_EVENTS] = st.bumped ? (float)((int64_t)st.events | dk::EV_BUMPED) : st.events;", "p_row[rl::SNAP_EVENTS] = st.events;", "test_local_contact_reduced_speed_is_read_by_the_next_drive_and_bumped_is_in_the_snapshot", [R]),
+]
+only = sys.argv[1:]
+os.makedirs(EV, exist_ok=True)
+summary = open(EV + "/summary.txt", "a", encoding="utf-8")
+def run(cmd, out):
+    with open(out, "w", encoding="utf-8") as f:
+        return subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT, shell=True)
+for mid, path, old, new, killer, suites in M:
+    if only and mid not in only:
+        continue
+    orig = open(path, encoding="utf-8", newline="").read()
+    if orig.count(old) != 1:
+        summary.write("%s ANCHOR_COUNT=%d (not applied)\n" % (mid, orig.count(old))); summary.flush(); continue
+    try:
+        open(path, "w", encoding="utf-8", newline="").write(orig.replace(old, new))
+        b = run("bash tools/build_native.sh", "%s/%s_build.txt" % (EV, mid))
+        if b != 0:
+            summary.write("%s BUILD_FAILED exit=%d\n" % (mid, b)); summary.flush(); continue
+        args = " ".join("-a " + s for s in suites)
+        u = run('%s --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd %s --continue --ignoreHeadlessMode' % (G, args), "%s/%s_unit.txt" % (EV, mid))
+        txt = re.sub(r"\x1b\[[0-9;]*m", "", open("%s/%s_unit.txt" % (EV, mid), encoding="utf-8", errors="replace").read())
+        failed = sorted(set(re.findall(r"> (test_\w+)\S* FAILED", txt)))
+        verdict = "KILLED" if failed else "SURVIVED"
+        summary.write("%s %s exit=%d intended=%s failed=%s\n" % (mid, verdict, u, killer, ",".join(failed))); summary.flush()
+    finally:
+        open(path, "w", encoding="utf-8", newline="").write(orig)
+r = run("bash tools/build_native.sh", EV + "/rebuild.txt")
+c = run("bash tools/build_native.sh --check", EV + "/recheck.txt")
+summary.write("RESTORED rebuild=%d check=%d\n" % (r, c)); summary.close()

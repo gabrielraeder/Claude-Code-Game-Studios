@@ -586,11 +586,24 @@ func test_setup_with_slot_vehicles_that_is_not_an_array_is_refused() -> void:
 	assert_str(RaceSim.validate_packed(setup)).contains("setup.slot_vehicles: wrong type")
 
 
-func test_setup_with_a_remote_slot_given_a_vehicle_is_refused() -> void:
+## Reworded 2026-12-04 (owner decision, story 023): a remote slot's vehicle used to be refused ("a remote slot has no body");
+## it now gives the remote kart its contact shape and still builds no body. A non-Dictionary entry is refused.
+func test_setup_with_a_remote_slot_given_a_vehicle_gives_a_shape_not_a_body() -> void:
+	# Arrange: slot 2 (remote) given the cart's packed vehicle.
 	var setup: Dictionary = _body_setup(ROLES, _query(DriveFixtures.ROAD_ID))
 	var vehicles: Array = setup["slot_vehicles"]
 	vehicles[2] = vehicles[0]
-	assert_str(RaceSim.validate_packed(setup)).contains("a remote slot has no body")
+	# Act
+	var problem: String = RaceSim.validate_packed(setup)
+	var sim: RaceSim = RaceSim.create(setup)
+	_sims.append(sim)
+	# Assert: accepted, and the remote slot still has no body.
+	assert_str(problem).is_empty()
+	assert_object(sim).is_not_null()
+	if ClassDB.class_has_method(&"RaceSim", &"debug_body"):
+		assert_object(sim.debug_body(2)).is_null()
+	vehicles[2] = 7
+	assert_str(RaceSim.validate_packed(setup)).contains("a remote slot takes null or a VehicleStats.pack_native() Dictionary")
 
 
 func test_setup_with_the_largest_slot_count_builds_every_body() -> void:

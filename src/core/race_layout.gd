@@ -89,19 +89,23 @@ const EVENT_HEADER_STRIDE: int = 3
 const EVENT_SLOT: int = 0
 const EVENT_KIND: int = 1
 const EVENT_PAYLOAD_OFFSET: int = 2
-## Kinds and their payload (floats). KNOCK: knock x, y, z, speed loss. PICKUP: item id. ITEM_HIT: item id, source slot.
+## Kinds and their payload (floats). KNOCK: knock impulse x, y, z, strength, from slot, pose tick (the same row out of
+## step_contact and into apply_events; amended 2026-12-04, owner approved, story 023: 4 -> 6 floats, field 3 is the strength).
+## PICKUP: item id. ITEM_HIT: item id, source slot.
 const EVENT_KIND_KNOCK: int = 1
 const EVENT_KIND_PICKUP: int = 2
 const EVENT_KIND_ITEM_HIT: int = 3
-const EVENT_PAYLOAD_KNOCK: int = 4
+const EVENT_PAYLOAD_KNOCK: int = 6
 const EVENT_PAYLOAD_PICKUP: int = 1
 const EVENT_PAYLOAD_ITEM_HIT: int = 2
-const EVENT_PAYLOAD_MAX: int = 4
+const EVENT_PAYLOAD_MAX: int = 6
 ## Field offsets inside one event's payload, per kind.
 const EVENT_KNOCK_X: int = 0
 const EVENT_KNOCK_Y: int = 1
 const EVENT_KNOCK_Z: int = 2
-const EVENT_KNOCK_SPEED_LOSS: int = 3
+const EVENT_KNOCK_STRENGTH: int = 3
+const EVENT_KNOCK_FROM: int = 4
+const EVENT_KNOCK_TICK: int = 5
 const EVENT_PICKUP_ITEM: int = 0
 const EVENT_ITEM_HIT_ITEM: int = 0
 const EVENT_ITEM_HIT_SOURCE: int = 1

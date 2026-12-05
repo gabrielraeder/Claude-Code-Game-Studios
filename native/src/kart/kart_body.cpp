@@ -769,14 +769,32 @@ void KartBody::add_pending_push(const Vector3 &p_push) {
 	pending_push += p_push;
 }
 
-bool KartBody::take_bump(const Vector3 &p_knock, double p_strength) {
-	add_knock(p_knock);
+bool KartBody::take_bump(const Vector3 &p_knock, double p_strength, int64_t p_from) {
+	// GDD 4.16 max-merge (story 023, owner 2026-12-04: local contacts too): only the part above the largest magnitude felt from
+	// this kart within bump_cooldown is added, so a contact both PCs detect, or two karts that stay touching, is felt once.
+	if (p_from >= 0 && p_from < dk::BUMP_PAIR_SLOTS) {
+		const double m = (double)p_knock.length();
+		double &already = pair_bump_mag[(size_t)p_from];
+		if (m > already) {
+			add_knock(p_knock * (real_t)((m - already) / m));
+			already = m;
+			pair_bump_timer[(size_t)p_from] = vehicle.bump_cooldown;
+		}
+	}
 	if (bump_timer > 0.0) {
 		return false;
 	}
 	speed *= 1.0 - vehicle.bump_speed_loss * p_strength;
 	bump_timer = vehicle.bump_cooldown;
 	return true;
+}
+
+bool KartBody::apply_bump(const Vector3 &p_knock, double p_strength, int64_t p_from, int64_t p_tick) {
+	// ADR-0003 section 8: dropped while FROZEN, and when the pose it was detected against predates the last teleport.
+	if (frozen || p_tick < last_teleport_tick) {
+		return false;
+	}
+	return take_bump(p_knock, p_strength, p_from);
 }
 
 void KartBody::set_contact_state(const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity) {
@@ -802,6 +820,16 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	ERR_FAIL_COND_MSG(cursor.is_null() || !cursor->is_built(), "KartBody.step: the query cursor is not built");
 	constexpr double dt = DogworksCore::SIM_DT;
 	collision_calls = 0;
+	// FROZEN (ADR-0003 section 8, story 023): no integration and no queries; speed, velocity, knock and pending_push are held at
+	// zero and the tick still counts, so the snapshot is written as usual.
+	if (frozen) {
+		speed = 0.0;
+		velocity = Vector3();
+		knock = Vector3();
+		pending_push = Vector3();
+		tick += 1;
+		return;
+	}
 	CollisionQuery &query = *p_query.ptr();
 	const V3d up_d = to_d(up);
 
@@ -846,6 +874,16 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	// Story 022: the bump cooldown ages with the wall timers. A numeric guard snaps the float remainder of 18 x (1/60) to zero.
 	if (bump_timer > 0.0) {
 		bump_timer = bump_timer - dt > dk::BUMP_TIMER_EPSILON ? bump_timer - dt : 0.0;
+	}
+	// Story 023: the max-merge pair memory ages with it; an entry whose bump_cooldown window has run out is clear (GDD 4.16).
+	for (int k = 0; k < dk::BUMP_PAIR_SLOTS; k++) {
+		if (pair_bump_timer[(size_t)k] > 0.0) {
+			const double left = pair_bump_timer[(size_t)k] - dt;
+			pair_bump_timer[(size_t)k] = left > dk::BUMP_TIMER_EPSILON ? left : 0.0;
+			if (pair_bump_timer[(size_t)k] == 0.0) {
+				pair_bump_mag[(size_t)k] = 0.0;
+			}
+		}
 	}
 	// Step 3.4: the proposed motion (velocity + knock) x dt + pending_push + carry (pending_push is story 022). Knock and carry
 	// are added only when present, so a run without them computes exactly what it did before (signed zeros included).
@@ -1059,6 +1097,11 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	carry = Vector3();
 	pending_push = Vector3();
 	bump_timer = 0.0;
+	// Story 023 (ADR-0003 section 8): a teleport clears the pair memory and marks the next step's tick as the teleport tick
+	// (RaceSim overwrites it with the race tick).
+	pair_bump_mag.fill(0.0);
+	pair_bump_timer.fill(0.0);
+	last_teleport_tick = tick + 1;
 	carried_id = 0;
 	left_carried = false;
 	speed = 0.0;
@@ -1197,6 +1240,22 @@ Vector3 KartBody::get_knock() const { KB_GUARD("knock", Vector3()); return knock
 Vector3 KartBody::get_carry() const { KB_GUARD("carry", Vector3()); return carry; }
 Vector3 KartBody::get_pending_push() const { KB_GUARD("pending_push", Vector3()); return pending_push; }
 double KartBody::get_bump_cooldown() const { KB_GUARD("bump_cooldown", 0.0); return bump_timer; }
+double KartBody::get_pair_bump_mag(int64_t p_from) const {
+	KB_GUARD("pair_bump_mag", 0.0);
+	return p_from >= 0 && p_from < dk::BUMP_PAIR_SLOTS ? pair_bump_mag[(size_t)p_from] : 0.0;
+}
+int64_t KartBody::get_last_teleport_tick() const { KB_GUARD("last_teleport_tick", -1); return last_teleport_tick; }
+bool KartBody::is_frozen() const { KB_GUARD("frozen", false); return frozen; }
+void KartBody::set_frozen(bool p_frozen) {
+	ERR_FAIL_COND_MSG(!built, "KartBody.set_frozen: the object is not built (use KartBody.create)");
+	frozen = p_frozen;
+	if (frozen) {
+		speed = 0.0;
+		velocity = Vector3();
+		knock = Vector3();
+		pending_push = Vector3();
+	}
+}
 Vector3 KartBody::get_ground_normal() const { KB_GUARD("ground_normal", Vector3()); return ground_normal; }
 int64_t KartBody::get_events() const { KB_GUARD("events", 0); return events; }
 int64_t KartBody::get_ray_hit_count() const { KB_GUARD("ray_hit_count", 0); return ray_hits; }
@@ -1269,6 +1328,10 @@ void KartBody::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_carry"), &KartBody::get_carry);
 	ClassDB::bind_method(D_METHOD("get_pending_push"), &KartBody::get_pending_push);
 	ClassDB::bind_method(D_METHOD("get_bump_cooldown"), &KartBody::get_bump_cooldown);
+	ClassDB::bind_method(D_METHOD("get_pair_bump_mag", "from_slot"), &KartBody::get_pair_bump_mag);
+	ClassDB::bind_method(D_METHOD("get_last_teleport_tick"), &KartBody::get_last_teleport_tick);
+	ClassDB::bind_method(D_METHOD("set_frozen", "frozen"), &KartBody::set_frozen);
+	ClassDB::bind_method(D_METHOD("is_frozen"), &KartBody::is_frozen);
 	ClassDB::bind_method(D_METHOD("get_ground_normal"), &KartBody::get_ground_normal);
 	ClassDB::bind_method(D_METHOD("get_events"), &KartBody::get_events);
 	ClassDB::bind_method(D_METHOD("clear_events"), &KartBody::clear_events);
@@ -1301,6 +1364,7 @@ void KartBody::_bind_methods() {
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_LANDED", dk::EV_LANDED);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_HOP_AIRBORNE", dk::EV_HOP_AIRBORNE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_TELEPORTED", dk::EV_TELEPORTED);
+	ClassDB::bind_integer_constant(get_class_static(), "", "EV_BUMPED", dk::EV_BUMPED);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_WALL_TOUCH", dk::EV_WALL_TOUCH);
 	ClassDB::bind_integer_constant(get_class_static(), "", "EV_WALL_IMPACT", dk::EV_WALL_IMPACT);
 	ClassDB::bind_integer_constant(get_class_static(), "", "WALL_ATTR_ROW_STRIDE", dk::WALL_ATTR_ROW_STRIDE);

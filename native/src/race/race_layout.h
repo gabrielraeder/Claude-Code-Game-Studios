@@ -97,22 +97,27 @@ constexpr int EVENT_SLOT = 0;
 constexpr int EVENT_KIND = 1;
 constexpr int EVENT_PAYLOAD_OFFSET = 2;
 /// Event kinds and their payload (floats):
-///  KNOCK    (4): knock x, knock y, knock z, speed loss.
+///  KNOCK    (6): knock impulse x, y, z (the victim's share, world frame), strength (0..1), from slot, pose tick. The same row
+///                in both directions: an event `step_contact` emits for a remote victim, and a received bump `apply_events` applies
+///                (header slot = the victim, `to_slot`). Amended 2026-12-04 (owner approved, story 023): 4 -> 6 floats; field 3 is the
+///                strength ADR-0003 section 8 and the ADR-0006 BUMP carry (the victim applies its own bump_speed_loss), not a speed loss.
 ///  PICKUP   (1): item id (from the GDScript odds roll).
 ///  ITEM_HIT (2): item id, source slot (the hit confirmation).
 constexpr int EVENT_KIND_KNOCK = 1;
 constexpr int EVENT_KIND_PICKUP = 2;
 constexpr int EVENT_KIND_ITEM_HIT = 3;
-constexpr int EVENT_PAYLOAD_KNOCK = 4;
+constexpr int EVENT_PAYLOAD_KNOCK = 6;
 constexpr int EVENT_PAYLOAD_PICKUP = 1;
 constexpr int EVENT_PAYLOAD_ITEM_HIT = 2;
 /// Largest payload of any kind: the payload buffer holds capacity x this many floats.
-constexpr int EVENT_PAYLOAD_MAX = 4;
+constexpr int EVENT_PAYLOAD_MAX = 6;
 /// Field offsets inside one event's payload, per kind (the meaning of each float).
-constexpr int EVENT_KNOCK_X = 0;           ///< KNOCK: knock x
-constexpr int EVENT_KNOCK_Y = 1;           ///< KNOCK: knock y
-constexpr int EVENT_KNOCK_Z = 2;           ///< KNOCK: knock z
-constexpr int EVENT_KNOCK_SPEED_LOSS = 3;  ///< KNOCK: speed loss
+constexpr int EVENT_KNOCK_X = 0;           ///< KNOCK: knock impulse x (m/s)
+constexpr int EVENT_KNOCK_Y = 1;           ///< KNOCK: knock impulse y (m/s)
+constexpr int EVENT_KNOCK_Z = 2;           ///< KNOCK: knock impulse z (m/s)
+constexpr int EVENT_KNOCK_STRENGTH = 3;    ///< KNOCK: strength, closing / bump_full_impact_speed clamped to [0, 1]
+constexpr int EVENT_KNOCK_FROM = 4;        ///< KNOCK: the slot of the kart that hit (a whole number; the max-merge key)
+constexpr int EVENT_KNOCK_TICK = 5;        ///< KNOCK: the pose tick on the victim's timeline (a whole number, exact below 2^24)
 constexpr int EVENT_PICKUP_ITEM = 0;       ///< PICKUP: item id
 constexpr int EVENT_ITEM_HIT_ITEM = 0;     ///< ITEM_HIT: item id
 constexpr int EVENT_ITEM_HIT_SOURCE = 1;   ///< ITEM_HIT: source slot
@@ -129,9 +134,9 @@ static_assert(SNAP_STRIDE == 30 && SNAP_BASIS == 3 && SNAP_VEL == 12 && SNAP_SPE
 static_assert(SNAP_GROUNDED == 22 && SNAP_SINKING == 23 && SNAP_HOP_AIRBORNE == 24 && SNAP_DRIFT_STATE == 25 && SNAP_BOOST == 26 && SNAP_SPIN == 27 && SNAP_STEER == 28 && SNAP_THROTTLE == 29, "snapshot layout, TD-024 fields");
 static_assert(REMOTE_STRIDE == SNAP_SPEED + 1 && PLACE_STRIDE == 12, "remote and place layout");
 static_assert(PROG_STRIDE == 4 && PROG_FLAGS == 3, "progress layout");
-static_assert(EVENT_HEADER_STRIDE == 3 && EVENT_PAYLOAD_MAX == 4 && payload_floats(EVENT_KIND_ITEM_HIT) == 2, "event layout");
+static_assert(EVENT_HEADER_STRIDE == 3 && EVENT_PAYLOAD_MAX == 6 && EVENT_PAYLOAD_KNOCK == 6 && payload_floats(EVENT_KIND_ITEM_HIT) == 2, "event layout");
 static_assert(EVENT_PAYLOAD_MAX >= EVENT_PAYLOAD_KNOCK && EVENT_PAYLOAD_MAX >= EVENT_PAYLOAD_PICKUP && EVENT_PAYLOAD_MAX >= EVENT_PAYLOAD_ITEM_HIT, "payload buffer is wide enough for every kind");
-static_assert(EVENT_KNOCK_SPEED_LOSS + 1 == EVENT_PAYLOAD_KNOCK && EVENT_PICKUP_ITEM + 1 == EVENT_PAYLOAD_PICKUP && EVENT_ITEM_HIT_SOURCE + 1 == EVENT_PAYLOAD_ITEM_HIT, "payload fields fill their kind");
+static_assert(EVENT_KNOCK_STRENGTH == 3 && EVENT_KNOCK_FROM == 4 && EVENT_KNOCK_TICK + 1 == EVENT_PAYLOAD_KNOCK && EVENT_PICKUP_ITEM + 1 == EVENT_PAYLOAD_PICKUP && EVENT_ITEM_HIT_SOURCE + 1 == EVENT_PAYLOAD_ITEM_HIT, "payload fields fill their kind");
 static_assert(MAX_SLOTS <= 62, "slot masks are non-negative 64-bit ints: slot bits stay below the sign bit");
 static_assert(SNAP_GROUNDED == SNAP_EVENTS + 1 && SNAP_SINKING == SNAP_GROUNDED + 1 && SNAP_HOP_AIRBORNE == SNAP_SINKING + 1 && SNAP_DRIFT_STATE == SNAP_HOP_AIRBORNE + 1 && SNAP_BOOST == SNAP_DRIFT_STATE + 1 && SNAP_SPIN == SNAP_BOOST + 1 && SNAP_STEER == SNAP_SPIN + 1 && SNAP_THROTTLE == SNAP_STEER + 1 && SNAP_THROTTLE + 1 == SNAP_STRIDE, "TD-024 fields are contiguous and end the row");
 static_assert(SNAP_SURFACE == SNAP_TICK + 1 && SNAP_EVENTS == SNAP_SURFACE + 1 && SNAP_VEL == SNAP_BASIS + 9 && SNAP_BASIS == SNAP_POS + 3 && SNAP_SPEED == SNAP_VEL + 3, "snapshot fields are contiguous");

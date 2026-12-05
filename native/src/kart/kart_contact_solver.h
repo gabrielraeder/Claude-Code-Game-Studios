@@ -1,5 +1,5 @@
 #pragma once
-/// KartContactSolver: kart-vs-kart contact between karts simulated on this PC (core-rebuild story 022; ADR-0003 section 7,
+/// KartContactSolver: kart-vs-kart contact (core-rebuild stories 022 and 023; ADR-0003 section 7,
 /// ADR-0007 section 3 stage 6; GDD kart-physics 3.1.11, 4.14, 4.15, 4.17; AC-18 to AC-21, AC-25). Plain C++, not a Godot class:
 /// RaceSim owns one and calls it from `step_contact()` only.
 ///
@@ -9,8 +9,16 @@
 /// values only, so an earlier pair's effect never changes a later pair's geometry or closing speed. Effects go to the bodies:
 /// `pending_push` (never `position`), knock (capped) and the cooldown-gated speed loss (`KartBody::take_bump`).
 ///
-/// Out of scope here (story 023): remote karts, bump events, max-merge, freeze. Sinking and respawning karts do not exist yet.
+/// Story 023 (ADR-0003 section 7, GDD 3.1.11; Kart Physics AC-22): remote karts are captured from their sampled pose and contact
+/// shape (`capture_remote`). A pair of two remote karts is never a candidate. Against a remote kart the local kart takes the full
+/// separation and only its own knock share; the remote kart's share, its strength, the local slot and the remote pose tick are
+/// recorded as one bump event (`event_count`, `event_at`), which RaceSim emits for the remote owner. Knock on a local kart goes
+/// through KartBody's max-merge per other slot. The caller captures only contact-eligible karts (FROZEN, held, STALE, EMPTY and
+/// over-extrapolated karts are left out by RaceSim).
 
+#include "kart/vehicle_params.h"
+
+#include <godot_cpp/variant/basis.hpp>
 #include <godot_cpp/variant/vector3.hpp>
 
 #include <array>
@@ -34,6 +42,23 @@ constexpr double CONTACT_WEIGHT_EPSILON = 1e-4;
 constexpr double CONTACT_NORMAL_EPSILON = 1e-4;
 /// Squared segment length below which a segment counts as a point in the closest-point helper. A numeric guard.
 constexpr double CONTACT_SEGMENT_EPSILON = 1e-12;
+/// Most bump events one `resolve` records: one per pair (story 023).
+constexpr int CONTACT_MAX_EVENTS = CONTACT_MAX_KARTS * (CONTACT_MAX_KARTS - 1) / 2;
+
+/// One bump for a kart another PC owns (ADR-0003 section 7, the KartEvent bump; story 023). RaceSim writes it as a KNOCK event
+/// row (race_layout.h): header slot `to_slot`, payload impulse, strength, `from_slot`, `tick`.
+struct ContactBump {
+	/// The remote victim's slot.
+	int64_t to_slot = 0;
+	/// The local kart that hit it.
+	int64_t from_slot = 0;
+	/// The tick of the remote record whose pose was sampled (the victim's timeline, ADR-0006 BUMP tick).
+	int64_t tick = 0;
+	/// The victim's knock share, n x closing x (1 - share) x (1 + bump_restitution_victim), world frame (m/s).
+	godot::Vector3 impulse;
+	/// closing / the victim's bump_full_impact_speed, clamped to [0, 1].
+	double strength = 0.0;
+};
 
 /// The kart-vs-kart contact solver. Sized at construction (fixed arrays); no allocation anywhere.
 class KartContactSolver {
@@ -53,7 +78,12 @@ public:
 	/// Per tick: captures slot `p_slot` from its body after the body step (the pre-contact snapshot). `p_distance` is the
 	/// course distance; a non-finite one tests against every kart. `p_bot` marks a bot slot (bot_push_mult).
 	void capture(int64_t p_slot, const godot::KartBody &p_body, double p_distance, bool p_bot);
-	/// Per tick: broadphase, then the pairs in ascending (i, j) order. `p_bodies` is indexed by slot (every captured slot has a
+	/// Per tick (story 023): captures remote slot `p_slot` at its sampled pose (`p_basis` column y is up, minus column z the
+	/// heading), its velocity (total world velocity as received) and the contact shape of `p_vehicle`. `p_distance` is the course
+	/// distance sampled at that pose (non-finite: tested against every kart); `p_pose_tick` is the sampled record's tick, carried
+	/// into any bump this kart receives. A remote kart counts as a human for bot_push_mult (its role is not known here).
+	void capture_remote(int64_t p_slot, const godot::Vector3 &p_position, const godot::Basis &p_basis, const godot::Vector3 &p_velocity, const VehicleParams &p_vehicle, double p_distance, int64_t p_pose_tick);
+	/// Per tick: broadphase, then the pairs in ascending (i, j) order. `p_bodies` is indexed by slot (every captured local slot has a
 	/// body). Returns a mask of the slots whose speed loss ran this tick (the `bumped` bit).
 	uint64_t resolve(godot::Ref<godot::KartBody> *p_bodies);
 
@@ -61,6 +91,10 @@ public:
 	int64_t candidates() const;
 	/// Pairs the last `resolve` found in contact.
 	int64_t hits() const;
+	/// Bump events the last `resolve` recorded for remote karts (story 023).
+	int event_count() const;
+	/// Bump event `p_index` (0 <= p_index < event_count()) of the last `resolve`.
+	const ContactBump &event_at(int p_index) const;
 
 	/// Closest points between segments [p1, q1] and [p2, q2] (Ericson, Real-Time Collision Detection 5.1.9), in double.
 	/// Writes the two points. Allocation-free; the GDScript-side Geometry3D helper allocates (ADR-0003 engine notes).
@@ -84,7 +118,15 @@ private:
 		double key = 0.0;
 		bool key_valid = true;
 		bool bot = false;
+		/// Simulated on this PC (has a body); false for a remote kart (story 023).
+		bool local = true;
+		/// The sampled record's tick of a remote kart (story 023).
+		int64_t pose_tick = 0;
 	};
+	/// Records one bump for remote slot `p_to` from local slot `p_from` (dropped past CONTACT_MAX_EVENTS, which one pair each cannot reach).
+	void record(int64_t p_to, int64_t p_from, int64_t p_tick, const godot::Vector3 &p_impulse, double p_strength);
+	/// Fills the shape fields of `r_kart` from `p_vehicle` and its key from `p_distance`.
+	void fill(Kart &r_kart, const VehicleParams &p_vehicle, double p_distance) const;
 
 	/// Marks the pair of slots `p_a`, `p_b` as a candidate (stored as lower slot -> bit of the higher).
 	void mark(int64_t p_a, int64_t p_b);
@@ -102,6 +144,8 @@ private:
 	bool broadphase = true;
 	int64_t candidates_ = 0;
 	int64_t hits_ = 0;
+	std::array<ContactBump, CONTACT_MAX_EVENTS> events_{};
+	int event_count_ = 0;
 };
 
 } // namespace kart

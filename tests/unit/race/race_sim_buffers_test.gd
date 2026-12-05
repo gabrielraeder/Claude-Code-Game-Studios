@@ -244,11 +244,12 @@ func test_event_payload_fields_have_the_documented_meaning_per_kind() -> void:
 		return
 	var sim: RaceSim = _make()
 	sim.begin_tick(0)
-	var knock: PackedFloat32Array = PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
+	var knock: PackedFloat32Array = PackedFloat32Array()
+	knock.resize(RaceLayout.EVENT_PAYLOAD_KNOCK)
 	knock[RaceLayout.EVENT_KNOCK_X] = 1.25
 	knock[RaceLayout.EVENT_KNOCK_Y] = -2.5
 	knock[RaceLayout.EVENT_KNOCK_Z] = 3.75
-	knock[RaceLayout.EVENT_KNOCK_SPEED_LOSS] = 0.5
+	knock[RaceLayout.EVENT_KNOCK_STRENGTH] = 0.5
 	assert_bool(sim.debug_emit_event(0, RaceLayout.EVENT_KIND_KNOCK, knock)).is_true()
 	assert_bool(sim.debug_emit_event(1, RaceLayout.EVENT_KIND_PICKUP, PackedFloat32Array([7.0]))).is_true()
 	var hit: PackedFloat32Array = PackedFloat32Array([0.0, 0.0])
@@ -263,7 +264,7 @@ func test_event_payload_fields_have_the_documented_meaning_per_kind() -> void:
 	assert_float(payload[knock_at + RaceLayout.EVENT_KNOCK_X]).is_equal(1.25)
 	assert_float(payload[knock_at + RaceLayout.EVENT_KNOCK_Y]).is_equal(-2.5)
 	assert_float(payload[knock_at + RaceLayout.EVENT_KNOCK_Z]).is_equal(3.75)
-	assert_float(payload[knock_at + RaceLayout.EVENT_KNOCK_SPEED_LOSS]).is_equal(0.5)
+	assert_float(payload[knock_at + RaceLayout.EVENT_KNOCK_STRENGTH]).is_equal(0.5)
 	assert_float(payload[heads[s + RaceLayout.EVENT_PAYLOAD_OFFSET] + RaceLayout.EVENT_PICKUP_ITEM]).is_equal(7.0)
 	var hit_at: int = heads[2 * s + RaceLayout.EVENT_PAYLOAD_OFFSET]
 	assert_float(payload[hit_at + RaceLayout.EVENT_ITEM_HIT_ITEM]).is_equal(5.0)

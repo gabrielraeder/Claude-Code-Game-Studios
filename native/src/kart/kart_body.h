@@ -10,7 +10,8 @@
 /// 3.1.12): a kart grounded on a mover is carried by the mover's pose delta (position inside the swept motion; heading, velocity
 /// and the feed-forward contact point turned by it), the support velocity is folded into `velocity` once at takeoff and its
 /// up-plane part taken out at a landing, and a mover moving into the kart shoves it through `knock` (capped at bump_knock_max,
-/// added to the motion, decayed at step 8). Kart-vs-kart contact (022) is a stub.
+/// added to the motion, decayed at step 8). Kart-vs-kart contact: story 022 (pending_push, take_bump); story 023 adds the
+/// max-merge pair memory, received bumps (`apply_bump`, dropped before `last_teleport_tick`) and FROZEN mode (`set_frozen`).
 ///
 /// CALLER CONTRACT (story 012 and RaceSim): (1) `events` accumulates: RaceSim calls `clear_events()` once per tick, before
 /// `step` (after the end-of-tick snapshot, ADR-0003 section 4 step 12); the landing payload clears with it. (2) The guards in
@@ -32,6 +33,7 @@
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector3.hpp>
 
+#include <array>
 #include <cstdint>
 #include <vector>
 
@@ -49,6 +51,9 @@ constexpr int64_t EV_WALL_TOUCH = 1 << 2;
 /// Wire bit 3: the tick's wall response was an impact (angle >= wall_impact_threshold_angle, cooldown clear; a hard wall hit).
 /// Exclusive with EV_WALL_TOUCH within one tick. Payload: get_wall_angle().
 constexpr int64_t EV_WALL_IMPACT = 1 << 3;
+/// Wire bit 4 (ADR-0003 section 8): a bump's speed loss ran this tick (a local contact or a received bump; the same gate as
+/// SNAP_FLAG_BUMPED, which it duplicates). RaceSim ORs it into the published row (story 023); the body's own bits never hold it.
+constexpr int64_t EV_BUMPED = 1 << 4;
 constexpr int64_t EV_TELEPORTED = 1 << 5;
 /// Wire bit 6: the takeoff of this tick was a hop (ADR-0003 section 3, GDD P9); mirrors hop_airborne.
 constexpr int64_t EV_HOP_AIRBORNE = 1 << 6;
@@ -120,6 +125,9 @@ constexpr double KNOCK_SNAP_SPEED = 1e-3;
 /// Bump cooldown remainder (s) at or below which the timer snaps to zero when it ages (story 022): 18 x (1/60) taken from 0.3 s
 /// leaves a float remainder, and the cooldown must clear on the 18th tick. A numeric guard, not a tuning value.
 constexpr double BUMP_TIMER_EPSILON = 1e-9;
+/// Slots the bump pair memory holds (story 023, GDD 4.16: one entry per other kart). Equals the contact solver's and RaceSim's
+/// slot limit (static_asserts in kart_contact_solver.h and race_sim.cpp).
+constexpr int BUMP_PAIR_SLOTS = 32;
 /// Most ground rays (MAX_PROBE_POINTS, as an int for the member arrays).
 constexpr int MAX_RAYS = 4;
 static_assert(MAX_RAYS == MAX_PROBE_POINTS, "ray arrays hold one entry per probe point");
@@ -211,7 +219,19 @@ public:
 	/// A bump (GDD 3.1.7, 4.14; frozen _take_bump): adds `p_knock` to knock (capped at bump_knock_max) and, when the bump
 	/// cooldown is clear, applies speed *= 1 - bump_speed_loss x `p_strength` and restarts the cooldown. True when the speed loss ran
 	/// (the `bumped` bit).
-	bool take_bump(const Vector3 &p_knock, double p_strength);
+	/// Story 023: the knock goes through the max-merge per other slot `p_from` (GDD 4.16; ADR-0003 section 7, the frozen
+	/// `_take_bump`): with m = |p_knock| and already = the pair memory of `p_from`, only when m > already is
+	/// p_knock x (m - already) / m added (then capped), the memory set to m and its timer to bump_cooldown. A `p_from` outside
+	/// 0..BUMP_PAIR_SLOTS-1 adds no knock. The speed loss is gated by the bump cooldown alone, as before.
+	bool take_bump(const Vector3 &p_knock, double p_strength, int64_t p_from);
+	/// A received bump event (ADR-0003 section 8, start of tick only; story 023). Dropped (false, nothing changes) while FROZEN or
+	/// when `p_tick` < `last_teleport_tick`; otherwise `take_bump`. True when the speed loss ran (the `bumped` bit). Not bound:
+	/// RaceSim::apply_events calls it.
+	bool apply_bump(const Vector3 &p_knock, double p_strength, int64_t p_from, int64_t p_tick);
+	/// Sets `last_teleport_tick` on the caller's timeline (RaceSim: the first race tick after a `place`). Not bound.
+	void set_last_teleport_tick(int64_t p_tick) { last_teleport_tick = p_tick; }
+	/// True while FROZEN, for the per-tick path (no built guard: RaceSim only holds built bodies).
+	bool contact_frozen() const { return frozen; }
 	/// Test seam for RaceSim.debug_set_contact_state: overwrites position, velocity, speed and support_velocity between the body
 	/// step and the contact stage. Never called by the production tick.
 	void set_contact_state(const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity);
@@ -219,6 +239,19 @@ public:
 	Vector3 get_pending_push() const;
 	/// GDScript: `get_bump_cooldown() -> float`. Seconds left before a bump's speed loss can run again (bump_cooldown, story 022).
 	double get_bump_cooldown() const;
+	/// GDScript: `get_pair_bump_mag(from_slot: int) -> float`. The largest knock magnitude (m/s) felt from `from_slot` within
+	/// bump_cooldown (the max-merge memory, story 023); 0 once its timer has run out, after `place` and for a slot out of range.
+	double get_pair_bump_mag(int64_t p_from) const;
+	/// GDScript: `get_last_teleport_tick() -> int`. The tick of the last teleport on the caller's timeline: `place` sets it to
+	/// the body's next step tick, and RaceSim to the next race tick. A received bump with an earlier pose tick is dropped.
+	int64_t get_last_teleport_tick() const;
+	/// GDScript: `set_frozen(frozen: bool) -> void`. FROZEN mode (ADR-0003 section 8, GDD P6): Fall and Respawn only (RaceSim
+	/// exposes it to tests as `debug_set_frozen`). Setting it zeroes speed, velocity, knock and pending_push; while it is set
+	/// the step runs no integration and no queries and holds those four at zero, the contact stage skips the kart and received
+	/// bumps are dropped. Clearing it changes nothing else (the respawn's `place` follows).
+	void set_frozen(bool p_frozen);
+	/// GDScript: `is_frozen() -> bool`.
+	bool is_frozen() const;
 
 	/// GDScript: `dispose() -> void`. Drops the cursor and hits; clears `built`. Idempotent (silent no-op when not built).
 	void dispose();
@@ -479,6 +512,15 @@ private:
 	Vector3 pending_push;
 	/// Seconds left of bump_cooldown (story 022): the speed loss and the bumped bit wait for it to reach 0.
 	double bump_timer = 0.0;
+	/// Max-merge pair memory (story 023, GDD 4.16): per other slot, the largest knock magnitude felt from it and the seconds left
+	/// of its bump_cooldown window. Aged in `step_intent` with bump_timer; an entry whose timer runs out is cleared to 0. `place`
+	/// clears all of them.
+	std::array<double, dogworks::kart::BUMP_PAIR_SLOTS> pair_bump_mag{};
+	std::array<double, dogworks::kart::BUMP_PAIR_SLOTS> pair_bump_timer{};
+	/// Tick of the last teleport (ADR-0003 section 8): received bumps with an earlier pose tick are dropped. -1 before any place.
+	int64_t last_teleport_tick = -1;
+	/// FROZEN mode (ADR-0003 section 8, GDD P6), set by `set_frozen` only.
+	bool frozen = false;
 	/// Mover the current tick started grounded on (0 when it started airborne or on static ground); set at the start of the step.
 	int64_t carried_id = 0;
 	/// The carried mover's velocity has been folded into `velocity` this tick (leave_support runs once per tick).

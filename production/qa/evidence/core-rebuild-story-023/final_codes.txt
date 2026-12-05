@@ -1,0 +1,9 @@
+lock taken 21:45:10
+parse 0
+build_check 0
+core_greps 0
+native_exit_safety 0
+unit 0
+regression 0
+lock released 22:00:53
+done

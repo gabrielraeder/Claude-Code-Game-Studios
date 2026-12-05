@@ -6,7 +6,7 @@ extends GdUnitTestSuite
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 
-## The layout, as recorded in ADR-0003 Key Interfaces. Name -> value.
+## The layout, as recorded in ADR-0003 Key Interfaces. Name -> value. KNOCK widened to 6 floats 2026-12-04 (owner approved, story 023).
 const PINNED: Dictionary = {
 	"SETUP_SCHEMA_VERSION": 1, "MAX_SLOTS": 32, "MAX_SEEDS": 64, "MAX_EVENT_CAPACITY": 4096,
 	"STAGE_BEGIN_TICK": 0, "STAGE_APPLY_EVENTS": 1, "STAGE_STEP_DRIVE": 2, "STAGE_STEP_BODIES": 3, "STAGE_SET_REMOTE": 4,
@@ -22,8 +22,8 @@ const PINNED: Dictionary = {
 	"PROG_FLAG_MOVED": 1, "PROG_FLAG_SAFE": 2, "PROG_FLAG_FINISHED": 4,
 	"EVENT_HEADER_STRIDE": 3, "EVENT_SLOT": 0, "EVENT_KIND": 1, "EVENT_PAYLOAD_OFFSET": 2,
 	"EVENT_KIND_KNOCK": 1, "EVENT_KIND_PICKUP": 2, "EVENT_KIND_ITEM_HIT": 3,
-	"EVENT_PAYLOAD_KNOCK": 4, "EVENT_PAYLOAD_PICKUP": 1, "EVENT_PAYLOAD_ITEM_HIT": 2, "EVENT_PAYLOAD_MAX": 4,
-	"EVENT_KNOCK_X": 0, "EVENT_KNOCK_Y": 1, "EVENT_KNOCK_Z": 2, "EVENT_KNOCK_SPEED_LOSS": 3,
+	"EVENT_PAYLOAD_KNOCK": 6, "EVENT_PAYLOAD_PICKUP": 1, "EVENT_PAYLOAD_ITEM_HIT": 2, "EVENT_PAYLOAD_MAX": 6,
+	"EVENT_KNOCK_X": 0, "EVENT_KNOCK_Y": 1, "EVENT_KNOCK_Z": 2, "EVENT_KNOCK_STRENGTH": 3, "EVENT_KNOCK_FROM": 4, "EVENT_KNOCK_TICK": 5,
 	"EVENT_PICKUP_ITEM": 0, "EVENT_ITEM_HIT_ITEM": 0, "EVENT_ITEM_HIT_SOURCE": 1,
 }
 
@@ -50,7 +50,7 @@ func test_native_bound_constants_hold_the_pinned_numbers() -> void:
 
 
 func test_payload_floats_matches_the_kind_table() -> void:
-	assert_int(RaceLayout.payload_floats(RaceLayout.EVENT_KIND_KNOCK)).is_equal(4)
+	assert_int(RaceLayout.payload_floats(RaceLayout.EVENT_KIND_KNOCK)).is_equal(6)
 	assert_int(RaceLayout.payload_floats(RaceLayout.EVENT_KIND_PICKUP)).is_equal(1)
 	assert_int(RaceLayout.payload_floats(RaceLayout.EVENT_KIND_ITEM_HIT)).is_equal(2)
 	assert_int(RaceLayout.payload_floats(0)).is_equal(-1)

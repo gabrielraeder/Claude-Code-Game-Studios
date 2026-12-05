@@ -1,12 +1,12 @@
 # Story 023: Kart contact solver: remote karts, events, merge and freeze
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-04
 
 ## Context
 
@@ -54,13 +54,19 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Changed by `/dev-story` (core-rebuild story 023). The planned `src/core/kart/kart_contact_solver.gd` and `kart_event.gd` became native per ADR-0007 (stage 2 `apply_events` and stage 6 `step_contact`); a KartEvent bump is a KNOCK row of the RaceSim event pair, widened to 6 floats (owner decision 2026-12-04).*
 
-- `src/core/kart/kart_contact_solver.gd` (remote, events)
-- `src/core/kart/kart_event.gd` (new)
-- `tests/unit/kart/kart_contact_remote_test.gd` (new)
-
----
+- `native/src/kart/kart_contact_solver.h`, `native/src/kart/kart_contact_solver.cpp` (remote capture, remote-remote skip, full separation against a remote kart, one bump event per local-remote pair)
+- `native/src/kart/kart_body.h`, `native/src/kart/kart_body.cpp` (max-merge pair memory aged in the step, `apply_bump` with the FROZEN and `last_teleport_tick` drops, `set_frozen`, `EV_BUMPED`, read accessors)
+- `native/src/race/race_sim.h`, `native/src/race/race_sim.cpp` (received KNOCK events applied and validated, remote contact shapes from `slot_vehicles`, KNOCK events emitted, `EV_BUMPED` in the row, teleport tick at `place`, seams `debug_set_remote_sample` and `debug_set_frozen`)
+- `native/src/race/race_layout.h`, `src/core/race_layout.gd` (KNOCK payload 6 floats: impulse, strength, from slot, pose tick)
+- `docs/architecture/adr-0003-kart-physics-model.md` (Key Interfaces amendment line, owner approved 2026-12-04)
+- `tests/unit/kart/kart_contact_remote_test.gd` (new, 21 tests)
+- `tests/unit/kart/kart_contact_local_test.gd` (`test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss` revised to the max-merge rule)
+- `tests/unit/race/race_layout_test.gd`, `tests/unit/race/race_sim_buffers_test.gd` (new layout pins, constant rename)
+- `tests/unit/race/race_sim_drive_wiring_test.gd` (story 012 remote-vehicle refusal reworded: a vehicle on a remote slot gives a shape, not a body)
+- `tests/unit/race/race_sim_factory_test.gd` (unbuilt refusal cases for the two new seams)
+- `production/qa/evidence/core-rebuild-story-023/` (final gates, mutation pass)
 
 ## QA Test Cases
 

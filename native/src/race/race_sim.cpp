@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <limits>
 
 using namespace godot;
 namespace rl = dogworks::race;
@@ -124,8 +125,16 @@ String body_setup_problem(const Dictionary &p_packed, const PackedInt32Array &p_
 		const Variant vehicle = vehicles[i];
 		const String where = String("setup.slot_vehicles[") + String::num_int64(i) + "]: ";
 		if (p_roles[i] == rl::ROLE_REMOTE) {
-			if (vehicle.get_type() != Variant::NIL) {
-				return where + String("a remote slot has no body: the entry must be null");
+			// Story 023 (owner 2026-12-04): null, or a vehicle that gives the remote kart its contact shape (no body is built).
+			if (vehicle.get_type() == Variant::NIL) {
+				continue;
+			}
+			if (vehicle.get_type() != Variant::DICTIONARY) {
+				return where + String("a remote slot takes null or a VehicleStats.pack_native() Dictionary (its contact shape)");
+			}
+			problem = dk::parse_vehicle(vehicle, nullptr);
+			if (!problem.is_empty()) {
+				return where + problem;
 			}
 			continue;
 		}
@@ -229,7 +238,9 @@ void RaceSim::_bind_methods() {
 	RS_CONST(EVENT_KNOCK_X);
 	RS_CONST(EVENT_KNOCK_Y);
 	RS_CONST(EVENT_KNOCK_Z);
-	RS_CONST(EVENT_KNOCK_SPEED_LOSS);
+	RS_CONST(EVENT_KNOCK_STRENGTH);
+	RS_CONST(EVENT_KNOCK_FROM);
+	RS_CONST(EVENT_KNOCK_TICK);
 	RS_CONST(EVENT_PICKUP_ITEM);
 	RS_CONST(EVENT_ITEM_HIT_ITEM);
 	RS_CONST(EVENT_ITEM_HIT_SOURCE);
@@ -294,6 +305,8 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("debug_body", "slot"), &RaceSim::debug_body);
 	ClassDB::bind_method(D_METHOD("debug_drive", "slot"), &RaceSim::debug_drive);
 	ClassDB::bind_method(D_METHOD("debug_set_contact_state", "slot", "position", "velocity", "speed", "support_velocity"), &RaceSim::debug_set_contact_state);
+	ClassDB::bind_method(D_METHOD("debug_set_remote_sample", "slot", "distance", "pose_tick"), &RaceSim::debug_set_remote_sample);
+	ClassDB::bind_method(D_METHOD("debug_set_frozen", "slot", "frozen"), &RaceSim::debug_set_frozen);
 	ClassDB::bind_method(D_METHOD("debug_set_broadphase", "enabled"), &RaceSim::debug_set_broadphase);
 	ClassDB::bind_method(D_METHOD("debug_set_lap_length", "length"), &RaceSim::debug_set_lap_length);
 	ClassDB::bind_method(D_METHOD("debug_contact_window"), &RaceSim::debug_contact_window);
@@ -406,8 +419,16 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 		sim->query = Ref<CollisionQuery>(Object::cast_to<CollisionQuery>(query_object));
 		sim->bodies.resize((size_t)sim->slot_count_);
 		sim->drives.resize((size_t)sim->slot_count_);
+		sim->remote_shapes.resize((size_t)sim->slot_count_);
+		sim->remote_has_shape.assign((size_t)sim->slot_count_, 0);
 		for (int64_t s = 0; s < sim->slot_count_; s++) {
 			if (sim->roles[(size_t)s] == rl::ROLE_REMOTE) {
+				// Story 023: a remote kart's contact shape (validate_packed already accepted the entry, so this parse fills it).
+				const Variant vehicle = vehicles[s];
+				if (vehicle.get_type() == Variant::DICTIONARY) {
+					dk::parse_vehicle(vehicle, &sim->remote_shapes[(size_t)s]);
+					sim->remote_has_shape[(size_t)s] = 1;
+				}
 				continue;
 			}
 			const Variant vehicle = vehicles[s];
@@ -429,6 +450,10 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 				const dk::VehicleParams &v = sim->bodies[(size_t)s]->vehicle_params();
 				reach = std::max(reach, v.bump_half_length + v.bump_radius);
 				any_body = sim->bodies[(size_t)s].ptr();
+			} else if (sim->remote_has_shape[(size_t)s] != 0) {
+				// The window spans every kart that can take part (GDD 4.17), remote shapes included (story 023).
+				const dk::VehicleParams &v = sim->remote_shapes[(size_t)s];
+				reach = std::max(reach, v.bump_half_length + v.bump_radius);
 			}
 		}
 		// Lap length (the broadphase wrap) and the course's self_crossing flag are not wired until story 050 (owner 2026-12-04,
@@ -482,6 +507,8 @@ void RaceSim::release_buffers() {
 	}
 	bodies.clear();
 	drives.clear();
+	remote_shapes.clear();
+	remote_has_shape.clear();
 	query.unref();
 	with_bodies = false;
 	slots.clear();
@@ -533,7 +560,9 @@ void RaceSim::write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) c
 	p_row[rl::SNAP_STATE] = 0.0f;
 	p_row[rl::SNAP_TICK] = (float)p_tick;
 	p_row[rl::SNAP_SURFACE] = st.surface;
-	p_row[rl::SNAP_EVENTS] = st.events;
+	// Story 023: EV_BUMPED (wire bit 4, ADR-0003 section 8) duplicates SNAP_FLAG_BUMPED: the same gate, set for a local contact
+	// and for a received bump. The body's own bits are cleared before its step, so RaceSim adds it here.
+	p_row[rl::SNAP_EVENTS] = st.bumped ? (float)((int64_t)st.events | dk::EV_BUMPED) : st.events;
 	// TD-024 (owner decision 2026-12-04): the VERSION 10 record fields. Booleans are 1.0 / 0.0; times are seconds; steer and
 	// throttle are the gated intent values. No quantisation here: SnapshotCodec quantises on write.
 	p_row[rl::SNAP_GROUNDED] = st.grounded;
@@ -626,6 +655,16 @@ void RaceSim::apply_events(const PackedInt32Array &p_headers, const PackedFloat3
 		ERR_FAIL_COND_MSG(row[rl::EVENT_SLOT] < 0 || row[rl::EVENT_SLOT] >= slot_count_, "RaceSim.apply_events: an event row names a slot out of range");
 		ERR_FAIL_COND_MSG(count < 0, "RaceSim.apply_events: an event row has an unknown kind");
 		ERR_FAIL_COND_MSG(row[rl::EVENT_PAYLOAD_OFFSET] < 0 || (int64_t)row[rl::EVENT_PAYLOAD_OFFSET] + count > payload_count, "RaceSim.apply_events: an event row reads past the payload");
+		if (row[rl::EVENT_KIND] == rl::EVENT_KIND_KNOCK) {
+			// Story 023: a received bump (race_layout.h KNOCK, 6 floats).
+			const float *k = pl + row[rl::EVENT_PAYLOAD_OFFSET];
+			ERR_FAIL_COND_MSG(!all_finite(k, rl::EVENT_PAYLOAD_KNOCK), "RaceSim.apply_events: a knock event holds a non-finite value");
+			ERR_FAIL_COND_MSG(k[rl::EVENT_KNOCK_STRENGTH] < 0.0f || k[rl::EVENT_KNOCK_STRENGTH] > 1.0f, "RaceSim.apply_events: a knock event's strength is outside [0, 1]");
+			const float from = k[rl::EVENT_KNOCK_FROM];
+			ERR_FAIL_COND_MSG(from != std::floor(from) || from < 0.0f || from >= (float)slot_count_ || (int64_t)from == row[rl::EVENT_SLOT], "RaceSim.apply_events: a knock event's from slot is not another slot of this race");
+			ERR_FAIL_COND_MSG(k[rl::EVENT_KNOCK_TICK] != std::floor(k[rl::EVENT_KNOCK_TICK]), "RaceSim.apply_events: a knock event's tick is not a whole number");
+			ERR_FAIL_COND_MSG(with_bodies && bodies[(size_t)row[rl::EVENT_SLOT]].is_null(), "RaceSim.apply_events: a knock event names a slot with no body (a remote slot)");
+		}
 	}
 	for (int64_t r = 0; r < rows; r++) {
 		const int32_t *row = h + r * rl::EVENT_HEADER_STRIDE;
@@ -709,6 +748,10 @@ void RaceSim::set_remote(const PackedFloat32Array &p_remote_snaps_packed, int64_
 		st.velocity = Vector3(row[rl::SNAP_VEL], row[rl::SNAP_VEL + 1], row[rl::SNAP_VEL + 2]);
 		st.speed = row[rl::SNAP_SPEED];
 		st.contact_eligible = ((p_contact_eligible_mask >> s) & 1) != 0;
+		// Story 023: no RemoteKartView sample yet (story 046): the key is unknown (tested against every kart) and the pose tick
+		// is this tick. `debug_set_remote_sample` stands in for the sample.
+		st.remote_key = std::numeric_limits<double>::quiet_NaN();
+		st.remote_pose_tick = current_tick;
 	}
 	contact_mask = p_contact_eligible_mask;
 	phase = 5;
@@ -798,8 +841,24 @@ void RaceSim::record_stage(int p_stage, double p_start_usec) {
 	usec_scratch[p_stage] = now_usec() - p_start_usec;
 }
 
-/// Hook, stage 2: applies one received event (max-merge knock, speed loss, item hits). Filled by stories 022 and 031.
-void RaceSim::hook_apply_event(int64_t, int64_t, const float *) {}
+/// Hook, stage 2: applies one received event. Story 023: a KNOCK is a received bump (ADR-0003 section 8), dropped for a held
+/// slot (held karts sit out of contact) and by the body while FROZEN or before its last teleport tick; otherwise max-merge
+/// knock and the cooldown-gated speed loss, and the slot's speed is refreshed so this tick's drive reads it. Item hits: story 031.
+void RaceSim::hook_apply_event(int64_t p_slot, int64_t p_kind, const float *p_payload) {
+	if (p_kind != rl::EVENT_KIND_KNOCK || !with_bodies) {
+		return;
+	}
+	SlotState &st = slots[(size_t)p_slot];
+	if (st.held) {
+		return;
+	}
+	KartBody &body = *bodies[(size_t)p_slot].ptr();
+	const Vector3 impulse(p_payload[rl::EVENT_KNOCK_X], p_payload[rl::EVENT_KNOCK_Y], p_payload[rl::EVENT_KNOCK_Z]);
+	if (body.apply_bump(impulse, p_payload[rl::EVENT_KNOCK_STRENGTH], (int64_t)p_payload[rl::EVENT_KNOCK_FROM], (int64_t)p_payload[rl::EVENT_KNOCK_TICK])) {
+		st.bumped = true;
+	}
+	st.speed = (float)body.contact_speed();
+}
 /// Hook, stage 3: `drive()` for a local slot. Filled by stories 009, 011 and 016-020.
 void RaceSim::hook_drive(int64_t p_slot, const float *p_row) {
 	slots[(size_t)p_slot].drive_rows += 1;
@@ -853,20 +912,38 @@ void RaceSim::take_body_row(int64_t p_slot, const float *p_row) {
 }
 /// Hook, stage 4: CourseProgress update for the slot just stepped. Filled by the progress stories (051-053).
 void RaceSim::hook_progress_update(int64_t) {}
-/// Hook, stage 6: kart-vs-kart contact. Filled by stories 022 and 023.
+/// Hook, stage 6: kart-vs-kart contact (stories 022 and 023).
 void RaceSim::hook_contact() {
 	if (!with_bodies) {
 		return;
 	}
-	// Story 022: local and bot karts stepped this tick (remote karts are story 023; held karts sit out). The pre-contact snapshot
-	// is the body state after stage 4; the broadphase key is the CourseProgress distance of record.
+	// Story 022: local and bot karts stepped this tick (held karts sit out). The pre-contact snapshot is the body state after
+	// stage 4; the broadphase key is the CourseProgress distance of record. Story 023: FROZEN bodies sit out too, and every
+	// contact-eligible remote kart with a contact shape is captured at its sampled pose, keyed by the distance at that pose.
 	contact.begin();
 	for (int64_t s = 0; s < slot_count_; s++) {
-		if (slot_is_stepped(s)) {
-			contact.capture(s, *bodies[(size_t)s].ptr(), slots[(size_t)s].prog[rl::PROG_DISTANCE], roles[(size_t)s] == rl::ROLE_BOT);
+		const SlotState &st = slots[(size_t)s];
+		if (roles[(size_t)s] == rl::ROLE_REMOTE) {
+			if (st.contact_eligible && remote_has_shape[(size_t)s] != 0) {
+				contact.capture_remote(s, st.position, st.basis, st.velocity, remote_shapes[(size_t)s], st.remote_key, st.remote_pose_tick);
+			}
+		} else if (slot_is_stepped(s) && !bodies[(size_t)s]->contact_frozen()) {
+			contact.capture(s, *bodies[(size_t)s].ptr(), st.prog[rl::PROG_DISTANCE], roles[(size_t)s] == rl::ROLE_BOT);
 		}
 	}
 	const uint64_t bumped = contact.resolve(bodies.data());
+	// Story 023: one KNOCK event per bump for a remote kart, in pair order (sending them is story 048).
+	for (int e = 0; e < contact.event_count(); e++) {
+		const dk::ContactBump &b = contact.event_at(e);
+		float payload[rl::EVENT_PAYLOAD_KNOCK];
+		payload[rl::EVENT_KNOCK_X] = b.impulse.x;
+		payload[rl::EVENT_KNOCK_Y] = b.impulse.y;
+		payload[rl::EVENT_KNOCK_Z] = b.impulse.z;
+		payload[rl::EVENT_KNOCK_STRENGTH] = (float)b.strength;
+		payload[rl::EVENT_KNOCK_FROM] = (float)b.from_slot;
+		payload[rl::EVENT_KNOCK_TICK] = (float)b.tick;
+		emit_event(b.to_slot, rl::EVENT_KIND_KNOCK, payload, rl::EVENT_PAYLOAD_KNOCK);
+	}
 	for (int64_t s = 0; s < slot_count_; s++) {
 		if (((bumped >> s) & 1) != 0) {
 			slots[(size_t)s].speed = (float)bodies[(size_t)s]->contact_speed();
@@ -901,6 +978,9 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 		const String problem = KartBody::place_problem(Vector3(pose[0], pose[1], pose[2]), wanted);
 		ERR_FAIL_COND_MSG(!problem.is_empty(), String("RaceSim.place: ") + problem);
 		bodies[(size_t)p_slot]->place(Vector3(pose[0], pose[1], pose[2]), wanted);
+		// Story 023 (ADR-0003 section 8): the teleport tick on the race timeline is the first tick after this place (the one whose
+		// snapshot carries `teleported`); a received bump detected against an earlier pose is dropped.
+		bodies[(size_t)p_slot]->set_last_teleport_tick(current_tick + 1);
 		// Race start and respawn reset the drive state (story 012 criterion 2).
 		drives[(size_t)p_slot]->reset();
 		float row[rl::SNAP_STRIDE];
@@ -1101,6 +1181,23 @@ void RaceSim::debug_set_contact_state(int64_t p_slot, const Vector3 &p_position,
 	st.position = p_position;
 	st.velocity = p_velocity;
 	st.speed = (float)p_speed;
+}
+
+void RaceSim::debug_set_remote_sample(int64_t p_slot, double p_distance, int64_t p_pose_tick) {
+	ERR_FAIL_COND_MSG(!built, "RaceSim.debug_set_remote_sample: the object is not built");
+	ERR_FAIL_COND_MSG(phase != 5, "RaceSim.debug_set_remote_sample: allowed only between set_remote and step_contact");
+	ERR_FAIL_INDEX_MSG(p_slot, slot_count_, "RaceSim.debug_set_remote_sample: slot out of range");
+	ERR_FAIL_COND_MSG(roles[(size_t)p_slot] != rl::ROLE_REMOTE, "RaceSim.debug_set_remote_sample: the slot is not remote");
+	slots[(size_t)p_slot].remote_key = p_distance;
+	slots[(size_t)p_slot].remote_pose_tick = p_pose_tick;
+}
+
+void RaceSim::debug_set_frozen(int64_t p_slot, bool p_frozen) {
+	ERR_FAIL_COND_MSG(!built, "RaceSim.debug_set_frozen: the object is not built");
+	ERR_FAIL_COND_MSG(phase != 0, "RaceSim.debug_set_frozen: allowed only between end_tick and the next begin_tick");
+	ERR_FAIL_INDEX_MSG(p_slot, slot_count_, "RaceSim.debug_set_frozen: slot out of range");
+	ERR_FAIL_COND_MSG(!with_bodies || bodies[(size_t)p_slot].is_null(), "RaceSim.debug_set_frozen: the slot has no body");
+	bodies[(size_t)p_slot]->set_frozen(p_frozen);
 }
 
 void RaceSim::debug_set_broadphase(bool p_enabled) {

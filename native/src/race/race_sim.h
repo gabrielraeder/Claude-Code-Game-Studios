@@ -63,7 +63,9 @@ public:
 	/// Keys: `schema_version` (int, 1), `slot_count` (int, 1..32), `slot_roles` (PackedInt32Array of slot_count roles:
 	/// 0 local, 1 bot, 2 remote), `seeds` (PackedInt64Array, 1..64 per-consumer seeds) and `event_capacity` (int, 1..4096).
 	/// Body setup (story 012), optional but all five keys together or none: `slot_vehicles` (an untyped Array, not a typed Array[Dictionary], of `slot_count` entries: a
-	/// `VehicleStats.pack_native()` Dictionary for every local and bot slot, null for a remote slot), `config`
+	/// `VehicleStats.pack_native()` Dictionary for every local and bot slot; for a remote slot null, or a VehicleStats.pack_native()
+	/// Dictionary that gives the remote kart its contact shape and builds no body (story 023, owner 2026-12-04; null: that kart
+	/// takes no part in contact)), `config`
 	/// (`KartPhysicsConfig.pack_native()`), `surfaces` (`SurfaceSet.pack_native()`), `walls` (`WallAttrSet.pack_native()`,
 	/// a PackedFloat64Array: the course wall attribute table, TD-020) and `query` (a built CollisionQuery,
 	/// kept by reference and not owned: the caller disposes it after `dispose()` of this object). Every packed part is
@@ -97,7 +99,12 @@ public:
 	/// (rows of slot, kind, payload offset; layout in race_layout.h). A malformed row refuses the whole call. The arrays are
 	/// read through `ptr()` and not kept; do not write through them or pass an output array back in. Slice an output pair to
 	/// `event_count()` rows before passing it back in (a full-capacity pass-back is refused: its zero rows have an unknown kind).
-	/// Hook filled by stories 022 and 031 (max-merge knock, item hits).
+	/// KNOCK rows (story 023; race_layout.h, 6 floats) are refused unless every field is finite, the strength is in [0, 1], the
+	/// from slot is a whole number naming another slot of this race and the tick is a whole number; with bodies the header slot
+	/// must have a body. With bodies each KNOCK is a received bump for its header slot (ADR-0003 section 8): dropped while the
+	/// slot is held or FROZEN, or when its tick is earlier than the body's last teleport tick; otherwise the knock goes through
+	/// the max-merge keyed by the from slot, the cooldown-gated speed loss runs, and a speed loss sets the slot's `bumped` bit
+	/// for the end-of-tick snapshot. The slot's speed is refreshed, so this tick's `step_drive` reads it. Item hits: story 031.
 	void apply_events(const PackedInt32Array &p_headers, const PackedFloat32Array &p_payload);
 	/// GDScript: `step_drive(driver_input_packed: PackedFloat32Array) -> void`. Stage 3. Exactly one row of DRIVER_STRIDE
 	/// floats per LOCAL slot in slot order; a wrong row count or width, or a non-finite value, refuses the call. Rows of held slots still reach the
@@ -112,7 +119,10 @@ public:
 	/// of REMOTE_STRIDE floats per REMOTE slot in slot order, copied into native structs (the array is not kept). Bit i of the
 	/// mask makes slot i contact-eligible; a bit for a slot that is not remote refuses the call.
 	void set_remote(const PackedFloat32Array &p_remote_snaps_packed, int64_t p_contact_eligible_mask);
-	/// GDScript: `step_contact() -> void`. Stage 6. Hook filled by stories 022-023.
+	/// GDScript: `step_contact() -> void`. Stage 6 (stories 022 and 023). Kart-vs-kart contact between the local and bot karts
+	/// stepped this tick (not FROZEN) and the contact-eligible remote karts that carry a contact shape, at their pre-contact
+	/// state. A pair of two remote karts is skipped. Each touching, closing local-remote pair emits one KNOCK event for the remote
+	/// slot (header slot = the remote victim; payload: its knock share, strength, the local slot, the remote pose tick).
 	void step_contact();
 	/// GDScript: `step_progress_items_hazards() -> void`. Stage 7. Hook filled by stories 031-032 and 051-053.
 	void step_progress_items_hazards();
@@ -229,6 +239,15 @@ public:
 	/// Between `set_remote` and `step_contact` only: overwrites the body's pre-contact position, velocity, speed and support
 	/// velocity (story 022 contact tests: exact geometry and closing speeds). Refuses a slot with no body.
 	void debug_set_contact_state(int64_t p_slot, const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity);
+	/// GDScript: `debug_set_remote_sample(slot: int, distance: float, pose_tick: int) -> void`. Between `set_remote` and
+	/// `step_contact` only, for a remote slot: the stand-in for story 046's RemoteKartView sample. `distance` is the course
+	/// distance at the drawn pose (the broadphase key; ADR-0003 section 7) and `pose_tick` the sampled record's tick (carried into
+	/// the slot's bump events). Without it a remote slot's key is NaN (tested against every kart) and its pose tick is the
+	/// current tick; `set_remote` resets both each tick.
+	void debug_set_remote_sample(int64_t p_slot, double p_distance, int64_t p_pose_tick);
+	/// GDScript: `debug_set_frozen(slot: int, frozen: bool) -> void`. Between ticks only: `KartBody.set_frozen` on the slot's
+	/// body (ADR-0003 section 8; Fall and Respawn wires the real caller). Refuses a slot with no body.
+	void debug_set_frozen(int64_t p_slot, bool p_frozen);
 	/// GDScript: `debug_set_broadphase(enabled: bool) -> void`. false: the contact stage tests every pair (brute force, AC-25).
 	void debug_set_broadphase(bool p_enabled);
 	/// GDScript: `debug_set_lap_length(length: float) -> void`. Lap length (m) the broadphase wraps at; 0 = no wrap (no course yet).
@@ -263,8 +282,13 @@ private:
 		bool teleported_pending = false;
 		bool held = false;
 		bool contact_eligible = false;
-		/// A bump's speed loss ran in this tick's contact stage (SNAP_FLAG_BUMPED, story 022); cleared after the snapshot.
+		/// A bump's speed loss ran in this tick's contact stage or from a received bump (SNAP_FLAG_BUMPED and EV_BUMPED, stories
+		/// 022 and 023); cleared after the snapshot.
 		bool bumped = false;
+		/// Remote slots (story 023): the course distance sampled at the drawn pose (NaN until a sample is given: tested against
+		/// every kart) and the sampled record's tick. Reset by `set_remote` each tick.
+		double remote_key = 0.0;
+		int64_t remote_pose_tick = 0;
 		/// Progress state of record (distance, lap, rank, flags), in doubles. `end_tick` projects it into the float progress buffer.
 		double prog[dogworks::race::PROG_STRIDE] = {};
 		int64_t drive_rows = 0;
@@ -348,6 +372,10 @@ private:
 	bool overflow_now = false;
 	bool overflow_published = false;
 	double usec_scratch[dogworks::race::STAGE_COUNT] = {};
+	/// Contact shapes of the remote slots (story 023): the slot's VehicleStats.pack_native() when the setup gave one (only the
+	/// bump_* values are read). Sized slot_count at create(); `remote_has_shape[s]` is 0 for a null entry (no contact).
+	std::vector<dogworks::kart::VehicleParams> remote_shapes;
+	std::vector<uint8_t> remote_has_shape;
 	/// Kart-vs-kart contact (story 022), configured at create() when the setup has bodies.
 	dogworks::kart::KartContactSolver contact;
 };

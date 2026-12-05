@@ -16,7 +16,7 @@ extends "res://tests/unit/race/race_suite_base.gd"
 ##       test_broadphase_finds_the_same_pairs_as_brute_force_over_12_karts, test_broadphase_wraps_at_the_lap_end,
 ##       test_kart_with_invalid_progress_tests_against_all
 ##   Pending push is swept next tick, not written: test_pending_push_moves_the_kart_on_the_next_tick_only
-##   Bump cooldown gates the speed loss: test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss
+##   Bump cooldown gates the speed loss, max-merge on local contacts (story 023): test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss
 ##   021 carry-overs: test_closing_speed_adds_support_velocity, test_knock_into_a_wall_is_removed,
 ##       test_wall_response_uses_world_velocity_while_carried, test_snapshot_after_contact_carries_knock_speed_and_bumped
 ##   Refusals: test_contact_seams_refuse_outside_their_phase, test_unbuilt_body_refuses_the_contact_accessors
@@ -466,19 +466,42 @@ func test_pending_push_moves_the_kart_on_the_next_tick_only(do_skip := not Class
 	_finish(sim)
 
 
+## Revised 2026-12-04 (story 023, owner decision from story 022): local contacts go through the GDD 4.16 max-merge per other slot.
+## Tick 0: the middle kart is hit from both sides; each partner is another slot, so both knocks land and the cooldown stops the
+## second speed loss. Tick 1: the same three still touch at the same velocities: every new magnitude is below the one already
+## felt from that partner, so no knock is added (before story 023 each tick added knock again, up to the cap).
 func test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_contact_state"), skip_reason := NO_SEAMS) -> void:
 	# Arrange: three carts in a row, the middle one hit from both sides in the same tick.
 	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
 	var cart: VehicleStats = _stats(KartDataLoader.CART_PATH)
-	_arrange(sim, [Vector3(-SIDE_GAP, 0, 0), Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)], [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD],
-			[Vector3.RIGHT * SIDE_CLOSING + Vector3.FORWARD * HEAD_ON_SPEED, Vector3.FORWARD * HEAD_ON_SPEED, Vector3.LEFT * SIDE_CLOSING + Vector3.FORWARD * HEAD_ON_SPEED])
-	# Act
+	var positions: Array[Vector3] = [Vector3(-SIDE_GAP, 0, 0), Vector3.ZERO, Vector3(SIDE_GAP, 0, 0)]
+	var velocities: Array[Vector3] = [Vector3.RIGHT * SIDE_CLOSING + Vector3.FORWARD * HEAD_ON_SPEED, Vector3.FORWARD * HEAD_ON_SPEED, Vector3.LEFT * SIDE_CLOSING + Vector3.FORWARD * HEAD_ON_SPEED]
+	var speeds: Array[float] = [HEAD_ON_SPEED, HEAD_ON_SPEED, HEAD_ON_SPEED]
+	_arrange(sim, positions, [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD], velocities)
+	# Act: tick 0
 	sim.step_contact()
-	# Assert: slot 1 lost speed once (pair 0-1), the cooldown runs, and pair 1-2 added only knock.
+	# Assert: slot 1 lost speed once (pair 0-1), the cooldown runs, and pair 1-2 added only knock; each outer kart took
+	# closing x 0.5 x (1 + e) and the pair memory holds it.
 	var strength: float = SIDE_CLOSING / cart.bump_full_impact_speed
+	var share_knock: float = SIDE_CLOSING * 0.5 * (1.0 + cart.bump_restitution)
 	assert_float(_body(sim, 1).get_speed()).is_equal_approx(HEAD_ON_SPEED * (1.0 - cart.bump_speed_loss * strength), TOLERANCE)
 	assert_float(_body(sim, 1).get_bump_cooldown()).is_equal_approx(cart.bump_cooldown, TOLERANCE)
 	assert_int(sim.debug_contact_hits()).is_equal(2)
+	assert_float(_body(sim, 0).get_knock().length()).is_equal_approx(share_knock, TOLERANCE)
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal_approx(share_knock, TOLERANCE)
+	assert_float(_body(sim, 1).get_pair_bump_mag(0)).is_equal_approx(share_knock, TOLERANCE)
+	assert_float(_body(sim, 1).get_pair_bump_mag(2)).is_equal_approx(share_knock, TOLERANCE)
+	_finish(sim)
+	# Act: tick 1, the same contact again (the knocks decayed once in the step and now part the karts a little).
+	_to_contact(sim, 1)
+	_set_all(sim, positions, velocities, speeds)
+	var before: Array[Vector3] = [_body(sim, 0).get_knock(), _body(sim, 1).get_knock(), _body(sim, 2).get_knock()]
+	sim.step_contact()
+	# Assert: still touching, but no knock added to any kart (max-merge), and no speed loss (cooldown).
+	assert_int(sim.debug_contact_hits()).is_equal(2)
+	for slot in 3:
+		assert_vector(_body(sim, slot).get_knock()).is_equal(before[slot])
+	assert_float(_body(sim, 0).get_speed()).is_equal(HEAD_ON_SPEED)
 	_finish(sim)
 
 
