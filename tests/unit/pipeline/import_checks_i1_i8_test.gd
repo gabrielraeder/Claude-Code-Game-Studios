@@ -727,7 +727,8 @@ func test_post_import_context_reads_the_shipped_inputs() -> void:
 func test_check_scripts_are_tool_and_post_import_has_no_class_name() -> void:
 	for path: String in ["res://src/pipeline/track_checks.gd", POST_IMPORT_PATH]:
 		var text: String = FileAccess.get_file_as_string(path)
-		assert_str(text.split("\n")[0]).is_equal("@tool")
+		# A Windows checkout with core.autocrlf=true gives CRLF line endings.
+		assert_str(text.get_slice("\n", 0).trim_suffix("\r")).is_equal("@tool")
 		assert_bool(RegEx.create_from_string("(?m)^class_name").search(text) == null).is_true()
 
 
