@@ -581,32 +581,64 @@ fi
 
 # Story 038 (ADR-0005 Validation Criteria "Grep", section 4): the import reads triangles from
 # surface_get_arrays() per surface (Mesh.get_faces() flattens the surfaces and loses the material), and the
-# pipeline never reaches into the frozen game.
-rule_absent "no get_faces() in src/pipeline/ (ADR-0005 Validation Criteria, story 038)" 'get_faces[[:space:]]*\(' "" src/pipeline
-rule_absent "no src/legacy/ reference in src/pipeline/ (ADR-0005 Validation Criteria, story 038)" 'src/legacy/' "" src/pipeline
+# pipeline never reaches into the frozen game. Word-bounded (review L6).
+rule_absent "no get_faces() in src/pipeline/ (ADR-0005 Validation Criteria, story 038)" 'get_faces\b' "" src/pipeline
+rule_absent "no src/legacy/ reference in src/pipeline/ (ADR-0005 Validation Criteria, story 038)" 'src/legacy\b' "" src/pipeline
 
 # Story 038 note (c) (ADR-0005 section 2, "the schema is single-sourced in src/pipeline/track_schema.json"): no
-# kk_* key list and no schema enum is restated outside the two schema readers. A restatement is one non-comment
-# .gd line under src/pipeline/ or tools/ holding two or more quoted kk_* names, or two or more quoted values of
-# one enum (or of "layers") of track_schema.json; the enum lists are read from that file, never typed here.
-# One quoted name per line is allowed (a rule names the key it reads). Allowed in: src/pipeline/track_schema.gd.
-# Scope: .gd under src/pipeline/ and tools/. Not scanned (reported to their owners by story 038): the .py
-# exporter tools/blender/export_track.py (story 037; one route-key tuple and layer tuples) and
-# src/core/course/course_builder.gd (ADR-0004's AREA_KIND_NAMES). Missing schema file: NOT RUN, a FAIL.
+# kk_* key list and no schema enum is restated outside the two schema readers. The unit is a bracket literal:
+# a [...] or {...} span of a .gd file under src/pipeline/ or tools/, followed across lines, read outside
+# strings and comments ('#' starts a comment outside a string, so a trailing comment is never read). A span
+# FAILs when it holds two or more distinct quoted kk_* names, or two or more distinct quoted values of one enum
+# (or of "layers") of track_schema.json. The enum lists are read from that file, never typed here, and the
+# rule is NOT RUN (a FAIL) when an enum there is not a one-line array it can read. One name per span, or two
+# names in separate expressions (a == "kk_a" or b == "kk_b"), are allowed: a rule names the key it reads.
+# Allowed in: src/pipeline/track_schema.gd. Not scanned (tech-debt register TD-028): tools/blender/*.py
+# (export_track.py) and src/core/course/course_builder.gd AREA_KIND_NAMES.
 kk_rule="no kk_* key list or schema enum restated outside the two schema readers (story 038 note (c))"
 kk_json="src/pipeline/track_schema.json"
 if [ ! -f "$kk_json" ]; then
 	echo "FAIL $kk_rule (NOT RUN: $kk_json is missing, so the enum lists are unknown)"; fails=$((fails + 1))
 else
+	kk_starts=$(grep -cE '^[[:space:]]*"(kk_[a-z0-9_]+|layers)":[[:space:]]*\[' "$kk_json")
 	kk_enums=$(awk 'match($0, /^[[:space:]]*"(kk_[a-z0-9_]+|layers)":[[:space:]]*\[[^]]*\]/) {
-		s = substr($0, RSTART, RLENGTH); sub(/^[^[]*\[/, "", s); sub(/\].*$/, "", s); gsub(/[[:space:]"]/, "", s)
-		gsub(/,/, "|", s); q = "[\"\x27]"; print q "(" s ")" q ".*" q "(" s ")" q }' "$kk_json")
-	if [ -z "$kk_enums" ]; then
-		echo "FAIL $kk_rule (NOT RUN: no enum list read from $kk_json)"; fails=$((fails + 1))
+		s = substr($0, RSTART, RLENGTH); name = s; sub(/^[[:space:]]*"/, "", name); sub(/".*$/, "", name)
+		sub(/^[^[]*\[/, "", s); sub(/\].*$/, "", s); gsub(/[[:space:]"]/, "", s); printf "%s=%s;", name, s }' "$kk_json")
+	kk_read=$(printf '%s' "$kk_enums" | tr ';' '\n' | grep -c .)
+	if [ "$kk_starts" = 0 ] || [ "$kk_read" != "$kk_starts" ]; then
+		echo "FAIL $kk_rule (NOT RUN: $kk_json has $kk_starts enum lists, $kk_read read as one-line arrays)"; fails=$((fails + 1))
 	else
-		kk_re="[\"']kk_[a-z0-9_]+[\"'].*[\"']kk_[a-z0-9_]+[\"']"
-		while IFS= read -r e; do kk_re="$kk_re|$e"; done <<< "$kk_enums"
-		rule_absent "$kk_rule" "$kk_re" "src/pipeline/track_schema\.gd" src/pipeline tools
+		kk_dirs=""; for d in src/pipeline tools; do [ -d "$d" ] && kk_dirs="$kk_dirs $d"; done
+		kk_files=$(find $kk_dirs -name '*.gd' -type f 2>/dev/null | grep -v '^src/pipeline/track_schema\.gd$' | sort)
+		hits=""
+		if [ -n "$kk_files" ]; then
+			hits=$(KK_ENUMS="$kk_enums" awk '
+				BEGIN { n = split(ENVIRON["KK_ENUMS"], defs, ";"); ne = 0
+					for (i = 1; i <= n; i++) { if (defs[i] == "") continue; ne++; split(defs[i], kv, "="); ename[ne] = kv[1]
+						m = split(kv[2], vals, ","); for (j = 1; j <= m; j++) inenum[ne, vals[j]] = 1 } }
+				FNR == 1 { depth = 0; q = "" }
+				function close_span(   key, i, nk, ec, out) {
+					nk = 0; for (key in names) if (key ~ /^kk_[a-z0-9_]+$/) nk++
+					out = ""
+					if (nk >= 2) out = nk " kk_* names"
+					for (i = 1; i <= ne; i++) { ec = 0; for (key in names) if ((i, key) in inenum) ec++
+						if (ec >= 2) out = out (out == "" ? "" : ", ") ec " values of " ename[i] }
+					if (out != "") print FILENAME ":" start ": " out " in one literal"
+					delete names }
+				{ line = $0; L = length(line)
+					for (c = 1; c <= L; c++) { ch = substr(line, c, 1)
+						if (q != "") { if (ch == "\\") { c++; continue } if (ch == q) { if (depth > 0) names[str] = 1; q = "" } else str = str ch; continue }
+						if (ch == "#") break
+						if (ch == "\"" || ch == "\047") { q = ch; str = ""; continue }
+						if (ch == "[" || ch == "{") { if (depth == 0) { start = FNR; delete names } depth++ }
+						else if ((ch == "]" || ch == "}") && depth > 0) { depth--; if (depth == 0) close_span() } } }
+			' $kk_files 2>&1); kk_rc=$?
+			if [ $kk_rc != 0 ]; then hits="awk failed (exit $kk_rc): $hits"; fi
+		fi
+		kk_note="scanned:$kk_dirs ($(printf '%s\n' "$kk_files" | grep -c .) files); $kk_read enum lists; allowed in: src/pipeline/track_schema.gd"
+		if [ -z "$kk_dirs" ]; then echo "FAIL $kk_rule (none of the dirs exist: src/pipeline tools)"; fails=$((fails + 1))
+		elif [ -z "$hits" ]; then echo "PASS $kk_rule ($kk_note)"
+		else echo "FAIL $kk_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines; $kk_note)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 	fi
 fi
 if [ $fails != 0 ]; then exit 1; fi

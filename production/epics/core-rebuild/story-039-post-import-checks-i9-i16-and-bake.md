@@ -44,6 +44,19 @@
 - I16 enforces ADR-0003's step-up rule (`max_step_up` = `probe_lift`, 0.5 m).
 - (d) Provisional numbers from story 036 must be confirmed or tuned here, with the reason recorded: those this story's checks use (`wall_route_max_dist_m`, `wall_route_max_dy_m`, `wall_flat_normal_y` for I9; `probe_max_drop_m` for I11; `visual_gap_max_m` for the mesh track_check) in `assets/data/core/track_import_limits.tres`.
 
+- **From story 038 (review E1 and L4, 2026-12-05).**
+  - **A refused first import leaves a dangling `.import`.** `_post_import` returns null, the importer returns
+    OK and writes `<file>.glb.import` pointing at a `.scn` that does not exist.
+  - **A plain `--import` does not re-run the checks.** A later run does nothing until the source or its
+    options change. Story 038's evidence shows both: `fixture_import/` in its evidence folder.
+  - **`tools/track_build.sh` must force the reimport.** Delete the track's `.godot/imported/<name>-<md5>.md5`
+    and `.godot/editor/filesystem_cache10` (ADR-0005 section 4).
+  - **`tools/track_build.sh` and CI read the result in one fixed way.** They read only an anchored
+    `^TRACK_IMPORT RESULT` line, and exactly one per track. A missing line, or more than one, is a failure.
+    Story 038 escapes control characters in every message, so scene text cannot print a second RESULT line.
+  - **Stale packages.** On every refusal, this story also deletes the stale `*.track.res` (ADR-0005
+    section 4). It needs an acceptance test: a refusal after a good import leaves no package.
+
 ---
 
 ## Out of Scope

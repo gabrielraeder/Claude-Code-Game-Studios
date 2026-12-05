@@ -11,14 +11,14 @@ extends GdUnitTestSuite
 ##                    and the *_passes cases)
 ##   NOT_ASSESSED     test_na_*
 ##   Refusal          test_refusal_*, test_post_import_* (the importer run itself: the fixture_import evidence)
-##   Grep             test_grep_rules_pass_on_the_repo, test_grep_rules_fail_on_planted_lines,
-##                    test_grep_restatement_rule_is_not_run_without_the_schema (a shell tool, so these
-##                    write a scratch tree under user://, like the story 037 grep test)
+##   Grep             tests/integration/pipeline/import_checks_greps_test.gd (a shell tool writing a scratch
+##                    tree, so it is an integration suite; story 038 review L8)
+##   Review (story 038 revise): boundaries test_g1_* .. test_g8_*, non-finite input test_nan_*, escaped
+##                    output test_l4_*, winding-tested count test_l5_*, the one kk_keys parser test_l7_*
 
 const Checks = preload("res://src/pipeline/track_checks.gd")
 const Schema = preload("res://src/pipeline/track_schema.gd")
 const Limits = preload("res://src/pipeline/track_import_limits.gd")
-const Tools = preload("res://tests/integration/pipeline/pipeline_test_tools.gd")
 
 const POST_IMPORT_PATH: String = "res://src/pipeline/track_post_import.gd"
 const TRACK_ID: String = "test_track"
@@ -30,13 +30,6 @@ const OUTSIDE_M: float = 2001.0
 const INSIDE_M: float = 1999.0
 ## A centimetre-unit export of the ground quad (100 m exported as 1 m).
 const CM_SIZE: float = 1.0
-## Grep rule names in tools/core_greps.sh.
-const RULE_FACES: String = "no get_faces() in src/pipeline/ (ADR-0005 Validation Criteria, story 038)"
-const RULE_LEGACY: String = "no src/legacy/ reference in src/pipeline/ (ADR-0005 Validation Criteria, story 038)"
-const RULE_RESTATE: String = "no kk_* key list or schema enum restated outside the two schema readers (story 038 note (c))"
-const GREP_SCRATCH: String = "user://import_checks_grep"
-const GREP_TIMEOUT_MS: int = 120000
-
 var _schema: Dictionary = {}
 
 
@@ -362,7 +355,7 @@ func test_i4_vertex_at_2001_m_fails_and_1999_m_passes() -> void:
 		var far: Vector3 = Vector3.ZERO
 		far[axis] = -OUTSIDE_M
 		_mesh_node(root, "far_art", "visual", _mesh([[PackedVector3Array([far, far + Vector3(0, 0, 1), far + Vector3(1, 0, 0)]), "x"]]))
-		_expect(Checks.check_i4_bounds(root, _ctx()), Checks.FAIL, "vertices beyond +-2000 m, the first at")
+		_expect(Checks.check_i4_bounds(root, _ctx()), Checks.FAIL, "vertices beyond +-2000 m or not finite, the first at")
 		var root2: Node3D = _good()
 		var near: Vector3 = Vector3.ZERO
 		near[axis] = -INSIDE_M
@@ -744,67 +737,219 @@ static func _files(dir: String) -> PackedStringArray:
 	return out
 
 
-# --- Grep -------------------------------------------------------------------------------------------------
+# --- Review boundaries (story 038 revise, QL G1-G8) --------------------------------------------------------
 
-func _greps(root: String) -> Dictionary:
-	return Tools.run(Tools.git_bash(), PackedStringArray([ProjectSettings.globalize_path("res://tools/core_greps.sh"), root]), GREP_TIMEOUT_MS)
-
-
-static func _line_of(lines: PackedStringArray, rule: String) -> String:
-	for l: String in lines:
-		if l.contains(rule):
-			return l
-	return ""
+## A visual triangle with one vertex at [param p] (the other two at the origin side of it).
+func _vertex_scene(p: Vector3) -> Node3D:
+	var root: Node3D = _good()
+	_mesh_node(root, "edge_art", "visual", _mesh([[PackedVector3Array([p, Vector3.ZERO, Vector3(0, 0, 1)]), "x"]]))
+	return root
 
 
-static func _write(path: String, text: String) -> void:
-	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-	var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
-	f.store_string(text)
-	f.close()
+func test_g1_vertex_at_exactly_2000_m_passes_and_2001_m_fails_on_each_axis_and_sign() -> void:
+	for axis: int in 3:
+		for sign_v: float in [1.0, -1.0]:
+			var at: Vector3 = Vector3.ZERO
+			at[axis] = sign_v * Checks.WORLD_BOUND_M
+			_expect(Checks.check_i4_bounds(_vertex_scene(at), _ctx()), Checks.PASS)
+			var past: Vector3 = Vector3.ZERO
+			past[axis] = sign_v * OUTSIDE_M
+			_expect(Checks.check_i4_bounds(_vertex_scene(past), _ctx()), Checks.FAIL, "edge_art has 1 vertices beyond")
 
 
-static func _remove_tree(path: String) -> void:
-	if not DirAccess.dir_exists_absolute(path):
-		return
-	for d: String in DirAccess.get_directories_at(path):
-		_remove_tree(path.path_join(d))
-	for f: String in DirAccess.get_files_at(path):
-		DirAccess.remove_absolute(path.path_join(f))
-	DirAccess.remove_absolute(path)
+## A scene whose only collision is a ground quad of side [param size].
+func _quad_scene(size: float) -> Node3D:
+	var root: Node3D = auto_free(Node3D.new())
+	var q: Array = _quad(size)
+	_mesh_node(root, "road", "ground", _mesh([[q[0], "surf_road", q[1]]]))
+	return root
 
 
-func test_grep_rules_pass_on_the_repo() -> void:
-	var run: Dictionary = _greps(ProjectSettings.globalize_path("res://"))
-	assert_bool(run["timed_out"]).is_false()
-	for rule: String in [RULE_FACES, RULE_LEGACY, RULE_RESTATE]:
-		assert_str(_line_of(run["lines"], rule)).override_failure_message("\n".join(run["lines"])).starts_with("PASS ")
+func test_g2_extent_at_min_extent_passes_and_just_under_fails() -> void:
+	var min_extent: float = Limits.new().min_extent_m
+	_expect(Checks.check_i4_bounds(_quad_scene(min_extent), _ctx()), Checks.PASS)
+	_expect(Checks.check_i4_bounds(_quad_scene(min_extent * 0.99), _ctx()), Checks.FAIL, "under min_extent_m")
 
 
-func test_grep_rules_fail_on_planted_lines() -> void:
-	_remove_tree(GREP_SCRATCH)
-	_write(GREP_SCRATCH + "/src/pipeline/track_schema.json", FileAccess.get_file_as_string("res://src/pipeline/track_schema.json"))
-	_write(GREP_SCRATCH + "/src/pipeline/track_schema.gd", "const K = [\"kk_index\", \"kk_group\"]\n")
-	_write(GREP_SCRATCH + "/src/pipeline/faces.gd", "var f = mesh." + "get_faces()\n")
-	_write(GREP_SCRATCH + "/src/pipeline/legacy.gd", "const L = preload(\"res://src/" + "legacy/x.gd\")\n")
-	_write(GREP_SCRATCH + "/tools/keys.gd", "const KEYS = [\"kk_" + "index\", 'kk_" + "group']\n")
-	_write(GREP_SCRATCH + "/src/pipeline/enum.gd", "const KINDS = [&\"cpu\", &\"main\"]\n## [\"cpu\", \"main\"] in a comment is allowed\n")
-	var run: Dictionary = _greps(ProjectSettings.globalize_path(GREP_SCRATCH))
-	var lines: PackedStringArray = run["lines"]
-	var all: String = "\n".join(lines)
-	assert_str(_line_of(lines, RULE_FACES)).override_failure_message(all).starts_with("FAIL ")
-	assert_str(_line_of(lines, RULE_LEGACY)).override_failure_message(all).starts_with("FAIL ")
-	assert_str(_line_of(lines, RULE_RESTATE)).override_failure_message(all).starts_with("FAIL " + RULE_RESTATE + " (2 lines")
-	assert_bool(all.contains("tools/keys.gd:1:")).is_true()
-	assert_bool(all.contains("src/pipeline/enum.gd:1:")).is_true()
-	assert_bool(all.contains("enum.gd:2:")).is_false()
-	assert_bool(all.contains("track_schema.gd:1:")).override_failure_message(all).is_false()
-	_remove_tree(GREP_SCRATCH)
+func test_g3_wall_offset_twice_identity_tol_fails() -> void:
+	var root: Node3D = _good()
+	(_node(root, "wall") as Node3D).position = Vector3(Limits.new().identity_tol * 2.0, 0, 0)
+	_expect(Checks.check_i6_collision_transforms(root, _ctx()), Checks.FAIL, "wall (walls) transform is off identity")
 
 
-func test_grep_restatement_rule_is_not_run_without_the_schema() -> void:
-	_remove_tree(GREP_SCRATCH)
-	_write(GREP_SCRATCH + "/src/pipeline/ok.gd", "var x = 1\n")
-	var run: Dictionary = _greps(ProjectSettings.globalize_path(GREP_SCRATCH))
-	assert_str(_line_of(run["lines"], RULE_RESTATE)).override_failure_message("\n".join(run["lines"])).starts_with("FAIL " + RULE_RESTATE + " (NOT RUN")
-	_remove_tree(GREP_SCRATCH)
+func test_g4_scale_twice_pose_scale_tol_fails() -> void:
+	var root: Node3D = _good()
+	(_node(root, "cp_0") as Node3D).scale = Vector3(1, 1.0 + Limits.new().pose_scale_tol * 2.0, 1)
+	_expect(Checks.check_i7_pose_empties(root, _ctx()), Checks.FAIL, "cp_0 basis has scale")
+
+
+## A unit-column basis whose X and Y axes have dot product [param d].
+static func _skew(d: float) -> Basis:
+	return Basis(Vector3(1, 0, 0), Vector3(d, sqrt(1.0 - d * d), 0), Vector3(0, 0, 1))
+
+
+func test_g5_skew_twice_pose_scale_tol_fails_and_half_passes() -> void:
+	var tol: float = Limits.new().pose_scale_tol
+	var root: Node3D = _good()
+	(_node(root, "probe") as Node3D).basis = _skew(tol * 2.0)
+	_expect(Checks.check_i7_pose_empties(root, _ctx()), Checks.FAIL, "probe basis is not orthonormal (axes 0 and 1")
+	(_node(root, "probe") as Node3D).basis = _skew(tol * 0.5)
+	_expect(Checks.check_i7_pose_empties(root, _ctx()), Checks.PASS)
+
+
+## A right triangle on the ground of area [param area] facing up, or down when [param down].
+static func _small_triangle(area: float, down: bool) -> PackedVector3Array:
+	var leg: float = sqrt(2.0 * area)
+	var a: Vector3 = Vector3(5, 0, 5)
+	if down:
+		return PackedVector3Array([a, a + Vector3(0, 0, leg), a + Vector3(leg, 0, 0)])
+	return PackedVector3Array([a, a + Vector3(leg, 0, 0), a + Vector3(0, 0, leg)])
+
+
+func test_g6_small_down_triangle_above_degenerate_area_fails_and_below_it_warns() -> void:
+	var min_area: float = Limits.new().degenerate_area_m2
+	var root: Node3D = _good()
+	_mesh_node(root, "tiny", "ground", _mesh([[_small_triangle(min_area * 2.0, true), "surf_road"]]))
+	var r: Dictionary = Checks.check_i8_ground_winding(root, _ctx())
+	_expect(r, Checks.FAIL, "1 ground triangles face down")
+	assert_array(r[Checks.WARN]).is_empty()
+	var root2: Node3D = _good()
+	_mesh_node(root2, "tiny", "ground", _mesh([[_small_triangle(min_area * 0.5, false), "surf_road"]]))
+	_expect(Checks.check_i8_ground_winding(root2, _ctx()), Checks.WARN, "1 degenerate ground triangles")
+
+
+## A script Mesh (read as triangles, see Checks.primitive_type) whose one surface has 4 vertices and no index array (an ArrayMesh would refuse
+## to build it): the I8 "not a multiple of 3" guard.
+class FourVertexMesh extends Mesh:
+	func _get_surface_count() -> int:
+		return 1
+
+	func _surface_get_primitive_type(_index: int) -> int:
+		return Mesh.PRIMITIVE_TRIANGLES
+
+	func _surface_get_arrays(_index: int) -> Array:
+		var arrays: Array = []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array([Vector3.ZERO, Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(1, 0, 1)])
+		return arrays
+
+	func _surface_get_material(_index: int) -> Material:
+		return null
+
+	func _get_aabb() -> AABB:
+		return AABB(Vector3.ZERO, Vector3.ONE)
+
+	func _get_blend_shape_count() -> int:
+		return 0
+
+
+func test_g7_index_count_not_a_multiple_of_3_fails() -> void:
+	var root: Node3D = _good()
+	_mesh_node(root, "odd", "ground", FourVertexMesh.new())
+	_expect(Checks.check_i8_ground_winding(root, _ctx()), Checks.FAIL, "odd surface 0 has an index count that is not a multiple of 3")
+
+
+func test_g8_verdict_ranks_fail_above_not_assessed_in_one_check() -> void:
+	var r: Dictionary = Checks.new_result()
+	r[Checks.NOT_ASSESSED].append("missing")
+	r[Checks.WARN].append("small")
+	assert_str(Checks.verdict(r)).is_equal(Checks.NOT_ASSESSED)
+	r[Checks.FAIL].append("broken")
+	assert_str(Checks.verdict(r)).is_equal(Checks.FAIL)
+	var root: Node3D = _good()
+	_course(root, "mover_2", {"kk_type": "mover", "kk_mover_id": 2.0, "kk_shape": "box", "kk_size_x": 1.0, "kk_size_y": 1.0,
+			"kk_size_z": 1.0, "kk_keys": "0,0,0", "kk_period": 1.0})
+	(_node(root, "cp_0") as Node3D).scale = Vector3(2, 2, 2)
+	var i7: Dictionary = Checks.check_i7_pose_empties(root, _ctx())
+	assert_array(i7[Checks.NOT_ASSESSED]).is_not_empty()
+	_expect(i7, Checks.FAIL, "cp_0 basis has scale")
+
+
+# --- Non-finite input fails closed (review L3, engine F5) -----------------------------------------------------
+
+func test_nan_ground_transform_fails_i6() -> void:
+	var root: Node3D = _good()
+	(_node(root, "road") as Node3D).position = Vector3(NAN, 0, 0)
+	_expect(Checks.check_i6_collision_transforms(root, _ctx()), Checks.FAIL, "road (ground) transform is not finite")
+
+
+func test_nan_pose_basis_fails_i7() -> void:
+	var root: Node3D = _good()
+	(_node(root, "probe") as Node3D).basis = Basis(Vector3(NAN, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
+	_expect(Checks.check_i7_pose_empties(root, _ctx()), Checks.FAIL, "probe basis is not finite")
+
+
+func test_nan_mover_key_quaternion_fails_i7() -> void:
+	var root: Node3D = _good()
+	_set_extra(root, "mover_1", "kk_keys", "0,0,0,0,0,0,0,1;1,0,0,0,1e999,0,0,1")
+	_expect(Checks.check_i7_pose_empties(root, _ctx()), Checks.FAIL, "mover_1 kk_keys record 1")
+
+
+func test_nan_ground_vertex_fails_i8_and_i4() -> void:
+	var root: Node3D = _good()
+	_mesh_node(root, "bad_vertex", "ground", _mesh([[PackedVector3Array([Vector3(NAN, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, 1)]), "surf_road"]]))
+	_expect(Checks.check_i8_ground_winding(root, _ctx()), Checks.FAIL, "1 ground triangles have a non-finite vertex")
+	_expect(Checks.check_i4_bounds(root, _ctx()), Checks.FAIL, "bad_vertex has 1 vertices beyond +-2000 m or not finite")
+
+
+func test_nan_extent_fails_i4() -> void:
+	var root: Node3D = auto_free(Node3D.new())
+	var v: PackedVector3Array = PackedVector3Array([Vector3(INF, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, 1)])
+	_mesh_node(root, "road", "ground", _mesh([[v, "surf_road"]]))
+	var r: Dictionary = Checks.check_i4_bounds(root, _ctx())
+	_expect(r, Checks.FAIL, "road has 1 vertices beyond")
+
+
+# --- Escaped output (review L4) ---------------------------------------------------------------------------
+
+func test_l4_scene_text_cannot_forge_a_result_line() -> void:
+	var root: Node3D = _good()
+	_set_extra(root, "track", "kk_track_id", "x\nTRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn\r")
+	var stray: Node3D = Node3D.new()
+	stray.name = "evil\nTRACK_IMPORT RESULT PASS"
+	root.add_child(stray)
+	var report: Dictionary = Checks.run(root, _ctx())
+	var lines: PackedStringArray = report["lines"]
+	var results: int = 0
+	for line: String in lines:
+		assert_bool(line.contains("\n") or line.contains("\r")).override_failure_message(line).is_false()
+		if line.begins_with("TRACK_IMPORT RESULT"):
+			results += 1
+	assert_int(results).is_equal(1)
+	assert_str(lines[-1]).starts_with("TRACK_IMPORT RESULT FAIL")
+	assert_bool("\n".join(lines).contains("kk_track_id 'x\\nTRACK_IMPORT RESULT PASS")).is_true()
+
+
+func test_l4_printable_escapes_control_characters_only() -> void:
+	assert_str(Checks.printable("a\nb\rc\td" + char(127) + "é'")).is_equal("a\\nb\\rc\\x09d\\x7fé'")
+
+
+# --- Winding-tested count (review L5) ------------------------------------------------------------------------
+
+func test_l5_only_degenerate_ground_is_not_assessed_and_pass_counts_tested_triangles() -> void:
+	var root: Node3D = auto_free(Node3D.new())
+	_mesh_node(root, "sliver", "ground", _mesh([[PackedVector3Array([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(2, 0, 0)]), "surf_road"]]))
+	var r: Dictionary = Checks.check_i8_ground_winding(root, _ctx())
+	_expect(r, Checks.NOT_ASSESSED, "no ground triangle was winding-tested")
+	var good: Node3D = _good()
+	_mesh_node(good, "sliver", "ground", _mesh([[PackedVector3Array([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(2, 0, 0)]), "surf_road"]]))
+	assert_str(Checks.check_i8_ground_winding(good, _ctx())[Checks.PASS]).is_equal("2 ground triangles face up")
+
+
+# --- The one kk_keys parser (review L7) ----------------------------------------------------------------------
+
+func test_l7_parse_mover_keys_reads_records_in_blender_axes() -> void:
+	var parsed: Dictionary = Checks.parse_mover_keys("0,1,2,3,0,0,0,1;0.5,4,5,6,0,0,0.258819,0.965926")
+	assert_str(parsed["problem"]).is_empty()
+	assert_int(parsed["record"]).is_equal(-1)
+	var keys: Array = parsed["keys"]
+	assert_int(keys.size()).is_equal(2)
+	assert_float(keys[1][0]).is_equal(0.5)
+	assert_vector(keys[1][1]).is_equal(Vector3(4, 5, 6))
+	assert_float((keys[1][2] as Quaternion).z).is_equal_approx(0.258819, 1e-6)
+
+
+func test_l7_parse_mover_keys_names_the_first_bad_record() -> void:
+	var parsed: Dictionary = Checks.parse_mover_keys("0,0,0,0,0,0,0,1;1,2;3,0,0,0,0,0,0,1")
+	assert_int(parsed["record"]).is_equal(1)
+	assert_str(parsed["problem"]).is_equal("record 1 has 2 numbers, not 8")
