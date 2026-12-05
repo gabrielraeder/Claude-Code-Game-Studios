@@ -4,16 +4,20 @@ extends EditorScenePostImport
 ## preset that tools/track_import_preset.gd writes (import_script/path). No class_name: it is referenced by
 ## path, and its editor-only base class is not registered in exported builds. Every script it uses is
 ## loaded by preload path, never by class_name (NV-7). Core-rebuild story 038 (checks I1-I8); story 039
-## adds I9-I16, the bake and the package.
+## (I9-I16, the bake, the package, the strip).
 ##
-## Thin on purpose: it loads the inputs (schema, limits, registries), runs the pure checks in
-## track_checks.gd and prints every line as "TRACK_IMPORT <verdict> <check> <name>: <reason>", then
+## Thin on purpose (import_track): it deletes any existing <id>.track.res first (a build product; ADR-0005
+## section 4, so a refusal after a good import leaves no stale package), loads the inputs, has the pure
+## TrackBaker run every check and bake, and prints every line as "TRACK_IMPORT <verdict> <check> <name>:
+## <reason>" (I15: "TRACK_IMPORT <verdict> I15.<id> <message>"), then exactly one
 ## "TRACK_IMPORT RESULT PASS|FAIL <n> fail, <n> not assessed, <n> warn". Success is decided only from the
-## RESULT line (NV-5: a refusal exits --import with 0).
+## RESULT line (NV-5: a refusal exits --import with 0). On a pass it saves the package and strips the scene;
+## a failed save turns the RESULT into FAIL (check "Package").
 ##
-## On a refusal (any FAIL or NOT_ASSESSED) it returns null, so the importer writes nothing for this file
-## (the engine reports "Error running post-import script" and keeps an earlier import, NV-5); this script
-## itself writes no file at all, on a pass or a refusal (no package before story 039).
+## On a refusal it returns null, so the importer writes no scene for this file (the engine reports "Error
+## running post-import script"). Known (story 038 review F1): on a refused FIRST import the importer still
+## writes <file>.glb.import naming a .scn that does not exist; tools/track_build.sh (story 040) decides from
+## the RESULT line and forces the reimport.
 ## [codeblock]
 ## godot --headless --path . --import    # prints the TRACK_IMPORT lines of every reimported track
 ## [/codeblock]
@@ -21,23 +25,96 @@ extends EditorScenePostImport
 const _Checks = preload("res://src/pipeline/track_checks.gd")
 const _Schema = preload("res://src/pipeline/track_schema.gd")
 const _Limits = preload("res://src/pipeline/track_import_limits.gd")
+const _Bake = preload("res://src/pipeline/track_checks_bake.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _Package = preload("res://src/pipeline/track_package.gd")
+const _BootCheck = preload("res://src/core/collision/collision_boot_check.gd")
+const _BuildSettings = preload("res://src/core/course/course_build_settings.gd")
+const _VehicleStats = preload("res://src/data/vehicle_stats.gd")
 
 ## The shipped inputs (ADR-0005 section 5; ADR-0002 registries).
 const LIMITS_PATH: String = "res://assets/data/core/track_import_limits.tres"
 const SURFACES_PATH: String = "res://assets/data/core/surface_set.tres"
 const WALLS_PATH: String = "res://assets/data/core/wall_attr_set.tres"
+const SCHEMA_PATH: String = "res://src/pipeline/track_schema.json"
+## The vehicles CourseBuilder's context and I16 read (every .tres in this folder, sorted by name).
+const VEHICLES_DIR: String = "res://assets/data/core/vehicles"
+## The check name of a package that did not save (after the checks passed).
+const SAVE_CHECK: String = "Package"
 
 
-## Runs I1-I8 on [param scene] and prints the lines. Returns the scene on a pass, null on a refusal.
+## Runs every check on [param scene], prints the lines, and on a pass saves the package and returns the
+## stripped scene; null on a refusal.
 func _post_import(scene: Node) -> Object:
-	var report: Dictionary = _Checks.run(scene, load_context(get_source_file()))
-	for line: String in report["lines"]:
+	var source: String = get_source_file()
+	var out: Dictionary = import_track(scene, source, load_context(source))
+	for line: String in out["lines"]:
 		print(line)
-	return null if report["refused"] else scene
+	return out["scene"]
 
 
-## The check inputs for [param source_file] from the shipped files; a file that does not load leaves its
-## entry null (or {} for the schema), and the checks that need it are NOT_ASSESSED. Editor and tool time.
+## The import of one track, minus the printing: deletes the existing package of [param source_file], bakes
+## [param scene] with [param ctx], and on a pass saves the package next to the source and strips the scene.
+## Returns {lines: PackedStringArray (the RESULT line last), scene: the stripped scene, or null on a
+## refusal, package_path: String}. Editor and tool time (file I/O).
+static func import_track(scene: Node, source_file: String, ctx: Dictionary) -> Dictionary:
+	var package_path: String = _Package.path_for(source_file)
+	remove_package(package_path)
+	var report: Dictionary = _Baker.new().bake(scene, ctx)
+	var lines: PackedStringArray = report["lines"]
+	if report["refused"]:
+		return {"lines": lines, "scene": null, "package_path": package_path}
+	var err: Error = ResourceSaver.save(report["package"], package_path)
+	if err != OK:
+		remove_package(package_path)
+		var result: String = lines[lines.size() - 1]
+		lines.remove_at(lines.size() - 1)
+		lines.append("%s FAIL %s: ResourceSaver.save(%s) returned %s" % [_Checks.PREFIX, SAVE_CHECK, _Checks.printable(package_path), error_string(err)])
+		lines.append(result.replace("%s RESULT %s 0 fail" % [_Checks.PREFIX, _Checks.PASS], "%s RESULT %s 1 fail" % [_Checks.PREFIX, _Checks.FAIL]))
+		return {"lines": lines, "scene": null, "package_path": package_path}
+	strip(scene, (report["package"] as _Package).render_collision)
+	return {"lines": lines, "scene": scene, "package_path": package_path}
+
+
+## Deletes the package at [param path] if it exists (a build product, ADR-0005 section 4). Returns true when
+## no file is left there.
+static func remove_package(path: String) -> bool:
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	return not FileAccess.file_exists(path)
+
+
+## Strips a passing scene (ADR-0005 section 4 step 4): removes the Ground and Walls nodes (unless
+## [param render_collision]) and every Course node except the movers (a removed node's children move to its
+## parent, keeping their transform); a mover keeps only kk_mover_id as meta "kk_mover_id"; "extras" meta is
+## removed from every node.
+static func strip(scene: Node, render_collision: bool) -> void:
+	for n: Node in _Checks.nodes_of(scene):
+		var e: Dictionary = _Checks.extras_of(n)
+		var layer: Variant = e.get(_Checks.KEY_LAYER)
+		if n.has_meta("extras"):
+			n.remove_meta("extras")
+		if layer == _Checks.LAYER_COURSE and e.get(_Checks.KEY_TYPE) == _Checks.TYPE_MOVER:
+			n.set_meta(_Bake.KEY_MOVER_ID, int(round(float(e.get(_Bake.KEY_MOVER_ID, 0)))))
+		elif layer == _Checks.LAYER_COURSE or (not render_collision and (layer == _Checks.LAYER_GROUND or layer == _Checks.LAYER_WALLS)):
+			_remove_keeping_children(n)
+
+
+static func _remove_keeping_children(n: Node) -> void:
+	var parent: Node = n.get_parent()
+	for child: Node in n.get_children():
+		n.remove_child(child)
+		if child is Node3D and n is Node3D:
+			(child as Node3D).transform = (n as Node3D).transform * (child as Node3D).transform
+		parent.add_child(child)
+		child.owner = n.owner
+	parent.remove_child(n)
+	n.free()
+
+
+## The check and bake inputs for [param source_file] from the shipped files (the .glb bytes and the bake_key
+## texts included); a file that does not load leaves its entry null, empty or {} , and the checks that need
+## it are NOT_ASSESSED. Editor and tool time.
 static func load_context(source_file: String) -> Dictionary:
 	return {
 		_Checks.CTX_SCHEMA: _Schema.load_file(),
@@ -45,7 +122,36 @@ static func load_context(source_file: String) -> Dictionary:
 		_Checks.CTX_SURFACES: registry_names(SURFACES_PATH, &"types", &"kind"),
 		_Checks.CTX_WALLS: registry_names(WALLS_PATH, &"attrs", &"name"),
 		_Checks.CTX_SOURCE: source_file,
+		_Bake.CTX_SURFACE_SET: load(SURFACES_PATH) if ResourceLoader.exists(SURFACES_PATH) else null,
+		_Bake.CTX_WALL_SET: load(WALLS_PATH) if ResourceLoader.exists(WALLS_PATH) else null,
+		_Bake.CTX_BUILD_SETTINGS: load(_BuildSettings.CORE_PATH) if ResourceLoader.exists(_BuildSettings.CORE_PATH) else null,
+		_Bake.CTX_VEHICLES: load_vehicles(),
+		_Bake.CTX_PHYSICS: _BootCheck.current_settings(),
+		_Baker.CTX_SOURCE_BYTES: FileAccess.get_file_as_bytes(source_file) if FileAccess.file_exists(source_file) else PackedByteArray(),
+		_Baker.CTX_KEY_TEXTS: key_texts(),
 	}
+
+
+## The text of every bake_key input (TrackBaker.KEY_TEXTS order), read as files; "" for one that does not read.
+static func key_texts() -> Dictionary:
+	var paths: Array[String] = [SCHEMA_PATH, SURFACES_PATH, WALLS_PATH, LIMITS_PATH, _BuildSettings.CORE_PATH]
+	var out: Dictionary = {}
+	for i: int in paths.size():
+		out[_Baker.KEY_TEXTS[i]] = FileAccess.get_file_as_string(paths[i]) if FileAccess.file_exists(paths[i]) else ""
+	return out
+
+
+## Every VehicleStats .tres of VEHICLES_DIR, sorted by file name.
+static func load_vehicles() -> Array:
+	var out: Array = []
+	var files: PackedStringArray = DirAccess.get_files_at(VEHICLES_DIR)
+	files.sort()
+	for f: String in files:
+		if f.get_extension() == "tres":
+			var v: _VehicleStats = load(VEHICLES_DIR.path_join(f)) as _VehicleStats
+			if v != null:
+				out.append(v)
+	return out
 
 
 ## The [param field] of every entry of the [param list] property of the resource at [param path]; null

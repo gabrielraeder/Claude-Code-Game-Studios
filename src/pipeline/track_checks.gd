@@ -51,6 +51,8 @@ const CTX_WALLS: String = "walls"
 const CTX_SOURCE: String = "source_file"
 ## I4: ADR-0001 section 1's world bound (a constant, not a tunable; ADR-0005 section 5).
 const WORLD_BOUND_M: float = 2000.0
+## Result key of a check whose printed lines are already formatted (summarize prints them as they are).
+const LINES: String = "lines"
 ## Most lines printed per verdict per check; the rest are counted in one "... and N more" line.
 const MAX_LINES: int = 20
 ## I8: how many down-facing triangle centres the FAIL line lists (ADR-0005 I8).
@@ -96,13 +98,21 @@ static func run(root: Node, ctx: Dictionary) -> Dictionary:
 		"I6": check_i6_collision_transforms(root, ctx), "I7": check_i7_pose_empties(root, ctx),
 		"I8": check_i8_ground_winding(root, ctx),
 	}
+	return summarize(results, CHECKS)
+
+
+## The report of [param results] (id -> check result) in the order of [param order] (id -> name; story 039
+## passes I1-I16): every check's lines, then exactly one RESULT line, last. Returns {lines, refused,
+## verdicts, counts} as run() describes. A result carrying LINES prints those lines instead of formatted
+## ones (I15 prints one line per CourseBuilder line); its messages still count. Pure.
+static func summarize(results: Dictionary, order: Dictionary) -> Dictionary:
 	var lines: PackedStringArray = PackedStringArray()
 	var verdicts: Dictionary = {}
 	var counts: Dictionary = {FAIL: 0, NOT_ASSESSED: 0, WARN: 0}
-	for id: String in CHECKS:
+	for id: String in order:
 		var r: Dictionary = results[id]
 		verdicts[id] = verdict(r)
-		lines.append_array(format_lines(id, r))
+		lines.append_array(r[LINES] if r.has(LINES) else format_lines(id, r, order[id]))
 		for v: String in RANKED:
 			counts[v] += (r[v] as PackedStringArray).size()
 	var refused: bool = counts[FAIL] > 0 or counts[NOT_ASSESSED] > 0
@@ -121,10 +131,10 @@ static func verdict(r: Dictionary) -> String:
 
 ## The printed lines of check [param id]: "TRACK_IMPORT <verdict> <id> <name>: <reason>", at most MAX_LINES
 ## per verdict plus a count of the rest; one PASS line when the check has no other line. Every message is
-## passed through printable(), so a line never holds a line break.
-static func format_lines(id: String, r: Dictionary) -> PackedStringArray:
+## passed through printable(), so a line never holds a line break. [param check_name] defaults to CHECKS[id].
+static func format_lines(id: String, r: Dictionary, check_name: String = "") -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
-	var head: String = "%s %%s %s %s: %%s" % [PREFIX, id, CHECKS[id]]
+	var head: String = "%s %%s %s %s: %%s" % [PREFIX, id, check_name if not check_name.is_empty() else str(CHECKS.get(id, id))]
 	for v: String in RANKED:
 		var msgs: PackedStringArray = r[v]
 		for i: int in mini(msgs.size(), MAX_LINES):
@@ -836,7 +846,12 @@ static func is_number(v: Variant) -> bool:
 	return (v is float or v is int) and not (v is bool)
 
 
-## A Godot position in Blender coordinates: Godot (x, y, z) is Blender (x, -z, y) (ADR-0005 section 2).
+## A Godot position in Blender coordinates, as text: Godot (x, y, z) is Blender (x, -z, y) (ADR-0005
+## section 2). Used by the story 039 checks for their messages.
+static func blender(p: Vector3) -> String:
+	return _blender(p)
+
+
 static func _blender(p: Vector3) -> String:
 	return "(%.3f, %.3f, %.3f)" % [p.x, -p.z, p.y]
 

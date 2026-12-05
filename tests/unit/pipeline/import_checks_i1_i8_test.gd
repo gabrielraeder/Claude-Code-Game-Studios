@@ -700,7 +700,7 @@ func test_post_import_refuses_by_returning_null_and_the_checks_write_no_file() -
 	var script: Script = load(POST_IMPORT_PATH)
 	assert_object(script).is_not_null()
 	assert_str(script.get_instance_base_type()).is_equal("EditorScenePostImport")
-	assert_bool(FileAccess.get_file_as_string(POST_IMPORT_PATH).contains('return null if report["refused"] else scene')).is_true()
+	assert_bool(FileAccess.get_file_as_string(POST_IMPORT_PATH).contains('return {"lines": lines, "scene": null, "package_path": package_path}')).is_true()
 	var before_files: PackedStringArray = _files("res://src/pipeline") + _files("res://assets/data/core")
 	var ctx: Dictionary = script.load_context(SOURCE)
 	var good: Node3D = _good()

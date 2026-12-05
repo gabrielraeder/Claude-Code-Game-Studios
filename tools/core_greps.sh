@@ -216,10 +216,12 @@ else
 fi
 
 # The AC-15 scan, moved here from collision_movers_test.gd: mover key arrays are read only by the collision
-# code (src/core/collision for GDScript, native/src/collision for C++).
+# code (src/core/collision for GDScript, native/src/collision for C++). Story 039: the import baker fills a new
+# MoverDef from kk_keys (ADR-0005 section 2, "It fills ADR-0002 v4's MoverDef"), so the one assignment
+# "m.key_pos = pos" in src/pipeline/track_checks_bake.gd is allowed; any other key_pos use there still FAILs.
 key_rule="mover keys (key_pos) are read only inside the collision code (story 067)"
 if [ -d src ] && [ -d native/src ]; then
-	hits=$( { grep -rnE --include='*.gd' '\bkey_pos\b' src 2>/dev/null | grep -vE '^src/core/collision/|^src/legacy/'; grep -rnE --include='*.cpp' --include='*.h' '\bkey_pos\b' native/src 2>/dev/null | grep -vE '^native/src/collision/'; } | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(#|//)' )
+	hits=$( { grep -rnE --include='*.gd' '\bkey_pos\b' src 2>/dev/null | grep -vE '^src/core/collision/|^src/legacy/|^src/pipeline/track_checks_bake\.gd:[0-9]+:[[:space:]]*m\.key_pos = pos$'; grep -rnE --include='*.cpp' --include='*.h' '\bkey_pos\b' native/src 2>/dev/null | grep -vE '^native/src/collision/'; } | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(#|//)' )
 	if [ -z "$hits" ]; then echo "PASS $key_rule"; else echo "FAIL $key_rule"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 else
 	echo "FAIL $key_rule (src or native/src is missing)"; fails=$((fails + 1))
