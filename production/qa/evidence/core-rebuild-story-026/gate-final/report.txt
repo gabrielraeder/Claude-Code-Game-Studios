@@ -31,14 +31,14 @@ Headroom ratio: 2.0 (a tolerance sits above its floor when floor x ratio < toler
 | solo_dungeon_depths_bike | 3 | 0.066667 | 0 | 0 | 0 | 0 | [] | 3 | 37 | 3 |
 | solo_dungeon_depths_cart | 3 | 0.066667 | 0 | 0 | 0 | 0 | [] | 3 | 35 | 3 |
 
-## Waived sectors (parity_config.json waivers)
+## Waived sectors (parity_waivers.json)
 
 A waived sector is left out of its trace's sector_splits error below and judged against its own cap.
 
 | trace | sector (from 1) | index (from 0) | error | cap | status | reason | owner | review |
 |---|---|---|---|---|---|---|---|---|
-| solo_castle_circuit_bike | 7 | 6 | 0.0875 | 0.095 | WAIVED | rebuilt wall response at narrowing walls (wall-diagnosis.md) | owner 2026-12-05 | review at story 027 |
-| solo_castle_circuit_cart | 7 | 6 | 0.036437 | 0.04 | WAIVED | rebuilt wall response at narrowing walls (wall-diagnosis.md) | owner 2026-12-05 | review at story 027 |
+| solo_castle_circuit_bike | 7 | 6 | 0.0875 | 0.095 | WAIVED | rebuilt wall response at narrowing walls (wall-diagnosis.md) | owner 2026-12-05 | review at story 027; cap set from one deterministic run (0.0917 before the mover-hit injection, 0.0875 after), so a rise above 0.0875 is a regression, not drift |
+| solo_castle_circuit_cart | 7 | 6 | 0.036437 | 0.04 | WAIVED | rebuilt wall response at narrowing walls (wall-diagnosis.md) | owner 2026-12-05 | review at story 027; cap set from one deterministic run (0.0364), so a rise above 0.0364 is a regression, not drift |
 
 ## solo_castle_circuit_bike
 

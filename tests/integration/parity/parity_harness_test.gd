@@ -507,6 +507,20 @@ func test_report_flags_top_speed_over_one_percent() -> void:
 	assert_str(r[1]).contains("BELOW-FLOOR top_speed").not_contains("BELOW-FLOOR lap_time")
 
 
+func test_report_passes_top_speed_just_under_one_percent() -> void:
+	# Arrange: the golden top speed of the edited trace, read from the report of an unedited run.
+	var probe: String = _fixture("speed_probe", _same())
+	_report(probe, PackedStringArray(["--mode", "gate", "--json", _abs(probe + "/report.json")]))
+	var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(probe + "/report.json"))
+	var top: float = float(rep["traces"][FIXTURE_TRACES[0]]["golden"]["top_speed"])
+	# Act: one racing tick 0.99 % above it (boundary value: the number is the point), judged by the gate.
+	var r: Array = _report(_fixture("speed_under", _set_speed(MID_ROW, 1, String.num(top * 1.0099, 6))),
+			PackedStringArray(["--mode", "gate"]))
+	# Assert
+	assert_int(r[0]).override_failure_message(r[1]).is_equal(0)
+	assert_str(r[1]).contains("PASS").not_contains("OUTSIDE")
+
+
 func test_report_flags_drift_boost_tier_change() -> void:
 	# Arrange / Act: one tier-1 release paid as tier 2 (tier 1 -1, tier 2 +1).
 	var r: Array = _report(_fixture("drift", _retier(1)))
@@ -720,9 +734,15 @@ func test_two_frozen_runs_give_identical_reports_and_traces() -> void:
 	# Assert
 	assert_str(a).is_not_empty()
 	assert_str(a).is_equal(b)
+	# Each trace must be on disk and non-empty in both runs: an absent file reads as "" and would compare equal.
 	for n in SOLO:
-		assert_str(FileAccess.get_file_as_string("%s/run1/%s.csv" % [EVIDENCE_DIR, n])) \
-				.is_equal(FileAccess.get_file_as_string("%s/run2/%s.csv" % [EVIDENCE_DIR, n]))
+		var csv: Array = []
+		for run: String in ["run1", "run2"]:
+			var path: String = "%s/%s/%s.csv" % [EVIDENCE_DIR, run, n]
+			assert_bool(FileAccess.file_exists(path)).override_failure_message("missing " + path).is_true()
+			csv.append(FileAccess.get_file_as_string(path))
+			assert_str(str(csv[-1])).override_failure_message("empty " + path).is_not_empty()
+		assert_str(str(csv[0])).is_equal(str(csv[1]))
 
 
 func test_pilot_same_states_give_identical_commands() -> void:

@@ -1,0 +1,21 @@
+HEAD 145470b294bf8ec31d8b7a18e07f0c9abc479357
+git status --short tools tests src:
+ M src/pipeline/track_checks.gd
+ M tests/integration/parity/parity_gate_test.gd
+ M tests/integration/parity/parity_harness_test.gd
+ M tests/integration/parity/parity_waiver_test.gd
+ M tools/parity/parity_config.json
+ M tools/parity/parity_report.py
+ M tools/parity/parity_waivers.json
+?? src/pipeline/track_package.gd
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/bench_course.gd
+?? tools/bench_course_fixture.gd
+---
+SH e2a2e6346e9344ce511233e4f9cbd4e41be7e297c071bb1692f47a1b1c8182db
+PASS no bench.lock
+FAIL debug: stale DLL, source hash differs (DLL d02aca8e416201171babaa3e118287112344223ddb61b8b3ea9e00b40873647c, sources e2a2e6346e9344ce511233e4f9cbd4e41be7e297c071bb1692f47a1b1c8182db); run tools/build_native.sh
+FAIL release: stale DLL, source hash differs (DLL d02aca8e416201171babaa3e118287112344223ddb61b8b3ea9e00b40873647c, sources e2a2e6346e9344ce511233e4f9cbd4e41be7e297c071bb1692f47a1b1c8182db); run tools/build_native.sh
+FAIL bench: stale DLL, source hash differs (DLL d02aca8e416201171babaa3e118287112344223ddb61b8b3ea9e00b40873647c, sources e2a2e6346e9344ce511233e4f9cbd4e41be7e297c071bb1692f47a1b1c8182db); run tools/build_native.sh
+CHECK FAIL (3)
+build_check exit 1

@@ -1,0 +1,5 @@
+baseline failing in parity_harness_test.gd: []
+baseline failing in parity_gate_test.gd: []
+R5 retained run CSVs absent (parity_harness_test.gd) KILLED by test_two_frozen_runs_give_identical_reports_and_traces
+R6 adapter changed after the capture (new_kart_adapter.gd) KILLED by test_gate_run_follows_the_adapter_contract
+R7 gate within needs a 2 % margin (parity_report.py) KILLED by test_gate_drift_boosts_off_by_one_passes_and_by_two_fails, test_report_passes_top_speed_just_under_one_percent

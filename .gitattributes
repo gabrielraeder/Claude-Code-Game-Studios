@@ -44,3 +44,12 @@ addons/dogworks_core/dogworks_core.gdextension text eol=lf
 # checkout would change that sha1 and fail the test on a fresh Windows clone (owner decision
 # 2026-12-05).
 tools/parity/*.json text eol=lf
+
+# Parity scripts whose raw bytes every capture hashes (meta.json "sha1": new_kart_adapter.gd and trace_pilot.gd; the
+# gate contract test compares them with the files on disk), and the retained story 026 gate-final traces, whose header
+# line that test compares raw with TRACE_HEADER. A CRLF checkout would change the sha1 or end the header in \r and fail
+# the test on a fresh Windows clone (owner-delegated decision 2026-12-05). The story 025 robust traces are only compared
+# run1 against run2 (the same checkout) and parsed by parity_report.py, so they need no rule.
+tests/integration/parity/new_kart_adapter.gd text eol=lf
+tools/parity/trace_pilot.gd text eol=lf
+production/qa/evidence/core-rebuild-story-026/gate-final/*.csv text eol=lf

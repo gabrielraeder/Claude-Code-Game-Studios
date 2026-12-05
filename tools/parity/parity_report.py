@@ -356,7 +356,7 @@ def markdown(rep):
         for n in injected:
             out.append("| %s | %s |" % (n, " | ".join(str(_num(rep["traces"][n]["injection"][k])) for k in INJECTION)))
     if "waivers" in rep:
-        out += ["", "## Waived sectors (parity_config.json waivers)", "",
+        out += ["", "## Waived sectors (parity_waivers.json)", "",
                 "A waived sector is left out of its trace's sector_splits error below and judged against its own cap.", "",
                 "| trace | sector (from 1) | index (from 0) | error | cap | status | reason | owner | review |",
                 "|---|---|---|---|---|---|---|---|---|"]

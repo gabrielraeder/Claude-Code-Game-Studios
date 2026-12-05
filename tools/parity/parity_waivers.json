@@ -1,7 +1,7 @@
 {
   "_doc": "Parity sector waivers (core-rebuild story 026, owner decision 2026-12-05; contract: tools/parity/README.md). tools/parity/parity_report.py reads this file in gate mode, for a rebuilt-kart run only (meta.json adapter new_kart); a missing file means no waivers. One entry per waived sector: (track, vehicle, sector counted from 1) with its own cap max (rel, the sector_splits error kind) and the reason, owner and review text. The report leaves a waived sector out of its trace's sector_splits error, judges it against the cap, prints it as WAIVED with its error and cap, and fails above the cap (ABOVE-CAP), for a sector the golden trace does not have (NO-SECTOR) or a trace the run does not have (NO-TRACE).",
   "waivers": [
-    {"track": "castle_circuit", "vehicle": "bike", "sector": 7, "max": 0.095, "reason": "rebuilt wall response at narrowing walls (wall-diagnosis.md)", "owner": "owner 2026-12-05", "review": "review at story 027"},
-    {"track": "castle_circuit", "vehicle": "cart", "sector": 7, "max": 0.04, "reason": "rebuilt wall response at narrowing walls (wall-diagnosis.md)", "owner": "owner 2026-12-05", "review": "review at story 027"}
+    {"track": "castle_circuit", "vehicle": "bike", "sector": 7, "max": 0.095, "reason": "rebuilt wall response at narrowing walls (wall-diagnosis.md)", "owner": "owner 2026-12-05", "review": "review at story 027; cap set from one deterministic run (0.0917 before the mover-hit injection, 0.0875 after), so a rise above 0.0875 is a regression, not drift"},
+    {"track": "castle_circuit", "vehicle": "cart", "sector": 7, "max": 0.04, "reason": "rebuilt wall response at narrowing walls (wall-diagnosis.md)", "owner": "owner 2026-12-05", "review": "review at story 027; cap set from one deterministic run (0.0364), so a rise above 0.0364 is a regression, not drift"}
   ]
 }

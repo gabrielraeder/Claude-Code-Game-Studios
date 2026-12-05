@@ -178,6 +178,9 @@ $RECYCLE.BIN/
 production/qa/evidence/core-rebuild-story-*/**/*.csv
 !production/qa/evidence/core-rebuild-story-001/golden/*.csv
 !production/qa/evidence/core-rebuild-story-001/perf/**/*.csv
+# Retained parity runs the parity tests read (core-rebuild stories 025 and 026; owner-delegated decision 2026-12-05).
+!production/qa/evidence/core-rebuild-story-026/gate-final/*.csv
+!production/qa/evidence/core-rebuild-story-025/robust/run*/*.csv
 production/qa/regression/
 
 # === Native toolchain (core-rebuild story 066) ===

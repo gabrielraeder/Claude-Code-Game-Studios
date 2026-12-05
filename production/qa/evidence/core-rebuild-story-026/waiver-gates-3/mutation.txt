@@ -1,0 +1,38 @@
+HEAD 145470b294bf8ec31d8b7a18e07f0c9abc479357
+git status --short tools tests src:
+ M src/pipeline/track_checks.gd
+ M tests/integration/parity/parity_gate_test.gd
+ M tests/integration/parity/parity_harness_test.gd
+ M tests/integration/parity/parity_waiver_test.gd
+ M tools/parity/parity_config.json
+ M tools/parity/parity_report.py
+ M tools/parity/parity_waivers.json
+?? src/pipeline/track_checks_bake.gd
+?? src/pipeline/track_package.gd
+?? tests/integration/course/
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/race/race_ranking_test.gd
+?? tools/bench_course.gd
+?? tools/bench_course_fixture.gd
+---
+sha256 before:
+61a38d01f52beea71294d7e359168d4902af432aaa938f29898c3805594db7e0 *tools/parity/parity_report.py
+810ecd5e7ee2c1e382d71cc490003a9b3883ab2998567af828b9f932fa08e6a9 *tests/integration/parity/new_kart_adapter.gd
+32d991af8b8790c877f4706b3259245e03763017363f5ffdbc51c53644add1a9 *tests/integration/parity/parity_harness_test.gd
+baseline failing in parity_harness_test.gd: []
+baseline failing in parity_gate_test.gd: []
+R5 retained run CSVs absent (parity_harness_test.gd) KILLED by test_two_frozen_runs_give_identical_reports_and_traces
+R6 adapter changed after the capture (new_kart_adapter.gd) KILLED by test_gate_run_follows_the_adapter_contract
+R7 gate within needs a 2 % margin (parity_report.py) KILLED by test_gate_drift_boosts_off_by_one_passes_and_by_two_fails, test_report_passes_top_speed_just_under_one_percent
+
+mutants exit 0
+sha256 after restore:
+61a38d01f52beea71294d7e359168d4902af432aaa938f29898c3805594db7e0 *tools/parity/parity_report.py
+810ecd5e7ee2c1e382d71cc490003a9b3883ab2998567af828b9f932fa08e6a9 *tests/integration/parity/new_kart_adapter.gd
+32d991af8b8790c877f4706b3259245e03763017363f5ffdbc51c53644add1a9 *tests/integration/parity/parity_harness_test.gd
+git diff --stat after restore (mutated files):
+warning: in the working copy of 'tests/integration/parity/parity_harness_test.gd', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/parity/parity_report.py', LF will be replaced by CRLF the next time Git touches it
+ tests/integration/parity/parity_harness_test.gd | 24 ++++++++++++++++++++++--
+ tools/parity/parity_report.py                   |  2 +-
+ 2 files changed, 23 insertions(+), 3 deletions(-)

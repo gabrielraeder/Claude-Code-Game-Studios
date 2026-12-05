@@ -22,6 +22,8 @@ const EVIDENCE_DIR: String = "res://production/qa/evidence/core-rebuild-story-02
 const CONFIG_PATH: String = "res://tools/parity/parity_config.json"
 const WAIVERS_PATH: String = "res://tools/parity/parity_waivers.json"
 const PILOT_PATH: String = "res://tools/parity/trace_pilot.gd"
+## The adapter whose raw-byte sha1 each gate run records (meta.json "sha1").
+const ADAPTER_PATH: String = "res://tests/integration/parity/new_kart_adapter.gd"
 const TRACK_JSON: String = "res://build/legacy_tracks/castle_circuit.json"
 ## The four solo traces of AC-P2 and the two tracks.
 const SOLO: PackedStringArray = ["solo_castle_circuit_bike", "solo_castle_circuit_cart",
@@ -478,6 +480,9 @@ func test_gate_run_follows_the_adapter_contract() -> void:
 		assert_array(meta["config_warnings"]).is_empty()
 		assert_str(str(meta["sha1"]["trace_pilot.gd"])).is_equal(Adapter.file_sha1(PILOT_PATH))
 		assert_str(str(meta["sha1"]["parity_config.json"])).is_equal(Adapter.file_sha1(CONFIG_PATH))
+		assert_str(str(meta["sha1"]["new_kart_adapter.gd"])).override_failure_message(
+				"%s was captured with another new_kart_adapter.gd: re-run tools/parity/run_parity.sh" % n) \
+				.is_equal(Adapter.file_sha1(ADAPTER_PATH))
 		var head: String = FileAccess.get_file_as_string(EVIDENCE_DIR.path_join(n + ".csv")).get_slice("\n", 0)
 		assert_str(head).is_equal(preload("res://tools/capture_traces.gd").TRACE_HEADER)
 

@@ -192,7 +192,7 @@ func test_report_markdown_prints_waived_sector_with_error_and_cap() -> void:
 	# Act
 	var r: Array = _report(dir)
 	# Assert
-	assert_str(r[1]).contains("## Waived sectors")
+	assert_str(r[1]).contains("## Waived sectors (parity_waivers.json)")
 	assert_str(r[1]).contains("| solo_castle_circuit_bike | 7 | 6 | 0.05 | 0.095 | WAIVED | test | test | test |")
 
 
@@ -244,4 +244,10 @@ func test_config_waivers_are_the_owner_decision_of_2026_12_05() -> void:
 	for w: Dictionary in got:
 		assert_str(str(w["reason"])).is_equal("rebuilt wall response at narrowing walls (wall-diagnosis.md)")
 		assert_str(str(w["owner"])).is_equal("owner 2026-12-05")
-		assert_str(str(w["review"])).is_equal("review at story 027")
+		assert_str(str(w["review"])).starts_with("review at story 027; cap set from one deterministic run (")
+	# Each cap's review text names the run value it was set from, so story 027 can tell a regression from drift.
+	var reviews: Dictionary = {}
+	for w: Dictionary in got:
+		reviews[str(w["vehicle"])] = str(w["review"])
+	assert_str(reviews["bike"]).contains("0.0917 before the mover-hit injection, 0.0875 after")
+	assert_str(reviews["cart"]).contains("(0.0364)")
