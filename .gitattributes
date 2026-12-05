@@ -38,3 +38,9 @@ native/hash_files.txt text eol=lf
 tools/build_native.sh text eol=lf
 tools/build_native.bat text eol=lf
 addons/dogworks_core/dogworks_core.gdextension text eol=lf
+
+# Parity data (core-rebuild stories 025 and 026). Every capture records the sha1 of the raw bytes of
+# tools/parity/parity_config.json, and the harness test compares it with the file on disk. A CRLF
+# checkout would change that sha1 and fail the test on a fresh Windows clone (owner decision
+# 2026-12-05).
+tools/parity/*.json text eol=lf
