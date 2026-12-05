@@ -400,8 +400,8 @@ func test_asymmetric_track_g4_positions_reproduce() -> void:
 	assert_vector(_global(marker).origin).is_equal_approx(Vector3(5, 1, -20), Vector3.ONE * POSE_TOL)
 	assert_float(_nearest(_global_vertices(marker), Vector3(5, 1, -22))).is_less_equal(POSE_TOL)
 	# Asymmetric points: a swapped or mirrored axis moves each of them.
-	var expect: Dictionary[String, Vector3] = {"grid_00": Vector3(-1.5, 0, 3), "grid_11": Vector3(1.5, 0, 18),
-		"probe": Vector3(0, 0.5, -10), "item_box_0": Vector3(0, 0.5, -20), "respawn_0": Vector3(0, 0, -5), "cp_0": Vector3.ZERO}
+	var expect: Dictionary[String, Vector3] = {"grid_00": Vector3(-1.5, 0, 3), "grid_11": Vector3(1.5, 0, 23),
+		"probe": Vector3(0, 0.5, -10), "item_box_0": Vector3(0, 0.5, -20), "respawn_0": Vector3(0, 0, 15), "cp_0": Vector3.ZERO}
 	for node_name: String in expect:
 		assert_vector(_global(_node(root, node_name)).origin).override_failure_message(node_name).is_equal_approx(
 				expect[node_name], Vector3.ONE * POSE_TOL)

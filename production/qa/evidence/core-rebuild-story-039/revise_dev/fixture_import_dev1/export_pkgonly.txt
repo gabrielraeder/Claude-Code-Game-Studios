@@ -1,0 +1,166 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ERROR: Cannot get keys from nonexistent section "preset.0.options".
+   at: get_section_keys (core/io/config_file.cpp:94)
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Inicialização do Projeto (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Escaneando estrutura de arquivos...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Carregando nomes de classe globais...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verificando GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Criando scripts autoload...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Inicializando plugins...[39m[0m
+ERROR: dogworks_core: cannot compute the source hash (cannot read res://native/hash_files.txt); run tools/build_native.sh
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dogworks_core/plugin.gd:13)
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Iniciando escaneamento de arquivos...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+ERROR: Cannot get keys from nonexistent section "preset.0.options".
+   at: get_section_keys (core/io/config_file.cpp:94)
+[   0% ] [90m[1m_update_scan_actions[22m | Started Escaneando ações... (2 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | failing_unknown_surface.glb[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | wrong_folder.glb[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importando Recursos (2 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executando operações pré-reimportação...[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Started Preparando cenas para recarregamento (1 steps)[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Analisando cena [vazio][39m[0m
+[  50% ] [90m[1mpreload_reimporting_scene[22m | Preparação concluída.[39m[0m
+[92m[ DONE ][39m [1mpreload_reimporting_scene[22m
+[0m
+[   0% ] [90m[1mreimport[22m | failing_unknown_surface.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Importar Cena (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importando Cena...[39m[0m
+[   1% ] [90m[1mimport[22m | Executando Script Personalizado...[39m[0m
+TRACK_IMPORT PASS I1 Origin: 303 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'failing_unknown_surface' equals the folder
+TRACK_IMPORT PASS I3 Fields: 297 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 303 nodes and their vertices within +-2000 m; collision extent 95.3 m
+TRACK_IMPORT FAIL I5 Ids known: ground_bad_patch surface 0 material 'surf_not_registered': 'not_registered' is not registered (SurfaceSet)
+TRACK_IMPORT PASS I6 Collision transforms: 4 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 297 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 16 ground triangles face up
+TRACK_IMPORT PASS I9 Wall normals: 10 wall triangles face a route sample (541 samples)
+TRACK_IMPORT PASS I10 Required empties: every required empty is present, with contiguous indices
+TRACK_IMPORT NOT_ASSESSED I11 Probe: I5 did not pass
+TRACK_IMPORT PASS I12 Triangle budget: 26 collision triangles (ground 16, walls 10); visual 4 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 0 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 304 nodes, none a collision or navigation node
+TRACK_IMPORT NOT_ASSESSED I15 Course: I5, I11 did not pass
+TRACK_IMPORT NOT_ASSESSED I16 Climbable: I5, I11 did not pass
+TRACK_IMPORT RESULT FAIL 1 fail, 3 not assessed, 0 warn
+[92m[ DONE ][39m [1mimport[22m
+[0m
+ERROR: Condition "f.is_null()" is true. Continuing.
+   at: get_multiple_md5 (core/io/file_access.cpp:967)
+[  33% ] [90m[1mreimport[22m | wrong_folder.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Importar Cena (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importando Cena...[39m[0m
+[   1% ] [90m[1mimport[22m | Executando Script Personalizado...[39m[0m
+TRACK_IMPORT PASS I1 Origin: 302 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'asymmetric_track' differs from its folder name 'wrong_folder' (the file is <root>/<id>/<id>.glb)
+TRACK_IMPORT PASS I3 Fields: 297 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 302 nodes and their vertices within +-2000 m; collision extent 93.9 m
+TRACK_IMPORT PASS I5 Ids known: 279 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 3 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 297 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 14 ground triangles face up
+TRACK_IMPORT PASS I9 Wall normals: 10 wall triangles face a route sample (541 samples)
+TRACK_IMPORT PASS I10 Required empties: every required empty is present, with contiguous indices
+TRACK_IMPORT PASS I11 Probe: probe at (0.000, 10.000, 0.500) (Blender) hits surface id 0 within 2.0 m
+TRACK_IMPORT PASS I12 Triangle budget: 24 collision triangles (ground 14, walls 10); visual 4 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 0 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 303 nodes, none a collision or navigation node
+TRACK_IMPORT PASS I15.input_authoring 4 gate(s), 1 route(s), 4 respawn(s)
+TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+TRACK_IMPORT PASS I15.input_settings valid
+TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+TRACK_IMPORT PASS I15.gate_fields 4 gate(s)
+TRACK_IMPORT PASS I15.next_links 4 link(s)
+TRACK_IMPORT PASS I15.respawn_links 0 gate(s) name a respawn, 4 respawn(s)
+TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+TRACK_IMPORT PASS I15.key_agreement 4 group(s) agree
+TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [] once each
+TRACK_IMPORT PASS I15.gate_sectors 4 sector(s) within 0.010 m
+TRACK_IMPORT PASS I15.respawn_default 4 gate(s) take the nearest respawn behind them (gate 0 wraps)
+TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+TRACK_IMPORT PASS I15.areas 1 area(s)
+TRACK_IMPORT PASS I15.routes 1 route(s), 274 sample(s) every 1.000 m, 12 span(s)
+TRACK_IMPORT PASS I15.respawn_progress 4 gate(s): no respawn is ahead of its gate
+TRACK_IMPORT PASS I15.respawn_line 4 gate(s): no respawn lies across the line from its gate
+TRACK_IMPORT PASS I15.respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+TRACK_IMPORT PASS I15.respawn_clear 4 respawn(s) clear of 1 area(s) and 0 mover(s)
+TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+TRACK_IMPORT PASS I15.respawn_drop 4 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 60.000 m after the line
+TRACK_IMPORT PASS I16 Climbable: 541 sample steps on drivable routes rise at most 0.000 m (max_step_up 0.5 m)
+TRACK_IMPORT RESULT FAIL 1 fail, 0 not assessed, 0 warn
+ERROR: Attempting to parent and popup a dialog that already has a parent.
+   at: _try_parent_dialog (scene/main/window.cpp:2365)
+[92m[ DONE ][39m [1mimport[22m
+[0m
+ERROR: Condition "f.is_null()" is true. Continuing.
+   at: get_multiple_md5 (core/io/file_access.cpp:967)
+[  66% ] [90m[1mreimport[22m | Finalizando Importação de Recursos...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importando Recursos (2 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executando operações pós-reimportação...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Empacotando (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Armazenando Arquivo: res://tracks/test_track/test_track.track.res[39m[0m
+[  15% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_package.gdc[39m[0m
+[  29% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/imported/test_track.glb-81a47f9054a7a9f1cfcae3c574d9383f.scn[39m[0m
+[  29% ] [90m[1msavepack[22m | Armazenando Arquivo: res://tracks/test_track/test_track.glb.import[39m[0m
+[  42% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/track_collision_data.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/mover_def.gdc[39m[0m
+[  70% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_data.gdc[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_route.gdc[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_package.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/track_collision_data.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/mover_def.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_data.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_route.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/global_script_class_cache.cfg[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/uid_cache.bin[39m[0m
+[  84% ] [90m[1msavepack[22m | Armazenando Arquivo: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 11 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 11 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 627 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+export rc=0 pck_exists=yes

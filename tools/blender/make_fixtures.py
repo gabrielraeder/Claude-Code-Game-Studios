@@ -19,10 +19,14 @@ here. Exit 0 when every fixture exported (or every case ran), 1 otherwise, 2 on 
 Fixtures (one base track plus one change each, so story 038 can use each as a passing or failing twin):
   asymmetric_track         the base: a six-corner loop (not symmetric about any axis), ground road with a
                            grass apron on the start straight only, walls on the outer edge of five
-                           sides, every course kk_type (track, probe, 4 gates, respawn, 12 grid slots, an
-                           item box, a box area, the main route as a closed POLY curve the exporter
-                           expands), the G4 marker (tip (0, 2, 0) at (5, 20, 1)), a marker turned 30
-                           degrees, and a _scratch collection the exporter must skip.
+                           sides, every course kk_type (track, probe, 4 gates, a respawn RESPAWN_BEHIND_M
+                           behind each gate, 12 grid slots in rows GRID_ROW_M apart, an item box, a box area,
+                           the main route as a closed POLY curve the exporter expands), the G4 marker (tip
+                           (0, 2, 0) at (5, 20, 1)), a marker turned 30 degrees, and a _scratch collection the
+                           exporter must skip. It passes every import check I1-I16 (story 039): the road has
+                           no inner wall, so main has DROP edges and each gate needs a respawn within
+                           respawn_drop_max_m (40 m) behind it (ADR-0004 section 9, GDD AC6-AC7), and the
+                           grid rows meet the owner's spacing rule (3.5 m along or 2.2 m across).
   far_vertex               base + two ground triangles with vertices 1,900 m out on +X and -Y (NV-4).
   mover_track              base + a box mover with Bezier keys over frames 1..49 at 24 fps (period 2 s)
                            and a Visual child, + a spinner with LINEAR keys turning a full 360 degrees and
@@ -63,6 +67,15 @@ GATE_WIDTH = 8.0
 GATE_HEIGHT = 4.0
 # Segments (index into CENTRE, from that corner) that get a gate at their midpoint, after the start gate.
 GATE_SEGMENTS = (2, 3, 4)
+# Respawns (story 039 regeneration): one per gate, on the centre line this far (m) behind it along travel,
+# so no respawn gains progress and every gate is within respawn_drop_max_m (40 m) of its respawn (the road has
+# DROP edges). 15 m keeps respawn 1 clear of mover_track's gate mover, which sweeps the road near gate 1.
+RESPAWN_BEHIND_M = 15.0
+# Grid: two lanes GRID_LANE_X either side of the centre line, rows GRID_ROW_M apart from GRID_FIRST_M behind the
+# start gate (owner rule 2026-12-04, CourseBuilder grid_spacing: 3.5 m along or 2.2 m across).
+GRID_LANE_X = 1.5
+GRID_FIRST_M = 3.0
+GRID_ROW_M = 4.0
 # The G4 marker of the collision spike (ADR-0005 G4): tip (0, 2, 0) local, placed at (5, 20, 1).
 MARKER_ORIGIN = (5.0, 20.0, 1.0)
 MARKER_VERTS = ((0.0, 0.0, 0.0), (0.0, 2.0, 0.0), (0.25, 0.0, 0.0), (0.0, 0.0, 1.0))
@@ -229,14 +242,19 @@ def base_course(s, schema):
     s.empty("probe", {"kk_type": "probe", "kk_surface": "road"}, (0.0, 10.0, 0.5))
     gate = {"kk_type": "checkpoint", "kk_width": GATE_WIDTH, "kk_height": GATE_HEIGHT}
     s.empty("cp_0", dict(gate, kk_index=0, kk_group=0))
+    # The start gate stands at the origin on the start straight (corner 0 to 1, travel +Y).
+    poses = [(Vector((0.0, 0.0)), Vector(CENTRE[1]) - Vector(CENTRE[0]))]
     for k, seg in enumerate(GATE_SEGMENTS, start=1):
         a, b = Vector(CENTRE[seg]), Vector(CENTRE[(seg + 1) % len(CENTRE)])
         mid = (a + b) / 2.0
         s.empty("cp_%d" % k, dict(gate, kk_index=k, kk_group=k), (mid.x, mid.y, 0.0), yaw_of(b - a))
-    s.empty("respawn_0", {"kk_type": "respawn", "kk_index": 0}, (0.0, 5.0, 0.0))
+        poses.append((mid, b - a))
+    for k, (at, travel) in enumerate(poses):
+        p = at - travel.normalized() * RESPAWN_BEHIND_M
+        s.empty("respawn_%d" % k, {"kk_type": "respawn", "kk_index": k}, (p.x, p.y, 0.0), yaw_of(travel))
     for slot in range(int(schema["types"]["grid"]["count_max"])):
         s.empty("grid_%02d" % slot, {"kk_type": "grid", "kk_slot": slot},
-                (-1.5 if slot % 2 == 0 else 1.5, -3.0 - 3.0 * (slot // 2), 0.0))
+                (-GRID_LANE_X if slot % 2 == 0 else GRID_LANE_X, -GRID_FIRST_M - GRID_ROW_M * (slot // 2), 0.0))
     s.empty("item_box_0", {"kk_type": "item_box", "kk_index": 0}, (0.0, 20.0, 0.5))
     mid = (Vector(CENTRE[2]) + Vector(CENTRE[3])) / 2.0
     s.empty("area_hazard", {"kk_type": "area", "kk_area": "hazard_static", "kk_area_shape": "box", "kk_size_x": 3.0,

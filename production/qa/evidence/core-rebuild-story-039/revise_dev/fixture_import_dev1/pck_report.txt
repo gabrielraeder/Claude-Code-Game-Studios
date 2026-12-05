@@ -1,0 +1,7 @@
+PCK loaded=true
+PCK res://tracks/test_track/test_track.track.res file_exists=true resource_exists=true
+PCK res://tracks/test_track/test_track.glb.import file_exists=true resource_exists=false
+PCK res://tracks/test_track/test_track.glb file_exists=false resource_exists=true
+PCK remap path=res://.godot/imported/test_track.glb-81a47f9054a7a9f1cfcae3c574d9383f.scn file_exists=true
+PCK package dependencies=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://e6bcynvrcuep::::res://tracks/test_track/test_track.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+PCK done

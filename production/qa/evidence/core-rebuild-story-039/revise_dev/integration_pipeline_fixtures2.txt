@@ -1,0 +1,406 @@
+HEAD ff10c83f3fd40605c303e90c84316e8582727bc4
+ M src/pipeline/track_baker.gd
+ M src/pipeline/track_checks.gd
+ M src/pipeline/track_checks_bake.gd
+ M src/pipeline/track_post_import.gd
+ M tests/integration/pipeline/exporter_round_trip_test.gd
+ M tests/integration/pipeline/fixtures/asymmetric_track.glb
+ M tests/integration/pipeline/fixtures/failing_unknown_surface.glb
+ M tests/integration/pipeline/fixtures/far_vertex.glb
+ M tests/integration/pipeline/fixtures/fixtures.json
+ M tests/integration/pipeline/fixtures/mover_track.glb
+ M tools/blender/make_fixtures.py
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+---
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/integration/pipeline
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/blender_export_test.gd
+  res://tests/integration/pipeline/blender_export_test.gd > test_blender_is_the_pinned_5_3 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_blender_is_the_pinned_5_3 PASSED 622ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_make_fixtures_reproduces_the_committed_fixtures STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_make_fixtures_reproduces_the_committed_fixtures PASSED 12ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_exports_the_saved_blend_identically STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_exports_the_saved_blend_identically PASSED 4s 263ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_check_writes_nothing STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_check_writes_nothing PASSED 1s 617ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failing_scene_exits_1_and_writes_nothing STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failing_scene_exits_1_and_writes_nothing PASSED 1s 641ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failed_replace_leaves_no_tmp_and_no_file STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_failed_replace_leaves_no_tmp_and_no_file PASSED 2s 346ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_internal_error_exits_1 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_internal_error_exits_1 PASSED 1s 607ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_unknown_argument_exits_2 STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_exporter_cli_unknown_argument_exits_2 PASSED 1s 647ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_track_schema_reader_runs_under_blender_python STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_track_schema_reader_runs_under_blender_python PASSED 1s 622ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_every_case_is_expected_and_ran STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_every_case_is_expected_and_ran PASSED 11ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_passing_cases_export STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_passing_cases_export PASSED 3ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_run_twice_on_one_scene_gives_identical_files STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_run_twice_on_one_scene_gives_identical_files PASSED 3ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_schema STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_schema PASSED 1ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_limits STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_limits PASSED 3ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_out STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_out PASSED 5ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_scale_length STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_scale_length PASSED 7ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_collections STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_collections PASSED 6ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_object_type STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_object_type PASSED 2ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_name_suffix STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_name_suffix PASSED 4ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_materials STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_materials PASSED 4ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_transforms STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_transforms PASSED 5ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_negative_determinant STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_negative_determinant PASSED 7ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_empties STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_empties PASSED 4ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_kk_keys STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_kk_keys PASSED 5ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_movers STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_movers PASSED 6ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_curves STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_case_curves PASSED 9ms
+
+  res://tests/integration/pipeline/blender_export_test.gd > test_boundary_pairs_pass_inside_and_fail_outside STARTED
+  res://tests/integration/pipeline/blender_export_test.gd > test_boundary_pairs_pass_inside_and_fail_outside PASSED 7ms
+
+Statistics: 27 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 24s 432ms
+
+
+Run Test Suite: res://tests/integration/pipeline/blender_policy_test.gd
+  res://tests/integration/pipeline/blender_policy_test.gd > test_ci_set_and_blender_missing_fails_naming_the_path STARTED
+  res://tests/integration/pipeline/blender_policy_test.gd > test_ci_set_and_blender_missing_fails_naming_the_path PASSED 7ms
+
+  res://tests/integration/pipeline/blender_policy_test.gd > test_ci_unset_and_blender_missing_skips_with_a_warning_naming_the_path STARTED
+  res://tests/integration/pipeline/blender_policy_test.gd > test_ci_unset_and_blender_missing_skips_with_a_warning_naming_the_path PASSED 4ms
+
+  res://tests/integration/pipeline/blender_policy_test.gd > test_ci_empty_string_counts_as_unset_and_skips STARTED
+  res://tests/integration/pipeline/blender_policy_test.gd > test_ci_empty_string_counts_as_unset_and_skips PASSED 2ms
+
+  res://tests/integration/pipeline/blender_policy_test.gd > test_blender_present_runs_on_ci_and_on_a_dev_machine STARTED
+  res://tests/integration/pipeline/blender_policy_test.gd > test_blender_present_runs_on_ci_and_on_a_dev_machine PASSED 3ms
+
+  res://tests/integration/pipeline/blender_policy_test.gd > test_default_path_is_looked_up_when_blender_env_is_unset STARTED
+  res://tests/integration/pipeline/blender_policy_test.gd > test_default_path_is_looked_up_when_blender_env_is_unset PASSED 6ms
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 56ms
+
+
+Run Test Suite: res://tests/integration/pipeline/exporter_round_trip_test.gd
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_manifest_lists_the_four_fixtures STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_manifest_lists_the_four_fixtures PASSED 7ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_fixture_imports_use_the_preset_without_post_import_script STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_fixture_imports_use_the_preset_without_post_import_script PASSED 8ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_exported_node_carries_the_kk_layer_of_its_collection STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_exported_node_carries_the_kk_layer_of_its_collection PASSED 26ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_object_facing_blender_plus_y_faces_godot_minus_z_at_one_to_one PASSED 9ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_pose_empties_face_godot_minus_z_with_plus_y_up STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_pose_empties_face_godot_minus_z_with_plus_y_up PASSED 6ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_recorded_node_round_trips_its_blender_transform STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_every_recorded_node_round_trips_its_blender_transform PASSED 17ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_route_curve_is_expanded_at_curve_expand_spacing STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_route_curve_is_expanded_at_curve_expand_spacing PASSED 29ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_scratch_and_curve_objects_are_not_exported STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_scratch_and_curve_objects_are_not_exported PASSED 12ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_extras_carry_the_schema_and_kk_values STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_extras_carry_the_schema_and_kk_values PASSED 10ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_asymmetric_track_g4_positions_reproduce STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_asymmetric_track_g4_positions_reproduce PASSED 9ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_far_vertex_round_trips_within_1mm STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_far_vertex_round_trips_within_1mm PASSED 8ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_t0_key_equals_its_node STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_t0_key_equals_its_node PASSED 9ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_at_half_period_matches_blender_sample STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_at_half_period_matches_blender_sample PASSED 10ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_between_keys_matches_blender_subframe_sample STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_between_keys_matches_blender_subframe_sample PASSED 9ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_is_continuous_across_the_full_turn_wrap STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_pose_is_continuous_across_the_full_turn_wrap PASSED 9ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_exports_no_animation_and_keeps_its_visual_child STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_mover_exports_no_animation_and_keeps_its_visual_child PASSED 5ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_failing_fixture_differs_from_its_twin_only_by_its_named_reason STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_failing_fixture_differs_from_its_twin_only_by_its_named_reason PASSED 12ms
+
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender STARTED
+  res://tests/integration/pipeline/exporter_round_trip_test.gd > test_grep_rule_passes_on_the_repo_and_fails_on_a_call_outside_tools_blender PASSED 11s 671ms
+
+Statistics: 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 12s 28ms
+
+
+Run Test Suite: res://tests/integration/pipeline/import_checks_greps_test.gd
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_rules_pass_on_the_repo STARTED
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_rules_pass_on_the_repo PASSED 9s 902ms
+
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_rules_fail_on_planted_lines STARTED
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_rules_fail_on_planted_lines PASSED 1s 954ms
+
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_restatement_allows_single_names_comments_and_separate_expressions STARTED
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_restatement_allows_single_names_comments_and_separate_expressions PASSED 1s 319ms
+
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_restatement_rule_is_not_run_without_the_schema STARTED
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_restatement_rule_is_not_run_without_the_schema PASSED 1s 92ms
+
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_restatement_rule_is_not_run_when_an_enum_spans_lines STARTED
+  res://tests/integration/pipeline/import_checks_greps_test.gd > test_grep_restatement_rule_is_not_run_when_an_enum_spans_lines PASSED 1s 178ms
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 15s 488ms
+
+
+Run Test Suite: res://tests/integration/pipeline/pipeline_pins_test.gd
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_project_godot_blender_import_disabled_is_pinned STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_project_godot_blender_import_disabled_is_pinned PASSED 3ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_project_godot_face_index_is_pinned_for_import STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_project_godot_face_index_is_pinned_for_import PASSED 8ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_project_godot_has_no_project_wide_import_script STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_project_godot_has_no_project_wide_import_script PASSED 4ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_pins_every_adr_key_and_value STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_pins_every_adr_key_and_value PASSED 4ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_pins_the_owner_naming_and_root_scale_options STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_pins_the_owner_naming_and_root_scale_options PASSED 5ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_apply_on_empty_config_matches STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_apply_on_empty_config_matches PASSED 5ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_mismatches_names_a_changed_and_a_missing_key STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_mismatches_names_a_changed_and_a_missing_key PASSED 7ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_mismatches_flags_int_for_bool STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_mismatches_flags_int_for_bool PASSED 5ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_write_refuses_while_post_import_script_missing STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_write_refuses_while_post_import_script_missing PASSED 10ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_write_creates_import_with_preset STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_write_creates_import_with_preset PASSED 6ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_write_keeps_existing_remap_keys STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_write_keeps_existing_remap_keys PASSED 10ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_track_id_rule_rejects_upper_case_and_path STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_track_id_rule_rejects_upper_case_and_path PASSED 5ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_art_src_gdignore_exists STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_art_src_gdignore_exists PASSED 7ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_gitignore_has_track_res_line STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_gitignore_has_track_res_line PASSED 4ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_tres_loads_with_documented_values STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_tres_loads_with_documented_values PASSED 9ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_every_export_has_doc_comment STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_every_export_has_doc_comment PASSED 9ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_validate_rejects_warn_at_fail_and_nonpositive_float STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_validate_rejects_warn_at_fail_and_nonpositive_float PASSED 7ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_build_settings_from_returns_unchanged_copy STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_build_settings_from_returns_unchanged_copy PASSED 9ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_validate_flags_field_shared_with_builder_but_unlisted STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_validate_flags_field_shared_with_builder_but_unlisted PASSED 7ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_file_parses_without_problems STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_file_parses_without_problems PASSED 7ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_defines_every_adr_type_with_required_keys STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_defines_every_adr_type_with_required_keys PASSED 4ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_catch_broken_schemas STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_catch_broken_schemas PASSED 10ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_python_and_godot_readers_agree_on_the_one_file STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_python_and_godot_readers_agree_on_the_one_file PASSED 141ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_python_reader_refuses_bad_files_without_traceback STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_python_reader_refuses_bad_files_without_traceback PASSED 343ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_python_reader_two_arguments_exit_2 STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_python_reader_two_arguments_exit_2 PASSED 133ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_wrong_top_level_containers STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_wrong_top_level_containers PASSED 11ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_wrong_enum_and_type_entries STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_wrong_enum_and_type_entries PASSED 6ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_pattern_that_does_not_compile STARTED
+ERROR: 3: missing terminating ] for character class
+   at: compile (core/string/regex.cpp:207)
+   GDScript backtrace (most recent call first):
+       [0] _container_problems (res://src/pipeline/track_schema.gd:171)
+       [1] problems (res://src/pipeline/track_schema.gd:80)
+       [2] _problems_text (res://tests/integration/pipeline/pipeline_pins_test.gd:481)
+       [3] test_schema_problems_report_pattern_that_does_not_compile (res://tests/integration/pipeline/pipeline_pins_test.gd:504)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_pattern_that_does_not_compile PASSED 8ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_default_of_wrong_type_or_outside_enum STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_default_of_wrong_type_or_outside_enum PASSED 6ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_shapes_that_differ_from_enum STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_shapes_that_differ_from_enum PASSED 8ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_enum_key_not_declared STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_problems_report_enum_key_not_declared PASSED 10ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_matches_adr_section_2_optional_keys_enums_and_shapes STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_matches_adr_section_2_optional_keys_enums_and_shapes PASSED 5ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_grid_count_equals_course_data_grid_slots STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_grid_count_equals_course_data_grid_slots PASSED 5ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_full_match_refuses_trailing_newline STARTED
+ERROR: 3: missing terminating ] for character class
+   at: compile (core/string/regex.cpp:207)
+   GDScript backtrace (most recent call first):
+       [0] full_match (res://src/pipeline/track_schema.gd:59)
+       [1] test_schema_full_match_refuses_trailing_newline (res://tests/integration/pipeline/pipeline_pins_test.gd:554)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_schema_full_match_refuses_trailing_newline PASSED 10ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_script_reaches_course_build_settings_by_path STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_limits_script_reaches_course_build_settings_by_path PASSED 4ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_write_keeps_tmp_and_names_it_when_rename_fails STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_write_keeps_tmp_and_names_it_when_rename_fails PASSED 11ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_bad_track_id_exits_2 STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_bad_track_id_exits_2 PASSED 167ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_unknown_argument_exits_2 STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_unknown_argument_exits_2 PASSED 165ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_missing_post_import_script_exits_1 STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_missing_post_import_script_exits_1 PASSED 165ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_missing_glb_refused_and_writes_nothing STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_missing_glb_refused_and_writes_nothing PASSED 177ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_unparseable_import_refused_and_left_unchanged STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_unparseable_import_refused_and_left_unchanged PASSED 180ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_writes_preset_and_exits_0 STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_cli_writes_preset_and_exits_0 PASSED 169ms
+
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_track_id_refuses_trailing_newline STARTED
+  res://tests/integration/pipeline/pipeline_pins_test.gd > test_preset_track_id_refuses_trailing_newline PASSED 5ms
+
+Statistics: 43 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 163ms
+
+
+Overall Summary: 98 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (5/5)
+Executed test cases : (98/98)
+Total execution time: 54s 167ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1578/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1578/index.html
+Exit code: 0
+Run dispose test resources
+exit 0

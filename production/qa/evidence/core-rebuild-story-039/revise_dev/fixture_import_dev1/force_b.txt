@@ -1,0 +1,7 @@
+deleted asymmetric_track.glb-844c7227de45d76a9e974a4bb2a63750.md5
+deleted far_vertex.glb-bfffb176fe4ccdbc0e73c536483648de.md5
+deleted mover_track.glb-7bcc66799a5150afd3fda6788b2fe798.md5
+deleted failing_unknown_surface.glb-9860ca69404ffb97a89950c978873e88.md5
+deleted wrong_folder.glb-8d746699993fa17db7bbd6d5f627678a.md5
+deleted test_track.glb-81a47f9054a7a9f1cfcae3c574d9383f.md5
+deleted .godot/editor/filesystem_cache10

@@ -1,0 +1,139 @@
+import_1_first: 6 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb test_track.glb wrong_folder.glb asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb test_track.glb wrong_folder.glb 
+import_2_plain: 2 RESULT lines; reimported: failing_unknown_surface.glb wrong_folder.glb 
+import_3_forced: 6 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb test_track.glb wrong_folder.glb 
+import_3p_plain_after_forced: 2 RESULT lines; reimported: failing_unknown_surface.glb wrong_folder.glb 
+import_3b_forced_again: 6 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb test_track.glb wrong_folder.glb 
+import_4_stale: 6 RESULT lines; reimported: asymmetric_track.glb failing_unknown_surface.glb far_vertex.glb mover_track.glb test_track.glb wrong_folder.glb 
+--- make_pass_glb:
+MAKE_PASS_GLB res://tracks/test_track/test_track.glb OK
+make rc=0 (124 = killed by the timeout after its work; success is the file below)
+-rw-r--r-- 1 gabri 197609 13516 Dec  5 20:19 test_track.glb
+--- expectation, first import:
+EXPECT asymmetric_track OK: RESULT ['PASS'], non-pass []
+EXPECT far_vertex OK: RESULT ['PASS'], non-pass []
+EXPECT mover_track OK: RESULT ['PASS'], non-pass []
+EXPECT failing_unknown_surface OK: RESULT ['FAIL'], non-pass ['FAIL I5', 'NOT_ASSESSED I11', 'NOT_ASSESSED I15', 'NOT_ASSESSED I16']
+EXPECT wrong_folder OK: RESULT ['FAIL'], non-pass ['FAIL I2']
+EXPECT test_track OK: RESULT ['PASS'], non-pass []
+EXPECT ALL OK
+--- expectation, forced reimport:
+EXPECT asymmetric_track OK: RESULT ['PASS'], non-pass []
+EXPECT far_vertex OK: RESULT ['PASS'], non-pass []
+EXPECT mover_track OK: RESULT ['PASS'], non-pass []
+EXPECT failing_unknown_surface OK: RESULT ['FAIL'], non-pass ['FAIL I5', 'NOT_ASSESSED I11', 'NOT_ASSESSED I15', 'NOT_ASSESSED I16']
+EXPECT wrong_folder OK: RESULT ['FAIL'], non-pass ['FAIL I2']
+EXPECT test_track OK: RESULT ['PASS'], non-pass []
+EXPECT ALL OK
+--- forced: RESULT, FAIL and NOT_ASSESSED lines
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I5 Ids known: ground_bad_patch surface 0 material 'surf_not_registered': 'not_registered' is not registered (SurfaceSet)
+TRACK_IMPORT NOT_ASSESSED I11 Probe: I5 did not pass
+TRACK_IMPORT NOT_ASSESSED I15 Course: I5, I11 did not pass
+TRACK_IMPORT NOT_ASSESSED I16 Climbable: I5, I11 did not pass
+TRACK_IMPORT RESULT FAIL 1 fail, 3 not assessed, 0 warn
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'asymmetric_track' differs from its folder name 'wrong_folder' (the file is <root>/<id>/<id>.glb)
+TRACK_IMPORT RESULT FAIL 1 fail, 0 not assessed, 0 warn
+--- packages after first:
+tracks/asymmetric_track/asymmetric_track.track.res
+tracks/far_vertex/far_vertex.track.res
+tracks/mover_track/mover_track.track.res
+tracks/test_track/test_track.track.res
+--- packages after forced:
+tracks/asymmetric_track/asymmetric_track.track.res
+tracks/far_vertex/far_vertex.track.res
+tracks/mover_track/mover_track.track.res
+tracks/test_track/test_track.track.res
+--- NV-10 dependencies (deps.txt):
+DEPS asymmetric_track glb_deps=[]
+DEPS asymmetric_track package_exists=true package_deps=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://cldorx2fn12nr::::res://tracks/asymmetric_track/asymmetric_track.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+DEPS asymmetric_track glb_depends_on_package=false package_references_glb=true
+DEPS far_vertex glb_deps=[]
+DEPS far_vertex package_exists=true package_deps=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://cu8aof271qhug::::res://tracks/far_vertex/far_vertex.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+DEPS far_vertex glb_depends_on_package=false package_references_glb=true
+DEPS mover_track glb_deps=[]
+DEPS mover_track package_exists=true package_deps=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://rqhaan3qphgm::::res://tracks/mover_track/mover_track.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+DEPS mover_track glb_depends_on_package=false package_references_glb=true
+DEPS failing_unknown_surface glb_deps=[]
+DEPS failing_unknown_surface package_exists=false package_deps=[]
+DEPS failing_unknown_surface glb_depends_on_package=false package_references_glb=false
+DEPS wrong_folder glb_deps=[]
+DEPS wrong_folder package_exists=false package_deps=[]
+DEPS wrong_folder glb_depends_on_package=false package_references_glb=false
+DEPS test_track glb_deps=[]
+DEPS test_track package_exists=true package_deps=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://e6bcynvrcuep::::res://tracks/test_track/test_track.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+DEPS test_track glb_depends_on_package=false package_references_glb=true
+deps rc=0
+--- determinism (two forced reimports):
+BINARY IDENTICAL asymmetric_track.track.res
+BINARY IDENTICAL far_vertex.track.res
+BINARY IDENTICAL mover_track.track.res
+BINARY IDENTICAL test_track.track.res
+TRES DIFFERS asymmetric_track (24 lines, tres_diff_asymmetric_track.txt)
+TRES DIFFERS far_vertex (24 lines, tres_diff_far_vertex.txt)
+TRES DIFFERS mover_track (30 lines, tres_diff_mover_track.txt)
+TRES DIFFERS test_track (28 lines, tres_diff_test_track.txt)
+--- package ext_resource and uid:
+PKG a asymmetric_track package_exists=true binary_dep_uid=uid://cldorx2fn12nr import_uid=uid://cldorx2fn12nr binary_matches_import=true
+PKG a asymmetric_track tres_save=OK tres=res://tres_out/asymmetric_track_a.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/asymmetric_track/asymmetric_track.glb" id="6_sk3yl"]
+PKG a asymmetric_track tres_ext_uid_matches_import=false type_packed_scene=true
+PKG a far_vertex package_exists=true binary_dep_uid=uid://cu8aof271qhug import_uid=uid://cu8aof271qhug binary_matches_import=true
+PKG a far_vertex tres_save=OK tres=res://tres_out/far_vertex_a.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/far_vertex/far_vertex.glb" id="6_0kre2"]
+PKG a far_vertex tres_ext_uid_matches_import=false type_packed_scene=true
+PKG a mover_track package_exists=true binary_dep_uid=uid://rqhaan3qphgm import_uid=uid://rqhaan3qphgm binary_matches_import=true
+PKG a mover_track tres_save=OK tres=res://tres_out/mover_track_a.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/mover_track/mover_track.glb" id="6_rc610"]
+PKG a mover_track tres_ext_uid_matches_import=false type_packed_scene=true
+PKG a failing_unknown_surface package_exists=false
+PKG a wrong_folder package_exists=false
+PKG a test_track package_exists=true binary_dep_uid=uid://e6bcynvrcuep import_uid=uid://e6bcynvrcuep binary_matches_import=true
+PKG a test_track tres_save=OK tres=res://tres_out/test_track_a.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/test_track/test_track.glb" id="6_02a23"]
+PKG a test_track tres_ext_uid_matches_import=false type_packed_scene=true
+PKG b asymmetric_track package_exists=true binary_dep_uid=uid://cldorx2fn12nr import_uid=uid://cldorx2fn12nr binary_matches_import=true
+PKG b asymmetric_track tres_save=OK tres=res://tres_out/asymmetric_track_b.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/asymmetric_track/asymmetric_track.glb" id="6_s6oqj"]
+PKG b asymmetric_track tres_ext_uid_matches_import=false type_packed_scene=true
+PKG b far_vertex package_exists=true binary_dep_uid=uid://cu8aof271qhug import_uid=uid://cu8aof271qhug binary_matches_import=true
+PKG b far_vertex tres_save=OK tres=res://tres_out/far_vertex_b.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/far_vertex/far_vertex.glb" id="6_t7snw"]
+PKG b far_vertex tres_ext_uid_matches_import=false type_packed_scene=true
+PKG b mover_track package_exists=true binary_dep_uid=uid://rqhaan3qphgm import_uid=uid://rqhaan3qphgm binary_matches_import=true
+PKG b mover_track tres_save=OK tres=res://tres_out/mover_track_b.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/mover_track/mover_track.glb" id="6_2kjhr"]
+PKG b mover_track tres_ext_uid_matches_import=false type_packed_scene=true
+PKG b failing_unknown_surface package_exists=false
+PKG b wrong_folder package_exists=false
+PKG b test_track package_exists=true binary_dep_uid=uid://e6bcynvrcuep import_uid=uid://e6bcynvrcuep binary_matches_import=true
+PKG b test_track tres_save=OK tres=res://tres_out/test_track_b.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/test_track/test_track.glb" id="6_tybwh"]
+PKG b test_track tres_ext_uid_matches_import=false type_packed_scene=true
+--- expectation, second forced reimport:
+EXPECT asymmetric_track OK: RESULT ['PASS'], non-pass []
+EXPECT far_vertex OK: RESULT ['PASS'], non-pass []
+EXPECT mover_track OK: RESULT ['PASS'], non-pass []
+EXPECT failing_unknown_surface OK: RESULT ['FAIL'], non-pass ['FAIL I5', 'NOT_ASSESSED I11', 'NOT_ASSESSED I15', 'NOT_ASSESSED I16']
+EXPECT wrong_folder OK: RESULT ['FAIL'], non-pass ['FAIL I2']
+EXPECT test_track OK: RESULT ['PASS'], non-pass []
+EXPECT ALL OK
+--- NV-10 selective export:
+export rc=0 pck_exists=yes
+PCK loaded=true
+PCK res://tracks/test_track/test_track.track.res file_exists=true resource_exists=true
+PCK res://tracks/test_track/test_track.glb.import file_exists=true resource_exists=false
+PCK res://tracks/test_track/test_track.glb file_exists=false resource_exists=true
+PCK remap path=res://.godot/imported/test_track.glb-81a47f9054a7a9f1cfcae3c574d9383f.scn file_exists=true
+PCK package dependencies=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://e6bcynvrcuep::::res://tracks/test_track/test_track.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+PCK done
+reader rc=0
+--- stale phase (test_track replaced by a failing file):
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I5 Ids known: ground_bad_patch surface 0 material 'surf_not_registered': 'not_registered' is not registered (SurfaceSet)
+TRACK_IMPORT RESULT FAIL 1 fail, 3 not assessed, 0 warn
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'failing_unknown_surface' differs from its folder name 'test_track' (the file is <root>/<id>/<id>.glb)
+TRACK_IMPORT FAIL I5 Ids known: ground_bad_patch surface 0 material 'surf_not_registered': 'not_registered' is not registered (SurfaceSet)
+TRACK_IMPORT RESULT FAIL 2 fail, 3 not assessed, 0 warn
+TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'asymmetric_track' differs from its folder name 'wrong_folder' (the file is <root>/<id>/<id>.glb)
+TRACK_IMPORT RESULT FAIL 1 fail, 0 not assessed, 0 warn
+--- packages after stale:
+tracks/asymmetric_track/asymmetric_track.track.res
+tracks/far_vertex/far_vertex.track.res
+tracks/mover_track/mover_track.track.res

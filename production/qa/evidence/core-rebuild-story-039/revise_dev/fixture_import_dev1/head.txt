@@ -1,0 +1,19 @@
+HEAD ff10c83f3fd40605c303e90c84316e8582727bc4
+git status --short src tests tools native:
+ M tests/integration/pipeline/exporter_round_trip_test.gd
+ M tests/integration/pipeline/fixtures/asymmetric_track.glb
+ M tests/integration/pipeline/fixtures/failing_unknown_surface.glb
+ M tests/integration/pipeline/fixtures/far_vertex.glb
+ M tests/integration/pipeline/fixtures/fixtures.json
+ M tests/integration/pipeline/fixtures/mover_track.glb
+ M tools/blender/make_fixtures.py
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+src/pipeline vs HEAD: CLEAN
+9203a15e9ba7b9a04339857a530552298d4c3a78ce38671b04d82e68f8640326 */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_baker.gd
+42573b10b79af513622238306b9258cebbbb5bb00d946f8c50a094ab447844fe */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_checks.gd
+60370e4e9e4f0c695af7b99ae64ba26cdf0c84894f5c5668b31fb6a7a5bba64b */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_checks_bake.gd
+d1d5b7b3c776323e70fa1c2dc507177d20616cae78429ee9016a82241204a0a3 */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_import_limits.gd
+2cf8ea1ef42fa880a815c661a03364a082a4ade034c9130bc442beb32c160322 */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_package.gd
+f895452ddfc7df6dfd5f7b443033c2149b7c3db411be0ab9fb958b0841728a3e */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_post_import.gd
+104eaaab65cd07e4819df022bcfc93d7c7970d4b3cc35b69b1584bcb356d923c */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_schema.gd

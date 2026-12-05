@@ -1,0 +1,38 @@
+3,8c3,8
+< [ext_resource type="Script" path="res://src/core/collision/mover_def.gd" id="1_8iy67"]
+< [ext_resource type="Script" path="res://src/core/collision/track_collision_data.gd" id="2_b0i7h"]
+< [ext_resource type="Script" path="res://src/core/course/course_route.gd" id="3_ux6jr"]
+< [ext_resource type="Script" path="res://src/core/course/course_data.gd" id="4_sesd7"]
+< [ext_resource type="Script" path="res://src/pipeline/track_package.gd" id="5_2t63f"]
+< [ext_resource type="PackedScene" path="res://tracks/far_vertex/far_vertex.glb" id="6_0kre2"]
+---
+> [ext_resource type="Script" path="res://src/core/collision/mover_def.gd" id="1_rthjs"]
+> [ext_resource type="Script" path="res://src/core/collision/track_collision_data.gd" id="2_lhkxw"]
+> [ext_resource type="Script" path="res://src/core/course/course_route.gd" id="3_pavbs"]
+> [ext_resource type="Script" path="res://src/core/course/course_data.gd" id="4_evaaj"]
+> [ext_resource type="Script" path="res://src/pipeline/track_package.gd" id="5_7pbao"]
+> [ext_resource type="PackedScene" path="res://tracks/far_vertex/far_vertex.glb" id="6_t7snw"]
+11c11
+< script = ExtResource("2_b0i7h")
+---
+> script = ExtResource("2_lhkxw")
+19c19
+< script = ExtResource("3_ux6jr")
+---
+> script = ExtResource("3_pavbs")
+47c47
+< script = ExtResource("4_sesd7")
+---
+> script = ExtResource("4_evaaj")
+60c60
+< routes = Array[ExtResource("3_ux6jr")]([SubResource("course_route_0")])
+---
+> routes = Array[ExtResource("3_pavbs")]([SubResource("course_route_0")])
+76c76
+< script = ExtResource("5_2t63f")
+---
+> script = ExtResource("5_7pbao")
+80c80
+< visual_scene = ExtResource("6_0kre2")
+---
+> visual_scene = ExtResource("6_t7snw")
