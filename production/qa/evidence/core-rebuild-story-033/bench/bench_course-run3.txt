@@ -1,0 +1,21 @@
+HEAD 63530884c0afc5748638a28dfa6653e701802c25
+git status --short src tests tools native:
+ M native/src/register_types.cpp
+ M tools/parity/parity_config.json
+?? native/src/race/kart_ranking.cpp
+?? native/src/race/kart_ranking.h
+?? tests/integration/course/
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/race/race_ranking_test.gd
+?? tests/unit/race/race_ranking_test.gd.uid
+?? tools/bench_course.gd
+?? tools/bench_course.gd.uid
+?? tools/bench_course_fixture.gd
+?? tools/bench_course_fixture.gd.uid
+---
+exit 0
+INFO engine=4.8-beta3 (official) debug_build=true os=Windows cpu=AMD Ryzen 7 7800X3D 8-Core Processor cores=16 ticks_per_phase=3600 gates=300 karts=12 bots=11
+PHASE on_course ticks=3600 progress_p50_us=4 progress_p95_us=7 progress_max_us=32 rank_p50_us=3 rank_p95_us=4 rank_max_us=28 bots_p50_us=49 bots_p95_us=62 bots_max_us=379 total_p50_us=56 total_p95_us=73 total_max_us=403 full_searches=0 off_course_kart_ticks=0
+BUDGET on_course total_p95_us=73 budget_us=150 within=true (net send not measured)
+PHASE off_course ticks=3600 progress_p50_us=18 progress_p95_us=21 progress_max_us=79 rank_p50_us=3 rank_p95_us=4 rank_max_us=18 bots_p50_us=49 bots_p95_us=59 bots_max_us=218 total_p50_us=68 total_p95_us=82 total_max_us=239 full_searches=5398 off_course_kart_ticks=43200
+BUDGET off_course total_p95_us=82 budget_us=150 within=true (net send not measured)

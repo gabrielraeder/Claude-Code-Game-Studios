@@ -1,12 +1,12 @@
 # Story 033: Race ranking, progress determinism and benchmark
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -50,12 +50,12 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/gameplay/race/race_ranking.gd` (new)
-- `tests/unit/race/race_ranking_test.gd`, `tests/integration/course/course_progress_bench_test.gd` (new)
-- `tools/bench_course.gd` (new)
-- `production/qa/evidence/core-rebuild-story-033/` (bench report)
+- `native/src/race/kart_ranking.h`, `native/src/race/kart_ranking.cpp` (new; the story's `RaceRanking`, named `KartRanking` because `src/legacy/race/race_ranking.gd` holds `class_name RaceRanking`)
+- `native/src/register_types.cpp` (registers `KartRanking`)
+- `tests/unit/race/race_ranking_test.gd` (new, 10 tests)
+- `tests/integration/course/course_progress_bench_test.gd` (new, 2 tests)
+- `tools/bench_course.gd`, `tools/bench_course_fixture.gd` (new)
+- `production/qa/evidence/core-rebuild-story-033/` (bench report and runs, gates, gates2, mutation)
 
 ---
 

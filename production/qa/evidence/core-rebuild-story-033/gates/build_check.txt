@@ -1,0 +1,28 @@
+HEAD 145470b294bf8ec31d8b7a18e07f0c9abc479357
+git status --short src tests tools native:
+ M native/src/register_types.cpp
+ M src/pipeline/track_checks.gd
+ M tests/integration/parity/parity_gate_test.gd
+ M tests/integration/parity/parity_harness_test.gd
+ M tests/integration/parity/parity_waiver_test.gd
+ M tools/parity/parity_config.json
+ M tools/parity/parity_report.py
+ M tools/parity/parity_waivers.json
+?? native/src/race/race_ranking.cpp
+?? native/src/race/race_ranking.h
+?? src/pipeline/track_baker.gd
+?? src/pipeline/track_checks_bake.gd
+?? src/pipeline/track_package.gd
+?? tests/integration/course/
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/race/race_ranking_test.gd
+?? tools/bench_course.gd
+?? tools/bench_course_fixture.gd
+---
+SH e2a2e6346e9344ce511233e4f9cbd4e41be7e297c071bb1692f47a1b1c8182db
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+exit 0

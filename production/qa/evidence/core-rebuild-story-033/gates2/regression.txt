@@ -1,0 +1,42 @@
+HEAD e8138386f66cf5ae59446e77e061d4c72f35c0bb
+git status --short src tests tools native:
+ M native/src/register_types.cpp
+ M src/pipeline/track_checks.gd
+ M src/pipeline/track_post_import.gd
+ M tests/unit/pipeline/import_checks_i1_i8_test.gd
+ M tools/parity/parity_config.json
+?? native/src/race/kart_ranking.cpp
+?? native/src/race/kart_ranking.h
+?? src/pipeline/track_baker.gd
+?? src/pipeline/track_baker.gd.uid
+?? src/pipeline/track_checks_bake.gd
+?? src/pipeline/track_checks_bake.gd.uid
+?? src/pipeline/track_package.gd
+?? src/pipeline/track_package.gd.uid
+?? tests/integration/course/
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/pipeline/import_checks_i9_i16_test.gd
+?? tests/unit/pipeline/track_bake_test.gd
+?? tests/unit/pipeline/track_scene_fixtures.gd
+?? tests/unit/race/race_ranking_test.gd
+?? tests/unit/race/race_ranking_test.gd.uid
+?? tools/bench_course.gd
+?? tools/bench_course.gd.uid
+?? tools/bench_course_fixture.gd
+?? tools/bench_course_fixture.gd.uid
+---
+regression: out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-033/gates2/regression port=24690 golden=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-001/golden checks=native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT PASS (10/10 checks) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-033/gates2/regression)
+exit 0

@@ -1,0 +1,32 @@
+HEAD 63530884c0afc5748638a28dfa6653e701802c25
+ M native/src/register_types.cpp
+ M src/pipeline/track_baker.gd
+ M src/pipeline/track_package.gd
+ M src/pipeline/track_post_import.gd
+ M tests/unit/pipeline/track_bake_test.gd
+ M tools/parity/parity_config.json
+?? native/src/race/kart_ranking.cpp
+?? native/src/race/kart_ranking.h
+?? tests/integration/course/
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/race/race_ranking_test.gd
+?? tests/unit/race/race_ranking_test.gd.uid
+?? tools/bench_course.gd
+?? tools/bench_course.gd.uid
+?? tools/bench_course_fixture.gd
+?? tools/bench_course_fixture.gd.uid
+---
+MUTANT M1_drop_lap_key exit=100 killed_by=[Statistics: 2 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |,test_a_higher_lap_ranks_first_even_with_less_distance]
+MUTANT M2_distance_ascending exit=100 killed_by=[Statistics: 1 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |,test_racing_karts_order_by_distance_descending]
+MUTANT M3_racing_tie_higher_slot exit=100 killed_by=[Statistics: 4 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |,test_ties_go_to_the_lower_slot]
+MUTANT M4_unfinished_first exit=100 killed_by=[Statistics: 5 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |,test_a_finished_kart_ranks_first_whatever_its_distance]
+MUTANT M5_later_finish_first exit=100 killed_by=[Statistics: 6 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |,test_finished_karts_order_by_finish_tick_then_slot]
+MUTANT M6_rank_values_accepts_non_finite exit=100 killed_by=[Statistics: 10 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |,test_rank_values_refuses_mismatched_sizes_a_bad_finish_tick_and_a_non_finite_distance]
+final rebuild exit 0
+SH f50d8eb30fface3c055432cd6b2bf6efaa10c745cc7dbb593c839cd211e8640c
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+DONE

@@ -1,0 +1,9 @@
+# core-rebuild story 033 course runtime benchmark (tools/bench_course.gd), 3 runs x 3600 timed ticks per phase
+# Code: commit b1350142 (KartRanking, bench_course*.gd); runs taken at the HEAD/status headed in each bench_course-runN.txt (same code, before commit)
+# Machine/build: see INFO (owner's PC, Ryzen 7 7800X3D, Godot 4.8-beta3 official DEBUG build headless = upper bound; no release export templates for 4.8-beta3)
+# Block per tick = 12 x CourseRuntime.progress (GDScript-bound calls) + KartRanking.rank + 11 bots' route reads (GDScript stand-in; native route_sample/RouteCursor not built). Net send not built, not measured.
+# Budget: architecture.md 'Race logic, lap/progress, net send' 150 us p95
+INFO engine=4.8-beta3 (official) debug_build=true os=Windows cpu=AMD Ryzen 7 7800X3D 8-Core Processor cores=16 ticks_per_phase=3600 gates=300 karts=12 bots=11
+AGG phase=on_course total_p50_us=[55 55 56] total_p95_us=[62 64 73] progress_p95_us=[5 5 7] rank_p95_us=[3 3 4] bots_p95_us=[55 55 62]
+AGG phase=off_course total_p50_us=[68 68 68] total_p95_us=[77 84 82] progress_p95_us=[20 22 21] rank_p95_us=[3 4 4] bots_p95_us=[55 59 59]
+Observation: worst run total p95 84 us (off_course: all 12 off course, 5398 staggered full searches over 300 sectors); 66 us under the 150 us row before net send.

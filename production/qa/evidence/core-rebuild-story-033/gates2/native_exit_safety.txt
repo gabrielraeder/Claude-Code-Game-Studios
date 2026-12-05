@@ -1,0 +1,33 @@
+HEAD e8138386f66cf5ae59446e77e061d4c72f35c0bb
+git status --short src tests tools native:
+ M native/src/register_types.cpp
+ M src/pipeline/track_checks.gd
+ M src/pipeline/track_post_import.gd
+ M tests/unit/pipeline/import_checks_i1_i8_test.gd
+ M tools/parity/parity_config.json
+?? native/src/race/kart_ranking.cpp
+?? native/src/race/kart_ranking.h
+?? src/pipeline/track_baker.gd
+?? src/pipeline/track_baker.gd.uid
+?? src/pipeline/track_checks_bake.gd
+?? src/pipeline/track_checks_bake.gd.uid
+?? src/pipeline/track_package.gd
+?? src/pipeline/track_package.gd.uid
+?? tests/integration/course/
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/pipeline/import_checks_i9_i16_test.gd
+?? tests/unit/pipeline/track_bake_test.gd
+?? tests/unit/pipeline/track_scene_fixtures.gd
+?? tests/unit/race/race_ranking_test.gd
+?? tests/unit/race/race_ranking_test.gd.uid
+?? tools/bench_course.gd
+?? tools/bench_course.gd.uid
+?? tools/bench_course_fixture.gd
+?? tools/bench_course_fixture.gd.uid
+---
+PASS native_exit exit_clean (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit exit_rid (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit negative control exit_leak is caught (1 leak line(s) in production/qa/evidence/core-rebuild-story-033/gates2/exit_safety/exit_leak.txt: WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).)
+PASS native_exit collision (exit 0, sentinel seen, no ERROR: line, no leak line; CollisionQuery + QueryCursor + hits held at quit)
+PASS native_exit race_sim (exit 0, sentinel seen, no ERROR: line, no leak line; body-built RaceSim + CollisionQuery held at quit)
+exit 0

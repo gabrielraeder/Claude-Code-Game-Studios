@@ -1,0 +1,37 @@
+HEAD e8138386f66cf5ae59446e77e061d4c72f35c0bb
+git status --short src tests tools native:
+ M native/src/register_types.cpp
+ M src/pipeline/track_checks.gd
+ M src/pipeline/track_post_import.gd
+ M tests/unit/pipeline/import_checks_i1_i8_test.gd
+ M tools/core_greps.sh
+ M tools/parity/parity_config.json
+?? native/src/race/kart_ranking.cpp
+?? native/src/race/kart_ranking.h
+?? src/pipeline/track_baker.gd
+?? src/pipeline/track_baker.gd.uid
+?? src/pipeline/track_checks_bake.gd
+?? src/pipeline/track_checks_bake.gd.uid
+?? src/pipeline/track_package.gd
+?? src/pipeline/track_package.gd.uid
+?? tests/integration/course/
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/pipeline/import_checks_i9_i16_test.gd
+?? tests/unit/pipeline/import_checks_i9_i16_test.gd.uid
+?? tests/unit/pipeline/track_bake_test.gd
+?? tests/unit/pipeline/track_bake_test.gd.uid
+?? tests/unit/pipeline/track_scene_fixtures.gd
+?? tests/unit/pipeline/track_scene_fixtures.gd.uid
+?? tests/unit/race/race_ranking_test.gd
+?? tests/unit/race/race_ranking_test.gd.uid
+?? tools/bench_course.gd
+?? tools/bench_course.gd.uid
+?? tools/bench_course_fixture.gd
+?? tools/bench_course_fixture.gd.uid
+---
+exit 0
+INFO engine=4.8-beta3 (official) debug_build=true os=Windows cpu=AMD Ryzen 7 7800X3D 8-Core Processor cores=16 ticks_per_phase=3600 gates=300 karts=12 bots=11
+PHASE on_course ticks=3600 progress_p50_us=4 progress_p95_us=5 progress_max_us=17 rank_p50_us=3 rank_p95_us=3 rank_max_us=19 bots_p50_us=48 bots_p95_us=55 bots_max_us=177 total_p50_us=55 total_p95_us=64 total_max_us=194 full_searches=0 off_course_kart_ticks=0
+BUDGET on_course total_p95_us=64 budget_us=150 within=true (net send not measured)
+PHASE off_course ticks=3600 progress_p50_us=18 progress_p95_us=22 progress_max_us=419 rank_p50_us=3 rank_p95_us=4 rank_max_us=17 bots_p50_us=49 bots_p95_us=59 bots_max_us=422 total_p50_us=68 total_p95_us=84 total_max_us=470 full_searches=5398 off_course_kart_ticks=43200
+BUDGET off_course total_p95_us=84 budget_us=150 within=true (net send not measured)

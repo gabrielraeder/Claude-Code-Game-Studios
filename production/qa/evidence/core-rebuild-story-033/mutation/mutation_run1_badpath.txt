@@ -1,0 +1,30 @@
+HEAD 63530884c0afc5748638a28dfa6653e701802c25
+ M native/src/register_types.cpp
+ M tools/parity/parity_config.json
+?? native/src/race/kart_ranking.cpp
+?? native/src/race/kart_ranking.h
+?? tests/integration/course/
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/race/race_ranking_test.gd
+?? tests/unit/race/race_ranking_test.gd.uid
+?? tools/bench_course.gd
+?? tools/bench_course.gd.uid
+?? tools/bench_course_fixture.gd
+?? tools/bench_course_fixture.gd.uid
+---
+MUTANT M1_drop_lap_key exit=0 killed_by=[]
+MUTANT M2_distance_ascending exit=0 killed_by=[]
+MUTANT M3_racing_tie_higher_slot exit=0 killed_by=[]
+MUTANT M4_unfinished_first exit=0 killed_by=[]
+MUTANT M5_later_finish_first exit=0 killed_by=[]
+MUTANT M6_rank_values_accepts_non_finite exit=0 killed_by=[]
+MUTANT M7_bench_never_off_course exit=100 killed_by=[Statistics: 1 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |,test_two_runs_give_identical_progress_traces]
+MUTANT M8_bench_progress_all_slot_0_(no_stagger) exit=100 killed_by=[Statistics: 2 test cases | 0 errors | 372 failures | 0 flaky | 0 skipped | 0 orphans |,test_bench_in_a_running_tree_stays_inside_the_race_logic_budget]
+final rebuild exit 0
+SH f50d8eb30fface3c055432cd6b2bf6efaa10c745cc7dbb593c839cd211e8640c
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+DONE
