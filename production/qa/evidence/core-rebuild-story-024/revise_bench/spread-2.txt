@@ -1,0 +1,21 @@
+[bench] first slice karts=12 timed_ticks=4500 engine=4.8-beta3 (official) dll=debug start=spread editor_binary=true editor_debug=true
+BENCH section=whole_tick median_us=68.00 p95_us=88.00 p99_us=103.00 max_us=260.00 mean_us=71.19
+STAGE name=begin_tick median_us=0.10 p95_us=0.10 p99_us=0.20 max_us=0.70 mean_us=0.07
+STAGE name=apply_events median_us=0.00 p95_us=0.10 p99_us=0.10 max_us=0.40 mean_us=0.02
+STAGE name=step_drive median_us=1.70 p95_us=2.00 p99_us=4.10 max_us=12.20 mean_us=1.74
+STAGE name=step_bodies median_us=60.50 p95_us=79.90 p99_us=91.70 max_us=250.60 mean_us=63.83
+STAGE name=set_remote median_us=0.10 p95_us=0.10 p99_us=0.10 max_us=0.10 mean_us=0.07
+STAGE name=step_contact median_us=2.10 p95_us=2.60 p99_us=3.20 max_us=11.00 mean_us=2.13
+STAGE name=step_progress_items_hazards median_us=0.20 p95_us=0.20 p99_us=0.30 max_us=0.60 mean_us=0.17
+STAGE name=end_tick median_us=0.40 p95_us=0.40 p99_us=0.80 max_us=5.20 mean_us=0.38
+COLLISION section=inside_step_bodies median_us=53.70 p95_us=72.40 p99_us=82.00 max_us=242.30 mean_us=56.85
+STAGE_SUM section=sum_of_the_8_native_stages median_us=65.10 p95_us=84.80 max_us=255.80 (whole tick minus this is the GDScript call cost)
+BODY_OTHER section=step_bodies_minus_collision median_us=6.80 p95_us=8.10
+BODY_DRIVE section=step_drive_plus_step_bodies median_us=62.20 p95_us=81.90 p99_us=93.70 max_us=252.70 mean_us=65.57
+BODY_DRIVE section=step_drive_plus_step_bodies_minus_collision median_us=8.50 p95_us=10.10 p99_us=14.30 max_us=33.90 mean_us=8.73
+FEATURES kart_ticks=54000 bumped=1004 knock=26671 wall=1792 offroad=21331 airborne=86 landed=3 mover_depenetrations=66 disc_starts=24 drift=30 movers=12 (kart-ticks of the timed window; drift = drift-kart ticks with SNAP_BOOST > 0)
+AIR_SUBSET section=step_drive_plus_step_bodies ticks=65 of 4500 (1.4%) median_us=68.50 p95_us=79.30 p99_us=89.90 max_us=89.90 mean_us=67.82
+BUDGET_INPUTS dll=debug start=spread full=true body_drive_p95_us=81.90 body_drive_budget_us=300 contact_p95_us=2.60 contact_budget_us=200
+SPEED kart0_max_mps=14.15 (the cart's top speed is 26 m/s on road)
+GROUNDED airborne_kart_ticks=86 TOOK_OFF tick 1590 kart 6 at (54.17977, 1.583237, -45.83023)
+VERDICT_INPUTS dll=debug start=spread whole_tick_p95_us=88.00 collision_p95_us=72.40 budget_us=300

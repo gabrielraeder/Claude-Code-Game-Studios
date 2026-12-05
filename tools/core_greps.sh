@@ -379,50 +379,95 @@ fi
 # ---------------------------------------------------------------------------------------------------
 # Story 024 (Kart Physics AC-27; ADR-0003 Validation Criteria "grep"). The GDD names src/core/kart/; since ADR-0007 the kart sim is
 # C++ under native/src/kart/ (KartBody, KartContactSolver, the vehicle parsing) and only the loaders stay in src/core/kart/. Both are
-# scanned; either one missing FAILS (NOT RUN). Each GDScript form of the criterion and its C++ form (own call, story 024):
-#   src/legacy, src/gameplay, src/networking -> the same text (an #include path or a string literal);
-#   Vector3.DOWN  -> also Vector3::DOWN and a literal Vector3(0, -1, 0) in any spelling of 0 and -1 (the kart's down is -up);
-#   randf, randi  -> also rand( / srand( / the *_range forms / rand_from_seed( / Math::random / #include <random>;
-#   delta         -> the word delta and get_process_delta_time / get_physics_process_delta_time (the native step takes SIM_DT);
+# scanned; either one missing FAILS (NOT RUN). Comments are removed before matching (C++: // and /* */, block comments across lines
+# included, never inside "..." or '...' literals, so a path in a string still counts; GDScript: # outside string literals).
+# Each GDScript form of the criterion and its C++ form (own call, story 024):
+#   src/legacy, src/gameplay, src/networking -> the same text, and a relative path ../legacy/ or /legacy/ (likewise gameplay,
+#                   networking), in an #include or a string literal;
+#   Vector3.DOWN -> also Vector3::DOWN and a literal Vector3(0, -1, 0) in any spelling; world up likewise (Vector3.UP, Vector3::UP,
+#                   Vector3(0, 1, 0)): the kart's down is -up, never a world axis. ALLOWED (KART_AXIS_ALLOW below, four lines): the
+#                   create-time default gravity, body->gravity = Vector3(0, 1, 0) x -air_gravity (world gravity is a world axis);
+#                   the contact solver's fallback up when a basis column y is degenerate (story 023 call); and the KartBody member
+#                   initialisers of up and ground_normal in kart_body.h (the unplaced body's defaults; place() sets both);
+#   randf, randi -> also randomize, rand_from_seed, pick_random, .shuffle(, RandomNumberGenerator (the kart has no random consumer),
+#                   and in C++ rand( / srand( / the *_range forms / Math::random / #include <random>;
+#   delta        -> (^|[^A-Za-z0-9])p?_?delta, so delta, p_delta, delta_time and deltaTime, plus get_process_delta_time /
+#                   get_physics_process_delta_time (the native step takes SIM_DT). ALLOWED: the C++ helper call delta_point( (the
+#                   mover pose delta of the platform carry, ADR-0003 section 9: a pose difference, not a frame time);
 #   Dictionary( in per-tick paths -> any Dictionary in a native kart PER_TICK region; in src/core/kart, Dictionary( anywhere;
 #   Geometry3D.get_closest_points_between_segments -> that name anywhere (the solver has its own allocation-free closest_segment_points);
 #   numeric tuning literals -> in the native kart PER_TICK regions and on src/core/kart code lines (const and @export lines are the
 #     named-const and data homes, tuning-values.md), any number but 0, 1, 0.0 and 1.0 (-1 is a unary minus on 1). Array subscripts and
 #     sizes [N], basis indices get_column(N) / get_row(N), static_assert lines and the three-axis loop header
-#     "for (int i = 0; i < 3; i++)" are geometry, not tuning, and are skipped. Kart headers are out of scope of the literal scan (as
-#     the drive rule of story 020); the named numeric guards (GDD 3.2) live there as constexpr.
+#     "for (int i = 0; i < 3; i++)" are geometry, not tuning, and are skipped;
+#   named numeric constants -> every numeric constexpr in a native/src/kart header must be listed in tools/core_greps_kart_consts.txt
+#     (the four GDD 3.2 guards, and the layout, format and guard constants named before story 024 with their source); a new name FAILS
+#     until it is reviewed and listed. KART_CONSTS_FILE overrides the list's path (the default is next to this script);
+#   per-tick code inside the regions -> every KartBody:: / KartContactSolver:: method defined outside a PER_TICK region must be a
+#     named load-time, between-ticks or accessor method (KART_OUTSIDE_ALLOW below); any other one FAILS.
 kart_native=native/src/kart
 kart_gd=src/core/kart
-# kart_scan NAME GD_REGEX CPP_REGEX: FAIL on a non-comment line of a .gd under src/core/kart that matches GD_REGEX, or of a .cpp/.h
-# under native/src/kart that matches CPP_REGEX (extended regexes). A grep error FAILS with the error.
+case "$0" in /*|[A-Za-z]:*) ks_dir=$(dirname "$0") ;; *) ks_dir="$OLDPWD/$(dirname "$0")" ;; esac
+KART_CONSTS="${KART_CONSTS_FILE:-$ks_dir/core_greps_kart_consts.txt}"
+KART_AXIS_ALLOW='body->gravity = Vector3\(0, 1, 0\)|up / \(real_t\)up_len : Vector3\(0, 1, 0\)|^[[:space:]]*Vector3 (up|ground_normal) = Vector3\(0, 1, 0\);'
+KART_DELTA_ALLOW='(^|[^A-Za-z0-9_])delta_point[[:space:]]*\('
+KART_OUTSIDE_ALLOW='^(step|create|validate_[a-z_]+|get_[a-z_]+|place[a-z_]*|is_[a-z_]+|has_wall_contact|set_gravity|set_wall_attrs|set_frozen|set_broadphase|set_lap_length|scrape_factor_problem[a-z_]*|dispose|_bind_methods|clear_events|snapshot_row|configure|window|candidates|hits|event_count|event_at)$'
+# The comment stripper (an awk function; inblk is global, reset per file by the caller): strip(line, cpp) returns the line without
+# its comments. cpp 1: // and /* */ outside "..." and '...'; cpp 0: # outside "..." and '...'.
+ks_fn='function strip(line, cpp,   out, n, i, c, d, instr, q) {
+	out = ""; n = length(line); i = 1; instr = 0
+	while (i <= n) {
+		c = substr(line, i, 1); d = substr(line, i, 2)
+		if (inblk) { if (d == "*/") { inblk = 0; i += 2; out = out " " } else i++; continue }
+		if (instr) { out = out c; if (c == "\\") { out = out substr(line, i + 1, 1); i += 2; continue }; if (c == q) instr = 0; i++; continue }
+		if (cpp && d == "//") break
+		if (cpp && d == "/*") { inblk = 1; i += 2; continue }
+		if (!cpp && c == "#") break
+		if (c == "\"" || c == "\047") { instr = 1; q = c }
+		out = out c; i++
+	}
+	return out
+}'
+# kart_grep MODE RE ALLOW FILES...: prints "file:line: code" for each line whose comment-free code (ALLOW matches removed first)
+# matches the extended RE. MODE cpp or gd. Exit 2 on an awk error.
+kart_grep() {
+	local mode="$1" re="$2" allow="$3"; shift 3
+	[ $# = 0 ] && return 0
+	KS_RE="$re" KS_ALLOW="$allow" KS_CPP=$([ "$mode" = cpp ] && echo 1 || echo 0) awk "$ks_fn"'
+		FNR == 1 { inblk = 0 }
+		{ code = strip($0, ENVIRON["KS_CPP"] + 0); if (ENVIRON["KS_ALLOW"] != "") gsub(ENVIRON["KS_ALLOW"], " ", code)
+		  if (code ~ ENVIRON["KS_RE"]) print FILENAME ":" FNR ": " $0 }' "$@"
+}
+# kart_scan NAME GD_RE CPP_RE [GD_ALLOW] [CPP_ALLOW]: FAIL on a .gd under src/core/kart whose code matches GD_RE, or a .cpp/.h under
+# native/src/kart whose code matches CPP_RE. An awk error FAILS with the error.
 kart_scan() {
-	local name="$1" gd_re="$2" cpp_re="$3" raw rc hits="" err=""
+	local name="$1" gd_re="$2" cpp_re="$3" gd_allow="${4:-}" cpp_allow="${5:-}" gh ch grc crc hits
 	if [ ! -d "$kart_native" ] || [ ! -d "$kart_gd" ]; then
 		echo "FAIL $name (NOT RUN: $kart_native or $kart_gd is missing, so the kart code was not scanned)"; fails=$((fails + 1)); return
 	fi
-	raw=$(grep -rnE --include='*.gd' "$gd_re" "$kart_gd" 2>&1); rc=$?
-	if [ $rc -ge 2 ]; then err="grep error on $kart_gd (exit $rc): $raw"; else
-		hits=$(printf '%s\n' "$raw" | grep -vE '^[^:]+:[0-9]+:[[:space:]]*#' | grep -v '^$'); fi
-	raw=$(grep -rnE --include='*.cpp' --include='*.h' "$cpp_re" "$kart_native" 2>&1); rc=$?
-	if [ $rc -ge 2 ]; then err="$err grep error on $kart_native (exit $rc): $raw"; else
-		hits="$hits
-$(printf '%s\n' "$raw" | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|/\*|\*)' | grep -v '^$')"; fi
-	hits=$(printf '%s\n' "$hits" | grep -v '^$')
-	if [ -n "$err" ]; then echo "FAIL $name ($err)"; fails=$((fails + 1)); return; fi
+	gh=$(kart_grep gd "$gd_re" "$gd_allow" $(find "$kart_gd" -name '*.gd' | sort) 2>&1); grc=$?
+	ch=$(kart_grep cpp "$cpp_re" "$cpp_allow" $(find "$kart_native" \( -name '*.cpp' -o -name '*.h' \) | sort) 2>&1); crc=$?
+	if [ $grc != 0 ] || [ $crc != 0 ]; then
+		echo "FAIL $name (awk error: gd exit $grc, cpp exit $crc)"; printf '%s\n%s\n' "$gh" "$ch" | grep -v '^$' | sed 's/^/  /'; fails=$((fails + 1)); return
+	fi
+	hits=$(printf '%s\n%s\n' "$gh" "$ch" | grep -v '^$')
 	if [ -z "$hits" ]; then echo "PASS $name (scanned: $kart_gd $kart_native)"; else
 		echo "FAIL $name ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 }
 kart_scan "no src/legacy, src/gameplay or src/networking reference in the kart code (AC-27, story 024)" \
-	'src/(legacy|gameplay|networking)' 'src/(legacy|gameplay|networking)'
-kart_scan "no world-down constant (Vector3.DOWN or its C++ spellings) in the kart code (AC-27, story 024)" \
-	'Vector3\.DOWN' \
-	'Vector3(\.|::)DOWN|Vector3[[:space:]]*\([[:space:]]*\+?0(\.0*)?[fF]?[[:space:]]*,[[:space:]]*-[[:space:]]*1(\.0*)?[fF]?[[:space:]]*,[[:space:]]*\+?0(\.0*)?[fF]?[[:space:]]*\)'
+	'src/(legacy|gameplay|networking)|(\.\./|/)(legacy|gameplay|networking)/' \
+	'src/(legacy|gameplay|networking)|(\.\./|/)(legacy|gameplay|networking)/'
+kart_scan "no world-up or world-down constant (Vector3.DOWN, Vector3.UP or their C++ spellings) in the kart code (AC-27, story 024)" \
+	'Vector3\.(DOWN|UP)([^A-Za-z0-9_]|$)' \
+	'Vector3(\.|::)(DOWN|UP)([^A-Za-z0-9_]|$)|Vector3[[:space:]]*\([[:space:]]*\+?0(\.0*)?[fF]?[[:space:]]*,[[:space:]]*-?[[:space:]]*1(\.0*)?[fF]?[[:space:]]*,[[:space:]]*\+?0(\.0*)?[fF]?[[:space:]]*\)' \
+	'' "$KART_AXIS_ALLOW"
 kart_scan "no randf, randi or other random source in the kart code (AC-27, story 024)" \
-	'\b(randf|randi)' \
-	'(^|[^A-Za-z0-9_])(randf|randi|randf_range|randi_range|rand|srand|rand_from_seed)[[:space:]]*\(|Math::random|#include[[:space:]]*<random>'
+	'(^|[^A-Za-z0-9_])(randf|randi|randomize|rand_from_seed|pick_random)|\.shuffle[[:space:]]*\(|RandomNumberGenerator' \
+	'(^|[^A-Za-z0-9_])(randf|randi|randf_range|randi_range|rand|srand|rand_from_seed|randomize|pick_random)[[:space:]]*\(|Math::random|#include[[:space:]]*<random>|RandomNumberGenerator|\.shuffle[[:space:]]*\('
 kart_scan "no delta in the kart code (AC-27, story 024)" \
-	'\bdelta\b' \
-	'(^|[^A-Za-z0-9_])delta([^A-Za-z0-9_]|$)|get_(physics_)?process_delta_time'
+	'(^|[^A-Za-z0-9])p?_?delta|get_(physics_)?process_delta_time' \
+	'(^|[^A-Za-z0-9])p?_?delta|get_(physics_)?process_delta_time' \
+	'' "$KART_DELTA_ALLOW"
 kart_scan "no Dictionary constructor or get_closest_points_between_segments in the kart code (AC-27, story 024)" \
 	'(^|[^A-Za-z0-9_])Dictionary[[:space:]]*\(|get_closest_points_between_segments' \
 	'get_closest_points_between_segments'
@@ -436,11 +481,13 @@ if [ -z "$kart_cpp" ] || ! grep -qE '^// PER_TICK_BEGIN' $kart_cpp 2>/dev/null |
 	echo "FAIL $klit_rule (NOT RUN: no .cpp with a PER_TICK region under $kart_native, or $kart_gd is missing)"; fails=$((fails + 1))
 else
 	klit_num='(^|[^A-Za-z0-9_.])(0[xX][0-9a-fA-F]+|[0-9][0-9.]*([eE][-+]?[0-9]+)?|\.[0-9]+([eE][-+]?[0-9]+)?)[fFuUlL]*'
-	hits=$(NUM_RE="$klit_num" awk '
+	hits=$(NUM_RE="$klit_num" awk "$ks_fn"'
+		FNR == 1 { inblk = 0; inr = 0 }
 		/^\/\/ PER_TICK_BEGIN/ { inr = 1; next }
 		/^\/\/ PER_TICK_END/ { inr = 0; next }
-		inr && $0 !~ /^[[:space:]]*(\/\/|\/\*|\*)/ && $0 !~ /^[[:space:]]*static_assert/ {
-			line = $0; sub(/\/\/.*$/, "", line); gsub(/"([^"\\]|\\.)*"/, "\"\"", line)
+		{ code = strip($0, 1) }
+		inr && code ~ /[^[:space:]]/ && code !~ /^[[:space:]]*static_assert/ {
+			line = code; gsub(/"([^"\\]|\\.)*"/, "\"\"", line)
 			if (line ~ /(^|[^A-Za-z0-9_])Dictionary([^A-Za-z0-9_]|$)/) print FILENAME ":" FNR ": Dictionary in: " $0
 			gsub(/for[[:space:]]*\(int [A-Za-z_]+ = 0; [A-Za-z_]+ < 3; [A-Za-z_]+\+\+\)/, "for ()", line)
 			gsub(/\[[0-9]+\]/, "[]", line)
@@ -453,11 +500,11 @@ else
 	if [ $klit_rc != 0 ]; then hits="awk failed (exit $klit_rc): $hits"; fi
 	gd_files=$(find "$kart_gd" -name '*.gd' 2>/dev/null | sort)
 	if [ -n "$gd_files" ]; then
-		gd_hits=$(NUM_RE="$klit_num" awk '
-			/^[[:space:]]*#/ { next }
+		gd_hits=$(NUM_RE="$klit_num" awk "$ks_fn"'
+			FNR == 1 { inblk = 0 }
 			/^[[:space:]]*(static[[:space:]]+)?(const|@export)[[:space:]]/ { next }
 			{
-				line = $0; gsub(/"([^"\\]|\\.)*"/, "\"\"", line); sub(/#.*$/, "", line)
+				line = strip($0, 0); gsub(/"([^"\\]|\\.)*"/, "\"\"", line)
 				while (match(line, ENVIRON["NUM_RE"])) {
 					tok = substr(line, RSTART, RLENGTH); sub(/^[^0-9.]/, "", tok); sub(/[fFuUlL]+$/, "", tok); line = substr(line, RSTART + RLENGTH)
 					if (tok != "0" && tok != "1" && tok != "0.0" && tok != "1.0") print FILENAME ":" FNR ": literal " tok " in: " $0
@@ -474,6 +521,44 @@ else
 }KartBody::step_intent and KartContactSolver::resolve must each be defined once inside a PER_TICK region (found: $cover)"; fi
 	if [ -z "$hits" ]; then echo "PASS $klit_rule ($(printf '%s\n' "$kart_cpp" | grep -c .) .cpp file(s) and $(printf '%s\n' "$gd_files" | grep -c .) .gd file(s); step_intent and resolve inside a region)"; else
 		echo "FAIL $klit_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
+
+	# Methods outside the regions: each must be a name of KART_OUTSIDE_ALLOW (load time, between ticks, or an accessor).
+	kout_rule="every KartBody / KartContactSolver method outside a PER_TICK region is a named load-time, between-ticks or accessor method (AC-27, story 024)"
+	hits=$(KS_ALLOW="$KART_OUTSIDE_ALLOW" awk '
+		FNR == 1 { inr = 0 }
+		/^\/\/ PER_TICK_BEGIN/ { inr = 1; next }
+		/^\/\/ PER_TICK_END/ { inr = 0; next }
+		!inr && /^[A-Za-z].*(KartBody|KartContactSolver)::~?[A-Za-z_][A-Za-z0-9_]*\(/ {
+			m = $0; sub(/\(.*/, "", m); sub(/.*::/, "", m); if (m !~ ENVIRON["KS_ALLOW"]) print FILENAME ":" FNR ": " m " is defined outside a PER_TICK region"
+		}' $kart_cpp 2>&1); kout_rc=$?
+	if [ $kout_rc != 0 ]; then hits="awk failed (exit $kout_rc): $hits"; fi
+	if [ -z "$hits" ]; then echo "PASS $kout_rule"; else
+		echo "FAIL $kout_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
+fi
+
+# Named numeric constants of the kart headers: every constexpr whose value holds a digit must be listed in the allowlist file.
+kconst_rule="every numeric constexpr in the native/src/kart headers is listed in core_greps_kart_consts.txt (AC-27, story 024)"
+if [ ! -f "$KART_CONSTS" ]; then
+	echo "FAIL $kconst_rule (NOT RUN: the allowlist $KART_CONSTS is missing)"; fails=$((fails + 1))
+elif [ ! -d "$kart_native" ]; then
+	echo "FAIL $kconst_rule (NOT RUN: $kart_native is missing)"; fails=$((fails + 1))
+else
+	kart_h=$(find "$kart_native" -name '*.h' | sort)
+	listed=$(grep -vE '^[[:space:]]*(#|$)' "$KART_CONSTS" | awk '{ print $1 }' | sort -u | paste -sd'|' -)
+	hits=""
+	if [ -n "$kart_h" ]; then
+		hits=$(KS_LISTED="^(${listed:-NONE_LISTED})$" awk "$ks_fn"'
+			FNR == 1 { inblk = 0 }
+			{ code = strip($0, 1) }
+			code ~ /(^|[^A-Za-z0-9_])constexpr[[:space:]]/ && index(code, "=") > 0 {
+				lhs = substr(code, 1, index(code, "=") - 1); rhs = substr(code, index(code, "=") + 1)
+				sub(/[[:space:]]+$/, "", lhs); sub(/\[[^]]*\]$/, "", lhs); n = split(lhs, part, /[[:space:]]+/); name = part[n]
+				if (rhs ~ /[0-9]/ && name !~ ENVIRON["KS_LISTED"]) print FILENAME ":" FNR ": " name " is not listed: " $0
+			}' $kart_h 2>&1); kc_rc=$?
+		if [ $kc_rc != 0 ]; then hits="awk failed (exit $kc_rc): $hits"; fi
+	fi
+	if [ -z "$hits" ]; then echo "PASS $kconst_rule ($(printf '%s\n' "$kart_h" | grep -c .) header(s); $(printf '%s' "$listed" | tr '|' '\n' | grep -c .) listed names)"; else
+		echo "FAIL $kconst_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 fi
 
 # Story 037 (ADR-0005 Validation Criteria "Grep", Implementation Guidelines): Blender exports a track only

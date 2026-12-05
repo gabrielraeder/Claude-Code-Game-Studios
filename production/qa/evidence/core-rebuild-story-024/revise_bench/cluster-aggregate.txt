@@ -1,0 +1,27 @@
+# cluster: median across 3 runs of each run's median_us and p95_us
+AGG BENCH section=whole_tick median_of_medians_us=69.00 median_of_p95_us=89.00 runs_median=[ 69.00 69.00 69.00 ] runs_p95=[ 88.00 90.00 89.00 ] runs_p99=[ 117.00 115.00 115.00 ] runs_max=[ 629.00 609.00 290.00 ]
+AGG STAGE name=begin_tick median_of_medians_us=0.10 median_of_p95_us=0.10 runs_median=[ 0.10 0.10 0.10 ] runs_p95=[ 0.10 0.10 0.10 ] runs_p99=[ 0.10 0.20 0.20 ] runs_max=[ 0.50 4.10 0.40 ]
+AGG STAGE name=apply_events median_of_medians_us=0.00 median_of_p95_us=0.10 runs_median=[ 0.00 0.00 0.00 ] runs_p95=[ 0.10 0.10 0.10 ] runs_p99=[ 0.10 0.10 0.10 ] runs_max=[ 0.40 0.40 0.40 ]
+AGG STAGE name=step_drive median_of_medians_us=1.60 median_of_p95_us=2.30 runs_median=[ 1.70 1.60 1.60 ] runs_p95=[ 2.10 2.40 2.30 ] runs_p99=[ 4.40 4.10 5.00 ] runs_max=[ 14.80 15.90 71.90 ]
+AGG STAGE name=step_bodies median_of_medians_us=59.00 median_of_p95_us=78.30 runs_median=[ 58.90 59.00 59.10 ] runs_p95=[ 77.40 78.30 78.30 ] runs_p99=[ 99.70 98.60 98.60 ] runs_max=[ 400.60 591.80 267.40 ]
+AGG STAGE name=set_remote median_of_medians_us=0.10 median_of_p95_us=0.10 runs_median=[ 0.10 0.10 0.10 ] runs_p95=[ 0.10 0.10 0.10 ] runs_p99=[ 0.10 0.10 0.10 ] runs_max=[ 4.60 0.10 0.20 ]
+AGG STAGE name=step_contact median_of_medians_us=4.60 median_of_p95_us=5.50 runs_median=[ 4.60 4.60 4.50 ] runs_p95=[ 5.40 5.70 5.50 ] runs_p99=[ 6.90 7.80 6.70 ] runs_max=[ 23.30 19.20 17.70 ]
+AGG STAGE name=step_progress_items_hazards median_of_medians_us=0.20 median_of_p95_us=0.20 runs_median=[ 0.20 0.20 0.20 ] runs_p95=[ 0.20 0.20 0.20 ] runs_p99=[ 0.30 0.30 0.30 ] runs_max=[ 0.90 0.90 6.00 ]
+AGG STAGE name=end_tick median_of_medians_us=0.40 median_of_p95_us=0.50 runs_median=[ 0.40 0.40 0.40 ] runs_p95=[ 0.50 0.50 0.50 ] runs_p99=[ 0.90 0.80 0.90 ] runs_max=[ 5.30 5.10 12.10 ]
+AGG COLLISION section=inside_step_bodies median_of_medians_us=52.00 median_of_p95_us=70.20 runs_median=[ 51.80 52.00 52.10 ] runs_p95=[ 69.30 70.60 70.20 ] runs_p99=[ 87.70 88.60 87.30 ] runs_max=[ 371.30 578.40 252.40 ]
+AGG BODY_OTHER section=step_bodies_minus_collision median_of_medians_us=7.00 median_of_p95_us=8.90 runs_median=[ 7.00 7.00 7.00 ] runs_p95=[ 8.60 9.00 8.90 ] runs_p99=[ ] runs_max=[ ]
+AGG BODY_DRIVE section=step_drive_plus_step_bodies median_of_medians_us=60.60 median_of_p95_us=80.30 runs_median=[ 60.50 60.60 60.70 ] runs_p95=[ 79.50 80.90 80.30 ] runs_p99=[ 104.30 101.90 101.30 ] runs_max=[ 406.20 595.20 270.20 ]
+AGG BODY_DRIVE section=step_drive_plus_step_bodies_minus_collision median_of_medians_us=8.70 median_of_p95_us=11.30 runs_median=[ 8.70 8.70 8.60 ] runs_p95=[ 10.80 11.40 11.30 ] runs_p99=[ 15.40 15.30 16.50 ] runs_max=[ 42.60 143.20 87.30 ]
+AGG AIR_SUBSET section=step_drive_plus_step_bodies median_of_medians_us=63.70 median_of_p95_us=72.40 runs_median=[ 63.70 69.60 63.70 ] runs_p95=[ 72.40 90.90 71.00 ] runs_p99=[ 74.10 150.40 77.00 ] runs_max=[ 74.10 150.40 77.00 ]
+FEATURES kart_ticks=54000 bumped=2034 knock=45529 wall=1882 offroad=22657 airborne=89 landed=3 mover_depenetrations=60 disc_starts=24 drift=28 movers=12 (kart-ticks of the timed window; drift = drift-kart ticks with SNAP_BOOST > 0)
+BUDGET_INPUTS dll=debug start=cluster full=true body_drive_p95_us=79.50 body_drive_budget_us=300 contact_p95_us=5.40 contact_budget_us=200
+GROUNDED airborne_kart_ticks=89 TOOK_OFF tick 3837 kart 4 at (54.09486, 1.552067, -45.64648)
+VERDICT_INPUTS dll=debug start=cluster whole_tick_p95_us=88.00 collision_p95_us=69.30 budget_us=300
+FEATURES kart_ticks=54000 bumped=2034 knock=45529 wall=1882 offroad=22657 airborne=89 landed=3 mover_depenetrations=60 disc_starts=24 drift=28 movers=12 (kart-ticks of the timed window; drift = drift-kart ticks with SNAP_BOOST > 0)
+BUDGET_INPUTS dll=debug start=cluster full=true body_drive_p95_us=80.90 body_drive_budget_us=300 contact_p95_us=5.70 contact_budget_us=200
+GROUNDED airborne_kart_ticks=89 TOOK_OFF tick 3837 kart 4 at (54.09486, 1.552067, -45.64648)
+VERDICT_INPUTS dll=debug start=cluster whole_tick_p95_us=90.00 collision_p95_us=70.60 budget_us=300
+FEATURES kart_ticks=54000 bumped=2034 knock=45529 wall=1882 offroad=22657 airborne=89 landed=3 mover_depenetrations=60 disc_starts=24 drift=28 movers=12 (kart-ticks of the timed window; drift = drift-kart ticks with SNAP_BOOST > 0)
+BUDGET_INPUTS dll=debug start=cluster full=true body_drive_p95_us=80.30 body_drive_budget_us=300 contact_p95_us=5.50 contact_budget_us=200
+GROUNDED airborne_kart_ticks=89 TOOK_OFF tick 3837 kart 4 at (54.09486, 1.552067, -45.64648)
+VERDICT_INPUTS dll=debug start=cluster whole_tick_p95_us=89.00 collision_p95_us=70.20 budget_us=300

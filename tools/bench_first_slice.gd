@@ -28,9 +28,16 @@ extends SceneTree
 ## cluster puts all twelve side by side. Surfaces: the outer lanes are on the grass / sand strips. Walls: steering is live since
 ## story 016, so the steering karts reach the walls. Air: the middle lanes run over the ramp at s = RAMP_S. Platforms: a spinning
 ## disc (BenchTrackFixture.add_platform_discs) at the start of every DISC_EVERY_SEGMENTS-th segment, under the lanes near
-## DISC_LATERAL; a kart placed over a disc is lifted onto it. Drift: karts with i % DRIFT_EVERY == 0 hold drift on the throttle
-## row. In --full the run does not fail on airborne ticks (air is a feature); it reports them with the other feature counts
-## (FEATURES line). BODY_DRIVE lines time step_drive + step_bodies per tick (collision included, and without it); the contact
+## DISC_LATERAL; a kart placed over a disc is lifted onto it. Mover pushes: a sweeper box (BenchTrackFixture.add_sweepers) slides
+## across the road at the start of every SWEEPER_EVERY_SEGMENTS-th segment (phase SWEEPER_PHASE) and pushes the karts standing in
+## its path. Drift: the drift karts (i % DRIFT_EVERY == DRIFT_PHASE, all on the road) drive straight, press drift at phase
+## FULL_DRIFT_PRESS_TICK (above the cart's drift_min_speed), steer while they hold it on the throttle until FULL_DRIFT_RELEASE_TICK,
+## long enough to charge a tier; the release fires the drift boost,
+## which is what the drift counter reads (SNAP_BOOST > 0 on a drifting kart: the snapshot has no drift state yet, TD-024, and the
+## debug_drive seam is forbidden in tools/). In --full the run does not fail on airborne ticks (air is a feature); it reports them
+## with the other feature counts (FEATURES line, timed ticks only), and it exits 4 naming every feature counter that read 0. The
+## AIR_SUBSET line times body + drive over only the ticks where some kart is airborne or landed (p95 over all ticks does not bound
+## those rarer, costlier ticks). BODY_DRIVE lines time step_drive + step_bodies per tick (collision included, and without it); the contact
 ## stage is STAGE name=step_contact. --require-dll=NAME (default "bench") names the DLL the timings must come from: story 024
 ## measures the debug DLL (the accepted upper bound until 4.8 export templates exist).
 
@@ -69,7 +76,9 @@ const PROBE_MAX_DROP: float = 5.0
 const COL_TOTAL: int = 0
 const COL_STAGE0: int = 1
 const COL_COLLISION: int = 9
-const COLS: int = 10
+## Story 024 revise: 1.0 when some kart was airborne or landed on that tick (read after the timed window), else 0.0.
+const COL_AIR: int = 10
+const COLS: int = 11
 ## The only native build variant the budget numbers may come from (the release-flag DLL swapped in by build_native.sh --bench).
 const REQUIRED_DLL: String = "bench"
 ## Story 024 (--full): a platform disc starts every DISC_EVERY_SEGMENTS segments, centred DISC_LATERAL m off the centre line.
@@ -81,8 +90,21 @@ const FULL_LANE_FIRST: float = -8.25
 const FULL_LANE_STEP: float = 1.5
 ## Story 024 (--full, spread): pair p (karts 2p and 2p + 1) starts at segment p x FULL_PAIR_SEGMENTS.
 const FULL_PAIR_SEGMENTS: int = 5
-## Story 024 (--full): karts with i % DRIFT_EVERY == 0 hold the drift button on the full-throttle row.
+## Story 024 (--full): karts with i % DRIFT_EVERY == DRIFT_PHASE drift (karts 2, 6, 10: on the road, not on the grass / sand
+## lanes). They drive straight, press the drift button at segment phase FULL_DRIFT_PRESS_TICK (~1 s of throttle: above the cart's
+## drift_min_speed of 12 m/s) and hold it with the steer at +-STEER_AMPLITUDE (alternating per drift kart), throttle on, until
+## FULL_DRIFT_RELEASE_TICK (> 0.9 s of drift after the 0.4 s hop: the cart's first spark tier), then coast.
 const DRIFT_EVERY: int = 4
+const DRIFT_PHASE: int = 2
+const FULL_DRIFT_PRESS_TICK: int = 60
+const FULL_DRIFT_RELEASE_TICK: int = 148
+## Story 024 revise (--full): a sweeper box at the start of every segment k with k % SWEEPER_EVERY_SEGMENTS == SWEEPER_PHASE,
+## sliding across lateral +-SWEEPER_HALF_RANGE m (the road is 7 m each side).
+const SWEEPER_EVERY_SEGMENTS: int = 5
+const SWEEPER_PHASE: int = 2
+const SWEEPER_HALF_RANGE: float = 6.0
+## Exit code of a --full run with a feature that never happened (2 is a setup failure, 3 an airborne first-slice run).
+const EXIT_FEATURE_MISSING: int = 4
 ## Story 024: the registered budgets (ms p95 per tick, architecture.md Performance Budgets): kart physics and driving (12 bodies),
 ## and kart-vs-kart contact.
 const BODY_DRIVE_BUDGET_MS: float = 0.3
@@ -104,6 +126,8 @@ var _feat_offroad: int = 0
 var _feat_landed: int = 0
 var _feat_mover_depen: int = 0
 var _feat_disc_starts: int = 0
+var _feat_airborne: int = 0
+var _feat_drift: int = 0
 var _dll: String = ""
 ## Start segment of kart i (see --cluster).
 var _kart_offset: PackedInt32Array = PackedInt32Array()
@@ -114,6 +138,10 @@ var _frame: PackedVector3Array = PackedVector3Array()
 var _frame2: PackedVector3Array = PackedVector3Array()
 var _rows_full: PackedFloat32Array = PackedFloat32Array()
 var _rows_coast: PackedFloat32Array = PackedFloat32Array()
+## --full only: the throttle rows with the drift karts holding drift, and the coast rows with the drift karts still on the throttle
+## and holding drift (see FULL_DRIFT_PRESS_TICK).
+var _rows_drift: PackedFloat32Array = PackedFloat32Array()
+var _rows_drift_coast: PackedFloat32Array = PackedFloat32Array()
 var _tick: int = 0
 var _timed_ticks: int = 0
 var _record: PackedFloat64Array = PackedFloat64Array()
@@ -151,10 +179,11 @@ func _initialize() -> void:
 		quit(2)
 		return
 	for i in KARTS:
-		@warning_ignore("integer_division")
 		if _full:
+			@warning_ignore("integer_division")
 			_kart_offset.append(0 if _cluster else (i / 2) * FULL_PAIR_SEGMENTS)
 		else:
+			@warning_ignore("integer_division")
 			_kart_offset.append(0 if _cluster else i * LAP_SEGMENTS / KARTS)
 	var settings_problem: String = CollisionBootCheck.assert_boot_settings()
 	if not settings_problem.is_empty():
@@ -168,6 +197,10 @@ func _initialize() -> void:
 		for k in range(0, LAP_SEGMENTS, DISC_EVERY_SEGMENTS):
 			arcs.append(SEGMENT_LENGTH * float(k))
 		_fixture.add_platform_discs(arcs, DISC_LATERAL)
+		var sweep_arcs: PackedFloat32Array = PackedFloat32Array()
+		for k in range(SWEEPER_PHASE, LAP_SEGMENTS, SWEEPER_EVERY_SEGMENTS):
+			sweep_arcs.append(SEGMENT_LENGTH * float(k))
+		_fixture.add_sweepers(sweep_arcs, SWEEPER_HALF_RANGE)
 	_frame.resize(4)
 	_frame2.resize(4)
 	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
@@ -193,6 +226,8 @@ func _initialize() -> void:
 	})
 	if _sim == null:
 		printerr("[bench] RaceSim.create failed")
+		_query.dispose()
+		_query = null
 		quit(2)
 		return
 	_build_rows()
@@ -220,12 +255,34 @@ func _build_rows() -> void:
 		_rows_full[base + RaceLayout.DRIVER_THROTTLE] = THROTTLE_TOP - THROTTLE_STEP * float(i)
 		_rows_coast[base + RaceLayout.DRIVER_STEER] = steer
 		_rows_coast[base + RaceLayout.DRIVER_BRAKE] = COAST_BRAKE if i % 2 == 1 else 0.0
-		if _full and i % DRIFT_EVERY == 0:
-			_rows_full[base + RaceLayout.DRIVER_DRIFT] = 1.0
+	_rows_drift = _rows_full.duplicate()
+	_rows_drift_coast = _rows_coast.duplicate()
+	if not _full:
+		return
+	for i in KARTS:
+		if not _drifts(i):
+			continue
+		var base: int = i * RaceLayout.DRIVER_STRIDE
+		@warning_ignore("integer_division")
+		var drift_steer: float = STEER_AMPLITUDE if (i / DRIFT_EVERY) % 2 == 0 else -STEER_AMPLITUDE
+		_rows_full[base + RaceLayout.DRIVER_STEER] = 0.0
+		_rows_coast[base + RaceLayout.DRIVER_STEER] = 0.0
+		_rows_drift[base + RaceLayout.DRIVER_STEER] = drift_steer
+		_rows_drift_coast[base + RaceLayout.DRIVER_STEER] = drift_steer
+		_rows_drift[base + RaceLayout.DRIVER_DRIFT] = 1.0
+		_rows_drift_coast[base + RaceLayout.DRIVER_THROTTLE] = _rows_full[base + RaceLayout.DRIVER_THROTTLE]
+		_rows_drift_coast[base + RaceLayout.DRIVER_BRAKE] = 0.0
+		_rows_drift_coast[base + RaceLayout.DRIVER_DRIFT] = 1.0
+
+
+## True for a --full drift kart (see DRIFT_PHASE).
+static func _drifts(i: int) -> bool:
+	return i % DRIFT_EVERY == DRIFT_PHASE
 
 
 ## Places every kart at the start of segment [param segment] on its lane, heading along the segment chord. Between ticks.
-func _place_segment(segment: int) -> void:
+## [param timed] true counts the disc starts (the warm-up placement is not counted).
+func _place_segment(segment: int, timed: bool) -> void:
 	for i in KARTS:
 		var s0: float = SEGMENT_LENGTH * float((segment + _kart_offset[i]) % LAP_SEGMENTS)
 		var side: float = -1.0 if i % 2 == 0 else 1.0
@@ -242,7 +299,7 @@ func _place_segment(segment: int) -> void:
 		var p: Vector3 = _frame[0]
 		if _full and _on_disc(s0, lateral):
 			p += up * Fixture.DISC_LIFT
-			_feat_disc_starts += 1
+			_feat_disc_starts += 1 if timed else 0
 		_sim.place(i, PackedFloat32Array([p.x, p.y, p.z, basis.x.x, basis.x.y, basis.x.z, basis.y.x, basis.y.y, basis.y.z, basis.z.x, basis.z.y, basis.z.z]))
 
 
@@ -265,6 +322,8 @@ func _count_features() -> void:
 		_feat_landed += 1 if (ev & KartBody.EV_LANDED) != 0 else 0
 		_feat_mover_depen += 1 if (ev & KartBody.EV_DEPEN_MOVER) != 0 else 0
 		_feat_offroad += 1 if surface == Fixture.SURF_GRASS or surface == Fixture.SURF_SAND else 0
+		_feat_airborne += 1 if snaps[base + RaceLayout.SNAP_GROUNDED] == 0.0 else 0
+		_feat_drift += 1 if (_drifts(i) and snaps[base + RaceLayout.SNAP_BOOST] > 0.0) else 0
 
 
 func _on_tick() -> void:
@@ -281,8 +340,10 @@ func _on_tick() -> void:
 		segment_index = (measured / SEGMENT_TICKS) % LAP_SEGMENTS
 	var phase: int = (_tick % SEGMENT_TICKS)
 	if phase == 0:
-		_place_segment(segment_index)
+		_place_segment(segment_index, measured >= 0)
 	var rows: PackedFloat32Array = _rows_full if phase < THROTTLE_TICKS else _rows_coast
+	if _full and phase >= FULL_DRIFT_PRESS_TICK and phase < FULL_DRIFT_RELEASE_TICK:
+		rows = _rows_drift if phase < THROTTLE_TICKS else _rows_drift_coast
 	var t0: int = Time.get_ticks_usec()
 	_sim.begin_tick(_tick)
 	_sim.apply_events(_no_headers, _no_payload)
@@ -303,12 +364,23 @@ func _on_tick() -> void:
 	_speed_max = maxf(_speed_max, _sim.snapshot_speed(0))
 	if _full and measured >= 0:
 		_count_features()
+		_record[measured * COLS + COL_AIR] = 1.0 if _air_tick() else 0.0
 	for i in KARTS:
 		if not _sim.slot_grounded(i):
 			_airborne += 1
 			if _airborne_first.is_empty():
 				_airborne_first = "tick %d kart %d at %s" % [_tick, i, _sim.snapshot_position(i)]
 	_tick += 1
+
+
+## True when some kart is airborne in the published snapshot or landed on this tick (EV_LANDED).
+func _air_tick() -> bool:
+	var snaps: PackedFloat32Array = _sim.snapshots()
+	for i in KARTS:
+		var base: int = i * RaceLayout.SNAP_STRIDE
+		if snaps[base + RaceLayout.SNAP_GROUNDED] == 0.0 or (int(snaps[base + RaceLayout.SNAP_EVENTS]) & KartBody.EV_LANDED) != 0:
+			return true
+	return false
 
 
 var _no_headers: PackedInt32Array = PackedInt32Array()
@@ -382,10 +454,27 @@ func _finish() -> void:
 	lines.append(_sorted_line("BODY_DRIVE section=step_drive_plus_step_bodies", body_drive))
 	lines.append(_sorted_line("BODY_DRIVE section=step_drive_plus_step_bodies_minus_collision", body_drive_nc))
 	var contact: PackedFloat64Array = _column(COL_STAGE0 + RaceLayout.STAGE_STEP_CONTACT)
+	var missing: PackedStringArray = PackedStringArray()
 	if _full:
-		lines.append("FEATURES kart_ticks=%d bumped=%d knock=%d wall=%d offroad=%d airborne=%d landed=%d mover_depenetrations=%d disc_starts=%d movers=%d" % [
-			_timed_ticks * KARTS, _feat_bumped, _feat_knock, _feat_wall, _feat_offroad, _airborne, _feat_landed, _feat_mover_depen,
-			_feat_disc_starts, _fixture.data.movers.size()])
+		lines.append("FEATURES kart_ticks=%d bumped=%d knock=%d wall=%d offroad=%d airborne=%d landed=%d mover_depenetrations=%d disc_starts=%d drift=%d movers=%d (kart-ticks of the timed window; drift = drift-kart ticks with SNAP_BOOST > 0)" % [
+			_timed_ticks * KARTS, _feat_bumped, _feat_knock, _feat_wall, _feat_offroad, _feat_airborne, _feat_landed, _feat_mover_depen,
+			_feat_disc_starts, _feat_drift, _fixture.data.movers.size()])
+		var counters: Dictionary = {"bumped": _feat_bumped, "wall": _feat_wall, "offroad": _feat_offroad, "landed": _feat_landed,
+				"mover_depen": _feat_mover_depen, "airborne": _feat_airborne, "disc_starts": _feat_disc_starts, "drift": _feat_drift}
+		for key: String in counters:
+			if int(counters[key]) == 0:
+				missing.append(key)
+		var air_bd: PackedFloat64Array = PackedFloat64Array()
+		for k in _timed_ticks:
+			if _record[k * COLS + COL_AIR] != 0.0:
+				air_bd.append(_record[k * COLS + COL_STAGE0 + RaceLayout.STAGE_STEP_DRIVE] + _record[k * COLS + COL_STAGE0 + RaceLayout.STAGE_STEP_BODIES])
+		air_bd.sort()
+		if air_bd.is_empty():
+			lines.append("AIR_SUBSET section=step_drive_plus_step_bodies ticks=0 of %d (no tick with a kart airborne or landing)" % _timed_ticks)
+		else:
+			lines.append(_sorted_line("AIR_SUBSET section=step_drive_plus_step_bodies ticks=%d of %d (%.1f%%)" % [air_bd.size(), _timed_ticks, 100.0 * float(air_bd.size()) / float(_timed_ticks)], air_bd))
+		if not missing.is_empty():
+			lines.append("FEATURES_MISSING %s (each read 0 kart-ticks: the --full run did not exercise it)" % ",".join(missing))
 	lines.append("BUDGET_INPUTS dll=%s start=%s full=%s body_drive_p95_us=%.2f body_drive_budget_us=%d contact_p95_us=%.2f contact_budget_us=%d" % [
 		_dll, "cluster" if _cluster else "spread", _full, _pct(body_drive, 0.95), int(BODY_DRIVE_BUDGET_MS * 1000.0), _pct(contact, 0.95),
 		int(CONTACT_BUDGET_MS * 1000.0)])
@@ -403,8 +492,13 @@ func _finish() -> void:
 			file.store_string(text + "\n")
 			file.close()
 	_sim.dispose()
+	_sim = null
 	_query.dispose()
 	_query = null
+	if not missing.is_empty():
+		printerr("[bench] --full: no %s in the timed window" % ", ".join(missing))
+		quit(EXIT_FEATURE_MISSING)
+		return
 	quit(0 if (_airborne == 0 or _full) else 3)
 
 

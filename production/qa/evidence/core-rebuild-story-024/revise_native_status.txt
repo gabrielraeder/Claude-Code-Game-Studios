@@ -1,0 +1,6 @@
+ M native/src/course/course_progress.cpp
+ M native/src/course/course_progress.h
+ M native/src/course/course_runtime.cpp
+ M native/src/course/course_runtime.h
+ M native/src/course/course_tables.cpp
+ M native/src/course/course_tables.h

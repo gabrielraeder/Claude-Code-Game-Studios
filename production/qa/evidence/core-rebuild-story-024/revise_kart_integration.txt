@@ -1,0 +1,13 @@
+OFFLINE_STREAM_SHA256 4bc780125d2b43f49f3b0806a3729242f0d1ef5c05caa3d4ccb4ad99c14f5af6 bytes=518400
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_runs_are_bit_identical PASSED 172ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_exercises_every_feature PASSED 80ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_rides_the_platform_and_drifts PASSED 78ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_a_run_in_between_does_not_change_a_rerun PASSED 311ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_bots_runs_are_bit_identical PASSED 157ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_a_remote_kart_runs_are_bit_identical PASSED 161ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_client_replaying_recorded_remote_events_is_bit_identical PASSED 232ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_replayed_events_change_the_client_stream PASSED 218ms
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 529ms
+  res://tests/integration/kart/race_sim_air_surface_carry_test.gd > test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing PASSED 12ms
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 42ms
+Overall Summary: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |

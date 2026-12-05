@@ -71,6 +71,12 @@ const DISC_LIFT: float = 0.03
 const DISC_SPIN_RATE: float = 0.5
 const DISC_KEYS: int = 4
 const DISC_FIRST_ID: int = 1
+## Story 024 revise (the bench's mover depenetrations, add_sweepers): a solid BOX mover standing on the road and sliding across it.
+## Half extents (m: across the road, up, along the road), clearance of its bottom over the road plane (m), and the time of one
+## sweep from one end of its range to the other (s; the loop runs back in the same time).
+const SWEEPER_HALF_EXTENTS: Vector3 = Vector3(1.0, 0.5, 2.0)
+const SWEEPER_CLEARANCE: float = 0.03
+const SWEEPER_SWEEP_TIME: float = 3.0
 ## Height of the load-probe point over the road at s = 0 (m).
 const PROBE_LIFT: float = 2.0
 
@@ -249,23 +255,28 @@ static func _facing_tri(faces: PackedVector3Array, a: Vector3, b: Vector3, c: Ve
 ## [param lateral] m off the centre line, its axis along the road up there, its top DISC_LIFT m over the road plane, turning about
 ## that axis at DISC_SPIN_RATE (keyed every quarter turn, as the story 021 platform test). Road surface, wall attribute
 ## LEFT_WALL_ATTR. Call after build() and before the query is built; build() alone never adds a mover (story 007's bench is
-## unchanged). Keep the discs clear of probe_point (lateral 0 at s = 0). Allocates: load time only.
+## unchanged). Keep the discs clear of probe_point (lateral 0 at s = 0). Each disc's id is one more than the largest id already in
+## data.movers (DISC_FIRST_ID when there is none), so the ids stay unique whatever was added before. Returns the new ids in [param arcs]
+## order. Allocates: load time only.
 ## [codeblock]
 ## fixture.build()
-## fixture.add_platform_discs(PackedFloat32Array([0.0, 200.0]), -4.5)
+## var ids: PackedInt32Array = fixture.add_platform_discs(PackedFloat32Array([0.0, 200.0]), -4.5)
 ## [/codeblock]
-func add_platform_discs(arcs: PackedFloat32Array, lateral: float) -> void:
+func add_platform_discs(arcs: PackedFloat32Array, lateral: float) -> PackedInt32Array:
 	var frame: PackedVector3Array = PackedVector3Array()
 	frame.resize(4)
 	var movers: Array[MoverDef] = []
 	movers.assign(data.movers)
+	var ids: PackedInt32Array = PackedInt32Array()
 	for k in arcs.size():
 		frame_at(arcs[k], lateral, frame)
 		var axis: Vector3 = frame[2]
+		assert(axis.is_normalized(), "add_platform_discs: the road up at s = %f is not a unit vector" % arcs[k])
 		var tilt: Quaternion = Quaternion(Vector3.UP, axis)
 		var centre: Vector3 = frame[0] + axis * (DISC_LIFT - DISC_HALF_HEIGHT)
 		var disc: MoverDef = MoverDef.new()
-		disc.id = DISC_FIRST_ID + movers.size()
+		disc.id = _next_mover_id(movers)
+		ids.append(disc.id)
 		disc.shape = MoverDef.Shape.CYLINDER
 		disc.period = TAU / DISC_SPIN_RATE
 		disc.radius = DISC_RADIUS
@@ -286,6 +297,58 @@ func add_platform_discs(arcs: PackedFloat32Array, lateral: float) -> void:
 		disc.key_rot = key_rot
 		movers.append(disc)
 	data.movers = movers
+	return ids
+
+
+## Story 024 revise (the bench's mover depenetrations): appends one solid BOX mover per arc length in [param arcs], standing on
+## the road (its bottom SWEEPER_CLEARANCE m over the road plane, its axes along the road frame there: across, up, along) and
+## sliding across the road between lateral -[param half_range] and +[param half_range] m in SWEEPER_SWEEP_TIME s each way. A
+## kart standing in its path is pushed out by the mover (KartBody.EV_DEPEN_MOVER). Ids as add_platform_discs (largest + 1).
+## Road surface, wall attribute LEFT_WALL_ATTR. Call after build() and before the query is built. Returns the new ids.
+## Allocates: load time only.
+## [codeblock]
+## fixture.build()
+## var ids: PackedInt32Array = fixture.add_sweepers(PackedFloat32Array([80.0]), 6.0)
+## [/codeblock]
+func add_sweepers(arcs: PackedFloat32Array, half_range: float) -> PackedInt32Array:
+	var frame: PackedVector3Array = PackedVector3Array()
+	frame.resize(4)
+	var movers: Array[MoverDef] = []
+	movers.assign(data.movers)
+	var ids: PackedInt32Array = PackedInt32Array()
+	for k in arcs.size():
+		var box: MoverDef = MoverDef.new()
+		box.id = _next_mover_id(movers)
+		ids.append(box.id)
+		box.shape = MoverDef.Shape.BOX
+		box.half_extents = SWEEPER_HALF_EXTENTS
+		box.period = 2.0 * SWEEPER_SWEEP_TIME
+		box.surface_id = SURF_ROAD
+		box.wall_attr_id = LEFT_WALL_ATTR
+		var key_t: PackedFloat32Array = PackedFloat32Array([0.0, SWEEPER_SWEEP_TIME])
+		var key_pos: PackedVector3Array = PackedVector3Array()
+		var key_rot: PackedVector4Array = PackedVector4Array()
+		for lateral: float in [-half_range, half_range]:
+			frame_at(arcs[k], lateral, frame)
+			var basis: Basis = Basis(frame[3], frame[2], -frame[1]).orthonormalized()
+			var q: Quaternion = basis.get_rotation_quaternion()
+			key_pos.append(frame[0] + frame[2] * (SWEEPER_CLEARANCE + SWEEPER_HALF_EXTENTS.y))
+			key_rot.append(Vector4(q.x, q.y, q.z, q.w))
+		box.key_t = key_t
+		box.key_pos = key_pos
+		box.key_rot = key_rot
+		assert(box.layout_error().is_empty(), "add_sweepers: %s" % box.layout_error())
+		movers.append(box)
+	data.movers = movers
+	return ids
+
+
+## One more than the largest id in [param movers], or DISC_FIRST_ID when there is none (mover ids are >= 1).
+static func _next_mover_id(movers: Array[MoverDef]) -> int:
+	var top: int = DISC_FIRST_ID - 1
+	for m: MoverDef in movers:
+		top = maxi(top, m.id)
+	return top + 1
 
 
 ## The track frame at arc length [param s] (wraps) and lateral offset [param lateral] (m, + right),

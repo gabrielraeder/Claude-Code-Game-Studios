@@ -36,8 +36,9 @@
 
 ## Implementation Notes
 
-- Re-use `tools/bench_kart.gd` from story 012 with contact on.
+- Re-use the story 012 bench, `tools/bench_first_slice.gd` (driver `tools/bench_first_slice.sh`), with contact on: `--full` (the planned `tools/bench_kart.gd` was never made).
 - From story 020 (owner-confirmed 2026-12-04): RaceSim must pass the last ground surface id to `DriveState` while airborne (GDD §3.1.7), so a slick tail keeps counting through a jump. Cover it with a RaceSim-level test (slick, jump, land on road: the tail continues).
+- Debug-DLL-only tests (2026-12-05 revise): `race_sim_air_surface_carry_test.gd` (the story 020 carry-over) and `test_offline_run_rides_the_platform_and_drifts` read the `debug_` seams, so on the release / bench DLL they are SKIPPED, not passed. Only a debug-DLL run (the default `tools/build_native.sh` build) proves them; a release-DLL run's skip is never read as a pass. The release-DLL run of `tests/integration/kart` is kept in the evidence folder (`revise_release_dll_*`).
 
 ---
 
@@ -51,12 +52,14 @@
 
 ## Files
 
-- `tools/core_greps.sh` (story 024 kart rules: boundary words, world-down, random sources, delta, Dictionary / closest-points, literals in the kart per-tick code; C++ mapping in the rule comment)
-- `tools/native_negative_checks.sh` (kart stub in every scratch tree; 23 `greps_kart_*` cases)
-- `tools/bench_first_slice.gd`, `tools/bench_first_slice.sh` (the story 012 bench, re-used: `--full` turns contact, surfaces, walls, air, platforms and drift on; `--require-dll=NAME` / `REQUIRE_DLL`; `BODY_DRIVE`, `FEATURES` and `BUDGET_INPUTS` lines; the planned `tools/bench_kart.gd` was never made)
-- `tools/bench_track_fixture.gd` (additive `add_platform_discs`; `build()` unchanged)
+- `tools/core_greps.sh` (story 024 kart rules: boundary words and relative paths, world-up / world-down (allowlisted lines), random sources, delta, Dictionary / closest-points, literals in the kart per-tick code, methods outside a PER_TICK region, header constexprs against an allowlist; a string-aware comment stripper with block-comment state; C++ mapping in the rule comment)
+- `tools/core_greps_kart_consts.txt` (new: the allowlist of numeric constexpr names in `native/src/kart/*.h`)
+- `tools/native_negative_checks.sh` (kart stub in every scratch tree; 49 `greps_kart_*` cases)
+- `tools/bench_first_slice.gd`, `tools/bench_first_slice.sh` (the story 012 bench, re-used: `--full` turns contact, surfaces, walls, air, platforms, mover pushes and drift on and exits 4 when a feature never happened; `--require-dll=NAME` / `REQUIRE_DLL`; `BODY_DRIVE`, `FEATURES`, `AIR_SUBSET` and `BUDGET_INPUTS` lines; the planned `tools/bench_kart.gd` was never made)
+- `tools/bench_track_fixture.gd` (additive `add_platform_discs` and `add_sweepers`, ids = largest + 1; `build()` unchanged)
 - `tests/integration/kart/kart_determinism_test.gd` (new), `tests/integration/kart/race_sim_air_surface_carry_test.gd` (new; story 020 carry-over)
-- `production/qa/evidence/core-rebuild-story-024/` (budget report `kart-budget-bench.md`, bench runs, suites, mutation pass, gates)
+- `production/epics/core-rebuild/story-054-castle-bots-on-routes.md` (one Implementation Notes line: bot-driven determinism rows)
+- `production/qa/evidence/core-rebuild-story-024/` (budget report `kart-budget-bench.md`, bench runs, suites, mutation passes, gates, `revise_*`)
 
 ## QA Test Cases
 

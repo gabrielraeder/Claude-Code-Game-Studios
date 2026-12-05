@@ -1,0 +1,65 @@
+# Allowlist of the numeric constexpr names in native/src/kart/*.h (tools/core_greps.sh, story 024 rule "every numeric constexpr in the
+# native/src/kart headers is listed"). One name per line, then a comment: category and source. A new name fails the rule until it
+# is reviewed (tuning goes to a .tres, never here) and listed. Kart Physics AC-27 names only the four GDD 3.2 guards; the other
+# entries were named before story 024 (the source is the header comment cited), each as a numeric guard, a design rule, a bound or a layout/format value
+# (see each header comment). Whether AC-27 should name them is the owner's call (story 024 report).
+
+# --- GDD 3.2 named consts (numeric guards, not tuning) ---
+HEADING_EPSILON                # GDD 3.2 guard; kart_body.h
+WALL_NORMAL_MIN                # GDD 3.2 guard; kart_body.h
+CONTACT_POINT_EPSILON          # GDD 3.2 guard; kart_body.h
+UP_ANTIPARALLEL_DOT            # GDD 3.2 guard; kart_body.h
+
+# --- numeric guards (epsilons and snaps), named before story 024 ---
+RESTING_CLEARANCE_SKINS        # slide guard (wall_skin multiples); kart_body.h comment
+WALL_MOTION_EPSILON            # slide loop end; kart_body.h comment
+UP_PARALLEL_EPSILON            # up smoothing guard; kart_body.h comment
+WALL_ANGLE_SPEED_EPSILON       # GDD 4.4 max(|v|, eps); kart_body.h comment
+WALL_ANGLE_SNAP_DEG            # float32 angle snap at the impact threshold (GDD P5); kart_body.h comment
+WALL_TIMER_EPSILON             # timer aging snap; kart_body.h comment
+LANDING_GAP_EPSILON            # landing touchdown guard (ADR-0003 section 5); kart_body.h comment
+SUPPORT_TOP_MIN_UP_DOT         # carried-support top vs side; story 021 revise
+POSE_DET_EPSILON               # singular mover basis guard (platform carry); kart_body.h comment
+KNOCK_SNAP_SPEED               # knock decay snap (owner 2026-12-04); story 021 follow-up
+BUMP_TIMER_EPSILON             # bump cooldown snap; story 022
+CONTACT_WEIGHT_EPSILON         # GDD 4.14 share guard; story 022
+CONTACT_NORMAL_EPSILON         # GDD E-22 normal guard (owner 2026-12-04); story 022
+CONTACT_SEGMENT_EPSILON        # closest-point degenerate segment guard; kart_contact_solver.h comment
+
+# --- design rules and sanity bounds, named before story 024 ---
+REBOUND_FACTOR_MIN             # Track Collision GDD 4.3 k range (owner 2026-12-03); kart_body.h comment
+REBOUND_FACTOR_MAX             # Track Collision GDD 4.3 k range (owner 2026-12-03); kart_body.h comment
+WALL_SCRAPE_DRAG_MULT_LIMIT    # Track Collision GDD 4.2 / E-24 load bound (owner 2026-12-03); kart_body.h comment
+BUMP_EVENT_IMPULSE_LIMIT_MULT  # received KNOCK sanity bound; story 023 revise
+WALL_ANGLE_MAX_DEG             # pure geometry (90 degrees, GDD 4.4); vehicle_params.h
+
+# --- layout, format, capacity and count values ---
+INTENT_ROW_STRIDE              # bound intent row width; kart_body.h
+WALL_ATTR_ROW_STRIDE           # wall attribute table row width; kart_body.h
+BUMP_PAIR_SLOTS                # pair memory capacity (static_asserted); story 023
+MAX_RAYS                       # member array size (= MAX_PROBE_POINTS); kart_body.h
+CONTACT_MAX_KARTS              # solver capacity; kart_contact_solver.h
+CONTACT_MAX_EVENTS             # one event per pair; story 023
+KART_INTENT_FIELD_COUNT        # KartIntent field count; kart_intent.h
+VEHICLE_SCHEMA_VERSION         # pack format version; vehicle_params.h
+CONFIG_SCHEMA_VERSION          # pack format version; vehicle_params.h
+MIN_PROBE_POINTS               # ADR-0002 / GDD ray count range; vehicle_params.h
+MAX_PROBE_POINTS               # ADR-0002 / GDD ray count range; vehicle_params.h
+HIT_PROFILE_STRIDE             # hit profile row width; vehicle_params.h
+HIT_PROFILE_COUNT              # light, medium, heavy; vehicle_params.h
+DRIFT_TIER_COUNT               # Driving and Drift GDD 7 tier count; vehicle_params.h
+START_BOOST_COUNT              # start boost entries; vehicle_params.h
+MAX_SLIDE_SWEEPS               # ADR-0002 sweep cap (asserted at load); vehicle_params.h
+
+# --- event bits (bit flags of KartBody events) ---
+EV_TOOK_OFF                    # event bit; kart_body.h
+EV_LANDED                      # event bit; kart_body.h
+EV_WALL_TOUCH                  # event bit; kart_body.h
+EV_WALL_IMPACT                 # event bit; kart_body.h
+EV_BUMPED                      # event bit; kart_body.h
+EV_TELEPORTED                  # event bit; kart_body.h
+EV_HOP_AIRBORNE                # event bit; kart_body.h
+EV_DEPENETRATED                # event bit; kart_body.h
+EV_DEPEN_GUARD                 # event bit; kart_body.h
+EV_DEPEN_MOVER                 # event bit; kart_body.h
+EV_WALL_FACE_UNUSABLE          # event bit; kart_body.h

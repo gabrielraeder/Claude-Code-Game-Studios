@@ -37,6 +37,7 @@
 ## Implementation Notes
 
 - Read the frozen `bot_driver.gd` as reference only; `BotPersonality` is shared data.
+- Determinism (story 024 revise, 2026-12-05): once bots have decisions, `tests/integration/kart/kart_determinism_test.gd` must gain bot-driven rows (its host-bot runs drive one local kart into parked bots today).
 
 ---
 

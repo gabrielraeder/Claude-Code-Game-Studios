@@ -11,3 +11,20 @@ Story 024 evidence notes (2026-12-05).
 - final_native_status.txt: native/src/register_types.cpp (modified) and native/src/course/ (untracked) belong to another story's
   agent; they were already built into the DLL (--check passed before and after) and are not part of this story's commit.
 - final_cpu.txt: the machine of the bench (AMD Ryzen 7 7800X3D).
+
+Story 024 revise (2026-12-05), files revise_*:
+- DEBUG-DLL-ONLY TESTS: tests/integration/kart/race_sim_air_surface_carry_test.gd (story 020 carry-over) and
+  kart_determinism_test.gd's test_offline_run_rides_the_platform_and_drifts read the debug_ seams (debug_body / debug_drive). On the
+  release / bench DLL they are SKIPPED (gdUnit "skipped"), never passed: a skip there is not evidence. Only a debug-DLL run proves
+  them (revise_kart_integration.txt). revise_release_dll_kart_integration.txt is the same suite on the bench (release-flag) DLL
+  (tools/build_native.sh --bench, run, --restore, --check: revise_release_dll_*.txt); its skips are the two tests above.
+- revise_two_launch_sha.txt: OFFLINE_STREAM_SHA256 of the offline stream from two separate Godot launches (cross-process check).
+- revise_grep_mutation/: the grep mutation pass over the revised rules (README.txt there).
+- revise_bench/: the budget bench rerun after the bench changes (sweeper movers, drift karts, AIR_SUBSET, exit 4 on a missing
+  feature); kart-budget-bench.md reports these numbers.
+- revise_mutation_rerun/: native mutants M1, M2, M5, M6 re-run against the edited determinism tests.
+- revise_release_dll_kart_integration.txt (exit 100): on the bench DLL the 7 runnable tests PASS and the 2 debug-seam tests are
+  SKIPPED; the 2 "failures" are each suite's before() guard (tests/unit/native/native_test_guard.gd) reporting "bench.lock exists: a
+  bench DLL is in the debug slot", which is that guard doing its job (a bench-DLL run is never a normal test run). --restore 0 and
+  --check 0 after it (revise_release_dll_restore.txt, revise_release_dll_recheck.txt).
+- revise_core_greps.txt: all rules PASS at gate time (the tools/parity debug-seam hit seen earlier in the day was gone by then).
