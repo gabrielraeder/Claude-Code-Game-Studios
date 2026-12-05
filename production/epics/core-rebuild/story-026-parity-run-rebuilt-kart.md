@@ -40,6 +40,7 @@
 
 - Tolerances are Open decision D3 (driving-and-drift.md); the owner may move them at A1 (story 027).
 - Checkpoint positions for sector splits come from the extractor JSON (story 008).
+- From story 025 (owner decision 2026-12-04), known limit: with drift cues fired 1 tick early, the frozen kart's own sector_splits error is 0.029046 against the 0.03 tolerance (inside it, but not with the ×2 headroom; `production/qa/evidence/core-rebuild-story-025/robust/sensitivity-floor.md`). A sector-split failure near the tolerance must be checked against this before it is blamed on the rebuilt kart. The adapter must follow the contract in `tools/parity/README.md` ("Adapter contract for story 026").
 
 ---
 
