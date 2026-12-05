@@ -17,6 +17,7 @@ namespace rl = dogworks::race;
 namespace dk = dogworks::kart;
 
 static_assert(rl::MAX_SLOTS <= dk::CONTACT_MAX_KARTS, "the contact solver holds every slot");
+static_assert(rl::MAX_SLOTS <= dk::BUMP_PAIR_SLOTS, "the bump pair memory holds every other slot");
 
 namespace {
 /// Every built RaceSim, for `live_count()` and the hot-reload release. Touched only in create(), dispose(), the
@@ -663,7 +664,18 @@ void RaceSim::apply_events(const PackedInt32Array &p_headers, const PackedFloat3
 			const float from = k[rl::EVENT_KNOCK_FROM];
 			ERR_FAIL_COND_MSG(from != std::floor(from) || from < 0.0f || from >= (float)slot_count_ || (int64_t)from == row[rl::EVENT_SLOT], "RaceSim.apply_events: a knock event's from slot is not another slot of this race");
 			ERR_FAIL_COND_MSG(k[rl::EVENT_KNOCK_TICK] != std::floor(k[rl::EVENT_KNOCK_TICK]), "RaceSim.apply_events: a knock event's tick is not a whole number");
+			// Checked as a float, before the int64 cast (story 023 revise, LP2).
+			ERR_FAIL_COND_MSG(k[rl::EVENT_KNOCK_TICK] < 0.0f || k[rl::EVENT_KNOCK_TICK] >= (float)rl::EVENT_TICK_LIMIT, "RaceSim.apply_events: a knock event's tick is outside [0, 2^24)");
 			ERR_FAIL_COND_MSG(with_bodies && bodies[(size_t)row[rl::EVENT_SLOT]].is_null(), "RaceSim.apply_events: a knock event names a slot with no body (a remote slot)");
+			if (with_bodies) {
+				// Story 023 revise, LP1: the squared length in double (no float overflow), against the victim's own bound.
+				const double ix = k[rl::EVENT_KNOCK_X];
+				const double iy = k[rl::EVENT_KNOCK_Y];
+				const double iz = k[rl::EVENT_KNOCK_Z];
+				const double len2 = ix * ix + iy * iy + iz * iz;
+				const double limit = dk::BUMP_EVENT_IMPULSE_LIMIT_MULT * bodies[(size_t)row[rl::EVENT_SLOT]]->vehicle_params().bump_knock_max;
+				ERR_FAIL_COND_MSG(!std::isfinite(len2) || len2 > limit * limit, "RaceSim.apply_events: a knock event's impulse is longer than 100 x the victim's bump_knock_max");
+			}
 		}
 	}
 	for (int64_t r = 0; r < rows; r++) {
@@ -856,8 +868,9 @@ void RaceSim::hook_apply_event(int64_t p_slot, int64_t p_kind, const float *p_pa
 	const Vector3 impulse(p_payload[rl::EVENT_KNOCK_X], p_payload[rl::EVENT_KNOCK_Y], p_payload[rl::EVENT_KNOCK_Z]);
 	if (body.apply_bump(impulse, p_payload[rl::EVENT_KNOCK_STRENGTH], (int64_t)p_payload[rl::EVENT_KNOCK_FROM], (int64_t)p_payload[rl::EVENT_KNOCK_TICK])) {
 		st.bumped = true;
+		// Only an applied bump changed the speed (story 023 revise, LP3).
+		st.speed = (float)body.contact_speed();
 	}
-	st.speed = (float)body.contact_speed();
 }
 /// Hook, stage 3: `drive()` for a local slot. Filled by stories 009, 011 and 016-020.
 void RaceSim::hook_drive(int64_t p_slot, const float *p_row) {
@@ -941,7 +954,9 @@ void RaceSim::hook_contact() {
 		payload[rl::EVENT_KNOCK_Z] = b.impulse.z;
 		payload[rl::EVENT_KNOCK_STRENGTH] = (float)b.strength;
 		payload[rl::EVENT_KNOCK_FROM] = (float)b.from_slot;
-		payload[rl::EVENT_KNOCK_TICK] = (float)b.tick;
+		// The receiver refuses a tick outside [0, EVENT_TICK_LIMIT) (story 023 revise, LP2): clamped here, so a row this emits is
+		// always accepted. 2^24 ticks is 77 hours at 60 Hz.
+		payload[rl::EVENT_KNOCK_TICK] = (float)std::max<int64_t>(0, std::min<int64_t>(b.tick, rl::EVENT_TICK_LIMIT - 1));
 		emit_event(b.to_slot, rl::EVENT_KIND_KNOCK, payload, rl::EVENT_PAYLOAD_KNOCK);
 	}
 	for (int64_t s = 0; s < slot_count_; s++) {

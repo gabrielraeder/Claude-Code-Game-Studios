@@ -121,6 +121,9 @@ constexpr int EVENT_KNOCK_TICK = 5;        ///< KNOCK: the pose tick on the vict
 constexpr int EVENT_PICKUP_ITEM = 0;       ///< PICKUP: item id
 constexpr int EVENT_ITEM_HIT_ITEM = 0;     ///< ITEM_HIT: item id
 constexpr int EVENT_ITEM_HIT_SOURCE = 1;   ///< ITEM_HIT: source slot
+/// KNOCK pose ticks are in [0, EVENT_TICK_LIMIT): every whole number below 2^24 is exact in a float payload (story 023
+/// revise, LP2). `apply_events` refuses a tick outside it; `step_contact` clamps the tick it emits into it. Native only.
+constexpr int64_t EVENT_TICK_LIMIT = int64_t(1) << 24;
 
 /// Payload float count of an event kind, or -1 for an unknown kind.
 constexpr int payload_floats(int64_t p_kind) {

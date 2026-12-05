@@ -772,13 +772,20 @@ void KartBody::add_pending_push(const Vector3 &p_push) {
 bool KartBody::take_bump(const Vector3 &p_knock, double p_strength, int64_t p_from) {
 	// GDD 4.16 max-merge (story 023, owner 2026-12-04: local contacts too): only the part above the largest magnitude felt from
 	// this kart within bump_cooldown is added, so a contact both PCs detect, or two karts that stay touching, is felt once.
+	// A non-finite magnitude (an overflowing impulse) would turn knock into NaN: refused whole (story 023 revise, LP1).
+	const double m = (double)p_knock.length();
+	if (!std::isfinite(m)) {
+		return false;
+	}
 	if (p_from >= 0 && p_from < dk::BUMP_PAIR_SLOTS) {
-		const double m = (double)p_knock.length();
 		double &already = pair_bump_mag[(size_t)p_from];
 		if (m > already) {
 			add_knock(p_knock * (real_t)((m - already) / m));
-			already = m;
-			pair_bump_timer[(size_t)p_from] = vehicle.bump_cooldown;
+			// bump_cooldown 0 is a zero-length window: nothing to remember, and a timer of 0 would never age the entry out.
+			if (vehicle.bump_cooldown > 0.0) {
+				already = m;
+				pair_bump_timer[(size_t)p_from] = vehicle.bump_cooldown;
+			}
 		}
 	}
 	if (bump_timer > 0.0) {

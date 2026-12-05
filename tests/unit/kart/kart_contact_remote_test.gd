@@ -22,6 +22,13 @@ extends "res://tests/unit/race/race_suite_base.gd"
 ##       test_remote_without_a_sample_is_tested_against_every_kart
 ##   Refusals: test_apply_events_refuses_malformed_knock_rows, test_story_023_seams_refuse_outside_their_phase_and_slot,
 ##       test_unbuilt_body_refuses_the_story_023_accessors
+##   Revise (2026-12-04 reviews): lower-slot remote test_remote_on_the_lower_slot_gives_the_local_full_separation_and_one_event;
+##       per-kart values test_local_cart_vs_remote_bike_event_uses_the_bikes_own_values; max-merge edges
+##       test_equal_magnitude_event_adds_nothing_and_does_not_extend_the_memory, test_zero_impulse_event_leaves_knock_zero_and_finite,
+##       test_place_clears_the_pair_memory, test_event_path_memory_and_speed_loss_cooldown_boundaries,
+##       test_local_contact_memory_blocks_an_event_until_its_window_ends, test_bump_cooldown_zero_keeps_no_pair_memory;
+##       drops and refusals test_held_slot_drops_a_received_bump, test_valid_row_followed_by_a_bad_row_leaves_row_0_unapplied,
+##       test_emitted_pose_tick_is_clamped_into_the_event_tick_range (and the LP1 / LP2 rows of the malformed-rows test)
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
@@ -51,6 +58,13 @@ const MEMORY_BLOCKED_TICK: int = 17
 const MEMORY_CLEAR_TICK: int = 18
 ## Ticks of the teleport test: the kart is placed after this tick, so the teleport tick is the next one.
 const TELEPORT_AFTER_TICK: int = 4
+## KNOCK pose ticks are refused outside [0, 2^24) (race_layout.h EVENT_TICK_LIMIT, native only): the exact number is the point.
+const EVENT_TICK_LIMIT: int = 1 << 24
+## An impulse component far beyond any bump, still a finite float (its squared length overflows a float).
+const HOSTILE_IMPULSE: float = 3e38
+## The event tick of the event-path memory test (N): blocked at N + 17, clear at N + 18 (the 0.3 s, 18-tick window).
+const EVENT_TICK: int = 1
+const WINDOW_TICKS: int = 18
 const TOLERANCE: float = 1e-4
 
 var _sims: Array[RaceSim] = []
@@ -81,12 +95,15 @@ func _query() -> CollisionQuery:
 
 
 ## A body sim of carts for [param roles]. A remote slot gets the cart's packed vehicle (its contact shape) unless
-## [param shapeless] lists it (null entry).
-func _make(roles: PackedInt32Array, shapeless: Array = []) -> RaceSim:
+## [param shapeless] lists it (null entry). [param packed_by_slot] replaces a slot's packed vehicle (slot -> Dictionary).
+func _make(roles: PackedInt32Array, shapeless: Array = [], packed_by_slot: Dictionary = {}) -> RaceSim:
 	var setup: Dictionary = setup_for(roles, 8)
 	var vehicle: Dictionary = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH).pack_native()
 	var vehicles: Array = []
 	for slot in roles.size():
+		if packed_by_slot.has(slot):
+			vehicles.append(packed_by_slot[slot])
+			continue
 		vehicles.append(null if roles[slot] == RaceLayout.ROLE_REMOTE and shapeless.has(slot) else vehicle)
 	setup["slot_vehicles"] = vehicles
 	setup["config"] = KartDataLoader.load_config().pack_native()
@@ -560,6 +577,7 @@ func test_contact_eligible_zero_removes_the_kart_from_every_pair(do_skip := not 
 		if eligible:
 			assert_int(sim.debug_contact_hits()).is_equal(2)
 			assert_int(sim.event_count()).is_equal(2)
+			assert_int(sim.snapshot_flags(1) & RaceLayout.SNAP_FLAG_CONTACT_ELIGIBLE).is_equal(RaceLayout.SNAP_FLAG_CONTACT_ELIGIBLE)
 		else:
 			assert_int(sim.debug_contact_candidates()).is_equal(1)
 			assert_int(sim.debug_contact_hits()).is_equal(0)
@@ -637,6 +655,12 @@ func test_apply_events_refuses_malformed_knock_rows(do_skip := not ClassDB.class
 	var half_from: PackedFloat32Array = (base[1] as PackedFloat32Array).duplicate()
 	half_from[RaceLayout.EVENT_KNOCK_FROM] = 0.5
 	cases.append([[base[0], half_from], "not another slot"])
+	# Revise: negative strength, from -1, the tick range (LP2, checked before the int64 cast) and a hostile impulse (LP1).
+	cases.append([_knock(0, Vector3.LEFT, -0.5, 1, 0), "strength"])
+	cases.append([_knock(0, Vector3.LEFT, 0.5, -1, 0), "not another slot"])
+	cases.append([_knock(0, Vector3.LEFT, 0.5, 1, -1), "outside [0, 2^24)"])
+	cases.append([_knock(0, Vector3.LEFT, 0.5, 1, EVENT_TICK_LIMIT), "outside [0, 2^24)"])
+	cases.append([_knock(0, Vector3(HOSTILE_IMPULSE, 0, 0), 0.5, 1, 0), "impulse is longer"])
 	for c: Array in cases:
 		var event: Array = c[0]
 		refuses_unchanged(sim, func() -> void: sim.apply_events(event[0], event[1]), c[1])
@@ -666,3 +690,243 @@ func test_unbuilt_body_refuses_the_story_023_accessors() -> void:
 	refuses(func() -> void: body.get_last_teleport_tick(), "not built")
 	refuses(func() -> void: body.set_frozen(true), "not built")
 	refuses(func() -> void: body.is_frozen(), "not built")
+
+
+# --- Revise 2026-12-04 (LP, QL and engine reviews) ----------------------------------------------------------------------
+
+## The packed cart with its bump_cooldown set to [param cooldown].
+func _cart_packed_with_cooldown(cooldown: float) -> Dictionary:
+	var packed: Dictionary = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH).pack_native()
+	packed["bump_cooldown"] = cooldown
+	return packed
+
+
+## Whole tick [param tick] with [param event] and no remote contact; returns slot 0's knock right after apply_events.
+func _event_tick(sim: RaceSim, tick: int, event: Array) -> Vector3:
+	_begin(sim, tick, event)
+	var knock: Vector3 = _body(sim, 0).get_knock()
+	_step(sim)
+	sim_finish_with_no_remote_contact(sim)
+	return knock
+
+
+func _impulse_of(row: Array) -> Vector3:
+	var p: PackedFloat32Array = row[2]
+	return Vector3(p[RaceLayout.EVENT_KNOCK_X], p[RaceLayout.EVENT_KNOCK_Y], p[RaceLayout.EVENT_KNOCK_Z])
+
+
+func test_remote_on_the_lower_slot_gives_the_local_full_separation_and_one_event(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G1): roles [remote, local]: the pair is (a = remote slot 0, b = local slot 1), the mirror of the other tests. The
+	# remote cart is 1.2 m to +X closing at 8 m/s; the local cart is at rest at the origin. n points from b to a (+X).
+	var sim: RaceSim = _make(PackedInt32Array([2, 0]))
+	var cart: VehicleStats = _cart()
+	_open(sim, DETECT_TICK)
+	sim.set_remote(_remote_rows([Vector3(SIDE_GAP, 0, 0)], [Vector3.LEFT * SIDE_CLOSING]), 1 << 0)
+	sim.debug_set_remote_sample(0, 0.0, POSE_TICK)
+	sim.debug_set_contact_state(1, Vector3.ZERO, Vector3.ZERO, 0.0, Vector3.ZERO)
+	# Act
+	sim.step_contact()
+	# Assert: GDD 4.14 with b local: the whole 0.5 m overlap pushes the local kart toward -X, and its knock is its own share,
+	# 8 x 0.5 x (1 + 0.4) = 5.6 toward -X, remembered against slot 0.
+	assert_int(sim.debug_contact_hits()).is_equal(1)
+	assert_vector(_body(sim, 1).get_pending_push()).is_equal_approx(Vector3.LEFT * (CART_REACH - SIDE_GAP), Vector3.ONE * TOLERANCE)
+	assert_vector(_body(sim, 1).get_knock()).is_equal_approx(Vector3.LEFT * SIDE_CLOSING * _knock_factor(), Vector3.ONE * TOLERANCE)
+	assert_float(_body(sim, 1).get_pair_bump_mag(0)).is_equal_approx(SIDE_CLOSING * _knock_factor(), TOLERANCE)
+	_finish(sim)
+	# One KNOCK row to slot 0 from slot 1: the remote's share +X 5.6, strength 8 / 10, and the sampled record's tick (1), not
+	# the detector's tick (3).
+	assert_int(sim.event_count()).is_equal(1)
+	var row: Array = _event(sim, 0)
+	assert_int(row[0]).is_equal(0)
+	assert_int(row[1]).is_equal(RaceLayout.EVENT_KIND_KNOCK)
+	var p: PackedFloat32Array = row[2]
+	assert_vector(_impulse_of(row)).is_equal_approx(Vector3.RIGHT * SIDE_CLOSING * _knock_factor(), Vector3.ONE * TOLERANCE)
+	assert_float(p[RaceLayout.EVENT_KNOCK_STRENGTH]).is_equal_approx(SIDE_CLOSING / cart.bump_full_impact_speed, TOLERANCE)
+	assert_float(p[RaceLayout.EVENT_KNOCK_FROM]).is_equal(1.0)
+	assert_float(p[RaceLayout.EVENT_KNOCK_TICK]).is_equal(float(POSE_TICK))
+
+
+func test_local_cart_vs_remote_bike_event_uses_the_bikes_own_values(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G2, GDD 4.14 per-kart table): a local cart and a remote war bike, in both slot orders. The bike's contact shape
+	# comes from its own setup entry; the shares come from the push weights; each kart's knock uses its own restitution and
+	# strength its own bump_full_impact_speed.
+	var cart: VehicleStats = _cart()
+	var bike: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.BIKE_PATH)
+	var bike_packed: Dictionary = bike.pack_native()
+	var local_share: float = bike.bump_push_mult / (cart.bump_push_mult + bike.bump_push_mult)
+	var local_knock: float = SIDE_CLOSING * local_share * (1.0 + cart.bump_restitution)
+	var bike_knock: float = SIDE_CLOSING * (1.0 - local_share) * (1.0 + bike.bump_restitution)
+	var overlap: float = cart.bump_radius + bike.bump_radius - SIDE_GAP
+	for remote_slot: int in [1, 0]:
+		var local_slot: int = 1 - remote_slot
+		var roles: PackedInt32Array = PackedInt32Array([0, 0])
+		roles[remote_slot] = RaceLayout.ROLE_REMOTE
+		var sim: RaceSim = _make(roles, [], {remote_slot: bike_packed})
+		_open(sim, DETECT_TICK)
+		sim.set_remote(_remote_rows([Vector3(SIDE_GAP, 0, 0)], [Vector3.LEFT * SIDE_CLOSING]), 1 << remote_slot)
+		sim.debug_set_remote_sample(remote_slot, 0.0, POSE_TICK)
+		sim.debug_set_contact_state(local_slot, Vector3.ZERO, Vector3.ZERO, 0.0, Vector3.ZERO)
+		# Act
+		sim.step_contact()
+		# Assert: the local cart, full separation over the cart + bike reach, and its own share with its own restitution.
+		var body: KartBody = _body(sim, local_slot)
+		assert_vector(body.get_pending_push()).override_failure_message("push, remote slot %d" % remote_slot).is_equal_approx(Vector3.LEFT * overlap, Vector3.ONE * TOLERANCE)
+		assert_vector(body.get_knock()).override_failure_message("local knock, remote slot %d" % remote_slot).is_equal_approx(Vector3.LEFT * local_knock, Vector3.ONE * TOLERANCE)
+		_finish(sim)
+		# The event: the bike's share with the bike's restitution, strength over the bike's full-impact speed.
+		assert_int(sim.event_count()).is_equal(1)
+		var row: Array = _event(sim, 0)
+		assert_int(row[0]).is_equal(remote_slot)
+		assert_vector(_impulse_of(row)).override_failure_message("event impulse, remote slot %d" % remote_slot).is_equal_approx(Vector3.RIGHT * bike_knock, Vector3.ONE * TOLERANCE)
+		var p: PackedFloat32Array = row[2]
+		assert_float(p[RaceLayout.EVENT_KNOCK_STRENGTH]).is_equal_approx(SIDE_CLOSING / bike.bump_full_impact_speed, TOLERANCE)
+		assert_float(p[RaceLayout.EVENT_KNOCK_FROM]).is_equal(float(local_slot))
+
+
+func test_equal_magnitude_event_adds_nothing_and_does_not_extend_the_memory(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G3): tick 1, a bump of magnitude 5 from slot 1.
+	var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+	_quiet_tick(sim, 0)
+	var first: Vector3 = _event_tick(sim, EVENT_TICK, _knock(0, Vector3.LEFT * MERGE_EVENT, 0.5, 1, EVENT_TICK))
+	assert_vector(first).is_equal_approx(Vector3.LEFT * MERGE_EVENT, Vector3.ONE * TOLERANCE)
+	for tick in range(EVENT_TICK + 1, 10):
+		_quiet_tick(sim, tick)
+	# Act: tick 10, the same magnitude again (m == already).
+	var before_knock: Vector3 = _body(sim, 0).get_knock()
+	var again: Vector3 = _event_tick(sim, 10, _knock(0, Vector3.LEFT * MERGE_EVENT, 0.5, 1, 10))
+	# Assert: nothing added; the memory still holds 5.
+	assert_vector(again).is_equal(before_knock)
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal_approx(MERGE_EVENT, TOLERANCE)
+	# And the window was not restarted by it: it still ends 18 ticks after tick 1, so tick 19 adds the whole 5.
+	for tick in range(11, EVENT_TICK + WINDOW_TICKS):
+		_quiet_tick(sim, tick)
+	before_knock = _body(sim, 0).get_knock()
+	var late: Vector3 = _event_tick(sim, EVENT_TICK + WINDOW_TICKS, _knock(0, Vector3.LEFT * MERGE_EVENT, 0.5, 1, EVENT_TICK + WINDOW_TICKS))
+	assert_vector(late - before_knock).is_equal_approx(Vector3.LEFT * MERGE_EVENT, Vector3.ONE * TOLERANCE)
+
+
+func test_zero_impulse_event_leaves_knock_zero_and_finite(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G3): a kart with no knock and an empty pair memory.
+	var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+	_quiet_tick(sim, 0)
+	# Act: a bump with a zero impulse (m = 0 = already: no division by m).
+	var knock: Vector3 = _event_tick(sim, 1, _knock(0, Vector3.ZERO, 0.5, 1, 1))
+	# Assert
+	assert_bool(knock.is_finite()).is_true()
+	assert_vector(knock).is_equal(Vector3.ZERO)
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal(0.0)
+	assert_bool(_body(sim, 0).get_position().is_finite()).is_true()
+
+
+func test_place_clears_the_pair_memory(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G4): tick 0, a local contact of magnitude 3 with slot 1; then a respawn (place).
+	var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+	_contact_tick(sim, 0, _closing_for(MERGE_LOCAL))
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal_approx(MERGE_LOCAL, TOLERANCE)
+	sim.place(0, _pose(Vector3.ZERO))
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal(0.0)
+	# Act: tick 1, the same magnitude 3 from slot 1 by event (a pose after the teleport).
+	var before_knock: Vector3 = _body(sim, 0).get_knock()
+	var after_knock: Vector3 = _event_tick(sim, 1, _knock(0, Vector3.LEFT * MERGE_LOCAL, 0.5, 1, 1))
+	# Assert: added in full (the memory of the pre-respawn contact is gone).
+	assert_vector(after_knock - before_knock).is_equal_approx(Vector3.LEFT * MERGE_LOCAL, Vector3.ONE * TOLERANCE)
+
+
+func test_event_path_memory_and_speed_loss_cooldown_boundaries(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G5): a bump of magnitude 5 from slot 1 at tick N.
+	var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+	_quiet_tick(sim, 0)
+	_event_tick(sim, EVENT_TICK, _knock(0, Vector3.LEFT * MERGE_EVENT, 0.5, 1, EVENT_TICK))
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(RaceLayout.SNAP_FLAG_BUMPED)
+	for tick in range(EVENT_TICK + 1, EVENT_TICK + WINDOW_TICKS - 1):
+		_quiet_tick(sim, tick)
+	# Act / Assert: tick N + 17, the same bump: still inside the window, so no knock and no speed loss (no bumped bit).
+	var before_knock: Vector3 = _body(sim, 0).get_knock()
+	var blocked: Vector3 = _event_tick(sim, EVENT_TICK + WINDOW_TICKS - 1, _knock(0, Vector3.LEFT * MERGE_EVENT, 0.5, 1, EVENT_TICK + WINDOW_TICKS - 1))
+	assert_vector(blocked).is_equal(before_knock)
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(0)
+	# Tick N + 18: both windows have run out: the whole 5 and the speed loss (bumped).
+	before_knock = _body(sim, 0).get_knock()
+	var clear: Vector3 = _event_tick(sim, EVENT_TICK + WINDOW_TICKS, _knock(0, Vector3.LEFT * MERGE_EVENT, 0.5, 1, EVENT_TICK + WINDOW_TICKS))
+	assert_vector(clear - before_knock).is_equal_approx(Vector3.LEFT * MERGE_EVENT, Vector3.ONE * TOLERANCE)
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(RaceLayout.SNAP_FLAG_BUMPED)
+
+
+func test_local_contact_memory_blocks_an_event_until_its_window_ends(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G5): tick 0, a local contact with slot 1 (magnitude 5, stage 6: its windows start aging on tick 1).
+	var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+	_contact_tick(sim, 0, _closing_for(MERGE_EVENT))
+	for tick in range(1, WINDOW_TICKS):
+		_quiet_tick(sim, tick)
+	# Act / Assert: tick 18, an event of magnitude 3 from slot 1: blocked (memory 5) and no speed loss.
+	var before_knock: Vector3 = _body(sim, 0).get_knock()
+	var blocked: Vector3 = _event_tick(sim, WINDOW_TICKS, _knock(0, Vector3.LEFT * MERGE_LOCAL, 0.5, 1, WINDOW_TICKS))
+	assert_vector(blocked).is_equal(before_knock)
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(0)
+	# Tick 19: clear: the whole 3 and the speed loss.
+	before_knock = _body(sim, 0).get_knock()
+	var clear: Vector3 = _event_tick(sim, WINDOW_TICKS + 1, _knock(0, Vector3.LEFT * MERGE_LOCAL, 0.5, 1, WINDOW_TICKS + 1))
+	assert_vector(clear - before_knock).is_equal_approx(Vector3.LEFT * MERGE_LOCAL, Vector3.ONE * TOLERANCE)
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(RaceLayout.SNAP_FLAG_BUMPED)
+
+
+func test_bump_cooldown_zero_keeps_no_pair_memory(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange: the local cart's bump_cooldown is 0 (a valid value: a zero-length window).
+	var sim: RaceSim = _make(PackedInt32Array([0, 2]), [], {0: _cart_packed_with_cooldown(0.0)})
+	# Act: tick 0, a local contact of magnitude 3 with slot 1.
+	var local: Array[Vector3] = _contact_tick(sim, 0, _closing_for(MERGE_LOCAL))
+	# Assert: the knock is added but nothing is remembered (a timer of 0 would never age an entry out).
+	assert_float(local[1].length()).is_equal_approx(MERGE_LOCAL, TOLERANCE)
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal(0.0)
+	# And tick 1's event of the same magnitude from the same slot is added in full.
+	var before_knock: Vector3 = _body(sim, 0).get_knock()
+	var after_knock: Vector3 = _event_tick(sim, 1, _knock(0, Vector3.LEFT * MERGE_LOCAL, 0.5, 1, 1))
+	assert_vector(after_knock - before_knock).is_equal_approx(Vector3.LEFT * MERGE_LOCAL, Vector3.ONE * TOLERANCE)
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal(0.0)
+
+
+func test_held_slot_drops_a_received_bump(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G6): slot 0 is held from tick 1 (held karts sit out of contact).
+	var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+	_quiet_tick(sim, 0)
+	sim.hold(1 << 0)
+	# Act: a bump for slot 0 arrives.
+	var knock: Vector3 = _event_tick(sim, 1, _knock(0, Vector3.LEFT * MERGE_EVENT, 1.0, 1, 1))
+	# Assert: dropped: no knock, no memory, no bumped bit.
+	assert_vector(knock).is_equal(Vector3.ZERO)
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal(0.0)
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(0)
+
+
+func test_valid_row_followed_by_a_bad_row_leaves_row_0_unapplied(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange (G6): row 0 a valid bump for slot 0, row 1 the same with strength 1.5.
+	var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+	sim.begin_tick(0)
+	var good: Array = _knock(0, Vector3.LEFT * MERGE_EVENT, 0.5, 1, 0)
+	var bad: Array = _knock(0, Vector3.LEFT * MERGE_EVENT, 1.5, 1, 0)
+	var heads: PackedInt32Array = PackedInt32Array([0, RaceLayout.EVENT_KIND_KNOCK, 0, 0, RaceLayout.EVENT_KIND_KNOCK, RaceLayout.EVENT_PAYLOAD_KNOCK])
+	var payload: PackedFloat32Array = (good[1] as PackedFloat32Array).duplicate()
+	payload.append_array(bad[1])
+	# Act / Assert: the whole call is refused, and row 0 was not applied either.
+	refuses_unchanged(sim, func() -> void: sim.apply_events(heads, payload), "strength")
+	assert_vector(_body(sim, 0).get_knock()).is_equal(Vector3.ZERO)
+	assert_float(_body(sim, 0).get_pair_bump_mag(1)).is_equal(0.0)
+	sim.apply_events(PackedInt32Array(), PackedFloat32Array())
+	_step(sim)
+	sim_finish_with_no_remote_contact(sim)
+	assert_int(sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED).is_equal(0)
+
+
+func test_emitted_pose_tick_is_clamped_into_the_event_tick_range(do_skip := not ClassDB.class_has_method(&"RaceSim", SEAMS), skip_reason := NO_SEAMS) -> void:
+	# Arrange / Act / Assert (LP2, producer side): a sampled pose tick below 0 or at/after 2^24 is emitted clamped into
+	# [0, 2^24 - 1], so the receiver never refuses a row this side emits.
+	for c: Array in [[-5, 0.0], [EVENT_TICK_LIMIT + 5, float(EVENT_TICK_LIMIT - 1)]]:
+		var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+		_open(sim, 0)
+		sim.set_remote(_remote_rows([Vector3(SIDE_GAP, 0, 0)], [Vector3.LEFT * SIDE_CLOSING]), 1 << 1)
+		sim.debug_set_remote_sample(1, 0.0, c[0])
+		_set_local(sim, Vector3.ZERO, 0.0)
+		sim.step_contact()
+		_finish(sim)
+		assert_int(sim.event_count()).is_equal(1)
+		assert_float(_event(sim, 0)[2][RaceLayout.EVENT_KNOCK_TICK]).is_equal(c[1])

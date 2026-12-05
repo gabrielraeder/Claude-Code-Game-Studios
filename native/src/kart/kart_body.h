@@ -125,9 +125,14 @@ constexpr double KNOCK_SNAP_SPEED = 1e-3;
 /// Bump cooldown remainder (s) at or below which the timer snaps to zero when it ages (story 022): 18 x (1/60) taken from 0.3 s
 /// leaves a float remainder, and the cooldown must clear on the 18th tick. A numeric guard, not a tuning value.
 constexpr double BUMP_TIMER_EPSILON = 1e-9;
-/// Slots the bump pair memory holds (story 023, GDD 4.16: one entry per other kart). Equals the contact solver's and RaceSim's
-/// slot limit (static_asserts in kart_contact_solver.h and race_sim.cpp).
+/// Slots the bump pair memory holds (story 023, GDD 4.16: one entry per other kart). static_asserts: equal to CONTACT_MAX_KARTS
+/// in kart_contact_solver.cpp, and at least rl::MAX_SLOTS in race_sim.cpp.
 constexpr int BUMP_PAIR_SLOTS = 32;
+/// A received KNOCK whose impulse is longer than this many times the victim's bump_knock_max is refused by
+/// RaceSim::apply_events (story 023 revise, LP1): a hostile or corrupt row could otherwise overflow the max-merge maths. A real
+/// bump is closing x share x (1 + restitution), at most about 2 x 2 x top speed, far below 100 x bump_knock_max; the knock it
+/// adds is still capped at bump_knock_max. A sanity bound, not a tuning value.
+constexpr double BUMP_EVENT_IMPULSE_LIMIT_MULT = 100.0;
 /// Most ground rays (MAX_PROBE_POINTS, as an int for the member arrays).
 constexpr int MAX_RAYS = 4;
 static_assert(MAX_RAYS == MAX_PROBE_POINTS, "ray arrays hold one entry per probe point");
@@ -222,7 +227,8 @@ public:
 	/// Story 023: the knock goes through the max-merge per other slot `p_from` (GDD 4.16; ADR-0003 section 7, the frozen
 	/// `_take_bump`): with m = |p_knock| and already = the pair memory of `p_from`, only when m > already is
 	/// p_knock x (m - already) / m added (then capped), the memory set to m and its timer to bump_cooldown. A `p_from` outside
-	/// 0..BUMP_PAIR_SLOTS-1 adds no knock. The speed loss is gated by the bump cooldown alone, as before.
+	/// 0..BUMP_PAIR_SLOTS-1 adds no knock. The speed loss is gated by the bump cooldown alone, as before. With bump_cooldown 0
+	/// (no window) nothing is remembered. A non-finite |p_knock| changes nothing and returns false.
 	bool take_bump(const Vector3 &p_knock, double p_strength, int64_t p_from);
 	/// A received bump event (ADR-0003 section 8, start of tick only; story 023). Dropped (false, nothing changes) while FROZEN or
 	/// when `p_tick` < `last_teleport_tick`; otherwise `take_bump`. True when the speed loss ran (the `bumped` bit). Not bound:
