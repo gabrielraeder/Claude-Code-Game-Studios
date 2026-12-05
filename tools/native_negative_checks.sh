@@ -169,6 +169,11 @@ void DriveState::drive_native(const float *p_row) {}
 	# Story 028: the course rule FAILS on a tree without src/core/course/, so every scratch tree carries a placeholder there.
 	mkdir -p "$d/src/core/course"
 	printf 'extends RefCounted\n' > "$d/src/core/course/placeholder.gd"
+	# Story 038: the src/pipeline/ rules FAIL on a tree without src/pipeline/, and the restatement rule is NOT RUN
+	# without track_schema.json, so every scratch tree carries a placeholder and a copy of the schema there.
+	mkdir -p "$d/src/pipeline"
+	printf 'extends RefCounted\n' > "$d/src/pipeline/placeholder.gd"
+	cp src/pipeline/track_schema.json "$d/src/pipeline/track_schema.json"
 	if [ "$2" = 1 ]; then printf 'GDREGISTER_CLASS(DogworksCore);\n' > "$d/native/src/register_types.cpp"; fi
 	if [ "$2" = 0 ]; then printf '// nothing registered\n' > "$d/native/src/register_types.cpp"; fi
 	if [ -n "$3" ]; then printf '%b' "$3" > "$d/tests/unit/native/x_test.gd"; fi

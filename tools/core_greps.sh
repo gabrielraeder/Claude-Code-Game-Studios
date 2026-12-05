@@ -578,5 +578,36 @@ else
 	if [ -z "$hits" ]; then echo "PASS $gltf_rule (allowed in: tools/blender/, tools/core_greps.sh; not scanned: prototypes/)"; else
 		echo "FAIL $gltf_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 fi
+
+# Story 038 (ADR-0005 Validation Criteria "Grep", section 4): the import reads triangles from
+# surface_get_arrays() per surface (Mesh.get_faces() flattens the surfaces and loses the material), and the
+# pipeline never reaches into the frozen game.
+rule_absent "no get_faces() in src/pipeline/ (ADR-0005 Validation Criteria, story 038)" 'get_faces[[:space:]]*\(' "" src/pipeline
+rule_absent "no src/legacy/ reference in src/pipeline/ (ADR-0005 Validation Criteria, story 038)" 'src/legacy/' "" src/pipeline
+
+# Story 038 note (c) (ADR-0005 section 2, "the schema is single-sourced in src/pipeline/track_schema.json"): no
+# kk_* key list and no schema enum is restated outside the two schema readers. A restatement is one non-comment
+# .gd line under src/pipeline/ or tools/ holding two or more quoted kk_* names, or two or more quoted values of
+# one enum (or of "layers") of track_schema.json; the enum lists are read from that file, never typed here.
+# One quoted name per line is allowed (a rule names the key it reads). Allowed in: src/pipeline/track_schema.gd.
+# Scope: .gd under src/pipeline/ and tools/. Not scanned (reported to their owners by story 038): the .py
+# exporter tools/blender/export_track.py (story 037; one route-key tuple and layer tuples) and
+# src/core/course/course_builder.gd (ADR-0004's AREA_KIND_NAMES). Missing schema file: NOT RUN, a FAIL.
+kk_rule="no kk_* key list or schema enum restated outside the two schema readers (story 038 note (c))"
+kk_json="src/pipeline/track_schema.json"
+if [ ! -f "$kk_json" ]; then
+	echo "FAIL $kk_rule (NOT RUN: $kk_json is missing, so the enum lists are unknown)"; fails=$((fails + 1))
+else
+	kk_enums=$(awk 'match($0, /^[[:space:]]*"(kk_[a-z0-9_]+|layers)":[[:space:]]*\[[^]]*\]/) {
+		s = substr($0, RSTART, RLENGTH); sub(/^[^[]*\[/, "", s); sub(/\].*$/, "", s); gsub(/[[:space:]"]/, "", s)
+		gsub(/,/, "|", s); q = "[\"\x27]"; print q "(" s ")" q ".*" q "(" s ")" q }' "$kk_json")
+	if [ -z "$kk_enums" ]; then
+		echo "FAIL $kk_rule (NOT RUN: no enum list read from $kk_json)"; fails=$((fails + 1))
+	else
+		kk_re="[\"']kk_[a-z0-9_]+[\"'].*[\"']kk_[a-z0-9_]+[\"']"
+		while IFS= read -r e; do kk_re="$kk_re|$e"; done <<< "$kk_enums"
+		rule_absent "$kk_rule" "$kk_re" "src/pipeline/track_schema\.gd" src/pipeline tools
+	fi
+fi
 if [ $fails != 0 ]; then exit 1; fi
 exit 0

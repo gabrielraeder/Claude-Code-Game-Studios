@@ -1,0 +1,166 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Inicialização do Projeto (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Escaneando estrutura de arquivos...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Carregando nomes de classe globais...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verificando GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Criando scripts autoload...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Inicializando plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Iniciando escaneamento de arquivos...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registrando classes globais... (10 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | WallAttr[39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | WallAttrSet[39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | CourseBuildSettings[39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | SurfaceSet[39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | SurfaceType[39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | TrackImportLimits[39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | TrackSchema[39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Escaneando ações... (5 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | asymmetric_track.glb[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | failing_unknown_surface.glb[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | far_vertex.glb[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | mover_track.glb[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | wrong_folder.glb[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importando Recursos (5 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executando operações pré-reimportação...[39m[0m
+[   0% ] [90m[1mreimport[22m | asymmetric_track.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Importar Cena (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importando Cena...[39m[0m
+[   1% ] [90m[1mimport[22m | Executando Script Personalizado...[39m[0m
+TRACK_IMPORT PASS I1 Origin: 299 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'asymmetric_track' equals the folder
+TRACK_IMPORT PASS I3 Fields: 294 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 299 nodes and their vertices within +-2000 m; collision extent 93.9 m
+TRACK_IMPORT PASS I5 Ids known: 279 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 3 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 294 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 14 ground triangles face up
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+[  99% ] [90m[1mimport[22m | Salvando...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  16% ] [90m[1mreimport[22m | failing_unknown_surface.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Importar Cena (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importando Cena...[39m[0m
+[   1% ] [90m[1mimport[22m | Executando Script Personalizado...[39m[0m
+TRACK_IMPORT PASS I1 Origin: 300 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'failing_unknown_surface' equals the folder
+TRACK_IMPORT PASS I3 Fields: 294 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 300 nodes and their vertices within +-2000 m; collision extent 95.3 m
+TRACK_IMPORT FAIL I5 Ids known: ground_bad_patch surface 0 material 'surf_not_registered': 'not_registered' is not registered (SurfaceSet)
+TRACK_IMPORT PASS I6 Collision transforms: 4 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 294 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 16 ground triangles face up
+TRACK_IMPORT RESULT FAIL 1 fail, 0 not assessed, 0 warn
+[92m[ DONE ][39m [1mimport[22m
+[0m
+ERROR: Condition "f.is_null()" is true. Continuing.
+   at: get_multiple_md5 (core/io/file_access.cpp:967)
+[  33% ] [90m[1mreimport[22m | far_vertex.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Importar Cena (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importando Cena...[39m[0m
+[   1% ] [90m[1mimport[22m | Executando Script Personalizado...[39m[0m
+TRACK_IMPORT PASS I1 Origin: 300 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'far_vertex' equals the folder
+TRACK_IMPORT PASS I3 Fields: 294 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 300 nodes and their vertices within +-2000 m; collision extent 1960.2 m
+TRACK_IMPORT PASS I5 Ids known: 280 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 4 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 294 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 16 ground triangles face up
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+[  99% ] [90m[1mimport[22m | Salvando...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  50% ] [90m[1mreimport[22m | mover_track.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Importar Cena (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importando Cena...[39m[0m
+[   1% ] [90m[1mimport[22m | Executando Script Personalizado...[39m[0m
+TRACK_IMPORT PASS I1 Origin: 303 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'mover_track' equals the folder
+TRACK_IMPORT PASS I3 Fields: 296 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 303 nodes and their vertices within +-2000 m; collision extent 93.9 m
+TRACK_IMPORT PASS I5 Ids known: 281 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 3 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 296 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 14 ground triangles face up
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+[  99% ] [90m[1mimport[22m | Salvando...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  66% ] [90m[1mreimport[22m | wrong_folder.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Importar Cena (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importando Cena...[39m[0m
+[   1% ] [90m[1mimport[22m | Executando Script Personalizado...[39m[0m
+TRACK_IMPORT PASS I1 Origin: 299 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'asymmetric_track' differs from its folder name 'wrong_folder' (the file is <root>/<id>/<id>.glb)
+TRACK_IMPORT PASS I3 Fields: 294 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 299 nodes and their vertices within +-2000 m; collision extent 93.9 m
+TRACK_IMPORT PASS I5 Ids known: 279 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 3 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 294 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 14 ground triangles face up
+TRACK_IMPORT RESULT FAIL 1 fail, 0 not assessed, 0 warn
+ERROR: Attempting to parent and popup a dialog that already has a parent.
+   at: _try_parent_dialog (scene/main/window.cpp:2365)
+[92m[ DONE ][39m [1mimport[22m
+[0m
+ERROR: Condition "f.is_null()" is true. Continuing.
+   at: get_multiple_md5 (core/io/file_access.cpp:967)
+[  83% ] [90m[1mreimport[22m | Finalizando Importação de Recursos...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importando Recursos (5 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executando operações pós-reimportação...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Carregando editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Carregando layout do editor...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Carregando abas...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 11 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 11 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 621 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+import rc=0

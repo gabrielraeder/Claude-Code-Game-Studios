@@ -1,0 +1,5 @@
+TRACK_PRESET WRITTEN res://tracks/asymmetric_track/asymmetric_track.glb.import
+TRACK_PRESET WRITTEN res://tracks/far_vertex/far_vertex.glb.import
+TRACK_PRESET WRITTEN res://tracks/mover_track/mover_track.glb.import
+TRACK_PRESET WRITTEN res://tracks/failing_unknown_surface/failing_unknown_surface.glb.import
+TRACK_PRESET WRITTEN res://tracks/wrong_folder/wrong_folder.glb.import

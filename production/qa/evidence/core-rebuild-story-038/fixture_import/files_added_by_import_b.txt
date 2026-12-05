@@ -1,0 +1,30 @@
+5a6
+> ./src/core/collision/wall_attr.gd.uid
+6a8
+> ./src/core/collision/wall_attr_set.gd.uid
+7a10
+> ./src/core/course/course_build_settings.gd.uid
+8a12
+> ./src/data/surface_set.gd.uid
+9a14
+> ./src/data/surface_type.gd.uid
+10a16
+> ./src/pipeline/track_checks.gd.uid
+11a18
+> ./src/pipeline/track_import_limits.gd.uid
+12a20
+> ./src/pipeline/track_post_import.gd.uid
+13a22
+> ./src/pipeline/track_schema.gd.uid
+15a25
+> ./tools/track_import_preset.gd.uid
+16a27
+> ./tracks/asymmetric_track/asymmetric_track.glb.import
+17a29
+> ./tracks/failing_unknown_surface/failing_unknown_surface.glb.import
+18a31
+> ./tracks/far_vertex/far_vertex.glb.import
+19a33
+> ./tracks/mover_track/mover_track.glb.import
+20a35
+> ./tracks/wrong_folder/wrong_folder.glb.import
