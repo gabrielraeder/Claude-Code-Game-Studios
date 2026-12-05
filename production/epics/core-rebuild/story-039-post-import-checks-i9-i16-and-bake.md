@@ -155,12 +155,16 @@ This run (a29edb1b and the gates):
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `src/pipeline/track_checks.gd` (I9-I16), `src/pipeline/track_package.gd`, `src/pipeline/track_baker.gd` (new)
-- `tests/unit/pipeline/import_checks_i9_i16_test.gd`, `tests/unit/pipeline/track_bake_test.gd` (new)
-
----
+- `src/pipeline/track_checks_bake.gd` (new): checks I9-I16 as pure static functions, the mover conversion and route densify
+- `src/pipeline/track_baker.gd` (new): runs I1-I16, parses CourseAuthoring and TrackCollisionData, builds the package; `bake_key` (ADR inputs plus the core VehicleStats files, D3)
+- `src/pipeline/track_package.gd` (new): the `TrackPackage` resource, with `visual_scene` as an `ext_resource` to the `.glb` (NV-10, D1) and `visual_reference()`
+- `src/pipeline/track_post_import.gd`: deletes the stale package first, bakes, saves, strips; `load_context`, `key_texts`, `vehicle_files`
+- `src/pipeline/track_checks.gd`: `summarize(results, order)`, the `LINES` result key and `blender()` for the story 039 checks
+- `tests/unit/pipeline/import_checks_i9_i16_test.gd` (new, 27 tests), `tests/unit/pipeline/track_bake_test.gd` (new, 16 tests), `tests/unit/pipeline/track_scene_fixtures.gd` (new): the suites and the scenes built in code
+- `tests/unit/pipeline/import_checks_i1_i8_test.gd`: the refusal test follows `import_track`'s return
+- `tools/core_greps.sh`: the `m.key_pos = pos` exception in `track_checks_bake.gd` (D4)
+- `production/epics/core-rebuild/story-040-track-loader-and-build-script.md`: the F1 note (D6)
+- `production/qa/evidence/core-rebuild-story-039/`: `dev/` (pre-commit and dev runs) and `gates/` (every gate on HEAD; `fixture_import_v4/` is the fixture run that counts, `scripts/` the gate scripts)
 
 ## QA Test Cases
 
