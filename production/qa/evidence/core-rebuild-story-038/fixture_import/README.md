@@ -1,4 +1,4 @@
-# Story 038: real fixtures (run "a" before the final code, run "b" on the committed code) through the post-import script
+# Story 038: real fixtures through the post-import script
 
 `run_fixture_import.sh` builds a scratch project outside the repo with a minimal `project.godot` and copies of
 `src/pipeline/*`, the registries, the limits, `tools/track_import_preset.gd` and the four story-037 fixtures.
@@ -16,3 +16,17 @@ runs `godot --headless --path <scratch> --import`.
   returned null and the importer wrote nothing for them.
 - `files_added_by_import.txt`: outside `.godot/`, the run added only engine `.uid` files and the preset
   `.import` files. The post-import script wrote no file.
+
+## Correction (story 038 revise, review B1)
+
+Runs "a" and "b" (the `*_a.txt`, `*_b.txt` files) ran on the working tree before commit 44f5ed9. They
+recorded no HEAD and no clean-tree check, so "b" is not proven to be the committed code. `run_fixture_import.sh`
+in this folder is now the revise script, not the one that made a and b.
+
+Both runs are superseded by `production/qa/evidence/core-rebuild-story-038/revise/fixture_import/`. That run
+copies the scripts from `git show HEAD:` and records HEAD, a clean-tree check and the sha256 of the scripts
+(`head.txt`). It also covers the review E1 behaviour:
+1. a first import;
+2. a plain second `--import`, which prints no TRACK_IMPORT line;
+3. a forced reimport, after deleting each track's `.md5` and `.godot/editor/filesystem_cache10`, which
+   prints one RESULT line per track (`summary.txt`).

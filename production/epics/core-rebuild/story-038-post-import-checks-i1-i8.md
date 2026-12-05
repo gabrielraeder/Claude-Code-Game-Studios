@@ -119,6 +119,61 @@ check:
 
 No value change is proposed.
 
+### Story 038 revise record (2026-12-05; reviews LP CONCERNS, QL GAPS, engine minor)
+
+**Close blockers (QL)**
+- **B1.** The fixture import re-ran on HEAD with a forced reimport, in `revise/fixture_import/`:
+  - `head.txt` records HEAD, the clean-tree check and the sha256 of the scripts;
+  - `summary.txt` gives the RESULT lines per phase.
+  The old a/b runs are marked superseded (`fixture_import/README.md`).
+- **B2.** Full `tests/unit`, `tests/integration/pipeline`, `core_greps` and `regression.sh` (which runs
+  `native_negative`) re-ran on HEAD. Each file starts with the HEAD and clean-tree lines, under
+  `revise/`. The lock-first mutation script is kept as `revise/mutate.py`.
+
+**Lead programmer (LP)**
+- **L1.** The restatement grep now works on bracket literals.
+  - The unit is a `[...]` or `{...}` span, followed across lines and read outside strings and comments; a
+    trailing `#` comment is never read.
+  - A span FAILs on two or more distinct quoted `kk_*` names, or two or more values of one schema enum (or
+    `layers`). Pairs in separate expressions, and generic words from different enums, pass.
+  - NOT RUN when any enum in the schema is not a one-line array.
+  - The integration test plants single-line, multi-line, enum and allowed cases.
+- **L2.** These functions are split into helpers: `_node_field_problems` (`_allowed_keys`,
+  `_required_keys`, `_key_value_problems`), `_route_problems` (`_collect_routes`), `check_i4_bounds`
+  (`_node_bound_problems`, `_extent_problem`), `check_i5_ids_known` (`_mesh_material_problems`,
+  `_course_id_problems`) and `check_i8_ground_winding` (`_mesh_winding`, `_tally_triangle`).
+- **L3.** NaN and inf fail closed:
+  - I4: the bounds and the extent;
+  - I6: a non-finite transform FAILs, and the comparison is inverted;
+  - I7: a non-finite basis or key quaternion FAILs, and the comparisons are inverted;
+  - I8: a non-finite vertex FAILs, and the winding test is inverted.
+  Each has a test.
+- **L4.** Every printed message goes through `printable()`, which escapes control characters. A test shows
+  that a node name or `kk_track_id` holding a line break cannot forge a RESULT line. The rule for CI and
+  `track_build.sh` (read one anchored `^TRACK_IMPORT RESULT` line) is in story 039's notes.
+- **L5.** I8 counts the triangles that were winding-tested. Zero tested gives NOT_ASSESSED, and the PASS
+  text uses the tested count.
+- **L6.** The grep patterns are now `get_faces` and `src/legacy`.
+- **L7.** There is one parser, `parse_mover_keys()`, shared by I7 and story 039's I13.
+- **L8.** The grep tests moved to `tests/integration/pipeline/import_checks_greps_test.gd`. The scratch path
+  is per process, and `after_test` removes it.
+- **L11.** Recorded as TD-028: extend the rule to `tools/blender/*.py` and `course_builder.gd`
+  `AREA_KIND_NAMES`.
+
+**Engine review**
+- **E1.** The evidence script forces the reimport and records the dangling `.import` after a refused first
+  import (`import_remap_after_first.txt`). Story 039's notes now carry the `track_build.sh` force, the
+  missing-RESULT failure and the stale-package delete.
+- **E6.** Joins take a `PackedStringArray`, and the index array is a typed `PackedInt32Array`.
+- **New finding (4.8-beta3).** `Mesh` has no `surface_get_primitive_type` for scripts; only `ArrayMesh`
+  does. `primitive_type()` reads it from an ArrayMesh, which an imported mesh is, and treats any other mesh
+  as triangles. Test G7 uses a script Mesh with 4 vertices, because an ArrayMesh would refuse to build one.
+
+**QA (QL) gaps.** G1-G8 are tests `test_g1_*` .. `test_g8_*`, each with a mutant killed
+(`revise/mutation.txt`).
+
+**Tech debt.** TD-014 gains the story 038 `item_net` occurrence, and TD-028 is new.
+
 ---
 
 ## Out of Scope
@@ -131,12 +186,15 @@ No value change is proposed.
 
 ## Files
 
-- `src/pipeline/track_checks.gd` (new): checks I1-I8 as pure static functions on a scene tree
+- `src/pipeline/track_checks.gd` (new): checks I1-I8 as pure static functions on a scene tree, plus `parse_mover_keys()` and `printable()`
 - `src/pipeline/track_post_import.gd` (new): the `EditorScenePostImport` that the preset names; it loads the inputs, prints the lines and returns null on a refusal
-- `tests/unit/pipeline/import_checks_i1_i8_test.gd` (new): 74 tests
-- `tools/core_greps.sh`: story 038 block, three rules: no `get_faces()`, no `src/legacy/`, no `kk_*` list or enum restated
+- `tests/unit/pipeline/import_checks_i1_i8_test.gd` (new): 89 tests
+- `tests/integration/pipeline/import_checks_greps_test.gd` (new, revise L8): 5 grep tests
+- `tools/core_greps.sh`: story 038 block, three rules: `get_faces\b`, `src/legacy\b`, and the bracket-span `kk_*` / enum restatement rule
 - `tools/native_negative_checks.sh`: `mk_tree` scratch trees carry `src/pipeline/` (a placeholder plus the schema)
-- `production/qa/evidence/core-rebuild-story-038/`: fixture import, gates and mutation outputs
+- `docs/tech-debt-register.md`: TD-028 added, TD-014 occurrence added
+- `production/epics/core-rebuild/story-039-post-import-checks-i9-i16-and-bake.md`: notes from E1 and L4
+- `production/qa/evidence/core-rebuild-story-038/`: fixture import, gates and mutation outputs (`revise/` holds the outputs on HEAD)
 
 ## QA Test Cases
 

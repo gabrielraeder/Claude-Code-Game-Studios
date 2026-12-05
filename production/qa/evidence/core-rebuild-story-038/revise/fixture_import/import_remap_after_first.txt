@@ -1,0 +1,5 @@
+asymmetric_track .import path=.godot/imported/asymmetric_track.glb-844c7227de45d76a9e974a4bb2a63750.scn -> exists
+far_vertex .import path=.godot/imported/far_vertex.glb-bfffb176fe4ccdbc0e73c536483648de.scn -> exists
+mover_track .import path=.godot/imported/mover_track.glb-7bcc66799a5150afd3fda6788b2fe798.scn -> exists
+failing_unknown_surface .import path=.godot/imported/failing_unknown_surface.glb-9860ca69404ffb97a89950c978873e88.scn -> MISSING
+wrong_folder .import path=.godot/imported/wrong_folder.glb-8d746699993fa17db7bbd6d5f627678a.scn -> MISSING

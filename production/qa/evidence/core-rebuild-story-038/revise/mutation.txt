@@ -1,0 +1,47 @@
+HEAD f504a83103f588e79e803ca3ca7f3fc696dae905
+clean-tree src/pipeline tools/core_greps.sh tools/native_negative_checks.sh tests/unit/pipeline tests/integration/pipeline: CLEAN
+git status --short src/pipeline tools tests:
+ M tests/integration/parity/new_kart_adapter.gd
+ M tests/integration/parity/parity_gate_test.gd
+ M tools/parity/README.md
+ M tools/parity/parity_config.json
+ M tools/parity/parity_report.py
+?? tests/integration/parity/parity_waiver_test.gd
+?? tests/integration/parity/parity_waiver_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+----
+mutation pass (lock taken before each mutant is applied; restored before release)
+M01 I1 missing kk_layer: KILLED by test_i1_node_without_kk_layer_fails (rc 100; failing: test_i1_node_without_kk_layer_fails)
+M02 I1 mesh in course: KILLED by test_i1_mesh_in_course_fails (rc 100; failing: test_i1_mesh_in_course_fails)
+M03 I2 newer schema: KILLED by test_i2_newer_file_schema_names_the_file_as_newer (rc 100; failing: test_i2_newer_file_schema_names_the_file_as_newer)
+M04 I2 folder: KILLED by test_i2_track_id_differs_from_folder_fails (rc 100; failing: test_i2_track_id_differs_from_folder_fails, test_i2_track_id_equal_to_file_name_but_not_folder_fails)
+M05 I3 int tolerance: KILLED by test_i3_non_integral_index_fails (rc 100; failing: test_i3_int_within_tolerance_passes_and_just_past_fails, test_i3_non_integral_index_fails)
+M06 I3 header on both (b): KILLED by test_i3_header_on_first_point_and_route_header_fails (rc 100; failing: test_i3_header_on_first_point_and_a_defaulted_header_key_is_presence_based, test_i3_header_on_first_point_and_route_header_fails, test_i3_two_route_headers_fail)
+M07 I3 kk_closed default masks absence (b): KILLED by test_i3_main_route_without_kk_closed_fails_not_masked_by_the_default (rc 100; failing: test_i3_main_route_without_kk_closed_fails_not_masked_by_the_default)
+M08 I3 required key: KILLED by test_i3_missing_required_key_fails (rc 100; failing: test_i3_missing_key_of_the_shape_fails_including_the_default_shape, test_i3_missing_required_key_fails)
+M09 I4 bound off by 2 m: KILLED by test_i4_vertex_at_2001_m_fails_and_1999_m_passes (rc 100; failing: test_g1_vertex_at_exactly_2000_m_passes_and_2001_m_fails_on_each_axis_and_sign, test_i4_vertex_at_2001_m_fails_and_1999_m_passes)
+M09b I4 bound exclusive (G1): KILLED by test_g1_vertex_at_exactly_2000_m_passes_and_2001_m_fails_on_each_axis_and_sign (rc 100; failing: test_g1_vertex_at_exactly_2000_m_passes_and_2001_m_fails_on_each_axis_and_sign)
+M10 I4 extent strict (G2): KILLED by test_g2_extent_at_min_extent_passes_and_just_under_fails (rc 100; failing: test_g2_extent_at_min_extent_passes_and_just_under_fails)
+M10b I4 extent 2% slack (G2): KILLED by test_g2_extent_at_min_extent_passes_and_just_under_fails (rc 100; failing: test_g2_extent_at_min_extent_passes_and_just_under_fails)
+M11 I5 registry: KILLED by test_i5_unknown_surface_material_fails (rc 100; failing: test_i5_every_surface_of_a_mesh_is_checked, test_i5_unknown_surface_material_fails, test_i5_unknown_wall_material_fails, test_post_import_refuses_by_returning_null_and_the_checks_write_no_file, test_refusal_names_the_check_and_reason_and_prints_result_fail)
+M12 I5 layer prefix: KILLED by test_i5_wall_material_in_ground_fails (rc 100; failing: test_i5_wall_material_in_ground_fails)
+M13 I5 probe surface: KILLED by test_i5_unknown_probe_surface_fails (rc 100; failing: test_i5_unknown_probe_surface_fails)
+M14 I6 tolerance x100 (G3): KILLED by test_g3_wall_offset_twice_identity_tol_fails (rc 100; failing: test_g3_wall_offset_twice_identity_tol_fails)
+M14b I6 non-finite (L3): KILLED by test_nan_ground_transform_fails_i6 (rc 100; failing: test_nan_ground_transform_fails_i6)
+M15 I7 scale tolerance x100 (G4): KILLED by test_g4_scale_twice_pose_scale_tol_fails (rc 100; failing: test_g4_scale_twice_pose_scale_tol_fails, test_i7_scaled_pose_empty_fails)
+M15b I7 skew tolerance x100 (G5): KILLED by test_g5_skew_twice_pose_scale_tol_fails_and_half_passes (rc 100; failing: test_g5_skew_twice_pose_scale_tol_fails_and_half_passes)
+M16 I7 reflection: KILLED by test_i7_mirrored_pose_empty_fails (rc 100; failing: test_i7_mirrored_pose_empty_fails)
+M16b I7 non-finite basis (L3): KILLED by test_nan_pose_basis_fails_i7 (rc 100; failing: test_nan_pose_basis_fails_i7)
+M17 I7 key quaternion: KILLED by test_i7_mover_empty_and_its_key_bases_are_checked (rc 100; failing: test_i7_mover_empty_and_its_key_bases_are_checked, test_nan_mover_key_quaternion_fails_i7)
+M18 I8 winding direction: KILLED by test_i8_flipped_ground_triangle_fails_with_count_and_blender_centre (rc 100; failing: test_g6_small_down_triangle_above_degenerate_area_fails_and_below_it_warns, test_good_scene_passes_every_check, test_i8_degenerate_triangle_warns_and_is_not_a_winding_fail, test_i8_flipped_ground_triangle_fails_with_count_and_blender_centre, test_i8_flipped_index_order_fails_and_lists_at_most_five_centres, test_i8_ground_flipped_by_its_node_transform_fails, test_i8_vertical_ground_triangle_fails, test_i8_walls_and_visual_are_not_ground, test_post_import_refuses_by_returning_null_and_the_checks_write_no_file, test_refusal_caps_lines_per_check_and_counts_the_rest, test_refusal_names_the_check_and_reason_and_prints_result_fail, test_refusal_on_not_assessed_alone)
+M19 I8 sideways allowed: KILLED by test_i8_vertical_ground_triangle_fails (rc 100; failing: test_i8_vertical_ground_triangle_fails)
+M20 I8 local not global: KILLED by test_i8_ground_flipped_by_its_node_transform_fails (rc 100; failing: test_i8_ground_flipped_by_its_node_transform_fails)
+M21 I8 degenerate counted as winding: KILLED by test_i8_degenerate_triangle_warns_and_is_not_a_winding_fail (rc 100; failing: test_i8_degenerate_triangle_warns_and_is_not_a_winding_fail, test_l5_only_degenerate_ground_is_not_assessed_and_pass_counts_tested_triangles)
+M21b I8 degenerate threshold x4 (G6): KILLED by test_g6_small_down_triangle_above_degenerate_area_fails_and_below_it_warns (rc 100; failing: test_g6_small_down_triangle_above_degenerate_area_fails_and_below_it_warns)
+M22 I8 index array ignored: KILLED by test_good_scene_passes_every_check (rc 100; failing: test_g6_small_down_triangle_above_degenerate_area_fails_and_below_it_warns, test_good_scene_passes_every_check, test_i8_degenerate_triangle_warns_and_is_not_a_winding_fail, test_i8_flipped_index_order_fails_and_lists_at_most_five_centres, test_i8_ground_flipped_by_its_node_transform_fails, test_i8_walls_and_visual_are_not_ground, test_l5_only_degenerate_ground_is_not_assessed_and_pass_counts_tested_triangles, test_post_import_refuses_by_returning_null_and_the_checks_write_no_file, test_refusal_caps_lines_per_check_and_counts_the_rest, test_refusal_names_the_check_and_reason_and_prints_result_fail, test_refusal_on_not_assessed_alone)
+M22b I8 multiple-of-3 guard dropped (G7): KILLED by test_g7_index_count_not_a_multiple_of_3_fails (rc 100; failing: test_g7_index_count_not_a_multiple_of_3_fails)
+M22c I8 non-finite vertex (L3): KILLED by test_nan_ground_vertex_fails_i8_and_i4 (rc 100; failing: test_nan_ground_vertex_fails_i8_and_i4)
+M22d I8 zero tested passes (L5): KILLED by test_l5_only_degenerate_ground_is_not_assessed_and_pass_counts_tested_triangles (rc 100; failing: test_l5_only_degenerate_ground_is_not_assessed_and_pass_counts_tested_triangles, test_na_empty_scene_refuses_with_every_check_not_assessed, test_na_no_collision_geometry)
+M23 NOT_ASSESSED does not refuse: KILLED by test_refusal_on_not_assessed_alone (rc 100; failing: test_na_empty_scene_refuses_with_every_check_not_assessed, test_na_missing_schema_is_not_assessed_not_pass, test_refusal_on_not_assessed_alone)
+M24 NOT_ASSESSED dropped from the ranking: KILLED by test_na_missing_schema_is_not_assessed_not_pass (rc 100; failing: test_g8_verdict_ranks_fail_above_not_assessed_in_one_check, test_l5_only_degenerate_ground_is_not_assessed_and_pass_counts_tested_triangles, test_na_empty_scene_refuses_with_every_check_not_assessed, test_na_missing_or_invalid_limits_is_not_assessed, test_na_missing_registry_is_not_assessed, test_na_missing_schema_is_not_assessed_not_pass, test_na_no_collision_geometry, test_na_no_track_empty_and_no_source_path, test_na_non_numeric_schema_field_is_not_assessed_in_i2, test_na_unparseable_mover_key_is_not_assessed_in_i7, test_na_unusable_schema_is_not_assessed, test_refusal_on_not_assessed_alone)
+M24b NOT_ASSESSED ranked above FAIL (G8): KILLED by test_g8_verdict_ranks_fail_above_not_assessed_in_one_check (rc 100; failing: test_g8_verdict_ranks_fail_above_not_assessed_in_one_check)

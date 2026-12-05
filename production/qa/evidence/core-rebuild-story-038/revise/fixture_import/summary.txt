@@ -1,0 +1,8 @@
+TRACK_IMPORT RESULT lines: first 5, plain second 2, forced 5 (tracks: 5)
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I5 Ids known: ground_bad_patch surface 0 material 'surf_not_registered': 'not_registered' is not registered (SurfaceSet)
+TRACK_IMPORT RESULT FAIL 1 fail, 0 not assessed, 0 warn
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'asymmetric_track' differs from its folder name 'wrong_folder' (the file is <root>/<id>/<id>.glb)
+TRACK_IMPORT RESULT FAIL 1 fail, 0 not assessed, 0 warn
