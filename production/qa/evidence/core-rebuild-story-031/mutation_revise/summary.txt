@@ -1,0 +1,4 @@
+M13_wrong_way_on_snap KILLED exit=100 intended=test_rejected_line_crossing_snaps_and_sets_no_wrong_way failed=test_rejected_line_crossing_snaps_and_sets_no_wrong_way
+RESTORED rebuild=0 check=0
+mutate exit=0
+lock released

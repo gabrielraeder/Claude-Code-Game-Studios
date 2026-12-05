@@ -1,0 +1,59 @@
+"""Story 031 mutation pass. Run from the repo root while holding the godot lock (mut031.sh takes it). Each mutant: one
+replacement in one native file, build, run the course progress suite with gdUnit --continue, record the failing tests,
+restore. Ends with a rebuild and --check of the real tree."""
+import re, subprocess, sys, os
+EV = sys.argv[1]
+G = "C:/Godot/Godot_v4.8-beta3_win64_console.exe"
+T = "native/src/course/course_tables.cpp"
+H = "native/src/course/course_tables.h"
+S = "res://tests/unit/course/course_progress_test.gd"
+M = [
+ ("M1_per_plane_past_b", T, "outside += (r_eval.d_a < 0.0 ? -r_eval.d_a : 0.0) + (r_eval.d_b > 0.0 ? r_eval.d_b : 0.0);", "outside += (r_eval.d_a < 0.0 ? -r_eval.d_a : 0.0);", "test_outside_is_measured_per_plane_on_non_parallel_gates"),
+ ("M2_plane_side_t", T, "const double t = denom > 0.0 ? clamp01(r_eval.d_a / denom) : (r_eval.past_b ? 1.0 : 0.0);", "const double t = clamp01(r_eval.d_a / denom);", "test_outside_is_measured_per_plane_on_non_parallel_gates"),
+ ("M3_vertical_term", T, " + (vertical > hh ? vertical - hh : 0.0);", ";", "test_outside_is_measured_per_plane_on_non_parallel_gates"),
+ ("M4_fraction_formula", T, "const double t = denom > 0.0 ? clamp01(r_eval.d_a / denom)", "const double t = denom > 0.0 ? clamp01(r_eval.d_a / (r_eval.d_a + 2.0 * r_eval.d_b + 40.0))", "test_fraction_is_monotone_along_a_sector"),
+ ("M5_tie_lowest_link", T, "if (!r_best.found || e.outside < r_best.eval.outside) {", "if (!r_best.found || e.outside <= r_best.eval.outside) {", "test_a_tie_at_the_fork_goes_to_the_lowest_link"),
+ ("M6_max_sector_steps", H, "constexpr int MAX_SECTOR_STEPS = 8;", "constexpr int MAX_SECTOR_STEPS = 9;", "test_walk_stops_after_max_sector_steps"),
+ ("M7_line_s_b_lap_length", T, "const double s_b = p_c.group[(size_t)b] == LAP_GROUP ? p_c.lap_length : p_c.s[(size_t)b];", "const double s_b = p_c.s[(size_t)b];", "test_distance_moves_at_most_allow_and_is_continuous_across_a_valid_line_crossing"),
+ ("M8_allow_slack", T, "const double allow = p_tuning.progress_rate_cap * moved + p_tuning.progress_slack;", "const double allow = p_tuning.progress_rate_cap * moved;", "test_smoothing_clamps_to_rate_cap_times_moved_plus_slack"),
+ ("M9_snap_rejected", T, "r_st.crossing_rejected = true;\n\t\t\tr_snap = true;", "r_st.crossing_rejected = true;", "test_rejected_line_crossing_snaps_and_sets_no_wrong_way"),
+ ("M10_snap_backward", T, "r_st.key_next = keys;\n\t\tr_snap = true;", "r_st.key_next = keys;", "test_backward_line_crossing_snaps"),
+ ("M11_wrong_way_boundary", T, "if (r_st.back_run >= p_tuning.wrong_way_distance) {", "if (r_st.back_run > p_tuning.wrong_way_distance) {", "test_wrong_way_sets_at_wrong_way_distance_of_backward_travel"),
+ ("M12_wrong_way_latch", T, "\tif (r_st.back_run >= p_tuning.wrong_way_distance) {\n\t\tr_st.wrong_way = true;\n\t}", "\tr_st.wrong_way = r_st.back_run >= p_tuning.wrong_way_distance;", "test_wrong_way_clears_after_wrong_way_clear_of_forward_travel"),
+ ("M13_wrong_way_on_snap", T, "if (!held && !snap) {\n\t\twrong_way_update", "if (!held) {\n\t\twrong_way_update", "test_rejected_line_crossing_snaps_and_sets_no_wrong_way"),
+ ("M14_candidate_beyond_lost", T, "if (!(cand.found && cand.eval.outside - (cand.eval.d_b > 0.0 ? cand.eval.d_b : 0.0) <= lost)) {", "if (!cand.found) {", "test_a_plane_crossed_far_outside_the_gate_credits_nothing"),
+ ("M15_lost_threshold", T, "if (lost_now || !(e.outside <= lost)) {", "if (lost_now || !(e.outside < lost)) {", "test_off_course_threshold_is_lost_distance"),
+ ("M16_off_course_hold", T, "\t\t} else {\n\t\t\theld = true;\n\t\t}\n\t} else {", "\t\t} else {\n\t\t\te = best.eval;\n\t\t}\n\t} else {", "test_off_course_holds_progress_and_a_full_search_credits_no_gate"),
+ ("M17_stagger_by_slot", T, "if (((p_tick + p_slot) % n + n) % n == 0) {", "if ((p_tick % n + n) % n == 0) {", "test_full_searches_are_staggered_by_slot"),
+ ("M18_local_search_links", H, "constexpr int LOCAL_SEARCH_LINKS = 2;", "constexpr int LOCAL_SEARCH_LINKS = 1;", "test_local_search_recovers_two_links_away_without_a_full_search"),
+ ("M19_wrap_reading", T, "const bool wrapped = p_c.group[(size_t)b] == LAP_GROUP && !p_c.key_groups.empty() && p_st.key_next == 0;", "const bool wrapped = false;", "test_respawn_at_gate0_wrapped_respawn_changes_neither_progress_nor_lap"),
+ ("M20_safe_gate_only_when_safe", T, "if (p_safe) {\n\t\tr_st.safe_gate = r_st.gate;", "if (true) {\n\t\tr_st.safe_gate = r_st.gate;", "test_safe_gate_follows_the_cursor_only_when_safe"),
+]
+only = sys.argv[2:]
+os.makedirs(EV, exist_ok=True)
+summary = open(EV + "/summary.txt", "a", encoding="utf-8")
+def run(cmd, out):
+    with open(out, "w", encoding="utf-8") as f:
+        return subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT, shell=True)
+for mid, path, old, new, killer in M:
+    if only and mid not in only:
+        continue
+    orig = open(path, encoding="utf-8", newline="").read()
+    if orig.count(old) != 1:
+        summary.write("%s ANCHOR_COUNT=%d (not applied)\n" % (mid, orig.count(old))); summary.flush(); continue
+    try:
+        open(path, "w", encoding="utf-8", newline="").write(orig.replace(old, new))
+        b = run("bash tools/build_native.sh", "%s/%s_build.txt" % (EV, mid))
+        if b != 0:
+            summary.write("%s BUILD_FAILED exit=%d\n" % (mid, b)); summary.flush(); continue
+        u = run('%s --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a %s --continue --ignoreHeadlessMode' % (G, S), "%s/%s_unit.txt" % (EV, mid))
+        txt = re.sub(r"\x1b\[[0-9;]*m", "", open("%s/%s_unit.txt" % (EV, mid), encoding="utf-8", errors="replace").read())
+        failed = sorted(set(re.findall(r"> (test_\w+)\S* FAILED", txt)))
+        verdict = ("KILLED" if killer in failed else "KILLED_NOT_BY_INTENDED") if failed else "SURVIVED"
+        summary.write("%s %s exit=%d intended=%s failed=%s\n" % (mid, verdict, u, killer, ",".join(failed))); summary.flush()
+    finally:
+        open(path, "w", encoding="utf-8", newline="").write(orig)
+r = run("bash tools/build_native.sh", EV + "/rebuild.txt")
+c = run("bash tools/build_native.sh --check", EV + "/recheck.txt")
+summary.write("RESTORED rebuild=%d check=%d\n" % (r, c)); summary.close()
+sys.exit(0 if (r == 0 and c == 0) else 1)

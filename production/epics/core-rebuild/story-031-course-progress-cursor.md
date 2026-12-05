@@ -1,12 +1,12 @@
 # Story 031: CourseProgress sector cursor, smoothing, wrong way and off course
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -53,10 +53,16 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Changed by story 031 (native per ADR-0007 section 1: the planned `course_progress.gd` / `route_cursor.gd` became native; RouteCursor is not built here).*
 
-- `src/core/course/course_progress.gd`, `src/core/course/route_cursor.gd` (new)
+- `native/src/course/course_tables.h`, `native/src/course/course_tables.cpp` (new): tables, tuning, per-kart state, packed validation, the per-tick progress rule
+- `native/src/course/course_progress.h`, `native/src/course/course_progress.cpp` (new): `CourseProgress`
+- `native/src/course/course_runtime.h`, `native/src/course/course_runtime.cpp` (new): `CourseRuntime` (create, validate_packed, validate_config, reload_config, progress, relocate, sector_of, sector_fraction, sector_outside, dispose)
+- `native/src/register_types.cpp`: registers `CourseProgress` and `CourseRuntime`
+- `src/core/course/course_data.gd`: `NATIVE_SCHEMA_VERSION`, `pack_native()` (gate tables)
+- `src/core/course/course_tuning.gd`: `NATIVE_SCHEMA_VERSION`, `pack_native()`
 - `tests/unit/course/course_progress_test.gd` (new)
+- `production/qa/evidence/core-rebuild-story-031/` (mutation, final gates)
 
 ---
 

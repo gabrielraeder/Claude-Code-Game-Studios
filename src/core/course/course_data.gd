@@ -244,3 +244,44 @@ static func mirror_poses(poses: Array[Transform3D]) -> Array[Transform3D]:
 	for t in poses:
 		out.append(mirror_pose(t))
 	return out
+
+
+## Schema version of pack_native(); the native CourseRuntime asserts it (ADR-0007 section 2). Core-rebuild story 031.
+const NATIVE_SCHEMA_VERSION: int = 1
+
+
+## Plain data for the native CourseRuntime (ADR-0007 section 2, core-rebuild story 031): the gate tables the progress
+## rule reads. Keys, in order: schema_version (int), lap_length (float, m), gate_origin, gate_right, gate_up, gate_fwd
+## (PackedVector3Array: the lifted centre in m, then the unit axes basis.x, basis.y and -basis.z), gate_half
+## (PackedVector2Array, m), gate_s (PackedFloat32Array, m), gate_group, gate_next_start, gate_next, gate_prev_start,
+## gate_prev and key_groups (PackedInt32Array). Routes and poses join this dictionary, with a schema version bump, in the
+## stories that move them to CourseRuntime. Pinned by tests/unit/course/course_progress_test.gd.
+## [codeblock]
+## var runtime: CourseRuntime = CourseRuntime.create(course.pack_native())  # null when the data is refused
+## [/codeblock]
+func pack_native() -> Dictionary:
+	var origin: PackedVector3Array = PackedVector3Array()
+	var right: PackedVector3Array = PackedVector3Array()
+	var up: PackedVector3Array = PackedVector3Array()
+	var fwd: PackedVector3Array = PackedVector3Array()
+	for x: Transform3D in gate_xform:
+		origin.append(x.origin)
+		right.append(x.basis.x.normalized())
+		up.append(x.basis.y.normalized())
+		fwd.append(-x.basis.z.normalized())
+	return {
+		"schema_version": NATIVE_SCHEMA_VERSION,
+		"lap_length": lap_length,
+		"gate_origin": origin,
+		"gate_right": right,
+		"gate_up": up,
+		"gate_fwd": fwd,
+		"gate_half": gate_half.duplicate(),
+		"gate_s": gate_s.duplicate(),
+		"gate_group": gate_group.duplicate(),
+		"gate_next_start": gate_next_start.duplicate(),
+		"gate_next": gate_next.duplicate(),
+		"gate_prev_start": gate_prev_start.duplicate(),
+		"gate_prev": gate_prev.duplicate(),
+		"key_groups": key_groups.duplicate(),
+	}

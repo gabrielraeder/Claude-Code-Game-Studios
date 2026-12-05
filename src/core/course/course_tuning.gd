@@ -51,3 +51,24 @@ func validate() -> PackedStringArray:
 	if offcourse_search_interval_ticks < 1:
 		out.append("CourseTuning.offcourse_search_interval_ticks is %d (must be >= 1)" % offcourse_search_interval_ticks)
 	return out
+
+
+## Schema version of pack_native(); the native CourseRuntime asserts it (ADR-0007 section 2). Core-rebuild story 031.
+const NATIVE_SCHEMA_VERSION: int = 1
+
+
+## Plain data for CourseRuntime.reload_config (ADR-0007 section 2, core-rebuild story 031). Keys, in order:
+## schema_version (int), progress_rate_cap (float, ratio), progress_slack (float, m), offcourse_search_interval_ticks
+## (int, ticks), wrong_way_distance, wrong_way_clear, lost_distance and locate_window_m (float, m). Pinned by
+## tests/unit/course/course_progress_test.gd.
+func pack_native() -> Dictionary:
+	return {
+		"schema_version": NATIVE_SCHEMA_VERSION,
+		"progress_rate_cap": progress_rate_cap,
+		"progress_slack": progress_slack,
+		"offcourse_search_interval_ticks": offcourse_search_interval_ticks,
+		"wrong_way_distance": wrong_way_distance,
+		"wrong_way_clear": wrong_way_clear,
+		"lost_distance": lost_distance,
+		"locate_window_m": locate_window_m,
+	}

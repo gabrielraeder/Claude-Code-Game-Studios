@@ -1,0 +1,151 @@
+#pragma once
+/// Course progress in plain C++ (core-rebuild story 031; ADR-0004 sections 3 and 4, ADR-0007 section 1 "Course runtime";
+/// design/gdd/course-data.md 3.3.1, 3.3.3, 4.1, 4.3, 4.6, E12-E15, E17). No Godot class lives here: CourseRuntime holds one
+/// CourseTables and one ProgressTuning, CourseProgress holds one ProgressState, and RaceSim (a later story) will hold one
+/// ProgressState per slot and call `step_progress` from step_bodies() in slot order.
+///
+/// Packed inputs: `CourseData.pack_native()` (validate_course, load_course) and `CourseTuning.pack_native()` (validate_tuning,
+/// load_tuning). Both run at load time only. `step_progress`, `relocate_progress`, `full_search` and `eval_sector` never
+/// allocate and never print (the per-tick region of course_tables.cpp).
+
+#include <godot_cpp/variant/dictionary.hpp>
+#include <godot_cpp/variant/string.hpp>
+#include <godot_cpp/variant/vector3.hpp>
+
+#include <cstdint>
+#include <vector>
+
+namespace dogworks {
+namespace course {
+
+/// Schema version of `CourseData.pack_native()`; both sides assert it (ADR-0007 section 2).
+constexpr int64_t COURSE_SCHEMA_VERSION = 1;
+/// Schema version of `CourseTuning.pack_native()`.
+constexpr int64_t TUNING_SCHEMA_VERSION = 1;
+/// Most gate crossings one progress update walks (ADR-0004 section 4 step 2; GDD E15). A safety bound, not tuning.
+constexpr int MAX_SECTOR_STEPS = 8;
+/// Links each way around the cursor that an off-course kart's local search covers (ADR-0004 section 4 step 3).
+constexpr int LOCAL_SEARCH_LINKS = 2;
+/// The lap line's group id (CourseData.LAP_GROUP).
+constexpr int32_t LAP_GROUP = 0;
+/// |d_a - d_b| at or below which a sector's fraction is undefined (the builder's is_zero_approx): such a sector is never a
+/// candidate (outside is +inf). A numeric guard.
+constexpr double FRACTION_EPSILON = 1e-5;
+/// Largest |length - 1| a packed gate axis may have (the packer normalises). A numeric guard.
+constexpr double AXIS_UNIT_TOLERANCE = 1e-3;
+/// Length below which an interpolated gate axis is not renormalised (gate a's axis is used). A numeric guard.
+constexpr double AXIS_LENGTH_EPSILON = 1e-12;
+
+/// The gate tables of one course, copied from the packed CourseData at load time. Never read from a Variant per tick.
+struct CourseTables {
+	/// Number of gates.
+	int64_t gate_count = 0;
+	/// Lap length (m); s_b of a sector that ends on a group-0 gate counts as this.
+	double lap_length = 0.0;
+	/// Per gate, three doubles each: the lifted centre, unit right (basis.x), unit up (basis.y), unit travel normal (-basis.z).
+	std::vector<double> origin;
+	std::vector<double> right;
+	std::vector<double> up;
+	std::vector<double> fwd;
+	/// Per gate: half width and half height (m).
+	std::vector<double> half_w;
+	std::vector<double> half_h;
+	/// Per gate: lap-reference distance s (m).
+	std::vector<double> s;
+	/// Per gate: group id (0 is the lap line).
+	std::vector<int32_t> group;
+	/// Next and previous links in CSR form, as in CourseData (gate_count + 1 starts each).
+	std::vector<int32_t> next_start;
+	std::vector<int32_t> next;
+	std::vector<int32_t> prev_start;
+	std::vector<int32_t> prev;
+	/// Key group ids in lap order, excluding group 0.
+	std::vector<int32_t> key_groups;
+};
+
+/// The CourseTuning values (GDD section 7), copied at load or reload_config.
+struct ProgressTuning {
+	double progress_rate_cap = 0.0;
+	double progress_slack = 0.0;
+	int64_t offcourse_search_interval_ticks = 0;
+	double wrong_way_distance = 0.0;
+	double wrong_way_clear = 0.0;
+	double lost_distance = 0.0;
+	double locate_window_m = 0.0;
+};
+
+/// One kart's progress (ADR-0004 section 4 "State" and "Per-tick outputs"). The default is a kart on lap 1 just past the line,
+/// in sector (0, 0) with s = 0 and distance = 0; story 032's grid setup and `relocate_progress` place karts.
+struct ProgressState {
+	/// The cursor: sector (gate, link) runs from gate `gate` to its `link`-th next gate.
+	int64_t gate = 0;
+	int64_t link = 0;
+	/// Raw in-lap value from the sector (m).
+	double s = 0.0;
+	/// Smoothed race distance (m), continuous across laps.
+	double distance = 0.0;
+	int64_t lap = 1;
+	int64_t key_next = 0;
+	int64_t invalid_wraps = 0;
+	int64_t rejected_crossings = 0;
+	/// Backward distance accumulated for the wrong-way rule (m).
+	double back_run = 0.0;
+	/// Forward distance since the last backward step (m); reaching wrong_way_clear resets back_run and clears wrong_way
+	/// (story 031 reading of GDD 4.6 "passing wrong_way_clear", INTENT UNKNOWN there).
+	double forward_run = 0.0;
+	bool wrong_way = false;
+	bool off_course = false;
+	int64_t safe_gate = 0;
+	/// Per tick: +1 (valid forward line crossing), -1 (backward line crossing that lowered the lap) or 0.
+	int64_t line_crossed = 0;
+	/// Per tick: a forward line crossing with a key group missing.
+	bool crossing_rejected = false;
+	/// Per tick: distance was set to the raw value without smoothing (a snap event: rejected or backward line crossing, relocate).
+	bool snapped = false;
+	/// Per tick: this update ran the off-course full search (its slot's staggered tick).
+	bool full_searched = false;
+};
+
+/// Fraction and outside distance of one sector at a point (ADR-0004 section 3, GDD 4.1, the builder's `_sector_of`).
+struct SectorEval {
+	/// (p - o_a) . fwd_a: >= 0 past gate a.
+	double d_a = 0.0;
+	/// (p - o_b) . fwd_b: <= 0 before gate b.
+	double d_b = 0.0;
+	/// d_a / (d_a - d_b) clamped to [0, 1]; when d_a - d_b <= 0 the plane side decides (1 past b, else 0).
+	double t = 0.0;
+	/// Lateral and vertical excess over the half extents at t, plus max(0, -d_a) + max(0, d_b) measured per plane.
+	double outside = 0.0;
+	/// d_b > 0: past gate b (crosses b forward).
+	bool past_b = false;
+	/// Not past b and d_a < 0: behind gate a (crosses a backward).
+	bool behind_a = false;
+};
+
+/// "" when `p_packed` (CourseData.pack_native()) has every key with its type and usable values; else the first problem, naming
+/// the key. Load time.
+godot::String validate_course(const godot::Dictionary &p_packed);
+/// Copies a validated packed course into `r_tables`. Load time only (allocates).
+void load_course(const godot::Dictionary &p_packed, CourseTables &r_tables);
+/// "" when `p_packed` (CourseTuning.pack_native()) is usable; else the first problem, naming the key. Load time.
+godot::String validate_tuning(const godot::Dictionary &p_packed);
+/// Copies a validated packed tuning into `r_tuning`. Load time.
+void load_tuning(const godot::Dictionary &p_packed, ProgressTuning &r_tuning);
+
+/// True when (p_gate, p_link) is a sector of `p_tables`.
+bool sector_valid(const CourseTables &p_tables, int64_t p_gate, int64_t p_link);
+/// Fraction and outside distance of sector (p_gate, p_link) at `p_point` (x, y, z). The sector must be valid.
+void eval_sector(const CourseTables &p_tables, int64_t p_gate, int64_t p_link, const double p_point[3], SectorEval &r_eval);
+/// Full search over every sector: the smallest outside distance, ties to the lowest gate, then the lowest link (the builder's
+/// `_sector_of`). Writes (-1, -1) and +inf when every sector is degenerate at the point.
+void full_search(const CourseTables &p_tables, const godot::Vector3 &p_position, int64_t &r_gate, int64_t &r_link, double &r_outside);
+/// One progress update (ADR-0004 section 4 steps 1-7) after the kart's body step. `p_moved` is the distance travelled this tick
+/// (negative reads as 0), `p_safe` the caller's safe flag, `p_tick` and `p_slot` drive the staggered full search. A non-finite
+/// position or moved holds the state (no change but the cleared per-tick outputs).
+void step_progress(const CourseTables &p_tables, const ProgressTuning &p_tuning, ProgressState &r_state, const godot::Vector3 &p_position, double p_moved, bool p_safe, int64_t p_tick, int64_t p_slot);
+/// Relocation (ADR-0004 section 4 "Relocation"): sets the cursor with no search, credits no crossing, keeps lap and key state,
+/// clears off_course and snaps distance. False (state unchanged) on an invalid sector or a non-finite position.
+bool relocate_progress(const CourseTables &p_tables, ProgressState &r_state, int64_t p_gate, int64_t p_link, const godot::Vector3 &p_position);
+
+} // namespace course
+} // namespace dogworks

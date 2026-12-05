@@ -1,0 +1,8 @@
+lock taken Sat Dec  5 03:58:00     2026
+parse=0
+build_check=0
+core_greps=1
+exit_safety=0
+unit=0
+regression=1
+lock released Sat Dec  5 04:18:55     2026
