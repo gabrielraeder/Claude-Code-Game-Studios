@@ -1,7 +1,7 @@
 # Story 038: Post-import checks I1-I8
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Review
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
@@ -28,10 +28,10 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Watched failing.** On scenes built in code (meta `extras`, `ArrayMesh` surfaces), each of I1-I8 fails on a broken fixture and passes on the fixed one: a node without `kk_layer`; a schema mismatch naming the newer side; `kk_index = 1.5`; a 2,001 m vertex; an unknown material; a non-identity Ground transform; a non-orthonormal pose empty; a flipped ground triangle (ADR-0005 Validation Criteria).
-- [ ] **NOT_ASSESSED.** A missing input yields NOT_ASSESSED, not PASS (ADR-0005 Validation Criteria).
-- [ ] **Refusal.** Any FAIL refuses the file, names the check and reason, prints `TRACK_IMPORT RESULT FAIL` and writes no package (ADR-0005 Summary).
-- [ ] **Grep.** No `get_faces()` and no `src/legacy/` reference in `src/pipeline/` (ADR-0005 Validation Criteria).
+- [x] **Watched failing.** On scenes built in code (meta `extras`, `ArrayMesh` surfaces), each of I1-I8 fails on a broken fixture and passes on the fixed one: a node without `kk_layer`; a schema mismatch naming the newer side; `kk_index = 1.5`; a 2,001 m vertex; an unknown material; a non-identity Ground transform; a non-orthonormal pose empty; a flipped ground triangle (ADR-0005 Validation Criteria).
+- [x] **NOT_ASSESSED.** A missing input yields NOT_ASSESSED, not PASS (ADR-0005 Validation Criteria).
+- [x] **Refusal.** Any FAIL refuses the file, names the check and reason, prints `TRACK_IMPORT RESULT FAIL` and writes no package (ADR-0005 Summary).
+- [x] **Grep.** No `get_faces()` and no `src/legacy/` reference in `src/pipeline/` (ADR-0005 Validation Criteria).
 
 ---
 
@@ -206,7 +206,7 @@ No value change is proposed.
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/pipeline/import_checks_i1_i8_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [x] Created: `tests/unit/pipeline/import_checks_i1_i8_test.gd` (74 tests, passing); evidence in `production/qa/evidence/core-rebuild-story-038/`
+**Status**: [x] Created and passing (2026-12-05): `tests/unit/pipeline/import_checks_i1_i8_test.gd` (89 tests) and `tests/integration/pipeline/import_checks_greps_test.gd` (5 tests); evidence in `production/qa/evidence/core-rebuild-story-038/revise/`
 
 ---
 
@@ -214,3 +214,26 @@ No value change is proposed.
 
 - Depends on: `production/epics/core-rebuild/story-037-blender-exporter-and-fixtures.md`
 - Unlocks: `production/epics/core-rebuild/story-039-post-import-checks-i9-i16-and-bake.md`
+
+## Completion Notes
+**Completed**: 2026-12-05
+**Criteria**: 4/4 passing (none deferred)
+**Deviations**: None. Advisory notes: (1) the restatement grep does not scan `tools/blender/*.py` or `course_builder.gd` `AREA_KIND_NAMES`; recorded as TD-028; (2) NV-10 is not built here, and what 038 found is handed to story 039 (Implementation record (a)); (3) a refused first import leaves a dangling `.import` (engine review F1, `revise/fixture_import/import_remap_after_first.txt`); the `track_build.sh` force, the missing-RESULT failure and the stale-package delete are in story 039's notes; (4) no provisional number was changed (Implementation record (d)).
+**Test Evidence**: tests/unit/pipeline/import_checks_i1_i8_test.gd (89 tests; at least one per criterion: watched failing `test_i1_node_without_kk_layer_fails`, `test_i2_newer_file_schema_names_the_file_as_newer`, `test_i3_non_integral_index_fails`, `test_i4_vertex_at_2001_m_fails_and_1999_m_passes`, `test_i5_unknown_surface_material_fails`, `test_i6_non_identity_ground_transform_fails`, `test_i7_skewed_pose_empty_fails`, `test_i8_flipped_ground_triangle_fails_with_count_and_blender_centre`, each against `test_good_scene_passes_every_check`; NOT_ASSESSED `test_na_*` (9 tests, e.g. `test_na_missing_schema_is_not_assessed_not_pass`); refusal `test_refusal_names_the_check_and_reason_and_prints_result_fail`, `test_refusal_on_not_assessed_alone`, `test_post_import_refuses_by_returning_null_and_the_checks_write_no_file`) and tests/integration/pipeline/import_checks_greps_test.gd (grep `test_grep_rules_pass_on_the_repo`, `test_grep_rules_fail_on_planted_lines`, and 3 restatement-rule tests); production/qa/evidence/core-rebuild-story-038/revise/, every file on HEAD f504a83 with a clean-tree line: unit_full.txt (1453/1453, 0 failures; the story suite 89/89), integration_pipeline.txt (98/98), core_greps.txt (exit 0; `get_faces`, `src/legacy` and the restatement rule pass), regression.txt and regression/ (10/10, one known TD-011 warning), fixture_import/ (forced reimport on HEAD: asymmetric_track, far_vertex and mover_track PASS, failing_unknown_surface FAILs I5, the `wrong_folder/` copy FAILs I2; summary.txt), mutation.txt (34 mutants KILLED, each with its named killer) with mutate.py. One more mutant, the 20-line cap in `format_lines`, was applied when a session died and left in the tree; it was restored to HEAD at 16:30 with no recorded result, so its killer (`test_refusal_caps_lines_per_check_and_counts_the_rest`) was not recorded for it. Earlier outputs in the story's evidence folder are superseded (`fixture_import/README.md`). Commits 44f5ed9, f504a83, eaadf42, 7fc5ace.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW, CONCERNS), qa-lead (QL-TEST-COVERAGE, GAPS with close blockers B1 and B2) and engine check by godot-gdscript-specialist (no wrong 4.8 API; F1 handed to story 039's notes); their findings were closed in the revise f504a83 (Story 038 revise record), and the owner kept all own calls on 2026-12-05
+
+## Calls beyond the design
+- A refusal returns `null` from `_post_import`, so the importer saves nothing for the file (`track_post_import.gd` `_post_import`) · kept 2026-12-05
+- Output is `TRACK_IMPORT <PASS|FAIL|NOT_ASSESSED|WARN> <Iid> <Name>: <reason>` then one `TRACK_IMPORT RESULT` line, at most 20 lines per check with the rest counted, every message escaped by `printable()` (`track_checks.gd` `format_lines`, `MAX_LINES`, `printable`) · kept 2026-12-05
+- I8 gives WARN for degenerate triangles and leaves them out of the winding test; zero tested triangles gives NOT_ASSESSED (`track_checks.gd` `_tally_triangle`, `check_i8_ground_winding`) · kept 2026-12-05
+- I5 checks every schema enum, not only surfaces and wall materials (`track_checks.gd` `_course_id_problems`) · kept 2026-12-05
+- I3 route rules: header fields by key presence on point 0 or one `route_header`, never both, two headers or a later point; a `main` route needs `kk_closed` present and true (`track_checks.gd` `_collect_routes`, `_route_problems`; Implementation record (b)) · kept 2026-12-05
+- An extra `kk_*` key on a Ground, Walls or Visual node FAILs I3 (`track_checks.gd` `_non_course_key_problems`) · kept 2026-12-05
+- A non-triangle Ground surface FAILs I8 (`track_checks.gd` `_mesh_winding`, `test_i8_non_triangle_ground_surface_fails`) · kept 2026-12-05
+- An unparseable mover key is NOT_ASSESSED in I7, read by one shared `parse_mover_keys()` that story 039's I13 also uses (`track_checks.gd` `parse_mover_keys`, `_key_basis_problems`) · kept 2026-12-05
+- I2 compares `kk_track_id` with the folder name only, and a missing `kk_schema` is NOT_ASSESSED (`track_checks.gd` `check_i2_schema`, `_track_id_problem`) · kept 2026-12-05
+- Node types are strict: a mesh in Course, an empty in Ground, or a mesh node without a mesh in Walls FAILs I1 (`track_checks.gd` `_content_problem`) · kept 2026-12-05
+- The restatement grep works on `[..]` / `{..}` spans in `.gd` files under `src/pipeline/` and `tools/`; extending it to `.py` and `AREA_KIND_NAMES` is TD-028 (`tools/core_greps.sh`, story 038 block) · kept 2026-12-05
+- `min_extent_m` 10 and `degenerate_area_m2` 1e-6 are confirmed unchanged, with the reasons in Implementation record (d) (`assets/data/core/track_import_limits.tres`) · kept 2026-12-05
+- The grep tests live in `tests/integration/pipeline/` with a per-process scratch path removed in `after_test` (`import_checks_greps_test.gd`) · kept 2026-12-05
+- `primitive_type()` reads the primitive from an `ArrayMesh` only and treats any other mesh as triangles, because 4.8-beta3 `Mesh` has no `surface_get_primitive_type` for scripts; G7 uses a script Mesh (`track_checks.gd` `primitive_type`, `test_g7_index_count_not_a_multiple_of_3_fails`) · kept 2026-12-05
