@@ -1,0 +1,23 @@
+import 0
+parse 0
+core_greps 0
+unit+integration_networking 100
+Overall Summary: 1463 test cases | 1 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (55/55)
+Executed test cases : (1463/1463)
+unit failed: test_i3_header_on_first_point_and_a_defaulted_header_key_is_presence_based test_i3_header_on_first_point_and_route_header_fails test_i3_two_route_headers_fail test_i4_vertex_at_2001_m_fails_and_1999_m_passes test_post_import_returns_null_on_refusal_and_the_scene_on_pass_and_writes_no_file 
+regression 0
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT PASS (10/10 checks) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-049/revise_regression)
+gates finished

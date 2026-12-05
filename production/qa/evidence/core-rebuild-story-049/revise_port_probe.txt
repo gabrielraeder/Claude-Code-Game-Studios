@@ -1,0 +1,4 @@
+probe 2026-12-05T11:08:12-03:00 (inside the lock, before the regression)
+-- UDP sockets on 24690:
+-- Godot processes open:
+probe: udp24690_sockets=0 godot_processes=0

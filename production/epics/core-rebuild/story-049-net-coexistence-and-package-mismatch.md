@@ -36,6 +36,7 @@
 ## Implementation Notes
 
 - The frozen side is run unchanged from `src/legacy/`.
+- Race-ready codes and their senders (2026-12-05 revise): OK, TRACK_MISSING, SOURCE_MISMATCH and BAKE_MISMATCH come from `NetLink.report_package`; CLOCK_NOT_SYNCED from a client whose held OK waited `race_ready_timeout`; the host adds EXCLUDED_NO_REPLY (-1) and EXCLUDED_BAD_CODE (-2). LOAD_FAILED has no sender yet (story 056).
 - From story 048 (2026-12-05): `NetConfig.race_ready_timeout` (10 s, validated 3-60) is read by the race-ready flow here, and a v10 client facing a v9 host (`NetLink.handshake_failed(9)`) is tested here (story 048 tested only the v9 client refused by a v10 host). `NetLink.start_race` already logs a warning when `race_epoch_lead` is below 2 x `metrics.rtt_max` + 0.2; the host measures no RTT itself, so feed it the clients' RTT (e.g. in `race_ready`) for that check to bite.
 
 ---
@@ -52,11 +53,13 @@
 
 *Files changed by `/dev-story` (2026-12-05).*
 
-- `src/networking/net_link.gd`: the race-ready flow (ADR-0006 section 6): `report_package` (client; OK held until `clock_min_samples`), `rpc_race_ready` (code, round trip, bake_key; the host compares the bake_key itself), `rpc_race_excluded` (the host's reason), exclusion with a message on both sides then the peer-left path, `race_ready_timeout` honoured, `race_epoch_lead` checked against the clients' reported round trips at ready completion; signals `peer_excluded`, `race_ready_complete`, `race_excluded`; `race_rtt_max`, `is_waiting_for_ready`; records and events from an excluded peer dropped; no `host_lost` after an exclusion.
+- `src/networking/net_link.gd`: the race-ready flow (ADR-0006 section 6): `report_package` (client; OK held until `clock_min_samples`, CLOCK_NOT_SYNCED after `race_ready_timeout` of holding), `rpc_race_ready` (code, round trip, bake_key; the host compares the bake_key itself; bake_key over `BAKE_KEY_MAX` dropped as an anomaly; unknown code -> `EXCLUDED_BAD_CODE`), `rpc_race_excluded` (the host's reason), exclusion with a message on both sides then the peer-left path (`refuse_peer` seam), `race_ready_timeout` honoured (`EXCLUDED_NO_REPLY`), `race_epoch_lead` checked against the clients' reported round trips at ready completion; signals `peer_excluded`, `race_ready_complete`, `race_excluded`; `race_rtt_max`, `is_waiting_for_ready`; records, events, pings and replies from an excluded peer dropped as `excluded_peer_message`; no `host_lost` after an exclusion; `close()` resets the client's race state.
 - `src/networking/clock_sync.gd`: `rtt_max()` (largest round trip the window holds).
-- `tests/integration/networking/net_coexistence_test.gd` (new): package mismatch, forged OK, timeout, held OK and round trip, V4 both ways against the frozen game run unchanged as a separate process (`res://src/legacy/main.tscn`, `--log-file`).
+- `tests/integration/networking/net_coexistence_test.gd` (new): package mismatch, forged OK, timeout, held OK and round trip, reply before a race, bad round trips, bake_key cap and display, two clients in either order, every refusal code, the excluded-but-connected client, CLOCK_NOT_SYNCED, rejoin; V4 both ways against the frozen game run unchanged as a separate process (`res://src/legacy/main.tscn`, `--log-file`).
 - `tests/unit/networking/clock_sync_test.gd`: `test_rtt_max_is_the_largest_round_trip_the_window_holds`.
-- `production/qa/evidence/core-rebuild-story-049/` (V4 logs in `v4/`, gate script, mutation results, regression runs).
+- `docs/tech-debt-register.md`: TD-027 updated (882+ lines, Impact Med, RaceReadyTracker extraction before story 056).
+- `production/epics/core-rebuild/story-056-castle-network-switch.md`: note that a refused or excluded client must join again, and the LOAD_FAILED sender.
+- `production/qa/evidence/core-rebuild-story-049/` (V4 logs in `v4/` and `revise_v4/`, gate scripts, mutation results, regression runs; the clean one is `revise_regression/`).
 
 ## QA Test Cases
 

@@ -1,0 +1,6 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/networking/net_link.gd
+ok: res://src/networking/clock_sync.gd
+ok: res://tests/integration/networking/net_coexistence_test.gd
+ok: res://tests/unit/networking/clock_sync_test.gd
