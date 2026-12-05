@@ -23,10 +23,10 @@ void CourseRuntime::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("sector_of", "position"), &CourseRuntime::sector_of);
 	ClassDB::bind_method(D_METHOD("sector_fraction", "gate", "link", "position"), &CourseRuntime::sector_fraction);
 	ClassDB::bind_method(D_METHOD("sector_outside", "gate", "link", "position"), &CourseRuntime::sector_outside);
-	ClassDB::bind_integer_constant(get_class_static(), "", "COURSE_SCHEMA_VERSION", dc::COURSE_SCHEMA_VERSION);
-	ClassDB::bind_integer_constant(get_class_static(), "", "TUNING_SCHEMA_VERSION", dc::TUNING_SCHEMA_VERSION);
-	ClassDB::bind_integer_constant(get_class_static(), "", "MAX_SECTOR_STEPS", dc::MAX_SECTOR_STEPS);
-	ClassDB::bind_integer_constant(get_class_static(), "", "LOCAL_SEARCH_LINKS", dc::LOCAL_SEARCH_LINKS);
+	ClassDB::bind_integer_constant(get_class_static(), StringName(), "COURSE_SCHEMA_VERSION", dc::COURSE_SCHEMA_VERSION);
+	ClassDB::bind_integer_constant(get_class_static(), StringName(), "TUNING_SCHEMA_VERSION", dc::TUNING_SCHEMA_VERSION);
+	ClassDB::bind_integer_constant(get_class_static(), StringName(), "MAX_SECTOR_STEPS", dc::MAX_SECTOR_STEPS);
+	ClassDB::bind_integer_constant(get_class_static(), StringName(), "LOCAL_SEARCH_LINKS", dc::LOCAL_SEARCH_LINKS);
 }
 
 String CourseRuntime::validate_packed(const Dictionary &p_packed) {
@@ -104,6 +104,7 @@ bool CourseRuntime::relocate(const Ref<CourseProgress> &p_progress, int64_t p_se
 
 Vector2i CourseRuntime::sector_of(const Vector3 &p_position) const {
 	ERR_FAIL_COND_V_MSG(!built, Vector2i(-1, -1), "CourseRuntime.sector_of: the runtime is not built (use CourseRuntime.create)");
+	ERR_FAIL_COND_V_MSG(!p_position.is_finite(), Vector2i(-1, -1), "CourseRuntime.sector_of: the position is not finite");
 	int64_t gate = -1;
 	int64_t link = -1;
 	double outside = 0.0;
@@ -114,6 +115,7 @@ Vector2i CourseRuntime::sector_of(const Vector3 &p_position) const {
 double CourseRuntime::sector_fraction(int64_t p_gate, int64_t p_link, const Vector3 &p_position) const {
 	ERR_FAIL_COND_V_MSG(!built, -1.0, "CourseRuntime.sector_fraction: the runtime is not built (use CourseRuntime.create)");
 	ERR_FAIL_COND_V_MSG(!dc::sector_valid(tables, p_gate, p_link), -1.0, "CourseRuntime.sector_fraction: not a sector of this course");
+	ERR_FAIL_COND_V_MSG(!p_position.is_finite(), -1.0, "CourseRuntime.sector_fraction: the position is not finite");
 	const double point[3] = { (double)p_position.x, (double)p_position.y, (double)p_position.z };
 	dc::SectorEval e;
 	dc::eval_sector(tables, p_gate, p_link, point, e);
@@ -123,6 +125,7 @@ double CourseRuntime::sector_fraction(int64_t p_gate, int64_t p_link, const Vect
 double CourseRuntime::sector_outside(int64_t p_gate, int64_t p_link, const Vector3 &p_position) const {
 	ERR_FAIL_COND_V_MSG(!built, -1.0, "CourseRuntime.sector_outside: the runtime is not built (use CourseRuntime.create)");
 	ERR_FAIL_COND_V_MSG(!dc::sector_valid(tables, p_gate, p_link), -1.0, "CourseRuntime.sector_outside: not a sector of this course");
+	ERR_FAIL_COND_V_MSG(!p_position.is_finite(), -1.0, "CourseRuntime.sector_outside: the position is not finite");
 	const double point[3] = { (double)p_position.x, (double)p_position.y, (double)p_position.z };
 	dc::SectorEval e;
 	dc::eval_sector(tables, p_gate, p_link, point, e);

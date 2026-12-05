@@ -79,6 +79,176 @@ bool csr_contains(const PackedInt32Array &p_start, const PackedInt32Array &p_lin
 	return false;
 }
 
+/// "" when no gate links to itself and no gate names one next gate twice (a duplicate would make two sectors identical).
+String next_link_problem(const PackedInt32Array &p_start, const PackedInt32Array &p_next, int64_t p_gates) {
+	for (int64_t g = 0; g < p_gates; ++g) {
+		for (int64_t i = p_start[g]; i < p_start[g + 1]; ++i) {
+			if (p_next[i] == g) {
+				return String("packed key 'gate_next' links gate ") + inum(g) + " to itself";
+			}
+			for (int64_t j = p_start[g]; j < i; ++j) {
+				if (p_next[j] == p_next[i]) {
+					return String("packed key 'gate_next' names gate ") + inum(p_next[i]) + " twice after gate " + inum(g);
+				}
+			}
+		}
+	}
+	return String();
+}
+
+/// "" when every next link has its previous link and every previous link its next link.
+String link_agreement_problem(const PackedInt32Array &p_next_start, const PackedInt32Array &p_next, const PackedInt32Array &p_prev_start, const PackedInt32Array &p_prev, int64_t p_gates) {
+	for (int64_t a = 0; a < p_gates; ++a) {
+		for (int64_t i = p_next_start[a]; i < p_next_start[a + 1]; ++i) {
+			if (!csr_contains(p_prev_start, p_prev, p_next[i], a)) {
+				return String("packed key 'gate_prev' lacks gate ") + inum(a) + " before gate " + inum(p_next[i]);
+			}
+		}
+		for (int64_t i = p_prev_start[a]; i < p_prev_start[a + 1]; ++i) {
+			if (!csr_contains(p_next_start, p_next, p_prev[i], a)) {
+				return String("packed key 'gate_prev' names gate ") + inum(p_prev[i]) + " before gate " + inum(a) + " but 'gate_next' does not link them";
+			}
+		}
+	}
+	return String();
+}
+
+/// One packed course key and its Variant type.
+struct CourseKey {
+	const char *name;
+	Variant::Type type;
+};
+
+/// Every key of CourseData.pack_native(), in packing order.
+const CourseKey COURSE_KEYS[] = {
+	{ "schema_version", Variant::INT },
+	{ "lap_length", Variant::FLOAT },
+	{ "gate_origin", Variant::PACKED_VECTOR3_ARRAY },
+	{ "gate_right", Variant::PACKED_VECTOR3_ARRAY },
+	{ "gate_up", Variant::PACKED_VECTOR3_ARRAY },
+	{ "gate_fwd", Variant::PACKED_VECTOR3_ARRAY },
+	{ "gate_half", Variant::PACKED_VECTOR2_ARRAY },
+	{ "gate_s", Variant::PACKED_FLOAT32_ARRAY },
+	{ "gate_group", Variant::PACKED_INT32_ARRAY },
+	{ "gate_next_start", Variant::PACKED_INT32_ARRAY },
+	{ "gate_next", Variant::PACKED_INT32_ARRAY },
+	{ "gate_prev_start", Variant::PACKED_INT32_ARRAY },
+	{ "gate_prev", Variant::PACKED_INT32_ARRAY },
+	{ "key_groups", Variant::PACKED_INT32_ARRAY },
+};
+
+/// The key and Variant type checks, the schema version and lap_length.
+String course_keys_problem(const Dictionary &p_packed) {
+	for (const CourseKey &k : COURSE_KEYS) {
+		const String problem = key_problem(p_packed, k.name, k.type);
+		if (!problem.is_empty()) {
+			return problem;
+		}
+	}
+	const int64_t version = p_packed["schema_version"];
+	if (version != COURSE_SCHEMA_VERSION) {
+		return String("packed key 'schema_version' is ") + inum(version) + ", expected " + inum(COURSE_SCHEMA_VERSION);
+	}
+	const double lap = p_packed["lap_length"];
+	if (!std::isfinite(lap) || lap <= 0.0) {
+		return String("packed key 'lap_length' is ") + String::num(lap) + ", expected a finite value > 0";
+	}
+	return String();
+}
+
+String gate_values_problem(const Dictionary &p_packed, int64_t p_gates);
+
+/// The per-gate tables: equal sizes (at least 2 gates), then gate_values_problem. Writes the gate count.
+
+String gate_tables_problem(const Dictionary &p_packed, int64_t &r_gates) {
+	const PackedVector3Array origin = p_packed["gate_origin"];
+	const PackedVector3Array right = p_packed["gate_right"];
+	const PackedVector3Array up = p_packed["gate_up"];
+	const PackedVector3Array fwd = p_packed["gate_fwd"];
+	const PackedVector2Array half = p_packed["gate_half"];
+	const PackedFloat32Array s = p_packed["gate_s"];
+	const PackedInt32Array group = p_packed["gate_group"];
+	r_gates = origin.size();
+	if (r_gates < 2) {
+		return String("packed key 'gate_origin' has ") + inum(r_gates) + " gates, expected at least 2";
+	}
+	const struct {
+		const char *name;
+		int64_t size;
+	} sizes[] = { { "gate_right", right.size() }, { "gate_up", up.size() }, { "gate_fwd", fwd.size() }, { "gate_half", half.size() }, { "gate_s", s.size() }, { "gate_group", group.size() } };
+	for (const auto &entry : sizes) {
+		if (entry.size != r_gates) {
+			return String("packed key '") + entry.name + "' has " + inum(entry.size) + " entries for " + inum(r_gates) + " gates";
+		}
+	}
+	return gate_values_problem(p_packed, r_gates);
+}
+
+/// Per gate: finite centre, unit axes, positive half extents, s in [0, lap_length] (with the float32 tolerance), a
+/// non-negative group; gate 0 on the lap line. Sizes are checked already.
+String gate_values_problem(const Dictionary &p_packed, int64_t p_gates) {
+	const double lap = p_packed["lap_length"];
+	const PackedVector3Array origin = p_packed["gate_origin"];
+	const PackedVector3Array right = p_packed["gate_right"];
+	const PackedVector3Array up = p_packed["gate_up"];
+	const PackedVector3Array fwd = p_packed["gate_fwd"];
+	const PackedVector2Array half = p_packed["gate_half"];
+	const PackedFloat32Array s = p_packed["gate_s"];
+	const PackedInt32Array group = p_packed["gate_group"];
+	for (int64_t g = 0; g < p_gates; ++g) {
+		if (!finite_vec(origin[g])) {
+			return String("packed key 'gate_origin'[") + inum(g) + "] is not finite";
+		}
+		if (!unit_vec(right[g]) || !unit_vec(up[g]) || !unit_vec(fwd[g])) {
+			return String("packed key 'gate_right', 'gate_up' or 'gate_fwd'[") + inum(g) + "] is not a unit vector";
+		}
+		if (!std::isfinite((double)half[g].x) || !std::isfinite((double)half[g].y) || half[g].x <= 0.0f || half[g].y <= 0.0f) {
+			return String("packed key 'gate_half'[") + inum(g) + "] is not finite and > 0";
+		}
+		if (!std::isfinite((double)s[g]) || (double)s[g] < 0.0 || (double)s[g] > lap + GATE_S_LAP_TOLERANCE) {
+			return String("packed key 'gate_s'[") + inum(g) + "] is outside [0, lap_length]";
+		}
+		if (group[g] < 0) {
+			return String("packed key 'gate_group'[") + inum(g) + "] is negative";
+		}
+	}
+	return group[0] == LAP_GROUP ? String() : String("packed key 'gate_group'[0] is ") + inum(group[0]) + ", expected the lap group 0";
+}
+
+/// The link tables: CSR shape, no self or duplicate next link, next and previous links in agreement.
+String links_problem(const Dictionary &p_packed, int64_t p_gates) {
+	const PackedInt32Array next_start = p_packed["gate_next_start"];
+	const PackedInt32Array next = p_packed["gate_next"];
+	const PackedInt32Array prev_start = p_packed["gate_prev_start"];
+	const PackedInt32Array prev = p_packed["gate_prev"];
+	String problem = csr_problem(next_start, next, p_gates, "gate_next", true);
+	if (problem.is_empty()) {
+		problem = csr_problem(prev_start, prev, p_gates, "gate_prev", false);
+	}
+	if (problem.is_empty()) {
+		problem = next_link_problem(next_start, next, p_gates);
+	}
+	if (problem.is_empty()) {
+		problem = link_agreement_problem(next_start, next, prev_start, prev, p_gates);
+	}
+	return problem;
+}
+
+/// Every key group id is > 0 and is the group of some gate.
+String key_groups_problem(const Dictionary &p_packed) {
+	const PackedInt32Array keys = p_packed["key_groups"];
+	const PackedInt32Array group = p_packed["gate_group"];
+	for (int64_t i = 0; i < keys.size(); ++i) {
+		if (keys[i] <= LAP_GROUP) {
+			return String("packed key 'key_groups'[") + inum(i) + "] is " + inum(keys[i]) + ", expected a group id > 0";
+		}
+		if (!group.has(keys[i])) {
+			return String("packed key 'key_groups'[") + inum(i) + "] is group " + inum(keys[i]) + ", which no gate has";
+		}
+	}
+	return String();
+}
+
 void copy_vec3(const PackedVector3Array &p_src, std::vector<double> &r_dst) {
 	r_dst.assign((size_t)p_src.size() * 3, 0.0);
 	for (int64_t i = 0; i < p_src.size(); ++i) {
@@ -98,111 +268,20 @@ void copy_int(const PackedInt32Array &p_src, std::vector<int32_t> &r_dst) {
 } // namespace
 
 String validate_course(const Dictionary &p_packed) {
-	struct Key {
-		const char *name;
-		Variant::Type type;
-	};
-	const Key keys[] = {
-		{ "schema_version", Variant::INT },
-		{ "lap_length", Variant::FLOAT },
-		{ "gate_origin", Variant::PACKED_VECTOR3_ARRAY },
-		{ "gate_right", Variant::PACKED_VECTOR3_ARRAY },
-		{ "gate_up", Variant::PACKED_VECTOR3_ARRAY },
-		{ "gate_fwd", Variant::PACKED_VECTOR3_ARRAY },
-		{ "gate_half", Variant::PACKED_VECTOR2_ARRAY },
-		{ "gate_s", Variant::PACKED_FLOAT32_ARRAY },
-		{ "gate_group", Variant::PACKED_INT32_ARRAY },
-		{ "gate_next_start", Variant::PACKED_INT32_ARRAY },
-		{ "gate_next", Variant::PACKED_INT32_ARRAY },
-		{ "gate_prev_start", Variant::PACKED_INT32_ARRAY },
-		{ "gate_prev", Variant::PACKED_INT32_ARRAY },
-		{ "key_groups", Variant::PACKED_INT32_ARRAY },
-	};
-	for (const Key &k : keys) {
-		const String problem = key_problem(p_packed, k.name, k.type);
-		if (!problem.is_empty()) {
-			return problem;
-		}
-	}
-	const int64_t version = p_packed["schema_version"];
-	if (version != COURSE_SCHEMA_VERSION) {
-		return String("packed key 'schema_version' is ") + inum(version) + ", expected " + inum(COURSE_SCHEMA_VERSION);
-	}
-	const double lap = p_packed["lap_length"];
-	if (!std::isfinite(lap) || lap <= 0.0) {
-		return String("packed key 'lap_length' is ") + String::num(lap) + ", expected a finite value > 0";
-	}
-	const PackedVector3Array origin = p_packed["gate_origin"];
-	const PackedVector3Array right = p_packed["gate_right"];
-	const PackedVector3Array up = p_packed["gate_up"];
-	const PackedVector3Array fwd = p_packed["gate_fwd"];
-	const PackedVector2Array half = p_packed["gate_half"];
-	const PackedFloat32Array s = p_packed["gate_s"];
-	const PackedInt32Array group = p_packed["gate_group"];
-	const int64_t gates = origin.size();
-	if (gates < 2) {
-		return String("packed key 'gate_origin' has ") + inum(gates) + " gates, expected at least 2";
-	}
-	const struct {
-		const char *name;
-		int64_t size;
-	} sizes[] = { { "gate_right", right.size() }, { "gate_up", up.size() }, { "gate_fwd", fwd.size() }, { "gate_half", half.size() }, { "gate_s", s.size() }, { "gate_group", group.size() } };
-	for (const auto &entry : sizes) {
-		if (entry.size != gates) {
-			return String("packed key '") + entry.name + "' has " + inum(entry.size) + " entries for " + inum(gates) + " gates";
-		}
-	}
-	for (int64_t g = 0; g < gates; ++g) {
-		if (!finite_vec(origin[g])) {
-			return String("packed key 'gate_origin'[") + inum(g) + "] is not finite";
-		}
-		if (!unit_vec(right[g]) || !unit_vec(up[g]) || !unit_vec(fwd[g])) {
-			return String("packed key 'gate_right', 'gate_up' or 'gate_fwd'[") + inum(g) + "] is not a unit vector";
-		}
-		if (!std::isfinite((double)half[g].x) || !std::isfinite((double)half[g].y) || half[g].x <= 0.0f || half[g].y <= 0.0f) {
-			return String("packed key 'gate_half'[") + inum(g) + "] is not finite and > 0";
-		}
-		if (!std::isfinite((double)s[g]) || (double)s[g] < 0.0 || (double)s[g] > lap) {
-			return String("packed key 'gate_s'[") + inum(g) + "] is outside [0, lap_length]";
-		}
-		if (group[g] < 0) {
-			return String("packed key 'gate_group'[") + inum(g) + "] is negative";
-		}
-	}
-	if (group[0] != LAP_GROUP) {
-		return String("packed key 'gate_group'[0] is ") + inum(group[0]) + ", expected the lap group 0";
-	}
-	const PackedInt32Array next_start = p_packed["gate_next_start"];
-	const PackedInt32Array next = p_packed["gate_next"];
-	const PackedInt32Array prev_start = p_packed["gate_prev_start"];
-	const PackedInt32Array prev = p_packed["gate_prev"];
-	String problem = csr_problem(next_start, next, gates, "gate_next", true);
+	String problem = course_keys_problem(p_packed);
 	if (!problem.is_empty()) {
 		return problem;
 	}
-	problem = csr_problem(prev_start, prev, gates, "gate_prev", false);
+	int64_t gates = 0;
+	problem = gate_tables_problem(p_packed, gates);
 	if (!problem.is_empty()) {
 		return problem;
 	}
-	for (int64_t a = 0; a < gates; ++a) {
-		for (int64_t i = next_start[a]; i < next_start[a + 1]; ++i) {
-			if (!csr_contains(prev_start, prev, next[i], a)) {
-				return String("packed key 'gate_prev' lacks gate ") + inum(a) + " before gate " + inum(next[i]);
-			}
-		}
-		for (int64_t i = prev_start[a]; i < prev_start[a + 1]; ++i) {
-			if (!csr_contains(next_start, next, prev[i], a)) {
-				return String("packed key 'gate_prev' names gate ") + inum(prev[i]) + " before gate " + inum(a) + " but 'gate_next' does not link them";
-			}
-		}
+	problem = links_problem(p_packed, gates);
+	if (!problem.is_empty()) {
+		return problem;
 	}
-	const PackedInt32Array keys_packed = p_packed["key_groups"];
-	for (int64_t i = 0; i < keys_packed.size(); ++i) {
-		if (keys_packed[i] <= LAP_GROUP) {
-			return String("packed key 'key_groups'[") + inum(i) + "] is " + inum(keys_packed[i]) + ", expected a group id > 0";
-		}
-	}
-	return String();
+	return key_groups_problem(p_packed);
 }
 
 void load_course(const Dictionary &p_packed, CourseTables &r_tables) {
@@ -363,7 +442,7 @@ inline void cross_backward(const CourseTables &p_c, ProgressState &r_st, int64_t
 	}
 }
 
-/// The best sector seen by a search: smallest outside, the first one evaluated on a tie.
+/// The best sector seen by a search.
 struct Best {
 	int64_t gate = -1;
 	int64_t link = -1;
@@ -371,31 +450,148 @@ struct Best {
 	bool found = false;
 };
 
-inline void consider_gate(const CourseTables &p_c, int64_t p_gate, const double p_point[3], Best &r_best) {
-	const int64_t links = link_count(p_c, p_gate);
-	for (int64_t k = 0; k < links; ++k) {
-		SectorEval e;
-		eval_sector(p_c, p_gate, k, p_point, e);
-		if (!r_best.found || e.outside < r_best.eval.outside) {
-			r_best.gate = p_gate;
-			r_best.link = k;
-			r_best.eval = e;
-			r_best.found = true;
-		}
+/// True when sector (p_gate, p_link) evaluated as p_e beats p_best: a smaller outside, or an equal one at a lower gate, then
+/// a lower link (the builder's `_sector_of` order, whatever order a search evaluates in; GDD E14).
+inline bool beats(const SectorEval &p_e, int64_t p_gate, int64_t p_link, const Best &p_best) {
+	if (!p_best.found) {
+		return true;
+	}
+	if (p_e.outside != p_best.eval.outside) {
+		return p_e.outside < p_best.eval.outside;
+	}
+	return p_gate != p_best.gate ? p_gate < p_best.gate : p_link < p_best.link;
+}
+
+inline void consider_sector(const CourseTables &p_c, int64_t p_gate, int64_t p_link, const double p_point[3], Best &r_best) {
+	SectorEval e;
+	eval_sector(p_c, p_gate, p_link, p_point, e);
+	if (beats(e, p_gate, p_link, r_best)) {
+		r_best.gate = p_gate;
+		r_best.link = p_link;
+		r_best.eval = e;
+		r_best.found = true;
 	}
 }
 
-/// The sectors of p_gate and of the gates up to p_depth links from it, along next links (p_forward) or previous links.
-void search_around(const CourseTables &p_c, int64_t p_gate, int p_depth, bool p_forward, const double p_point[3], Best &r_best) {
+inline void consider_gate(const CourseTables &p_c, int64_t p_gate, const double p_point[3], Best &r_best) {
+	const int64_t links = link_count(p_c, p_gate);
+	for (int64_t k = 0; k < links; ++k) {
+		consider_sector(p_c, p_gate, k, p_point, r_best);
+	}
+}
+
+/// The sectors of p_gate and of every gate up to p_depth links from it, each link taken either way (next or previous), so a
+/// sibling sector at a fork or a merge (prev of next, next of prev) is "around" the cursor too (story 031 revise).
+void search_around(const CourseTables &p_c, int64_t p_gate, int p_depth, const double p_point[3], Best &r_best) {
 	consider_gate(p_c, p_gate, p_point, r_best);
 	if (p_depth <= 0) {
 		return;
 	}
-	const int32_t *start = p_forward ? p_c.next_start.data() : p_c.prev_start.data();
-	const int32_t *links = p_forward ? p_c.next.data() : p_c.prev.data();
-	for (int64_t i = start[p_gate]; i < start[p_gate + 1]; ++i) {
-		search_around(p_c, links[i], p_depth - 1, p_forward, p_point, r_best);
+	for (int64_t i = p_c.next_start[(size_t)p_gate]; i < p_c.next_start[(size_t)p_gate + 1]; ++i) {
+		search_around(p_c, p_c.next[(size_t)i], p_depth - 1, p_point, r_best);
 	}
+	for (int64_t i = p_c.prev_start[(size_t)p_gate]; i < p_c.prev_start[(size_t)p_gate + 1]; ++i) {
+		search_around(p_c, p_c.prev[(size_t)i], p_depth - 1, p_point, r_best);
+	}
+}
+
+/// Step 2, one forward crossing of the cursor's end gate b, to b's sector with the smallest outside. False (nothing crossed)
+/// when that candidate is beyond lost_distance, not counting its distance past its own end gate, which the walk crosses next.
+bool step_forward(const CourseTables &p_c, double p_lost, ProgressState &r_st, const double p_point[3], SectorEval &r_e, bool &r_snap) {
+	const int64_t b = sector_end(p_c, r_st.gate, r_st.link);
+	Best cand;
+	consider_gate(p_c, b, p_point, cand);
+	if (!(cand.found && cand.eval.outside - (cand.eval.d_b > 0.0 ? cand.eval.d_b : 0.0) <= p_lost)) {
+		return false;
+	}
+	cross_forward(p_c, r_st, b, r_snap);
+	r_st.gate = cand.gate;
+	r_st.link = cand.link;
+	r_e = cand.eval;
+	return true;
+}
+
+/// Step 2, one backward crossing of the cursor's start gate a, to the sector ending at a with the smallest outside. False when
+/// that candidate is beyond lost_distance, not counting its distance behind its own start gate.
+bool step_backward(const CourseTables &p_c, double p_lost, ProgressState &r_st, const double p_point[3], SectorEval &r_e, bool &r_snap) {
+	const int64_t a = r_st.gate;
+	Best cand;
+	for (int64_t i = p_c.prev_start[(size_t)a]; i < p_c.prev_start[(size_t)a + 1]; ++i) {
+		const int64_t p = p_c.prev[(size_t)i];
+		const int64_t links = link_count(p_c, p);
+		for (int64_t k = 0; k < links; ++k) {
+			if (sector_end(p_c, p, k) == a) {
+				consider_sector(p_c, p, k, p_point, cand);
+			}
+		}
+	}
+	if (!(cand.found && cand.eval.outside - (cand.eval.d_a < 0.0 ? -cand.eval.d_a : 0.0) <= p_lost)) {
+		return false;
+	}
+	cross_backward(p_c, r_st, a, r_snap);
+	r_st.gate = cand.gate;
+	r_st.link = cand.link;
+	r_e = cand.eval;
+	return true;
+}
+
+/// Steps 1-3 for a kart on course: the cursor's fraction, then up to MAX_SECTOR_STEPS crossings. True when the kart is now
+/// off course (a candidate beyond lost_distance, or the final sector's outside beyond it).
+bool walk_sectors(const CourseTables &p_c, double p_lost, ProgressState &r_st, const double p_point[3], SectorEval &r_e, bool &r_snap) {
+	eval_sector(p_c, r_st.gate, r_st.link, p_point, r_e);
+	for (int step = 0; step < MAX_SECTOR_STEPS; ++step) {
+		bool crossed = false;
+		if (r_e.past_b) {
+			crossed = step_forward(p_c, p_lost, r_st, p_point, r_e, r_snap);
+		} else if (r_e.behind_a) {
+			crossed = step_backward(p_c, p_lost, r_st, p_point, r_e, r_snap);
+		} else {
+			break;
+		}
+		if (!crossed) {
+			return true;
+		}
+	}
+	return !(r_e.outside <= p_lost);
+}
+
+/// Step 3 for a kart already off course: the sectors up to LOCAL_SEARCH_LINKS links around the cursor, then the full search
+/// on this slot's staggered tick. Neither credits a gate it skipped. True when found (cursor moved, r_e its evaluation).
+bool off_course_search(const CourseTables &p_c, const ProgressTuning &p_tuning, ProgressState &r_st, const double p_point[3], int64_t p_tick, int64_t p_slot, SectorEval &r_e) {
+	Best best;
+	search_around(p_c, r_st.gate, LOCAL_SEARCH_LINKS, p_point, best);
+	if (!(best.found && best.eval.outside <= p_tuning.lost_distance)) {
+		const int64_t n = p_tuning.offcourse_search_interval_ticks;
+		if (((p_tick + p_slot) % n + n) % n == 0) {
+			r_st.full_searched = true;
+			for (int64_t g = 0; g < p_c.gate_count; ++g) {
+				consider_gate(p_c, g, p_point, best);
+			}
+		}
+	}
+	if (!(best.found && best.eval.outside <= p_tuning.lost_distance)) {
+		return false;
+	}
+	r_st.gate = best.gate;
+	r_st.link = best.link;
+	r_st.off_course = false;
+	r_e = best.eval;
+	return true;
+}
+
+/// Steps 4-5: raw progress from the cursor's sector, then the smoothed distance (snap on a rejected or backward line crossing).
+void smooth_distance(const CourseTables &p_c, const ProgressTuning &p_tuning, ProgressState &r_st, const SectorEval &p_e, double p_prev, double p_moved, bool p_snap) {
+	r_st.s = sector_s(p_c, r_st.gate, r_st.link, p_e.t);
+	const double raw = raw_distance(p_c, r_st);
+	if (p_snap) {
+		r_st.distance = raw;
+		r_st.snapped = true;
+		return;
+	}
+	const double allow = p_tuning.progress_rate_cap * p_moved + p_tuning.progress_slack;
+	double delta = raw - p_prev;
+	delta = delta < -allow ? -allow : (delta > allow ? allow : delta);
+	r_st.distance = p_prev + delta;
 }
 
 /// The wrong-way rule (ADR-0004 section 4 step 6, GDD 4.6) for a distance change p_delta.
@@ -416,6 +612,16 @@ inline void wrong_way_update(const ProgressTuning &p_tuning, ProgressState &r_st
 	}
 }
 
+/// Steps 6-7: wrong way from the distance change (a snap tick and a held tick add nothing), then the safe gate.
+void finish_tick(const ProgressTuning &p_tuning, ProgressState &r_st, double p_prev, bool p_held, bool p_snap, bool p_safe) {
+	if (!p_held && !p_snap) {
+		wrong_way_update(p_tuning, r_st, r_st.distance - p_prev);
+	}
+	if (p_safe) {
+		r_st.safe_gate = r_st.gate;
+	}
+}
+
 } // namespace
 
 bool sector_valid(const CourseTables &p_tables, int64_t p_gate, int64_t p_link) {
@@ -423,6 +629,8 @@ bool sector_valid(const CourseTables &p_tables, int64_t p_gate, int64_t p_link) 
 }
 
 void eval_sector(const CourseTables &p_c, int64_t p_gate, int64_t p_link, const double p_point[3], SectorEval &r_eval) {
+	// Bit-reproducible only under the pinned float flags: MSVC /fp:precise does not contract a * b + c into an FMA here; a
+	// build that contracts would move the last bits (ADR-0007 section 4, same-machine determinism).
 	const int64_t b = sector_end(p_c, p_gate, p_link);
 	const double *o_a = p_c.origin.data() + 3 * p_gate;
 	const double *o_b = p_c.origin.data() + 3 * b;
@@ -488,113 +696,20 @@ void step_progress(const CourseTables &p_c, const ProgressTuning &p_tuning, Prog
 	const double moved = p_moved > 0.0 ? p_moved : 0.0;
 	const double point[3] = { (double)p_position.x, (double)p_position.y, (double)p_position.z };
 	const double prev = r_st.distance;
-	const double lost = p_tuning.lost_distance;
 	bool held = false;
 	bool snap = false;
 	SectorEval e;
 	if (r_st.off_course) {
-		// Step 3, later ticks: the sectors up to LOCAL_SEARCH_LINKS links around the cursor, then the full search on this
-		// slot's staggered tick. Neither credits a gate it skipped.
-		Best best;
-		search_around(p_c, r_st.gate, LOCAL_SEARCH_LINKS, true, point, best);
-		search_around(p_c, r_st.gate, LOCAL_SEARCH_LINKS, false, point, best);
-		if (!(best.found && best.eval.outside <= lost)) {
-			const int64_t n = p_tuning.offcourse_search_interval_ticks;
-			if (((p_tick + p_slot) % n + n) % n == 0) {
-				r_st.full_searched = true;
-				for (int64_t g = 0; g < p_c.gate_count; ++g) {
-					consider_gate(p_c, g, point, best);
-				}
-			}
-		}
-		if (best.found && best.eval.outside <= lost) {
-			r_st.gate = best.gate;
-			r_st.link = best.link;
-			r_st.off_course = false;
-			e = best.eval;
-		} else {
-			held = true;
-		}
+		held = !off_course_search(p_c, p_tuning, r_st, point, p_tick, p_slot, e);
 	} else {
-		// Steps 1-2: the fraction of the cursor's sector, then forward or backward crossings, each to the candidate with the
-		// smallest outside (ties to the lowest link). A candidate beyond lost_distance is not crossed: the kart is off course.
-		eval_sector(p_c, r_st.gate, r_st.link, point, e);
-		bool lost_now = false;
-		for (int step = 0; step < MAX_SECTOR_STEPS; ++step) {
-			if (e.past_b) {
-				const int64_t b = sector_end(p_c, r_st.gate, r_st.link);
-				Best cand;
-				consider_gate(p_c, b, point, cand);
-				// The distance past the candidate's own end gate is left out: the walk crosses that gate next.
-				if (!(cand.found && cand.eval.outside - (cand.eval.d_b > 0.0 ? cand.eval.d_b : 0.0) <= lost)) {
-					lost_now = true;
-					break;
-				}
-				cross_forward(p_c, r_st, b, snap);
-				r_st.gate = cand.gate;
-				r_st.link = cand.link;
-				e = cand.eval;
-			} else if (e.behind_a) {
-				const int64_t a = r_st.gate;
-				Best cand;
-				for (int64_t i = p_c.prev_start[(size_t)a]; i < p_c.prev_start[(size_t)a + 1]; ++i) {
-					const int64_t p = p_c.prev[(size_t)i];
-					const int64_t links = link_count(p_c, p);
-					for (int64_t k = 0; k < links; ++k) {
-						if (sector_end(p_c, p, k) != a) {
-							continue;
-						}
-						SectorEval pe;
-						eval_sector(p_c, p, k, point, pe);
-						if (!cand.found || pe.outside < cand.eval.outside) {
-							cand.gate = p;
-							cand.link = k;
-							cand.eval = pe;
-							cand.found = true;
-						}
-					}
-				}
-				// The distance behind the candidate's start gate is left out: the walk crosses that gate next.
-				if (!(cand.found && cand.eval.outside - (cand.eval.d_a < 0.0 ? -cand.eval.d_a : 0.0) <= lost)) {
-					lost_now = true;
-					break;
-				}
-				cross_backward(p_c, r_st, a, snap);
-				r_st.gate = cand.gate;
-				r_st.link = cand.link;
-				e = cand.eval;
-			} else {
-				break;
-			}
-		}
-		// Step 3: beyond lost_distance the kart is off course; s and distance are held and nothing more is credited.
-		if (lost_now || !(e.outside <= lost)) {
-			r_st.off_course = true;
-			held = true;
-		}
+		held = walk_sectors(p_c, p_tuning.lost_distance, r_st, point, e, snap);
+		r_st.off_course = held;
 	}
-	if (!held || snap) {
-		// Steps 4-5: raw progress, then the smoothed distance (snap on a rejected or backward line crossing).
-		r_st.s = sector_s(p_c, r_st.gate, r_st.link, e.t);
-		const double raw = raw_distance(p_c, r_st);
-		if (snap) {
-			r_st.distance = raw;
-			r_st.snapped = true;
-		} else {
-			const double allow = p_tuning.progress_rate_cap * moved + p_tuning.progress_slack;
-			double delta = raw - prev;
-			delta = delta < -allow ? -allow : (delta > allow ? allow : delta);
-			r_st.distance = prev + delta;
-		}
+	// An off-course tick holds s and distance, even when the walk snapped on a crossing before it got lost (story 031 revise).
+	if (!held) {
+		smooth_distance(p_c, p_tuning, r_st, e, prev, moved, snap);
 	}
-	// Step 6: wrong way from the distance change; a snap tick and a held tick add nothing.
-	if (!held && !snap) {
-		wrong_way_update(p_tuning, r_st, r_st.distance - prev);
-	}
-	// Step 7: the safe gate.
-	if (p_safe) {
-		r_st.safe_gate = r_st.gate;
-	}
+	finish_tick(p_tuning, r_st, prev, held, snap, p_safe);
 }
 
 bool relocate_progress(const CourseTables &p_c, ProgressState &r_st, int64_t p_gate, int64_t p_link, const Vector3 &p_position) {
@@ -610,6 +725,10 @@ bool relocate_progress(const CourseTables &p_c, ProgressState &r_st, int64_t p_g
 	r_st.line_crossed = 0;
 	r_st.crossing_rejected = false;
 	r_st.full_searched = false;
+	// A relocated kart starts the wrong-way rule afresh (story 031 revise, provisional: story 032 owns respawn).
+	r_st.back_run = 0.0;
+	r_st.forward_run = 0.0;
+	r_st.wrong_way = false;
 	r_st.s = sector_s(p_c, p_gate, p_link, e.t);
 	r_st.distance = raw_distance(p_c, r_st);
 	r_st.snapped = true;

@@ -30,10 +30,17 @@ const T_LOST: float = 4.0
 const T_LOCATE: float = 20.0
 # Drive step (m) and comparison tolerances.
 const STEP_M: float = 0.5
+# Fine step (m) for the fork and merge continuity check, and its bound: |ds - r x moved| per fine step, r from the fixture.
+const FINE_STEP_M: float = 0.1
+const CONT_TOL: float = 0.06
+# The line-crossing tick's dd is within this fraction of the mean dd of the 3 ticks either side.
+const LINE_DD_REL_TOL: float = 0.05
+# A gate_s past lap_length by less than this is float32 rounding the loader tolerates (GATE_S_LAP_TOLERANCE is 1e-3).
+const S_FLOAT32_SLOP: float = 5e-4
 const TOL: float = 1e-4
 const LOOSE_TOL: float = 1e-3
-# Largest ds per metre driven on the fixtures (the sector fraction of 45-degree gates, and the chord's main-covered ratio).
-const S_RATE_BOUND: float = 2.0
+# Kart B of the determinism trace drives this far (m) outside kart A's line, inside the corridor.
+const TRACE_LANE_M: float = 2.0
 
 const EXPECTED_COURSE_KEYS: Array[String] = ["schema_version", "lap_length", "gate_origin", "gate_right", "gate_up", "gate_fwd",
 	"gate_half", "gate_s", "gate_group", "gate_next_start", "gate_next", "gate_prev_start", "gate_prev", "key_groups"]
@@ -185,15 +192,16 @@ func step(rt: CourseRuntime, p: CourseProgress, pos: Vector3, moved: float, slot
 		"s": p.get_s(), "ds": p.get_s() - before_s, "gate": p.get_gate(), "link": p.get_link(), "lap": p.get_lap(),
 		"key": p.get_key_next(), "snap": p.was_snapped(), "off": p.is_off_course(), "line": p.get_line_crossed(),
 		"rejected": p.is_crossing_rejected(), "full": p.was_full_searched(), "safe_gate": p.get_safe_gate(),
-		"ww": p.is_wrong_way(), "back": p.get_back_run()}
+		"ww": p.is_wrong_way(), "back": p.get_back_run(), "fwd": p.get_forward_run()}
 	_tick += 1
 	return rec
 
 
-## Drives the ring from angle th0 to th1 (radians) in steps of about STEP_M; one record per tick.
-func drive_ring(rt: CourseRuntime, p: CourseProgress, th0: float, th1: float, radius: float = RING_R, slot: int = 0) -> Array[Dictionary]:
+## Drives the ring from angle th0 to th1 (radians) in steps of about step_m; one record per tick.
+func drive_ring(rt: CourseRuntime, p: CourseProgress, th0: float, th1: float, radius: float = RING_R, slot: int = 0,
+		step_m: float = STEP_M) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var n: int = maxi(1, ceili(absf(th1 - th0) * radius / STEP_M))
+	var n: int = maxi(1, ceili(absf(th1 - th0) * radius / step_m))
 	var last: Vector3 = ring_point(th0, radius)
 	for i in range(1, n + 1):
 		var pos: Vector3 = ring_point(lerpf(th0, th1, float(i) / float(n)), radius)
@@ -202,10 +210,10 @@ func drive_ring(rt: CourseRuntime, p: CourseProgress, th0: float, th1: float, ra
 	return out
 
 
-## Drives the straight line from a to b in steps of about STEP_M.
-func drive_line(rt: CourseRuntime, p: CourseProgress, a: Vector3, b: Vector3) -> Array[Dictionary]:
+## Drives the straight line from a to b in steps of about step_m.
+func drive_line(rt: CourseRuntime, p: CourseProgress, a: Vector3, b: Vector3, step_m: float = STEP_M) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var n: int = maxi(1, ceili(a.distance_to(b) / STEP_M))
+	var n: int = maxi(1, ceili(a.distance_to(b) / step_m))
 	var last: Vector3 = a
 	for i in range(1, n + 1):
 		var pos: Vector3 = a.lerp(b, float(i) / float(n))
@@ -376,38 +384,44 @@ func test_fraction_is_monotone_along_a_sector() -> void:
 
 
 func test_s_is_continuous_through_a_fork_and_a_merge() -> void:
-	# Arrange: drive the arc to gate 2, the chord branch through gate 8, and merge at gate 4.
-	var rt: CourseRuntime = runtime(ring_course())
+	# Arrange: drive the arc to gate 2, the chord branch through gate 8, and merge at gate 4, in fine steps.
+	var c: CourseData = ring_course()
+	var rt: CourseRuntime = runtime(c)
 	var p: CourseProgress = CourseProgress.new()
-	var recs: Array[Dictionary] = drive_ring(rt, p, 0.0, ring_angle(2))
-	var chord_end: Vector3 = ring_point(ring_angle(4))
-	recs.append_array(drive_line(rt, p, ring_point(ring_angle(2)), chord_end))
-	recs.append_array(drive_ring(rt, p, ring_angle(4), ring_angle(4) + 0.25))
-	# Assert: no s step larger than the rate bound over the distance driven since the last update that was not held, never a
-	# snap, never a hold longer than one tick (the fork re-picks the branch by the local search); the cursor took the branch.
-	var gates: Array[int] = []
+	var recs: Array[Dictionary] = drive_ring(rt, p, 0.0, ring_angle(2), RING_R, 0, FINE_STEP_M)
+	recs.append_array(drive_line(rt, p, ring_point(ring_angle(2)), ring_point(ring_angle(4)), FINE_STEP_M))
+	recs.append_array(drive_ring(rt, p, ring_angle(4), ring_angle(4) + 0.25, RING_R, 0, FINE_STEP_M))
+	# Assert: every tick: no snap, |dd| within allow; s moves at the sector's rate r within CONT_TOL per fine step (over the
+	# distance driven since the last tick not held: the fork costs one held tick, then the local search takes the branch),
+	# including the ticks where the cursor moves to gate 8 and to gate 4. The cursor took the branch.
 	var held_run: int = 0
 	var pending: float = 0.0
+	var checked_transitions: int = 0
+	var last_gate: int = 0
 	for r in recs:
 		pending += float(r["moved"])
 		assert_bool(r["snap"]).is_false()
+		assert_float(absf(r["dd"])).is_less_equal(allow(r["moved"]) + TOL)
 		held_run = held_run + 1 if r["off"] else 0
 		assert_int(held_run).is_less_equal(1)
-		if not r["off"]:
-			assert_float(absf(r["ds"])).is_less_equal(S_RATE_BOUND * pending + TOL)
-			pending = 0.0
-		if gates.is_empty() or gates[-1] != r["gate"]:
-			gates.append(r["gate"])
-	assert_array(gates).is_equal([0, 1, 2, BRANCH_GATE, 4])
+		if r["off"]:
+			continue
+		var rate: float = sector_rate(c, r["gate"], r["link"])
+		assert_float(absf(float(r["ds"]) - rate * pending)).is_less_equal(CONT_TOL * pending / FINE_STEP_M)
+		if int(r["gate"]) != last_gate and (int(r["gate"]) == BRANCH_GATE or int(r["gate"]) == 4):
+			checked_transitions += 1
+		last_gate = int(r["gate"])
+		pending = 0.0
+	assert_int(checked_transitions).is_equal(2)
+	assert_array(gate_sequence(recs)).is_equal([0, 1, 2, BRANCH_GATE, 4])
 	assert_int(p.get_key_next()).is_equal(2)
 	# And the main road through the same fork is continuous too.
 	var q: CourseProgress = CourseProgress.new()
-	var main: Array[Dictionary] = drive_ring(rt, q, 0.0, ring_angle(4) + 0.25)
+	var main: Array[Dictionary] = drive_ring(rt, q, 0.0, ring_angle(4) + 0.25, RING_R, 0, FINE_STEP_M)
 	for r in main:
-		assert_float(absf(r["ds"])).is_less_equal(S_RATE_BOUND * float(r["moved"]) + TOL)
 		assert_bool(r["off"]).is_false()
+		assert_float(absf(float(r["ds"]) - sector_rate(c, r["gate"], r["link"]) * float(r["moved"]))).is_less_equal(CONT_TOL)
 	assert_int(q.get_gate()).is_equal(4)
-
 
 func test_a_tie_at_the_fork_goes_to_the_lowest_link() -> void:
 	# Arrange: a kart on the gate-2 centre line, inside both next corridors just past gate 2 (GDD E14).
@@ -458,7 +472,8 @@ func test_distance_moves_at_most_allow_and_is_continuous_across_a_valid_line_cro
 	var recs: Array[Dictionary] = drive_ring(rt, p, 0.0, 2.2 * TAU)
 	# Assert
 	var lines: int = 0
-	for r in recs:
+	for i in recs.size():
+		var r: Dictionary = recs[i]
 		assert_bool(r["snap"]).is_false()
 		assert_bool(r["off"]).is_false()
 		assert_float(absf(r["dd"])).is_less_equal(allow(r["moved"]) + TOL)
@@ -466,8 +481,11 @@ func test_distance_moves_at_most_allow_and_is_continuous_across_a_valid_line_cro
 		assert_int(r["safe_gate"]).is_equal(r["gate"])
 		if r["line"] == 1:
 			lines += 1
-			# Continuous: the step across the line is an ordinary step (s rate near a 45-degree gate is about 1.11).
-			assert_float(r["dd"]).is_less_equal(S_RATE_BOUND * float(r["moved"]))
+			# Continuous: the crossing tick's dd is within 5 % of the mean dd of the 3 ticks either side.
+			var mean: float = 0.0
+			for j: int in [i - 3, i - 2, i - 1, i + 1, i + 2, i + 3]:
+				mean += float(recs[j]["dd"]) / 6.0
+			assert_float(absf(float(r["dd"]) - mean)).is_less_equal(LINE_DD_REL_TOL * mean)
 	assert_int(lines).is_equal(2)
 	assert_int(p.get_lap()).is_equal(3)
 	assert_int(p.get_rejected_crossings()).is_equal(0)
@@ -761,17 +779,292 @@ func test_respawn_at_gate0_wrapped_respawn_changes_neither_progress_nor_lap() ->
 	assert_int(p.get_lap()).is_equal(2)
 
 
-func test_two_runs_give_identical_progress_traces() -> void:
-	# Arrange / Act
-	var traces: Array[PackedFloat64Array] = []
-	for run in 2:
-		_tick = 0
-		var rt: CourseRuntime = runtime(ring_course())
-		var p: CourseProgress = CourseProgress.new()
-		var trace: PackedFloat64Array = PackedFloat64Array()
-		for r in drive_ring(rt, p, 0.0, 1.3 * TAU):
-			trace.append(r["d"])
-			trace.append(r["s"])
-		traces.append(trace)
+# --- story 031 revise -----------------------------------------------------------------------------------------------------
+
+func test_a_crossing_that_snaps_then_gets_lost_holds_distance() -> void:
+	# Arrange: keys 2 and 4 only, relocated behind the line at 340 degrees (a forward line crossing will be rejected).
+	var c: CourseData = ring_course()
+	var rt: CourseRuntime = runtime(c)
+	var p: CourseProgress = CourseProgress.new()
+	drive_ring(rt, p, 0.0, deg_to_rad(200.0))
+	assert_bool(rt.relocate(p, 7, 0, ring_point(deg_to_rad(340.0)))).is_true()
+	var held_d: float = p.get_distance()
+	# 30 m past gate 1 along its travel normal: inside gate 1's corridor (so gate 0 is crossed, rejected, a snap), but
+	# about 11 m from sector (1, 0)'s centre line (so the walk gets lost at gate 1).
+	var x1: Transform3D = c.gate_xform[1]
+	var target: Vector3 = Vector3(x1.origin.x, DRIVE_Y, x1.origin.z) - x1.basis.z * 30.0
+	# Act
+	var r: Dictionary = step(rt, p, target, STEP_M)
+	# Assert: the rejected crossing is counted, but the off-course tick holds distance (no snap applied).
+	assert_bool(r["rejected"]).is_true()
+	assert_bool(r["off"]).is_true()
+	assert_bool(r["snap"]).is_false()
+	assert_int(r["gate"]).is_equal(0)
+	assert_float(r["d"]).is_equal(held_d)
+
+
+func test_relocate_resets_the_wrong_way_state() -> void:
+	# Arrange: wrong way set, then 1 m forward (back_run 9, forward_run 1).
+	var rt: CourseRuntime = runtime(straight_course())
+	var p: CourseProgress = CourseProgress.new()
+	assert_bool(rt.relocate(p, 2, 0, straight_point(-50.0))).is_true()
+	for i in range(1, 11):
+		step(rt, p, straight_point(-50.0 + float(i)), 1.0)
+	step(rt, p, straight_point(-41.0), 1.0)
+	assert_bool(p.is_wrong_way()).is_true()
+	assert_float(p.get_forward_run()).is_greater(0.0)
+	# Act
+	assert_bool(rt.relocate(p, 3, 0, straight_point(-70.0))).is_true()
 	# Assert
-	assert_array(traces[0]).is_equal(traces[1])
+	assert_bool(p.is_wrong_way()).is_false()
+	assert_float(p.get_back_run()).is_equal(0.0)
+	assert_float(p.get_forward_run()).is_equal(0.0)
+
+
+func test_off_course_search_ties_go_to_the_lowest_gate_then_link() -> void:
+	# Arrange: cursor gate 2, off course; slot 0 on a tick that is not its full-search tick.
+	var c: CourseData = ring_course()
+	var rt: CourseRuntime = runtime(c)
+	var p: CourseProgress = CourseProgress.new()
+	drive_ring(rt, p, 0.0, deg_to_rad(100.0))
+	var centre: Vector3 = Vector3(0.0, DRIVE_Y, 0.0)
+	step(rt, p, centre, STEP_M)
+	while _tick % T_INTERVAL == 0:
+		step(rt, p, centre, STEP_M)
+	# On gate 2's plane and centre line: sectors (1, 0), (2, 0) and (2, 1) are all inside (outside 0). The local search
+	# evaluates gate 2 first; the tie still goes to the lowest gate, then link, as in the full search and the builder.
+	var on_plane: Vector3 = ring_point(ring_angle(2))
+	for sec: Vector2i in [Vector2i(1, 0), Vector2i(2, 0), Vector2i(2, 1)]:
+		assert_float(rt.sector_outside(sec.x, sec.y, on_plane)).is_equal(0.0)
+	# Act
+	var r: Dictionary = step(rt, p, on_plane, STEP_M)
+	# Assert
+	assert_bool(r["off"]).is_false()
+	assert_bool(r["full"]).is_false()
+	assert_that(Vector2i(r["gate"], r["link"])).is_equal(Vector2i(1, 0))
+	assert_that(rt.sector_of(on_plane)).is_equal(Vector2i(1, 0))
+	assert_that(ref_sector_of(c, on_plane)).is_equal(Vector2i(1, 0))
+
+
+func test_queries_refuse_a_non_finite_position() -> void:
+	# Arrange
+	var rt: CourseRuntime = runtime(ring_course())
+	# Act / Assert: -1.0 and (-1, -1), never NaN.
+	for bad: Vector3 in [Vector3(NAN, DRIVE_Y, 0.0), Vector3(INF, DRIVE_Y, 0.0), Vector3(0.0, -INF, 0.0)]:
+		assert_float(rt.sector_fraction(0, 0, bad)).is_equal(-1.0)
+		assert_float(rt.sector_outside(0, 0, bad)).is_equal(-1.0)
+		assert_that(rt.sector_of(bad)).is_equal(Vector2i(-1, -1))
+
+
+func test_validation_refuses_unknown_key_groups_duplicate_and_self_links() -> void:
+	# Arrange
+	var unknown_key: Dictionary = ring_course().pack_native()
+	unknown_key["key_groups"] = PackedInt32Array([2, 4, 42])
+	var duplicate: Dictionary = ring_course().pack_native()
+	var dup_next: Array[PackedInt32Array] = csr([[1], [2], [3, 3], [4], [5], [6], [7], [0], [4]])
+	duplicate["gate_next_start"] = dup_next[0]
+	duplicate["gate_next"] = dup_next[1]
+	var self_link: Dictionary = ring_course().pack_native()
+	var self_next: Array[PackedInt32Array] = csr([[1], [2], [3, BRANCH_GATE], [4], [5], [6, 5], [7], [0], [4]])
+	self_link["gate_next_start"] = self_next[0]
+	self_link["gate_next"] = self_next[1]
+	var near_lap: CourseData = ring_course()
+	near_lap.gate_s[7] = near_lap.lap_length + S_FLOAT32_SLOP
+	var past_lap: CourseData = ring_course()
+	past_lap.gate_s[7] = past_lap.lap_length + 0.01
+	# Act / Assert
+	assert_str(CourseRuntime.validate_packed(unknown_key)).contains("key_groups")
+	assert_str(CourseRuntime.validate_packed(unknown_key)).contains("42")
+	assert_str(CourseRuntime.validate_packed(duplicate)).contains("twice")
+	assert_str(CourseRuntime.validate_packed(self_link)).contains("itself")
+	# gate_s is float32 against a double lap_length: within the tolerance it passes, beyond it is refused.
+	assert_float(float(near_lap.pack_native()["gate_s"][7])).is_greater(near_lap.lap_length)
+	assert_str(CourseRuntime.validate_packed(near_lap.pack_native())).is_empty()
+	assert_str(CourseRuntime.validate_packed(past_lap.pack_native())).contains("gate_s")
+
+
+func test_backward_walk_through_ordinary_gates_and_a_merge() -> void:
+	# Arrange
+	var rt: CourseRuntime = runtime(ring_course())
+	var p: CourseProgress = CourseProgress.new()
+	drive_ring(rt, p, 0.0, deg_to_rad(200.0))
+	assert_int(p.get_key_next()).is_equal(2)
+	# Act 1: backward on the main road, 200 to 100 degrees.
+	var back: Array[Dictionary] = drive_ring(rt, p, deg_to_rad(200.0), deg_to_rad(100.0))
+	# Assert: gates 4, 3, 2 in turn (at the merge the tie goes to gate 3, the lowest); no snap, every step within allow;
+	# key 4 un-crossed; wrong way set on the tick the backward distance first reaches wrong_way_distance.
+	assert_array(gate_sequence(back)).is_equal([4, 3, 2])
+	var back_sum: float = 0.0
+	var set_seen: bool = false
+	for r in back:
+		assert_bool(r["snap"]).is_false()
+		assert_bool(r["off"]).is_false()
+		assert_float(absf(r["dd"])).is_less_equal(allow(r["moved"]) + TOL)
+		back_sum -= float(r["dd"])
+		if r["ww"] and not set_seen:
+			set_seen = true
+			assert_float(back_sum).is_greater_equal(T_WW_DISTANCE)
+			assert_float(back_sum + float(r["dd"])).is_less(T_WW_DISTANCE)
+		assert_bool(r["ww"]).is_equal(back_sum >= T_WW_DISTANCE)
+	assert_bool(set_seen).is_true()
+	assert_int(p.get_key_next()).is_equal(1)
+	# Act 2: a plane crossed backward far outside the gate (gate 2, a key) credits nothing.
+	var far: Dictionary = step(rt, p, ring_point(deg_to_rad(85.0), RING_R + 20.0), 1.0)
+	assert_bool(far["off"]).is_true()
+	assert_int(far["gate"]).is_equal(2)
+	assert_int(far["key"]).is_equal(1)
+	# Act 3: backward through the merge along the chord: from past gate 4 back to near gate 2.
+	var q: CourseProgress = CourseProgress.new()
+	drive_ring(rt, q, 0.0, deg_to_rad(200.0))
+	var chord: Array[Dictionary] = drive_ring(rt, q, deg_to_rad(200.0), ring_angle(4))
+	chord.append_array(drive_line(rt, q, ring_point(ring_angle(4)), ring_point(ring_angle(2)).lerp(ring_point(ring_angle(4)), 0.1)))
+	# Assert: at the merge both predecessor sectors contain the crossing point (outside 0), so ADR-0004's tie rule takes
+	# gate 3; one tick off course on the chord, then the local search (links taken either way) finds the branch sector.
+	assert_array(gate_sequence(chord)).is_equal([4, 3, BRANCH_GATE, 2])
+	var held_run: int = 0
+	for r in chord:
+		assert_bool(r["snap"]).is_false()
+		assert_float(absf(r["dd"])).is_less_equal(allow(r["moved"]) + TOL)
+		held_run = held_run + 1 if r["off"] else 0
+		assert_int(held_run).is_less_equal(1)
+	assert_int(q.get_key_next()).is_equal(1)
+
+
+func test_full_search_recovers_onto_the_branch_and_reads_the_wrap() -> void:
+	# Arrange (a): lap 1, no key, cursor gate 0, off course at the centre.
+	var rt: CourseRuntime = runtime(ring_course())
+	var p: CourseProgress = CourseProgress.new()
+	drive_ring(rt, p, 0.0, deg_to_rad(20.0))
+	var centre: Vector3 = Vector3(0.0, DRIVE_Y, 0.0)
+	step(rt, p, centre, STEP_M)
+	# Act (a): reappear on the chord past gate 8 (sector (8, 0)), more than 2 links from gate 0.
+	var on_branch: Vector3 = ring_point(ring_angle(2)).lerp(ring_point(ring_angle(4)), 0.75)
+	var found: Dictionary = recover(rt, p, on_branch, 0)
+	# Assert (a): the full search found it; nothing credited.
+	assert_bool(found["full"]).is_true()
+	assert_that(Vector2i(found["gate"], found["link"])).is_equal(Vector2i(BRANCH_GATE, 0))
+	assert_int(found["key"]).is_equal(0)
+	assert_int(found["lap"]).is_equal(1)
+	assert_int(found["line"]).is_equal(0)
+	# Arrange (b): lap 1, key_next 0, cursor gate 3 (placed there), off course.
+	var q: CourseProgress = CourseProgress.new()
+	assert_bool(rt.relocate(q, 3, 0, ring_point(deg_to_rad(150.0)))).is_true()
+	var held_d: float = q.get_distance()
+	step(rt, q, centre, STEP_M)
+	# Act (b): reappear behind the line at 340 degrees, sector (7, 0), only by the full search.
+	var behind: Dictionary = recover(rt, q, ring_point(deg_to_rad(340.0)), 0)
+	assert_bool(behind["full"]).is_true()
+	assert_that(Vector2i(behind["gate"], behind["link"])).is_equal(Vector2i(7, 0))
+	# Assert (b): s is read across the wrap (s - lap_length): distance moves down towards it and never climbs.
+	var target: float = float(behind["s"]) - TAU * RING_R
+	assert_float(float(behind["d"])).is_less_equal(held_d)
+	var last: float = float(behind["d"])
+	for i in 20:
+		var r: Dictionary = step(rt, q, ring_point(deg_to_rad(340.0)), 10.0)
+		assert_float(float(r["d"])).is_less_equal(last)
+		last = float(r["d"])
+	assert_float(last).is_equal_approx(target, TOL)
+	assert_int(q.get_lap()).is_equal(1)
+
+
+func test_progress_trace_is_identical_across_runs_and_slot_orders() -> void:
+	# Arrange: three karts through the fork, the merge, off course, a full search and a local search; wrong way on one.
+	var paths: Array[PackedVector3Array] = trace_paths()
+	var orders: Array = [[0, 1, 2], [2, 0, 1]]
+	var traces: Array = []
+	# Act: one shared runtime per run; run 2 steps the karts in another slot order.
+	for order: Array in orders:
+		var rt: CourseRuntime = runtime(ring_course())
+		var karts: Array[CourseProgress] = [CourseProgress.new(), CourseProgress.new(), CourseProgress.new()]
+		var run: Array[PackedFloat64Array] = [PackedFloat64Array(), PackedFloat64Array(), PackedFloat64Array()]
+		for t in paths[0].size():
+			for slot: int in order:
+				var pos: Vector3 = paths[slot][t]
+				var moved: float = 0.0 if t == 0 else paths[slot][t - 1].distance_to(pos)
+				var k: CourseProgress = karts[slot]
+				rt.progress(k, pos, moved, true, t, slot)
+				run[slot].append_array(PackedFloat64Array([k.get_gate(), k.get_link(), k.get_key_next(), k.get_lap(),
+					k.get_s(), k.get_distance(), k.get_back_run(), k.get_forward_run(), k.get_invalid_wraps(),
+					k.get_rejected_crossings(), k.get_safe_gate(), k.get_line_crossed(), float(k.is_wrong_way()),
+					float(k.is_off_course()), float(k.is_crossing_rejected()), float(k.was_snapped()),
+					float(k.was_full_searched())]))
+		traces.append(run)
+	# Assert: per slot, identical traces; and the scripted events happened.
+	for slot in 3:
+		assert_array(traces[1][slot]).is_equal(traces[0][slot])
+	var a: PackedFloat64Array = traces[0][0]
+	var stride: int = 17
+	var saw: Dictionary = {"branch": false, "full": false, "off": false}
+	for i in range(0, a.size(), stride):
+		saw["branch"] = saw["branch"] or int(a[i]) == BRANCH_GATE
+		saw["off"] = saw["off"] or a[i + 13] > 0.5
+		saw["full"] = saw["full"] or a[i + 16] > 0.5
+	assert_dict(saw).is_equal({"branch": true, "full": true, "off": true})
+	var c3: PackedFloat64Array = traces[0][2]
+	var wrong: bool = false
+	for i in range(0, c3.size(), stride):
+		wrong = wrong or c3[i + 12] > 0.5
+	assert_bool(wrong).is_true()
+
+
+# --- revise helpers -------------------------------------------------------------------------------------------------------
+
+## Distinct consecutive cursor gates of [param recs].
+static func gate_sequence(recs: Array[Dictionary]) -> Array[int]:
+	var out: Array[int] = []
+	for r in recs:
+		if out.is_empty() or out[-1] != int(r["gate"]):
+			out.append(int(r["gate"]))
+	return out
+
+
+## ds per metre for sector (g, link k) from the fixture: (s_b - s_a) / |o_b - o_a| (s_b = lap_length on the line).
+static func sector_rate(c: CourseData, g: int, k: int) -> float:
+	var b: int = c.gate_next[c.gate_next_start[g] + k]
+	var s_b: float = c.lap_length if c.gate_group[b] == CourseData.LAP_GROUP else float(c.gate_s[b])
+	var oa: Vector3 = c.gate_xform[g].origin
+	var ob: Vector3 = c.gate_xform[b].origin
+	return (s_b - float(c.gate_s[g])) / Vector2(ob.x - oa.x, ob.z - oa.z).length()
+
+
+## Steps [param p] at [param pos] until it is back on course (at most two search intervals); the record of that tick.
+func recover(rt: CourseRuntime, p: CourseProgress, pos: Vector3, slot: int) -> Dictionary:
+	for i in 2 * T_INTERVAL:
+		var r: Dictionary = step(rt, p, pos, STEP_M, slot)
+		if not r["off"]:
+			return r
+	assert_bool(true).override_failure_message("never recovered").is_false()
+	return {}
+
+
+## Three scripted paths of equal length (ring points, padded with the last point).
+static func trace_paths() -> Array[PackedVector3Array]:
+	var a: PackedVector3Array = PackedVector3Array()
+	for i in 181:
+		a.append(ring_point(ring_angle(2) * float(i) / 180.0))
+	for i in range(1, 227):
+		a.append(ring_point(ring_angle(2)).lerp(ring_point(ring_angle(4)), float(i) / 226.0))
+	for i in range(1, 41):
+		a.append(ring_point(ring_angle(4) + deg_to_rad(20.0) * float(i) / 40.0))
+	for i in 3:
+		a.append(Vector3(0.0, DRIVE_Y, 0.0))
+	for i in 12:
+		a.append(ring_point(deg_to_rad(320.0)))
+	for i in 2:
+		a.append(Vector3(0.0, DRIVE_Y, 0.0))
+	for i in 4:
+		a.append(ring_point(deg_to_rad(330.0)))
+	var b: PackedVector3Array = PackedVector3Array()
+	for v in a:
+		var h: float = Vector2(v.x, v.z).length()
+		b.append(v if h < 1.0 else Vector3(v.x * (h + TRACE_LANE_M) / h, v.y, v.z * (h + TRACE_LANE_M) / h))
+	var c: PackedVector3Array = PackedVector3Array()
+	for i in 361:
+		c.append(ring_point(deg_to_rad(300.0) * float(i) / 360.0))
+	for i in range(1, 61):
+		c.append(ring_point(deg_to_rad(300.0 - 50.0 * float(i) / 60.0)))
+	for i in 3:
+		c.append(Vector3(0.0, DRIVE_Y, 0.0))
+	while c.size() < a.size():
+		c.append(ring_point(deg_to_rad(100.0)))
+	return [a, b, c]

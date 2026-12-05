@@ -24,7 +24,8 @@ constexpr int64_t COURSE_SCHEMA_VERSION = 1;
 constexpr int64_t TUNING_SCHEMA_VERSION = 1;
 /// Most gate crossings one progress update walks (ADR-0004 section 4 step 2; GDD E15). A safety bound, not tuning.
 constexpr int MAX_SECTOR_STEPS = 8;
-/// Links each way around the cursor that an off-course kart's local search covers (ADR-0004 section 4 step 3).
+/// Links around the cursor gate, each taken either way, that an off-course kart's local search covers (ADR-0004 section 4
+/// step 3).
 constexpr int LOCAL_SEARCH_LINKS = 2;
 /// The lap line's group id (CourseData.LAP_GROUP).
 constexpr int32_t LAP_GROUP = 0;
@@ -35,6 +36,8 @@ constexpr double FRACTION_EPSILON = 1e-5;
 constexpr double AXIS_UNIT_TOLERANCE = 1e-3;
 /// Length below which an interpolated gate axis is not renormalised (gate a's axis is used). A numeric guard.
 constexpr double AXIS_LENGTH_EPSILON = 1e-12;
+/// Most (m) a packed gate_s may exceed lap_length: gate_s is float32, lap_length double. A numeric guard.
+constexpr double GATE_S_LAP_TOLERANCE = 1e-3;
 
 /// The gate tables of one course, copied from the packed CourseData at load time. Never read from a Variant per tick.
 struct CourseTables {
@@ -137,7 +140,8 @@ bool sector_valid(const CourseTables &p_tables, int64_t p_gate, int64_t p_link);
 /// Fraction and outside distance of sector (p_gate, p_link) at `p_point` (x, y, z). The sector must be valid.
 void eval_sector(const CourseTables &p_tables, int64_t p_gate, int64_t p_link, const double p_point[3], SectorEval &r_eval);
 /// Full search over every sector: the smallest outside distance, ties to the lowest gate, then the lowest link (the builder's
-/// `_sector_of`). Writes (-1, -1) and +inf when every sector is degenerate at the point.
+/// `_sector_of`). Every search here (walk candidates, the off-course local and full searches) breaks ties by (gate, link)
+/// explicitly, whatever order it evaluates in. Writes (-1, -1) and +inf when every sector is degenerate at the point.
 void full_search(const CourseTables &p_tables, const godot::Vector3 &p_position, int64_t &r_gate, int64_t &r_link, double &r_outside);
 /// One progress update (ADR-0004 section 4 steps 1-7) after the kart's body step. `p_moved` is the distance travelled this tick
 /// (negative reads as 0), `p_safe` the caller's safe flag, `p_tick` and `p_slot` drive the staggered full search. A non-finite

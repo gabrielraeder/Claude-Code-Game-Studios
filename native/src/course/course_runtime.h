@@ -53,13 +53,14 @@ public:
 	/// False (refused) when unbuilt, on a null `p`, an invalid sector or a non-finite position.
 	bool relocate(const Ref<CourseProgress> &p_progress, int64_t p_sector_gate, int64_t p_sector_link, const Vector3 &p_position);
 	/// GDScript: `sector_of(position: Vector3) -> Vector2i`. Tools and tests: the full search (gate, link) with the smallest
-	/// outside distance, the builder's `_sector_of` rule. (-1, -1) when every sector is degenerate there, or refused when unbuilt.
+	/// outside distance, the builder's `_sector_of` rule. (-1, -1) when every sector is degenerate there, or refused when
+	/// unbuilt or the position is not finite.
 	Vector2i sector_of(const Vector3 &p_position) const;
 	/// GDScript: `sector_fraction(gate: int, link: int, position: Vector3) -> float`. Tools and tests: t in [0, 1] (GDD 4.1).
-	/// -1.0 (refused) when unbuilt or on an invalid sector.
+	/// -1.0 (refused) when unbuilt, on an invalid sector or a non-finite position.
 	double sector_fraction(int64_t p_gate, int64_t p_link, const Vector3 &p_position) const;
 	/// GDScript: `sector_outside(gate: int, link: int, position: Vector3) -> float`. Tools and tests: the outside distance (m),
-	/// measured per plane (GDD 4.1). -1.0 (refused) when unbuilt or on an invalid sector.
+	/// measured per plane (GDD 4.1). -1.0 (refused) when unbuilt, on an invalid sector or a non-finite position.
 	double sector_outside(int64_t p_gate, int64_t p_link, const Vector3 &p_position) const;
 
 protected:
