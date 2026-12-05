@@ -1,0 +1,91 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_frozen_frame_projects_golden_rows_onto_golden_track_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_frozen_frame_projects_golden_rows_onto_golden_track_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 51ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_frozen_frame_maps_branch_distance_onto_main_span[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_frozen_frame_maps_branch_distance_onto_main_span[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lap_counter_counts_a_lap_only_after_every_checkpoint[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lap_counter_counts_a_lap_only_after_every_checkpoint[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lap_counter_first_crossing_starts_lap_one_without_a_lap_time[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lap_counter_first_crossing_starts_lap_one_without_a_lap_time[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 1ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m2[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_lap_counter_first_crossing_starts_lap_one_without_a_lap_time' in res://tests/integration/parity/parity_gate_test.gd:127[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lap_counter_ignores_backward_moves_and_backward_wraps[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lap_counter_ignores_backward_moves_and_backward_wraps[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lap_counter_second_lap_time_is_measured_from_the_first_finish[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lap_counter_second_lap_time_is_measured_from_the_first_finish[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_yaw_convention_zero_faces_minus_z_and_positive_turns_left[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_yaw_convention_zero_faces_minus_z_and_positive_turns_left[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_full_steer_yaw_rate_follows_drive_state_law[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_full_steer_yaw_rate_follows_drive_state_law[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_time_reads_zero_in_countdown_and_one_tick_on_the_first_racing_tick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_time_reads_zero_in_countdown_and_one_tick_on_the_first_racing_tick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_row_text_uses_the_capture_header_columns_and_number_text[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_row_text_uses_the_capture_header_columns_and_number_text[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_guard_counter_counts_depenetrated_and_its_causes_per_tick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_guard_counter_counts_depenetrated_and_its_causes_per_tick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 0ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_diagnostics_sum_counters_per_track_over_vehicles[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_diagnostics_sum_counters_per_track_over_vehicles[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_diagnostics_finish_spread_over_finished_karts_only[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_diagnostics_finish_spread_over_finished_karts_only[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_run_follows_the_adapter_contract[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_run_follows_the_adapter_contract[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_timing_gate_lap_time_sector_splits_top_speed_within_tolerance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_timing_gate_lap_time_sector_splits_top_speed_within_tolerance[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 1ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128msolo_castle_circuit_bike lap_time error 0.040167[0m[38;2;173;216;230m	at 'test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance' in res://tests/integration/parity/parity_gate_test.gd:261[0m  [38;2;128;128;128msolo_castle_circuit_bike sector_splits error 0.275676[0m[38;2;173;216;230m	at 'test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance' in res://tests/integration/parity/parity_gate_test.gd:261[0m  [38;2;128;128;128msolo_castle_circuit_cart sector_splits error 0.310651[0m[38;2;173;216;230m	at 'test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance' in res://tests/integration/parity/parity_gate_test.gd:261[0m  [38;2;128;128;128msolo_dungeon_depths_bike lap_time error 0.054836[0m[38;2;173;216;230m	at 'test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance' in res://tests/integration/parity/parity_gate_test.gd:261[0m  [38;2;128;128;128msolo_dungeon_depths_bike sector_splits error 0.2875[0m[38;2;173;216;230m	at 'test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance' in res://tests/integration/parity/parity_gate_test.gd:261[0m  [38;2;128;128;128msolo_dungeon_depths_cart lap_time error 0.053067[0m[38;2;173;216;230m	at 'test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance' in res://tests/integration/parity/parity_gate_test.gd:261[0m  [38;2;128;128;128msolo_dungeon_depths_cart sector_splits error 0.234818[0m[38;2;173;216;230m	at 'test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance' in res://tests/integration/parity/parity_gate_test.gd:261[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_counts_gate_boosts_air_laps_and_stuck_within_tolerance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_counts_gate_boosts_air_laps_and_stuck_within_tolerance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_diagnostics_count_depenetrated_per_track_and_bot_spread_is_advisory[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/parity/parity_gate_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_diagnostics_count_depenetrated_per_track_and_bot_spread_is_advisory[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 17 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 104ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 17 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (17/17)[0m
+[38;2;233;150;122mTotal execution time: 104ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1320/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1320/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)

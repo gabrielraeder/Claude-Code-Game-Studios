@@ -1,0 +1,7 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+ok: res://tests/integration/parity/new_kart_adapter.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+ok: res://tests/integration/parity/parity_gate_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+ok: res://tools/parity/new_kart_diagnostics.gd
+ok: res://tests/integration/parity/parity_gate_test.gd

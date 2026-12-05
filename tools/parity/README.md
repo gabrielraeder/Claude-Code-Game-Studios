@@ -10,9 +10,15 @@ Driving & Drift AC-P1 against the AC-P2 tolerances.
 | `frozen_kart_adapter.gd` | Adapter for the frozen `KartSim` (runs `src/legacy/main.tscn`). |
 | `parity_report.py` | Metric report; `--mode noise-floor` (frozen kart) or `--mode gate` (a rebuilt kart). |
 | `parity_config.json` | Pilot settings, AC-P2 tolerances, the stuck rule, the headroom ratio. |
-| `run_parity.sh` | Runs an adapter on the 4 solo traces, then the report. `ADAPTER=` / `CONFIG=` select them. |
+| `run_parity.sh` | Runs an adapter on the 4 solo traces, then the report. `ADAPTER=` / `CONFIG=` select them; mode `new-kart` runs the story 026 adapter, the gate report and the diagnostics. |
+| `new_kart_diagnostics.gd` | Story 026: depenetrated guard events per track and the bot traces' finish spread (advisory). |
 
 ## Adapter contract for story 026
+
+The new-kart adapter (story 026) is `tests/integration/parity/new_kart_adapter.gd`, run by `run_parity.sh <dir> new-kart`
+(then `new_kart_diagnostics.gd`). It lives under `tests/` because it reads the DriveState drift state and the KartBody guard
+counters through RaceSim `debug_` seams, which story 068 (`tools/core_greps.sh`) allows only under `tests/` and `native/`, until
+Driving & Drift defines the `SNAP_DRIFT_STATE` packing and a production guard counter exists (provisional, owner batch).
 
 An adapter is a SceneTree script run as
 `godot --headless --fixed-fps 60 --path . -s <adapter> -- --golden=G.csv --golden-log=G.log

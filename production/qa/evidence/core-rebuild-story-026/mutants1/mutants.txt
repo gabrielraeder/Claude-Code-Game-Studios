@@ -1,0 +1,15 @@
+baseline failing: ['test_frozen_frame_projects_golden_rows_onto_golden_track_s', 'test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance']
+M1 new_kart_adapter.gd KILLED by test_lap_counter_counts_a_lap_only_after_every_checkpoint, test_lap_counter_ignores_backward_moves_and_backward_wraps, test_lap_counter_second_lap_time_is_measured_from_the_first_finish -> and checkpoint_s[next_checkpoint] < s:
+M2 new_kart_adapter.gd KILLED by test_lap_counter_counts_a_lap_only_after_every_checkpoint, test_lap_counter_second_lap_time_is_measured_from_the_first_finish -> lap = 1
+			_lap_start = 0.0
+M3 new_kart_adapter.gd SURVIVED -> if next_checkpoint < checkpoint_s.size() - 1:
+M4 new_kart_adapter.gd KILLED by test_yaw_convention_zero_faces_minus_z_and_positive_turns_left -> return atan2(h.x, -h.z)
+M5 new_kart_adapter.gd KILLED by test_full_steer_yaw_rate_follows_drive_state_law -> clampf(speed / stats.full_steer_speed
+M6 new_kart_adapter.gd KILLED by test_race_time_reads_zero_in_countdown_and_one_tick_on_the_first_racing_tick -> float(tick - countdown_ticks) * dt
+M7 new_kart_adapter.gd KILLED by test_row_text_uses_the_capture_header_columns_and_number_text -> String.num_scientific(pos.x), String.num_scientific(pos.y), String.num_scientific(pos.z),
+M8 new_kart_adapter.gd SURVIVED -> if (events & KartBody.EV_DEPEN_MOVER) != 0:
+M9 new_kart_adapter.gd KILLED by test_frozen_frame_maps_branch_distance_onto_main_span -> return float(path["s_in"]) + local
+M10 new_kart_adapter.gd SURVIVED -> var d2: float = p.distance_squared_to(a) + dy * dy
+M11 new_kart_diagnostics.gd KILLED by test_diagnostics_finish_spread_over_finished_karts_only -> if most > 0:
+M12 new_kart_diagnostics.gd KILLED by test_diagnostics_sum_counters_per_track_over_vehicles, test_gate_run_follows_the_adapter_contract -> var cut: int = rest.find("_")
+M13 new_kart_diagnostics.gd KILLED by test_diagnostics_sum_counters_per_track_over_vehicles -> t[k] = int(diag.get(k, 0))

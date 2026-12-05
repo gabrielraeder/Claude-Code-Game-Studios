@@ -1,0 +1,17 @@
+parity run solo_castle_circuit_cart: 2766 rows
+parity run solo_castle_circuit_bike: 2768 rows
+parity run solo_dungeon_depths_cart: 2663 rows
+parity run solo_dungeon_depths_bike: 2679 rows
+
+BELOW-FLOOR lap_time self_error=0.054836 tolerance=0.02
+BELOW-FLOOR sector_splits self_error=0.310651 tolerance=0.03
+BELOW-FLOOR drift_boosts self_error=1 tolerance=1
+OUTSIDE solo_castle_circuit_bike lap_time error=0.040167 tolerance=0.02
+OUTSIDE solo_castle_circuit_bike sector_splits error=0.275676 tolerance=0.03
+OUTSIDE solo_castle_circuit_cart sector_splits error=0.310651 tolerance=0.03
+OUTSIDE solo_dungeon_depths_bike lap_time error=0.054836 tolerance=0.02
+OUTSIDE solo_dungeon_depths_bike sector_splits error=0.2875 tolerance=0.03
+OUTSIDE solo_dungeon_depths_cart lap_time error=0.053067 tolerance=0.02
+OUTSIDE solo_dungeon_depths_cart sector_splits error=0.234818 tolerance=0.03
+FAIL
+run exit 1

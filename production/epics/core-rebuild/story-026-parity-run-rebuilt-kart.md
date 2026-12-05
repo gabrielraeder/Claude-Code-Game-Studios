@@ -1,12 +1,12 @@
 # Story 026: Parity run: rebuilt kart against the golden traces
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -55,13 +55,14 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+Changed by the story (commit `feat: Parity run of the rebuilt kart ... (core-rebuild story 026)`):
 
-- `tools/parity/new_kart_adapter.gd` (new), `tools/parity/run_parity.sh` (new-kart mode)
-- `tests/integration/parity/parity_gate_test.gd` (new)
-- `production/qa/evidence/core-rebuild-story-026/` (parity report)
-
----
+- `tests/integration/parity/new_kart_adapter.gd` (new, + `.uid`): the new-kart adapter (README contract). Under `tests/`, not `tools/`, as a provisional own call (option (a)): it reads DriveState drift state and KartBody guard counters through RaceSim `debug_` seams, which story 068's grep allows only under `tests/` and `native/`.
+- `tests/integration/parity/parity_gate_test.gd` (new, + `.uid`): 17 tests (adapter parts, diagnostics, contract, the three criteria on the retained run).
+- `tools/parity/new_kart_diagnostics.gd` (new, + `.uid`): depenetrated per track, bot finish spread (advisory). No debug seam.
+- `tools/parity/run_parity.sh`: `new-kart` mode (new adapter, gate report, diagnostics); unknown modes exit 2.
+- `tools/parity/README.md`: where the new-kart adapter lives and why; the two new rows.
+- `production/qa/evidence/core-rebuild-story-026/`: `parity-report.md` (verdict and diagnosis), `gap-diagnosis.md` + `gap_diagnosis.py`, `gate/` (the run, report, diagnostics), `gate-run1-lap-column-bug/` (history), `mutants.py` + `mutants1..3/`, `regression2/` + `regression2.txt`, `build_check.txt`, `core_greps.txt`, `parse.txt`, `gdunit-*.txt`.
 
 ## QA Test Cases
 

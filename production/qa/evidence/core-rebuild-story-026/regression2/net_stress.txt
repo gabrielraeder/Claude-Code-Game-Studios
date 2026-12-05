@@ -1,0 +1,27 @@
+host + 3 clients, 1 laps, out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-026/regression2/net_stress
+done in 61 s
+== [net-summary] lines ==
+role=client peer=243197142 place=1 finish=40.95 karts=4 | rtt_avg=4ms rtt_max=12ms view_delay=50ms | snaps/s=91.0 | extrap=0.0% | pred_err avg=0.029m max=10.673m | lag=0 jitter=0 loss=0% | lead_changes=3 lead_seq=0>1>0>1 | kb_out/s=11.3 kb_in/s=11.3
+role=client peer=1770752323 place=4 finish=45.51 karts=4 | rtt_avg=10ms rtt_max=14ms view_delay=50ms | snaps/s=89.7 | extrap=0.6% | pred_err avg=0.025m max=1.953m | lag=0 jitter=0 loss=0% | lead_changes=3 lead_seq=0>1>0>1 | kb_out/s=11.2 kb_in/s=11.3
+role=client peer=1903072309 place=3 finish=45.24 karts=4 | rtt_avg=4ms rtt_max=11ms view_delay=50ms | snaps/s=89.7 | extrap=1.9% | pred_err avg=0.029m max=10.673m | lag=0 jitter=0 loss=0% | lead_changes=3 lead_seq=0>1>0>1 | kb_out/s=11.2 kb_in/s=11.2
+role=host peer=1 place=2 finish=43.00 karts=4 | rtt_avg=0ms rtt_max=0ms view_delay=50ms | snaps/s=89.7 | extrap=0.0% | pred_err avg=0.028m max=10.673m | lag=0 jitter=0 loss=0% | lead_changes=3 lead_seq=0>1>0>1 | kb_out/s=33.7 kb_in/s=33.5
+
+processes with a summary: 4
+extrap %      avg 0.625   max 1.900
+pred_err avg  avg 0.028 m   max-of-avgs 0.029 m
+pred_err max  worst 10.673 m
+rtt avg (ms)  avg 4.500   rtt max worst 14.000
+view delay ms avg 50.000   max 50.000
+snaps/s       avg 90.025
+kb_out/s      host 33.7   client avg 11.233
+kb_in/s       host 33.5   client avg 11.267
+
+== lead-change agreement ==
+      4 3 0>1>0>1
+(distinct 'lead_changes lead_seq' values above; one line = all processes agree)
+
+== finished places ==
+1 40.95;2 43.00;3 45.24;4 45.51;
+
+== errors / warnings in logs ==
+(count: 0)

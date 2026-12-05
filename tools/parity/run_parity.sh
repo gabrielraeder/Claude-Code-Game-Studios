@@ -4,9 +4,12 @@
 # writes the metric report (tools/parity/parity_report.py) against those golden traces.
 # Adapter contract: tools/parity/README.md.
 #
-# Usage: tools/parity/run_parity.sh <outdir (must not exist)> [noise-floor|gate]
-# Env: GODOT (console exe), ADAPTER (res:// SceneTree adapter script, default the frozen kart;
-#      story 026 passes its own), CONFIG (pilot config, default tools/parity/parity_config.json),
+# Usage: tools/parity/run_parity.sh <outdir (must not exist)> [noise-floor|gate|new-kart]
+# new-kart (story 026): the default adapter is tests/integration/parity/new_kart_adapter.gd (the rebuilt KartBody + DriveState),
+#      the report runs in gate mode, then tools/parity/new_kart_diagnostics.gd writes diagnostics.json/.md (depenetrated
+#      per track, bot finish spread; advisory).
+# Env: GODOT (console exe), ADAPTER (res:// SceneTree adapter script, default the frozen kart, or the
+#      new kart in new-kart mode), CONFIG (pilot config, default tools/parity/parity_config.json),
 #      GOLDEN (golden folder), RUN_TIMEOUT (real seconds per run, 300).
 # Runs: castle_circuit and dungeon_depths with the cart and the bike, 1 lap, the game arguments
 # tools/capture_all_traces.sh used for the golden runs. Writes <outdir>/<name>.csv/.log/.meta.json,
@@ -16,10 +19,15 @@ OUT="${1:-}"
 MODE="${2:-noise-floor}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 GODOT="${GODOT:-C:/Godot/Godot_v4.8-beta3_win64_console.exe}"
-ADAPTER="${ADAPTER:-res://tools/parity/frozen_kart_adapter.gd}"
+case "$MODE" in
+	noise-floor|gate) DEFAULT_ADAPTER="res://tools/parity/frozen_kart_adapter.gd"; REPORT_MODE="$MODE" ;;
+	new-kart) DEFAULT_ADAPTER="res://tests/integration/parity/new_kart_adapter.gd"; REPORT_MODE="gate" ;;
+	*) echo "usage: run_parity.sh <outdir> [noise-floor|gate|new-kart]" >&2; exit 2 ;;
+esac
+ADAPTER="${ADAPTER:-$DEFAULT_ADAPTER}"
 CONFIG="${CONFIG:-res://tools/parity/parity_config.json}"
 GOLDEN="${GOLDEN:-production/qa/evidence/core-rebuild-story-001/golden}"
-if [ -z "$OUT" ]; then echo "usage: run_parity.sh <outdir> [noise-floor|gate]" >&2; exit 2; fi
+if [ -z "$OUT" ]; then echo "usage: run_parity.sh <outdir> [noise-floor|gate|new-kart]" >&2; exit 2; fi
 if [ -e "$OUT" ]; then echo "outdir exists: $OUT" >&2; exit 2; fi
 # Resolve the outdir against the caller's directory before moving to the repo root.
 mkdir -p "$OUT" || exit 2
@@ -42,8 +50,14 @@ for track in castle_circuit dungeon_depths; do
 	done
 done
 [ $fail -ne 0 ] && exit 1
-python -I tools/parity/parity_report.py "$GOLDEN" "$OUT_ABS" --mode "$MODE" \
+python -I tools/parity/parity_report.py "$GOLDEN" "$OUT_ABS" --mode "$REPORT_MODE" \
 	--json "$OUT_ABS/report.json" --md "$OUT_ABS/report.md" > "$OUT_ABS/report.txt" 2>&1
 code=$?
 tail -n 12 "$OUT_ABS/report.txt"
+if [ "$MODE" = "new-kart" ]; then
+	"$GODOT" --headless --path . -s res://tools/parity/new_kart_diagnostics.gd -- --run="$OUT_ABS" --golden="$ROOT/$GOLDEN" \
+		--json="$OUT_ABS/diagnostics.json" --md="$OUT_ABS/diagnostics.md" > "$OUT_ABS/diagnostics.txt" 2>&1
+	dcode=$?
+	if [ $dcode -ne 0 ]; then echo "diagnostics: FAILED (exit $dcode, see $OUT_ABS/diagnostics.txt)"; code=1; fi
+fi
 exit $code
