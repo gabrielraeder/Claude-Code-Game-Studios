@@ -41,6 +41,7 @@
 
 - Do not start until the owner approves the ADR-0001 §9 amendment (ADR-0004 §15).
 - From here on Castle Circuit ships only through the Blender pipeline (ADR-0005).
+- From story 037 (owner decision 2026-12-05): the exporter's `--auto-gates <N>` option (ADR-0005 §3: a generated checkpoint gate every N metres along `main`, an authored gate in the same stretch overriding it; key groups never generated) was not built in story 037 and is deferred to this story, the first to need gates on a real track. Build it in `tools/blender/export_track.py` with tests if the bootstrap uses generated gates; otherwise record why the authored gates suffice.
 
 ---
 
