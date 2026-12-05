@@ -1,0 +1,1386 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests/unit
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:50)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:167)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:180)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:180)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:193)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:193)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:205)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:205)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:168)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:168)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:260)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:269)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:282)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:285)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:287)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:297)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:305)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:306)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:307)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:308)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:309)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:310)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:311)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:312)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:319)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:319)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:320)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:320)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:336)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:336)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:350)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:372)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:379)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:380)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:380)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:398)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:398)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:408)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:409)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:409)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:424)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:449)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:450)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:450)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:473)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:474)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:474)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:489)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:490)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:490)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:516)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:517)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:517)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:533)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:534)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:534)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:539)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:540)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:549)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:550)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:550)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:569)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:570)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:570)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:590)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:591)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:591)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:604)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:605)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:605)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:640)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:641)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:643)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:643)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:669)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:670)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:670)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:683)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:688)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:689)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:689)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:703)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:704)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:704)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:721)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:723)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:723)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseRuntime" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:760)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "CourseProgress" in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:761)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "CourseProgress" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/course/course_progress_test.gd:761)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+ERROR: Failed to load script "res://tests/unit/course/course_progress_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+Scanning for test suites in: res://tests/integration/networking
+[38;2;220;20;60mScript errors were detected during test discovery![0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:50[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:167[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:180[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:180[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:193[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:193[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:205[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:205[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:168[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:168[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:260[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:269[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:282[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:285[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:287[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:297[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:305[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:306[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:307[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:308[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:309[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:310[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:311[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:312[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:319[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:319[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:320[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:320[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:336[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:336[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:350[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:372[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:379[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:380[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:380[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:398[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:398[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:408[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:409[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:409[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:424[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:449[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:450[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:450[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:473[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:474[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:474[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:489[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:490[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:490[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:516[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:517[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:517[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:533[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:534[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:534[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:539[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:540[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:549[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:550[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:550[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:569[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:570[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:570[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:590[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:591[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:591[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:604[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:605[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:605[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:640[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:641[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:643[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:643[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:669[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:670[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:670[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseRuntime" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:683[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:688[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:689[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:689[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:703[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:704[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:704[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:721[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:723[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:723[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseRuntime" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:760[0m
+[38;2;255;255;255m  Parse Error: Could not find type "CourseProgress" in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:761[0m
+[38;2;255;255;255m  Parse Error: Identifier "CourseProgress" not declared in the current scope.
+	at res://tests/unit/course/course_progress_test.gd:761[0m
+[38;2;220;20;60mAbnormal exit with 105[0m
+Run dispose test resources

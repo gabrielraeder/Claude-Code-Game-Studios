@@ -31,6 +31,9 @@ var hop_airborne: bool = false
 ## Flags byte bit 3. Ignored when writing (the codec sets it when the position is outside [-2048, +2048) m); set by
 ## decoding.
 var position_clamped: bool = false
+## Flags byte bit 4: the owner's `BodyState.mode == FROZEN` (sinking or falling, ADR-0003 v4 P6; ADR-0006 v2.2). A frozen
+## remote kart is never contact-eligible ([method RemoteKartView.contact_eligible]). Core-rebuild story 048.
+var frozen: bool = false
 ## Teleport epoch, 0-7 (flags byte bits 5-7, ADR-0006 section 5). The sender's counter mod 8.
 var teleport_epoch: int = 0
 ## World position, metres.

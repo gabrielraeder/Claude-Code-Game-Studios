@@ -1,0 +1,599 @@
+class_name NetLink
+extends Node
+## The new core's network link (ADR-0006 sections 1, 4, 5, 9, 10, Migration Plan step 2; core-rebuild story 048): the
+## only networking Node. It owns its own SceneMultiplayer (server_relay = false), the version handshake, the RPCs and
+## the host's routing; the codecs, [HostAggregator], [ClockSync] and [NetMetrics] do the work. Host, join, the version
+## handshake and the fake-network queue are ported from the frozen session (reference only, never referenced here).
+##
+## Channels (ADR-0006 section 4): snapshots `unreliable_ordered` on channel 1, gameplay events `reliable` on channel 2,
+## control (race config, peer left) `reliable` and the clock ping/pong `unreliable` on channel 0. With server_relay
+## false, a client only ever talks to the host (peer 1); the host routes: client records go through [HostAggregator]
+## (ownership, tick skew, event OR on replace) and are forwarded on the next send tick ([method send_host_snapshots]);
+## client events are checked per kind and sent to the owner of a BUMP's victim, or to everyone.
+##
+## Handshake (ADR-0006 section 1): before any RPC the client sends [method HandshakeCodec.encode] of
+## [member advertised_version] through SceneMultiplayer authentication. The host answers with its own version and
+## completes the handshake only on an exact match; on a mismatch it answers, logs the refusal, emits [signal peer_refused]
+## and drops the peer once the answer is delivered. A client whose host answers another version emits
+## [signal handshake_failed]. A peer that never sends a handshake is dropped by the engine after NetConfig.auth_timeout.
+##
+## Each NetLink installs its own SceneMultiplayer for its node path ([method SceneTree.set_multiplayer]), so two links
+## (a host and a client) can run in one process, as the integration tests do; RPCs address the link as ".".
+##
+## Clock (ADR-0006 section 7): the host's session time is its monotonic clock since [method host]. A client pings every
+## NetConfig.ping_interval with t0; the host's pong carries t0, t1 (receive) and t2 (send); the client feeds
+## [member clock] and records the round trip in [member metrics]. The client steps the clock each frame.
+##
+## Metrics (ADR-0006 section 9): outgoing bytes are counted where an RPC is actually sent (after the fake loss and
+## queue), incoming bytes in each RPC handler from the payload size, both + NetMetrics.DATAGRAM_OVERHEAD. On peer left
+## the peer is forgotten by [member metrics] (it no longer sets the view delay) and its slots in [member remote_set] are
+## marked STALE. [method end_race] flushes the suppressed anomaly counts and logs the [net-summary] line.
+##
+## Not here: the race start messages (ready, go, results) and the package check (story 049), the send ticks, the record
+## fill from the sim and the receive-side decode on clients (the composition root, ADR-0006 Migration Plan step 4).
+##
+## Usage:
+## [codeblock]
+## var link := NetLink.new()
+## add_child(link)
+## link.remote_set = remote_set
+## link.host(cfg)                              # or link.join("192.168.1.20", cfg)
+## link.start_race(race_config)                # host: the slot table, also sent to every client
+## link.target_tick = target_tick              # every tick
+## link.send_host_snapshots(local_records)     # host, on a send tick; a client: link.send_snapshots(bytes, 1)
+## link.send_event(bump_bytes, 1)              # client; the host routes it
+## [/codeblock]
+
+## A client passed the version check (host side).
+signal peer_joined(peer: int)
+## A client was refused: it runs another version (host side).
+signal peer_refused(peer: int, version: int)
+## The host accepted this client's version (client side).
+signal connected_to_host
+## The connection to the host could not be made (client side).
+signal connection_failed
+## The host went away after the handshake (client side).
+signal host_lost
+## The host runs another version, or never answered (-1) (client side).
+signal handshake_failed(host_version: int)
+## The host sent the race's slot table (client side).
+signal race_config_received(cfg: RaceConfig)
+## A snapshot packet from the host (client side; the receiver decodes it).
+signal snapshot_packet(bytes: PackedByteArray, from_peer: int)
+## A gameplay event for this PC: on the host, a client event routed to it; on a client, one the host sent.
+signal event_received(bytes: PackedByteArray, from_peer: int)
+## A client left; slots are the race slots it owned (empty before a race).
+signal peer_left(peer: int, slots: PackedByteArray)
+
+## The host's peer id.
+const HOST_PEER: int = 1
+## Channels (ADR-0006 section 4).
+const CH_CONTROL: int = 0
+const CH_SNAPSHOT: int = 1
+const CH_EVENT: int = 2
+## RPC method names, also the byte-counter keys of NetMetrics.
+const M_SNAPSHOT: StringName = &"rpc_snapshot"
+const M_EVENT: StringName = &"rpc_event"
+const M_PING: StringName = &"rpc_ping"
+const M_PONG: StringName = &"rpc_pong"
+const M_RACE_CONFIG: StringName = &"rpc_race_config"
+const M_PEER_LEFT: StringName = &"rpc_peer_left"
+## Payload bytes counted for the RPCs whose arguments are not a byte array: a ping is one 64-bit int (t0), a pong one
+## int and two f64 (t0, t1, t2), a peer-left one int before its slot bytes. Byte counting, not tuning.
+const PING_PAYLOAD: int = 8
+const PONG_PAYLOAD: int = 24
+const PEER_LEFT_PAYLOAD: int = 8
+## Microseconds per second and per millisecond (unit conversions).
+const USEC_PER_SEC: float = 1000000.0
+const USEC_PER_MSEC: int = 1000
+## SIM_DT's GDScript home (ADR-0001 section 5); the script has no class_name and names no native type.
+const _BOOT_CHECK: GDScript = preload("res://src/core/native_boot_check.gd")
+
+## The version this PC sends in the handshake and accepts. Only a test sets another one.
+var advertised_version: int = SnapshotCodec.VERSION
+## Network counters; created by [method host] / [method join] when not injected before.
+var metrics: NetMetrics = null
+## The client's clock sync (null on the host); created by [method join].
+var clock: ClockSync = null
+## The host's aggregation and routing (null on a client); created by [method host].
+var aggregator: HostAggregator = null
+## The views client records go into on the host, and whose slots are marked STALE when their owner leaves. Optional.
+var remote_set: RemoteKartSet = null
+## The host's target tick (ADR-0001 section 5), set by the caller every tick; the tick-skew drop compares against it.
+var target_tick: int = 0
+## Monotonic clock, microseconds; a test injects its own.
+var now_usec: Callable = Time.get_ticks_usec
+## Receives every [net] line and NetMetrics' anomaly lines; print when not valid. It must not hold this link strongly
+## through a RefCounted cycle (godot-refcount rule).
+var log_line: Callable = Callable()
+## The fake lag, jitter and loss applied to every send ([method set_fake_network]).
+var fake_net: FakeNetQueue = FakeNetQueue.new()
+
+var _mp: SceneMultiplayer = null
+var _config: NetConfig = null
+var _active: bool = false
+var _is_host: bool = false
+var _handshake_failed: bool = false
+## Host: peers that sent a handshake; true when accepted.
+var _answered: Dictionary[int, bool] = {}
+var _ping_timer: float = 0.0
+var _session_start_usec: int = 0
+
+
+func _enter_tree() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if _mp == null:
+		_mp = SceneMultiplayer.new()
+		_mp.server_relay = false
+		_mp.auth_callback = _on_auth_data
+		_mp.peer_authenticating.connect(_on_peer_authenticating)
+		_mp.peer_authentication_failed.connect(_on_peer_authentication_failed)
+		_mp.peer_connected.connect(_on_peer_connected)
+		_mp.peer_disconnected.connect(_on_peer_disconnected)
+		_mp.connected_to_server.connect(_on_connected_to_server)
+		_mp.connection_failed.connect(_on_connection_failed)
+		_mp.server_disconnected.connect(_on_server_disconnected)
+	get_tree().set_multiplayer(_mp, get_path())
+
+
+func _exit_tree() -> void:
+	close()
+	get_tree().set_multiplayer(null, get_path())
+
+
+## Starts hosting on config.port for config.max_racers - 1 clients. Returns OK, ERR_UNCONFIGURED outside the tree,
+## ERR_INVALID_PARAMETER for a config whose validation fails ([method NetConfig.validation_errors]), or the ENet error.
+## [codeblock]
+## if link.host(cfg) != OK: show_error()
+## [/codeblock]
+func host(config: NetConfig) -> Error:
+	var err: Error = _check_config(config)
+	if err != OK:
+		return err
+	close()
+	var peer := ENetMultiplayerPeer.new()
+	err = peer.create_server(config.port, config.max_racers - 1)
+	if err != OK:
+		return err
+	_open(peer, config, true)
+	return OK
+
+
+## Joins address ("ip" or "ip:port"; config.port when no port is given). Returns OK or an Error as [method host].
+## [codeblock]
+## link.join("127.0.0.1:24690", cfg)
+## [/codeblock]
+func join(address: String, config: NetConfig) -> Error:
+	var err: Error = _check_config(config)
+	if err != OK:
+		return err
+	close()
+	var port: int = config.port
+	var ip: String = address
+	if address.count(":") == 1:
+		var parts: PackedStringArray = address.split(":")
+		ip = parts[0]
+		port = parts[1].to_int()
+	var peer := ENetMultiplayerPeer.new()
+	err = peer.create_client(ip, port)
+	if err != OK:
+		return err
+	_open(peer, config, false)
+	return OK
+
+
+## Closes the connection and drops queued messages. Safe to call twice.
+func close() -> void:
+	_active = false
+	fake_net.clear()
+	_answered.clear()
+	if _mp != null and _mp.multiplayer_peer != null:
+		_mp.multiplayer_peer.close()
+		_mp.multiplayer_peer = null
+
+
+## Sets the fake lag (ms), jitter (ms) and loss (percent, snapshots only) of every send, and the RNG seed.
+## [codeblock]
+## link.set_fake_network(75.0, 30.0, 5.0, 1)
+## [/codeblock]
+func set_fake_network(lag_ms: float, jitter_ms: float, loss_pct: float, rng_seed: int) -> void:
+	fake_net.configure(lag_ms, jitter_ms, loss_pct, rng_seed)
+
+
+## True while hosting or joined (a client also before the handshake completes).
+func is_active() -> bool:
+	return _active
+
+
+## True on the host.
+func is_host() -> bool:
+	return _active and _is_host
+
+
+## This PC's peer id (1 on the host).
+func my_id() -> int:
+	return _mp.get_unique_id() if _active and _mp != null else 0
+
+
+## Connected peers that passed the handshake (on a client: [1] once accepted).
+func peers() -> PackedInt32Array:
+	return _mp.get_peers() if _active and _mp != null else PackedInt32Array()
+
+
+## True on a client once the host accepted its version.
+func is_connected_to_host() -> bool:
+	return _active and not _is_host and _connected()
+
+
+## The host's session time, seconds since [method host] (the clock authority, ADR-0006 section 7).
+func session_time() -> float:
+	return float(int(now_usec.call()) - _session_start_usec) / USEC_PER_SEC
+
+
+## Host: sets the race's slot table (ownership source) and sends it to every client; clients emit
+## [signal race_config_received]. Returns false on a client or when the config does not encode.
+## [codeblock]
+## link.start_race(race_config)
+## [/codeblock]
+func start_race(config: RaceConfig) -> bool:
+	if not is_host() or config == null:
+		return false
+	var bytes: PackedByteArray = config.encode()
+	if bytes.is_empty():
+		return false
+	aggregator.start_race(config)
+	for p: int in peers():
+		_send(M_RACE_CONFIG, p, bytes, bytes.size(), CH_CONTROL, true, false)
+	return true
+
+
+## Sends one snapshot packet to to_peer: channel 1, unreliable ordered; the fake loss applies.
+## [codeblock]
+## link.send_snapshots(packet, 1)
+## [/codeblock]
+func send_snapshots(bytes: PackedByteArray, to_peer: int) -> void:
+	_send(M_SNAPSHOT, to_peer, bytes, bytes.size(), CH_SNAPSHOT, false, true)
+
+
+## Sends one gameplay event to to_peer: channel 2, reliable (ADR-0006 section 4). A client sends to 1; the host
+## routes it.
+## [codeblock]
+## link.send_event(bump_bytes, 1)
+## [/codeblock]
+func send_event(bytes: PackedByteArray, to_peer: int) -> void:
+	_send(M_EVENT, to_peer, bytes, bytes.size(), CH_EVENT, true, false)
+
+
+## Host, on a send tick: one packet per client with local_records (own kart and bots) and every held client record but
+## that client's own, then marks the held records forwarded. Returns the packets sent.
+## [codeblock]
+## link.send_host_snapshots(local_records)
+## [/codeblock]
+func send_host_snapshots(local_records: Array[NetKartRecord]) -> int:
+	if not is_host():
+		return 0
+	var now: float = _now_s()
+	var sent: int = 0
+	for p: int in peers():
+		send_snapshots(aggregator.build_packet_for(p, local_records, now), p)
+		sent += 1
+	aggregator.mark_forwarded()
+	return sent
+
+
+## At race end: writes the anomaly counts still suppressed, then logs and returns the [net-summary] line.
+## race_seconds: race length so far (rates are per second of it).
+## [codeblock]
+## link.end_race(race_time)
+## [/codeblock]
+func end_race(race_seconds: float) -> String:
+	if metrics == null:
+		return ""
+	metrics.flush_anomaly_log(_now_s())
+	var line: String = metrics.summary_line("host" if _is_host else "client", my_id(), race_seconds)
+	_log(line)
+	return line
+
+
+func _process(delta: float) -> void:
+	var now_ms: int = int(now_usec.call()) / USEC_PER_MSEC
+	while fake_net.pop_due(now_ms):
+		_rpc_now(fake_net.popped_method, fake_net.popped_to, fake_net.popped_payload, fake_net.popped_size)
+	if not _active or _is_host or not _connected():
+		return
+	clock.step(delta)
+	metrics.record_clock(clock)
+	_ping_timer -= delta
+	if _ping_timer <= 0.0:
+		_ping_timer = _config.ping_interval
+		_send(M_PING, HOST_PEER, int(now_usec.call()), PING_PAYLOAD, CH_CONTROL, false, false)
+
+
+func _check_config(config: NetConfig) -> Error:
+	if not is_inside_tree() or config == null:
+		return ERR_UNCONFIGURED
+	# No round trip is measured yet; the race start re-checks race_epoch_lead against NetMetrics.rtt_max.
+	var errors: PackedStringArray = config.validation_errors(0.0)
+	if not errors.is_empty():
+		for e: String in errors:
+			push_error("NetLink: " + e)
+		return ERR_INVALID_PARAMETER
+	return OK
+
+
+func _open(peer: MultiplayerPeer, config: NetConfig, as_host: bool) -> void:
+	_config = config
+	_is_host = as_host
+	_handshake_failed = false
+	_answered.clear()
+	_ping_timer = 0.0
+	_session_start_usec = int(now_usec.call())
+	if metrics == null:
+		metrics = NetMetrics.new(config, _BOOT_CHECK.SIM_DT, log_line)
+	if as_host:
+		aggregator = HostAggregator.new(config, metrics)
+		clock = null
+	else:
+		clock = ClockSync.from_config(config)
+		aggregator = null
+	_mp.server_relay = false
+	_mp.auth_timeout = config.auth_timeout
+	_mp.multiplayer_peer = peer
+	_active = true
+
+
+func _now_s() -> float:
+	return float(int(now_usec.call())) / USEC_PER_SEC
+
+
+func _log(text: String) -> void:
+	if log_line.is_valid():
+		log_line.call(text)
+	else:
+		print(text)
+
+
+func _connected() -> bool:
+	var mp: MultiplayerPeer = _mp.multiplayer_peer if _mp != null else null
+	if mp == null or mp.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
+		return false
+	# ENet reports CONNECTED while the handshake still runs; a client is connected once the host accepted it.
+	return _is_host or _mp.get_peers().has(HOST_PEER)
+
+
+# Every send goes through here, so the fake lag, jitter and loss apply to all of it.
+func _send(method: StringName, to_peer: int, payload: Variant, size: int, channel: int, reliable: bool,
+		droppable: bool) -> void:
+	if not _active:
+		return
+	if not fake_net.admit(droppable):
+		return
+	if fake_net.has_delay():
+		fake_net.push(int(now_usec.call()) / USEC_PER_MSEC, method, to_peer, payload, size, channel, reliable)
+		return
+	_rpc_now(method, to_peer, payload, size)
+
+
+# Sends now, counting the bytes; never towards a peer that is gone or before the handshake.
+func _rpc_now(method: StringName, to_peer: int, payload: Variant, size: int) -> void:
+	if not _active or not _connected() or not _mp.get_peers().has(to_peer):
+		return
+	match method:
+		M_PONG:
+			var t: PackedFloat64Array = payload
+			rpc_id(to_peer, method, int(t[0]), t[1], session_time())
+		M_PEER_LEFT:
+			var a: Array = payload
+			rpc_id(to_peer, method, int(a[0]), a[1] as PackedByteArray)
+		_:
+			rpc_id(to_peer, method, payload)
+	metrics.record_bytes_out(method, size)
+
+
+func _slots_of(peer: int) -> PackedByteArray:
+	var out: PackedByteArray = PackedByteArray()
+	var rc: RaceConfig = aggregator.race_config if aggregator != null else null
+	if rc == null:
+		return out
+	for row: RaceSlot in rc.slots:
+		if row.owner_peer == peer:
+			out.append(row.slot)
+	return out
+
+
+func _forget(peer: int, slots: PackedByteArray) -> void:
+	metrics.forget_peer(peer)
+	if remote_set != null:
+		for s: int in slots:
+			remote_set.mark_stale(s)
+	peer_left.emit(peer, slots)
+
+
+# --- Handshake (SceneMultiplayer authentication) ---------------------------------------------------------------------
+
+func _on_peer_authenticating(id: int) -> void:
+	if not _active:
+		return
+	if _is_host:
+		_log("[net] peer %d connecting: checking its version" % id)
+	elif id == HOST_PEER:
+		_mp.send_auth(HOST_PEER, HandshakeCodec.encode(advertised_version))
+
+
+func _on_auth_data(id: int, data: PackedByteArray) -> void:
+	if not _active:
+		return
+	var theirs: int = HandshakeCodec.decode(data)
+	if _is_host:
+		if _answered.has(id):
+			return  # one answer per peer
+		_mp.send_auth(id, HandshakeCodec.encode(advertised_version))
+		if theirs == advertised_version:
+			_answered[id] = true
+			_mp.complete_auth(id)
+			return
+		_answered[id] = false
+		_log("[net] refused peer %d: it runs version %d, this host %d" % [id, theirs, advertised_version])
+		peer_refused.emit(id, theirs)
+		_refuse(id)
+	elif id == HOST_PEER and not _handshake_failed:
+		if theirs == advertised_version:
+			_mp.complete_auth(HOST_PEER)
+		else:
+			_fail_handshake(theirs)
+
+
+# Host: drops id once the answer sent just before has been delivered.
+func _refuse(id: int) -> void:
+	var ep: ENetMultiplayerPeer = _mp.multiplayer_peer as ENetMultiplayerPeer
+	var pp: ENetPacketPeer = ep.get_peer(id) if ep != null else null
+	if pp != null:
+		pp.peer_disconnect_later()
+	elif _mp.multiplayer_peer != null:
+		_mp.multiplayer_peer.disconnect_peer(id)
+
+
+func _on_peer_authentication_failed(id: int) -> void:
+	if not _active:
+		return
+	if _is_host:
+		if not _answered.has(id):
+			_log("[net] dropped peer %d: no version check within %.1f s" % [id, _config.auth_timeout])
+		_answered.erase(id)
+	elif id == HOST_PEER:
+		_fail_handshake(-1)
+
+
+func _fail_handshake(host_version: int) -> void:
+	if _handshake_failed:
+		return
+	_handshake_failed = true
+	_log("[net] version check failed: host %d, this build %d" % [host_version, advertised_version])
+	# Deferred: never tear the connection down from inside the engine's network poll.
+	_emit_handshake_failed.call_deferred(host_version)
+
+
+func _emit_handshake_failed(host_version: int) -> void:
+	if _active:
+		handshake_failed.emit(host_version)
+
+
+# --- Connection events -----------------------------------------------------------------------------------------------
+
+func _on_peer_connected(id: int) -> void:
+	if _active and _is_host:
+		peer_joined.emit(id)
+
+
+func _on_peer_disconnected(id: int) -> void:
+	var was_accepted: bool = _answered.get(id, false)
+	_answered.erase(id)
+	if not _active or not _is_host or not was_accepted:
+		return
+	var slots: PackedByteArray = _slots_of(id)
+	_log("[net] peer %d left (slots %s)" % [id, str(Array(slots))])
+	_forget(id, slots)
+	for p: int in peers():
+		if p != id:
+			_send(M_PEER_LEFT, p, [id, slots], PEER_LEFT_PAYLOAD + slots.size(), CH_CONTROL, true, false)
+
+
+func _on_connected_to_server() -> void:
+	if _active:
+		connected_to_host.emit()
+
+
+func _on_connection_failed() -> void:
+	if _active:
+		connection_failed.emit()
+
+
+func _on_server_disconnected() -> void:
+	if _active and not _handshake_failed:
+		host_lost.emit()
+
+
+# --- RPCs ------------------------------------------------------------------------------------------------------------
+
+## Snapshot packet: a client's own records to the host, or the host's packet to a client. Channel 1.
+@rpc("any_peer", "call_remote", "unreliable_ordered", 1)
+func rpc_snapshot(bytes: PackedByteArray) -> void:
+	if not _active:
+		return
+	var from: int = _mp.get_remote_sender_id()
+	metrics.record_bytes_in(M_SNAPSHOT, bytes.size())
+	if _is_host:
+		aggregator.ingest_client_packet(bytes, from, target_tick, _now_s(), remote_set)
+	elif from == HOST_PEER:
+		snapshot_packet.emit(bytes, from)
+
+
+## Gameplay event ([NetEventCodec] envelope). Channel 2, reliable.
+@rpc("any_peer", "call_remote", "reliable", 2)
+func rpc_event(bytes: PackedByteArray) -> void:
+	if not _active:
+		return
+	var from: int = _mp.get_remote_sender_id()
+	metrics.record_bytes_in(M_EVENT, bytes.size())
+	if not _is_host:
+		if from == HOST_PEER:
+			event_received.emit(bytes, from)
+		return
+	var route: int = aggregator.route_event(bytes, from, target_tick, _now_s())
+	if route == HostAggregator.ROUTE_DROP:
+		return
+	if route == HostAggregator.ROUTE_ALL:
+		event_received.emit(bytes, from)
+		for p: int in peers():
+			if p != from:
+				send_event(bytes, p)
+	elif route == HOST_PEER:
+		event_received.emit(bytes, from)
+	else:
+		send_event(bytes, route)
+
+
+## Clock ping, client to host: t0 is the client's send time, microseconds. Channel 0, unreliable.
+@rpc("any_peer", "call_remote", "unreliable", 0)
+func rpc_ping(t0_usec: int) -> void:
+	if not _active or not _is_host:
+		return
+	var from: int = _mp.get_remote_sender_id()
+	metrics.record_bytes_in(M_PING, PING_PAYLOAD)
+	var t1: float = session_time()
+	# t2 is taken when the pong actually leaves (_rpc_now), so a fake delay counts as path delay.
+	_send(M_PONG, from, PackedFloat64Array([float(t0_usec), t1, t1]), PONG_PAYLOAD, CH_CONTROL, false, false)
+
+
+## Clock pong, host to client: t0 echoed, t1 host receive time, t2 host send time (session seconds). Channel 0.
+@rpc("authority", "call_remote", "unreliable", 0)
+func rpc_pong(t0_usec: int, t1: float, t2: float) -> void:
+	if not _active or _is_host:
+		return
+	metrics.record_bytes_in(M_PONG, PONG_PAYLOAD)
+	var t3: int = int(now_usec.call())
+	if clock.add_sample(t0_usec, t1, t2, t3):
+		metrics.record_rtt(float(t3 - t0_usec) / USEC_PER_SEC - (t2 - t1))
+
+
+## The race's slot table, host to client. Channel 0, reliable.
+@rpc("authority", "call_remote", "reliable", 0)
+func rpc_race_config(bytes: PackedByteArray) -> void:
+	if not _active or _is_host:
+		return
+	metrics.record_bytes_in(M_RACE_CONFIG, bytes.size())
+	var cfg: RaceConfig = RaceConfig.decode(bytes)
+	if cfg == null:
+		metrics.note_decode_failure()
+		metrics.note_anomaly(&"bad_race_config", _now_s())
+		return
+	race_config_received.emit(cfg)
+
+
+## A client left (ADR-0006 section 10), host to the other clients. Channel 0, reliable.
+@rpc("authority", "call_remote", "reliable", 0)
+func rpc_peer_left(peer: int, slots: PackedByteArray) -> void:
+	if not _active or _is_host:
+		return
+	metrics.record_bytes_in(M_PEER_LEFT, PEER_LEFT_PAYLOAD + slots.size())
+	_forget(peer, slots)

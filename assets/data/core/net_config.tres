@@ -40,3 +40,6 @@ catch_up_ticks_max = 3
 resync_ticks = 30
 teleport_jump_speed = 120.0
 anomaly_log_interval = 1.0
+race_ready_timeout = 10.0
+race_epoch_lead = 1.0
+max_tick_skew = 120

@@ -1,12 +1,12 @@
 # Story 048: NetLink, events channel and host aggregation
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -53,10 +53,19 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Files changed by `/dev-story` (2026-12-05).*
 
-- `src/networking/net_link.gd` (new)
-- `tests/unit/networking/host_aggregation_test.gd`, `tests/integration/networking/net_link_handshake_test.gd` (new)
+- `src/networking/net_link.gd` (new): the `NetLink` Node: own SceneMultiplayer (`server_relay = false`), host, join, v10 handshake, fake-network queue, RPCs on channels 0/1/2, host routing, byte counting, peer left, race end.
+- `src/networking/host_aggregator.gd` (new): held records with event OR on replace, ownership and tick-skew drops, per-client packets, event routing.
+- `src/networking/handshake_codec.gd` (new): `HandshakeCodec` (frozen 8-byte layout).
+- `src/networking/fake_net_queue.gd` (new): the fake lag, jitter and loss queue, seeded.
+- `src/networking/net_kart_record.gd`: `frozen` field (flags bit 4).
+- `src/networking/snapshot_codec.gd`: `FLAG_FROZEN`, bit 4 written and read.
+- `src/networking/remote_kart_view.gd`: `sampled_frozen`; `contact_eligible` refuses a frozen record; `_copy` copies `frozen`.
+- `src/networking/net_metrics.gd`: byte counting (`record_bytes_out/in`, `DATAGRAM_OVERHEAD`), `stale_frames`, `close_window` CSV row, `summary_line`.
+- `src/data/net_config.gd`, `assets/data/core/net_config.tres`: `race_ready_timeout` (10 s), `race_epoch_lead` (1.0 s), `max_tick_skew` (120), with `validation_errors` / `race_epoch_lead_valid` (owner decision 2026-12-05).
+- `tests/unit/networking/host_aggregation_test.gd`, `tests/unit/networking/net_link_parts_test.gd`, `tests/unit/networking/frozen_flag_test.gd`, `tests/integration/networking/net_link_handshake_test.gd` (new).
+- `production/qa/evidence/core-rebuild-story-048/` (run scripts, logs, mutation results).
 
 ---
 

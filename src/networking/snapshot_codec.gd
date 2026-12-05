@@ -5,7 +5,7 @@ extends RefCounted
 ## src/legacy/net/) is a different game and is never read here.
 ##
 ## Packet: `[VERSION u8][count u8][count x RECORD_SIZE-byte records]`, little-endian. Record (byte offset, field):
-## 0 slot u8, 1 tick u32, 5 flags u8 (bit 0 grounded, 1 sinking, 2 hop_airborne, 3 position_clamped, 4 reserved 0,
+## 0 slot u8, 1 tick u32, 5 flags u8 (bit 0 grounded, 1 sinking, 2 hop_airborne, 3 position_clamped, 4 frozen,
 ## 5-7 teleport epoch), 6 position 3 x u24, 15 rotation u32 smallest-three, 19 velocity 3 x f16, 25 speed f16,
 ## 27 drift_state u8, 28 boost u16 ms, 30 spin u16 ms, 32 steer s8, 33 throttle s8, 34 surface_id u8, 35 events u8,
 ## 36 lap u8, 37 distance f32.
@@ -85,8 +85,10 @@ const FLAG_GROUNDED: int = 1
 const FLAG_SINKING: int = 2
 ## Flags bit 2: hop_airborne.
 const FLAG_HOP_AIRBORNE: int = 4
-## Flags bit 3: position_clamped (set by the encoder). Bit 4 is reserved and written 0.
+## Flags bit 3: position_clamped (set by the encoder).
 const FLAG_POSITION_CLAMPED: int = 8
+## Flags bit 4: frozen (the owner's BodyState.mode == FROZEN; ADR-0006 v2.2, core-rebuild story 048).
+const FLAG_FROZEN: int = 16
 ## Teleport epoch position: flags bits 5-7 (ADR-0006 section 5).
 const EPOCH_SHIFT: int = 5
 ## Teleport epoch mask after the shift: a counter mod 8.
@@ -221,6 +223,7 @@ static func read_record(buf: PackedByteArray, offset: int, out: NetKartRecord) -
 	out.sinking = (flags & FLAG_SINKING) != 0
 	out.hop_airborne = (flags & FLAG_HOP_AIRBORNE) != 0
 	out.position_clamped = (flags & FLAG_POSITION_CLAMPED) != 0
+	out.frozen = (flags & FLAG_FROZEN) != 0
 	out.teleport_epoch = (flags >> EPOCH_SHIFT) & EPOCH_MASK
 	out.position = Vector3(_position_value(_decode_u24(buf, offset + OFF_POS)),
 			_position_value(_decode_u24(buf, offset + OFF_POS + 3)),
@@ -346,6 +349,8 @@ static func _flags_of(rec: NetKartRecord) -> int:
 		flags |= FLAG_HOP_AIRBORNE
 	if not position_in_range(rec.position):
 		flags |= FLAG_POSITION_CLAMPED
+	if rec.frozen:
+		flags |= FLAG_FROZEN
 	return flags
 
 

@@ -1,0 +1,1178 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests/unit/networking
+Scanning for test suites in: res://tests/integration/networking
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured seed 45001 first |err| < 5 ms at 0.133 s, worst after 0.546 ms, samples 31
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_seeded_150ms_rtt_link_under_5ms_within_8s_and_holds_to_16s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_seed_sweep_at_least_57_of_60_reach_5ms_by_8s_and_45_of_60_stay_under_to_30s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured sweep +/-15 ms each way: 59 / 60 under 5 ms by 8 s; 49 / 60 stay under from 8 s to 30 s; median settle 1.850037 s
+clock_sync measured sweep +/-30 ms each way (not asserted): 53 / 60 under 5 ms by 8 s; 14 / 60 stay under from 8 s to 30 s; median settle 21.717101 s
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_seed_sweep_at_least_57_of_60_reach_5ms_by_8s_and_45_of_60_stay_under_to_30s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 230ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_filter_takes_the_least_queued_sample_not_the_average[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_filter_takes_the_least_queued_sample_not_the_average[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_sample_leaves_the_estimate_after_window_newer_samples[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_sample_leaves_the_estimate_after_window_newer_samples[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equal_rtt_prefers_the_newer_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equal_rtt_prefers_the_newer_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_sets_the_offset_exactly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_sets_the_offset_exactly[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_far_from_zero_sets_directly_without_a_snap_or_slew[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_far_from_zero_sets_directly_without_a_snap_or_slew[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_on_the_seeded_link_equals_its_own_ntp_offset[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_sample_on_the_seeded_link_equals_its_own_ntp_offset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_before_any_sample_time_is_local_and_step_does_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_before_any_sample_time_is_local_and_step_does_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_impossible_samples_are_refused_and_change_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_impossible_samples_are_refused_and_change_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_time_never_decreases_under_slew_over_a_long_seeded_run[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured monotonic run: least per-frame advance 0.01633365999999 s of 0.016667 ; final err -0.00000366000005
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_time_never_decreases_under_slew_over_a_long_seeded_run[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_second_step_snaps_in_one_step_forward_and_back[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_second_step_snaps_in_one_step_forward_and_back[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_seeded_link_half_second_step_snaps_once_within_a_window_span[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured snap at 11.633566 s for a step at 10.0 s; final err 0.00039848
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_seeded_link_half_second_step_snaps_once_within_a_window_span[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_error_exactly_at_the_snap_threshold_slews_and_just_past_it_snaps[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_under_the_snap_threshold_slews_at_the_rate_and_50ms_closes_in_2_5s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_error_at_the_deadband_is_left_alone_and_just_past_it_slews[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_error_at_the_deadband_is_left_alone_and_just_past_it_slews[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_negative_or_non_finite_dt_slews_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_negative_or_non_finite_dt_slews_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_from_a_first_pong_20ms_off_on_the_seeded_link[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+clock_sync measured 20 ms first pong: err[0] 0.02 first |err| < 5 ms at 0.866684 s, worst after 0.0049997
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_converges_from_a_first_pong_20ms_off_on_the_seeded_link[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_choice_ignores_host_processing_time[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_min_rtt_choice_ignores_host_processing_time[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equal_rtt_after_wrap_prefers_the_newer_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_equal_rtt_after_wrap_prefers_the_newer_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_window_of_one_follows_the_newest_sample_whatever_its_rtt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_window_of_one_follows_the_newest_sample_whatever_its_rtt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_valid_parameters_unchanged_and_no_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_valid_parameters_unchanged_and_no_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: ClockSync: slew_rate 1.5 outside [0, 0.99] or not finite, using 0.99
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:124)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:606)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each (res://tests/unit/networking/clock_sync_test.gd:606)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: slew_rate -0.02 outside [0, 0.99] or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:124)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:606)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each (res://tests/unit/networking/clock_sync_test.gd:606)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: slew_rate nan outside [0, 0.99] or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:124)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:606)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each (res://tests/unit/networking/clock_sync_test.gd:606)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_slew_rate_clamps_to_0_99_and_non_finite_becomes_0_with_one_error_each[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: ClockSync: deadband -0.002 below 0 or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:121)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:619)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error (res://tests/unit/networking/clock_sync_test.gd:619)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: deadband nan below 0 or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:121)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:619)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error (res://tests/unit/networking/clock_sync_test.gd:619)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: deadband inf below 0 or not finite, using 0.0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:121)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:619)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error (res://tests/unit/networking/clock_sync_test.gd:619)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_negative_or_non_finite_deadband_becomes_0_with_one_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: ClockSync: snap_threshold 0.001 below the deadband or not finite, using 0.002
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:127)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:630)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error (res://tests/unit/networking/clock_sync_test.gd:630)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: snap_threshold -0.25 below the deadband or not finite, using 0.002
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:127)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:630)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error (res://tests/unit/networking/clock_sync_test.gd:630)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: snap_threshold nan below the deadband or not finite, using 0.002
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:127)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:630)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error (res://tests/unit/networking/clock_sync_test.gd:630)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: ClockSync: snap_threshold inf below the deadband or not finite, using 0.002
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:127)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:630)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error (res://tests/unit/networking/clock_sync_test.gd:630)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_snap_threshold_below_deadband_or_non_finite_becomes_the_deadband_with_one_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_window_below_1_becomes_1_with_one_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: ClockSync: sample_window 0 below 1, using 1
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] sanitise_parameters (res://src/networking/clock_sync.gd:118)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:640)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_sanitise_window_below_1_becomes_1_with_one_error (res://tests/unit/networking/clock_sync_test.gd:640)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sanitise_window_below_1_becomes_1_with_one_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_corrected_in_release[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Assertion failed: ClockSync: slew_rate must be in [0, 1) s/s
+   at: ClockSync._init (res://src/networking/clock_sync.gd:84)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/clock_sync.gd:84)
+       [1] <anonymous lambda> (res://tests/unit/networking/clock_sync_test.gd:650)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_runtime_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:105)
+       [4] test_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_corrected_in_release (res://tests/unit/networking/clock_sync_test.gd:650)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/clock_sync_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_constructor_bad_slew_rate_stops_at_the_assert_in_debug_and_is_corrected_in_release[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 27 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 523ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_frozen_round_trips_through_flags_bit_4[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_frozen_round_trips_through_flags_bit_4[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_not_frozen_writes_bit_4_as_0_and_reads_false[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_not_frozen_writes_bit_4_as_0_and_reads_false[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligible_refuses_a_frozen_sampled_record[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligible_refuses_a_frozen_sampled_record[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_kart_that_unfreezes_is_eligible_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_kart_that_unfreezes_is_eligible_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_clear_resets_sampled_frozen[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_clear_resets_sampled_frozen[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_remote_set_mask_leaves_a_frozen_kart_out[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/frozen_flag_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_remote_set_mask_leaves_a_frozen_kart_out[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 61ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_replacing_a_held_record_ors_its_events_into_the_new_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_replacing_a_held_record_ors_its_events_into_the_new_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_forwarded_record_is_not_merged_into_the_next_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_forwarded_record_is_not_merged_into_the_next_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_packet_for_a_client_holds_local_and_other_clients_records_never_its_own[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_packet_for_a_client_holds_local_and_other_clients_records_never_its_own[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_older_or_duplicate_record_is_ignored_without_an_anomaly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_older_or_duplicate_record_is_ignored_without_an_anomaly[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_record_from_a_peer_that_does_not_own_its_slot_is_dropped_and_logged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_record_from_a_peer_that_does_not_own_its_slot_is_dropped_and_logged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_mixed_packet_keeps_the_owned_record_and_drops_the_other[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_mixed_packet_keeps_the_owned_record_and_drops_the_other[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_bump_from_a_peer_that_does_not_own_from_slot_is_dropped_and_logged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_bump_from_a_peer_that_does_not_own_from_slot_is_dropped_and_logged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_owned_bump_goes_to_the_owner_of_to_slot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_owned_bump_goes_to_the_owner_of_to_slot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_bump_with_from_slot_equal_to_slot_is_dropped_and_logged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_bump_with_from_slot_equal_to_slot_is_dropped_and_logged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_other_kinds_check_their_own_field_and_go_to_everyone[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_other_kinds_check_their_own_field_and_go_to_everyone[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_malformed_or_unknown_event_is_dropped_and_logged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_malformed_or_unknown_event_is_dropped_and_logged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_v9_or_short_packet_is_a_decode_failure[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_v9_or_short_packet_is_a_decode_failure[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_record_or_bump_farther_than_max_tick_skew_from_the_target_is_dropped[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_record_or_bump_farther_than_max_tick_skew_from_the_target_is_dropped[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_max_tick_skew_is_read_from_the_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_max_tick_skew_is_read_from_the_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_accepted_records_go_to_the_sink_and_dropped_ones_do_not[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_accepted_records_go_to_the_sink_and_dropped_ones_do_not[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_without_a_race_config_everything_is_dropped_and_logged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_without_a_race_config_everything_is_dropped_and_logged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_local_record_outside_the_wire_range_is_logged_and_sent_clamped[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/host_aggregation_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_local_record_outside_the_wire_range_is_logged_and_sent_clamped[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 17 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 164ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sizes_match_the_adr_table_and_unknown_kinds_have_none[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sizes_match_the_adr_table_and_unknown_kinds_have_none[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kind_of_reads_each_kind_byte_first[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kind_of_reads_each_kind_byte_first[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bump_round_trips_every_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bump_round_trips_every_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bump_round_trips_edge_values_and_clamps_f16_overflow[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bump_round_trips_edge_values_and_clamps_f16_overflow[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_item_hit_round_trips_every_field_with_both_blocked_values_and_edges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_item_hit_round_trips_every_field_with_both_blocked_values_and_edges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_hit_round_trips_every_field_with_edges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hazard_hit_round_trips_every_field_with_edges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_finish_round_trips_f64_time_exactly_with_edges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_finish_round_trips_f64_time_exactly_with_edges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_from_slot_for_bump_not_to_slot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_from_slot_for_bump_not_to_slot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_victim_for_item_hit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_victim_for_item_hit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_slot_for_hazard_hit_and_finish[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_is_slot_for_hazard_hit_and_finish[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_and_kind_of_return_minus_one_for_unknown_kinds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_slot_and_kind_of_return_minus_one_for_unknown_kinds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_short_or_long_buffers_are_refused_for_every_kind[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_short_or_long_buffers_are_refused_for_every_kind[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_non_finite_floats_and_bad_blocked_and_leaves_out_untouched[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_non_finite_floats_and_bad_blocked_and_leaves_out_untouched[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_encode_refuses_out_of_range_fields_and_wrong_buffer_sizes_and_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_encode_refuses_out_of_range_fields_and_wrong_buffer_sizes_and_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_encoder_refuses_a_buffer_one_byte_short_or_long_and_leaves_it_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_encoder_refuses_a_buffer_one_byte_short_or_long_and_leaves_it_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_kind_encodes_to_its_golden_bytes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_kind_encodes_to_its_golden_bytes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_slot_fields_of_32_and_255_for_every_kind[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_slot_fields_of_32_and_255_for_every_kind[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_second_decode_keeps_the_other_kinds_fields[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_event_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_second_decode_keeps_the_other_kinds_fields[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 179ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_handshake_encodes_the_frozen_8_byte_layout[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_handshake_encodes_the_frozen_8_byte_layout[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_handshake_decodes_the_constant_v9_packet_as_9_and_rejects_foreign_data[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_handshake_decodes_the_constant_v9_packet_as_9_and_rejects_foreign_data[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_queue_holds_a_message_until_lag_has_passed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_queue_holds_a_message_until_lag_has_passed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_queue_keeps_reliable_order_per_channel_under_jitter[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_queue_keeps_reliable_order_per_channel_under_jitter[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_queue_reliable_order_is_per_channel[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_queue_reliable_order_is_per_channel[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_loss_drops_only_droppable_messages[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_loss_drops_only_droppable_messages[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_queue_is_deterministic_for_a_seed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_queue_is_deterministic_for_a_seed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_net_config_fields_default_to_the_adr_values_and_are_valid[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_net_config_fields_default_to_the_adr_values_and_are_valid[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_tres_carries_the_new_fields_and_the_frozen_tres_does_not[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_tres_carries_the_new_fields_and_the_frozen_tres_does_not[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_ready_timeout_range_is_3_to_60_inclusive[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_ready_timeout_range_is_3_to_60_inclusive[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_max_tick_skew_range_is_30_to_600_inclusive[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_max_tick_skew_range_is_30_to_600_inclusive[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_epoch_lead_must_cover_two_round_trips_plus_0_2_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_race_epoch_lead_must_cover_two_round_trips_plus_0_2_s[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bytes_are_counted_per_method_with_the_v5_datagram_overhead[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bytes_are_counted_per_method_with_the_v5_datagram_overhead[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stale_frames_are_counted_apart_from_posed_frames[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stale_frames_are_counted_apart_from_posed_frames[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_close_window_gives_one_csv_row_and_starts_a_new_window[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_close_window_gives_one_csv_row_and_starts_a_new_window[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_summary_line_carries_the_race_totals[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_link_parts_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_summary_line_carries_the_race_totals[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 16 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 156ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_sequence_gives_no_prediction_error_sample_and_one_teleport_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_sequence_gives_no_prediction_error_sample_and_one_teleport_count[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_with_the_flagged_record_lost_is_still_one_teleport_and_no_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_with_the_flagged_record_lost_is_still_one_teleport_and_no_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_record_is_a_teleport_with_no_previous_record[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_record_is_a_teleport_with_no_previous_record[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_30m_jump_gives_one_rate_limited_unflagged_jump_anomaly_and_an_error_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_30m_jump_gives_one_rate_limited_unflagged_jump_anomaly_and_an_error_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_jump_lines_are_one_per_interval_with_the_count_since_the_last_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unflagged_jump_lines_are_one_per_interval_with_the_count_since_the_last_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_jump_exactly_at_teleport_jump_speed_is_not_an_anomaly_and_2_pow_minus_10_past_it_is[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_jump_exactly_at_teleport_jump_speed_is_not_an_anomaly_and_2_pow_minus_10_past_it_is[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_the_maximum_over_peers_plus_one_send_interval[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_the_maximum_over_peers_plus_one_send_interval[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_takes_each_peers_average_plus_two_deviations[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_takes_each_peers_average_plus_two_deviations[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_clamped_to_its_bounds[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_is_clamped_to_its_bounds[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_net_config_new_fields_default_to_the_adr_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_net_config_new_fields_default_to_the_adr_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_net_config_is_the_frozen_config_field_for_field_plus_the_new_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_net_config_is_the_frozen_config_field_for_field_plus_the_new_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_tres_writes_every_new_field_and_the_frozen_tres_none[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_core_tres_writes_every_new_field_and_the_frozen_tres_none[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shipped_core_tres_clock_fields_equal_the_adr_values[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shipped_core_tres_clock_fields_equal_the_adr_values[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_the_window_from_clock_sample_window[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_the_window_from_clock_sample_window[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_takes_deadband_slew_rate_and_snap_threshold_from_the_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_frame_counts_posed_frames_and_extrapolated_ones[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_frame_counts_posed_frames_and_extrapolated_ones[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_rtt_first_sample_sets_then_smooths_and_keeps_the_max[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_rtt_first_sample_sets_then_smooths_and_keeps_the_max[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_clock_copies_error_and_offset_and_decode_failures_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_clock_copies_error_and_offset_and_decode_failures_count[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_jump_speed_and_log_interval_are_read_from_the_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_jump_speed_and_log_interval_are_read_from_the_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_far_off_its_prediction_but_slow_is_an_error_not_an_unflagged_jump[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_far_off_its_prediction_but_slow_is_an_error_not_an_unflagged_jump[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_anomaly_kinds_are_rate_limited_separately[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_anomaly_kinds_are_rate_limited_separately[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_same_tick_or_missing_previous_record_records_nothing_when_not_teleported[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_same_tick_or_missing_previous_record_records_nothing_when_not_teleported[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_with_send_hz_0_adds_no_send_interval[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_with_send_hz_0_adds_no_send_interval[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_of_a_single_peer_below_zero_is_its_own_value_not_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_view_delay_of_a_single_peer_below_zero_is_its_own_value_not_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_forget_unknown_peer_and_flush_with_nothing_pending_change_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_forget_unknown_peer_and_flush_with_nothing_pending_change_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_with_no_config_stops_at_the_assert[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Assertion failed: ClockSync.from_config: cfg is required
+   at: ClockSync.from_config (res://src/networking/clock_sync.gd:103)
+   GDScript backtrace (most recent call first):
+       [0] from_config (res://src/networking/clock_sync.gd:103)
+       [1] <anonymous lambda> (res://tests/unit/networking/net_metrics_test.gd:593)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_runtime_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:105)
+       [4] test_from_config_with_no_config_stops_at_the_assert (res://tests/unit/networking/net_metrics_test.gd:593)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/net_metrics_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_with_no_config_stops_at_the_assert[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 26 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 255ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_is_exact_for_track_identity_mirror_seed_and_slots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_is_exact_for_track_identity_mirror_seed_and_slots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_mirror_false_and_true_both_survive[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_mirror_false_and_true_both_survive[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_seed_edges_zero_max_min_and_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_seed_edges_zero_max_min_and_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_field_edges_and_the_largest_config_stays_under_1_kb[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_round_trip_field_edges_and_the_largest_config_stays_under_1_kb[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_ok_when_source_and_bake_match[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_ok_when_source_and_bake_match[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_track_missing_is_1_whatever_the_hashes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_track_missing_is_1_whatever_the_hashes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_source_mismatch_is_2_even_when_bake_key_also_differs[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_source_mismatch_is_2_even_when_bake_key_also_differs[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_empty_source_is_a_source_mismatch_even_against_an_empty_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_empty_source_is_a_source_mismatch_even_against_an_empty_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_bake_mismatch_is_3_when_only_bake_key_differs[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_bake_mismatch_is_3_when_only_bake_key_differs[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_works_on_a_decoded_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_check_package_works_on_a_decoded_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_of_returns_the_slot_owner_or_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owner_of_returns_the_slot_owner_or_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_encode_refuses_invalid_fields_with_empty_bytes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_encode_refuses_invalid_fields_with_empty_bytes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_wrong_version_and_wrong_lengths[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_wrong_version_and_wrong_lengths[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_out_of_range_bytes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_out_of_range_bytes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_newer_version_encodes_but_decode_refuses_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_newer_version_encodes_but_decode_refuses_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_a_zero_key_length_with_an_otherwise_consistent_length[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_a_zero_key_length_with_an_otherwise_consistent_length[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_character_range_edges_on_track_key_and_hashes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_character_range_edges_on_track_key_and_hashes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bot_rows_must_be_owned_by_the_host_on_encode_and_decode[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bot_rows_must_be_owned_by_the_host_on_encode_and_decode[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_slot_count_33_and_key_length_255_on_a_short_buffer[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/race_config_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decode_refuses_slot_count_33_and_key_length_255_on_a_short_buffer[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 19 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 187ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_interpolation_midpoint_lerps_position_velocity_and_slerps_rotation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_interpolation_midpoint_lerps_position_velocity_and_slerps_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_extrapolation_runs_along_velocity_then_stops_at_max_extrapolation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_extrapolation_runs_along_velocity_then_stops_at_max_extrapolation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligibility_drops_past_contact_extrapolation_max[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligibility_drops_past_contact_extrapolation_max[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stale_view_reports_stale_is_ineligible_and_stops_at_the_cap[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stale_view_reports_stale_is_ineligible_and_stops_at_the_cap[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_view_reports_empty_and_is_ineligible[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_view_reports_empty_and_is_ineligible[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_before_oldest_holds_oldest_and_bad_calls_are_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_before_oldest_holds_oldest_and_bad_calls_are_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_epoch_change_holds_then_snaps[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_epoch_change_holds_then_snaps[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_epoch_change_snaps_when_the_flagged_record_was_dropped[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_epoch_change_snaps_when_the_flagged_record_was_dropped[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_record_is_a_teleport[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_record_is_a_teleport[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_clear_resets_the_epoch_baselines[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_clear_resets_the_epoch_baselines[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_events_are_reported_once_to_each_consumer[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_events_are_reported_once_to_each_consumer[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_sample_passing_three_records_reports_their_or_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_sample_passing_three_records_reports_their_or_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sample_time_going_back_reports_nothing_twice[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sample_time_going_back_reports_nothing_twice[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_arriving_after_its_time_is_reported_at_the_next_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_arriving_after_its_time_is_reported_at_the_next_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_records_overwritten_before_sampling_are_still_reported_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_records_overwritten_before_sampling_are_still_reported_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_duplicate_tick_is_ignored[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_duplicate_tick_is_ignored[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_older_tick_is_ignored_and_leaves_the_epoch_baseline[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_older_tick_is_ignored_and_leaves_the_epoch_baseline[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_for_another_slot_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_for_another_slot_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_writes_set_remote_rows_in_slot_order[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_writes_set_remote_rows_in_slot_order[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_mask_drops_stale_empty_and_over_extrapolated_karts[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_mask_drops_stale_empty_and_over_extrapolated_karts[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_sim_and_presentation_cursors_are_independent[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_sim_and_presentation_cursors_are_independent[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_refuses_bad_buffers_and_unknown_slots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_refuses_bad_buffers_and_unknown_slots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_clear_resets_every_view[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_clear_resets_every_view[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_interpolation_at_quarter_point_uses_elapsed_fraction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_interpolation_at_quarter_point_uses_elapsed_fraction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrapped_ring_interpolates_and_extrapolates_across_the_seam[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrapped_ring_interpolates_and_extrapolates_across_the_seam[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligible_at_exactly_contact_extrapolation_max[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligible_at_exactly_contact_extrapolation_max[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_epoch_wrap_from_seven_to_zero_is_a_teleport[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_epoch_wrap_from_seven_to_zero_is_a_teleport[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_last_push_teleported_follows_accepted_pushes_only[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_last_push_teleported_follows_accepted_pushes_only[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pending_or_reports_at_the_newest_overwritten_records_time[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pending_or_reports_at_the_newest_overwritten_records_time[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overwritten_record_already_reported_is_not_reported_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overwritten_record_already_reported_is_not_reported_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligibility_returns_when_records_resume[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligibility_returns_when_records_resume[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_negative_consumer_is_refused_by_view_and_set[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_negative_consumer_is_refused_by_view_and_set[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_refuses_oversize_buffers_and_a_refused_call_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_refuses_oversize_buffers_and_a_refused_call_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_empty_row_after_clear_is_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_empty_row_after_clear_is_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_sample_clears_stale_out_events[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_sample_clears_stale_out_events[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_clear_resets_the_pending_or[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_clear_resets_the_pending_or[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stale_view_with_no_records_is_empty_and_ineligible[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stale_view_with_no_records_is_empty_and_ineligible[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_push_refuses_a_rotation_that_is_not_unit_length[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_push_refuses_a_rotation_that_is_not_unit_length[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_push_refuses_a_rotation_that_is_not_finite[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_push_refuses_a_rotation_that_is_not_finite[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_with_a_bad_or_repeated_slot_is_not_valid[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: RemoteKartSet: remote slots must be unique, ascending and in [0, RaceLayout.MAX_SLOTS); got [2, 2]
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/remote_kart_set.gd:71)
+       [1] _make_set (res://tests/unit/networking/remote_kart_view_test.gd:513)
+       [2] test_set_with_a_bad_or_repeated_slot_is_not_valid (res://tests/unit/networking/remote_kart_view_test.gd:914)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RemoteKartSet: remote slots must be unique, ascending and in [0, RaceLayout.MAX_SLOTS); got [32]
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/remote_kart_set.gd:71)
+       [1] _make_set (res://tests/unit/networking/remote_kart_view_test.gd:513)
+       [2] test_set_with_a_bad_or_repeated_slot_is_not_valid (res://tests/unit/networking/remote_kart_view_test.gd:917)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RemoteKartSet: remote slots must be unique, ascending and in [0, RaceLayout.MAX_SLOTS); got [5, 2]
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/remote_kart_set.gd:71)
+       [1] _make_set (res://tests/unit/networking/remote_kart_view_test.gd:513)
+       [2] test_set_with_a_bad_or_repeated_slot_is_not_valid (res://tests/unit/networking/remote_kart_view_test.gd:918)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RemoteKartSet: remote slots must be unique, ascending and in [0, RaceLayout.MAX_SLOTS); got [5, 2]
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://src/networking/remote_kart_set.gd:71)
+       [1] _make_set (res://tests/unit/networking/remote_kart_view_test.gd:513)
+       [2] test_set_with_a_bad_or_repeated_slot_is_not_valid (res://tests/unit/networking/remote_kart_view_test.gd:919)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_with_a_bad_or_repeated_slot_is_not_valid[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_held_before_oldest_is_eligible_at_exactly_the_cap_and_not_2_pow_minus_10_past_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_held_before_oldest_is_eligible_at_exactly_the_cap_and_not_2_pow_minus_10_past_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_held_for_a_teleport_is_eligible_at_exactly_the_cap_and_not_2_pow_minus_10_past_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_held_for_a_teleport_is_eligible_at_exactly_the_cap_and_not_2_pow_minus_10_past_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligibility_returns_when_the_hold_ends_and_clear_resets_the_hold_age[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_eligibility_returns_when_the_hold_ends_and_clear_resets_the_hold_age[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_mask_drops_a_kart_held_past_the_cap[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/remote_kart_view_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_set_mask_drops_a_kart_held_past_the_cap[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 44 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 440ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sizes_record_41_header_2_and_twelve_records_494[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sizes_record_41_header_2_and_twelve_records_494[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_valid_packets_return_their_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_valid_packets_return_their_count[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_wrong_version_byte_returns_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_wrong_version_byte_returns_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_short_or_inconsistent_buffer_returns_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_header_short_or_inconsistent_buffer_returns_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_record_short_buffer_or_bad_offset_returns_false[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_record_short_buffer_or_bad_offset_returns_false[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_record_non_finite_f16_or_f32_returns_false_and_leaves_out_untouched[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_read_record_non_finite_f16_or_f32_returns_false_and_leaves_out_untouched[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_round_trip_keeps_every_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_round_trip_keeps_every_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_flags_hold_every_bit_and_the_full_epoch_range[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_flags_hold_every_bit_and_the_full_epoch_range[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_lap_clamps_and_events_keep_low_byte[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_lap_clamps_and_events_keep_low_byte[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_write_record_refuses_unencodable_fields_and_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_write_record_refuses_unencodable_fields_and_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_write_header_count_outside_u8_returns_minus_one_and_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_write_header_count_outside_u8_returns_minus_one_and_writes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_bytes_match_the_adr_layout[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_record_bytes_match_the_adr_layout[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_multi_record_packet_decodes_each_record_at_its_offset[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_multi_record_packet_decodes_each_record_at_its_offset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_clamped_input_on_an_in_range_position_writes_flag_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_clamped_input_on_an_in_range_position_writes_flag_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snorm8_raw_minus_128_decodes_as_minus_one[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snorm8_raw_minus_128_decodes_as_minus_one[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_grid_with_both_edges_and_2000_round_trips_within_0_123_mm[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_grid_with_both_edges_and_2000_round_trips_within_0_123_mm[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 85ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_seeded_random_round_trips_within_0_123_mm[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_seeded_random_round_trips_within_0_123_mm[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 88ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_range_edges_decode_exactly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_range_edges_decode_exactly[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_out_of_range_clamps_and_sets_position_clamped[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_position_out_of_range_clamps_and_sets_position_clamped[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_ten_thousand_seeded_quaternions_within_0_28_deg_with_w_non_negative[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+snapshot_codec measured worst rotation error, 10000 seeded uniform: 0.2111 deg
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_ten_thousand_seeded_quaternions_within_0_28_deg_with_w_non_negative[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_adversarial_corners_within_0_28_deg_with_w_non_negative[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+snapshot_codec measured worst rotation error, 10000 seeded corners: 0.2610 deg
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_adversarial_corners_within_0_28_deg_with_w_non_negative[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_named_cases_including_w_zero_and_negative_w_input[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_named_cases_including_w_zero_and_negative_w_input[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_hostile_codes_decode_to_finite_unit_quaternions_with_w_non_negative[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_hostile_codes_decode_to_finite_unit_quaternions_with_w_non_negative[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_scaled_basis_encodes_its_rotation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rotation_scaled_basis_encodes_its_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_seeded_sweep_within_bounds_and_mean_signed_error_near_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_seeded_sweep_within_bounds_and_mean_signed_error_near_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 47ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_rounds_to_nearest_even_not_toward_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_rounds_to_nearest_even_not_toward_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_70000_encodes_as_65504_not_inf[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_70000_encodes_as_65504_not_inf[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_u16_milliseconds_bounds_hold[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_u16_milliseconds_bounds_hold[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 90ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snorm8_bounds_hold[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/networking/snapshot_codec_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snorm8_bounds_hold[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 87ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 29 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 743ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_v10_client_and_v10_host_pass_the_handshake[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_v10_client_and_v10_host_pass_the_handshake[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_constant_v9_packet_is_refused_with_a_message_on_both_sides[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_constant_v9_packet_is_refused_with_a_message_on_both_sides[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 230ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snapshots_use_channel_1_unreliable_ordered_and_events_channel_2_reliable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snapshots_use_channel_1_unreliable_ordered_and_events_channel_2_reliable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_server_relay_is_false_on_host_and_client[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_server_relay_is_false_on_host_and_client[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_records_and_bumps_over_enet_are_merged_routed_or_dropped_and_logged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_records_and_bumps_over_enet_are_merged_routed_or_dropped_and_logged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_lag_holds_an_event_until_due_and_fake_loss_drops_only_snapshots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fake_lag_holds_an_event_until_due_and_fake_loss_drops_only_snapshots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 457ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_client_leaving_is_forgotten_by_metrics_and_its_slots_go_stale[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_client_leaving_is_forgotten_by_metrics_and_its_slots_go_stale[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ping_and_pong_feed_the_clients_clock_and_rtt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ping_and_pong_feed_the_clients_clock_and_rtt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 78ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_end_race_flushes_suppressed_anomalies_and_logs_the_summary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_end_race_flushes_suppressed_anomalies_and_logs_the_summary[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_config_is_refused_before_any_socket_opens[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: NetLink: max_tick_skew 29 outside 30-600 ticks
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check_config (res://src/networking/net_link.gd:319)
+       [1] host (res://src/networking/net_link.gd:150)
+       [2] test_an_invalid_config_is_refused_before_any_socket_opens (res://tests/integration/networking/net_link_handshake_test.gd:391)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: NetLink: max_tick_skew 29 outside 30-600 ticks
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check_config (res://src/networking/net_link.gd:319)
+       [1] join (res://src/networking/net_link.gd:167)
+       [2] test_an_invalid_config_is_refused_before_any_socket_opens (res://tests/integration/networking/net_link_handshake_test.gd:392)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/networking/net_link_handshake_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_config_is_refused_before_any_socket_opens[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 10 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 963ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 212 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (10/10)[0m
+[38;2;233;150;122mExecuted test cases : (212/212)[0m
+[38;2;233;150;122mTotal execution time: 3s 671ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_999/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_999/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources

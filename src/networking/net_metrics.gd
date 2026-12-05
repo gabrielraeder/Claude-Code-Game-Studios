@@ -29,8 +29,13 @@ extends RefCounted
 ## `teleport_jump_speed` (120 m/s) and `anomaly_log_interval` (1 s) are read from the injected [NetConfig] when used, so a
 ## tuned value applies at once. `tick_dt` is SIM_DT, passed in so tests can use a dyadic stand-in.
 ##
-## Not here (later stories): byte counting at the send sites and per RPC (story 048, NetLink), and the CSV net log and
-## `[net-summary]` port (composition root).
+## Bytes (story 048). [NetLink] calls [method record_bytes_out] where an RPC is actually sent and [method record_bytes_in]
+## in each RPC handler with the payload size; both add [constant DATAGRAM_OVERHEAD] per datagram (ADR-0006 section 9).
+##
+## Net log (story 048, the frozen CSV and `[net-summary]` port). [method close_window] returns one CSV row of
+## [constant CSV_COLUMNS] for the counts since the previous call and starts a new window; [method summary_line] gives the
+## race totals. Writing the file and the time, role and performance columns stay with the caller (composition root).
+## STALE frames are counted ([member stale_frames]; ADR-0006 Validation 9: no kart becomes STALE).
 ##
 ## Allocation: [method record_frame] allocates nothing, and [method record_prediction] nothing unless it notes an
 ## anomaly. [method record_arrival] and [method note_anomaly] add a Dictionary key the first time a peer or a kind is
@@ -51,6 +56,15 @@ const UNFLAGGED_JUMP: StringName = &"unflagged_jump"
 ## The "2 * late_dev" of ADR-0006 section 8's view-delay formula: a margin of two deviations. Part of the ADR's
 ## formula, kept in code with it (not a NetConfig field).
 const LATE_DEV_MARGIN: float = 2.0
+## On-wire bytes per datagram on top of the payload: RPC header + ENet + UDP/IPv4, measured by probe V5 (ADR-0006
+## "Bandwidth"). A measurement of the transport, not tuning.
+const DATAGRAM_OVERHEAD: int = 41
+## Columns of a [method close_window] row, in order.
+const CSV_COLUMNS: String = "rtt_ms,snaps,extrap_pct,err_avg,err_max,view_delay_ms,kb_out,kb_in,stale_frames,teleports,anomalies,decode_failures,clock_err_ms"
+## Unit conversions for the log (bytes per KiB, milliseconds per second, percent).
+const BYTES_PER_KB: float = 1024.0
+const MS_PER_S: float = 1000.0
+const PERCENT: float = 100.0
 
 ## Seconds remote karts are drawn behind synced race time: the maximum over peers (see the class doc).
 var view_delay: float = 0.0
@@ -73,6 +87,11 @@ var frames: int = 0
 var extrapolated_frames: int = 0
 ## Packets or records the decoder refused.
 var decode_failures: int = 0
+## Remote frames sampled STALE (the owner left). Not in [member frames].
+var stale_frames: int = 0
+## On-wire bytes sent and received (payload + DATAGRAM_OVERHEAD each).
+var bytes_out: int = 0
+var bytes_in: int = 0
 
 var _cfg: NetConfig
 var _tick_dt: float = 0.0
@@ -85,6 +104,22 @@ var _anomaly_total: Dictionary[StringName, int] = {}
 var _anomaly_unlogged: Dictionary[StringName, int] = {}
 var _anomaly_last_line: Dictionary[StringName, float] = {}
 var _has_rtt: bool = false
+## Per RPC method: on-wire bytes sent and received.
+var _bytes_out_by: Dictionary[StringName, int] = {}
+var _bytes_in_by: Dictionary[StringName, int] = {}
+## Counts since the last close_window().
+var _win_snaps: int = 0
+var _win_frames: int = 0
+var _win_extrap: int = 0
+var _win_stale: int = 0
+var _win_err_sum: float = 0.0
+var _win_err_n: int = 0
+var _win_err_max: float = 0.0
+var _win_bytes_out: int = 0
+var _win_bytes_in: int = 0
+var _win_teleports: int = 0
+var _win_anomalies: int = 0
+var _win_decode: int = 0
 
 
 ## cfg: the core NetConfig (every tuning value, see the class doc). tick_dt: seconds per sim tick (SIM_DT). log_line:
@@ -110,6 +145,7 @@ func record_arrival(owner_peer: int, lateness: float) -> void:
 	if not is_finite(lateness):
 		return
 	snapshots += 1
+	_win_snaps += 1
 	var s: float = _cfg.view_delay_smoothing
 	if _late_avg.has(owner_peer):
 		var avg: float = lerpf(_late_avg[owner_peer], lateness, s)
@@ -142,6 +178,7 @@ func forget_peer(owner_peer: int) -> void:
 func record_prediction(a: NetKartRecord, b: NetKartRecord, b_teleported: bool, now: float) -> void:
 	if b_teleported:
 		teleports += 1
+		_win_teleports += 1
 		return
 	if a == null or b.tick <= a.tick:
 		return
@@ -150,6 +187,9 @@ func record_prediction(a: NetKartRecord, b: NetKartRecord, b_teleported: bool, n
 	prediction_samples += 1
 	prediction_error_sum += err
 	prediction_error_max = maxf(prediction_error_max, err)
+	_win_err_sum += err
+	_win_err_n += 1
+	_win_err_max = maxf(_win_err_max, err)
 	if (b.position - a.position).length() > _cfg.teleport_jump_speed * dt:
 		note_anomaly(UNFLAGGED_JUMP, now)
 
@@ -163,16 +203,23 @@ func prediction_error_average() -> float:
 
 
 ## Records one remote kart's sample state ([enum RemoteKartView.SampleState]): INTERPOLATED, HELD and EXTRAPOLATED are
-## frames, EXTRAPOLATED also an extrapolated frame; EMPTY, STALE and REFUSED are not counted.
+## frames, EXTRAPOLATED also an extrapolated frame; STALE is counted in [member stale_frames] only; EMPTY and REFUSED are
+## not counted.
 ## [codeblock]
 ## metrics.record_frame(view.sample(t, RemoteKartView.Consumer.PRESENTATION, pose))
 ## [/codeblock]
 func record_frame(state: int) -> void:
 	if state == RemoteKartView.SampleState.INTERPOLATED or state == RemoteKartView.SampleState.HELD:
 		frames += 1
+		_win_frames += 1
 	elif state == RemoteKartView.SampleState.EXTRAPOLATED:
 		frames += 1
 		extrapolated_frames += 1
+		_win_frames += 1
+		_win_extrap += 1
+	elif state == RemoteKartView.SampleState.STALE:
+		stale_frames += 1
+		_win_stale += 1
 
 
 ## Percentage of counted frames that were EXTRAPOLATED (0 with no frame).
@@ -212,6 +259,7 @@ func record_clock(clock: ClockSync) -> void:
 ## [/codeblock]
 func note_decode_failure() -> void:
 	decode_failures += 1
+	_win_decode += 1
 
 
 ## Counts one anomaly of kind at time now (seconds) and writes a line when that kind has had none for
@@ -222,6 +270,7 @@ func note_decode_failure() -> void:
 func note_anomaly(kind: StringName, now: float) -> bool:
 	_anomaly_total[kind] = _anomaly_total.get(kind, 0) + 1
 	_anomaly_unlogged[kind] = _anomaly_unlogged.get(kind, 0) + 1
+	_win_anomalies += 1
 	return _maybe_log(kind, now)
 
 
@@ -243,6 +292,83 @@ func flush_anomaly_log(now: float) -> int:
 ## [/codeblock]
 func anomaly_count(kind: StringName) -> int:
 	return _anomaly_total.get(kind, 0)
+
+
+## Counts payload_size bytes sent by RPC method, plus [constant DATAGRAM_OVERHEAD] (NetLink's send sites).
+## [codeblock]
+## metrics.record_bytes_out(&"rpc_snapshot", bytes.size())
+## [/codeblock]
+func record_bytes_out(method: StringName, payload_size: int) -> void:
+	var n: int = payload_size + DATAGRAM_OVERHEAD
+	bytes_out += n
+	_win_bytes_out += n
+	_bytes_out_by[method] = _bytes_out_by.get(method, 0) + n
+
+
+## Counts payload_size bytes received by RPC method, plus [constant DATAGRAM_OVERHEAD] (NetLink's RPC handlers).
+## [codeblock]
+## metrics.record_bytes_in(&"rpc_snapshot", bytes.size())
+## [/codeblock]
+func record_bytes_in(method: StringName, payload_size: int) -> void:
+	var n: int = payload_size + DATAGRAM_OVERHEAD
+	bytes_in += n
+	_win_bytes_in += n
+	_bytes_in_by[method] = _bytes_in_by.get(method, 0) + n
+
+
+## On-wire bytes sent by RPC method so far.
+func bytes_out_of(method: StringName) -> int:
+	return _bytes_out_by.get(method, 0)
+
+
+## On-wire bytes received by RPC method so far.
+func bytes_in_of(method: StringName) -> int:
+	return _bytes_in_by.get(method, 0)
+
+
+## One CSV row of [constant CSV_COLUMNS] for the window since the previous call (the frozen net log's columns, plus
+## STALE frames, teleports, anomalies, decode failures and the clock error), then starts a new window. rtt_ms,
+## view_delay_ms and clock_err_ms are the current values; the others are the window's counts (kb are KiB).
+## [codeblock]
+## file.store_line("%.1f,%s,%s" % [unix_time, role, metrics.close_window()])   # once per NetConfig.log_interval
+## [/codeblock]
+func close_window() -> String:
+	var row: String = "%d,%d,%.1f,%.3f,%.3f,%d,%.1f,%.1f,%d,%d,%d,%d,%.2f" % [roundi(rtt * MS_PER_S), _win_snaps,
+			PERCENT * float(_win_extrap) / float(_win_frames) if _win_frames > 0 else 0.0,
+			_win_err_sum / float(_win_err_n) if _win_err_n > 0 else 0.0, _win_err_max, roundi(view_delay * MS_PER_S),
+			float(_win_bytes_out) / BYTES_PER_KB, float(_win_bytes_in) / BYTES_PER_KB, _win_stale, _win_teleports,
+			_win_anomalies, _win_decode, clock_err * MS_PER_S]
+	_win_snaps = 0
+	_win_frames = 0
+	_win_extrap = 0
+	_win_stale = 0
+	_win_err_sum = 0.0
+	_win_err_n = 0
+	_win_err_max = 0.0
+	_win_bytes_out = 0
+	_win_bytes_in = 0
+	_win_teleports = 0
+	_win_anomalies = 0
+	_win_decode = 0
+	return row
+
+
+## The race's `[net-summary]` line (the frozen line's network fields, plus STALE frames, teleports, anomalies and decode
+## failures). race_seconds: the race length the per-second rates use (at least 1 s).
+## [codeblock]
+## print(metrics.summary_line("host", 1, race_time))
+## [/codeblock]
+func summary_line(role: String, peer: int, race_seconds: float) -> String:
+	var secs: float = maxf(race_seconds, 1.0)
+	var anomalies: int = 0
+	for kind: StringName in _anomaly_total:
+		anomalies += _anomaly_total[kind]
+	return ("[net-summary] role=%s peer=%d | rtt=%dms rtt_max=%dms view_delay=%dms clock_err=%.2fms | snaps/s=%.1f | "
+			+ "extrap=%.1f%% stale_frames=%d | pred_err avg=%.3fm max=%.3fm teleports=%d | anomalies=%d "
+			+ "decode_failures=%d | kb_out/s=%.2f kb_in/s=%.2f") % [role, peer, roundi(rtt * MS_PER_S),
+			roundi(rtt_max * MS_PER_S), roundi(view_delay * MS_PER_S), clock_err * MS_PER_S, float(snapshots) / secs,
+			extrapolated_percent(), stale_frames, prediction_error_average(), prediction_error_max, teleports, anomalies,
+			decode_failures, float(bytes_out) / BYTES_PER_KB / secs, float(bytes_in) / BYTES_PER_KB / secs]
 
 
 func _maybe_log(kind: StringName, now: float) -> bool:

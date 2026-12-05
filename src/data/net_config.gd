@@ -93,3 +93,55 @@ extends Resource
 ## Seconds between two log lines of one NetMetrics anomaly kind; each line carries the count since the last one
 ## (ADR-0006 section 9).
 @export var anomaly_log_interval: float = 1.0
+
+# --- Race start and tick skew (ADR-0006 section 7 "Sync parameters"; owner decision 2026-12-05, core-rebuild story 048).
+# Ranges are checked by validation_errors(); NetLink refuses to host or join with a config that fails it.
+
+## Seconds the host waits for every client's race_ready reply before starting without the silent ones (sized by the
+## track load time on the minimum PC, not measured). Valid range RACE_READY_TIMEOUT_MIN to RACE_READY_TIMEOUT_MAX.
+@export var race_ready_timeout: float = 10.0
+## Seconds from race_go to race time 0, so race_go reaches every client before the race starts. Must be at least
+## RACE_EPOCH_LEAD_RTT_FACTOR x rtt_max + RACE_EPOCH_LEAD_MARGIN (see race_epoch_lead_valid).
+@export var race_epoch_lead: float = 1.0
+## Ticks a received record's or event's tick may differ from the host's target tick before the host drops it as an
+## anomaly (ADR-0006 section 5 hard drops): 120 = 2 s, far beyond any real lateness. Valid range MAX_TICK_SKEW_MIN to
+## MAX_TICK_SKEW_MAX.
+@export var max_tick_skew: int = 120
+
+## Valid range of race_ready_timeout, seconds (ADR-0006 section 7 safe range). A validation bound, not tuning.
+const RACE_READY_TIMEOUT_MIN: float = 3.0
+const RACE_READY_TIMEOUT_MAX: float = 60.0
+## Valid range of max_tick_skew, ticks (ADR-0006 section 7 safe range). A validation bound, not tuning.
+const MAX_TICK_SKEW_MIN: int = 30
+const MAX_TICK_SKEW_MAX: int = 600
+## race_epoch_lead >= RACE_EPOCH_LEAD_RTT_FACTOR x rtt_max + RACE_EPOCH_LEAD_MARGIN (ADR-0006 section 7). The ADR's rule.
+const RACE_EPOCH_LEAD_RTT_FACTOR: float = 2.0
+const RACE_EPOCH_LEAD_MARGIN: float = 0.2
+
+
+## True when race_epoch_lead covers a round trip of rtt_max seconds: lead >= 2 x rtt_max + 0.2 (ADR-0006 section 7).
+## [codeblock]
+## if not cfg.race_epoch_lead_valid(metrics.rtt_max): push_warning("race_epoch_lead too short")
+## [/codeblock]
+func race_epoch_lead_valid(rtt_max: float) -> bool:
+	return is_finite(race_epoch_lead) and is_finite(rtt_max) \
+			and race_epoch_lead >= RACE_EPOCH_LEAD_RTT_FACTOR * rtt_max + RACE_EPOCH_LEAD_MARGIN
+
+
+## One message per field of this story outside its valid range (empty when all are valid): race_ready_timeout,
+## max_tick_skew, and race_epoch_lead against rtt_max seconds (0 before any round trip was measured).
+## [codeblock]
+## var errors: PackedStringArray = cfg.validation_errors(0.0)
+## [/codeblock]
+func validation_errors(rtt_max: float) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	if not is_finite(race_ready_timeout) or race_ready_timeout < RACE_READY_TIMEOUT_MIN \
+			or race_ready_timeout > RACE_READY_TIMEOUT_MAX:
+		out.append("race_ready_timeout %s outside %s-%s s" % [race_ready_timeout, RACE_READY_TIMEOUT_MIN,
+				RACE_READY_TIMEOUT_MAX])
+	if max_tick_skew < MAX_TICK_SKEW_MIN or max_tick_skew > MAX_TICK_SKEW_MAX:
+		out.append("max_tick_skew %d outside %d-%d ticks" % [max_tick_skew, MAX_TICK_SKEW_MIN, MAX_TICK_SKEW_MAX])
+	if not race_epoch_lead_valid(rtt_max):
+		out.append("race_epoch_lead %s below 2 x rtt_max (%s) + %s s" % [race_epoch_lead, rtt_max,
+				RACE_EPOCH_LEAD_MARGIN])
+	return out

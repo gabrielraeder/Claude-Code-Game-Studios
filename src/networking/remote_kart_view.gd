@@ -39,7 +39,8 @@ extends RefCounted
 ## before a consumer reached it is kept as a pending OR for that consumer and reported at its first sample at or after the
 ## newest such record's time, so a full ring loses no event (its report can come later than the older ones' times).
 ##
-## Contact eligibility ([method contact_eligible]): not EMPTY, not STALE, [member extrapolated_for] not past
+## Contact eligibility ([method contact_eligible]): the sampled record not `frozen` (the owner's kart is sinking or
+## falling, ADR-0006 v2.2; story 048), not EMPTY, not STALE, [member extrapolated_for] not past
 ## `contact_extrapolation_max` (ADR-0003 v4, ADR-0006 section 8), and [member held_for] not past the same cap (owner
 ## decision 2026-12-04). It reads both members, so it answers for the last [method sample] call only: call it right after
 ## that sample, with the state it returned. Remote karts never run collision queries.
@@ -97,6 +98,8 @@ var teleported: bool = false
 ## epoch change). Unchanged by a refused push; false after [method clear]. NetMetrics (story 047) reads it right after a
 ## push to leave teleports out of the prediction error.
 var last_push_teleported: bool = false
+## The record the last [method sample] took its discrete fields from was `frozen` (false when EMPTY or REFUSED).
+var sampled_frozen: bool = false
 
 var _slot: int = 0
 var _capacity: int = 1
@@ -190,6 +193,7 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 	extrapolated_for = 0.0
 	held_for = 0.0
 	teleported = false
+	sampled_frozen = false
 	if consumer < 0 or consumer >= CONSUMER_COUNT or not is_finite(t):
 		return REFUSED
 	out.slot = _slot
@@ -218,6 +222,7 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 			var b: NetKartRecord = _ring[ib]
 			_interpolate(a, b, (t - ta) / (float(b.tick) * _tick_dt - ta), out)
 	out.basis = Basis(out.rotation)
+	sampled_frozen = out.frozen
 	if _stale:
 		state = SampleState.STALE
 	out.events = _report(t, consumer)
@@ -235,6 +240,8 @@ func sample(t: float, consumer: int, out: NetKartRecord) -> int:
 ## [/codeblock]
 func contact_eligible(state: int) -> bool:
 	if state == SampleState.EMPTY or state == SampleState.STALE or state == REFUSED:
+		return false
+	if sampled_frozen:
 		return false
 	return extrapolated_for <= _contact_extrapolation_max and held_for <= _contact_extrapolation_max
 
@@ -292,6 +299,7 @@ func clear() -> void:
 	held_for = 0.0
 	teleported = false
 	last_push_teleported = false
+	sampled_frozen = false
 	for c: int in CONSUMER_COUNT:
 		_cursor[c] = NO_TICK
 		_pending_tick[c] = NO_TICK
@@ -373,6 +381,7 @@ static func _copy(src: NetKartRecord, dst: NetKartRecord) -> void:
 	dst.sinking = src.sinking
 	dst.hop_airborne = src.hop_airborne
 	dst.position_clamped = src.position_clamped
+	dst.frozen = src.frozen
 	dst.teleport_epoch = src.teleport_epoch
 	dst.position = src.position
 	dst.basis = src.basis

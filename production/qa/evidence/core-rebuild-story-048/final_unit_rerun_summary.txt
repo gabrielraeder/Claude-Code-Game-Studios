@@ -1,0 +1,4 @@
+exit 0
+Executed test cases : (1307/1307)
+Executed test suites: (51/51)
+Overall Summary: 1307 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
