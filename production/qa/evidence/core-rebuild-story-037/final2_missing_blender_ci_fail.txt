@@ -1,0 +1,210 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_blender_is_the_pinned_5_3[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_blender_is_the_pinned_5_3[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_blender_is_the_pinned_5_3' in res://tests/integration/pipeline/blender_export_test.gd:161[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_make_fixtures_reproduces_the_committed_fixtures[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_make_fixtures_reproduces_the_committed_fixtures[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_make_fixtures_reproduces_the_committed_fixtures' in res://tests/integration/pipeline/blender_export_test.gd:171[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_exports_the_saved_blend_identically[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_exports_the_saved_blend_identically[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_exporter_cli_exports_the_saved_blend_identically' in res://tests/integration/pipeline/blender_export_test.gd:190[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_check_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_check_writes_nothing[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_exporter_cli_check_writes_nothing' in res://tests/integration/pipeline/blender_export_test.gd:209[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_failing_scene_exits_1_and_writes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_failing_scene_exits_1_and_writes_nothing[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_exporter_cli_failing_scene_exits_1_and_writes_nothing' in res://tests/integration/pipeline/blender_export_test.gd:220[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_failed_replace_leaves_no_tmp_and_no_file[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_failed_replace_leaves_no_tmp_and_no_file[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_exporter_cli_failed_replace_leaves_no_tmp_and_no_file' in res://tests/integration/pipeline/blender_export_test.gd:233[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_internal_error_exits_1[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_internal_error_exits_1[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_exporter_cli_internal_error_exits_1' in res://tests/integration/pipeline/blender_export_test.gd:245[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_unknown_argument_exits_2[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_exporter_cli_unknown_argument_exits_2[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_exporter_cli_unknown_argument_exits_2' in res://tests/integration/pipeline/blender_export_test.gd:257[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_schema_reader_runs_under_blender_python[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_schema_reader_runs_under_blender_python[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_track_schema_reader_runs_under_blender_python' in res://tests/integration/pipeline/blender_export_test.gd:264[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_case_is_expected_and_ran[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_case_is_expected_and_ran[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_every_case_is_expected_and_ran' in res://tests/integration/pipeline/blender_export_test.gd:299[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_passing_cases_export[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_passing_cases_export[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_passing_cases_export' in res://tests/integration/pipeline/blender_export_test.gd:307[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_run_twice_on_one_scene_gives_identical_files[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_run_twice_on_one_scene_gives_identical_files[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_run_twice_on_one_scene_gives_identical_files' in res://tests/integration/pipeline/blender_export_test.gd:319[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_schema[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_schema[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_schema' in res://tests/integration/pipeline/blender_export_test.gd:327[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_limits[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_limits[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_limits' in res://tests/integration/pipeline/blender_export_test.gd:331[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_out[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_out[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_out' in res://tests/integration/pipeline/blender_export_test.gd:335[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_scale_length[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_scale_length[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_scale_length' in res://tests/integration/pipeline/blender_export_test.gd:339[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_collections[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_collections[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_collections' in res://tests/integration/pipeline/blender_export_test.gd:343[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_object_type[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_object_type[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_object_type' in res://tests/integration/pipeline/blender_export_test.gd:347[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_name_suffix[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_name_suffix[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_name_suffix' in res://tests/integration/pipeline/blender_export_test.gd:351[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_materials[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_materials[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_materials' in res://tests/integration/pipeline/blender_export_test.gd:355[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_transforms[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_transforms[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_transforms' in res://tests/integration/pipeline/blender_export_test.gd:359[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_negative_determinant[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_negative_determinant[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_negative_determinant' in res://tests/integration/pipeline/blender_export_test.gd:363[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_empties[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_empties[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_empties' in res://tests/integration/pipeline/blender_export_test.gd:367[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_kk_keys[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_kk_keys[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_kk_keys' in res://tests/integration/pipeline/blender_export_test.gd:371[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_movers[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_movers[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_movers' in res://tests/integration/pipeline/blender_export_test.gd:375[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_curves[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_case_curves[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at '_assert_cases' in res://tests/integration/pipeline/blender_export_test.gd:282
+	at 'test_case_curves' in res://tests/integration/pipeline/blender_export_test.gd:380[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_boundary_pairs_pass_inside_and_fail_outside[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/blender_export_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_boundary_pairs_pass_inside_and_fail_outside[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mBlender not found at 'D:/no_blender_here/blender.exe' and CI is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the BLENDER environment variable to blender.exe[0m[38;2;173;216;230m	at '_require_blender' in res://tests/integration/pipeline/blender_export_test.gd:141
+	at 'test_boundary_pairs_pass_inside_and_fail_outside' in res://tests/integration/pipeline/blender_export_test.gd:387[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 27 test cases | 0 errors | 27 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 354ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 27 test cases | 0 errors | 27 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (27/27)[0m
+[38;2;233;150;122mTotal execution time: 354ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1393/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1393/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
+exit 100

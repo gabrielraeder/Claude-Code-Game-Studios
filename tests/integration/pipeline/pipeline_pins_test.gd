@@ -11,7 +11,8 @@ const Schema = preload("res://src/pipeline/track_schema.gd")
 const Limits = preload("res://src/pipeline/track_import_limits.gd")
 const CourseDataScript = preload("res://src/core/course/course_data.gd")
 
-## The ADR-0005 section 4 preset, restated here so a drift in the tool's PRESET is caught.
+## The ADR-0005 section 4 preset, restated here so a drift in the tool's PRESET is caught, plus the three
+## options the owner pinned on 2026-12-05 (OWNER_PINS).
 const ADR_PRESET: Dictionary = {
 	"import_script/path": "res://src/pipeline/track_post_import.gd",
 	"nodes/use_name_suffixes": false,
@@ -20,7 +21,12 @@ const ADR_PRESET: Dictionary = {
 	"meshes/generate_lods": false,
 	"meshes/create_shadow_meshes": false,
 	"animation/import": false,
+	"gltf/naming_version": 2,
+	"nodes/root_scale": 1.0,
+	"nodes/apply_root_scale": true,
 }
+## The import options the owner pinned on 2026-12-05 (core-rebuild story 037), with their values.
+const OWNER_PINS: Dictionary = {"gltf/naming_version": 2, "nodes/root_scale": 1.0, "nodes/apply_root_scale": true}
 ## The documented values of assets/data/core/track_import_limits.tres (ADR-0005 I12 and the field docs).
 const DOCUMENTED_LIMITS: Dictionary = {
 	"collision_tris_fail": 160000, "collision_tris_warn": 120000, "min_extent_m": 10.0,
@@ -145,6 +151,19 @@ func test_preset_pins_every_adr_key_and_value() -> void:
 		assert_int(typeof(Preset.PRESET[key])).is_equal(typeof(ADR_PRESET[key]))
 		assert_that(Preset.PRESET[key]).is_equal(ADR_PRESET[key])
 	assert_str(Preset.POST_IMPORT_PATH).is_equal("res://src/pipeline/track_post_import.gd")
+
+
+func test_preset_pins_the_owner_naming_and_root_scale_options() -> void:
+	# Arrange
+	var cfg: ConfigFile = ConfigFile.new()
+	# Act
+	Preset.apply(cfg)
+	# Assert: in PRESET with value and type, and written by apply()
+	for key: String in OWNER_PINS:
+		assert_bool(Preset.PRESET.has(key)).override_failure_message("PRESET does not pin %s" % key).is_true()
+		assert_int(typeof(Preset.PRESET.get(key))).override_failure_message(key).is_equal(typeof(OWNER_PINS[key]))
+		assert_that(Preset.PRESET.get(key)).override_failure_message(key).is_equal(OWNER_PINS[key])
+		assert_that(cfg.get_value("params", key, null)).override_failure_message("apply() did not write %s" % key).is_equal(OWNER_PINS[key])
 
 
 func test_preset_apply_on_empty_config_matches() -> void:

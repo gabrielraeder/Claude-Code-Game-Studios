@@ -1,8 +1,10 @@
 extends GdUnitTestSuite
 ## Core-rebuild story 037: the exporter run in Blender 5.3 (ADR-0005 section 3 and Validation Criteria).
 ## Needs Blender: the path is the BLENDER environment variable, else pipeline_test_tools.gd's default. A
-## missing Blender FAILS every test with a message naming the path (never a skip). Every process runs with
-## a deadline and is killed past it.
+## missing Blender (owner decision 2026-12-05, decided in pipeline_test_tools.gd blender_decision()) FAILS
+## every test with a message naming the path when the CI environment variable is set and non-empty, and
+## SKIPS the suite with a printed warning naming the path when it is not. Every process runs with a
+## deadline and is killed past it.
 ## before() runs tools/blender/make_fixtures.py twice under user://: once to regenerate the fixtures (and
 ## save each scene as a .blend for the command-line tests), once with --cases for the test scenes of
 ## tools/blender/make_fixture_cases.py. What each case must give is listed here (CASE_EXPECT, PASS_CASES),
@@ -84,14 +86,18 @@ const CASE_EXPECT: Dictionary[String, Array] = {
 }
 
 var _blender: String = ""
+## Why Blender cannot run (Tools.blender_decision message); "" when it can.
+var _missing: String = ""
 var _dir: String = ""
 var _gen: Dictionary = {}
 var _cases: Dictionary[String, Dictionary] = {}
 
 
-func before() -> void:
-	_blender = Tools.blender()
-	if not FileAccess.file_exists(_blender):
+func before(_do_skip := Tools.skip_without_blender(), _skip_reason := "Blender not found and CI is unset (dev machine): see the WARNING line naming the missing blender.exe") -> void:
+	var status: Dictionary = Tools.blender_status()
+	_blender = status["path"]
+	_missing = status["message"]
+	if status["policy"] != Tools.BlenderPolicy.RUN:
 		return
 	_dir = ProjectSettings.globalize_path("%s/%d" % [SCRATCH, Time.get_ticks_usec()])
 	DirAccess.make_dir_recursive_absolute(_dir)
@@ -132,9 +138,8 @@ func _blender_run(args: PackedStringArray, blend: String = "", timeout_ms: int =
 
 
 func _require_blender() -> bool:
-	assert_bool(FileAccess.file_exists(_blender)).override_failure_message(
-			"Blender not found at '%s': install Blender 5.3 there or set the %s environment variable to blender.exe; these tests need it and do not skip" % [_blender, Tools.BLENDER_ENV]).is_true()
-	return FileAccess.file_exists(_blender)
+	assert_str(_missing).override_failure_message(_missing).is_empty()
+	return _missing.is_empty()
 
 
 static func _last_export_line(lines: PackedStringArray) -> String:

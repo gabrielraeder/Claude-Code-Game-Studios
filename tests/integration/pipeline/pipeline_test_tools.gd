@@ -34,6 +34,48 @@ static func blender() -> String:
 	return tool_path(BLENDER_ENV, DEFAULT_BLENDER)
 
 
+## Environment variable that marks a CI run when set and non-empty (owner decision 2026-12-05).
+const CI_ENV: String = "CI"
+## What a suite that needs Blender does: run its tests, skip them (dev machine without Blender), or fail
+## them (CI without Blender).
+enum BlenderPolicy { RUN, SKIP, FAIL }
+
+
+## The one place the Blender-missing policy is decided (owner decision 2026-12-05). [param env] is called
+## with a variable name and returns its value ("" when unset); [param exists] is called with a path and
+## returns whether the file is there. Blender's path is BLENDER_ENV, else DEFAULT_BLENDER. Returns
+## {policy (BlenderPolicy), path, message}: RUN when Blender exists; otherwise FAIL when CI_ENV is
+## non-empty and SKIP when it is empty, with a message naming the missing executable.
+static func blender_decision(env: Callable, exists: Callable) -> Dictionary:
+	var override: String = str(env.call(BLENDER_ENV))
+	var path: String = override if not override.is_empty() else DEFAULT_BLENDER
+	if bool(exists.call(path)):
+		return {"policy": BlenderPolicy.RUN, "path": path, "message": ""}
+	var ci: String = str(env.call(CI_ENV))
+	if not ci.is_empty():
+		return {"policy": BlenderPolicy.FAIL, "path": path, "message":
+				"Blender not found at '%s' and %s is set: on CI a missing Blender fails these tests. Install Blender 5.3 there or set the %s environment variable to blender.exe" % [path, CI_ENV, BLENDER_ENV]}
+	return {"policy": BlenderPolicy.SKIP, "path": path, "message":
+			"WARNING: Blender not found at '%s'; the Blender tests are SKIPPED (%s is unset, so this is a dev machine; on CI they fail). Install Blender 5.3 there or set the %s environment variable to blender.exe" % [path, CI_ENV, BLENDER_ENV]}
+
+
+## blender_decision() on the real environment and file system.
+static func blender_status() -> Dictionary:
+	return blender_decision(func(name: String) -> String: return OS.get_environment(name),
+			func(path: String) -> bool: return FileAccess.file_exists(path))
+
+
+## For a suite's before(do_skip := ...): true when the Blender tests skip, after printing the warning that
+## names the missing executable (stdout and push_warning, so the console and the editor both show it).
+static func skip_without_blender() -> bool:
+	var status: Dictionary = blender_status()
+	if status["policy"] != BlenderPolicy.SKIP:
+		return false
+	print(status["message"])
+	push_warning(status["message"])
+	return true
+
+
 static func git_bash() -> String:
 	return tool_path(GIT_BASH_ENV, DEFAULT_GIT_BASH)
 

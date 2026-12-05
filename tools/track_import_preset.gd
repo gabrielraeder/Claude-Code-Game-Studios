@@ -29,7 +29,9 @@ const POST_IMPORT_PATH: String = "res://src/pipeline/track_post_import.gd"
 const TRACKS_ROOT: String = "res://assets/tracks/core"
 ## The importer the .glb.import must name.
 const IMPORTER: String = "scene"
-## The [params] the preset pins, with their values (ADR-0005 section 4, NV-3, NV-4).
+## The [params] the preset pins, with their values (ADR-0005 section 4, NV-3, NV-4). The last three are
+## Godot defaults pinned so a changed engine default cannot rename nodes or rescale a track (owner decision
+## 2026-12-05, core-rebuild story 037).
 const PRESET: Dictionary = {
 	"import_script/path": POST_IMPORT_PATH,
 	"nodes/use_name_suffixes": false,
@@ -38,6 +40,9 @@ const PRESET: Dictionary = {
 	"meshes/generate_lods": false,
 	"meshes/create_shadow_meshes": false,
 	"animation/import": false,
+	"gltf/naming_version": 2,
+	"nodes/root_scale": 1.0,
+	"nodes/apply_root_scale": true,
 }
 ## Exit codes.
 const EXIT_WRITTEN: int = 0

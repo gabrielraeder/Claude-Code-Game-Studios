@@ -1,0 +1,6 @@
+M1_drop_naming_version exit=100 failing: 
+M2_drop_root_scale exit=100 failing: 
+M3_drop_apply_root_scale exit=100 failing: 
+M4_ci_fail_inverted exit=100 failing: 
+M5_skip_when_ci_set exit=100 failing: 
+sources restored

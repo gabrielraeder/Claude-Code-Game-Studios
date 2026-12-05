@@ -1,0 +1,18 @@
+lock 13:18:29 parse
+final2_parse.txt exit 0
+lock 13:18:30 policy
+final2_policy_and_pins.txt exit 0
+lock 13:18:37 devskip
+final2_missing_blender_dev_skip.txt exit 0
+lock 13:18:42 cifail
+final2_missing_blender_ci_fail.txt exit 100
+lock 13:18:47 mutation
+mutation exit 0
+lock 13:19:17 pipeline
+final2_pipeline_suite.txt exit 0
+lock 13:19:57 unit
+final2_full_unit.txt exit 0
+final2_core_greps.txt exit 0
+lock 13:49:35 regression
+regression exit 0
+done 14:08:49
