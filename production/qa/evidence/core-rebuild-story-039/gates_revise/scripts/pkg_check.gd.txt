@@ -1,0 +1,44 @@
+extends SceneTree
+## Story 039 revise (engine verify): for each track package in the scratch project, the uid the binary
+## package stores for its .glb (ResourceLoader.get_dependencies) and the uid of the .glb.import, then a .tres
+## copy of the loaded package (ResourceSaver) whose ext_resource line for the .glb is printed and its uid
+## compared. Writes every line to <report> first, then quits on every path.
+## Usage: -s res://pkg_check.gd -- <report file> <tag> <id>...
+func _initialize() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var out: PackedStringArray = PackedStringArray()
+	if args.size() < 3:
+		print("PKG usage: <report> <tag> <id>...")
+		quit(2)
+		return
+	var tag: String = args[1]
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://tres_out"))
+	for id: String in args.slice(2):
+		var glb: String = "res://tracks/%s/%s.glb" % [id, id]
+		var pkg_path: String = "res://tracks/%s/%s.track.res" % [id, id]
+		if not FileAccess.file_exists(pkg_path):
+			out.append("PKG %s %s package_exists=false" % [tag, id])
+			continue
+		var bin_uid: String = ""
+		for d: String in ResourceLoader.get_dependencies(pkg_path):
+			if d.ends_with("::" + glb):
+				bin_uid = d.get_slice("::", 0)
+		var cfg: ConfigFile = ConfigFile.new()
+		var import_uid: String = str(cfg.get_value("remap", "uid", "")) if cfg.load(glb + ".import") == OK else "(no .import)"
+		var pkg: Resource = ResourceLoader.load(pkg_path, "", ResourceLoader.CACHE_MODE_IGNORE)
+		var tres: String = "res://tres_out/%s_%s.tres" % [id, tag]
+		var err: int = ResourceSaver.save(pkg, tres) if pkg != null else -1
+		var line: String = ""
+		for l: String in FileAccess.get_file_as_string(tres).split("\n"):
+			if l.begins_with("[ext_resource") and l.contains('path="%s"' % glb):
+				line = l
+		var tres_uid: String = line.get_slice('uid="', 1).get_slice('"', 0) if line.contains('uid="') else ""
+		out.append("PKG %s %s package_exists=true binary_dep_uid=%s import_uid=%s binary_matches_import=%s" % [tag, id, bin_uid, import_uid, bin_uid == import_uid])
+		out.append("PKG %s %s tres_save=%s tres=%s ext_line=%s" % [tag, id, error_string(err) if err >= 0 else "load failed", tres, line])
+		out.append("PKG %s %s tres_ext_uid_matches_import=%s type_packed_scene=%s" % [tag, id, tres_uid == import_uid and not tres_uid.is_empty(), line.contains('type="PackedScene"')])
+	var f: FileAccess = FileAccess.open(args[0], FileAccess.WRITE)
+	if f != null:
+		f.store_string("\n".join(out) + "\n")
+		f.close()
+	print("\n".join(out))
+	quit(0)

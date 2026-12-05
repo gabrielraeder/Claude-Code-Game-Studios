@@ -108,6 +108,9 @@ func test_shuffled_node_order_gives_identical_arrays() -> void:
 	assert_str(shuffled.get_child(0).name).is_not_equal(root.get_child(0).name)
 	var a: Package = _package(root)
 	assert_int(a.collision.wall_attr_ids.size()).is_equal(2)
+	# Shapes are ordered by wall-attribute id, not by node path: "wall_b" (rough) sorts before "wall_outer"
+	# (standard) by path, but standard has the lower id.
+	assert_int(a.collision.wall_attr_ids[0]).is_less(a.collision.wall_attr_ids[1])
 	assert_int(a.collision.movers.size()).is_equal(2)
 	var surfaces: Dictionary = {}
 	for id: int in a.collision.surface_of_face:

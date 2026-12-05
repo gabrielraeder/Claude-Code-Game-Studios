@@ -1,0 +1,50 @@
+3,8c3,8
+< [ext_resource type="Script" path="res://src/core/collision/mover_def.gd" id="1_luhol"]
+< [ext_resource type="Script" path="res://src/core/collision/track_collision_data.gd" id="2_hyfu5"]
+< [ext_resource type="Script" path="res://src/core/course/course_route.gd" id="3_fn3xe"]
+< [ext_resource type="Script" path="res://src/core/course/course_data.gd" id="4_db7nu"]
+< [ext_resource type="Script" path="res://src/pipeline/track_package.gd" id="5_8c2v8"]
+< [ext_resource type="PackedScene" path="res://tracks/mover_track/mover_track.glb" id="6_rc610"]
+---
+> [ext_resource type="Script" path="res://src/core/collision/mover_def.gd" id="1_su7g0"]
+> [ext_resource type="Script" path="res://src/core/collision/track_collision_data.gd" id="2_f24mu"]
+> [ext_resource type="Script" path="res://src/core/course/course_route.gd" id="3_b23h0"]
+> [ext_resource type="Script" path="res://src/core/course/course_data.gd" id="4_3lyqt"]
+> [ext_resource type="Script" path="res://src/pipeline/track_package.gd" id="5_xtf5x"]
+> [ext_resource type="PackedScene" path="res://tracks/mover_track/mover_track.glb" id="6_2kjhr"]
+11c11
+< script = ExtResource("1_luhol")
+---
+> script = ExtResource("1_su7g0")
+20c20
+< script = ExtResource("1_luhol")
+---
+> script = ExtResource("1_su7g0")
+29c29
+< script = ExtResource("2_hyfu5")
+---
+> script = ExtResource("2_f24mu")
+34c34
+< movers = Array[ExtResource("1_luhol")]([SubResource("mover_0"), SubResource("mover_1")])
+---
+> movers = Array[ExtResource("1_su7g0")]([SubResource("mover_0"), SubResource("mover_1")])
+38c38
+< script = ExtResource("3_fn3xe")
+---
+> script = ExtResource("3_b23h0")
+66c66
+< script = ExtResource("4_db7nu")
+---
+> script = ExtResource("4_3lyqt")
+79c79
+< routes = Array[ExtResource("3_fn3xe")]([SubResource("course_route_0")])
+---
+> routes = Array[ExtResource("3_b23h0")]([SubResource("course_route_0")])
+95c95
+< script = ExtResource("5_8c2v8")
+---
+> script = ExtResource("5_xtf5x")
+99c99
+< visual_scene = ExtResource("6_rc610")
+---
+> visual_scene = ExtResource("6_2kjhr")

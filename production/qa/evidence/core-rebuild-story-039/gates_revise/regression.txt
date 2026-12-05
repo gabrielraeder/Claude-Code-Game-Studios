@@ -1,0 +1,22 @@
+HEAD d85061a351c857e858518c59fb4d7ed37f82d789
+git status --short src tests tools native:
+ M tools/legacy_test_bake.gd
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/course_equivalence.gd
+---
+regression: out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-039/gates_revise/regression port=24690 golden=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-001/golden checks=native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+FAIL native_negative (the guards fail on what they guard) (exit 1, 1 FAIL/NOT RUN case(s), see native_negative.txt)
+FAIL core_greps (boundary greps) (exit 1, 1 FAIL rule(s), see core_greps.txt)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT FAIL: 2 check(s) failed (10/10: native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-039/gates_revise/regression)
+exit 1

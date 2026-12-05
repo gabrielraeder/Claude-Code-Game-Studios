@@ -1,0 +1,8 @@
+BINARY IDENTICAL asymmetric_track.track.res
+BINARY IDENTICAL far_vertex.track.res
+BINARY IDENTICAL mover_track.track.res
+BINARY IDENTICAL test_track.track.res
+TRES DIFFERS asymmetric_track (24 lines, tres_diff_asymmetric_track.txt)
+TRES DIFFERS far_vertex (24 lines, tres_diff_far_vertex.txt)
+TRES DIFFERS mover_track (30 lines, tres_diff_mover_track.txt)
+TRES DIFFERS test_track (28 lines, tres_diff_test_track.txt)

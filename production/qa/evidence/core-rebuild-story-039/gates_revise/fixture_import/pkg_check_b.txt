@@ -1,0 +1,14 @@
+PKG b asymmetric_track package_exists=true binary_dep_uid=uid://cldorx2fn12nr import_uid=uid://cldorx2fn12nr binary_matches_import=true
+PKG b asymmetric_track tres_save=OK tres=res://tres_out/asymmetric_track_b.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/asymmetric_track/asymmetric_track.glb" id="6_s6oqj"]
+PKG b asymmetric_track tres_ext_uid_matches_import=false type_packed_scene=true
+PKG b far_vertex package_exists=true binary_dep_uid=uid://cu8aof271qhug import_uid=uid://cu8aof271qhug binary_matches_import=true
+PKG b far_vertex tres_save=OK tres=res://tres_out/far_vertex_b.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/far_vertex/far_vertex.glb" id="6_t7snw"]
+PKG b far_vertex tres_ext_uid_matches_import=false type_packed_scene=true
+PKG b mover_track package_exists=true binary_dep_uid=uid://rqhaan3qphgm import_uid=uid://rqhaan3qphgm binary_matches_import=true
+PKG b mover_track tres_save=OK tres=res://tres_out/mover_track_b.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/mover_track/mover_track.glb" id="6_2kjhr"]
+PKG b mover_track tres_ext_uid_matches_import=false type_packed_scene=true
+PKG b failing_unknown_surface package_exists=false
+PKG b wrong_folder package_exists=false
+PKG b test_track package_exists=true binary_dep_uid=uid://e6bcynvrcuep import_uid=uid://e6bcynvrcuep binary_matches_import=true
+PKG b test_track tres_save=OK tres=res://tres_out/test_track_b.tres ext_line=[ext_resource type="PackedScene" path="res://tracks/test_track/test_track.glb" id="6_tybwh"]
+PKG b test_track tres_ext_uid_matches_import=false type_packed_scene=true

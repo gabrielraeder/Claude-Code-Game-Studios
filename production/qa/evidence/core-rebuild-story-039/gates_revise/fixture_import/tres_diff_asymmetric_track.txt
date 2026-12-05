@@ -1,0 +1,38 @@
+3,8c3,8
+< [ext_resource type="Script" path="res://src/core/collision/mover_def.gd" id="1_1eso2"]
+< [ext_resource type="Script" path="res://src/core/collision/track_collision_data.gd" id="2_eam2a"]
+< [ext_resource type="Script" path="res://src/core/course/course_route.gd" id="3_2wa5c"]
+< [ext_resource type="Script" path="res://src/core/course/course_data.gd" id="4_t7hyk"]
+< [ext_resource type="Script" path="res://src/pipeline/track_package.gd" id="5_8eoea"]
+< [ext_resource type="PackedScene" path="res://tracks/asymmetric_track/asymmetric_track.glb" id="6_sk3yl"]
+---
+> [ext_resource type="Script" path="res://src/core/collision/mover_def.gd" id="1_ltwww"]
+> [ext_resource type="Script" path="res://src/core/collision/track_collision_data.gd" id="2_xbi5s"]
+> [ext_resource type="Script" path="res://src/core/course/course_route.gd" id="3_pnl4t"]
+> [ext_resource type="Script" path="res://src/core/course/course_data.gd" id="4_fq1b4"]
+> [ext_resource type="Script" path="res://src/pipeline/track_package.gd" id="5_pyxxp"]
+> [ext_resource type="PackedScene" path="res://tracks/asymmetric_track/asymmetric_track.glb" id="6_s6oqj"]
+11c11
+< script = ExtResource("2_eam2a")
+---
+> script = ExtResource("2_xbi5s")
+19c19
+< script = ExtResource("3_2wa5c")
+---
+> script = ExtResource("3_pnl4t")
+47c47
+< script = ExtResource("4_t7hyk")
+---
+> script = ExtResource("4_fq1b4")
+60c60
+< routes = Array[ExtResource("3_2wa5c")]([SubResource("course_route_0")])
+---
+> routes = Array[ExtResource("3_pnl4t")]([SubResource("course_route_0")])
+76c76
+< script = ExtResource("5_8eoea")
+---
+> script = ExtResource("5_pyxxp")
+80c80
+< visual_scene = ExtResource("6_sk3yl")
+---
+> visual_scene = ExtResource("6_s6oqj")

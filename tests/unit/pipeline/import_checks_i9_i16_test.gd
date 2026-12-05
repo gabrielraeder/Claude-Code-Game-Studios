@@ -21,6 +21,7 @@ const Limits = preload("res://src/pipeline/track_import_limits.gd")
 const BootCheck = preload("res://src/core/collision/collision_boot_check.gd")
 const Route = preload("res://src/core/course/course_route.gd")
 const CheckLine = preload("res://src/core/course/course_check_line.gd")
+const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 
 ## The I16 boundary: ADR-0003 probe_lift (max_step_up, m) of the stand-in vehicle, and a rise one float32 step
 ## class above it (2^-20 m; 0.5 and 0.5 + 2^-20 are both exact in float32 and float64).
@@ -54,6 +55,11 @@ class StepGround extends RefCounted:
 		hit.set_point(Vector3(from.x, low if from.x < step_x else high, from.z))
 		hit.set_collider_id(0)
 		return true
+
+
+## The suite builds native course and collision objects: refuse to run on a stale DLL (story 067 guard).
+func before() -> void:
+	assert_str(_GUARD.problem()).is_empty()
 
 
 func _bake(root: Node3D, ctx: Dictionary = TF.ctx()) -> Dictionary:

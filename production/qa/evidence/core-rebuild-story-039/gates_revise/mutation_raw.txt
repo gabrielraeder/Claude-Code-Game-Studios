@@ -1,0 +1,14 @@
+N01 visual reference goes through the cache [src/pipeline/track_package.gd]: KILLED by test_bake_twice_gives_identical_arrays, test_package_references_the_visual_scene_as_an_ext_resource, test_visual_reference_leaves_a_cached_scene_cached, test_visual_reference_sets_the_path_outside_the_cache (script error seen)
+N02 ground nodes concatenated in tree order [src/pipeline/track_baker.gd]: KILLED by test_shuffled_node_order_gives_identical_arrays
+N03 wall attributes in first-seen order [src/pipeline/track_baker.gd]: SURVIVED by -
+N04 mover sub-resource ids not set [src/pipeline/track_baker.gd]: KILLED by test_sub_resource_ids_are_derived_and_unique, test_two_bakes_saved_as_text_match_with_derived_sub_resource_ids
+N05 I15 cap removed [src/pipeline/track_checks_bake.gd]: KILLED by test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all
+N06 I15 counts only printed lines [src/pipeline/track_checks_bake.gd]: KILLED by test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all
+N07 I15 overflow line dropped [src/pipeline/track_checks_bake.gd]: KILLED by test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all
+N08 I16 boundary >= [src/pipeline/track_checks_bake.gd]: KILLED by test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails
+N09 I16 boundary loosened by 1 mm [src/pipeline/track_checks_bake.gd]: KILLED by test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails (script error seen)
+N10 wall faces baked as ground too [src/pipeline/track_baker.gd]: KILLED by test_i16_rise_made_of_wall_faces_passes, test_package_holds_collision_course_and_hashes
+N11 I9 nearest-behind WARN off [src/pipeline/track_checks_bake.gd]: KILLED by test_i9_nearest_route_sample_behind_the_wall_warns
+N12 failed save not recounted [src/pipeline/track_post_import.gd]: KILLED by test_failed_package_save_adds_a_package_fail_and_recounts_the_result
+N13 missing key input line reworded [src/pipeline/track_baker.gd]: KILLED by test_missing_bake_key_input_prints_its_not_assessed_line
+N14 RESULT ignores NOT_ASSESSED [src/pipeline/track_checks.gd]: KILLED by test_na_empty_scene_refuses_with_every_check_not_assessed, test_refusal_on_not_assessed_alone

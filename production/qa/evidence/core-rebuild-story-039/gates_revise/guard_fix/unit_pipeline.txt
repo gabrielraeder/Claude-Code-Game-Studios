@@ -1,0 +1,510 @@
+d85061a351c857e858518c59fb4d7ed37f82d789
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/unit/pipeline
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/pipeline/import_checks_i1_i8_test.gd
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_good_scene_passes_every_check STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_good_scene_passes_every_check PASSED 11ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_node_without_kk_layer_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_node_without_kk_layer_fails PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_node_without_extras_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_node_without_extras_fails PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_unknown_layer_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_unknown_layer_fails PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_mesh_in_course_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_mesh_in_course_fails PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_empty_in_ground_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_empty_in_ground_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_mesh_node_without_mesh_in_walls_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i1_mesh_node_without_mesh_in_walls_fails PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i2_newer_file_schema_names_the_file_as_newer STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i2_newer_file_schema_names_the_file_as_newer PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i2_older_file_schema_names_the_importer_as_newer STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i2_older_file_schema_names_the_importer_as_newer PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i2_track_id_differs_from_folder_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i2_track_id_differs_from_folder_fails PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i2_track_id_equal_to_file_name_but_not_folder_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i2_track_id_equal_to_file_name_but_not_folder_fails PASSED 10ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_non_integral_index_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_non_integral_index_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_int_within_tolerance_passes_and_just_past_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_int_within_tolerance_passes_and_just_past_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_unknown_type_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_unknown_type_fails PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_course_node_without_type_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_course_node_without_type_fails PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_unknown_key_on_a_known_type_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_unknown_key_on_a_known_type_fails PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_kk_key_on_a_ground_node_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_kk_key_on_a_ground_node_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_missing_required_key_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_missing_required_key_fails PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_missing_key_of_the_shape_fails_including_the_default_shape STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_missing_key_of_the_shape_fails_including_the_default_shape PASSED 10ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_wrong_value_types_fail STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_wrong_value_types_fail PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_bool_is_not_an_int STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_bool_is_not_an_int PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_pattern_must_match_the_whole_string STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_pattern_must_match_the_whole_string PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_on_first_point_and_route_header_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_on_first_point_and_route_header_fails PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_on_first_point_and_a_defaulted_header_key_is_presence_based STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_on_first_point_and_a_defaulted_header_key_is_presence_based PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_only_on_a_route_header_passes STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_only_on_a_route_header_passes PASSED 10ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_on_a_later_point_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_header_on_a_later_point_fails PASSED 10ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_two_route_headers_fail STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_two_route_headers_fail PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_main_route_without_kk_closed_fails_not_masked_by_the_default STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i3_main_route_without_kk_closed_fails_not_masked_by_the_default PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_vertex_at_2001_m_fails_and_1999_m_passes STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_vertex_at_2001_m_fails_and_1999_m_passes PASSED 10ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_vertex_beyond_through_its_node_transform_fails_in_blender_coordinates STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_vertex_beyond_through_its_node_transform_fails_in_blender_coordinates PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_empty_beyond_the_bound_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_empty_beyond_the_bound_fails PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_centimetre_export_fails_on_extent STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_centimetre_export_fails_on_extent PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_extent_reads_walls_too STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i4_extent_reads_walls_too PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_unknown_surface_material_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_unknown_surface_material_fails PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_unknown_wall_material_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_unknown_wall_material_fails PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_wall_material_in_ground_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_wall_material_in_ground_fails PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_duplicate_suffix_and_missing_material_fail STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_duplicate_suffix_and_missing_material_fail PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_unknown_probe_surface_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_unknown_probe_surface_fails PASSED 10ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_enum_values_outside_their_list_fail STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_enum_values_outside_their_list_fail PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_every_surface_of_a_mesh_is_checked STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i5_every_surface_of_a_mesh_is_checked PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i6_non_identity_ground_transform_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i6_non_identity_ground_transform_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i6_rotated_wall_fails_and_within_tolerance_passes STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i6_rotated_wall_fails_and_within_tolerance_passes PASSED 3ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i6_parent_transform_counts STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i6_parent_transform_counts PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_scaled_pose_empty_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_scaled_pose_empty_fails PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_scale_within_tolerance_passes STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_scale_within_tolerance_passes PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_skewed_pose_empty_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_skewed_pose_empty_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_mirrored_pose_empty_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_mirrored_pose_empty_fails PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_mover_empty_and_its_key_bases_are_checked STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_mover_empty_and_its_key_bases_are_checked PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_scaled_parent_makes_the_global_pose_fail STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i7_scaled_parent_makes_the_global_pose_fail PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_flipped_ground_triangle_fails_with_count_and_blender_centre STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_flipped_ground_triangle_fails_with_count_and_blender_centre PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_flipped_index_order_fails_and_lists_at_most_five_centres STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_flipped_index_order_fails_and_lists_at_most_five_centres PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_vertical_ground_triangle_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_vertical_ground_triangle_fails PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_ground_flipped_by_its_node_transform_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_ground_flipped_by_its_node_transform_fails PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_degenerate_triangle_warns_and_is_not_a_winding_fail STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_degenerate_triangle_warns_and_is_not_a_winding_fail PASSED 10ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_walls_and_visual_are_not_ground STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_walls_and_visual_are_not_ground PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_non_triangle_ground_surface_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_i8_non_triangle_ground_surface_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_missing_schema_is_not_assessed_not_pass STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_missing_schema_is_not_assessed_not_pass PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_unusable_schema_is_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_unusable_schema_is_not_assessed PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_missing_or_invalid_limits_is_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_missing_or_invalid_limits_is_not_assessed PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_missing_registry_is_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_missing_registry_is_not_assessed PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_no_track_empty_and_no_source_path STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_no_track_empty_and_no_source_path PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_non_numeric_schema_field_is_not_assessed_in_i2 STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_non_numeric_schema_field_is_not_assessed_in_i2 PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_no_collision_geometry STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_no_collision_geometry PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_empty_scene_refuses_with_every_check_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_empty_scene_refuses_with_every_check_not_assessed PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_unparseable_mover_key_is_not_assessed_in_i7 STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_na_unparseable_mover_key_is_not_assessed_in_i7 PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_refusal_names_the_check_and_reason_and_prints_result_fail STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_refusal_names_the_check_and_reason_and_prints_result_fail PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_refusal_on_not_assessed_alone STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_refusal_on_not_assessed_alone PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_refusal_caps_lines_per_check_and_counts_the_rest STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_refusal_caps_lines_per_check_and_counts_the_rest PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_post_import_refuses_by_returning_null_and_the_checks_write_no_file STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_post_import_refuses_by_returning_null_and_the_checks_write_no_file PASSED 21ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_post_import_context_reads_the_shipped_inputs STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_post_import_context_reads_the_shipped_inputs PASSED 14ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_check_scripts_are_tool_and_post_import_has_no_class_name STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_check_scripts_are_tool_and_post_import_has_no_class_name PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g1_vertex_at_exactly_2000_m_passes_and_2001_m_fails_on_each_axis_and_sign STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g1_vertex_at_exactly_2000_m_passes_and_2001_m_fails_on_each_axis_and_sign PASSED 11ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g2_extent_at_min_extent_passes_and_just_under_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g2_extent_at_min_extent_passes_and_just_under_fails PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g3_wall_offset_twice_identity_tol_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g3_wall_offset_twice_identity_tol_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g4_scale_twice_pose_scale_tol_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g4_scale_twice_pose_scale_tol_fails PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g5_skew_twice_pose_scale_tol_fails_and_half_passes STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g5_skew_twice_pose_scale_tol_fails_and_half_passes PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g6_small_down_triangle_above_degenerate_area_fails_and_below_it_warns STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g6_small_down_triangle_above_degenerate_area_fails_and_below_it_warns PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g7_index_count_not_a_multiple_of_3_fails STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g7_index_count_not_a_multiple_of_3_fails PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g8_verdict_ranks_fail_above_not_assessed_in_one_check STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_g8_verdict_ranks_fail_above_not_assessed_in_one_check PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_ground_transform_fails_i6 STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_ground_transform_fails_i6 PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_pose_basis_fails_i7 STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_pose_basis_fails_i7 PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_mover_key_quaternion_fails_i7 STARTED
+WARNING: Exponent too high
+   at: built_in_strtod (core/string/ustring.cpp:2556)
+   GDScript backtrace (most recent call first):
+       [0] parse_mover_keys (res://src/pipeline/track_checks.gd:646)
+       [1] _key_basis_problems (res://src/pipeline/track_checks.gd:655)
+       [2] check_i7_pose_empties (res://src/pipeline/track_checks.gd:615)
+       [3] test_nan_mover_key_quaternion_fails_i7 (res://tests/unit/pipeline/import_checks_i1_i8_test.gd:886)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_mover_key_quaternion_fails_i7 PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_ground_vertex_fails_i8_and_i4 STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_ground_vertex_fails_i8_and_i4 PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_extent_fails_i4 STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_nan_extent_fails_i4 PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l4_scene_text_cannot_forge_a_result_line STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l4_scene_text_cannot_forge_a_result_line PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l4_printable_escapes_control_characters_only STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l4_printable_escapes_control_characters_only PASSED 7ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l5_only_degenerate_ground_is_not_assessed_and_pass_counts_tested_triangles STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l5_only_degenerate_ground_is_not_assessed_and_pass_counts_tested_triangles PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l7_parse_mover_keys_reads_records_in_blender_axes STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l7_parse_mover_keys_reads_records_in_blender_axes PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l7_parse_mover_keys_names_the_first_bad_record STARTED
+  res://tests/unit/pipeline/import_checks_i1_i8_test.gd > test_l7_parse_mover_keys_names_the_first_bad_record PASSED 8ms
+
+Statistics: 89 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 438ms
+
+
+Run Test Suite: res://tests/unit/pipeline/import_checks_i9_i16_test.gd
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_good_scene_passes_every_check_and_bakes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_good_scene_passes_every_check_and_bakes PASSED 106ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_fails PASSED 106ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_wall_out_of_reach_fails_and_route_within_reach_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_wall_out_of_reach_fails_and_route_within_reach_passes PASSED 28ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flat_wall_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flat_wall_warns PASSED 19ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_nearest_route_sample_behind_the_wall_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_nearest_route_sample_behind_the_wall_warns PASSED 23ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_without_authoring_or_routes_is_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_without_authoring_or_routes_is_not_assessed PASSED 28ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_missing_grid_slot_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_missing_grid_slot_fails PASSED 99ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_repeated_grid_slot_and_checkpoint_gap_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_repeated_grid_slot_and_checkpoint_gap_fail PASSED 22ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_duplicate_mover_id_fails_and_no_item_box_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_duplicate_mover_id_fails_and_no_item_box_warns PASSED 36ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_short_main_route_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_short_main_route_fails PASSED 19ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_probe_over_grass_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_probe_over_grass_fails PASSED 37ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_face_index_setting_off_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_face_index_setting_off_fails PASSED 33ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_and_i15_not_assessed_when_i5_failed STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_and_i15_not_assessed_when_i5_failed PASSED 33ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i12_budget_boundaries STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i12_budget_boundaries PASSED 87ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_duplicate_mover_id_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_duplicate_mover_id_fails PASSED 32ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_bad_keys_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_bad_keys_fail PASSED 46ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_times_not_increasing_and_t0_key_off_node_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_times_not_increasing_and_t0_key_off_node_fail PASSED 36ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_key_conversion_matches_adr_axes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_key_conversion_matches_adr_axes PASSED 9ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i14_collision_shape_node_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i14_collision_shape_node_fails PASSED 34ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_course_builder_fail_refuses_with_an_i15_line STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_course_builder_fail_refuses_with_an_i15_line PASSED 101ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_prints_one_line_per_builder_check STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_prints_one_line_per_builder_check PASSED 103ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all PASSED 3ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails PASSED 24ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_made_of_wall_faces_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_made_of_wall_faces_passes PASSED 100ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes PASSED 195ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_max_step_up_is_the_smallest_probe_lift STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_max_step_up_is_the_smallest_probe_lift PASSED 8ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_vertex_at_2000_5_refuses_with_i4 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_vertex_at_2000_5_refuses_with_i4 PASSED 99ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_unknown_surf_lava2_refuses_with_i5 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_unknown_surf_lava2_refuses_with_i5 PASSED 34ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_wall_facing_away_refuses_with_i9 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_wall_facing_away_refuses_with_i9 PASSED 102ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_ground_ledge_of_0_6_m_refuses_with_i16 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_ground_ledge_of_0_6_m_refuses_with_i16 PASSED 102ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_160001_triangles_refuse_with_i12 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_160001_triangles_refuse_with_i12 PASSED 482ms
+
+Statistics: 31 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 447ms
+
+
+Run Test Suite: res://tests/unit/pipeline/track_bake_test.gd
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_twice_gives_identical_arrays STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_twice_gives_identical_arrays PASSED 200ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_shuffled_node_order_gives_identical_arrays STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_shuffled_node_order_gives_identical_arrays PASSED 197ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_two_bakes_saved_as_text_match_with_derived_sub_resource_ids STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_two_bakes_saved_as_text_match_with_derived_sub_resource_ids PASSED 216ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_sub_resource_ids_are_derived_and_unique STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_sub_resource_ids_are_derived_and_unique PASSED 107ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_package_holds_collision_course_and_hashes STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_package_holds_collision_course_and_hashes PASSED 110ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_saved_package_reloads_identical STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_saved_package_reloads_identical PASSED 116ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_package_references_the_visual_scene_as_an_ext_resource STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_package_references_the_visual_scene_as_an_ext_resource PASSED 110ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_visual_reference_leaves_a_cached_scene_cached STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_visual_reference_leaves_a_cached_scene_cached PASSED 115ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_visual_reference_sets_the_path_outside_the_cache STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_visual_reference_sets_the_path_outside_the_cache PASSED 7ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_key_ignores_crlf_line_endings STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_key_ignores_crlf_line_endings PASSED 7ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_key_changes_with_every_input STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_key_changes_with_every_input PASSED 16ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_key_hashes_every_core_vehicle_file_by_name STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_key_hashes_every_core_vehicle_file_by_name PASSED 8ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_key_does_not_depend_on_dictionary_order STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_bake_key_does_not_depend_on_dictionary_order PASSED 16ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_missing_bake_key_input_refuses STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_missing_bake_key_input_refuses PASSED 365ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_missing_bake_key_input_prints_its_not_assessed_line STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_missing_bake_key_input_prints_its_not_assessed_line PASSED 192ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_failed_package_save_adds_a_package_fail_and_recounts_the_result STARTED
+ERROR: Cannot create file 'user://story039_39236/no_such_dir/test_track/test_track.track.res'.
+   at: save (core/io/resource_format_binary.cpp:2104)
+   GDScript backtrace (most recent call first):
+       [0] import_track (res://src/pipeline/track_post_import.gd:67)
+       [1] test_failed_package_save_adds_a_package_fail_and_recounts_the_result (res://tests/unit/pipeline/track_bake_test.gd:349)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/pipeline/track_bake_test.gd > test_failed_package_save_adds_a_package_fail_and_recounts_the_result PASSED 100ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_refusal_after_a_good_import_leaves_no_package STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_refusal_after_a_good_import_leaves_no_package PASSED 216ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_strip_removes_collision_and_course_and_keeps_movers STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_strip_removes_collision_and_course_and_keeps_movers PASSED 11ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_strip_keeps_collision_meshes_with_render_collision STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_strip_keeps_collision_meshes_with_render_collision PASSED 11ms
+
+  res://tests/unit/pipeline/track_bake_test.gd > test_new_pipeline_scripts_are_tool_without_class_name STARTED
+  res://tests/unit/pipeline/track_bake_test.gd > test_new_pipeline_scripts_are_tool_without_class_name PASSED 14ms
+
+Statistics: 20 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 307ms
+
+
+Overall Summary: 140 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (3/3)
+Executed test cases : (140/140)
+Total execution time: 6s 192ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1599/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1599/index.html
+Exit code: 0
+Run dispose test resources
+exit 0

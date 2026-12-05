@@ -189,16 +189,17 @@ Calls beyond the design (revise):
 
 ## Files
 
-- `src/pipeline/track_checks_bake.gd` (new): checks I9-I16 as pure static functions, the mover conversion and route densify
+- `src/pipeline/track_checks_bake.gd` (new): checks I9-I16 as pure static functions, the mover conversion and route densify; `builder_lines()` (I15 lines and counts from one pass, capped at 20 per verdict)
 - `src/pipeline/track_baker.gd` (new): runs I1-I16, parses CourseAuthoring and TrackCollisionData, builds the package; `bake_key` (ADR inputs plus the core VehicleStats files, D3)
 - `src/pipeline/track_package.gd` (new): the `TrackPackage` resource, with `visual_scene` as an `ext_resource` to the `.glb` (NV-10, D1) and `visual_reference()`
-- `src/pipeline/track_post_import.gd`: deletes the stale package first, bakes, saves, strips; `load_context`, `key_texts`, `vehicle_files`
-- `src/pipeline/track_checks.gd`: `summarize(results, order)`, the `LINES` result key and `blender()` for the story 039 checks
-- `tests/unit/pipeline/import_checks_i9_i16_test.gd` (new, 27 tests), `tests/unit/pipeline/track_bake_test.gd` (new, 16 tests), `tests/unit/pipeline/track_scene_fixtures.gd` (new): the suites and the scenes built in code
+- `src/pipeline/track_post_import.gd`: deletes the stale package first, bakes, saves, strips; `load_context`, `key_texts`, `vehicle_files`; a failed save recounts RESULT
+- `src/pipeline/track_checks.gd`: `summarize(results, order)`, `result_line(counts)`, the `LINES` result key and `blender()`
+- `tests/unit/pipeline/import_checks_i9_i16_test.gd` (new, 31 tests, with the story-067 native guard in `before()`), `tests/unit/pipeline/track_bake_test.gd` (new, 20 tests), `tests/unit/pipeline/track_scene_fixtures.gd` (new): the suites and the scenes built in code
 - `tests/unit/pipeline/import_checks_i1_i8_test.gd`: the refusal test follows `import_track`'s return
 - `tools/core_greps.sh`: the `m.key_pos = pos` exception in `track_checks_bake.gd` (D4)
-- `production/epics/core-rebuild/story-040-track-loader-and-build-script.md`: the F1 note (D6)
-- `production/qa/evidence/core-rebuild-story-039/`: `dev/` (pre-commit and dev runs) and `gates/` (every gate on HEAD; `fixture_import_v4/` is the fixture run that counts, `scripts/` the gate scripts)
+- `tools/blender/make_fixtures.py`, `tests/integration/pipeline/fixtures/*.glb`, `fixtures.json`, `tests/integration/pipeline/exporter_round_trip_test.gd`: story 037's fixtures regenerated (respawns 15 m behind each gate, grid rows 4 m apart) so they pass I15
+- `production/epics/core-rebuild/story-040-track-loader-and-build-script.md` (F1 note, D6), `story-041-fresh-clone-import-and-test-track.md` (integration guards note)
+- `production/qa/evidence/core-rebuild-story-039/`: `dev/`, `gates/` (first gates, HEAD e16d5377), `revise_dev/` (revise dev runs), `gates_revise/` (every gate on HEAD d85061a3; `guard_fix/` the native-guard fix and the N03 kill)
 
 ## QA Test Cases
 
@@ -210,7 +211,7 @@ Calls beyond the design (revise):
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/pipeline/import_checks_i9_i16_test.gd`, `tests/unit/pipeline/track_bake_test.gd` — must exist and pass, with at least one test per acceptance criterion (`qa.level: full`)
-**Status**: [x] Created and passing on HEAD e16d5377 (2026-12-05, gates run, story not closed): `tests/unit/pipeline/import_checks_i9_i16_test.gd` (27 tests) and `tests/unit/pipeline/track_bake_test.gd` (16 tests); evidence in `production/qa/evidence/core-rebuild-story-039/gates/`
+**Status**: [x] Created and passing (2026-12-05, revise gates on HEAD d85061a3 + the guard fix; story not closed): `tests/unit/pipeline/import_checks_i9_i16_test.gd` (31 tests) and `tests/unit/pipeline/track_bake_test.gd` (20 tests); evidence in `production/qa/evidence/core-rebuild-story-039/gates_revise/`
 
 ---
 

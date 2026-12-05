@@ -1,0 +1,37 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+DEPS asymmetric_track glb_deps=[]
+DEPS asymmetric_track package_exists=true package_deps=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://cldorx2fn12nr::::res://tracks/asymmetric_track/asymmetric_track.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+DEPS asymmetric_track glb_depends_on_package=false package_references_glb=true
+DEPS far_vertex glb_deps=[]
+DEPS far_vertex package_exists=true package_deps=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://cu8aof271qhug::::res://tracks/far_vertex/far_vertex.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+DEPS far_vertex glb_depends_on_package=false package_references_glb=true
+DEPS mover_track glb_deps=[]
+DEPS mover_track package_exists=true package_deps=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://rqhaan3qphgm::::res://tracks/mover_track/mover_track.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+DEPS mover_track glb_depends_on_package=false package_references_glb=true
+ERROR: Cannot open file 'res://.godot/imported/failing_unknown_surface.glb-9860ca69404ffb97a89950c978873e88.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:9)
+DEPS failing_unknown_surface glb_deps=[]
+DEPS failing_unknown_surface package_exists=false package_deps=[]
+ERROR: Cannot open file 'res://.godot/imported/failing_unknown_surface.glb-9860ca69404ffb97a89950c978873e88.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:13)
+DEPS failing_unknown_surface glb_depends_on_package=false package_references_glb=false
+ERROR: Cannot open file 'res://.godot/imported/wrong_folder.glb-8d746699993fa17db7bbd6d5f627678a.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:9)
+DEPS wrong_folder glb_deps=[]
+DEPS wrong_folder package_exists=false package_deps=[]
+ERROR: Cannot open file 'res://.godot/imported/wrong_folder.glb-8d746699993fa17db7bbd6d5f627678a.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1220)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://deps_read.gd:13)
+DEPS wrong_folder glb_depends_on_package=false package_references_glb=false
+DEPS test_track glb_deps=[]
+DEPS test_track package_exists=true package_deps=["uid://b6uj277tq42qo::::res://src/pipeline/track_package.gd", "uid://e6bcynvrcuep::::res://tracks/test_track/test_track.glb", "uid://b1yjbx5l78qcb::::res://src/core/collision/track_collision_data.gd", "uid://bk3ae0nhkxo3q::::res://src/core/collision/mover_def.gd", "uid://bwtbyes6d3b2i::::res://src/core/course/course_data.gd", "uid://ctnvpve8nwlc0::::res://src/core/course/course_route.gd"]
+DEPS test_track glb_depends_on_package=false package_references_glb=true
+deps rc=0

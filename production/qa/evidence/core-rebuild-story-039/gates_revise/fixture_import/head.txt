@@ -1,0 +1,16 @@
+HEAD d85061a351c857e858518c59fb4d7ed37f82d789
+git status --short src tests tools native:
+ M tools/legacy_test_bake.gd
+ M tools/parity/parity_config.json
+?? tests/integration/course/generator_course_equivalence_test.gd
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/course_equivalence.gd
+?? tools/course_equivalence.gd.uid
+src/pipeline vs HEAD: CLEAN
+590a7640e940208cb6d98cdccfec126134eeb7e2137deb1db8bc5d7e0a173fb3 */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_baker.gd
+315e719bb31b1d85ff9a01eb3d8d4b657289689f98ab7c9eca4d5cdf32a9ec8b */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_checks.gd
+b756d1d5b532eb1a0def028aaedfefa4525ae06f9fc94b610638b8cbae1d117a */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_checks_bake.gd
+d1d5b7b3c776323e70fa1c2dc507177d20616cae78429ee9016a82241204a0a3 */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_import_limits.gd
+2cf8ea1ef42fa880a815c661a03364a082a4ade034c9130bc442beb32c160322 */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_package.gd
+a3a502fb99bdc91a0f92b5059f0d82371e5f30487ae9414965a646a0fc6ef5c9 */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_post_import.gd
+104eaaab65cd07e4819df022bcfc93d7c7970d4b3cc35b69b1584bcb356d923c */c/writechoice/Claude-Code-Game-Studios/src/pipeline/track_schema.gd

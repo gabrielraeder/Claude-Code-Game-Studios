@@ -1,0 +1,5 @@
+N03 wall attributes in first-seen order (attr_ids.sort() removed) on HEAD d85061a3 + guard/test fix
+  res://tests/unit/pipeline/track_bake_test.gd > test_shuffled_node_order_gives_identical_arrays FAILED 199ms
+Statistics: 2 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 449ms
+Overall Summary: 2 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+restored identical
