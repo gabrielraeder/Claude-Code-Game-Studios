@@ -37,6 +37,7 @@
 ## Implementation Notes
 
 - If NV-15 passes without `@tool`, the marks may be dropped (ADR-0005 NV-7); record the decision.
+- From story 039: the no-import-cycle, stale-package and failing-fixture-writes-no-package checks proven once in story 039's gate scripts (fixture_import_v4) must become tests in tests/integration/pipeline/ (ADR-0005 Validation Criteria).
 
 ---
 

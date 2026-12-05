@@ -34,7 +34,8 @@
 - [ ] **Watched failing.** Each of I9-I16 fails on a broken fixture and passes on the fixed one: a flipped wall; a missing grid slot; a probe over grass; over 160,000 triangles; a duplicate mover id; a `CollisionShape3D` node; a `CourseBuilder` FAIL; a 0.6 m ground ledge on a route (ADR-0005 Validation Criteria).
 - [ ] **Import refusals.** A vertex at x = 2000.5, an unknown `surf_lava2`, a wall facing away from every route, a 0.6 m ground ledge on a route and 160,001 triangles each refuse the file with the matching I4 / I5 / I9 / I16 / I12 line (Track Collision AC-19).
 - [ ] **Deterministic bake.** Baking twice gives identical arrays, and a shuffled node order gives identical arrays (ADR-0005 Validation Criteria).
-- [ ] **Package.** The baked `TrackPackage` `.res` holds `TrackCollisionData`, `CourseData`, the visual scene and the theme, plus `source_sha256` and a `bake_key` that hashes LF-normalised text inputs (ADR-0005; commit 0b12cc5).
+- [ ] **Package.** The baked `TrackPackage` `.res` holds `TrackCollisionData`, `CourseData` and the visual scene (an `ext_resource` to the `.glb`, NV-10), plus `source_glb`, `source_sha256` and a `bake_key` that hashes LF-normalised text inputs; it has no theme field (the theme comes from the `TrackDef` catalog, ADR-0005 section 6).
+  Original AC (amended 2026-12-05 by the coordinator under owner delegation, for owner review): "The baked `TrackPackage` `.res` holds `TrackCollisionData`, `CourseData`, the visual scene and the theme, plus `source_sha256` and a `bake_key` that hashes LF-normalised text inputs (ADR-0005; commit 0b12cc5)."
 
 ---
 
@@ -142,6 +143,39 @@ This run (a29edb1b and the gates):
 - `BAKER_VERSION` stays 1: no package was ever shipped, and the new `bake_key` differs anyway (`track_baker.gd`)
 - The NV-10 proof uses a GLTFDocument-written track, not a Blender export (`gates/scripts/make_pass_glb.gd.txt`)
 - The story 037 fixture expectation is explicit in the gate script, not in a gdUnit test (`gates/scripts/expect.py`)
+
+**Revise (2026-12-05; reviews LP CONCERNS, QL GAPS, engine check; decisions by the coordinator under owner
+delegation).** Commits 3686a208 (fixtures) and 6c9caaa2 (code and tests).
+- **D1 holds after the cache test.** A scene loaded and cached at the source path stays cached, as the same
+  instance, after a package naming that path is baked, saved as text (its `ext_resource` line present) and
+  freed (`test_visual_reference_leaves_a_cached_scene_cached`). `visual_scene` stays.
+- **Story 037's fixtures regenerated; their fixture evidence is superseded by this run.**
+  `tools/blender/make_fixtures.py` puts a respawn 15 m behind each gate and grid rows 4 m apart; re-exported
+  with Blender 5.3 headless. A real `--import` (`revise_dev/fixture_import_dev1/`): asymmetric_track,
+  far_vertex and mover_track PASS I1-I16 and bake a package, the first Blender-exported tracks to pass end to
+  end; failing_unknown_surface fails only I5 (I11/I15/I16 NOT_ASSESSED), wrong_folder only I2. far_vertex is
+  a passing fixture (`fixtures.json` `expect: pass`), not a failing one. tests/integration/pipeline 98/98.
+  Record (b) above is superseded.
+- **Engine verify.** Two forced reimports give byte-identical binary packages. The binary package's `.glb`
+  dependency uid equals the `.glb.import` uid on every passing track. A text (`.tres`) save differs between
+  two bakes only in the `ext_resource` ids (Godot gives each a random suffix per save); every `sub_resource`
+  id, nested ones included, is derived (`test_two_bakes_saved_as_text_match_with_derived_sub_resource_ids`).
+  A `.tres` written by a `-s` script carries no `uid=` on its `ext_resource` lines, so the uid was checked in
+  the binary package, not by grepping text.
+- **I16 is step-only, pending ADR-0003** (record (e), D5): the code comment says so.
+
+Calls beyond the design (revise):
+- I15 caps FAIL, NOT_ASSESSED and WARN builder lines at `MAX_LINES` each with "... and N more"; PASS lines
+  (one per CourseBuilder check, a fixed number) are not capped, as `format_lines` caps only the ranked
+  verdicts (`track_checks_bake.gd` `builder_lines`)
+- The RESULT line has one format function, also used for the failed-save recount (`track_checks.gd`
+  `result_line`, `track_post_import.gd` `import_track`)
+- A route's kind is read from its first point; I3 requires `kk_route_kind` on every point but does not check
+  that one route's points agree (`track_baker.gd` `_parse_routes`; a gap, not fixed here)
+- The I16 boundary test uses a duck-typed stand-in query with exact heights (`StepGround`,
+  `import_checks_i9_i16_test.gd`); the wall exemption uses a level wall-layer patch, which also fails I9
+- Fixture respawns 15 m behind each gate (clear of mover_track's gate mover) and grid rows 4 m apart, lanes
+  ±1.5 m (`tools/blender/make_fixtures.py` `RESPAWN_BEHIND_M`, `GRID_ROW_M`, `GRID_LANE_X`)
 
 ---
 
