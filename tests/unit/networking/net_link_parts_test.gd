@@ -224,5 +224,33 @@ func test_summary_line_carries_the_race_totals() -> void:
 	assert_str(line).contains("kb_in/s=1.00")
 
 
+func test_reset_starts_from_zero_totals() -> void:
+	# Arrange
+	var cfg := NetConfig.new()
+	var m := NetMetrics.new(cfg, TICK_DT, _ignore)
+	m.record_bytes_out(NetLink.M_SNAPSHOT, CLIENT_PACKET)
+	m.record_bytes_in(NetLink.M_EVENT, BUMP_SIZE)
+	m.record_arrival(7, 0.25)
+	m.record_rtt(0.125)
+	m.record_frame(RemoteKartView.SampleState.STALE)
+	m.note_decode_failure()
+	m.note_anomaly(HostAggregator.RECORD_NOT_OWNED, 0.0)
+	# Act
+	m.reset()
+	# Assert
+	assert_int(m.bytes_out + m.bytes_in + m.snapshots + m.stale_frames + m.decode_failures).is_equal(0)
+	assert_int(m.bytes_out_of(NetLink.M_SNAPSHOT) + m.bytes_in_of(NetLink.M_EVENT)).is_equal(0)
+	assert_int(m.anomaly_count(HostAggregator.RECORD_NOT_OWNED)).is_equal(0)
+	assert_float(m.rtt_max).is_equal(0.0)
+	assert_float(m.rtt).is_equal(0.0)
+	assert_float(m.view_delay).is_equal(cfg.view_delay_min)
+	var row: PackedStringArray = m.close_window().split(",")
+	var cols: PackedStringArray = NetMetrics.CSV_COLUMNS.split(",")
+	assert_str(row[cols.find("kb_out")]).is_equal("0.0")
+	assert_str(row[cols.find("anomalies")]).is_equal("0")
+	m.record_rtt(0.0625)
+	assert_float(m.rtt).is_equal(0.0625)
+
+
 func _ignore(_line: String) -> void:
 	pass

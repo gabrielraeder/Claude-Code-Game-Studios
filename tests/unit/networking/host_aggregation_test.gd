@@ -26,6 +26,8 @@ const CFG_MAX_TICK_SKEW: int = 30
 const EV_BUMPED: int = 16
 const EV_BIT0: int = 1
 const NOW: float = 5.0
+## An f16 NaN (exponent all ones, mantissa non-zero).
+const F16_NAN: int = 0x7E00
 const TICK_DT: float = 0.015625
 const IMPULSE: Vector3 = Vector3(1.0, 0.0, -2.0)
 const STRENGTH: float = 0.5
@@ -325,3 +327,70 @@ func test_a_local_record_outside_the_wire_range_is_logged_and_sent_clamped() -> 
 	# Assert
 	assert_int(SnapshotCodec.read_header(buf)).is_equal(1)
 	assert_int(_metrics.anomaly_count(HostAggregator.POSITION_CLAMPED)).is_equal(1)
+
+
+# --- Revise (2026-12-05): departed peer, item/hazard tick skew, a bad record mid-packet, the owner cache ----------------
+
+func test_a_departed_peers_held_record_is_not_forwarded_on_the_next_send_tick() -> void:
+	# Arrange
+	_agg.ingest_client_packet(_packet([_rec(SLOT_A, TICK_1, EV_BUMPED)]), PEER_A, TARGET, NOW)
+	_agg.ingest_client_packet(_packet([_rec(SLOT_B, TICK_1, 0)]), PEER_B, TARGET, NOW)
+	# Act
+	var dropped: int = _agg.drop_peer(PEER_A)
+	# Assert
+	assert_int(dropped).is_equal(1)
+	assert_object(_agg.held_record(SLOT_A)).is_null()
+	assert_object(_agg.held_record(SLOT_B)).is_not_null()
+	var sent: Dictionary = _decode_slots(_agg.build_packet_for(PEER_B, [_rec(SLOT_HOST, TARGET, 0)] as Array[NetKartRecord],
+			NOW))
+	assert_array(sent.keys()).contains_exactly([SLOT_HOST])
+
+
+func test_item_and_hazard_hits_farther_than_max_tick_skew_are_dropped() -> void:
+	# Arrange
+	var item_far := PackedByteArray()
+	item_far.resize(NetEventCodec.size_of(NetEventCodec.Kind.ITEM_HIT))
+	assert_bool(NetEventCodec.encode_item_hit(item_far, 5, SLOT_A, false, TARGET + ADR_MAX_TICK_SKEW + 1, 2)).is_true()
+	var hazard_far := PackedByteArray()
+	hazard_far.resize(NetEventCodec.size_of(NetEventCodec.Kind.HAZARD_HIT))
+	assert_bool(NetEventCodec.encode_hazard_hit(hazard_far, SLOT_A, 77, 1, TARGET + ADR_MAX_TICK_SKEW + 1)).is_true()
+	var item_near := PackedByteArray()
+	item_near.resize(NetEventCodec.size_of(NetEventCodec.Kind.ITEM_HIT))
+	assert_bool(NetEventCodec.encode_item_hit(item_near, 6, SLOT_A, false, TARGET - ADR_MAX_TICK_SKEW, 2)).is_true()
+	var hazard_near := PackedByteArray()
+	hazard_near.resize(NetEventCodec.size_of(NetEventCodec.Kind.HAZARD_HIT))
+	assert_bool(NetEventCodec.encode_hazard_hit(hazard_near, SLOT_A, 77, 1, TARGET - ADR_MAX_TICK_SKEW)).is_true()
+	# Act / Assert
+	assert_int(_agg.route_event(item_far, PEER_A, TARGET, NOW)).is_equal(HostAggregator.ROUTE_DROP)
+	assert_int(_agg.route_event(hazard_far, PEER_A, TARGET, NOW)).is_equal(HostAggregator.ROUTE_DROP)
+	assert_int(_metrics.anomaly_count(HostAggregator.EVENT_TICK_SKEW)).is_equal(2)
+	assert_int(_agg.route_event(item_near, PEER_A, TARGET, NOW)).is_equal(HostAggregator.ROUTE_ALL)
+	assert_int(_agg.route_event(hazard_near, PEER_A, TARGET, NOW)).is_equal(HostAggregator.ROUTE_ALL)
+
+
+func test_a_non_finite_record_is_skipped_and_the_next_owned_record_is_held() -> void:
+	# Arrange: two records of A's slot, the first with a NaN velocity x written over its f16 bytes
+	var buf: PackedByteArray = _packet([_rec(SLOT_A, TICK_1, EV_BUMPED), _rec(SLOT_A, TICK_2, EV_BIT0)])
+	buf.encode_u16(SnapshotCodec.HEADER_SIZE + SnapshotCodec.OFF_VEL, F16_NAN)
+	# Act
+	var n: int = _agg.ingest_client_packet(buf, PEER_A, TARGET, NOW)
+	# Assert
+	assert_int(n).is_equal(1)
+	assert_int(_metrics.anomaly_count(HostAggregator.BAD_RECORD)).is_equal(1)
+	assert_int(_metrics.decode_failures).is_equal(1)
+	assert_int(_agg.held_record(SLOT_A).tick).is_equal(TICK_2)
+	assert_int(_agg.held_record(SLOT_A).events).is_equal(EV_BIT0)
+
+
+func test_the_owner_cache_follows_the_slot_table_after_refresh_owners() -> void:
+	# Arrange: slot B passes to A
+	assert_int(_agg.owner_of(SLOT_B)).is_equal(PEER_B)
+	assert_int(_agg.owner_of(SLOT_UNLISTED)).is_equal(HostAggregator.NO_OWNER)
+	assert_int(_agg.owner_of(RaceLayout.MAX_SLOTS)).is_equal(HostAggregator.NO_OWNER)
+	_agg.race_config.slots[SLOT_B].owner_peer = PEER_A
+	# Act
+	_agg.refresh_owners()
+	# Assert
+	assert_int(_agg.owner_of(SLOT_B)).is_equal(PEER_A)
+	assert_int(_agg.ingest_client_packet(_packet([_rec(SLOT_B, TICK_1, 0)]), PEER_A, TARGET, NOW)).is_equal(1)
+	assert_int(_agg.ingest_client_packet(_packet([_rec(SLOT_B, TICK_2, 0)]), PEER_B, TARGET, NOW)).is_equal(0)

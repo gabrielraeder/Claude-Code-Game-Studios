@@ -1,0 +1,9 @@
+import 0
+parse 0
+suites 100
+  res://tests/integration/networking/net_link_handshake_test.gd > test_a_new_race_and_a_new_session_start_metrics_from_zero FAILED 41ms
+Statistics: 13 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 279ms
+Overall Summary: 220 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (10/10)
+Executed test cases : (220/220)
+finished

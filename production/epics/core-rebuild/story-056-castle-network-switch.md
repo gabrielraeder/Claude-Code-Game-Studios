@@ -38,6 +38,7 @@
 ## Implementation Notes
 
 - Port 24690; never kill processes the test did not start.
+- From story 048 (2026-12-05): when the root fills `NetKartRecord`s from `RaceSim.snapshots()` for sending, set `frozen` from the body's `BodyState.mode == FROZEN` (flags bit 4, ADR-0006 v2.2), with a test that a FROZEN body sends bit 4 = 1; `RemoteKartView.contact_eligible` already refuses a frozen record. Send ticks call `NetLink.send_host_snapshots(local_records)` on the host and `send_snapshots(bytes, 1)` on a client.
 - From story 045 (2026-12-04): stamp the clock samples' t1 / t3 at packet receive time, not at frame time, or the frame period adds to the RTT and biases the offset.
 
 ---

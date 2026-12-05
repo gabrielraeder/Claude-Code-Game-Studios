@@ -1,0 +1,14 @@
+import 0
+parse 0
+parse warning lines: 0
+core_greps 0
+unit+story_integration 0
+Overall Summary: 1338 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (52/52)
+Executed test cases : (1338/1338)
+unit failed: 
+regression 0
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+RESULT PARTIAL PASS (2/10: native_negative core_greps) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-048/revise_regression)
+gates finished

@@ -3,8 +3,8 @@ extends RefCounted
 ## The host's snapshot aggregation and event routing (ADR-0006 sections 4 and 5, Validation 5; core-rebuild story 048).
 ## Pure: [NetLink] feeds it what clients send and sends what it builds; every time and tick is passed in.
 ##
-## Ownership comes only from the [RaceConfig] slot table ([method RaceConfig.owner_of]); the sender is
-## `multiplayer.get_remote_sender_id()`. Hard drops, each counted as a [NetMetrics] anomaly (rate-limited per kind there):
+## Ownership comes only from the [RaceConfig] slot table, cached per slot by [method start_race] / [method refresh_owners]
+## ([method owner_of]); the sender is `multiplayer.get_remote_sender_id()`. Hard drops, each counted as a [NetMetrics] anomaly (rate-limited per kind there):
 ## - a record whose `slot` the sender does not own ([constant RECORD_NOT_OWNED]);
 ## - an event whose ownership field ([method NetEventCodec.owner_slot]: BUMP `from_slot`, ITEM_HIT `victim`, HAZARD_HIT
 ##   and FINISH `slot`) the sender does not own ([constant EVENT_NOT_OWNED]), or a BUMP with `from_slot == to_slot`;
@@ -20,8 +20,10 @@ extends RefCounted
 ## Packets for a client hold the host's local records (its own kart and every bot) and every held record, never a slot
 ## that client owns.
 ##
+## A client that leaves: [method drop_peer] forgets its held records, so they are not forwarded on the next send tick.
+##
 ## Allocation: [method ingest_client_packet] and [method route_event] allocate nothing per record (the records are swapped,
-## not copied); [method build_packet_for] allocates the packet it returns. A first anomaly of a kind adds a Dictionary
+## not copied; ownership is a lookup in a preallocated array); [method build_packet_for] allocates the packet it returns. A first anomaly of a kind adds a Dictionary
 ## key in NetMetrics.
 ##
 ## Usage (inside NetLink, host only):
@@ -52,8 +54,10 @@ const NO_RACE: StringName = &"no_race_config"
 ## [method route_event] results that are not a peer id (peer ids are 1 or more).
 const ROUTE_DROP: int = -1
 const ROUTE_ALL: int = 0
-## The host's peer id (SceneMultiplayer convention).
+## The host's peer id (SceneMultiplayer convention). The one definition: [NetLink] uses it too.
 const HOST_PEER: int = 1
+## [method owner_of] for a slot no row of the slot table names.
+const NO_OWNER: int = -1
 ## Last accepted tick of a slot before any record.
 const NO_TICK: int = -1
 
@@ -66,6 +70,8 @@ var _metrics: NetMetrics
 var _held: Array[NetKartRecord] = []
 var _has_held: PackedByteArray = PackedByteArray()
 var _newest_tick: PackedInt64Array = PackedInt64Array()
+## Owner peer per slot, from the slot table (NO_OWNER where no row names the slot).
+var _owner_by_slot: PackedInt32Array = PackedInt32Array()
 var _scratch: NetKartRecord = NetKartRecord.new()
 var _event: NetEvent = NetEvent.new()
 
@@ -83,15 +89,18 @@ func _init(cfg: NetConfig, metrics: NetMetrics) -> void:
 		_held[i] = NetKartRecord.new()
 	_has_held.resize(RaceLayout.MAX_SLOTS)
 	_newest_tick.resize(RaceLayout.MAX_SLOTS)
+	_owner_by_slot.resize(RaceLayout.MAX_SLOTS)
 	start_race(null)
 
 
-## Sets the slot table for a race and forgets every held record and last tick.
+## Sets the slot table for a race, caches its owners ([method refresh_owners]) and forgets every held record and last
+## tick.
 ## [codeblock]
 ## agg.start_race(race_config)
 ## [/codeblock]
 func start_race(config: RaceConfig) -> void:
 	race_config = config
+	refresh_owners()
 	for i: int in RaceLayout.MAX_SLOTS:
 		_has_held[i] = 0
 		_newest_tick[i] = NO_TICK
@@ -123,7 +132,7 @@ func ingest_client_packet(bytes: PackedByteArray, sender: int, target_tick: int,
 			_metrics.note_anomaly(BAD_RECORD, now)
 			continue
 		var slot: int = _scratch.slot
-		if race_config.owner_of(slot) != sender or slot >= RaceLayout.MAX_SLOTS:
+		if owner_of(slot) != sender:
 			_metrics.note_anomaly(RECORD_NOT_OWNED, now)
 			continue
 		if _tick_skewed(_scratch.tick, target_tick):
@@ -162,17 +171,17 @@ func held_count() -> int:
 func build_packet_for(to_peer: int, local_records: Array[NetKartRecord], now: float) -> PackedByteArray:
 	var count: int = 0
 	for rec: NetKartRecord in local_records:
-		if _owner(rec.slot) != to_peer:
+		if owner_of(rec.slot) != to_peer:
 			count += 1
 	for s: int in RaceLayout.MAX_SLOTS:
-		if _has_held[s] == 1 and _owner(s) != to_peer:
+		if _has_held[s] == 1 and _owner_by_slot[s] != to_peer:
 			count += 1
 	var buf: PackedByteArray = PackedByteArray()
 	buf.resize(SnapshotCodec.packet_size(count))
 	var at: int = SnapshotCodec.HEADER_SIZE
 	var written: int = 0
 	for rec: NetKartRecord in local_records:
-		if _owner(rec.slot) == to_peer:
+		if owner_of(rec.slot) == to_peer:
 			continue
 		if not SnapshotCodec.position_in_range(rec.position):
 			_metrics.note_anomaly(POSITION_CLAMPED, now)
@@ -183,7 +192,7 @@ func build_packet_for(to_peer: int, local_records: Array[NetKartRecord], now: fl
 		at = next
 		written += 1
 	for s: int in RaceLayout.MAX_SLOTS:
-		if _has_held[s] == 0 or _owner(s) == to_peer:
+		if _has_held[s] == 0 or _owner_by_slot[s] == to_peer:
 			continue
 		var next_held: int = SnapshotCodec.write_record(buf, at, _held[s])
 		if next_held < 0:
@@ -219,7 +228,7 @@ func route_event(bytes: PackedByteArray, sender: int, target_tick: int, now: flo
 		_metrics.note_decode_failure()
 		_metrics.note_anomaly(BAD_EVENT, now)
 		return ROUTE_DROP
-	if race_config.owner_of(NetEventCodec.owner_slot(bytes)) != sender:
+	if owner_of(NetEventCodec.owner_slot(bytes)) != sender:
 		_metrics.note_anomaly(EVENT_NOT_OWNED, now)
 		return ROUTE_DROP
 	match _event.kind:
@@ -230,8 +239,8 @@ func route_event(bytes: PackedByteArray, sender: int, target_tick: int, now: flo
 			if _tick_skewed(_event.tick, target_tick):
 				_metrics.note_anomaly(EVENT_TICK_SKEW, now)
 				return ROUTE_DROP
-			var owner: int = race_config.owner_of(_event.to_slot)
-			if owner < HOST_PEER:
+			var owner: int = owner_of(_event.to_slot)
+			if owner == NO_OWNER:
 				_metrics.note_anomaly(BUMP_NO_VICTIM, now)
 				return ROUTE_DROP
 			return owner
@@ -259,5 +268,40 @@ func _tick_skewed(tick: int, target_tick: int) -> bool:
 	return absi(tick - target_tick) > _cfg.max_tick_skew
 
 
-func _owner(slot: int) -> int:
-	return race_config.owner_of(slot) if race_config != null else ROUTE_DROP
+## The owner peer of slot in the cached slot table, or [constant NO_OWNER] (no row, slot outside 0 to
+## RaceLayout.MAX_SLOTS - 1, or no race).
+## [codeblock]
+## if agg.owner_of(slot) == HostAggregator.HOST_PEER: pass   # the host's kart or a bot
+## [/codeblock]
+func owner_of(slot: int) -> int:
+	if slot < 0 or slot >= RaceLayout.MAX_SLOTS:
+		return NO_OWNER
+	return _owner_by_slot[slot]
+
+
+## Rebuilds the owner cache from [member race_config]; call it after changing the slot table's rows.
+## [codeblock]
+## race_config.slots.append(row)
+## agg.refresh_owners()
+## [/codeblock]
+func refresh_owners() -> void:
+	_owner_by_slot.fill(NO_OWNER)
+	if race_config == null:
+		return
+	for row: RaceSlot in race_config.slots:
+		if row.slot >= 0 and row.slot < RaceLayout.MAX_SLOTS:
+			_owner_by_slot[row.slot] = row.owner_peer
+
+
+## Forgets the held (not yet forwarded) records of every slot peer owns: a client that left (ADR-0006 section 10).
+## Returns the records dropped.
+## [codeblock]
+## agg.drop_peer(peer_id)
+## [/codeblock]
+func drop_peer(peer: int) -> int:
+	var dropped: int = 0
+	for s: int in RaceLayout.MAX_SLOTS:
+		if _has_held[s] == 1 and _owner_by_slot[s] == peer:
+			_has_held[s] = 0
+			dropped += 1
+	return dropped

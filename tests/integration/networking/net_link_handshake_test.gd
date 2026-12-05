@@ -6,7 +6,7 @@ extends GdUnitTestSuite
 ## BUMP to its owner; the fake-network queue holds messages until due; peer left forgets the peer; race end flushes the
 ## anomaly log; bytes are counted at the send sites.
 ##
-## Ports: UDP 24691-24699, one per test (the debugger takes TCP 24690; 24680 is never used). Waits poll frames up to
+## Ports: UDP 24691-24699 and 25691-25693, one per test (the debugger takes TCP 24690; 24680 is never used). Waits poll frames up to
 ## WAIT_MS of real time for an event, never assert a duration. Every link is closed and freed after its test; the
 ## tests start no process.
 
@@ -19,6 +19,14 @@ const PORT_CLOCK: int = 24696
 const PORT_RACE_END: int = 24697
 const PORT_BAD_CONFIG: int = 24698
 const PORT_RELAY: int = 24699
+## Revise ports: three links (host + 2 clients), the metrics reset and the epoch-lead warning.
+const PORT_THREE: int = 25691
+const PORT_RESET: int = 25692
+const PORT_EPOCH: int = 25693
+const SLOT_CLIENT_B: int = 3
+## An rtt_max past the race_epoch_lead bound (2 x 0.5 + 0.2 > 1.0), and a smaller round trip.
+const RTT_LONG: float = 0.5
+const RTT_SHORT: float = 0.125
 const LOCALHOST: String = "127.0.0.1"
 const WAIT_MS: int = 5000
 ## Frames the fake-lag test lets pass with the fake clock stopped.
@@ -53,6 +61,7 @@ var _failed_version: int = 0
 var _refused: Array = []
 var _left: Array = []
 var _config_received: RaceConfig = null
+var _client_b: NetLink = null
 
 
 func before_test() -> void:
@@ -64,6 +73,7 @@ func before_test() -> void:
 	_refused.clear()
 	_left.clear()
 	_config_received = null
+	_client_b = null
 	_host = NetLink.new()
 	_host.name = "HostLink"
 	_host.log_line = _capture
@@ -81,8 +91,8 @@ func before_test() -> void:
 
 
 func after_test() -> void:
-	for link: NetLink in [_client, _host]:
-		if is_instance_valid(link):
+	for link: NetLink in [_client_b, _client, _host]:
+		if link != null and is_instance_valid(link):
 			link.close()
 			remove_child(link)
 			link.free()
@@ -162,7 +172,7 @@ func _race_config(client_peer: int) -> RaceConfig:
 	rc.source_sha256 = "0".repeat(64)
 	rc.bake_key = "0".repeat(64)
 	rc.laps = 3
-	var owners: Array[int] = [NetLink.HOST_PEER, NetLink.HOST_PEER, client_peer]
+	var owners: Array[int] = [HostAggregator.HOST_PEER, HostAggregator.HOST_PEER, client_peer]
 	for i: int in owners.size():
 		var row := RaceSlot.new()
 		row.slot = i
@@ -211,7 +221,7 @@ func test_v10_client_and_v10_host_pass_the_handshake() -> void:
 	# Assert
 	assert_bool(ok).is_true()
 	assert_array(Array(_host.peers())).is_equal([_client.my_id()])
-	assert_array(Array(_client.peers())).is_equal([NetLink.HOST_PEER])
+	assert_array(Array(_client.peers())).is_equal([HostAggregator.HOST_PEER])
 	assert_int(_failed_version).is_equal(0)
 	assert_array(_refused).is_empty()
 
@@ -274,11 +284,11 @@ func test_records_and_bumps_over_enet_are_merged_routed_or_dropped_and_logged() 
 	assert_bool(await _connect_and_start(PORT_ROUTING)).is_true()
 	# Act: a record of the host's slot (not owned), then two owned records; a BUMP claiming the host's kart hit, then
 	# an owned one onto the bot (ordered channels: the dropped ones arrive first)
-	_client.send_snapshots(_packet(_rec(SLOT_HOST, TICK_1, 0)), NetLink.HOST_PEER)
-	_client.send_snapshots(_packet(_rec(SLOT_CLIENT, TICK_1, EV_BUMPED)), NetLink.HOST_PEER)
-	_client.send_snapshots(_packet(_rec(SLOT_CLIENT, TICK_2, EV_BIT0)), NetLink.HOST_PEER)
-	_client.send_event(_bump(SLOT_CLIENT, SLOT_HOST, TICK_1), NetLink.HOST_PEER)
-	_client.send_event(_bump(SLOT_BOT, SLOT_CLIENT, TICK_1), NetLink.HOST_PEER)
+	_client.send_snapshots(_packet(_rec(SLOT_HOST, TICK_1, 0)), HostAggregator.HOST_PEER)
+	_client.send_snapshots(_packet(_rec(SLOT_CLIENT, TICK_1, EV_BUMPED)), HostAggregator.HOST_PEER)
+	_client.send_snapshots(_packet(_rec(SLOT_CLIENT, TICK_2, EV_BIT0)), HostAggregator.HOST_PEER)
+	_client.send_event(_bump(SLOT_CLIENT, SLOT_HOST, TICK_1), HostAggregator.HOST_PEER)
+	_client.send_event(_bump(SLOT_BOT, SLOT_CLIENT, TICK_1), HostAggregator.HOST_PEER)
 	var arrived: bool = await _wait(func() -> bool:
 		var held: NetKartRecord = _host.aggregator.held_record(SLOT_CLIENT)
 		return held != null and held.tick == TICK_2 and _events_on_host.size() == 1)
@@ -314,7 +324,7 @@ func test_fake_lag_holds_an_event_until_due_and_fake_loss_drops_only_snapshots()
 	_client.now_usec = _fake_clock
 	_client.set_fake_network(FAKE_LAG_MS, 0.0, 0.0, 1)
 	# Act: frames pass, the fake clock does not
-	_client.send_event(_bump(SLOT_BOT, SLOT_CLIENT, TICK_1), NetLink.HOST_PEER)
+	_client.send_event(_bump(SLOT_BOT, SLOT_CLIENT, TICK_1), HostAggregator.HOST_PEER)
 	await _frames(HOLD_FRAMES)
 	# Assert
 	assert_int(_events_on_host.size()).is_equal(0)
@@ -323,8 +333,8 @@ func test_fake_lag_holds_an_event_until_due_and_fake_loss_drops_only_snapshots()
 	assert_bool(await _wait(func() -> bool: return _events_on_host.size() == 1)).is_true()
 	# Act: 100% loss, no lag: the snapshot is never sent, the reliable event is
 	_client.set_fake_network(0.0, 0.0, 100.0, 1)
-	_client.send_snapshots(_packet(_rec(SLOT_CLIENT, TICK_2, 0)), NetLink.HOST_PEER)
-	_client.send_event(_bump(SLOT_BOT, SLOT_CLIENT, TICK_2), NetLink.HOST_PEER)
+	_client.send_snapshots(_packet(_rec(SLOT_CLIENT, TICK_2, 0)), HostAggregator.HOST_PEER)
+	_client.send_event(_bump(SLOT_BOT, SLOT_CLIENT, TICK_2), HostAggregator.HOST_PEER)
 	assert_bool(await _wait(func() -> bool: return _events_on_host.size() == 2)).is_true()
 	await _frames(HOLD_FRAMES)
 	assert_int(_client.metrics.bytes_out_of(NetLink.M_SNAPSHOT)).is_equal(0)
@@ -338,8 +348,10 @@ func test_a_client_leaving_is_forgotten_by_metrics_and_its_slots_go_stale() -> v
 	assert_bool(await _connect_and_start(PORT_PEER_LEFT)).is_true()
 	var cfg: NetConfig = _cfg(PORT_PEER_LEFT)
 	_host.remote_set = RemoteKartSet.new(PackedInt32Array([SLOT_CLIENT]), cfg.snapshot_buffer_size,
-			cfg.max_extrapolation, cfg.contact_extrapolation_max, NetLink._BOOT_CHECK.SIM_DT)
+			cfg.max_extrapolation, cfg.contact_extrapolation_max, NetLink.SIM_DT)
 	var client_id: int = _client.my_id()
+	_client.send_snapshots(_packet(_rec(SLOT_CLIENT, TICK_1, EV_BUMPED)), HostAggregator.HOST_PEER)
+	assert_bool(await _wait(func() -> bool: return _host.aggregator.held_count() == 1)).is_true()
 	_host.metrics.record_arrival(client_id, LATE_HIGH)
 	assert_float(_host.metrics.view_delay).is_greater(cfg.view_delay_min)
 	# Act
@@ -350,6 +362,9 @@ func test_a_client_leaving_is_forgotten_by_metrics_and_its_slots_go_stale() -> v
 	assert_array(_left[0]).is_equal([client_id, [SLOT_CLIENT]])
 	assert_float(_host.metrics.view_delay).is_equal(cfg.view_delay_min)
 	assert_bool(_host.remote_set.view_for_slot(SLOT_CLIENT).is_stale()).is_true()
+	# Its last record is not forwarded on the next send tick, and it is no longer a live peer
+	assert_int(_host.aggregator.held_count()).is_equal(0)
+	assert_array(Array(_host.peers())).is_empty()
 
 
 func test_ping_and_pong_feed_the_clients_clock_and_rtt() -> void:
@@ -391,3 +406,94 @@ func test_an_invalid_config_is_refused_before_any_socket_opens() -> void:
 	assert_int(_host.host(cfg)).is_equal(ERR_INVALID_PARAMETER)
 	assert_int(_client.join(LOCALHOST, cfg)).is_equal(ERR_INVALID_PARAMETER)
 	assert_bool(_host.is_active()).is_false()
+
+
+# --- Revise (2026-12-05) ----------------------------------------------------------------------------------------------
+
+func test_with_two_clients_a_bump_reaches_only_its_victim_and_other_events_everyone_but_the_sender() -> void:
+	# Arrange: host, client A (slot 2), client B (slot 3)
+	_client_b = NetLink.new()
+	_client_b.name = "ClientLinkB"
+	_client_b.log_line = _capture
+	add_child(_client_b)
+	var on_a: Array[PackedByteArray] = []
+	var on_b: Array[PackedByteArray] = []
+	_client.event_received.connect(func(b: PackedByteArray, _f: int) -> void: on_a.append(b))
+	_client_b.event_received.connect(func(b: PackedByteArray, _f: int) -> void: on_b.append(b))
+	var cfg: NetConfig = _cfg(PORT_THREE)
+	assert_int(_host.host(cfg)).is_equal(OK)
+	assert_int(_client.join(LOCALHOST, cfg)).is_equal(OK)
+	assert_int(_client_b.join(LOCALHOST, cfg)).is_equal(OK)
+	assert_bool(await _wait(func() -> bool: return (_host.peers().size() == 2 and _client.is_connected_to_host()
+			and _client_b.is_connected_to_host()))).is_true()
+	var rc: RaceConfig = _race_config(_client.my_id())
+	var row := RaceSlot.new()
+	row.slot = SLOT_CLIENT_B
+	row.owner_peer = _client_b.my_id()
+	rc.slots.append(row)
+	_host.target_tick = TARGET
+	assert_bool(_host.start_race(rc)).is_true()
+	var item := PackedByteArray()
+	item.resize(NetEventCodec.size_of(NetEventCodec.Kind.ITEM_HIT))
+	assert_bool(NetEventCodec.encode_item_hit(item, 5, SLOT_CLIENT, false, TICK_1, 2)).is_true()
+	var hazard := PackedByteArray()
+	hazard.resize(NetEventCodec.size_of(NetEventCodec.Kind.HAZARD_HIT))
+	assert_bool(NetEventCodec.encode_hazard_hit(hazard, SLOT_CLIENT, 77, 1, TICK_1)).is_true()
+	var finish := PackedByteArray()
+	finish.resize(NetEventCodec.size_of(NetEventCodec.Kind.FINISH))
+	assert_bool(NetEventCodec.encode_finish(finish, SLOT_CLIENT, 61.5)).is_true()
+	# Act: A bumps B's kart, then reports an item hit, a hazard hit and its finish
+	_client.send_event(_bump(SLOT_CLIENT_B, SLOT_CLIENT, TICK_1), HostAggregator.HOST_PEER)
+	for ev: PackedByteArray in [item, hazard, finish]:
+		_client.send_event(ev, HostAggregator.HOST_PEER)
+	var arrived: bool = await _wait(func() -> bool: return on_b.size() == 4 and _events_on_host.size() == 3)
+	await _frames(HOLD_FRAMES)
+	# Assert: B got all four (the BUMP first), the host the three broadcast kinds only, A nothing back
+	assert_bool(arrived).is_true()
+	assert_int(on_b.size()).is_equal(4)
+	assert_int(NetEventCodec.kind_of(on_b[0])).is_equal(NetEventCodec.Kind.BUMP)
+	assert_int(_events_on_host.size()).is_equal(3)
+	for ev: PackedByteArray in _events_on_host:
+		assert_int(NetEventCodec.kind_of(ev)).is_not_equal(NetEventCodec.Kind.BUMP)
+	assert_int(on_a.size()).is_equal(0)
+
+
+func test_a_new_race_and_a_new_session_start_metrics_from_zero() -> void:
+	# Arrange: traffic and an anomaly in the first race
+	assert_bool(await _connect_and_start(PORT_RESET)).is_true()
+	_client.send_event(_bump(SLOT_CLIENT, SLOT_HOST, TICK_1), HostAggregator.HOST_PEER)
+	_client.send_snapshots(_packet(_rec(SLOT_CLIENT, TICK_1, 0)), HostAggregator.HOST_PEER)
+	assert_bool(await _wait(func() -> bool: return (_host.metrics.bytes_in_of(NetLink.M_SNAPSHOT) > 0
+			and _host.metrics.anomaly_count(HostAggregator.EVENT_NOT_OWNED) == 1))).is_true()
+	_host.metrics.record_rtt(RTT_SHORT)
+	# Act: a second race
+	assert_bool(_host.start_race(_race_config(_client.my_id()))).is_true()
+	# Assert: only the new race's own config send is counted
+	assert_int(_host.metrics.bytes_in).is_equal(0)
+	assert_int(_host.metrics.bytes_out).is_equal(_host.metrics.bytes_out_of(NetLink.M_RACE_CONFIG))
+	assert_int(_host.metrics.bytes_in_of(NetLink.M_SNAPSHOT)).is_equal(0)
+	assert_int(_host.metrics.anomaly_count(HostAggregator.EVENT_NOT_OWNED)).is_equal(0)
+	assert_float(_host.metrics.rtt_max).is_equal(0.0)
+	# Act: a new session on the same link and metrics
+	_host.metrics.record_bytes_out(NetLink.M_EVENT, 1)
+	_host.metrics.snapshots = 3
+	assert_int(_host.host(_cfg(PORT_RESET))).is_equal(OK)
+	# Assert
+	assert_int(_host.metrics.bytes_out + _host.metrics.snapshots).is_equal(0)
+
+
+func test_start_race_warns_when_race_epoch_lead_is_short_for_the_measured_rtt() -> void:
+	# Arrange
+	assert_int(_host.host(_cfg(PORT_EPOCH))).is_equal(OK)
+	_host.metrics.record_rtt(RTT_LONG)
+	# Act
+	assert_bool(_host.start_race(_race_config(2))).is_true()
+	# Assert: warned, not refused
+	assert_bool(_logged("race_epoch_lead")).is_true()
+	assert_object(_host.aggregator.race_config).is_not_null()
+	# Act: a round trip the lead covers
+	_lines.clear()
+	_host.metrics.record_rtt(RTT_SHORT)
+	assert_bool(_host.start_race(_race_config(2))).is_true()
+	# Assert
+	assert_bool(_logged("race_epoch_lead")).is_false()

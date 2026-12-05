@@ -61,9 +61,11 @@ const LATE_DEV_MARGIN: float = 2.0
 const DATAGRAM_OVERHEAD: int = 41
 ## Columns of a [method close_window] row, in order.
 const CSV_COLUMNS: String = "rtt_ms,snaps,extrap_pct,err_avg,err_max,view_delay_ms,kb_out,kb_in,stale_frames,teleports,anomalies,decode_failures,clock_err_ms"
-## Unit conversions for the log (bytes per KiB, milliseconds per second, percent).
+## Bytes per KiB, for the log's kb columns (unit conversion).
 const BYTES_PER_KB: float = 1024.0
+## Milliseconds per second, for the log's ms columns (unit conversion).
 const MS_PER_S: float = 1000.0
+## Percent scale of extrap_pct (unit conversion).
 const PERCENT: float = 100.0
 
 ## Seconds remote karts are drawn behind synced race time: the maximum over peers (see the class doc).
@@ -89,8 +91,9 @@ var extrapolated_frames: int = 0
 var decode_failures: int = 0
 ## Remote frames sampled STALE (the owner left). Not in [member frames].
 var stale_frames: int = 0
-## On-wire bytes sent and received (payload + DATAGRAM_OVERHEAD each).
+## On-wire bytes sent (payload + DATAGRAM_OVERHEAD per datagram).
 var bytes_out: int = 0
+## On-wire bytes received (payload + DATAGRAM_OVERHEAD per datagram).
 var bytes_in: int = 0
 
 var _cfg: NetConfig
@@ -292,6 +295,40 @@ func flush_anomaly_log(now: float) -> int:
 ## [/codeblock]
 func anomaly_count(kind: StringName) -> int:
 	return _anomaly_total.get(kind, 0)
+
+
+## Sets every counter, total, per-peer lateness, anomaly count and log window back to its start value, so a new session or
+## race starts from zero (NetLink calls it on host / join and on each race start). [member view_delay] goes back to its
+## no-peer value.
+## [codeblock]
+## metrics.reset()
+## [/codeblock]
+func reset() -> void:
+	rtt = 0.0
+	rtt_max = 0.0
+	clock_err = 0.0
+	clock_offset = 0.0
+	snapshots = 0
+	prediction_samples = 0
+	prediction_error_sum = 0.0
+	prediction_error_max = 0.0
+	teleports = 0
+	frames = 0
+	extrapolated_frames = 0
+	decode_failures = 0
+	stale_frames = 0
+	bytes_out = 0
+	bytes_in = 0
+	_has_rtt = false
+	_late_avg.clear()
+	_late_dev.clear()
+	_anomaly_total.clear()
+	_anomaly_unlogged.clear()
+	_anomaly_last_line.clear()
+	_bytes_out_by.clear()
+	_bytes_in_by.clear()
+	close_window()
+	_update_view_delay()
 
 
 ## Counts payload_size bytes sent by RPC method, plus [constant DATAGRAM_OVERHEAD] (NetLink's send sites).

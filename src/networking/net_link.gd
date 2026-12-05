@@ -29,6 +29,11 @@ extends Node
 ## the peer is forgotten by [member metrics] (it no longer sets the view delay) and its slots in [member remote_set] are
 ## marked STALE. [method end_race] flushes the suppressed anomaly counts and logs the [net-summary] line.
 ##
+## Sessions and races: [member metrics] is reset on [method host] / [method join] and at each race start (the host's
+## [method start_race], a client's received race config). [method start_race] also checks NetConfig.race_epoch_lead
+## against the measured rtt_max and logs a warning when it is too short (it does not refuse the race). A client that
+## leaves has its held records dropped ([method HostAggregator.drop_peer]), so they are not forwarded.
+##
 ## Not here: the race start messages (ready, go, results) and the package check (story 049), the send ticks, the record
 ## fill from the sim and the receive-side decode on clients (the composition root, ADR-0006 Migration Plan step 4).
 ##
@@ -65,29 +70,38 @@ signal event_received(bytes: PackedByteArray, from_peer: int)
 ## A client left; slots are the race slots it owned (empty before a race).
 signal peer_left(peer: int, slots: PackedByteArray)
 
-## The host's peer id.
-const HOST_PEER: int = 1
-## Channels (ADR-0006 section 4).
+## Channel 0: control (race config, peer left; reliable) and the clock ping/pong (unreliable). ADR-0006 section 4.
 const CH_CONTROL: int = 0
+## Channel 1: snapshot packets, unreliable ordered.
 const CH_SNAPSHOT: int = 1
+## Channel 2: gameplay events, reliable.
 const CH_EVENT: int = 2
-## RPC method names, also the byte-counter keys of NetMetrics.
+## RPC method name of snapshot packets; also its NetMetrics byte-counter key.
 const M_SNAPSHOT: StringName = &"rpc_snapshot"
+## RPC method name of gameplay events; also its byte-counter key.
 const M_EVENT: StringName = &"rpc_event"
+## RPC method name of the clock ping; also its byte-counter key.
 const M_PING: StringName = &"rpc_ping"
+## RPC method name of the clock pong; also its byte-counter key.
 const M_PONG: StringName = &"rpc_pong"
+## RPC method name of the race config; also its byte-counter key.
 const M_RACE_CONFIG: StringName = &"rpc_race_config"
+## RPC method name of peer left; also its byte-counter key.
 const M_PEER_LEFT: StringName = &"rpc_peer_left"
-## Payload bytes counted for the RPCs whose arguments are not a byte array: a ping is one 64-bit int (t0), a pong one
-## int and two f64 (t0, t1, t2), a peer-left one int before its slot bytes. Byte counting, not tuning.
+## Payload bytes counted for a ping: one 64-bit int (t0). Byte counting, not tuning.
 const PING_PAYLOAD: int = 8
+## Payload bytes counted for a pong: one int and two f64 (t0, t1, t2).
 const PONG_PAYLOAD: int = 24
+## Payload bytes counted for a peer-left before its slot bytes: one int (the peer).
 const PEER_LEFT_PAYLOAD: int = 8
-## Microseconds per second and per millisecond (unit conversions).
+## Microseconds per second (unit conversion).
 const USEC_PER_SEC: float = 1000000.0
+## Microseconds per millisecond (unit conversion).
 const USEC_PER_MSEC: int = 1000
 ## SIM_DT's GDScript home (ADR-0001 section 5); the script has no class_name and names no native type.
-const _BOOT_CHECK: GDScript = preload("res://src/core/native_boot_check.gd")
+const _BOOT_CHECK := preload("res://src/core/native_boot_check.gd")
+## Seconds per sim tick (ADR-0001 section 5), typed here from the boot check's constant.
+const SIM_DT: float = _BOOT_CHECK.SIM_DT
 
 ## The version this PC sends in the handshake and accepts. Only a test sets another one.
 var advertised_version: int = SnapshotCodec.VERSION
@@ -118,6 +132,11 @@ var _handshake_failed: bool = false
 var _answered: Dictionary[int, bool] = {}
 var _ping_timer: float = 0.0
 var _session_start_usec: int = 0
+## Peers that passed the handshake (on a client: the host), kept from the connect / disconnect signals so the send
+## paths need no get_peers() array.
+var _live_peers: PackedInt32Array = PackedInt32Array()
+## Host: when each connecting peer's version check began, microseconds (for the drop message).
+var _auth_started: Dictionary[int, int] = {}
 
 
 func _enter_tree() -> void:
@@ -187,6 +206,8 @@ func close() -> void:
 	_active = false
 	fake_net.clear()
 	_answered.clear()
+	_live_peers.clear()
+	_auth_started.clear()
 	if _mp != null and _mp.multiplayer_peer != null:
 		_mp.multiplayer_peer.close()
 		_mp.multiplayer_peer = null
@@ -217,7 +238,7 @@ func my_id() -> int:
 
 ## Connected peers that passed the handshake (on a client: [1] once accepted).
 func peers() -> PackedInt32Array:
-	return _mp.get_peers() if _active and _mp != null else PackedInt32Array()
+	return _live_peers if _active else PackedInt32Array()
 
 
 ## True on a client once the host accepted its version.
@@ -231,7 +252,9 @@ func session_time() -> float:
 
 
 ## Host: sets the race's slot table (ownership source) and sends it to every client; clients emit
-## [signal race_config_received]. Returns false on a client or when the config does not encode.
+## [signal race_config_received]. First checks NetConfig.race_epoch_lead against [member metrics] rtt_max and logs a
+## warning line when it is too short (ADR-0006 section 7; the race is not refused), then resets [member metrics] for the
+## race. Returns false on a client or when the config does not encode.
 ## [codeblock]
 ## link.start_race(race_config)
 ## [/codeblock]
@@ -241,6 +264,10 @@ func start_race(config: RaceConfig) -> bool:
 	var bytes: PackedByteArray = config.encode()
 	if bytes.is_empty():
 		return false
+	if not _config.race_epoch_lead_valid(metrics.rtt_max):
+		_log(("[net] warning: race_epoch_lead %.3f s is below 2 x rtt_max (%.3f s) + %.1f s; "
+				+ "race_go may arrive after race time 0") % [_config.race_epoch_lead, metrics.rtt_max, NetConfig.RACE_EPOCH_LEAD_MARGIN])
+	metrics.reset()
 	aggregator.start_race(config)
 	for p: int in peers():
 		_send(M_RACE_CONFIG, p, bytes, bytes.size(), CH_CONTROL, true, false)
@@ -296,7 +323,7 @@ func end_race(race_seconds: float) -> String:
 
 
 func _process(delta: float) -> void:
-	var now_ms: int = int(now_usec.call()) / USEC_PER_MSEC
+	var now_ms: int = _now_ms()
 	while fake_net.pop_due(now_ms):
 		_rpc_now(fake_net.popped_method, fake_net.popped_to, fake_net.popped_payload, fake_net.popped_size)
 	if not _active or _is_host or not _connected():
@@ -306,13 +333,14 @@ func _process(delta: float) -> void:
 	_ping_timer -= delta
 	if _ping_timer <= 0.0:
 		_ping_timer = _config.ping_interval
-		_send(M_PING, HOST_PEER, int(now_usec.call()), PING_PAYLOAD, CH_CONTROL, false, false)
+		_send(M_PING, HostAggregator.HOST_PEER, int(now_usec.call()), PING_PAYLOAD, CH_CONTROL, false, false)
 
 
 func _check_config(config: NetConfig) -> Error:
 	if not is_inside_tree() or config == null:
 		return ERR_UNCONFIGURED
-	# No round trip is measured yet; the race start re-checks race_epoch_lead against NetMetrics.rtt_max.
+	# No round trip is measured yet (rtt_max 0); start_race re-checks race_epoch_lead against NetMetrics.rtt_max and logs
+	# a warning there.
 	var errors: PackedStringArray = config.validation_errors(0.0)
 	if not errors.is_empty():
 		for e: String in errors:
@@ -329,7 +357,8 @@ func _open(peer: MultiplayerPeer, config: NetConfig, as_host: bool) -> void:
 	_ping_timer = 0.0
 	_session_start_usec = int(now_usec.call())
 	if metrics == null:
-		metrics = NetMetrics.new(config, _BOOT_CHECK.SIM_DT, log_line)
+		metrics = NetMetrics.new(config, SIM_DT, log_line)
+	metrics.reset()
 	if as_host:
 		aggregator = HostAggregator.new(config, metrics)
 		clock = null
@@ -340,6 +369,11 @@ func _open(peer: MultiplayerPeer, config: NetConfig, as_host: bool) -> void:
 	_mp.auth_timeout = config.auth_timeout
 	_mp.multiplayer_peer = peer
 	_active = true
+
+
+func _now_ms() -> int:
+	@warning_ignore("integer_division")
+	return int(now_usec.call()) / USEC_PER_MSEC
 
 
 func _now_s() -> float:
@@ -358,7 +392,7 @@ func _connected() -> bool:
 	if mp == null or mp.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
 		return false
 	# ENet reports CONNECTED while the handshake still runs; a client is connected once the host accepted it.
-	return _is_host or _mp.get_peers().has(HOST_PEER)
+	return _is_host or _live_peers.has(HostAggregator.HOST_PEER)
 
 
 # Every send goes through here, so the fake lag, jitter and loss apply to all of it.
@@ -369,14 +403,14 @@ func _send(method: StringName, to_peer: int, payload: Variant, size: int, channe
 	if not fake_net.admit(droppable):
 		return
 	if fake_net.has_delay():
-		fake_net.push(int(now_usec.call()) / USEC_PER_MSEC, method, to_peer, payload, size, channel, reliable)
+		fake_net.push(_now_ms(), method, to_peer, payload, size, channel, reliable)
 		return
 	_rpc_now(method, to_peer, payload, size)
 
 
 # Sends now, counting the bytes; never towards a peer that is gone or before the handshake.
 func _rpc_now(method: StringName, to_peer: int, payload: Variant, size: int) -> void:
-	if not _active or not _connected() or not _mp.get_peers().has(to_peer):
+	if not _active or not _connected() or not _live_peers.has(to_peer):
 		return
 	match method:
 		M_PONG:
@@ -415,9 +449,10 @@ func _on_peer_authenticating(id: int) -> void:
 	if not _active:
 		return
 	if _is_host:
+		_auth_started[id] = int(now_usec.call())
 		_log("[net] peer %d connecting: checking its version" % id)
-	elif id == HOST_PEER:
-		_mp.send_auth(HOST_PEER, HandshakeCodec.encode(advertised_version))
+	elif id == HostAggregator.HOST_PEER:
+		_mp.send_auth(HostAggregator.HOST_PEER, HandshakeCodec.encode(advertised_version))
 
 
 func _on_auth_data(id: int, data: PackedByteArray) -> void:
@@ -436,9 +471,9 @@ func _on_auth_data(id: int, data: PackedByteArray) -> void:
 		_log("[net] refused peer %d: it runs version %d, this host %d" % [id, theirs, advertised_version])
 		peer_refused.emit(id, theirs)
 		_refuse(id)
-	elif id == HOST_PEER and not _handshake_failed:
+	elif id == HostAggregator.HOST_PEER and not _handshake_failed:
 		if theirs == advertised_version:
-			_mp.complete_auth(HOST_PEER)
+			_mp.complete_auth(HostAggregator.HOST_PEER)
 		else:
 			_fail_handshake(theirs)
 
@@ -458,9 +493,14 @@ func _on_peer_authentication_failed(id: int) -> void:
 		return
 	if _is_host:
 		if not _answered.has(id):
-			_log("[net] dropped peer %d: no version check within %.1f s" % [id, _config.auth_timeout])
+			var waited: float = float(int(now_usec.call()) - _auth_started.get(id, int(now_usec.call()))) / USEC_PER_SEC
+			if waited >= _config.auth_timeout:
+				_log("[net] dropped peer %d: no version check within %.1f s" % [id, _config.auth_timeout])
+			else:
+				_log("[net] peer %d left during the version check, %.1f s in, before sending one" % [id, waited])
 		_answered.erase(id)
-	elif id == HOST_PEER:
+		_auth_started.erase(id)
+	elif id == HostAggregator.HOST_PEER:
 		_fail_handshake(-1)
 
 
@@ -481,17 +521,27 @@ func _emit_handshake_failed(host_version: int) -> void:
 # --- Connection events -----------------------------------------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:
-	if _active and _is_host:
+	if not _active:
+		return
+	if not _live_peers.has(id):
+		_live_peers.append(id)
+	if _is_host:
+		_auth_started.erase(id)
 		peer_joined.emit(id)
 
 
 func _on_peer_disconnected(id: int) -> void:
 	var was_accepted: bool = _answered.get(id, false)
 	_answered.erase(id)
+	_auth_started.erase(id)
+	var at: int = _live_peers.find(id)
+	if at >= 0:
+		_live_peers.remove_at(at)
 	if not _active or not _is_host or not was_accepted:
 		return
 	var slots: PackedByteArray = _slots_of(id)
 	_log("[net] peer %d left (slots %s)" % [id, str(Array(slots))])
+	aggregator.drop_peer(id)
 	_forget(id, slots)
 	for p: int in peers():
 		if p != id:
@@ -524,7 +574,7 @@ func rpc_snapshot(bytes: PackedByteArray) -> void:
 	metrics.record_bytes_in(M_SNAPSHOT, bytes.size())
 	if _is_host:
 		aggregator.ingest_client_packet(bytes, from, target_tick, _now_s(), remote_set)
-	elif from == HOST_PEER:
+	elif from == HostAggregator.HOST_PEER:
 		snapshot_packet.emit(bytes, from)
 
 
@@ -536,7 +586,7 @@ func rpc_event(bytes: PackedByteArray) -> void:
 	var from: int = _mp.get_remote_sender_id()
 	metrics.record_bytes_in(M_EVENT, bytes.size())
 	if not _is_host:
-		if from == HOST_PEER:
+		if from == HostAggregator.HOST_PEER:
 			event_received.emit(bytes, from)
 		return
 	var route: int = aggregator.route_event(bytes, from, target_tick, _now_s())
@@ -547,7 +597,7 @@ func rpc_event(bytes: PackedByteArray) -> void:
 		for p: int in peers():
 			if p != from:
 				send_event(bytes, p)
-	elif route == HOST_PEER:
+	elif route == HostAggregator.HOST_PEER:
 		event_received.emit(bytes, from)
 	else:
 		send_event(bytes, route)
@@ -587,6 +637,7 @@ func rpc_race_config(bytes: PackedByteArray) -> void:
 		metrics.note_decode_failure()
 		metrics.note_anomaly(&"bad_race_config", _now_s())
 		return
+	metrics.reset()
 	race_config_received.emit(cfg)
 
 

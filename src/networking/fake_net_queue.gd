@@ -34,10 +34,13 @@ var lag_ms: float = 0.0
 var jitter_ms: float = 0.0
 ## Chance, percent, that a droppable message is lost.
 var loss_pct: float = 0.0
-## The message the last successful [method pop_due] removed.
+## RPC method of the message the last successful [method pop_due] removed.
 var popped_method: StringName = &""
+## Destination peer of that message.
 var popped_to: int = 0
+## Payload of that message (as pushed).
 var popped_payload: Variant = null
+## Payload bytes of that message, for byte counting.
 var popped_size: int = 0
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()

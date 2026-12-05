@@ -36,7 +36,7 @@
 
 ## Implementation Notes
 
-- Integration tests use port 24690 and never kill processes they did not start (story 001 convention).
+- Integration tests run gdUnit with the debugger on TCP 24690 (`--remote-debug tcp://127.0.0.1:24690`) and put their ENet links on UDP 24691-24699 and 25691-25693, one port per test; they never kill processes they did not start (story 001 convention).
 - Follow `.claude/rules/godot-refcount.md` for any new `connect(`.
 - From story 043 / ADR-0006 v2.2 (owner-approved 2026-12-04): flags bit 4 is `frozen` (the owner's `BodyState.mode == FROZEN`). `SnapshotCodec` still writes bit 4 as 0 and `NetKartRecord` has no `frozen` field; add the field, write and read bit 4 with a round-trip test, and have `RemoteKartView.contact_eligible` refuse a frozen record, when the host fills records from the sim here.
 - From story 047 review (2026-12-04): call `NetMetrics.forget_peer` on `peer_left` and `flush_anomaly_log` at race end; count STALE frames (ADR-0006 Validation 9 "no kart becomes STALE") here or in NetMetrics; byte counting at the NetLink send sites and the CSV / `[net-summary]` port land here. ADR-0006 §7 also lists `race_ready_timeout`, `race_epoch_lead` and `max_tick_skew` as new NetConfig fields and no story owns them yet: confirm with the owner at story start (a schema change) and add them here if this story uses them.
@@ -66,6 +66,7 @@
 - `src/data/net_config.gd`, `assets/data/core/net_config.tres`: `race_ready_timeout` (10 s), `race_epoch_lead` (1.0 s), `max_tick_skew` (120), with `validation_errors` / `race_epoch_lead_valid` (owner decision 2026-12-05).
 - `tests/unit/networking/host_aggregation_test.gd`, `tests/unit/networking/net_link_parts_test.gd`, `tests/unit/networking/frozen_flag_test.gd`, `tests/integration/networking/net_link_handshake_test.gd` (new).
 - `production/qa/evidence/core-rebuild-story-048/` (run scripts, logs, mutation results).
+- Revise (2026-12-05): the same source and test files again (NetMetrics.reset, epoch-lead warning, HostAggregator.drop_peer and owner cache, live-peer list, doc comments); notes added to `story-049-net-coexistence-and-package-mismatch.md` and `story-056-castle-network-switch.md`; TD-027 in `docs/tech-debt-register.md`.
 
 ---
 

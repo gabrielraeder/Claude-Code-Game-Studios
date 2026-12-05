@@ -36,6 +36,7 @@
 ## Implementation Notes
 
 - The frozen side is run unchanged from `src/legacy/`.
+- From story 048 (2026-12-05): `NetConfig.race_ready_timeout` (10 s, validated 3-60) is read by the race-ready flow here, and a v10 client facing a v9 host (`NetLink.handshake_failed(9)`) is tested here (story 048 tested only the v9 client refused by a v10 host). `NetLink.start_race` already logs a warning when `race_epoch_lead` is below 2 x `metrics.rtt_max` + 0.2; the host measures no RTT itself, so feed it the clients' RTT (e.g. in `race_ready`) for that check to bite.
 
 ---
 
