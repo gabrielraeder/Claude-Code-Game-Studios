@@ -5,13 +5,23 @@ extends SceneTree
 ## Core-rebuild story 036.
 ##
 ## Run:   godot --headless --path . -s res://tools/track_import_preset.gd -- --track=<track_id>
+##            [--root=<dir>] [--post-import=<script>]
+## --root (default TRACKS_ROOT) and --post-import (default POST_IMPORT_PATH) exist for the tool's tests.
 ## Prints "TRACK_PRESET WRITTEN <path>" or "TRACK_PRESET FAIL <reason>". Exit 0 written, 1 refused,
-## 2 bad usage. The .glb is assets/tracks/core/<id>/<id>.glb (ADR-0005 section 1).
+## 2 bad usage. The .glb is <root>/<id>/<id>.glb (ADR-0005 section 1).
 ##
 ## import_script/path lives in the per-file preset, never in project.godot: a project-wide scene default
-## would run the track post-import script on every .glb (the dog and vehicle models too). The tool
-## refuses while the post-import script is missing, so a preset never points an import at nothing.
-## The write is atomic: a temporary file, then a rename over the target.
+## would run the track post-import script on every .glb (the dog and vehicle models too). Owner decision
+## 2026-12-04. The tool refuses while the post-import script is missing, so a preset never points an
+## import at nothing.
+##
+## The write goes to <path>.tmp, then DirAccess.rename_absolute moves it over the .import. That rename is
+## atomic on POSIX. On Windows the engine replaces an existing target as a remove then a move (from the
+## engine's Windows rename; UNVERIFIED on 4.8-beta3: only "a rename over an existing file succeeds" is
+## observed, by the pipeline test), so a failure between the two can leave no .import. On a rename
+## failure the .tmp is therefore kept and named in the error, never deleted.
+
+const _Schema = preload("res://src/pipeline/track_schema.gd")
 
 ## The pinned post-import script (ADR-0005 section 4; no class_name, referenced by path).
 const POST_IMPORT_PATH: String = "res://src/pipeline/track_post_import.gd"
@@ -29,39 +39,47 @@ const PRESET: Dictionary = {
 	"meshes/create_shadow_meshes": false,
 	"animation/import": false,
 }
+## Exit codes.
+const EXIT_WRITTEN: int = 0
+const EXIT_REFUSED: int = 1
+const EXIT_USAGE: int = 2
 
 
 func _initialize() -> void:
-	var track_id: String = ""
+	var args: Dictionary = {"track": "", "root": TRACKS_ROOT, "post-import": POST_IMPORT_PATH}
 	for arg: String in OS.get_cmdline_user_args():
-		if arg.begins_with("--track="):
-			track_id = arg.trim_prefix("--track=")
-		else:
-			print("TRACK_PRESET FAIL unknown argument %s (usage: -- --track=<track_id>)" % arg)
-			quit(2)
+		var parts: PackedStringArray = arg.trim_prefix("--").split("=", true, 1)
+		if not arg.begins_with("--") or parts.size() != 2 or not args.has(parts[0]):
+			_finish(EXIT_USAGE, "TRACK_PRESET FAIL unknown argument %s (usage: -- --track=<track_id>)" % arg)
 			return
-	if not is_track_id(track_id):
-		print("TRACK_PRESET FAIL track id '%s' must match ^[a-z0-9_]+$ (usage: -- --track=<track_id>)" % track_id)
-		quit(2)
+		args[parts[0]] = parts[1]
+	if not is_track_id(args["track"]):
+		_finish(EXIT_USAGE, "TRACK_PRESET FAIL track id '%s' must fully match the schema's kk_track_id pattern (usage: -- --track=<track_id>)" % args["track"])
 		return
-	var problem: String = write_preset(glb_path(track_id))
+	var glb: String = glb_path(args["track"], args["root"])
+	var problem: String = write_preset(glb, args["post-import"])
 	if problem.is_empty():
-		print("TRACK_PRESET WRITTEN %s" % import_path(glb_path(track_id)))
-		quit(0)
+		_finish(EXIT_WRITTEN, "TRACK_PRESET WRITTEN %s" % import_path(glb))
 	else:
-		print("TRACK_PRESET FAIL %s" % problem)
-		quit(1)
+		_finish(EXIT_REFUSED, "TRACK_PRESET FAIL %s" % problem)
 
 
-## True when [param track_id] is a valid track id (ADR-0005 section 2, kk_track_id).
+func _finish(code: int, line: String) -> void:
+	print(line)
+	quit(code)
+
+
+## True when [param track_id] fully matches the schema's kk_track_id pattern (ADR-0005 section 2), so
+## "abc\n" is refused. False when the schema cannot be read.
 static func is_track_id(track_id: String) -> bool:
-	var re: RegEx = RegEx.create_from_string("^[a-z0-9_]+$")
-	return re.search(track_id) != null
+	var schema: Dictionary = _Schema.load_file()
+	var pattern: Variant = schema.get("patterns", {}).get("kk_track_id") if schema.get("patterns") is Dictionary else null
+	return pattern is String and _Schema.full_match(pattern, track_id)
 
 
-## The .glb path of [param track_id].
-static func glb_path(track_id: String) -> String:
-	return "%s/%s/%s.glb" % [TRACKS_ROOT, track_id, track_id]
+## The .glb path of [param track_id] under [param root].
+static func glb_path(track_id: String, root: String = TRACKS_ROOT) -> String:
+	return "%s/%s/%s.glb" % [root, track_id, track_id]
 
 
 ## The .import sidecar of [param glb].
@@ -97,8 +115,9 @@ static func mismatches(cfg: ConfigFile) -> PackedStringArray:
 
 
 ## Writes the preset into [param glb]'s .import (created when absent, merged when present); "" on success,
-## otherwise the reason. Refuses when [param post_import] (the script the preset names; a parameter only
-## for tests) does not exist, when the .glb does not exist, or when an existing .import does not parse.
+## otherwise the reason. Refuses, writing nothing, when [param post_import] (the script the preset names)
+## does not exist, when the .glb does not exist, or when an existing .import does not parse (it is left
+## unchanged). On a rename failure the .tmp is kept and named (see the header).
 static func write_preset(glb: String, post_import: String = POST_IMPORT_PATH) -> String:
 	if not FileAccess.file_exists(post_import):
 		return "%s does not exist; a preset naming it would make the import fail (the post-import story adds it)" % post_import
@@ -117,6 +136,6 @@ static func write_preset(glb: String, post_import: String = POST_IMPORT_PATH) ->
 		return "cannot write %s (%s)" % [tmp, error_string(save_err)]
 	var rename_err: Error = DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(target))
 	if rename_err != OK:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp))
-		return "cannot rename %s over %s (%s)" % [tmp, target, error_string(rename_err)]
+		return "cannot rename %s over %s (%s); the new preset is kept in %s and %s may be missing" % [
+				tmp, target, error_string(rename_err), tmp, target]
 	return ""

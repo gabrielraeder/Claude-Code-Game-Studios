@@ -5,6 +5,7 @@
 		"curve_expand_spacing_m": "Exporter only: a Blender route curve is expanded into route_point empties this far apart (m). It only sets how densely authored points are generated; CourseBuilder re-samples at CourseBuildSettings.sample_spacing_m (ADR-0004 section 14). Provisional.",
 		"loop_pos_m": "Exporter only: a mover's first and last sampled positions may differ by this much (m) before the loop-closure check fails (ADR-0005 section 2, Movers). Provisional.",
 		"loop_rot_deg": "Exporter only: a mover's first and last sampled rotations may differ by this much (degrees) before the loop-closure check fails. Provisional.",
+		"patterns": "Each pattern must match the WHOLE string (TrackSchema.full_match / track_schema.full_match), never a bare search: PCRE's $ also matches before a final newline.",
 		"value_types": "int and float are numbers (glTF delivers ints as float, G1; an int must be integral); int_list is a string of comma-separated ints (kk_next).",
 		"types": "Per kk_type: count_min and count_max (-1 = no maximum) of empties, required and optional keys with their value types, defaults of optional keys, required keys by shape (shape_key), and keys only the exporter may write (exporter_written; an author-set value fails)."
 	},

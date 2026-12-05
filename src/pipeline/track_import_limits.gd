@@ -19,8 +19,12 @@ extends Resource
 ## [codeblock]
 ## var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
 ## var problems: PackedStringArray = limits.validate()  # empty = ok
-## var settings: CourseBuildSettings = limits.build_settings_from(load(CourseBuildSettings.CORE_PATH))
+## var settings: Resource = limits.build_settings_from(load("res://assets/data/core/course_build_settings.tres"))
 ## [/codeblock]
+
+## CourseBuildSettings by path, not by class_name: import-time code must not rely on the script class
+## cache (ADR-0005 NV-7 / NV-15, fresh clone).
+const _BuildSettings = preload("res://src/core/course/course_build_settings.gd")
 
 ## Resource path of the shipped instance.
 const CORE_PATH: String = "res://assets/data/core/track_import_limits.tres"
@@ -96,24 +100,24 @@ func validate() -> PackedStringArray:
 			out.append("TrackImportLimits.%s is %s (must be finite and > 0)" % [field, v])
 	if is_finite(wall_flat_normal_y) and wall_flat_normal_y >= 1.0:
 		out.append("TrackImportLimits.wall_flat_normal_y is %s (must be < 1)" % wall_flat_normal_y)
-	out.append_array(_builder_field_problems(CourseBuildSettings.new()))
+	out.append_array(_builder_field_problems(_BuildSettings.new()))
 	return out
 
 
 ## A copy of [param base] with every BUILDER_FIELDS field filled from these limits (ADR-0004 section 14:
 ## the pipeline fills the builder's field where the thresholds coincide). [param base] is not changed;
 ## null gives null.
-func build_settings_from(base: CourseBuildSettings) -> CourseBuildSettings:
+func build_settings_from(base: _BuildSettings) -> _BuildSettings:
 	if base == null:
 		return null
-	var out: CourseBuildSettings = base.duplicate() as CourseBuildSettings
+	var out: _BuildSettings = base.duplicate() as _BuildSettings
 	for limits_field: StringName in BUILDER_FIELDS:
 		out.set(BUILDER_FIELDS[limits_field], get(limits_field))
 	return out
 
 
 ## The BUILDER_FIELDS and shared-name problems against [param settings].
-func _builder_field_problems(settings: CourseBuildSettings) -> PackedStringArray:
+func _builder_field_problems(settings: _BuildSettings) -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	var mapped: Dictionary = {}
 	for limits_field: StringName in BUILDER_FIELDS:
