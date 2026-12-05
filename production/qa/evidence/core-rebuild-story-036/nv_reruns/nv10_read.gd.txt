@@ -1,0 +1,9 @@
+extends SceneTree
+## Story 036 NV-10 re-run reader: loads a .pck into an empty project and reports what it holds.
+func _initialize() -> void:
+	var pck: String = OS.get_cmdline_user_args()[0]
+	var loaded: bool = ProjectSettings.load_resource_pack(pck, false)
+	print("pck=%s loaded=%s" % [pck, loaded])
+	for p: String in ["res://assets/tracks/core/nv_probe/nv_probe.track.res", "res://assets/tracks/core/nv_probe/nv_probe.glb", "res://assets/tracks/core/nv_probe/nv_probe.glb.import"]:
+		print("  %s file_exists=%s resource_exists=%s" % [p, FileAccess.file_exists(p), ResourceLoader.exists(p)])
+	quit(0)

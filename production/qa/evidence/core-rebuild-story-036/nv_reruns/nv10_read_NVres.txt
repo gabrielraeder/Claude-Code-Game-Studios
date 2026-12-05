@@ -1,0 +1,6 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+pck=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/nv036_NVres.pck loaded=true
+  res://assets/tracks/core/nv_probe/nv_probe.track.res file_exists=true resource_exists=true
+  res://assets/tracks/core/nv_probe/nv_probe.glb file_exists=false resource_exists=false
+  res://assets/tracks/core/nv_probe/nv_probe.glb.import file_exists=false resource_exists=false

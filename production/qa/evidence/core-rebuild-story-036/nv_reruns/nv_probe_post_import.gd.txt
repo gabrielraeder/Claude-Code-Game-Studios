@@ -1,0 +1,107 @@
+@tool
+extends EditorScenePostImport
+## Story 036 NV re-run probe (NV-16, and the package for NV-10). Placed at the PINNED path
+## res://src/pipeline/track_post_import.gd of a scratch copy of the project, so the real preset tool
+## and the real project.godot pins drive it. Native CollisionQuery inside _post_import.
+
+const OUT_PATH: String = "res://nv16_out.txt"
+const UP: float = 1.0
+const POS_TOL: float = 0.002
+const NORMAL_TOL: float = 0.999
+
+func _post_import(scene: Node) -> Object:
+	var lines: PackedStringArray = PackedStringArray()
+	lines.append("=== NV16 run %s source=%s engine=%s editor_hint=%s main_thread=%s face_index=%s" % [
+		Time.get_datetime_string_from_system(), get_source_file(), Engine.get_version_info()["string"],
+		Engine.is_editor_hint(), OS.get_thread_caller_id() == OS.get_main_thread_id(),
+		ProjectSettings.get_setting("physics/jolt_physics_3d/queries/enable_ray_cast_face_index")])
+	lines.append("native CollisionQuery class_exists=%s" % ClassDB.class_exists("CollisionQuery"))
+	var faces: PackedVector3Array = PackedVector3Array()
+	var normals: Array[Vector3] = []
+	var meshes: Array[MeshInstance3D] = []
+	_collect(scene, meshes)
+	meshes.sort_custom(func(a: MeshInstance3D, b: MeshInstance3D) -> bool: return String(a.name) < String(b.name))
+	for mi: MeshInstance3D in meshes:
+		var xf: Transform3D = _global(mi, scene)
+		for s: int in mi.mesh.get_surface_count():
+			var arr: Array = mi.mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(v.size()))
+			for t: int in idx.size() / 3:
+				var a: Vector3 = xf * v[idx[3 * t]]
+				var b: Vector3 = xf * v[idx[3 * t + 1]]
+				var c: Vector3 = xf * v[idx[3 * t + 2]]
+				var n: Vector3 = (c - a).cross(b - a).normalized()
+				if n.y > 0.5:
+					faces.append_array([a, b, c])
+					normals.append(n)
+	lines.append("meshes=%d ground_triangles=%d" % [meshes.size(), normals.size()])
+	var fails: int = 0
+	var checks: int = 0
+	if normals.is_empty():
+		lines.append("FAIL no ground triangles in the fixture")
+		fails += 1
+	else:
+		var Data = load("res://src/core/collision/track_collision_data.gd")
+		var Boot = load("res://src/core/collision/collision_boot_check.gd")
+		var data: Resource = Data.new()
+		data.ground_faces = faces
+		var sof: PackedInt32Array = PackedInt32Array()
+		sof.resize(normals.size())
+		sof.fill(0)
+		data.surface_of_face = sof
+		var c0: Vector3 = (faces[0] + faces[1] + faces[2]) / 3.0
+		data.probe_point = c0 + Vector3.UP * UP
+		data.probe_surface_id = 0
+		var limits: Resource = load("res://assets/data/core/track_import_limits.tres")
+		var checked = Boot.checked_query(data, load("res://assets/data/core/surface_set.tres"),
+				load("res://assets/data/core/wall_attr_set.tres"), limits.probe_max_drop_m)
+		lines.append("checked_query problem='%s' query_null=%s (probe cast %s m, TrackImportLimits)" % [checked.problem, checked.query == null, limits.probe_max_drop_m])
+		checks += 1
+		if checked.query == null or not checked.problem.is_empty():
+			fails += 1
+		else:
+			var q = checked.query
+			for t: int in normals.size():
+				var c: Vector3 = (faces[3 * t] + faces[3 * t + 1] + faces[3 * t + 2]) / 3.0
+				var hit = ClassDB.instantiate("GroundHit")
+				var ok: bool = q.cast_ground(ClassDB.instantiate("QueryCursor"), c + Vector3.UP * UP, Vector3.DOWN, 2.0 * UP, 0.0, hit)
+				var good: bool = ok and hit.get_surface_id() == 0 and hit.get_point().distance_to(c) < POS_TOL and hit.get_normal().dot(normals[t]) > NORMAL_TOL
+				checks += 1
+				if not good:
+					fails += 1
+				lines.append("  %s tri %d centre=%s hit=%s point=%s normal=%s surface=%d" % ["OK" if good else "FAIL", t, c, ok, hit.get_point(), hit.get_normal(), hit.get_surface_id()])
+			q.dispose()
+			lines.append("query disposed")
+	var pkg: Resource = Resource.new()
+	pkg.set_meta("source_glb", get_source_file())
+	var res_path: String = get_source_file().get_basename() + ".track.res"
+	var tmp: String = res_path.get_basename() + ".tmp.res"
+	var save_err: Error = ResourceSaver.save(pkg, tmp)
+	var ren_err: Error = DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(res_path))
+	lines.append("package save=%s rename=%s path=%s (source_glb as a path string only)" % [error_string(save_err), error_string(ren_err), res_path])
+	lines.append("NV16 RESULT %s %d checks, %d fails" % ["PASS" if fails == 0 and checks > 1 else "FAIL", checks, fails])
+	for l: String in lines:
+		print(l)
+	var f: FileAccess = FileAccess.open(OUT_PATH, FileAccess.READ_WRITE) if FileAccess.file_exists(OUT_PATH) else FileAccess.open(OUT_PATH, FileAccess.WRITE)
+	f.seek_end()
+	f.store_string("\n".join(lines) + "\n")
+	f.close()
+	return scene
+
+func _collect(n: Node, out: Array[MeshInstance3D]) -> void:
+	if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+		out.append(n)
+	for ch: Node in n.get_children():
+		_collect(ch, out)
+
+func _global(n: Node3D, root: Node) -> Transform3D:
+	var xf: Transform3D = n.transform
+	var p: Node = n.get_parent()
+	while p != null and p != root.get_parent():
+		if p is Node3D:
+			xf = (p as Node3D).transform * xf
+		if p == root:
+			break
+		p = p.get_parent()
+	return xf

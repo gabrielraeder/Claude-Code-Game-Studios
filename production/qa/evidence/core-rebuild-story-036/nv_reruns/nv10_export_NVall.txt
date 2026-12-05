@@ -1,0 +1,144 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ERROR: Cannot get keys from nonexistent section "preset.0.options".
+   at: get_section_keys (core/io/config_file.cpp:94)
+ERROR: Cannot get keys from nonexistent section "preset.1.options".
+   at: get_section_keys (core/io/config_file.cpp:94)
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Inicialização do Projeto (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Escaneando estrutura de arquivos...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Carregando nomes de classe globais...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verificando GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Criando scripts autoload...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Inicializando plugins...[39m[0m
+ERROR: dogworks_core: cannot compute the source hash (cannot read res://native/hash_files.txt); run tools/build_native.sh
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dogworks_core/plugin.gd:13)
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Iniciando escaneamento de arquivos...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+ERROR: Cannot get keys from nonexistent section "preset.0.options".
+   at: get_section_keys (core/io/config_file.cpp:94)
+ERROR: Cannot get keys from nonexistent section "preset.1.options".
+   at: get_section_keys (core/io/config_file.cpp:94)
+[   0% ] [90m[1msavepack[22m | Started Empacotando (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Armazenando Arquivo: res://addons/dogworks_core/dogworks_core.gdextension[39m[0m
+[   2% ] [90m[1msavepack[22m | Armazenando Arquivo: res://addons/dogworks_core/plugin.gdc[39m[0m
+[   4% ] [90m[1msavepack[22m | Armazenando Arquivo: res://addons/dogworks_core/source_hash.gdc[39m[0m
+[   6% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-b679132821a0d5709b6ba3f7bed493b2-armored_cart.res[39m[0m
+[   7% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-71e5ecd22fda246abd1e93061493df82-war_bike.res[39m[0m
+[   9% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-3f2aff2b7729f8766af349b34bcdde2a-course_build_settings.res[39m[0m
+[  11% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-ce3d1655fc21e1196893f023cbaf6d1d-course_tuning.res[39m[0m
+[  13% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-10a0f761185ce24745e3a73674a8d1f1-kart_physics.res[39m[0m
+[  14% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-b3da329a7e12ee45d3da4e4d9cb4c271-net_config.res[39m[0m
+[  16% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-1d444c1d29c4b694f32e78d5deb9f973-surface_set.res[39m[0m
+[  18% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-3f52ba15eba9dd6cb64eccfc294ed5ba-track_import_limits.res[39m[0m
+[  19% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/exported/133200997/export-4b2bf665097615617b8ade1c8f285f40-wall_attr_set.res[39m[0m
+[  21% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/imported/nv_probe.glb-82279193343bc13c24fc840f96ac647e.scn[39m[0m
+[  21% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/tracks/core/nv_probe/nv_probe.glb.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/tracks/core/nv_probe/nv_probe.track.res[39m[0m
+[  25% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/imported/control.glb-d048e86a1e91698c9b08b119b6998a1a.scn[39m[0m
+[  25% ] [90m[1msavepack[22m | Armazenando Arquivo: res://nv1_plain/control.glb.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/collision_boot_check.gdc[39m[0m
+[  28% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/mover_def.gdc[39m[0m
+[  30% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/track_collision_data.gdc[39m[0m
+[  32% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/wall_attr.gdc[39m[0m
+[  33% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/wall_attr_set.gdc[39m[0m
+[  34% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_authoring.gdc[39m[0m
+[  36% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_builder.gdc[39m[0m
+[  37% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_build_context.gdc[39m[0m
+[  39% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_build_result.gdc[39m[0m
+[  41% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_build_settings.gdc[39m[0m
+[  43% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_check_line.gdc[39m[0m
+[  44% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_data.gdc[39m[0m
+[  46% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_gate.gdc[39m[0m
+[  48% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_route.gdc[39m[0m
+[  50% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_tuning.gdc[39m[0m
+[  51% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/route_location.gdc[39m[0m
+[  53% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/route_sample.gdc[39m[0m
+[  55% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/kart/kart_data_loader.gdc[39m[0m
+[  56% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/kart/kart_physics_config.gdc[39m[0m
+[  58% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/native_boot_check.gdc[39m[0m
+[  60% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/race_layout.gdc[39m[0m
+[  62% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/audio_event_def.gdc[39m[0m
+[  63% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/audio_set.gdc[39m[0m
+[  65% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/bot_personality.gdc[39m[0m
+[  66% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/hit_slowdown_profile.gdc[39m[0m
+[  67% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/item_def.gdc[39m[0m
+[  69% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/item_set.gdc[39m[0m
+[  71% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/net_config.gdc[39m[0m
+[  73% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/pennant_style.gdc[39m[0m
+[  74% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/racer_def.gdc[39m[0m
+[  76% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/racer_set.gdc[39m[0m
+[  78% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/surface_set.gdc[39m[0m
+[  80% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/surface_type.gdc[39m[0m
+[  81% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/ui_theme.gdc[39m[0m
+[  83% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/vehicle_stats.gdc[39m[0m
+[  85% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/vehicle_visual_stats.gdc[39m[0m
+[  86% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_import_limits.gdc[39m[0m
+[  88% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_post_import.gdc[39m[0m
+[  90% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_schema.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_schema.json[39m[0m
+[  93% ] [90m[1msavepack[22m | Armazenando Arquivo: res://tools/track_import_preset.gdc[39m[0m
+[  95% ] [90m[1msavepack[22m | Armazenando Arquivo: res://nv1_check.gdc[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://nv10_read.gdc[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://addons/dogworks_core/plugin.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://addons/dogworks_core/source_hash.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/vehicles/armored_cart.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/vehicles/war_bike.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/course_build_settings.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/course_tuning.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/kart_physics.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/net_config.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/surface_set.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/track_import_limits.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://assets/data/core/wall_attr_set.tres.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/collision_boot_check.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/mover_def.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/track_collision_data.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/wall_attr.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/collision/wall_attr_set.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_authoring.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_builder.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_build_context.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_build_result.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_build_settings.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_check_line.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_data.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_gate.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_route.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/course_tuning.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/route_location.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/course/route_sample.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/kart/kart_data_loader.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/kart/kart_physics_config.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/native_boot_check.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/core/race_layout.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/audio_event_def.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/audio_set.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/bot_personality.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/hit_slowdown_profile.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/item_def.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/item_set.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/net_config.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/pennant_style.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/racer_def.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/racer_set.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/surface_set.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/surface_type.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/ui_theme.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/vehicle_stats.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/data/vehicle_visual_stats.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_import_limits.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_post_import.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://src/pipeline/track_schema.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://tools/track_import_preset.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://nv1_check.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://nv10_read.gd.remap[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/global_script_class_cache.cfg[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/extension_list.cfg[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://.godot/uid_cache.bin[39m[0m
+[  97% ] [90m[1msavepack[22m | Armazenando Arquivo: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+export NVall exit=0 pck_exists=yes

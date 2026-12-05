@@ -1,0 +1,40 @@
+== preset tool
+preset exit=0
+TRACK_PRESET WRITTEN res://assets/tracks/core/nv_probe/nv_probe.glb.import
+== import 1 (fresh: no .godot except the class cache)
+import1 exit=0
+native CollisionQuery class_exists=true
+checked_query problem='' query_null=false (probe cast 2.0 m, TrackImportLimits)
+NV16 RESULT PASS 17 checks, 0 fails
+== NV-1
+nv1 exit=0
+setting filesystem/import/blender/enabled has=true value=false default=true
+control nv1_plain/control.glb.import exists=true (expect true: a .glb outside art_src imports)
+guard art_src/tracks/guard.glb.import exists=false (expect false: .gdignore hides art_src)
+guard art_src/tracks/t.blend.import exists=false (expect false)
+setting nv1_plain/t.blend.import exists=false (expect false with the setting off)
+ResourceLoader.exists(art_src guard.glb)=false ResourceLoader.exists(control.glb)=true
+NV1 RESULT PASS
+nv1 exit=0
+import1 lines naming blender: 0
+== NV-10
+export NVres exit=0 pck_exists=yes
+ERROR: Cannot get keys from nonexistent section "preset.0.options".
+ERROR: Cannot get keys from nonexistent section "preset.1.options".
+ERROR: dogworks_core: cannot compute the source hash (cannot read res://native/hash_files.txt); run tools/build_native.sh
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Cannot get keys from nonexistent section "preset.0.options".
+pck=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/nv036_NVres.pck loaded=true
+  res://assets/tracks/core/nv_probe/nv_probe.track.res file_exists=true resource_exists=true
+  res://assets/tracks/core/nv_probe/nv_probe.glb file_exists=false resource_exists=false
+  res://assets/tracks/core/nv_probe/nv_probe.glb.import file_exists=false resource_exists=false
+export NVall exit=0 pck_exists=yes
+ERROR: Cannot get keys from nonexistent section "preset.0.options".
+ERROR: Cannot get keys from nonexistent section "preset.1.options".
+ERROR: dogworks_core: cannot compute the source hash (cannot read res://native/hash_files.txt); run tools/build_native.sh
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Cannot get keys from nonexistent section "preset.0.options".
+pck=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/nv036_NVall.pck loaded=true
+  res://assets/tracks/core/nv_probe/nv_probe.track.res file_exists=true resource_exists=true
+  res://assets/tracks/core/nv_probe/nv_probe.glb file_exists=false resource_exists=true
+  res://assets/tracks/core/nv_probe/nv_probe.glb.import file_exists=true resource_exists=false

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Story 036 NV-1/NV-16/NV-10 re-run in a scratch copy of the project. Run under the Godot lock.
+set -u
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+R=/c/writechoice/Claude-Code-Game-Studios
+SP=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad
+P=$SP/nv036_proj; OUT=$SP/nv036_out; RD=$SP/nv036_reader
+[ -e $P ] && { echo "scratch $P exists"; exit 2; }
+mkdir -p $P/.godot $P/addons $P/src $P/assets/data $P/tools $P/art_src/tracks $P/nv1_plain $P/assets/tracks/core/nv_probe $OUT $RD
+cp -r $R/addons/dogworks_core $P/addons/; cp -r $R/src/core $R/src/data $R/src/pipeline $P/src/; cp -r $R/assets/data/core $P/assets/data/
+cp $R/project.godot $P/; cp $R/.godot/global_script_class_cache.cfg $P/.godot/; cp $R/tools/track_import_preset.gd $P/tools/; cp $R/art_src/.gdignore $P/art_src/
+FX=$R/prototypes/collision-spike/import_adr45/nv16/fixture.glb
+cp $FX $P/assets/tracks/core/nv_probe/nv_probe.glb; cp $FX $P/art_src/tracks/guard.glb; cp $FX $P/nv1_plain/control.glb
+cp $R/prototypes/collision-spike/import_adr45/blend_plain/t.blend $P/art_src/tracks/t.blend; cp $R/prototypes/collision-spike/import_adr45/blend_plain/t.blend $P/nv1_plain/t.blend
+cp $SP/nvkit/nv_probe_post_import.gd $P/src/pipeline/track_post_import.gd; cp $SP/nvkit/nv1_check.gd $SP/nvkit/nv10_read.gd $P/
+echo "== preset tool"; $G --headless --path $P -s res://tools/track_import_preset.gd -- --track=nv_probe > $OUT/preset.txt 2>&1; echo "preset exit=$?" | tee -a $OUT/preset.txt; grep TRACK_PRESET $OUT/preset.txt; cp $P/assets/tracks/core/nv_probe/nv_probe.glb.import $OUT/nv_probe.glb.import.before_import.cfg
+echo "== import 1 (fresh: no .godot except the class cache)"; timeout 600 $G --headless --path $P --import > $OUT/import1.txt 2>&1; echo "import1 exit=$?" | tee -a $OUT/import1.txt
+grep -h 'NV16 RESULT\|checked_query\|native CollisionQuery' $OUT/import1.txt
+if ! grep -q 'NV16 RESULT PASS' $OUT/import1.txt; then echo "== import 2 (forced: md5 + filesystem_cache10 deleted)"; for f in $P/.godot/imported/nv_probe.glb-*.md5; do [ -f "$f" ] && rm "$f"; done; [ -f $P/.godot/editor/filesystem_cache10 ] && rm $P/.godot/editor/filesystem_cache10; timeout 600 $G --headless --path $P --import > $OUT/import2.txt 2>&1; echo "import2 exit=$?" | tee -a $OUT/import2.txt; grep -h 'NV16 RESULT' $OUT/import2.txt; fi
+cp $P/assets/tracks/core/nv_probe/nv_probe.glb.import $OUT/nv_probe.glb.import.after_import.cfg; [ -f $P/nv16_out.txt ] && cp $P/nv16_out.txt $OUT/nv16_probe_out.txt
+echo "== NV-1"; $G --headless --path $P -s res://nv1_check.gd > $OUT/nv1.txt 2>&1; echo "nv1 exit=$?" | tee -a $OUT/nv1.txt; grep -v '^Godot Engine' $OUT/nv1.txt | grep -i 'nv1\|setting\|guard\|control\|Resource' ; grep -ic blender $OUT/import1.txt | sed 's/^/import1 lines naming blender: /'
+echo "== NV-10"; ls $P/assets/tracks/core/nv_probe/ > $OUT/nv10_package_dir.txt
+cat > $P/export_presets.cfg <<'CFG'
+[preset.0]
+
+name="NVres"
+platform="Windows Desktop"
+runnable=false
+dedicated_server=false
+custom_features=""
+export_filter="resources"
+export_files=PackedStringArray("res://assets/tracks/core/nv_probe/nv_probe.track.res")
+include_filter=""
+exclude_filter=""
+export_path=""
+
+[preset.0.options]
+
+[preset.1]
+
+name="NVall"
+platform="Windows Desktop"
+runnable=false
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter=""
+exclude_filter=""
+export_path=""
+
+[preset.1.options]
+CFG
+cp $P/export_presets.cfg $OUT/export_presets.cfg
+for pr in NVres NVall; do timeout 600 $G --headless --path $P --export-pack $pr $SP/nv036_$pr.pck > $OUT/nv10_export_$pr.txt 2>&1; echo "export $pr exit=$? pck_exists=$([ -f $SP/nv036_$pr.pck ] && echo yes || echo no)" | tee -a $OUT/nv10_export_$pr.txt; grep -i 'error\|template' $OUT/nv10_export_$pr.txt | head -5
+  if [ -f $SP/nv036_$pr.pck ]; then printf 'config_version=5\n[application]\nconfig/name="nv036 reader"\n' > $RD/project.godot; cp $SP/nvkit/nv10_read.gd $RD/; $G --headless --path $RD -s res://nv10_read.gd -- $SP/nv036_$pr.pck > $OUT/nv10_read_$pr.txt 2>&1; grep 'pck=\|exists' $OUT/nv10_read_$pr.txt; fi; done

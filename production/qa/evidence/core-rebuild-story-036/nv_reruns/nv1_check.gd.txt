@@ -1,0 +1,16 @@
+extends SceneTree
+## Story 036 NV-1 re-run check: run after --import in the scratch project.
+func _initialize() -> void:
+	var k: String = "filesystem/import/blender/enabled"
+	var rows: PackedStringArray = [
+		"setting %s has=%s value=%s default=%s" % [k, ProjectSettings.has_setting(k), ProjectSettings.get_setting(k, "<none>"), ProjectSettings.property_get_revert(k)],
+		"control nv1_plain/control.glb.import exists=%s (expect true: a .glb outside art_src imports)" % FileAccess.file_exists("res://nv1_plain/control.glb.import"),
+		"guard art_src/tracks/guard.glb.import exists=%s (expect false: .gdignore hides art_src)" % FileAccess.file_exists("res://art_src/tracks/guard.glb.import"),
+		"guard art_src/tracks/t.blend.import exists=%s (expect false)" % FileAccess.file_exists("res://art_src/tracks/t.blend.import"),
+		"setting nv1_plain/t.blend.import exists=%s (expect false with the setting off)" % FileAccess.file_exists("res://nv1_plain/t.blend.import"),
+		"ResourceLoader.exists(art_src guard.glb)=%s ResourceLoader.exists(control.glb)=%s" % [ResourceLoader.exists("res://art_src/tracks/guard.glb"), ResourceLoader.exists("res://nv1_plain/control.glb")]]
+	var ok: bool = ProjectSettings.get_setting(k) == false and FileAccess.file_exists("res://nv1_plain/control.glb.import") and not FileAccess.file_exists("res://art_src/tracks/guard.glb.import") and not FileAccess.file_exists("res://art_src/tracks/t.blend.import") and not FileAccess.file_exists("res://nv1_plain/t.blend.import")
+	for r: String in rows:
+		print(r)
+	print("NV1 RESULT %s" % ("PASS" if ok else "FAIL"))
+	quit(0 if ok else 1)
