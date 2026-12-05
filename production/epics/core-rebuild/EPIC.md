@@ -43,7 +43,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 23 | 020 | DriveState surface transitions, rubble, determinism and boundary | Logic | Complete | ADR-0003 |
 | 24 | 021 | KartBody moving platforms | Logic | Complete | ADR-0003, ADR-0002 |
 | 25 | 022 | Kart contact solver: local pairs and broadphase | Logic | Complete | ADR-0003 |
-| 26 | 023 | Kart contact solver: remote karts, events, merge and freeze | Logic | In Progress | ADR-0003 |
+| 26 | 023 | Kart contact solver: remote karts, events, merge and freeze | Logic | Complete | ADR-0003 |
 | 27 | 024 | Kart determinism, boundary greps and contact budget | Integration | Ready | ADR-0003 |
 | 28 | 025 | Parity harness: trace pilot and frozen-kart noise floor | Integration | Complete | ADR-0003, ADR-0001 |
 | 29 | 026 | Parity run: rebuilt kart against the golden traces | Integration | Ready | ADR-0003, ADR-0004 |
