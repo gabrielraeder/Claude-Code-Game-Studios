@@ -1,0 +1,57 @@
+{
+  "adapter": "new_kart",
+  "checkpoint_s": [
+    114.526649475098,
+    229.053298950195,
+    343.579956054688,
+    458.106597900391,
+    572.633239746094,
+    687.159912109375,
+    801.6865234375,
+    916.213195800781,
+    1030.73986816406
+  ],
+  "config_warnings": [],
+  "diagnostics": {
+    "depen_guard_count": 0,
+    "depen_guard_ticks": 0,
+    "depen_mover_ticks": 0,
+    "depenetrated_count": 1,
+    "depenetrated_ticks": 1,
+    "unfinished": false,
+    "unusable_face_count": 0,
+    "wall_impact_ticks": 5,
+    "wall_touch_ticks": 3
+  },
+  "dll": "debug",
+  "injected": {
+    "pad_onsets": 1,
+    "pad_ticks": 10,
+    "pads_planned": 1,
+    "spin_immunities": 2,
+    "spin_profiles": [
+      1,
+      1
+    ],
+    "spin_slowdowns": 2,
+    "spins_fired": 2,
+    "spins_planned": 2,
+    "start_level": 3,
+    "start_press_time_to_go": 0.0666666666666667
+  },
+  "pilot": {
+    "cross_track_rms_m": 0.484410500819631,
+    "guard_hold_ticks": 0,
+    "racing_ticks": 2693,
+    "steer_saturated_ticks": 740,
+    "tier_cap_ticks": 0
+  },
+  "sha1": {
+    "new_kart_adapter.gd": "074304bf0a040aee3c2be27ce54041ed1ce140dd",
+    "parity_config.json": "72d606da57e65561c7b2bb131e45c9f416f771db",
+    "trace_pilot.gd": "9bd4eb6f6232b5689d12f113041c263375e95ca5"
+  },
+  "track": "castle_circuit",
+  "track_length": 1145.26647949219,
+  "vehicle": "bike"
+}

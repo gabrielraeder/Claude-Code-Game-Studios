@@ -9,14 +9,18 @@ extends GdUnitTestSuite
 ## and the contract checks that keep the run honest: test_gate_run_follows_the_adapter_contract.
 ## Story 026 revise (owner decision 2026-12-05): the golden start boost, spins and pads are injected through DriveState
 ## (EventInjector); test_injector_* and test_golden_* pin the injection, test_gate_report_prints_injection_matching_the_golden_plan
-## checks it ran in the retained gate run.
+## checks it ran in the retained gate run. Sector 4 finding (owner request 2026-12-05): a golden spin is the frozen mover hit
+## (hit, the mover's hit slowdown profile, hit immunity); test_injector_spin_* and test_spin_* pin it. Sector waivers
+## (parity_waivers.json, owner decision 2026-12-05): parity_waiver_test.gd; test_gate_report_applies_every_waiver_in_the_file
+## checks the retained run used each one.
 
 const Adapter := preload("res://tests/integration/parity/new_kart_adapter.gd")
 const Diag := preload("res://tools/parity/new_kart_diagnostics.gd")
 const GOLDEN_DIR: String = "res://production/qa/evidence/core-rebuild-story-001/golden"
 ## The retained new-kart gate run this suite checks.
-const EVIDENCE_DIR: String = "res://production/qa/evidence/core-rebuild-story-026/gate"
+const EVIDENCE_DIR: String = "res://production/qa/evidence/core-rebuild-story-026/gate-final"
 const CONFIG_PATH: String = "res://tools/parity/parity_config.json"
+const WAIVERS_PATH: String = "res://tools/parity/parity_waivers.json"
 const PILOT_PATH: String = "res://tools/parity/trace_pilot.gd"
 const TRACK_JSON: String = "res://build/legacy_tracks/castle_circuit.json"
 ## The four solo traces of AC-P2 and the two tracks.
@@ -45,18 +49,37 @@ const GOLDEN_EVENTS: Dictionary = {
 const CASTLE_PAD_S: float = 1.1
 const DUNGEON_PAD_S: float = 0.8
 const PAD_EPS: float = 1e-6
+## Frozen track resources (the spin movers' hit_profile) and the extractor JSON of Dungeon Depths.
+const CASTLE_RES: String = "res://assets/tracks/castle_circuit/castle_circuit.tres"
+const DUNGEON_RES: String = "res://assets/tracks/dungeon_depths/dungeon_depths.tres"
+const DUNGEON_JSON: String = "res://build/legacy_tracks/dungeon_depths.json"
+## Castle Circuit's golden Bike spins (frozen frame, golden rows at the logged hits) and the barrels' profile (1 = medium).
+const CASTLE_BIKE_SPIN_S: PackedFloat64Array = [445.7, 467.6]
+const SPIN_S_TOL_M: float = 0.1
+const BARREL_PROFILE: int = 1
 
 
 ## A DriveState stand-in that records the injector's calls.
 class FakeDrive extends RefCounted:
 	var calls: Array = []
+	## What is_hit_immune answers.
+	var immune: bool = false
 
 	func apply_start(level: int, stalled: bool) -> void:
 		calls.append(["start", level, stalled])
 
+	func is_hit_immune() -> bool:
+		return immune
+
 	func hit() -> bool:
 		calls.append(["hit"])
 		return true
+
+	func apply_hit_slowdown(index: int) -> void:
+		calls.append(["slowdown", index])
+
+	func start_hit_immunity() -> void:
+		calls.append(["immunity"])
 
 	func take_pad(grounded: bool, on_pad: bool, seconds: float) -> void:
 		calls.append(["pad", grounded, on_pad, seconds])
@@ -138,6 +161,77 @@ func test_injector_fires_each_spin_once_at_its_golden_distance() -> void:
 	assert_int(inj.counters()["spins_fired"]).is_equal(2)
 
 
+func test_injector_spin_is_the_frozen_mover_hit_then_slowdown_then_immunity() -> void:
+	# Arrange
+	var inj := Adapter.EventInjector.new()
+	inj.spin_d = PackedFloat64Array([100.0, 200.0])
+	inj.spin_profile = PackedInt32Array([1, 2])
+	var drive := FakeDrive.new()
+	# Act
+	inj.after_tick(drive, 100.0, true)
+	inj.after_tick(drive, 200.0, true)
+	# Assert: the order of src/legacy kart_sim.gd _mover_hit, each spin with its own profile.
+	var spin_calls: Array = drive.calls.filter(func(c: Array) -> bool: return c[0] != "pad")
+	assert_array(spin_calls).is_equal([["hit"], ["slowdown", 1], ["immunity"], ["hit"], ["slowdown", 2], ["immunity"]])
+	var c: Dictionary = inj.counters()
+	assert_int(int(c["spin_slowdowns"])).is_equal(2)
+	assert_int(int(c["spin_immunities"])).is_equal(2)
+	assert_array(c["spin_profiles"]).is_equal([1, 2])
+
+
+func test_injector_spin_while_hit_immune_does_nothing() -> void:
+	# Arrange
+	var inj := Adapter.EventInjector.new()
+	inj.spin_d = PackedFloat64Array([100.0])
+	inj.spin_profile = PackedInt32Array([1])
+	var drive := FakeDrive.new()
+	drive.immune = true
+	# Act
+	inj.after_tick(drive, 100.0, true)
+	# Assert: the spin is used up (frozen: an immune kart is not hit) and nothing is called.
+	assert_array(drive.calls.filter(func(c: Array) -> bool: return c[0] != "pad")).is_empty()
+	assert_int(int(inj.counters()["spins_fired"])).is_equal(0)
+	drive.immune = false
+	inj.after_tick(drive, 101.0, true)
+	assert_int(_named(drive, "hit").size()).is_equal(0)
+
+
+func test_spin_mover_profiles_read_every_spin_mover_of_the_track_resource() -> void:
+	# Act
+	var castle: Dictionary = Adapter.spin_mover_profiles(FileAccess.get_file_as_string(CASTLE_RES))
+	var dungeon: Dictionary = Adapter.spin_mover_profiles(FileAccess.get_file_as_string(DUNGEON_RES))
+	# Assert: the barrels (medium); Dungeon's bursts (medium) and mine cart (heavy); no sink or stop mover.
+	assert_dict(castle).is_equal({"barrel_0": 1, "barrel_1": 1, "barrel_2": 1})
+	assert_dict(dungeon).is_equal({"burst_shore_a": 1, "burst_shore_b": 1, "burst_bridge": 1, "mine_cart": 2})
+	assert_dict(Adapter.spin_mover_profiles("[sub_resource]\nid = &\"x\"\nhit_effect = &\"spin\"\n")).is_equal({"x": -1})
+
+
+func test_spin_profile_is_the_nearest_spin_mover_span_and_ties_must_agree() -> void:
+	# Arrange
+	var castle_doc: Dictionary = _json(TRACK_JSON)
+	var castle: Adapter.FrozenFrame = Adapter.frozen_frame(castle_doc)
+	var profiles: Dictionary = Adapter.spin_mover_profiles(FileAccess.get_file_as_string(CASTLE_RES))
+	var rows: Array = _golden("solo_castle_circuit_bike")
+	# Act
+	var spin_s: PackedFloat64Array = Adapter.golden_spin_track_s(castle, rows,
+			Adapter.parse_log_times(_golden_log("solo_castle_circuit_bike"), Adapter.SPIN_TAG))
+	# Assert: both golden Bike spins are barrel hits (the first 0.7 m before the barrels' span: the hit radius).
+	assert_int(spin_s.size()).is_equal(2)
+	for i in spin_s.size():
+		assert_float(spin_s[i]).is_equal_approx(CASTLE_BIKE_SPIN_S[i], SPIN_S_TOL_M)
+		assert_int(Adapter.spin_profile_at(castle, spin_s[i], castle_doc["movers"], profiles)).is_equal(BARREL_PROFILE)
+	# Dungeon Depths: inside burst_shore_a's span (medium); two movers on one span: they must agree, else -1.
+	var dungeon_doc: Dictionary = _json(DUNGEON_JSON)
+	var dungeon: Adapter.FrozenFrame = Adapter.frozen_frame(dungeon_doc)
+	var dprof: Dictionary = Adapter.spin_mover_profiles(FileAccess.get_file_as_string(DUNGEON_RES))
+	assert_int(Adapter.spin_profile_at(dungeon, 345.0, dungeon_doc["movers"], dprof)).is_equal(1)
+	var tied: Array = [{"id": "a", "hit_effect": "spin", "path": -1, "path_from": 10.0, "path_to": 20.0},
+			{"id": "b", "hit_effect": "spin", "path": -1, "path_from": 10.0, "path_to": 20.0}]
+	assert_int(Adapter.spin_profile_at(dungeon, 15.0, tied, {"a": 1, "b": 2})).is_equal(-1)
+	assert_int(Adapter.spin_profile_at(dungeon, 15.0, tied, {"a": 1, "b": 1})).is_equal(1)
+	assert_int(Adapter.spin_profile_at(dungeon, 15.0, [], {})).is_equal(-1)
+
+
 func test_injector_takes_the_pad_inside_a_golden_stretch_and_clears_it_outside() -> void:
 	var inj := Adapter.EventInjector.new()
 	inj.pads = [Vector3(50.0, 52.0, 0.8)]
@@ -164,6 +258,8 @@ func test_gate_report_prints_injection_matching_the_golden_plan() -> void:
 		assert_int(int(got["start_level"])).override_failure_message(n).is_equal(want[0])
 		assert_int(int(got["spins_planned"])).is_equal(want[1])
 		assert_int(int(got["spins_fired"])).override_failure_message(n).is_equal(want[1])
+		assert_int(int(got["spin_slowdowns"])).override_failure_message(n).is_equal(want[1])
+		assert_int(int(got["spin_immunities"])).override_failure_message(n).is_equal(want[1])
 		assert_int(int(got["pads_planned"])).is_equal(want[2])
 		assert_int(int(got["pad_onsets"])).override_failure_message(n).is_equal(want[2])
 		assert_float(float(got["start_press_time_to_go"])).is_greater(0.0)
@@ -397,6 +493,18 @@ func test_timing_gate_lap_time_sector_splits_top_speed_within_tolerance() -> voi
 		for m in TIMING:
 			assert_bool(bool(rep["traces"][n]["within"][m])).override_failure_message(
 					"%s %s error %s" % [n, m, rep["traces"][n]["error"][m]]).is_true()
+
+
+func test_gate_report_applies_every_waiver_in_the_file() -> void:
+	# Arrange
+	var waivers: Dictionary = _json(WAIVERS_PATH)
+	# Act
+	var got: Array = _report().get("waivers", [])
+	# Assert: one WAIVED entry per waiver in the file (a stale waiver shows as NO-SECTOR / NO-TRACE / ABOVE-CAP here).
+	assert_int(got.size()).is_equal((waivers["waivers"] as Array).size())
+	for e: Dictionary in got:
+		assert_str(str(e["status"])).override_failure_message("%s" % e).is_equal("WAIVED")
+		assert_float(float(e["error"])).is_less_equal(float(e["max"]))
 
 
 func test_counts_gate_boosts_air_laps_and_stuck_within_tolerance() -> void:

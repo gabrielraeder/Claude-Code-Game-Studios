@@ -1,0 +1,15 @@
+HEAD 7fc5ace5498be85f0553636e55a65197949d3a6d
+git status --short tools tests src:
+ M tests/integration/parity/new_kart_adapter.gd
+ M tests/integration/parity/parity_gate_test.gd
+ M tools/parity/README.md
+ M tools/parity/parity_config.json
+ M tools/parity/parity_report.py
+?? tests/integration/parity/parity_waiver_test.gd
+?? tests/integration/parity/parity_waiver_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+---
+production/qa/evidence/core-rebuild-story-025/robust/run1 noise-floor: exit old 0 new 0; json identical; md identical; txt identical
+production/qa/evidence/core-rebuild-story-025/robust/run1 gate: exit old 0 new 0; json identical; md identical; txt identical
+production/qa/evidence/core-rebuild-story-025/robust/run2 noise-floor: exit old 0 new 0; json identical; md identical; txt identical
+production/qa/evidence/core-rebuild-story-025/robust/run2 gate: exit old 0 new 0; json identical; md identical; txt identical

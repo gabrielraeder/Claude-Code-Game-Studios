@@ -1,0 +1,30 @@
+HEAD af56b28cdd78e832e39cc0b79f3d35261e8efcf7
+git status --short tools tests src:
+ M tests/integration/parity/new_kart_adapter.gd
+ M tests/integration/parity/parity_gate_test.gd
+ M tools/parity/README.md
+ M tools/parity/parity_config.json
+ M tools/parity/parity_report.py
+?? tests/integration/parity/parity_waiver_test.gd
+?? tests/integration/parity/parity_waiver_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/parity/parity_waivers.json
+config sha1 f08c166f955bd34f893c4d1b35943eec10a59700 *tools/parity/parity_config.json
+---
+parity run solo_castle_circuit_cart: 2769 rows
+parity run solo_castle_circuit_bike: 2873 rows
+parity run solo_dungeon_depths_cart: 2522 rows
+parity run solo_dungeon_depths_bike: 2533 rows
+| sector_splits | [4.116667, 3.916667, 4.116667, 3.283333, 4.15, 4.483333, 3.666667, 3.8, 3.65, 3.833333] | [4.133333, 3.933333, 4.116667, 3.283333, 4.133333, 4.483333, 3.666667, 3.816667, 3.633333, 3.833333] | 0.004566 | yes |
+| top_speed | 35.1 | 35.102364 | 6.7e-05 | yes |
+| drift_boosts | {"1": [6, 0, 0]} | {"1": [6, 0, 0]} | 0.0 | yes |
+| takeoffs | 0 | 0 | 0.0 | yes |
+| landings | 0 | 0 | 0.0 | yes |
+| laps | 1 | 1 | 0.0 | yes |
+| stuck_intervals | 0 | 0 | 0.0 | yes |
+
+BELOW-FLOOR sector_splits self_error=0.016064 tolerance=0.03
+WAIVED solo_castle_circuit_bike sector 7 (index 6) error=0.0875 cap=0.095
+WAIVED solo_castle_circuit_cart sector 7 (index 6) error=0.036437 cap=0.04
+PASS
+run_parity exit 0

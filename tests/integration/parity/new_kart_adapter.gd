@@ -10,14 +10,16 @@ extends SceneTree
 ## RaceSim's start logic, pad test and hazard hooks are still stubs (stories 016-020 start logic, 031-032 and 051-053). Owner
 ## decision 2026-12-05 (story 026 revise): the adapter injects the three golden events those stubs would produce, through
 ## DriveState's own entry points, never by setting speed ([EventInjector]): the start result (apply_start with the golden
-## start level, at GO, when the pilot pressed during the countdown), the hazard spins (hit() where the golden kart was hit, by
-## distance along the golden path) and the boost pads (take_pad every tick, on the golden on-pad stretches, with the golden pad
+## start level, at GO, when the pilot pressed during the countdown), the hazard spins (where the golden kart was hit, by
+## distance along the golden path: the frozen mover hit sequence, hit() unless hit-immune, then apply_hit_slowdown with the
+## mover's hit profile and start_hit_immunity; story 026 sector 4 finding) and the boost pads (take_pad every tick, on the golden on-pad stretches, with the golden pad
 ## seconds). Every injection is counted in meta.json ("injected") and printed by the report. Items are not injected (none of
 ## the solo golden traces pays an item effect; the golden spins are hazard hits).
 ##
 ## The run's track_s is the frozen course frame: the kart's position projected on the extractor's sampled centre lines
 ## ([FrozenFrame]). Laps are counted on that frame by [FrozenLapCounter] (all interior checkpoints in order, then the line).
-## Neither reads src/legacy/: the extractor JSON is neutral data (story 008).
+## Neither reads src/legacy/: the extractor JSON is neutral data (story 008). The one value the extractor does not carry, a
+## spin mover's hit_profile, is read as text from the frozen track resource (no script of it is loaded).
 ##
 ## LOCATION (story 026 own call, option (a), provisional): this adapter lives under tests/, not tools/, because it reads the
 ## DriveState drift state (drifting, drift_dir, drift_tier, drift charge) and the KartBody guard counters through the RaceSim
@@ -62,6 +64,10 @@ const LOG_T_MATCH: float = 0.005
 const TRICK_MATCH_S: float = 0.03
 ## Boost seconds compare tolerance (float text), not tuning.
 const BOOST_EPS: float = 0.000001
+## Frozen track resource (read as text) holding each mover's hit_profile, which the extractor JSON does not carry.
+const TRACK_RES: String = "res://assets/tracks/%s/%s.tres"
+## Spin movers whose spans lie within this of the nearest one count as tied (a float compare tolerance, not tuning).
+const SPAN_TIE_M: float = 0.001
 
 var _pilot: RefCounted
 var _sim: RaceSim
@@ -183,10 +189,14 @@ class EventInjector extends RefCounted:
 	## pad stretches (x = from, y = to along the golden path, z = pad seconds).
 	var start_level: int = 0
 	var spin_d: PackedFloat64Array = PackedFloat64Array()
+	## Hit slowdown profile of each golden spin (the mover's hit_profile; -1 = none applied).
+	var spin_profile: PackedInt32Array = PackedInt32Array()
 	var pads: Array[Vector3] = []
 	## Counters written to meta.json "injected".
 	var start_level_applied: int = 0
 	var spins_fired: int = 0
+	var spin_slowdowns: int = 0
+	var spin_immunities: int = 0
 	var pad_ticks: int = 0
 	var pad_onsets: int = 0
 	var _next_spin: int = 0
@@ -199,11 +209,19 @@ class EventInjector extends RefCounted:
 			start_level_applied = start_level
 
 	## After a racing tick (the step 13 place), with the kart at [param d] along the golden path: the spins it has reached,
-	## then the pad test (take_pad every tick, on a pad inside a golden on-pad stretch).
+	## then the pad test (take_pad every tick, on a pad inside a golden on-pad stretch). A spin is the frozen mover hit
+	## (src/legacy kart_sim.gd _mover_hit): nothing while hit-immune; else hit(), and when it took, the mover's hit slowdown
+	## profile and the hit immunity.
 	func after_tick(drive: Object, d: float, grounded: bool) -> void:
 		while _next_spin < spin_d.size() and d >= spin_d[_next_spin]:
-			if drive.hit():
+			if not drive.is_hit_immune() and drive.hit():
 				spins_fired += 1
+				var profile: int = spin_profile[_next_spin] if _next_spin < spin_profile.size() else -1
+				if profile >= 0:
+					drive.apply_hit_slowdown(profile)
+					spin_slowdowns += 1
+				drive.start_hit_immunity()
+				spin_immunities += 1
 			_next_spin += 1
 		var seconds: float = pad_seconds_at(d)
 		var on: bool = seconds >= 0.0
@@ -225,6 +243,7 @@ class EventInjector extends RefCounted:
 	## The counters and the plan sizes.
 	func counters() -> Dictionary:
 		return {"start_level": start_level_applied, "spins_fired": spins_fired, "spins_planned": spin_d.size(),
+				"spin_slowdowns": spin_slowdowns, "spin_immunities": spin_immunities, "spin_profiles": Array(spin_profile),
 				"pad_ticks": pad_ticks, "pad_onsets": pad_onsets, "pads_planned": pads.size()}
 
 
@@ -248,7 +267,7 @@ static func frozen_frame(doc: Dictionary) -> FrozenFrame:
 		for i in range(0, flat.size() - 1, 2):
 			pts.append(Vector2(float(flat[i]), float(flat[i + 1])))
 		f.paths.append({"pts": pts, "y": PackedFloat64Array(p["y"]), "cum": PackedFloat64Array(p["cumulative"]),
-				"closed": bool(p["closed"]), "main": int(p["index"]) < 0, "length": float(p["length"]),
+				"closed": bool(p["closed"]), "main": int(p["index"]) < 0, "index": int(p["index"]), "length": float(p["length"]),
 				"s_in": float(p["s_in"]), "s_out": float(p["s_out"])})
 	return f
 
@@ -395,6 +414,62 @@ static func golden_pads(rows: Array, row_d: PackedFloat64Array, tricks: PackedFl
 	return out
 
 
+## hit_profile of every "spin" mover of a frozen track resource's text, by mover id (-1 when its block has no hit_profile
+## line). Read as text: no script of the resource is loaded.
+static func spin_mover_profiles(tres_text: String) -> Dictionary:
+	var out: Dictionary = {}
+	for block in tres_text.split("\n["):
+		var id: String = ""
+		var spin: bool = false
+		var profile: int = -1
+		for line in block.split("\n"):
+			var l: String = line.strip_edges()
+			if l.begins_with("id = &\""):
+				id = l.trim_prefix("id = &\"").trim_suffix("\"")
+			elif l == "hit_effect = &\"spin\"":
+				spin = true
+			elif l.begins_with("hit_profile = "):
+				profile = int(l.trim_prefix("hit_profile = "))
+		if spin and not id.is_empty():
+			out[id] = profile
+	return out
+
+
+## Main-loop distance (frozen frame) of each golden spin: the golden row of the tick the hit landed in, projected.
+static func golden_spin_track_s(frame: FrozenFrame, rows: Array, times: PackedFloat64Array) -> PackedFloat64Array:
+	var out := PackedFloat64Array()
+	for t in times:
+		for r: Dictionary in rows:
+			if float(r["race_time"]) >= t - LOG_T_MATCH:
+				out.append(frame.track_s(Vector3(float(r["x"]), float(r["height"]), float(r["z"]))))
+				break
+	return out
+
+
+## Hit profile of the golden spin at main-loop distance [param s]: the profile of the spin mover (extractor JSON movers,
+## their path_from..path_to span mapped onto the main loop) whose span is nearest to [param s] (0 inside it). -1 when no
+## spin mover has a profile, or the nearest movers (within SPAN_TIE_M) disagree.
+static func spin_profile_at(frame: FrozenFrame, s: float, movers: Array, profiles: Dictionary) -> int:
+	var best: float = INF
+	var found: Dictionary = {}
+	for m: Dictionary in movers:
+		if str(m.get("hit_effect", "")) != "spin" or int(profiles.get(str(m["id"]), -1)) < 0:
+			continue
+		var a: float = float(m["path_from"])
+		var b: float = float(m["path_to"])
+		for path: Dictionary in frame.paths:
+			if int(path["index"]) == int(m["path"]):
+				a = frame.to_main(path, a)
+				b = frame.to_main(path, b)
+		var d: float = 0.0 if s >= minf(a, b) and s <= maxf(a, b) else minf(absf(s - a), absf(s - b))
+		if d < best - SPAN_TIE_M:
+			best = d
+			found = {}
+		if d <= best + SPAN_TIE_M:
+			found[int(profiles[str(m["id"])])] = true
+	return int(found.keys()[0]) if found.size() == 1 else -1
+
+
 ## The injector of one golden trace (rows from Pilot.parse_trace_csv, the golden log text).
 static func event_injector(rows: Array, log_text: String) -> EventInjector:
 	var inj := EventInjector.new()
@@ -522,8 +597,15 @@ func _start_sim(golden_text: String) -> String:
 			"drift_dir": 0, "grounded": true, "drift_tier": 0, "drift_charge": 0.0}
 	_diag = {"depenetrated_ticks": 0, "depen_guard_ticks": 0, "depen_mover_ticks": 0}
 	_injector = event_injector(golden_rows, _golden_log_text)
-	print("[parity] injection plan: start level %d, %d spins, %d pads" % [_injector.start_level, _injector.spin_d.size(),
-			_injector.pads.size()])
+	var track_res: String = TRACK_RES % [_track, _track]
+	var profiles: Dictionary = spin_mover_profiles(FileAccess.get_file_as_string(track_res))
+	for s in golden_spin_track_s(_frame, golden_rows, parse_log_times(_golden_log_text, SPIN_TAG)):
+		var profile: int = spin_profile_at(_frame, s, doc.get("movers", []), profiles)
+		if profile < 0:
+			return "golden spin at s %.1f: no single spin mover hit profile in %s" % [s, track_res]
+		_injector.spin_profile.append(profile)
+	print("[parity] injection plan: start level %d, %d spins (hit profiles %s), %d pads" % [_injector.start_level,
+			_injector.spin_d.size(), str(Array(_injector.spin_profile)), _injector.pads.size()])
 	print("[parity] new kart: track %s vehicle %s countdown %d ticks dll %s" % [_track, _vehicle, _countdown_ticks,
 			DogworksCore.build_target()])
 	return ""

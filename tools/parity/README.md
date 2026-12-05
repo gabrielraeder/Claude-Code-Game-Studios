@@ -10,6 +10,7 @@ Driving & Drift AC-P1 against the AC-P2 tolerances.
 | `frozen_kart_adapter.gd` | Adapter for the frozen `KartSim` (runs `src/legacy/main.tscn`). |
 | `parity_report.py` | Metric report; `--mode noise-floor` (frozen kart) or `--mode gate` (a rebuilt kart). |
 | `parity_config.json` | Pilot settings, AC-P2 tolerances, the stuck rule, the headroom ratio. |
+| `parity_waivers.json` | Owner-waived sectors of the gate (story 026); see Sector waivers below. |
 | `run_parity.sh` | Runs an adapter on the 4 solo traces, then the report. `ADAPTER=` / `CONFIG=` select them; mode `new-kart` runs the story 026 adapter, the gate report and the diagnostics. |
 | `new_kart_diagnostics.gd` | Story 026: depenetrated guard events per track and the bot traces' finish spread (advisory). |
 
@@ -73,3 +74,17 @@ yaw (not full steer) when `start_steer` is known, and a drift the kart has not s
 ticks past its cue) is aimed at the golden yaw before the drift. The sensitivity pass re-runs the
 frozen kart with the cues 1 tick early and late, `tier_hold_ticks` 0, `release_lead_s` 0 and
 `cross_gain` +-30%.
+
+## Sector waivers (story 026, owner decision 2026-12-05)
+
+`parity_waivers.json` (`waivers`, explained by its `_doc`) lists sectors the owner has waived: one entry per `track`, `vehicle`
+and `sector` (counted from 1, as the reports name them; the report also prints the 0-based index),
+with its own cap `max` (rel) and the `reason`, `owner` and `review` text. `parity_report.py` applies
+them in gate mode to a rebuilt-kart run only (meta.json `"adapter": "new_kart"`): a waived sector
+leaves the trace's `sector_splits` error and is judged against its cap, and the report lists it as
+`WAIVED` with its error and cap. The gate fails when a waived sector is above its cap (`ABOVE-CAP`),
+or a waiver names a sector the golden trace lacks (`NO-SECTOR`) or a trace the run lacks
+(`NO-TRACE`). A frozen-kart run and the noise-floor mode never read the list, so story 025 reports
+are unchanged. A missing waivers file means no waivers; `--waivers PATH` reads another file
+(the waiver tests use fixtures). `parity_config.json` carries no waivers. Today's waivers: Castle Circuit sector 7, Bike and Cart, rebuilt wall response at
+narrowing walls (`production/qa/evidence/core-rebuild-story-026/wall-diagnosis.md`), review at story 027.

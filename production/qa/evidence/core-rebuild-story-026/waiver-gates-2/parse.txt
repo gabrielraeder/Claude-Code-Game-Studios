@@ -1,0 +1,17 @@
+HEAD af56b28cdd78e832e39cc0b79f3d35261e8efcf7
+git status --short tools tests src:
+ M tests/integration/parity/new_kart_adapter.gd
+ M tests/integration/parity/parity_gate_test.gd
+ M tools/parity/README.md
+ M tools/parity/parity_report.py
+?? tests/integration/parity/parity_waiver_test.gd
+?? tests/integration/parity/parity_waiver_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/parity/parity_waivers.json
+---
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/parity/new_kart_adapter.gd
+ok: res://tests/integration/parity/parity_gate_test.gd
+ok: res://tests/integration/parity/parity_waiver_test.gd
+parse exit 0

@@ -1,0 +1,18 @@
+baseline failing in parity_waiver_test.gd: []
+baseline failing in parity_gate_test.gd: ['test_gate_run_follows_the_adapter_contract']
+W1 waiver applied to every sector (parity_report.py) KILLED by test_sector_outside_tolerance_that_is_not_waived_still_fails
+W2 cap ignored (parity_report.py) KILLED by test_waived_sector_above_its_cap_fails_the_gate
+W3 waiver keyed by track only (parity_report.py) KILLED by test_waiver_for_the_other_vehicle_does_not_waive_this_one
+W4 no NO-SECTOR check (parity_report.py) KILLED by test_waiver_naming_a_sector_the_trace_lacks_fails
+W5 missing trace passes (parity_report.py) KILLED by test_waiver_naming_a_trace_the_run_lacks_fails
+W6 waivers read for a frozen-kart run (parity_report.py) KILLED by test_frozen_kart_run_and_noise_floor_mode_ignore_waivers_byte_for_byte
+W7 waiver verdict left out of the gate (parity_report.py) KILLED by test_waived_sector_above_its_cap_fails_the_gate, test_waiver_naming_a_sector_the_trace_lacks_fails, test_waiver_naming_a_trace_the_run_lacks_fails
+W8 sector counted from 0 (parity_report.py) KILLED by test_report_markdown_prints_waived_sector_with_error_and_cap, test_waived_sector_above_its_cap_fails_the_gate, test_waiver_naming_a_sector_the_trace_lacks_fails, test_waiver_takes_its_sector_out_of_sector_splits_and_passes_under_its_cap
+W9 empty waiver list without a waivers file (parity_report.py) KILLED by test_rebuilt_kart_gate_without_waivers_file_has_no_waiver_output_and_fails_the_long_sector
+S1 no hit slowdown (new_kart_adapter.gd) KILLED by test_injector_spin_is_the_frozen_mover_hit_then_slowdown_then_immunity
+S2 no immunity check (new_kart_adapter.gd) KILLED by test_injector_spin_while_hit_immune_does_nothing
+S3 no hit immunity (new_kart_adapter.gd) KILLED by test_injector_spin_is_the_frozen_mover_hit_then_slowdown_then_immunity
+S4 first spin's profile for every spin (new_kart_adapter.gd) KILLED by test_injector_spin_is_the_frozen_mover_hit_then_slowdown_then_immunity
+S5 tied movers need not agree (new_kart_adapter.gd) KILLED by test_spin_profile_is_the_nearest_spin_mover_span_and_ties_must_agree
+S6 farthest span wins (new_kart_adapter.gd) KILLED by test_spin_profile_is_the_nearest_spin_mover_span_and_ties_must_agree
+S7 hit_profile line ignored (new_kart_adapter.gd) KILLED by test_spin_mover_profiles_read_every_spin_mover_of_the_track_resource

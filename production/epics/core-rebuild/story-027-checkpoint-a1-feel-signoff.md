@@ -41,6 +41,16 @@
 
 - The drive scene is a tool (`tools/drive_test/`); the shipping camera and visuals are stories 058-059.
 - Owner decisions P1/P2/D3 may land here; propagate them to the data and the parity gate.
+- **Castle Circuit sector 7 waiver to decide (story 026, owner decision 2026-12-05).** `tools/parity/parity_waivers.json`
+  waives sector 7 of Castle Circuit for the Bike (cap 0.095; measured 0.0875 in gate-waiver/, 0.0917 before
+  the sector 4 fix) and the Cart (cap 0.040; measured
+  0.0364), reason "rebuilt wall response at narrowing walls", review here. Finding
+  (`production/qa/evidence/core-rebuild-story-026/wall-diagnosis.md`): the wall line and the impact law with its constants
+  are the same in both games; the rebuilt KartBody measures the incidence against the real wall face, the frozen clamp against
+  the road direction, so where the frozen wall narrows (Bike s 725.9, Cart s 764.2) the rebuilt kart hits harder (Bike: an
+  impact where the frozen kart scraped; Cart: 34 % lost vs 18 %). Options: keep the waiver (accept the rebuilt response),
+  move the sector tolerance in parity_config.json, or change the course art (soften the narrowing walls; for real courses,
+  Blender stories 037+). Changing the native law to the road direction was not recommended.
 
 ---
 

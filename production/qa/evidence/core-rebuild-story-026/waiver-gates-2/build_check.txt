@@ -1,0 +1,18 @@
+HEAD af56b28cdd78e832e39cc0b79f3d35261e8efcf7
+git status --short tools tests src:
+ M tests/integration/parity/new_kart_adapter.gd
+ M tests/integration/parity/parity_gate_test.gd
+ M tools/parity/README.md
+ M tools/parity/parity_report.py
+?? tests/integration/parity/parity_waiver_test.gd
+?? tests/integration/parity/parity_waiver_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/parity/parity_waivers.json
+---
+SH d02aca8e416201171babaa3e118287112344223ddb61b8b3ea9e00b40873647c
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+build_check exit 0

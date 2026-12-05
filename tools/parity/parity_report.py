@@ -30,6 +30,15 @@ or a sector one side lacks, e.g. an unfinished run) make the error infinite.
 traces; the tolerance sits above it when floor * headroom < tolerance, or floor == 0 for a zero
 tolerance (exact). Exit 0 when every tolerance sits above its floor, 1 otherwise.
 --mode gate (a rebuilt kart run, story 026): exit 0 when every error is within its tolerance.
+Sector waivers (owner decision 2026-12-05, story 026): tools/parity/parity_waivers.json (--waivers PATH
+for another file; a missing file means no waivers) holds a "waivers" list naming
+(track, vehicle, sector counted from 1) with a cap "max". They apply in gate mode to a rebuilt-kart
+run only (a meta.json with "adapter": "new_kart"). A waived sector leaves the trace's
+sector_splits error and is judged against its own cap instead; the report prints it as WAIVED
+with its error and cap. A waived sector above its cap (ABOVE-CAP), a waiver naming a sector the
+golden trace does not have (NO-SECTOR) or a trace the run does not have (NO-TRACE) fails the
+gate. Without a waivers file, in noise-floor mode, and for a frozen-kart run (story 025) the
+report is the story 025 report unchanged.
 The headroom ratio comes from --headroom, else the config's headroom_ratio, else 1.0.
 Exit 2 on bad usage or missing files. JSON output is sorted and fixed-precision, so two
 identical runs give byte-identical reports.
@@ -55,8 +64,12 @@ COMPENSATION = ("racing_ticks", "guard_hold_ticks", "tier_cap_ticks", "steer_sat
                 "cross_track_rms_m")
 # Story 026 revise (owner decision 2026-12-05): golden events the new-kart adapter injects (meta.json "injected"); printed
 # only when a meta carries them, so a frozen-kart report is unchanged.
-INJECTION = ("start_level", "start_press_time_to_go", "spins_fired", "spins_planned", "pad_onsets", "pad_ticks",
-             "pads_planned")
+INJECTION = ("start_level", "start_press_time_to_go", "spins_fired", "spins_planned", "spin_slowdowns", "spin_immunities",
+             "spin_profiles", "pad_onsets", "pad_ticks", "pads_planned")
+# meta.json "adapter" of a rebuilt-kart run (tests/integration/parity/new_kart_adapter.gd); waivers apply to it only.
+NEW_KART_ADAPTER = "new_kart"
+# Sector waiver entry keys (parity_waivers.json "waivers"; owner decision 2026-12-05, story 026).
+WAIVER_KEYS = ("track", "vehicle", "sector", "max", "reason", "owner", "review")
 
 
 def read_trace(path):
@@ -218,22 +231,107 @@ def _trace(golden_dir, run_dir, n, tols, stuck):
     return out
 
 
-def build(golden_dir, run_dir, config, prefix, headroom):
-    """The report dict: per trace metrics, errors and compensation; per metric floor and verdicts."""
+def read_waivers(path):
+    """The checked waiver list of the waivers file at [path] ({"_doc": ..., "waivers": [...]}); None when the file does
+    not exist (no waivers). Raises ValueError on a bad file."""
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    if not isinstance(doc, dict) or "waivers" not in doc:
+        raise ValueError("%s: an object with a \"waivers\" list is needed" % path)
+    return check_waivers(doc["waivers"])
+
+
+def check_waivers(waivers):
+    """A waiver list, checked: every WAIVER_KEYS key, sector an int >= 1, max a number >= 0, no
+    (track, vehicle, sector) twice. Raises ValueError on a bad list."""
+    if not isinstance(waivers, list):
+        raise ValueError("waivers: a list is needed")
+    seen = set()
+    for w in waivers:
+        missing = [k for k in WAIVER_KEYS if not isinstance(w, dict) or k not in w]
+        if missing:
+            raise ValueError("waiver %s: missing %s" % (w, ", ".join(missing)))
+        if isinstance(w["sector"], bool) or not isinstance(w["sector"], int) or w["sector"] < 1:
+            raise ValueError("waiver %s: sector is counted from 1" % w)
+        if isinstance(w["max"], bool) or not isinstance(w["max"], (int, float)) or w["max"] < 0:
+            raise ValueError("waiver %s: max must be a number >= 0" % w)
+        key = (w["track"], w["vehicle"], w["sector"])
+        if key in seen:
+            raise ValueError("waiver %s: the same sector is waived twice" % (key,))
+        seen.add(key)
+    return waivers
+
+
+def apply_waivers(traces, waivers, prefix, tol):
+    """Applies the sector waivers to [traces] (gate mode): each waived sector leaves its trace's sector_splits error
+    (recomputed over the other sectors, error kind and tolerance [tol]) and is judged against its own cap. Returns one
+    entry per waiver: trace, sector (from 1), index (from 0), error, max, status WAIVED / ABOVE-CAP / NO-SECTOR /
+    NO-TRACE, within, and the reason, owner and review text."""
+    out = []
+    for w in waivers:
+        n = "%s%s_%s" % (prefix, w["track"], w["vehicle"])
+        i = w["sector"] - 1
+        e = {"trace": n, "sector": w["sector"], "index": i, "max": float(w["max"]), "error": math.inf,
+             "reason": w["reason"], "owner": w["owner"], "review": w["review"]}
+        t = traces.get(n)
+        if t is None:
+            e.update(status="NO-TRACE", within=False)
+        elif i >= len(t["golden"]["sector_splits"]):
+            e.update(status="NO-SECTOR", within=False)
+        else:
+            rs = t["run"]["sector_splits"]
+            e["error"] = error([t["golden"]["sector_splits"][i]], [rs[i]] if i < len(rs) else [], tol["kind"])
+            e["within"] = e["error"] <= e["max"]
+            e["status"] = "WAIVED" if e["within"] else "ABOVE-CAP"
+        out.append(e)
+    for n, t in traces.items():
+        idx = {e["index"] for e in out if e["trace"] == n and e["status"] in ("WAIVED", "ABOVE-CAP")}
+        if not idx:
+            continue
+        gs, rs = t["golden"]["sector_splits"], t["run"]["sector_splits"]
+        if len(gs) == len(rs):
+            keep = [k for k in range(len(gs)) if k not in idx]
+            err = error([gs[k] for k in keep], [rs[k] for k in keep], tol["kind"])
+        else:
+            err = math.inf
+        t["error"]["sector_splits"] = err
+        t["within"]["sector_splits"] = err <= tol["max"]
+    return out
+
+
+def _adapter(run_dir, n):
+    """meta.json "adapter" of run trace [n] ("" when absent: a frozen-kart run)."""
+    with open(os.path.join(run_dir, n + ".meta.json"), encoding="utf-8") as f:
+        return json.load(f).get("adapter", "")
+
+
+def build(golden_dir, run_dir, config, prefix, headroom, waivers=None):
+    """The report dict: per trace metrics, errors and compensation; per metric floor and verdicts. [waivers] (gate mode,
+    the checked waivers-file list) adds the "waivers" entries and their verdict; None leaves the report unchanged."""
     tols, stuck = config["tolerances"], config["stuck"]
     names = sorted(f[:-4] for f in os.listdir(golden_dir) if f.startswith(prefix) and f.endswith(".csv"))
     if not names:
         raise FileNotFoundError("no %s*.csv in %s" % (prefix, golden_dir))
     traces = {n: _trace(golden_dir, run_dir, n, tols, stuck) for n in names}
+    waived = None
+    if waivers is not None and any(_adapter(run_dir, n) == NEW_KART_ADAPTER for n in names):
+        new_kart = {n: t for n, t in traces.items() if _adapter(run_dir, n) == NEW_KART_ADAPTER}
+        waived = apply_waivers(new_kart, waivers, prefix, tols["sector_splits"])
     floor = {}
     for m in METRICS:
         f = max(traces[n]["error"][m] for n in names)
         floor[m] = {"self_error": f, "tolerance": tols[m]["max"], "kind": tols[m]["kind"],
                     "above_floor": above_floor(f, tols[m]["max"], headroom),
                     "worst_trace": max(names, key=lambda n: traces[n]["error"][m])}
-    return {"traces": traces, "floor": floor, "headroom_ratio": headroom,
-            "all_above_floor": all(floor[m]["above_floor"] for m in METRICS),
-            "all_within": all(traces[n]["within"][m] for n in names for m in METRICS)}
+    rep = {"traces": traces, "floor": floor, "headroom_ratio": headroom,
+           "all_above_floor": all(floor[m]["above_floor"] for m in METRICS),
+           "all_within": all(traces[n]["within"][m] for n in names for m in METRICS)}
+    if waived is not None:
+        rep["waivers"] = waived
+        rep["all_within"] = rep["all_within"] and all(e["within"] for e in waived)
+    return rep
 
 
 def markdown(rep):
@@ -257,6 +355,14 @@ def markdown(rep):
                 "| trace | " + " | ".join(INJECTION) + " |", "|---" * (len(INJECTION) + 1) + "|"]
         for n in injected:
             out.append("| %s | %s |" % (n, " | ".join(str(_num(rep["traces"][n]["injection"][k])) for k in INJECTION)))
+    if "waivers" in rep:
+        out += ["", "## Waived sectors (parity_config.json waivers)", "",
+                "A waived sector is left out of its trace's sector_splits error below and judged against its own cap.", "",
+                "| trace | sector (from 1) | index (from 0) | error | cap | status | reason | owner | review |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        for e in rep["waivers"]:
+            out.append("| %s | %d | %d | %s | %s | %s | %s | %s | %s |" % (e["trace"], e["sector"], e["index"], _num(e["error"]),
+                       e["max"], e["status"], e["reason"], e["owner"], e["review"]))
     for n, t in rep["traces"].items():
         out += ["", "## %s" % n, "", "| metric | golden | run | error | within |", "|---|---|---|---|---|"]
         for m in METRICS:
@@ -281,12 +387,14 @@ def main(argv):
     p.add_argument("--md", default=None)
     p.add_argument("--mode", choices=("noise-floor", "gate"), default="noise-floor")
     p.add_argument("--headroom", type=float, default=None)
+    p.add_argument("--waivers", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "parity_waivers.json"))
     a = p.parse_args(argv)
     try:
         with open(a.config, encoding="utf-8") as f:
             config = json.load(f)
         headroom = a.headroom if a.headroom is not None else float(config.get("headroom_ratio", 1.0))
-        rep = build(a.golden, a.run, config, a.prefix, headroom)
+        waivers = read_waivers(a.waivers) if a.mode == "gate" else None
+        rep = build(a.golden, a.run, config, a.prefix, headroom, waivers)
     except (OSError, KeyError, ValueError) as e:
         print("ERROR %s" % e)
         return 2
@@ -302,6 +410,9 @@ def main(argv):
         for m in METRICS:
             if not t["within"][m]:
                 print("OUTSIDE %s %s error=%s tolerance=%s" % (n, m, _num(t["error"][m]), config["tolerances"][m]["max"]))
+    for e in rep.get("waivers", []):
+        print("%s %s sector %d (index %d) error=%s cap=%s" % (e["status"], e["trace"], e["sector"], e["index"],
+                                                             _num(e["error"]), e["max"]))
     ok = rep["all_above_floor"] if a.mode == "noise-floor" else rep["all_within"]
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
