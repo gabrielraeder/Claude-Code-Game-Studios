@@ -1,0 +1,32 @@
+Story 023 revise (2026-12-04) - evidence notes for review items LP4 and 13
+
+LP4: no golden pins a bump
+- race_sim_drive_wiring_test GOLDEN_RUN_SHA256 (49451054...) runs ROLES [0, 1, 2, 0]: three bodies placed 4 m apart on
+  x (slots 0, 1, 3) and one remote slot with a null vehicle entry, so it has no contact shape (owner decision P2(a)).
+  The hash has not changed since before story 022 added contact. Contact output is part of the hashed snapshots, so the
+  run has no contact, no knock from contact, no SNAP_FLAG_BUMPED and no EV_BUMPED.
+- race_sim_snapshot_fields_test PREFIX_SHA256 (TD-024 prefix) runs a single kart, so it cannot contain a bump.
+- Result: EV_BUMPED (wire events bit 4) and SNAP_FLAG_BUMPED are covered by unit tests only:
+  kart_contact_remote_test test_local_contact_reduced_speed_is_read_by_the_next_drive_and_bumped_is_in_the_snapshot,
+  test_received_bump_reduced_speed_is_read_by_the_drive_and_bumped_is_in_the_snapshot,
+  test_event_path_memory_and_speed_loss_cooldown_boundaries and test_local_contact_memory_blocks_an_event_until_its_window_ends.
+  No golden constant was added or changed.
+
+How the networking decoders treat bit 4 of the events byte (grep of src/networking, 2026-12-04):
+- src/networking/snapshot_codec.gd line 8 and line 88: "4 reserved 0" is bit 4 of the FLAGS byte (offset 5), not the events
+  byte. The events byte is OFF_EVENTS = 35. It is encoded as `rec.events & U8_MAX` (line 372) and decoded raw
+  (line 238). No bit of it is treated as reserved or unknown, so EV_BUMPED (1 << 4) passes through.
+- src/networking/remote_kart_view.gd ORs the `events` of each consumed record into one report per consumer
+  (`_report`, `_pending_events`, lines 316-351). It does no bit filtering, so bit 4 reaches consumers.
+- src/networking/net_event_codec.gd carries BUMP as its own reliable event (to_slot, from_slot, tick u32, impulse 3 x f16,
+  strength f16). It does not read the snapshot events byte.
+- Nothing in src/networking treats events bit 4 as reserved or unknown.
+
+Item 13: owner of `distance` in the native remote row
+- Story 046 Deviation (1) and ADR-0006 v2.2 (line 299, line 858) say remote karts use all-pairs contact at A2 "until the
+  native remote row carries `distance`".
+- No story in production/epics/core-rebuild/ adds that field. I grepped stories 043-068 for distance, remote row and
+  set_remote. Story 050 owns the lap length and self_crossing wiring of the broadphase, but not the remote row field.
+- I reported this to the coordinator and created no story. Until a story adds the field, `debug_set_remote_sample` (debug only)
+  is the one way a remote key is set. In production builds every remote kart is keyed NaN, which means it is tested
+  against every kart (ADR-0003 section 7 fallback).

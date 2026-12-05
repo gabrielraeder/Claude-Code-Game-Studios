@@ -1,0 +1,305 @@
+== host: uses=51 box_events=6 hits=26 errors=0
+t=3.00 USE stone seq=100001 owner=1 target=-1
+t=3.00 USE falcon seq=200001 owner=2 target=1
+t=3.02 USE spill seq=1 owner=0 target=-1
+t=3.25 HIT seq=200001 item=falcon victim=1 blocked=0 t=3.25
+t=3.28 HIT seq=1 item=spill victim=2 blocked=0 t=3.27
+t=6.02 USE stone seq=100002 owner=1 target=-1
+t=6.02 USE falcon seq=200002 owner=2 target=1
+t=6.03 USE spill seq=2 owner=0 target=-1
+t=6.08 HIT seq=200002 item=falcon victim=1 blocked=0 t=6.07
+t=7.75 END stone seq=100001 (bounces)
+t=8.13 HIT seq=2 item=spill victim=2 blocked=0 t=8.14
+t=9.05 USE stone seq=100003 owner=1 target=-1
+t=9.05 USE falcon seq=200003 owner=2 target=0
+t=11.97 END stone seq=100002 (bounces)
+t=12.05 USE falcon seq=200004 owner=2 target=1
+t=12.05 USE stone seq=100004 owner=1 target=-1
+t=12.07 USE spill seq=3 owner=0 target=-1
+t=12.52 HIT seq=200003 item=falcon victim=0 blocked=0 t=12.52
+t=12.82 HIT seq=200004 item=falcon victim=1 blocked=0 t=12.82
+t=15.02 END stone seq=100004 (bounces)
+t=15.03 END stone seq=100003 (bounces)
+t=15.07 USE falcon seq=200005 owner=2 target=0
+t=15.08 USE spill seq=4 owner=0 target=-1
+t=15.08 USE spill seq=100005 owner=1 target=-1
+t=16.42 HIT seq=3 item=spill victim=2 blocked=0 t=16.42
+t=18.07 HIT seq=200005 item=falcon victim=0 blocked=0 t=18.07
+t=18.08 USE falcon seq=200006 owner=2 target=0
+t=18.08 USE stone seq=100006 owner=1 target=-1
+t=18.10 USE spill seq=5 owner=0 target=-1
+t=18.90 HIT seq=4 item=spill victim=1 blocked=0 t=18.90
+t=20.28 HIT seq=200006 item=falcon victim=0 blocked=0 t=20.28
+t=20.82 END stone seq=100006 (bounces)
+t=21.10 USE falcon seq=200007 owner=2 target=0
+t=21.10 USE stone seq=100007 owner=1 target=-1
+t=21.12 USE spill seq=6 owner=0 target=-1
+t=22.20 HIT seq=100007 item=stone victim=2 blocked=0 t=22.20
+t=22.47 HIT seq=200007 item=falcon victim=0 blocked=0 t=22.47
+t=23.62 HIT seq=5 item=spill victim=1 blocked=0 t=23.62
+t=24.12 USE stone seq=100008 owner=1 target=-1
+t=24.12 USE falcon seq=200008 owner=2 target=1
+t=24.13 USE spill seq=7 owner=0 target=-1
+t=24.48 END falcon seq=200008 (missed)
+t=25.87 HIT seq=100008 item=stone victim=0 blocked=0 t=25.87
+t=26.03 HIT seq=6 item=spill victim=1 blocked=0 t=26.04
+t=27.13 USE falcon seq=200009 owner=2 target=0
+t=27.13 USE stone seq=100009 owner=1 target=-1
+t=27.15 USE spill seq=8 owner=0 target=-1
+t=27.32 END falcon seq=200009 (missed)
+t=28.28 HIT seq=7 item=spill victim=1 blocked=0 t=28.29
+t=30.15 USE stone seq=100010 owner=1 target=-1
+t=30.15 USE spill seq=200010 owner=2 target=-1
+t=30.17 USE spill seq=9 owner=0 target=-1
+t=30.22 HIT seq=100009 item=stone victim=0 blocked=0 t=30.22
+t=31.32 HIT seq=200010 item=spill victim=0 blocked=0 t=31.32
+t=31.80 HIT seq=8 item=spill victim=1 blocked=0 t=31.79
+t=33.17 USE falcon seq=200011 owner=2 target=-1
+t=33.17 USE stone seq=100011 owner=1 target=-1
+t=33.18 USE spill seq=10 owner=0 target=-1
+t=34.23 END stone seq=100010 (bounces)
+t=35.08 END spill seq=100005 (expired)
+t=35.60 HIT seq=9 item=spill victim=1 blocked=0 t=35.60
+t=35.72 END stone seq=100011 (bounces)
+t=36.20 USE spill seq=11 owner=0 target=-1
+t=37.75 HIT seq=10 item=spill victim=1 blocked=0 t=37.75
+t=39.20 USE falcon seq=200012 owner=2 target=-1
+t=39.22 USE spill seq=12 owner=0 target=-1
+t=42.17 END falcon seq=200011 (expired)
+t=42.22 USE stone seq=100012 owner=1 target=-1
+t=42.23 USE spill seq=13 owner=0 target=-1
+t=42.23 USE falcon seq=200013 owner=2 target=-1
+t=42.35 HIT seq=11 item=spill victim=1 blocked=0 t=42.35
+t=45.23 USE stone seq=100013 owner=1 target=-1
+t=45.23 USE falcon seq=200014 owner=2 target=-1
+t=45.25 USE spill seq=14 owner=0 target=-1
+t=47.35 HIT seq=12 item=spill victim=1 blocked=0 t=47.35
+t=47.98 END stone seq=100012 (bounces)
+t=48.17 END stone seq=100013 (bounces)
+t=48.20 END falcon seq=200012 (expired)
+t=48.27 USE spill seq=15 owner=0 target=-1
+t=48.27 USE falcon seq=200015 owner=2 target=-1
+t=48.27 USE spill seq=100014 owner=1 target=-1
+t=51.23 END falcon seq=200013 (expired)
+t=51.27 USE stone seq=100015 owner=1 target=-1
+t=51.28 USE spill seq=16 owner=0 target=-1
+t=53.75 END stone seq=100015 (bounces)
+t=54.23 END falcon seq=200014 (expired)
+t=54.30 USE stone seq=100016 owner=1 target=-1
+t=54.75 HIT seq=14 item=spill victim=1 blocked=0 t=54.74
+t=57.27 END falcon seq=200015 (expired)
+t=57.30 USE stone seq=100017 owner=1 target=-1
+t=58.50 HIT seq=15 item=spill victim=1 blocked=0 t=58.49
+t=60.32 USE stone seq=100018 owner=1 target=-1
+t=61.03 END stone seq=100017 (bounces)
+t=61.40 END stone seq=100016 (bounces)
+t=62.22 END spill seq=13 (expired)
+t=63.33 USE stone seq=100019 owner=1 target=-1
+t=63.42 HIT seq=16 item=spill victim=1 blocked=0 t=63.40
+t=64.08 END stone seq=100018 (bounces)
+t=66.35 USE stone seq=100020 owner=1 target=-1
+== client1: uses=52 box_events=6 hits=26 errors=0
+t=3.00 USE stone seq=100001 owner=1 target=-1
+t=3.02 USE falcon seq=200001 owner=2 target=1
+t=3.02 USE spill seq=1 owner=0 target=-1
+t=3.25 HIT seq=200001 item=falcon victim=1 blocked=0 t=3.25
+t=3.29 HIT seq=1 item=spill victim=2 blocked=0 t=3.27
+t=6.02 USE stone seq=100002 owner=1 target=-1
+t=6.02 USE falcon seq=200002 owner=2 target=1
+t=6.04 USE spill seq=2 owner=0 target=-1
+t=6.07 HIT seq=200002 item=falcon victim=1 blocked=0 t=6.07
+t=7.74 END stone seq=100001 (bounces)
+t=8.14 HIT seq=2 item=spill victim=2 blocked=0 t=8.14
+t=9.04 USE stone seq=100003 owner=1 target=-1
+t=9.05 USE falcon seq=200003 owner=2 target=0
+t=11.95 END stone seq=100002 (bounces)
+t=12.05 USE stone seq=100004 owner=1 target=-1
+t=12.05 USE falcon seq=200004 owner=2 target=1
+t=12.07 USE spill seq=3 owner=0 target=-1
+t=12.52 HIT seq=200003 item=falcon victim=0 blocked=0 t=12.52
+t=12.82 HIT seq=200004 item=falcon victim=1 blocked=0 t=12.82
+t=15.00 END stone seq=100003 (bounces)
+t=15.00 END stone seq=100004 (bounces)
+t=15.07 USE spill seq=100005 owner=1 target=-1
+t=15.07 USE falcon seq=200005 owner=2 target=0
+t=15.09 USE spill seq=4 owner=0 target=-1
+t=16.42 HIT seq=3 item=spill victim=2 blocked=0 t=16.42
+t=18.07 HIT seq=200005 item=falcon victim=0 blocked=0 t=18.07
+t=18.09 USE stone seq=100006 owner=1 target=-1
+t=18.09 USE falcon seq=200006 owner=2 target=0
+t=18.10 USE spill seq=5 owner=0 target=-1
+t=18.90 HIT seq=4 item=spill victim=1 blocked=0 t=18.90
+t=20.29 HIT seq=200006 item=falcon victim=0 blocked=0 t=20.28
+t=20.80 END stone seq=100006 (bounces)
+t=21.10 USE stone seq=100007 owner=1 target=-1
+t=21.10 USE falcon seq=200007 owner=2 target=0
+t=21.12 USE spill seq=6 owner=0 target=-1
+t=22.20 HIT seq=100007 item=stone victim=2 blocked=0 t=22.20
+t=22.47 HIT seq=200007 item=falcon victim=0 blocked=0 t=22.47
+t=23.62 HIT seq=5 item=spill victim=1 blocked=0 t=23.62
+t=24.12 USE stone seq=100008 owner=1 target=-1
+t=24.12 USE falcon seq=200008 owner=2 target=1
+t=24.14 USE spill seq=7 owner=0 target=-1
+t=24.49 END falcon seq=200008 (missed)
+t=25.87 HIT seq=100008 item=stone victim=0 blocked=0 t=25.87
+t=26.04 HIT seq=6 item=spill victim=1 blocked=0 t=26.04
+t=27.14 USE stone seq=100009 owner=1 target=-1
+t=27.14 USE falcon seq=200009 owner=2 target=0
+t=27.14 USE spill seq=8 owner=0 target=-1
+t=27.32 END falcon seq=200009 (missed)
+t=28.29 HIT seq=7 item=spill victim=1 blocked=0 t=28.29
+t=30.15 USE stone seq=100010 owner=1 target=-1
+t=30.15 USE spill seq=200010 owner=2 target=-1
+t=30.17 USE spill seq=9 owner=0 target=-1
+t=30.20 HIT seq=100009 item=stone victim=0 blocked=0 t=30.22
+t=31.30 HIT seq=200010 item=spill victim=0 blocked=0 t=31.32
+t=31.79 HIT seq=8 item=spill victim=1 blocked=0 t=31.79
+t=33.17 USE stone seq=100011 owner=1 target=-1
+t=33.17 USE falcon seq=200011 owner=2 target=-1
+t=33.19 USE spill seq=10 owner=0 target=-1
+t=34.22 END stone seq=100010 (bounces)
+t=35.05 END spill seq=100005 (expired)
+t=35.60 HIT seq=9 item=spill victim=1 blocked=0 t=35.60
+t=35.70 END stone seq=100011 (bounces)
+t=36.20 USE spill seq=11 owner=0 target=-1
+t=37.75 HIT seq=10 item=spill victim=1 blocked=0 t=37.75
+t=39.20 USE horn kart=1 boost=1.80
+t=39.20 USE falcon seq=200012 owner=2 target=-1
+t=39.22 USE spill seq=12 owner=0 target=-1
+t=42.17 END falcon seq=200011 (expired)
+t=42.22 USE stone seq=100012 owner=1 target=-1
+t=42.24 USE spill seq=13 owner=0 target=-1
+t=42.24 USE falcon seq=200013 owner=2 target=-1
+t=42.35 HIT seq=11 item=spill victim=1 blocked=0 t=42.35
+t=45.24 USE stone seq=100013 owner=1 target=-1
+t=45.24 USE falcon seq=200014 owner=2 target=-1
+t=45.25 USE spill seq=14 owner=0 target=-1
+t=47.35 HIT seq=12 item=spill victim=1 blocked=0 t=47.35
+t=47.97 END stone seq=100012 (bounces)
+t=48.15 END stone seq=100013 (bounces)
+t=48.20 END falcon seq=200012 (expired)
+t=48.25 USE spill seq=100014 owner=1 target=-1
+t=48.27 USE spill seq=15 owner=0 target=-1
+t=48.27 USE falcon seq=200015 owner=2 target=-1
+t=51.24 END falcon seq=200013 (expired)
+t=51.27 USE stone seq=100015 owner=1 target=-1
+t=51.29 USE spill seq=16 owner=0 target=-1
+t=53.74 END stone seq=100015 (bounces)
+t=54.24 END falcon seq=200014 (expired)
+t=54.29 USE stone seq=100016 owner=1 target=-1
+t=54.74 HIT seq=14 item=spill victim=1 blocked=0 t=54.74
+t=57.27 END falcon seq=200015 (expired)
+t=57.30 USE stone seq=100017 owner=1 target=-1
+t=58.49 HIT seq=15 item=spill victim=1 blocked=0 t=58.49
+t=60.32 USE stone seq=100018 owner=1 target=-1
+t=61.02 END stone seq=100017 (bounces)
+t=61.37 END stone seq=100016 (bounces)
+t=62.24 END spill seq=13 (expired)
+t=63.34 USE stone seq=100019 owner=1 target=-1
+t=63.40 HIT seq=16 item=spill victim=1 blocked=0 t=63.40
+t=64.07 END stone seq=100018 (bounces)
+t=66.35 USE stone seq=100020 owner=1 target=-1
+== client2: uses=52 box_events=6 hits=26 errors=0
+t=3.00 USE falcon seq=200001 owner=2 target=1
+t=3.02 USE stone seq=100001 owner=1 target=-1
+t=3.02 USE spill seq=1 owner=0 target=-1
+t=3.25 HIT seq=200001 item=falcon victim=1 blocked=0 t=3.25
+t=3.27 HIT seq=1 item=spill victim=2 blocked=0 t=3.27
+t=6.02 USE falcon seq=200002 owner=2 target=1
+t=6.02 USE stone seq=100002 owner=1 target=-1
+t=6.04 USE spill seq=2 owner=0 target=-1
+t=6.09 HIT seq=200002 item=falcon victim=1 blocked=0 t=6.07
+t=7.75 END stone seq=100001 (bounces)
+t=8.14 HIT seq=2 item=spill victim=2 blocked=0 t=8.14
+t=9.04 USE falcon seq=200003 owner=2 target=0
+t=9.05 USE stone seq=100003 owner=1 target=-1
+t=11.97 END stone seq=100002 (bounces)
+t=12.05 USE falcon seq=200004 owner=2 target=1
+t=12.05 USE stone seq=100004 owner=1 target=-1
+t=12.07 USE spill seq=3 owner=0 target=-1
+t=12.52 HIT seq=200003 item=falcon victim=0 blocked=0 t=12.52
+t=12.82 HIT seq=200004 item=falcon victim=1 blocked=0 t=12.82
+t=15.02 END stone seq=100003 (bounces)
+t=15.02 END stone seq=100004 (bounces)
+t=15.07 USE falcon seq=200005 owner=2 target=0
+t=15.09 USE spill seq=4 owner=0 target=-1
+t=15.09 USE spill seq=100005 owner=1 target=-1
+t=16.42 HIT seq=3 item=spill victim=2 blocked=0 t=16.42
+t=18.07 HIT seq=200005 item=falcon victim=0 blocked=0 t=18.07
+t=18.09 USE falcon seq=200006 owner=2 target=0
+t=18.09 USE stone seq=100006 owner=1 target=-1
+t=18.10 USE spill seq=5 owner=0 target=-1
+t=18.90 HIT seq=4 item=spill victim=1 blocked=0 t=18.90
+t=20.29 HIT seq=200006 item=falcon victim=0 blocked=0 t=20.28
+t=20.82 END stone seq=100006 (bounces)
+t=21.10 USE falcon seq=200007 owner=2 target=0
+t=21.10 USE stone seq=100007 owner=1 target=-1
+t=21.12 USE spill seq=6 owner=0 target=-1
+t=22.20 HIT seq=100007 item=stone victim=2 blocked=0 t=22.20
+t=22.47 HIT seq=200007 item=falcon victim=0 blocked=0 t=22.47
+t=23.62 HIT seq=5 item=spill victim=1 blocked=0 t=23.62
+t=24.12 USE falcon seq=200008 owner=2 target=1
+t=24.12 USE stone seq=100008 owner=1 target=-1
+t=24.14 USE spill seq=7 owner=0 target=-1
+t=24.47 END falcon seq=200008 (missed)
+t=25.87 HIT seq=100008 item=stone victim=0 blocked=0 t=25.87
+t=26.05 HIT seq=6 item=spill victim=1 blocked=0 t=26.04
+t=27.14 USE falcon seq=200009 owner=2 target=0
+t=27.14 USE stone seq=100009 owner=1 target=-1
+t=27.15 USE spill seq=8 owner=0 target=-1
+t=27.30 END falcon seq=200009 (missed)
+t=28.29 HIT seq=7 item=spill victim=1 blocked=0 t=28.29
+t=30.15 USE spill seq=200010 owner=2 target=-1
+t=30.15 USE stone seq=100010 owner=1 target=-1
+t=30.17 USE spill seq=9 owner=0 target=-1
+t=30.20 HIT seq=100009 item=stone victim=0 blocked=0 t=30.22
+t=31.30 HIT seq=200010 item=spill victim=0 blocked=0 t=31.32
+t=31.80 HIT seq=8 item=spill victim=1 blocked=0 t=31.79
+t=33.17 USE falcon seq=200011 owner=2 target=-1
+t=33.17 USE stone seq=100011 owner=1 target=-1
+t=33.19 USE spill seq=10 owner=0 target=-1
+t=34.24 END stone seq=100010 (bounces)
+t=35.07 END spill seq=100005 (expired)
+t=35.60 HIT seq=9 item=spill victim=1 blocked=0 t=35.60
+t=35.72 END stone seq=100011 (bounces)
+t=36.19 USE horn kart=2 boost=1.80
+t=36.20 USE spill seq=11 owner=0 target=-1
+t=37.77 HIT seq=10 item=spill victim=1 blocked=0 t=37.75
+t=39.20 USE falcon seq=200012 owner=2 target=-1
+t=39.22 USE spill seq=12 owner=0 target=-1
+t=42.15 END falcon seq=200011 (expired)
+t=42.22 USE falcon seq=200013 owner=2 target=-1
+t=42.22 USE stone seq=100012 owner=1 target=-1
+t=42.22 USE spill seq=13 owner=0 target=-1
+t=42.35 HIT seq=11 item=spill victim=1 blocked=0 t=42.35
+t=45.24 USE falcon seq=200014 owner=2 target=-1
+t=45.24 USE stone seq=100013 owner=1 target=-1
+t=45.25 USE spill seq=14 owner=0 target=-1
+t=47.35 HIT seq=12 item=spill victim=1 blocked=0 t=47.35
+t=47.99 END stone seq=100012 (bounces)
+t=48.17 END stone seq=100013 (bounces)
+t=48.19 END falcon seq=200012 (expired)
+t=48.25 USE falcon seq=200015 owner=2 target=-1
+t=48.27 USE spill seq=15 owner=0 target=-1
+t=48.27 USE spill seq=100014 owner=1 target=-1
+t=51.20 END falcon seq=200013 (expired)
+t=51.27 USE stone seq=100015 owner=1 target=-1
+t=51.29 USE spill seq=16 owner=0 target=-1
+t=53.75 END stone seq=100015 (bounces)
+t=54.22 END falcon seq=200014 (expired)
+t=54.30 USE stone seq=100016 owner=1 target=-1
+t=54.75 HIT seq=14 item=spill victim=1 blocked=0 t=54.74
+t=57.24 END falcon seq=200015 (expired)
+t=57.32 USE stone seq=100017 owner=1 target=-1
+t=58.50 HIT seq=15 item=spill victim=1 blocked=0 t=58.49
+t=60.34 USE stone seq=100018 owner=1 target=-1
+t=61.04 END stone seq=100017 (bounces)
+t=61.39 END stone seq=100016 (bounces)
+t=62.22 END spill seq=13 (expired)
+t=63.35 USE stone seq=100019 owner=1 target=-1
+t=63.42 HIT seq=16 item=spill victim=1 blocked=0 t=63.40
+t=64.09 END stone seq=100018 (bounces)
+t=66.35 USE stone seq=100020 owner=1 target=-1
+== cross-PC hit consistency
+host vs client1: IDENTICAL (26 hits)
+host vs client2: IDENTICAL (26 hits)
