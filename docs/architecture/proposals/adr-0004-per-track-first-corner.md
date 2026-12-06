@@ -51,13 +51,14 @@ With the waived value (35.0 m) the same check PASSes on the same `.blend` (story
 | `value` | `float` | the waived value; must move the rule only in the allowed direction |
 | `measured` | `float` | what the track measures (the number that made the waiver necessary) |
 | `reason` | `String` | required, non-empty; names the story and evidence |
+| `mesh` | `StringName` | optional; empty = the whole track. Only fields whose check is per mesh may set it (today `wall_route_max_dist_m`, I9) |
 
 Allow-list (code constant, one row per waivable field; a new row is an ADR amendment):
 
 | `field` | Lives in | Direction | Value rule |
 |---|---|---|---|
 | `first_corner_min_m` | `CourseBuildSettings` | lower only | `measured` rounded **down** to 0.1 m |
-| `wall_route_max_dist_m` | `TrackImportLimits` | raise only | `measured` rounded **up** to 0.1 m (if `adr-0005-i9-wall-route-distance.md` option 1 is chosen) |
+| `wall_route_max_dist_m` | `TrackImportLimits` | raise only | `measured` rounded **up** to 0.1 m, per mesh (`adr-0005-i9-wall-route-distance.md`) |
 
 Tests (the pipeline story): a listed track gets the lowered / raised value; an unlisted track is unchanged; an entry for another track id, an unknown field, a wrong direction or an empty reason each refuse; editing one track's entry changes only that track's `bake_key`.
 
