@@ -1,0 +1,6 @@
+$ tools/track_build.sh test_track --skip-export
+TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+exit=0
+test_track.glb
+test_track.glb.import
+test_track.track.res

@@ -1,0 +1,148 @@
+Info: Saved copy as "asymmetric_track.blend"
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 25
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+22:50:19 | INFO: Starting glTF 2.0 export
+22:50:19 | INFO: Extracting primitive: g4_marker_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_grass_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_road_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: turned_marker_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: walls_outer_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Finished glTF 2.0 export in 0.06659483909606934 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s040/fx_out_331357/asymmetric_track.glb
+Info: Saved copy as "far_vertex.blend"
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 3, Walls 1, Visual 2, Course 25
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+22:50:19 | INFO: Starting glTF 2.0 export
+22:50:19 | INFO: Extracting primitive: g4_marker_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_far_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_grass_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_road_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: turned_marker_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: walls_outer_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Finished glTF 2.0 export in 0.033225297927856445 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s040/fx_out_331357/far_vertex.glb
+Info: Saved copy as "mover_track.blend"
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 4, Course 27
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 2 mover(s) baked at 24 fps
+22:50:19 | INFO: Starting glTF 2.0 export
+22:50:19 | INFO: Extracting primitive: g4_marker_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_grass_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_road_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: mover_gate_visual_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: mover_spinner_visual_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: turned_marker_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: walls_outer_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Finished glTF 2.0 export in 0.03474760055541992 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s040/fx_out_331357/mover_track.glb
+Info: Saved copy as "failing_unknown_surface.blend"
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+EXPORT_TRACK PASS collections Ground 3, Walls 1, Visual 2, Course 25
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 1 curve(s) -> 273 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+22:50:19 | INFO: Starting glTF 2.0 export
+22:50:19 | INFO: Extracting primitive: g4_marker_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_bad_patch_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_grass_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: ground_road_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: turned_marker_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Extracting primitive: walls_outer_mesh
+22:50:19 | INFO: Primitives created: 1
+22:50:19 | INFO: Finished glTF 2.0 export in 0.05147051811218262 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s040/fx_out_331357/failing_unknown_surface.glb
+FIXTURES WRITTEN C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s040/fx_out_331357/fixtures.json
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+make_fixtures rc=0
+total 392
+drwxr-xr-x 1 gabri 197609     0 Dec  5 22:50 .
+drwxr-xr-x 1 gabri 197609     0 Dec  5 22:50 ..
+-rw-r--r-- 1 gabri 197609 96437 Dec  5 22:50 asymmetric_track.blend
+-rw-r--r-- 1 gabri 197609 97711 Dec  5 22:50 failing_unknown_surface.blend
+-rw-r--r-- 1 gabri 197609 96803 Dec  5 22:50 far_vertex.blend
+-rw-r--r-- 1 gabri 197609 99871 Dec  5 22:50 mover_track.blend

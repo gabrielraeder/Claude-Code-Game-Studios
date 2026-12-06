@@ -1,0 +1,92 @@
+HEAD 7de68282f860090c626d50eb929532ed50cf7e7b
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+?? src/pipeline/loaded_track.gd
+?? src/pipeline/track_loader.gd
+?? tests/integration/course/generator_course_equivalence_test.gd
+?? tests/integration/course/generator_course_equivalence_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/integration/pipeline/track_loader_test.gd
+?? tools/track_build.sh
+---
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unmirrored_load_builds_a_checked_query_from_the_package_data[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unmirrored_load_builds_a_checked_query_from_the_package_data[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 116ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_load_mirrors_collision_and_course_and_leaves_the_cached_package_unchanged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_load_mirrors_collision_and_course_and_leaves_the_cached_package_unchanged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 119ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_visual_root_is_mirrored_with_negative_x_scale[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_visual_root_is_mirrored_with_negative_x_scale[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 162ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_load_disposes_the_previous_track[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_load_disposes_the_previous_track[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 188ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changed_glb_is_refused_as_stale_with_a_named_reason[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changed_glb_is_refused_as_stale_with_a_named_reason[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 116ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changed_bake_key_is_refused_as_stale[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changed_bake_key_is_refused_as_stale[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 131ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrong_schema_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrong_schema_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 133ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_package_is_not_imported_with_a_reimport_message[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_package_is_not_imported_with_a_reimport_message[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 111ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dangling_import_with_a_missing_scene_is_not_imported[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dangling_import_with_a_missing_scene_is_not_imported[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 125ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_failing_fixture_writes_no_package_and_prints_result_fail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_failing_fixture_writes_no_package_and_prints_result_fail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 136ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_without_a_track_id_is_bad_usage[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_without_a_track_id_is_bad_usage[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 198ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_without_a_blend_fails_at_the_export_step[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_without_a_blend_fails_at_the_export_step[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 619ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_passes_on_one_result_pass_line_with_a_package[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_passes_on_one_result_pass_line_with_a_package[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 927ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_fails_on_result_fail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_fails_on_result_fail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 948ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_decides_only_from_one_anchored_result_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_decides_only_from_one_anchored_result_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 751ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_skip_export_without_a_glb_fails[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_skip_export_without_a_glb_fails[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 622ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 16 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9s 577ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 16 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (16/16)[0m
+[38;2;233;150;122mTotal execution time: 9s 577ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1612/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1612/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources
+rc=0

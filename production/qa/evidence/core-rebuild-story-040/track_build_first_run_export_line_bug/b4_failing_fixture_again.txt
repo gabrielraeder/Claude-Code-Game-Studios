@@ -1,0 +1,5 @@
+$ tools/track_build.sh failing_unknown_surface
+TRACK_BUILD RESULT FAIL failing_unknown_surface: export wrote no EXPORTED line (log /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-040/track_build/logs/failing_unknown_surface.export.log)
+exit=1
+failing_unknown_surface.glb
+failing_unknown_surface.glb.import

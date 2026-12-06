@@ -1,0 +1,19 @@
+HEAD deaef9b76a6c25f7505468c2ea20c9b38c0eaee7
+git status --short src tests tools native:
+ M native/src/course/course_tables.cpp
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tests/unit/course/course_progress_test.gd
+ M tools/course_equivalence.gd
+ M tools/legacy_test_bake.gd
+ M tools/parity/course_equivalence.json
+ M tools/parity/parity_config.json
+?? src/pipeline/loaded_track.gd
+?? src/pipeline/loaded_track.gd.uid
+?? src/pipeline/track_loader.gd
+?? src/pipeline/track_loader.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/integration/pipeline/track_loader_test.gd
+?? tests/integration/pipeline/track_loader_test.gd.uid
+?? tools/track_build.sh
+---
+project C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s040/proj_build_225016

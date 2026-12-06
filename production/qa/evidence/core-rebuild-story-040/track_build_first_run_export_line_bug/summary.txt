@@ -1,0 +1,45 @@
+== b1_failing_fixture
+$ tools/track_build.sh failing_unknown_surface
+TRACK_BUILD RESULT FAIL failing_unknown_surface: export wrote no EXPORTED line (log /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-040/track_build/logs/failing_unknown_surface.export.log)
+exit=1
+failing_unknown_surface.glb
+RESULT lines in its --import log: 0
+== b2_asymmetric_fixture
+$ tools/track_build.sh asymmetric_track
+TRACK_BUILD RESULT FAIL asymmetric_track: export wrote no EXPORTED line (log /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-040/track_build/logs/asymmetric_track.export.log)
+exit=1
+asymmetric_track.glb
+RESULT lines in its --import log: 0
+== b3_test_track_pass
+$ tools/track_build.sh test_track --skip-export
+TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+exit=0
+test_track.glb
+test_track.glb.import
+test_track.track.res
+RESULT lines in its --import log: 1
+== b4_failing_fixture_again
+$ tools/track_build.sh failing_unknown_surface
+TRACK_BUILD RESULT FAIL failing_unknown_surface: export wrote no EXPORTED line (log /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-040/track_build/logs/failing_unknown_surface.export.log)
+exit=1
+failing_unknown_surface.glb
+failing_unknown_surface.glb.import
+RESULT lines in its --import log: 0
+== loader after the imports
+LOAD test_track mirrored=false err=OK query=true visual_root_scale=(1.0, 1.0, 1.0) visual_children=1 probe=(73.91036, 2.0, 30.61468) problem=
+LOAD test_track mirrored=true err=OK query=true visual_root_scale=(-1.0, 1.0, 1.0) visual_children=1 probe=(-73.91036, 2.0, 30.61468) problem=
+CACHE test_track unchanged_after_mirrored_load=true same_object=true
+LOAD failing_unknown_surface mirrored=false err=File not found query=false visual_root_scale=- visual_children=-1 probe=- problem=track failing_unknown_surface is not imported: no package res://assets/tracks/core/failing_unknown_surface/failing_unknown_surface.track.res; re-import res://assets/tracks/core/failing_unknown_surface/failing_unknown_surface.glb
+LOAD failing_unknown_surface mirrored=true err=File not found query=false visual_root_scale=- visual_children=-1 probe=- problem=track failing_unknown_surface is not imported: no package res://assets/tracks/core/failing_unknown_surface/failing_unknown_surface.track.res; re-import res://assets/tracks/core/failing_unknown_surface/failing_unknown_surface.glb
+LOAD asymmetric_track mirrored=false err=File not found query=false visual_root_scale=- visual_children=-1 probe=- problem=track asymmetric_track is not imported: no package res://assets/tracks/core/asymmetric_track/asymmetric_track.track.res; re-import res://assets/tracks/core/asymmetric_track/asymmetric_track.glb
+LOAD asymmetric_track mirrored=true err=File not found query=false visual_root_scale=- visual_children=-1 probe=- problem=track asymmetric_track is not imported: no package res://assets/tracks/core/asymmetric_track/asymmetric_track.track.res; re-import res://assets/tracks/core/asymmetric_track/asymmetric_track.glb
+LOAD no_such_track mirrored=false err=File not found query=false visual_root_scale=- visual_children=-1 probe=- problem=track no_such_track is not imported: no package res://assets/tracks/core/no_such_track/no_such_track.track.res; re-import res://assets/tracks/core/no_such_track/no_such_track.glb
+LOAD no_such_track mirrored=true err=File not found query=false visual_root_scale=- visual_children=-1 probe=- problem=track no_such_track is not imported: no package res://assets/tracks/core/no_such_track/no_such_track.track.res; re-import res://assets/tracks/core/no_such_track/no_such_track.glb
+== loader, test_track.glb changed (one byte appended)
+LOAD test_track mirrored=false err=Invalid data query=false visual_root_scale=- visual_children=-1 probe=- problem=track test_track: stale package res://assets/tracks/core/test_track/test_track.track.res: the .glb changed since the import (package source_sha256 6ae310f7e58fbc9e0d044e97ae22a63a061f102dee63532546139af524fab9ae, current c7a992419cdd4e1016ae19eb11d72046695e882f36f8379696df90a8c69fae22); re-import res://assets/tracks/core/test_track/test_track.glb
+LOAD test_track mirrored=true err=Invalid data query=false visual_root_scale=- visual_children=-1 probe=- problem=track test_track: stale package res://assets/tracks/core/test_track/test_track.track.res: the .glb changed since the import (package source_sha256 6ae310f7e58fbc9e0d044e97ae22a63a061f102dee63532546139af524fab9ae, current c7a992419cdd4e1016ae19eb11d72046695e882f36f8379696df90a8c69fae22); re-import res://assets/tracks/core/test_track/test_track.glb
+CACHE test_track unchanged_after_mirrored_load=true same_object=true
+== loader, .glb restored
+LOAD test_track mirrored=false err=OK query=true visual_root_scale=(1.0, 1.0, 1.0) visual_children=1 probe=(73.91036, 2.0, 30.61468) problem=
+LOAD test_track mirrored=true err=OK query=true visual_root_scale=(-1.0, 1.0, 1.0) visual_children=1 probe=(-73.91036, 2.0, 30.61468) problem=
+CACHE test_track unchanged_after_mirrored_load=true same_object=true

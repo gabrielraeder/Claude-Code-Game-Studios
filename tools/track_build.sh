@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# One command from a track's .blend to its baked package (ADR-0005 section 4 and Key Interfaces; Migration Plan
+# step 3). Core-rebuild story 040.
+#
+# Usage: tools/track_build.sh <track_id> [--skip-export]
+#   1. export: headless Blender runs tools/blender/export_track.py on <blend dir>/<track_id>.blend and writes
+#      <project>/assets/tracks/core/<track_id>/<track_id>.glb; the run must exit 0 and end with "EXPORTED <path>".
+#      --skip-export uses the .glb already there (a .glb made another way, or a re-import after an input change,
+#      ADR-0005 section 6).
+#   2. preset: tools/track_import_preset.gd writes the import preset into <track_id>.glb.import (NV-11).
+#   3. forced reimport (ADR-0005 section 4, NV-16): deletes .godot/imported/<track_id>.glb-<md5 of the res://
+#      path>.md5 and .godot/editor/filesystem_cache10 (build caches; the editor rebuilds them), then runs
+#      godot --headless --import. A refused first import leaves a .glb.import naming a .scn that does not exist
+#      (story 038 F1); the forced reimport covers that case too.
+#   4. decision: only from the anchored "^TRACK_IMPORT RESULT" line of this track in that --import (never a bare
+#      ERROR grep: --import prints RID-leak ERROR lines). The line is attributed through the importer's progress
+#      line "[ nn% ] reimport | <track_id>.glb" that precedes it (colour codes stripped): a refused track has no
+#      .scn, so every --import reimports it (story 039 evidence gates_revise/fixture_import/import_2_plain.txt)
+#      and the log can hold other tracks' RESULT lines. Exactly one attributed line is required. A PASS also
+#      needs the package <track_id>.track.res; a FAIL also checks that no package was left.
+# Output: exactly one line on stdout, "TRACK_BUILD RESULT PASS <track_id>: <the TRACK_IMPORT RESULT line>" or
+# "TRACK_BUILD RESULT FAIL <track_id>: <reason>" (it names the log). Full logs go to <log dir>/<track_id>.*.log.
+# Exit: 0 pass, 1 fail, 2 bad usage.
+# Environment (defaults in brackets): GODOT [C:/Godot/Godot_v4.8-beta3_win64_console.exe], BLENDER
+# [C:/Program Files/Blender Foundation/Blender 5.3/blender.exe], TRACK_PROJECT [this repository], TRACK_BLEND_DIR
+# [<project>/art_src/tracks], TRACK_BUILD_LOGS [<project>/.godot/track_build].
+# The mesh track_check (ADR-0005 section 7, story 023) is not run yet: it does not exist.
+set -u
+
+GODOT=${GODOT:-C:/Godot/Godot_v4.8-beta3_win64_console.exe}
+BLENDER=${BLENDER:-"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"}
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+PROJECT=${TRACK_PROJECT:-$HERE}
+BLEND_DIR=${TRACK_BLEND_DIR:-$PROJECT/art_src/tracks}
+LOGS=${TRACK_BUILD_LOGS:-$PROJECT/.godot/track_build}
+TRACKS_RES=res://assets/tracks/core   # ADR-0005 section 1; equals TrackLoader.TRACKS_ROOT
+
+ID=""; SKIP_EXPORT=0
+for a in "$@"; do
+	case "$a" in
+		--skip-export) SKIP_EXPORT=1 ;;
+		-*) echo "TRACK_BUILD RESULT FAIL : unknown option $a (usage: tools/track_build.sh <track_id> [--skip-export])"; exit 2 ;;
+		*) if [ -n "$ID" ]; then echo "TRACK_BUILD RESULT FAIL $ID: more than one track id given"; exit 2; fi; ID=$a ;;
+	esac
+done
+if [ -z "$ID" ]; then echo "TRACK_BUILD RESULT FAIL : no track id (usage: tools/track_build.sh <track_id> [--skip-export])"; exit 2; fi
+if ! [[ "$ID" =~ ^[a-z0-9_]+$ ]]; then echo "TRACK_BUILD RESULT FAIL $ID: a track id is lowercase letters, digits and _"; exit 2; fi
+
+fail() { echo "TRACK_BUILD RESULT FAIL $ID: $1"; exit 1; }
+
+GLB_RES=$TRACKS_RES/$ID/$ID.glb
+GLB=$PROJECT/${GLB_RES#res://}
+PKG=${GLB%.glb}.track.res
+mkdir -p "$LOGS" || fail "cannot create the log folder $LOGS"
+L=$LOGS/$ID
+
+# 1. export
+if [ "$SKIP_EXPORT" -eq 0 ]; then
+	BLEND=$BLEND_DIR/$ID.blend
+	[ -f "$BLEND" ] || fail "no $BLEND (export step)"
+	[ -f "$BLENDER" ] || fail "Blender not found at $BLENDER (set BLENDER)"
+	mkdir -p "$(dirname "$GLB")" || fail "cannot create $(dirname "$GLB")"
+	"$BLENDER" --background --factory-startup --python-exit-code 1 "$BLEND" --python "$PROJECT/tools/blender/export_track.py" -- --out "$GLB" > "$L.export.log" 2>&1
+	rc=$?
+	last=$(tr -d '\r' < "$L.export.log" | grep -E '^(EXPORT_TRACK|EXPORTED) ' | tail -n 1)  # the exporter's own last line: Blender's stderr interleaves
+	[ $rc -eq 0 ] || fail "export exited $rc: $(tr -d '\r' < "$L.export.log" | grep -E '^EXPORT_TRACK RESULT' | tail -n 1) (log $L.export.log)"
+	case "$last" in EXPORTED\ *) ;; *) fail "export wrote no EXPORTED line (log $L.export.log)" ;; esac
+fi
+[ -f "$GLB" ] || fail "no $GLB to import"
+[ -f "$GODOT" ] || fail "Godot not found at $GODOT (set GODOT)"
+
+# 2. preset
+"$GODOT" --headless --path "$PROJECT" -s res://tools/track_import_preset.gd -- --track="$ID" > "$L.preset.log" 2>&1
+grep -q '^TRACK_PRESET WRITTEN' <(tr -d '\r' < "$L.preset.log") || fail "preset not written: $(tr -d '\r' < "$L.preset.log" | grep -E '^TRACK_PRESET' | tail -n 1) (log $L.preset.log)"
+
+# 3. forced reimport
+HASH=$(printf '%s' "$GLB_RES" | md5sum | cut -d' ' -f1)
+MD5=$PROJECT/.godot/imported/$ID.glb-$HASH.md5
+CACHE=$PROJECT/.godot/editor/filesystem_cache10
+{ echo "glb $GLB_RES"; [ -f "$MD5" ] && rm "$MD5" && echo "deleted $MD5" || echo "absent $MD5"
+  [ -f "$CACHE" ] && rm "$CACHE" && echo "deleted $CACHE" || echo "absent $CACHE"; } > "$L.force.log" 2>&1
+"$GODOT" --headless --path "$PROJECT" --import > "$L.import.log" 2>&1
+rc=$?
+
+# 4. decision, from the anchored RESULT line only
+clean() { tr -d '\r' < "$L.import.log" | sed 's/\x1b\[[0-9;]*m//g'; }
+total=$(clean | grep -c '^TRACK_IMPORT RESULT ')
+results=$(clean | awk -v f="$ID.glb" '
+	/^\[[^]]*\] reimport \| / { cur = $0; sub(/^\[[^]]*\] reimport \| /, "", cur); next }
+	/^\[ DONE \] reimport/ { cur = ""; next }
+	/^TRACK_IMPORT RESULT / { if (cur == f) print }')
+n=$(printf '%s' "$results" | grep -c '^TRACK_IMPORT RESULT ')
+[ "$n" -eq 1 ] || fail "$n TRACK_IMPORT RESULT lines for $ID.glb after the forced reimport ($total in the log), need exactly 1 (--import exited $rc; log $L.import.log)"
+case "$results" in
+	"TRACK_IMPORT RESULT PASS"*)
+		[ -f "$PKG" ] || fail "$results, but no package $PKG (log $L.import.log)"
+		echo "TRACK_BUILD RESULT PASS $ID: $results"; exit 0 ;;
+	"TRACK_IMPORT RESULT FAIL"*)
+		left=""; [ -f "$PKG" ] && left="; a package is still there: $PKG"
+		fail "$results$left (log $L.import.log)" ;;
+	*) fail "unrecognised result line: $results (log $L.import.log)" ;;
+esac

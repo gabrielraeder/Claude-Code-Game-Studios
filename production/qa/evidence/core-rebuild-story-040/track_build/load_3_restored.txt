@@ -1,0 +1,3 @@
+LOAD test_track mirrored=false err=OK query=true visual_root_scale=(1.0, 1.0, 1.0) visual_children=1 probe=(73.91036, 2.0, 30.61468) problem=
+LOAD test_track mirrored=true err=OK query=true visual_root_scale=(-1.0, 1.0, 1.0) visual_children=1 probe=(-73.91036, 2.0, 30.61468) problem=
+CACHE test_track unchanged_after_mirrored_load=true same_object=true

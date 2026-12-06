@@ -1,0 +1,14 @@
+HEAD 7de68282f860090c626d50eb929532ed50cf7e7b
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+?? src/pipeline/loaded_track.gd
+?? src/pipeline/track_loader.gd
+?? tests/integration/course/generator_course_equivalence_test.gd
+?? tests/integration/course/generator_course_equivalence_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/integration/pipeline/track_loader_test.gd
+?? tools/track_build.sh
+---
+ok: res://src/pipeline/track_loader.gd
+ok: res://src/pipeline/loaded_track.gd
+ok: res://tests/integration/pipeline/track_loader_test.gd

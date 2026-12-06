@@ -1,12 +1,12 @@
 # Story 040: TrackLoader and tools/track_build.sh
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 
@@ -55,13 +55,10 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
 - `src/pipeline/track_loader.gd` (new)
+- `src/pipeline/loaded_track.gd` (new)
 - `tools/track_build.sh` (new)
-- `tests/integration/pipeline/track_loader_test.gd` (new)
-
----
+- `tests/integration/pipeline/track_loader_test.gd` (new, 16 tests)
 
 ## QA Test Cases
 

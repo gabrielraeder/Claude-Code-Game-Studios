@@ -1,0 +1,78 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/track_loader_test.gd
+  res://tests/integration/pipeline/track_loader_test.gd > test_unmirrored_load_builds_a_checked_query_from_the_package_data STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_unmirrored_load_builds_a_checked_query_from_the_package_data PASSED 111ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_mirrored_load_mirrors_collision_and_course_and_leaves_the_cached_package_unchanged STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_mirrored_load_mirrors_collision_and_course_and_leaves_the_cached_package_unchanged PASSED 115ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_visual_root_is_mirrored_with_negative_x_scale STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_visual_root_is_mirrored_with_negative_x_scale PASSED 114ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_load_disposes_the_previous_track STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_load_disposes_the_previous_track PASSED 117ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_changed_glb_is_refused_as_stale_with_a_named_reason STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_changed_glb_is_refused_as_stale_with_a_named_reason PASSED 106ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_changed_bake_key_is_refused_as_stale STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_changed_bake_key_is_refused_as_stale PASSED 111ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_wrong_schema_is_refused STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_wrong_schema_is_refused PASSED 116ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_missing_package_is_not_imported_with_a_reimport_message STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_missing_package_is_not_imported_with_a_reimport_message PASSED 98ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_dangling_import_with_a_missing_scene_is_not_imported STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_dangling_import_with_a_missing_scene_is_not_imported PASSED 102ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_failing_fixture_writes_no_package_and_prints_result_fail STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_failing_fixture_writes_no_package_and_prints_result_fail PASSED 80ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_without_a_track_id_is_bad_usage STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_without_a_track_id_is_bad_usage PASSED 1s 188ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_without_a_blend_fails_at_the_export_step STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_without_a_blend_fails_at_the_export_step PASSED 615ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_passes_on_one_result_pass_line_with_a_package STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_passes_on_one_result_pass_line_with_a_package FAILED 922ms
+  Report:
+  TRACK_BUILD RESULT FAIL good_track: 3 TRACK_IMPORT RESULT lines for good_track.glb after the forced reimport (3 in the log), need exactly 1 (--import exited 0; log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_14468/build_13/logs/good_track.import.log)	at '_assert_one_line' in res://tests/integration/pipeline/track_loader_test.gd:339
+	at 'test_track_build_passes_on_one_result_pass_line_with_a_package' in res://tests/integration/pipeline/track_loader_test.gd:362  Expecting:
+ 'TRACK_BUILD RESULT FAIL good_track: 3 TRACK_IMPORT RESULT lines for good_track.glb after the forced reimport (3 in the log), need exactly 1 (--import exited 0; log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_14468/build_13/logs/good_track.import.log)'
+ to start with
+ 'TRACK_BUILD RESULT PASS good_track: TRACK_IMPORT RESULT PASS 0 fail'	at '_assert_one_line' in res://tests/integration/pipeline/track_loader_test.gd:341
+	at 'test_track_build_passes_on_one_result_pass_line_with_a_package' in res://tests/integration/pipeline/track_loader_test.gd:362
+
+Statistics: 13 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 3s 860ms
+
+
+Overall Summary: 13 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (13/13)
+Total execution time: 3s 860ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1630/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1630/index.html
+Exit code: 100
+Run dispose test resources
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)

@@ -1,0 +1,38 @@
+extends SceneTree
+## Story 040 evidence: loads tracks through TrackLoader in a scratch project after the real --import, unmirrored
+## and mirrored, and checks the cached package is unchanged by the mirrored load. Args: <out file> <ids...>.
+const Loader = preload("res://src/pipeline/track_loader.gd")
+const Loaded = preload("res://src/pipeline/loaded_track.gd")
+
+
+func _initialize() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var lines: PackedStringArray = PackedStringArray()
+	for i: int in range(1, args.size()):
+		var id: StringName = StringName(args[i])
+		var path: String = Loader.new().package_path(id)
+		var cached: Resource = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REUSE) if FileAccess.file_exists(path) else null
+		var before: PackedByteArray = _snap(cached)
+		for m: bool in [false, true]:
+			var t: Loaded = Loaded.new()
+			var err: Error = Loader.new().load_track(id, m, t)
+			var vis: Node3D = t.instantiate_visual() if err == OK else null
+			lines.append("LOAD %s mirrored=%s err=%s query=%s visual_root_scale=%s visual_children=%d probe=%s problem=%s" % [id, m, error_string(err), t.query != null, vis.scale if vis != null else "-", vis.get_child(0).get_child_count() if vis != null else -1, t.collision.probe_point if t.collision != null else "-", t.problem])
+			if vis != null:
+				vis.free()
+			t.dispose()
+		if cached != null:
+			lines.append("CACHE %s unchanged_after_mirrored_load=%s same_object=%s" % [id, _snap(cached) == before, is_same(ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REUSE), cached)])
+	var f: FileAccess = FileAccess.open(args[0], FileAccess.WRITE)
+	f.store_string("\n".join(lines) + "\n")
+	f.close()
+	print("\n".join(lines))
+	quit(0)
+
+
+func _snap(pkg: Resource) -> PackedByteArray:
+	if pkg == null:
+		return PackedByteArray()
+	var c: Resource = pkg.get("collision")
+	var k: Resource = pkg.get("course")
+	return var_to_bytes([c.ground_faces, c.wall_faces, c.probe_point, k.gate_xform, k.routes.map(func(r: Resource) -> Variant: return r.get("pos"))])

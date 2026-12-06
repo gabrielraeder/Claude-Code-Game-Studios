@@ -1,0 +1,4 @@
+$ tools/track_build.sh asymmetric_track
+TRACK_BUILD RESULT FAIL asymmetric_track: export wrote no EXPORTED line (log /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-040/track_build/logs/asymmetric_track.export.log)
+exit=1
+asymmetric_track.glb
