@@ -1,0 +1,3 @@
+Info: Saved as "castle_circuit.blend"
+LEGACY_TO_BLEND SAVED C:/writechoice/Claude-Code-Game-Studios/build/legacy_tracks/mutants/castle_circuit.blend ground_tris=60149 wall_tris=27202 visual_tris=82 movers=5 gates=253 respawns=229 grid=12 item_boxes=0 routes=4 sha256=f2e7493f0a26806d1a672664790dab3db345e3509514207540122bf79bbaf1ac
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)

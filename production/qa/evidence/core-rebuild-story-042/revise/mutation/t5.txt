@@ -1,0 +1,44 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/pipeline/castle_bootstrap_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/castle_bootstrap_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ac1_blend_holds_ground_walls_course_empties_and_route_curves_in_the_fresh_audit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/castle_bootstrap_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ac1_blend_holds_ground_walls_course_empties_and_route_curves_in_the_fresh_audit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 26ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/castle_bootstrap_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/castle_bootstrap_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/castle_bootstrap_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ac2_blocked_import_fails_only_on_i9_first_corner_and_i16_while_the_three_proposals_are_open[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/castle_bootstrap_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ac2_blocked_import_fails_only_on_i9_first_corner_and_i16_while_the_three_proposals_are_open[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 40ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mstale evidence: track_build.txt: inputs changed since the run of record; re-run run_of_record.sh (see the story-042 evidence README)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/pipeline/castle_bootstrap_test.gd:118
+	at 'test_ac2_blocked_import_fails_only_on_i9_first_corner_and_i16_while_the_three_proposals_are_open' in res://tests/integration/pipeline/castle_bootstrap_test.gd:198[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 3 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 110ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 3 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (3/3)[0m
+[38;2;233;150;122mTotal execution time: 110ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1782/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1782/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

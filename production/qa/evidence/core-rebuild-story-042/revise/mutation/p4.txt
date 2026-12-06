@@ -1,0 +1,115 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=6505cd63a6b8515bcf6a16b31bf7a51e01d827bd1794166ebf35b5a73c5b01ba glb=7ead7af64a743db77640060b286f1d7f1beaf89e98b6013e5f90d3bc9708ab1b source=7dad47c3a800f7f789051ab833f480fa683d0d25b84179020f8563876e732f0f generator_course=522be4000cbab3da23e977b29fd2a5aab42b02d86ddbb99549d0469c7503fa49 generator_collision=ff16e799276abc403c7ad6ace8f68097350208f27017d2d110ec4a67319074bf inputs=23f696ab45023f0b9d1ced21ca4ab3ba996e6a8cf520f3dddbcdabb7e0f4768e settings=waived
+PASS measure settings waived: first_corner_min_m 35.000 (MEASUREMENT, no package is written)
+OBSERVE bake.TRACK_IMPORT PASS I1 Origin: 1931 nodes carry a kk_layer that matches their contents
+OBSERVE bake.TRACK_IMPORT FAIL I2 Schema: track kk_track_id 'castle_circuit' differs from its folder name 'mutants' (the file is <root>/<id>/<id>.glb)
+OBSERVE bake.TRACK_IMPORT PASS I3 Fields: 1921 course nodes match the schema
+OBSERVE bake.TRACK_IMPORT PASS I4 Bounds: 1931 nodes and their vertices within +-2000 m; collision extent 438.8 m
+OBSERVE bake.TRACK_IMPORT PASS I5 Ids known: 1435 ids known
+OBSERVE bake.TRACK_IMPORT PASS I6 Collision transforms: 9 collision nodes at identity
+OBSERVE bake.TRACK_IMPORT PASS I7 Pose empties: 1921 pose empties are rotations with scale 1
+OBSERVE bake.TRACK_IMPORT PASS I8 Ground winding: 60149 ground triangles face up
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 501 at (30.695, -34.046, 1.277) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 502 at (29.536, -43.978, 0.363) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 503 at (28.914, -48.940, 1.274) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 504 at (27.585, -58.852, 0.362) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 505 at (26.877, -63.804, 1.272) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 547 at (24.483, -68.479, 1.253) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 564 at (24.013, -68.380, 0.350) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 565 at (23.952, -68.368, 1.248) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 566 at (23.832, -68.342, 0.349) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 567 at (23.771, -68.329, 1.247) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 568 at (23.651, -68.304, 0.348) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 569 at (23.590, -68.291, 1.245) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 580 at (23.471, -68.263, 0.347) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 581 at (23.411, -68.249, 1.243) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 582 at (23.292, -68.219, 0.346) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 583 at (23.233, -68.205, 1.240) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 584 at (23.114, -68.176, 0.344) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 585 at (23.054, -68.161, 1.238) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 586 at (22.935, -68.132, 0.343) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 587 at (22.876, -68.117, 1.235) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+OBSERVE bake.TRACK_IMPORT FAIL I9 Wall normals: ... and 1491 more
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 296 at (-86.797, -187.369, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 297 at (-86.808, -187.349, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 298 at (-91.479, -184.126, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 299 at (-91.496, -184.138, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 310 at (-91.483, -175.520, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 311 at (-91.472, -175.542, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 312 at (-86.807, -178.748, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 313 at (-86.790, -178.739, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 352 at (-91.656, -185.273, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 353 at (-91.634, -185.256, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 354 at (-87.534, -188.902, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 355 at (-87.529, -188.925, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 382 at (-86.802, -178.941, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 383 at (-86.819, -178.965, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 416 at (-92.051, -179.525, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 417 at (-92.068, -179.515, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 516 at (26.098, -68.744, 0.360) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 517 at (26.027, -68.734, 1.269) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 518 at (25.885, -68.713, 0.359) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 519 at (25.814, -68.702, 1.267) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+OBSERVE bake.TRACK_IMPORT WARN I9 Wall normals: ... and 1424 more
+OBSERVE bake.TRACK_IMPORT WARN I10 Required empties: no item_box empty
+OBSERVE bake.TRACK_IMPORT PASS I11 Probe: probe at (9.000, -0.000, 2.224) (Blender) hits surface id 0 within 2.0 m
+OBSERVE bake.TRACK_IMPORT PASS I12 Triangle budget: 87351 collision triangles (ground 60149, walls 27202); visual 82 (observation; its budget is Track Art's)
+OBSERVE bake.TRACK_IMPORT PASS I13 Movers: 5 movers have valid shapes and keys
+OBSERVE bake.TRACK_IMPORT PASS I14 No collision nodes: 1932 nodes, none a collision or navigation node
+OBSERVE bake.TRACK_IMPORT PASS I15.input_authoring 253 gate(s), 4 route(s), 229 respawn(s)
+OBSERVE bake.TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+OBSERVE bake.TRACK_IMPORT PASS I15.input_settings valid
+OBSERVE bake.TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 5 mover(s)
+OBSERVE bake.TRACK_IMPORT PASS I15.gate_fields 253 gate(s)
+OBSERVE bake.TRACK_IMPORT PASS I15.next_links 256 link(s)
+OBSERVE bake.TRACK_IMPORT PASS I15.respawn_links 253 gate(s) name a respawn, 229 respawn(s)
+OBSERVE bake.TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+OBSERVE bake.TRACK_IMPORT PASS I15.key_agreement 250 group(s) agree
+OBSERVE bake.TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [46, 88, 132, 172, 214, 256, 298, 338, 378] once each
+OBSERVE bake.TRACK_IMPORT PASS I15.gate_sectors 256 sector(s) within 0.010 m
+OBSERVE bake.TRACK_IMPORT PASS I15.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+OBSERVE bake.TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+OBSERVE bake.TRACK_IMPORT PASS I15.areas 0 area(s)
+OBSERVE bake.TRACK_IMPORT PASS I15.routes 4 route(s), 1423 sample(s) every 1.000 m, 9 span(s)
+OBSERVE bake.TRACK_IMPORT PASS I15.respawn_progress 253 gate(s): no respawn is ahead of its gate
+OBSERVE bake.TRACK_IMPORT PASS I15.respawn_line 253 gate(s): no respawn lies across the line from its gate
+OBSERVE bake.TRACK_IMPORT PASS I15.respawn_ground 229 respawn(s) on road ground, none on a pad or ramp
+OBSERVE bake.TRACK_IMPORT PASS I15.respawn_clear 229 respawn(s) clear of 0 area(s) and 5 mover(s)
+OBSERVE bake.TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+OBSERVE bake.TRACK_IMPORT PASS I15.respawn_drop 203 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+OBSERVE bake.TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+OBSERVE bake.TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+OBSERVE bake.TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+OBSERVE bake.TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 35.000 m after the line
+OBSERVE bake.TRACK_IMPORT FAIL I16 Climbable: route main sample 972 at (-20.070, -76.945, 5.777) (Blender): the ground rises 5.827 m within one sample (over max_step_up 0.5 m, ADR-0003 probe_lift); put the step on the wall layer
+OBSERVE bake.TRACK_IMPORT RESULT FAIL 1513 fail, 0 not assessed, 1445 warn
+PASS compare.gates 253 gates: largest difference origin 0.0000 m, axis 0.0000, half-size 0.0000 m, s 0.5222 m (tolerance 3.22 m), basis 0.0280 deg (limit 0.10 deg); groups, keys, respawns and links identical; lap_length -0.1458 m
+PASS compare.routes 4 routes matched by id: largest sample position / span end difference 1.0000 m, s_main difference 1.0128 m (tolerance 3.22 m); kind, closed, branch_type, min_speed, min_boost, lane_count and lane offsets identical; main 1147 samples: position 0.1458 m (sample 1144), s_main 0.1458 m; village_lane 104 samples: position 0.0081 m (sample 86), s_main 0.0707 m; drawbridge 119 samples: position 0.0079 m (sample 112), s_main 0.0254 m; secret_passage 53 samples: position 0.6052 m (sample 50), s_main 1.0128 m
+PASS compare.surface_spans 9 spans: kinds and surface ids (span_ref) identical
+PASS compare.poses 229 respawns, 12 grid poses: largest origin difference 0.0000 m (tolerance 3.22 m), basis respawn 0.0198 deg, grid 0.0000 deg (limit 0.10 deg)
+PASS compare.surfaces ground 60149 triangles (blend source 60149; the generator bake 60231 = these + 82 exactly vertical ground faces moved to Visual), per surface {"boost_pad":454,"grass":313,"mud":108,"road":58316,"shallows":467,"slick":171,"trick_ramp":320} (blend source {"boost_pad":454,"grass":313,"mud":108,"road":58316,"shallows":467,"slick":171,"trick_ramp":320}); walls 27202 triangles (blend source 27202)
+PASS compare.geometry 87351 ground + wall triangles identical to the blend source (float32 corners, winding and surface / wall name); 0 unmatched in the package, 0 blend-source triangles left over
+FAIL compare.movers 5 movers: id, period, shape and solid identical; largest size difference 0.000000 m, key position difference 0.000602 m (limit 0.001 m), key rotation difference 180.0000 deg (limit 0.10 deg; ADR-0005 I13 limits) at the generator's key times
+PASS compare.collision_vs_generator the generator bake's 87433 triangles (ground 60231, walls 27202) == the package's 87351 ground + wall triangles + 82 Visual vertical faces, triangle for triangle (float32 corners, winding, surface / wall name); 0 unmatched, 0 generator triangles left over
+PASS unmirrored.mesh.load format_version 1; CourseRuntime.validate_packed accepts 253 gates, 4 routes, 12 grid poses
+PASS unmirrored.mesh.route_tables 4 routes: tables sized to their samples, s_main non-decreasing
+PASS unmirrored.mesh.span_next every route's span_next matches its spans
+PASS unmirrored.mesh.hint_arrays every route's hint arrays are empty or sized to its samples
+PASS unmirrored.mesh.step_up 1419 sample steps on the lines of 4 drivable routes rise at most 0.145 m (max_step_up 0.500 m, the smallest vehicle probe_lift)
+WARN unmirrored.mesh.step_up_road 15 of 21579 off-line road sample steps rise over max_step_up 0.500 m: route main sample 851 lateral +8.0 m at (-21.32603, 9.041904, 197.5305): the ground rises 9.219 m within one sample; route secret_passage sample 39 lateral -28.0 m at (-95.56982, 9.825823, 145.4298): the ground rises 0.667 m within one sample; route secret_passage sample 39 lateral -27.0 m at (-95.16399, 9.589723, 146.3438): the ground rises 0.655 m within one sample; route secret_passage sample 39 lateral -26.0 m at (-94.75816, 9.383492, 147.2577): the ground rises 0.667 m within one sample; route secret_passage sample 39 lateral -25.0 m at (-94.35232, 9.210534, 148.1716): the ground rises 0.702 m within one sample; and 10 more; on an authored track put them on the wall layer
+NOT_ASSESSED unmirrored.mesh.slope no slope limit in data/ADR: TrackImportLimits has no ground_max_slope_deg and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by mesh.step_up
+PASS unmirrored.mesh.key_groups 9 key groups besides group 0 [46, 88, 132, 172, 214, 256, 298, 338, 378] (at least 3)
+WARN unmirrored.mesh.main_gate_gap gates 202 -> 0 47.5 m apart; the main gate chain has 203 gates but 206 gates stand on the main line; 3 are not checked; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
+PASS unmirrored.mesh.main_gate_turn 203 main gates, consecutive gates turn at most 26.3 deg (limit 45.0 deg)
+PASS mirrored.mesh.load format_version 1; CourseRuntime.validate_packed accepts 253 gates, 4 routes, 12 grid poses
+PASS mirrored.mesh.route_tables 4 routes: tables sized to their samples, s_main non-decreasing
+PASS mirrored.mesh.span_next every route's span_next matches its spans
+PASS mirrored.mesh.hint_arrays every route's hint arrays are empty or sized to its samples
+PASS mirrored.mesh.step_up 1419 sample steps on the lines of 4 drivable routes rise at most 0.130 m (max_step_up 0.500 m, the smallest vehicle probe_lift)
+WARN mirrored.mesh.step_up_road 15 of 21579 off-line road sample steps rise over max_step_up 0.500 m: route main sample 851 lateral -8.0 m at (21.32603, 9.041905, 197.5305): the ground rises 9.219 m within one sample; route secret_passage sample 39 lateral +15.0 m at (90.29396, 8.034389, 157.3111): the ground rises 0.512 m within one sample; route secret_passage sample 39 lateral +16.0 m at (90.6998, 8.084535, 156.3972): the ground rises 0.570 m within one sample; route secret_passage sample 39 lateral +17.0 m at (91.10563, 8.150496, 155.4832): the ground rises 0.618 m within one sample; route secret_passage sample 39 lateral +18.0 m at (91.51147, 8.229795, 154.5693): the ground rises 0.653 m within one sample; and 10 more; on an authored track put them on the wall layer
+NOT_ASSESSED mirrored.mesh.slope no slope limit in data/ADR: TrackImportLimits has no ground_max_slope_deg and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by mesh.step_up
+PASS mirrored.mesh.key_groups 9 key groups besides group 0 [46, 88, 132, 172, 214, 256, 298, 338, 378] (at least 3)
+WARN mirrored.mesh.main_gate_gap gates 202 -> 0 47.5 m apart; the main gate chain has 203 gates but 206 gates stand on the main line; 3 are not checked; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
+PASS mirrored.mesh.main_gate_turn 203 main gates, consecutive gates turn at most 26.3 deg (limit 45.0 deg)
+RESULT FAIL: 1 fail, 0 not assessed (2 tolerated mesh.slope line(s), story 035 design)

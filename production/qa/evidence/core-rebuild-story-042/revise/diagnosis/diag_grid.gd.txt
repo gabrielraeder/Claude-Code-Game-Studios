@@ -1,0 +1,17 @@
+extends SceneTree
+# Story 042 revise LP9 (diagnosis): run from each Castle grid slot to the first corner (gate 7), generator course.
+func _initialize() -> void:
+	var c: CourseData = load("res://build/legacy_tracks/castle_circuit_blend_source_course.res") as CourseData
+	var r: CourseRoute = c.main_route()
+	var fwd: Vector3 = (c.gate_xform[1].origin - c.gate_xform[0].origin).normalized()
+	print("GRID first corner gate 7 s %.3f m; lap_length %.3f m" % [c.gate_s[7], c.lap_length])
+	for i in c.grid_pose.size():
+		var o: Vector3 = c.grid_pose[i].origin
+		var behind: float = -(o - c.gate_xform[0].origin).dot(fwd)
+		var best: int = 0
+		for k in r.pos.size():
+			if r.pos[k].distance_to(o) < r.pos[best].distance_to(o):
+				best = k
+		var along: float = c.lap_length - r.s_main[best] if r.s_main[best] > c.lap_length * 0.5 else -r.s_main[best]
+		print("GRID slot %d: %.2f m behind the line (gate 0 axis), %.2f m along main; run to the first corner %.2f m" % [i, behind, along, along + c.gate_s[7]])
+	quit(0)

@@ -1,0 +1,16 @@
+# 8cbdd97a8fafcfb508dab7ad42549f3ccf439914
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+GRID first corner gate 7 s 35.015 m; lap_length 1145.875 m
+GRID slot 0: 6.02 m behind the line (gate 0 axis), 5.87 m along main; run to the first corner 40.89 m
+GRID slot 1: 6.02 m behind the line (gate 0 axis), 5.87 m along main; run to the first corner 40.89 m
+GRID slot 2: 14.02 m behind the line (gate 0 axis), 13.87 m along main; run to the first corner 48.89 m
+GRID slot 3: 14.02 m behind the line (gate 0 axis), 13.87 m along main; run to the first corner 48.89 m
+GRID slot 4: 22.02 m behind the line (gate 0 axis), 21.87 m along main; run to the first corner 56.89 m
+GRID slot 5: 22.02 m behind the line (gate 0 axis), 21.87 m along main; run to the first corner 56.89 m
+GRID slot 6: 30.02 m behind the line (gate 0 axis), 29.87 m along main; run to the first corner 64.89 m
+GRID slot 7: 30.02 m behind the line (gate 0 axis), 29.87 m along main; run to the first corner 64.89 m
+GRID slot 8: 38.01 m behind the line (gate 0 axis), 37.87 m along main; run to the first corner 72.89 m
+GRID slot 9: 38.01 m behind the line (gate 0 axis), 37.87 m along main; run to the first corner 72.89 m
+GRID slot 10: 46.01 m behind the line (gate 0 axis), 45.87 m along main; run to the first corner 80.89 m
+GRID slot 11: 46.01 m behind the line (gate 0 axis), 45.87 m along main; run to the first corner 80.89 m
