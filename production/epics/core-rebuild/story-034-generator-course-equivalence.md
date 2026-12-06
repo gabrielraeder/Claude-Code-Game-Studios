@@ -51,13 +51,13 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Files changed by the implementation (commits de77cd6c, 7de68282, 56f30055).*
 
-- `tools/legacy_test_bake.gd` (course half)
-- `tests/integration/course/generator_course_equivalence_test.gd` (new)
-- `production/qa/evidence/core-rebuild-story-034/` (equivalence report)
-
----
+- `tools/legacy_test_bake.gd`: the course half (build_course, course_authoring, print_course, `--course-out`).
+- `tools/course_equivalence.gd` (new): the equivalence oracle, plus the AC10 `--make-main-line` and `--three-laps` modes.
+- `tools/parity/course_equivalence.json` (new): the equivalence tolerance and its derivation.
+- `tests/integration/course/generator_course_equivalence_test.gd` (new): the fixture course in process, plus checks on the retained real-track outputs.
+- `production/qa/evidence/core-rebuild-story-034/`: README.md (the equivalence report and branch diagnosis), `oracle/` (the run of record), `three_laps/` (AC10), `analysis/`, `gates/`, `mutation/`.
 
 ## QA Test Cases
 

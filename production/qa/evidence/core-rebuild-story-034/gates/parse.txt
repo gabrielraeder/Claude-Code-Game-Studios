@@ -1,0 +1,18 @@
+HEAD 56f30055c782f6b523b8f41a49b8f516e96c52e2
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+?? src/pipeline/loaded_track.gd
+?? src/pipeline/track_loader.gd
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/integration/pipeline/track_loader_test.gd
+?? tools/track_build.sh
+---
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/legacy_test_bake.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/course_equivalence.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/course/generator_course_equivalence_test.gd

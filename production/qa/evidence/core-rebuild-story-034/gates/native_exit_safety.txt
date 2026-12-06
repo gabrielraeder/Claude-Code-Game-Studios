@@ -1,0 +1,15 @@
+HEAD 56f30055c782f6b523b8f41a49b8f516e96c52e2
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+?? src/pipeline/loaded_track.gd
+?? src/pipeline/track_loader.gd
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/integration/pipeline/track_loader_test.gd
+?? tools/track_build.sh
+---
+PASS native_exit exit_clean (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit exit_rid (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit negative control exit_leak is caught (1 leak line(s) in production/qa/evidence/core-rebuild-story-034/gates/exit_safety/exit_leak.txt: WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).)
+PASS native_exit collision (exit 0, sentinel seen, no ERROR: line, no leak line; CollisionQuery + QueryCursor + hits held at quit)
+PASS native_exit race_sim (exit 0, sentinel seen, no ERROR: line, no leak line; body-built RaceSim + CollisionQuery held at quit)
+exit 0
