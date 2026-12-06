@@ -41,3 +41,19 @@ Story 039 implemented the hash and proposed the text (`production/epics/core-reb
 
 1. **Accept whole-file hashing (Recommended):** records what is built; revisit if re-import time hurts.
 2. **Bake-read field digest:** fewer re-imports; code change in `track_baker.gd` and a maintenance rule.
+
+## Addendum (story 040 revise, 2026-12-06): `collision_format_version` in `TrackPackage`
+
+- **What was built:** story 040's lead-programmer review (LP4) found that an exported build skips the
+  `bake_key` check, so a package with an old collision layout got a generic layout error instead of
+  "re-import". The revise added `@export var collision_format_version: int = 0` to
+  `src/pipeline/track_package.gd`, set by `track_baker.gd`, and `TrackLoader` refuses a mismatch with
+  "collision format_version N, current M; re-import <glb>" (commit b13cf03d).
+- **Why it is here:** it adds a field to the package format ADR-0005 §6 lists. Coordinator decision
+  under the owner's delegation, for owner review; the ADR text is not edited.
+- **Proposed §6 text:** add to the package fields: "`collision_format_version` (int): the
+  `TrackCollisionData` format the package was baked with; the loader refuses a mismatch and names a
+  re-import."
+- **Consequences:** every `.track.res` baked before b13cf03d reads 0 and is refused until re-imported
+  (packages are gitignored build outputs). `BAKER_VERSION` was not bumped.
+- **Owner choices:** keep the field (Recommended) / drop it and rely on `bake_key` in the editor only.
