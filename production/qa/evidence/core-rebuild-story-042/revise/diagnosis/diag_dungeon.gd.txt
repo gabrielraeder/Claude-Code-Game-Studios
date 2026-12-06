@@ -1,0 +1,118 @@
+extends SceneTree
+# Story 042 revise, QL G7 (diagnosis): Dungeon Depths replicas of I9, I15.first_corner and I16 on the story-034
+# generator bake and course (what a Dungeon package would hold; no .blend exists: build_source refuses areas).
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Builder = preload("res://src/core/course/course_builder.gd")
+const WALL_DIST: float = 30.0   # TrackImportLimits.wall_route_max_dist_m (shipped)
+const WALL_DY: float = 5.0      # TrackImportLimits.wall_route_max_dy_m (shipped)
+const MAX_STEP: float = 0.5     # I16 max_step_up (smallest probe_lift)
+const OFF: float = 0.001        # the proposed I16 offset
+const CELL: float = 25.0
+const REACH: int = 3
+var _grid: Dictionary = {}
+
+func _initialize() -> void:
+	var track: String = "dungeon_depths"
+	var doc: Dictionary = Bake.load_doc("res://build/legacy_tracks/%s.json" % track)
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var baked: Bake.BakeResult = Bake.bake_doc(doc, surfaces, walls)
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
+	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, surfaces, null, track)
+	print("DUNGEON course problem '%s'" % cb.problem)
+	for line in cb.result.lines:
+		if String(line.text()).contains("first_corner"):
+			print("DUNGEON %s" % line.text())
+	var settings: CourseBuildSettings = Bake.legacy_settings(track)
+	var samples: PackedVector3Array = _BakeChecks.route_samples(cb.authoring, settings.sample_spacing_m)
+	for p in samples:
+		var k: Vector2i = Vector2i(floori(p.x / CELL), floori(p.z / CELL))
+		if not _grid.has(k):
+			_grid[k] = PackedVector3Array()
+		_grid[k].append(p)
+	# I9 replica.
+	var n: int = 0
+	var fails: int = 0
+	var max_f: float = 0.0
+	var none: int = 0
+	var flipped_fail: int = 0
+	var all_max: float = 0.0
+	var over25: int = 0
+	for w in baked.data.wall_faces.size():
+		var f: PackedVector3Array = baked.data.wall_faces[w]
+		for i in range(0, f.size() - 2, 3):
+			var nrm: Vector3 = (f[i + 2] - f[i]).cross(f[i + 1] - f[i])
+			if not (nrm.length() > 1e-12):
+				continue
+			nrm = nrm.normalized()
+			n += 1
+			var c: Vector3 = (f[i] + f[i + 1] + f[i + 2]) / 3.0
+			var d: float = _front(samples, c, nrm)
+			if not is_inf(d):
+				all_max = maxf(all_max, d)
+				if d > 25.0:
+					over25 += 1
+			if d <= WALL_DIST:
+				continue
+			fails += 1
+			if is_inf(d):
+				none += 1
+			else:
+				max_f = maxf(max_f, d)
+			if not (_front(samples, c, -nrm) <= WALL_DIST):
+				flipped_fail += 1
+	print("DUNGEON I9 replica (generator walls, %d route samples): %d of %d wall triangles FAIL at %.0f m; largest nearest-in-front %.3f m; %d with no in-front sample; %d would still FAIL flipped" % [samples.size(), fails, n, WALL_DIST, max_f, none, flipped_fail])
+	print("DUNGEON I9 margin: largest nearest-in-front distance over all walls %.3f m; %d walls between 25 m and the limit" % [all_max, over25])
+	# I16 replica: single straight-down cast per densified sample, rises over MAX_STEP; and with the 5-cast max.
+	var cursor := QueryCursor.new()
+	var hit := GroundHit.new()
+	var rises1: int = 0
+	var rises5: int = 0
+	var first: String = ""
+	for r in cb.authoring.routes:
+		if r.kind == &"item":
+			continue
+		var smp: PackedVector3Array = _BakeChecks.densify(r.points, r.closed or r.kind == &"main", settings.sample_spacing_m)
+		var prev1: float = NAN
+		var prev5: float = NAN
+		for i in smp.size():
+			var y1: float = _cast(checked.query, cursor, hit, smp[i], settings)
+			var y5: float = y1
+			for o: Vector3 in [Vector3(OFF, 0, 0), Vector3(-OFF, 0, 0), Vector3(0, 0, OFF), Vector3(0, 0, -OFF)]:
+				var yo: float = _cast(checked.query, cursor, hit, smp[i] + o, settings)
+				if not is_nan(yo) and (is_nan(y5) or yo > y5):
+					y5 = yo
+			if not is_nan(prev1) and not is_nan(y1) and y1 - prev1 > MAX_STEP:
+				rises1 += 1
+				if first.is_empty():
+					first = "route %s sample %d at %s rises %.3f m" % [r.id, i, smp[i], y1 - prev1]
+			if not is_nan(prev5) and not is_nan(y5) and y5 - prev5 > MAX_STEP:
+				rises5 += 1
+			prev1 = y1
+			prev5 = y5
+	print("DUNGEON I16 replica: %d rises over %.1f m with one straight-down cast%s; %d with the highest of five casts (+-%.3f m)" % [rises1, MAX_STEP, "" if first.is_empty() else " (first: " + first + ")", rises5, OFF])
+	checked.query.dispose()
+	quit(0)
+
+func _cast(q: CollisionQuery, cursor: QueryCursor, hit: GroundHit, p: Vector3, s: CourseBuildSettings) -> float:
+	if q.cast_ground(cursor, p + Vector3.UP * s.ground_cast_up_m, Vector3.DOWN, s.ground_cast_up_m + s.ground_cast_down_m, _Builder.BAKE_T, hit):
+		return hit.point.y
+	return NAN
+
+func _front(samples: PackedVector3Array, c: Vector3, nrm: Vector3) -> float:
+	var home: Vector2i = Vector2i(floori(c.x / CELL), floori(c.z / CELL))
+	var best: float = INF
+	for dx in range(-REACH, REACH + 1):
+		for dz in range(-REACH, REACH + 1):
+			for p: Vector3 in _grid.get(home + Vector2i(dx, dz), PackedVector3Array()):
+				var d: Vector3 = p - c
+				if absf(d.y) <= WALL_DY and d.dot(nrm) > 0.0:
+					best = minf(best, d.length())
+	if best <= REACH * CELL:
+		return best
+	for p in samples:
+		var d: Vector3 = p - c
+		if absf(d.y) <= WALL_DY and d.dot(nrm) > 0.0:
+			best = minf(best, d.length())
+	return best

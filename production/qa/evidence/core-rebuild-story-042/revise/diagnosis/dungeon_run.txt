@@ -1,0 +1,9 @@
+# 5b5daf3dc6858e300aeacf0b23eb426c47d98eb0
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+EXPORTED dungeon_depths -> C:/writechoice/Claude-Code-Game-Studios/build/legacy_tracks/dungeon_depths.json (510125 bytes; 5 paths, main 1095.6 m, 1 ramps, 3 pads, 4 zones, 4 hazards, 4 movers)
+DUNGEON course problem ''
+DUNGEON PASS first_corner 1 first corner(s), each at least 21.200 m after the line
+DUNGEON I9 replica (generator walls, 2688 route samples): 0 of 23366 wall triangles FAIL at 30 m; largest nearest-in-front 0.000 m; 0 with no in-front sample; 0 would still FAIL flipped
+DUNGEON I9 margin: largest nearest-in-front distance over all walls 26.965 m; 46 walls between 25 m and the limit
+DUNGEON I16 replica: 0 rises over 0.5 m with one straight-down cast; 0 with the highest of five casts (+-0.001 m)

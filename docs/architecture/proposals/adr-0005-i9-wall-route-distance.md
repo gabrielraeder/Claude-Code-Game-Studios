@@ -50,7 +50,7 @@ The bootstrap side (a story-042 follow-up once this is decided, not done now): `
 - **Code:** I9 reads the per-track, per-mesh value when present (the loader of `adr-0004-per-track-first-corner.md`); unit tests for listed / unlisted track, listed / unlisted mesh, raise-only. A pipeline story owns it.
 - **Power:** unchanged on every authored track (30 m). On Castle the other 25 691 walls stay at 30 m, so I9 still catches a flipped wall there 11 261 times in 27 202 (41.4%, all of them outside the wide mesh); within the 1 511 wide-opening triangles it has little power at any limit (950 cannot be classified even at 30 m). With a whole-track waiver (option 2) Castle would drop to 21.5%.
 - **`bake_key`:** only the applied value is hashed into Castle's `bake_key` (shared schema rule); other packages unchanged. **Golden hash:** unaffected (import check only).
-- **Unverified:** Dungeon Depths has not been measured (no generator course on this machine; story 061, QL G7); its figures may need their own mesh entry.
+- **Dungeon Depths** (replica on the story-034 generator bake and course, `production/qa/evidence/core-rebuild-story-042/revise/diagnosis/dungeon_run.txt`): **0** of 23 366 wall triangles FAIL at 30 m; the largest nearest-in-front distance is 26.965 m (46 walls between 25 m and 30 m). So Dungeon needs no I9 waiver. Unverified: a replica, not the importer (on Castle the replica and the importer differed by 9 triangles, all within 0.25 m of the limit; Dungeon's margin is 3 m).
 
 ## Alternatives considered
 

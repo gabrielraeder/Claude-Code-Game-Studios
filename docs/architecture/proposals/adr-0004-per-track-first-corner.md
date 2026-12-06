@@ -9,7 +9,7 @@
 GDD §3.5.5 rule 2 and AC9 ask for the first corner (the first gate turning more than 15° from gate 0) at least 60 m after the line. The GDD marks that number a proposal: "INTENT UNKNOWN: frozen Castle's first-corner distance is not in the files". The frozen tracks turn earlier, and the line cannot move without breaking the golden `s` (story 034):
 
 - Castle Circuit: gate 7 at s 35.015 m (generator course), 35.014 m (Blender pipeline).
-- Dungeon Depths: gate 4 at s 21.223 m (generator course).
+- Dungeon Depths: gate 4 at s 21.223 m (generator course); re-checked 2026-12-06 (`production/qa/evidence/core-rebuild-story-042/revise/diagnosis/dungeon_run.txt`): the generator course passes `first_corner` at 21.200 m. Dungeon's I9 and I16 replicas show no other blocker, so this waiver is the only one Dungeon needs.
 
 Story 034 waived this for the generator-course path only: `tools/parity/course_equivalence.json` `legacy_waivers.first_corner_min_m` (Castle 35.0, Dungeon 21.2: the measured value rounded down to 0.1 m, so the check still runs at the frozen geometry), read only by `tools/legacy_test_bake.gd`.
 

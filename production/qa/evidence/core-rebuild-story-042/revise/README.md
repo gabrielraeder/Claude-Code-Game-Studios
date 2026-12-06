@@ -27,7 +27,7 @@ is kept as it was; the run of record (`../run_of_record/`) was re-run by this re
 | LP8 paths and ADR drift | fixed: AC1 path flat; drift noted in `docs/architecture/proposals/README.md`; D11 | story, proposals README |
 | Engine 1-6 | fixed (flag comment, header sentence, integer divisions, packed appends, typed query, renames); 7 no defect | tools, suite |
 | G8 | fixed: last pass on the restored files is `mutation/m0.txt`; 971 vs 972 sentence in the story | here, story |
-| G7 Dungeon replicas | **open** (no Dungeon extractor JSON or generator course on this machine; story 061) | story "Open" |
+| G7 Dungeon replicas | fixed as replicas on the generator bake: I9 0 FAIL (largest 26.965 m), I16 0 rises, first corner needs the 21.2 m waiver; one line per proposal (importer run impossible until areas are supported, story 061) | `diagnosis/dungeon_run.txt` |
 
 ## Gates (all at HEAD 00f2327e, headed with `git status --short src tests tools native`)
 

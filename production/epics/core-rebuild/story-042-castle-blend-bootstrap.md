@@ -146,4 +146,6 @@ After the LP, QL and engine reviews (`LP1`-`LP11`, `G1`-`G8`, engine 1-7). Story
 - Engine review: 1 (flag origin commented), 2 (header sentence), 3 (integer divisions), 4 (`PackedFloat64Array` appends), 5 (`CollisionQuery` typed), 6 (renamed shadowing names) fixed; 7 no defect.
 - G8: the evidence README cites the mutation control `revise/mutation/m0.txt` as the last pass on the restored files. Sample numbering: the I16 FAIL line names sample 972 (the rise from 971 to 972); the miss itself is at sample 971.
 
-**Open.** G7 (Dungeon Depths replicas for I9, first corner and I16): not run (no Dungeon extractor JSON or generator course on this machine; story 061). D6's drive check (story 050). The engine-programmer measurement story for the `cast_ground` point miss (to be raised by the coordinator).
+- G7 (Dungeon Depths replicas, `revise/diagnosis/dungeon_run.txt`, on the story-034 generator bake): I9 0 FAIL at 30 m (largest 26.965 m), I16 0 rises (one cast and five), first corner passes only at the 21.2 m waiver. One line added to each proposal. Replicas, not the importer (Dungeon cannot be bootstrapped until the blend source carries areas, story 061).
+
+**Open.** D6's drive check (story 050). The engine-programmer measurement story for the `cast_ground` point miss (to be raised by the coordinator).
