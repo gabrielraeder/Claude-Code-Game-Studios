@@ -1,0 +1,27 @@
+# HEAD 8e3637bd446b3e4a2a3779e08a81d9b33cec0a81
+#    M tools/parity/parity_config.json
+#    M tools/regression.sh
+#   ?? tests/integration/course/mesh_track_check_test.gd
+#   ?? tests/integration/course/mesh_track_check_test.gd.uid
+#   ?? tests/integration/drive_test/
+#   ?? tests/integration/pipeline/fresh_clone_import_test.gd
+#   ?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+#   ?? tools/blender/make_test_track.py
+#   ?? tools/ci/
+#   ?? tools/drive_test/
+#   ?? tools/track_check_mesh.gd
+#   ?? tools/track_check_mesh.gd.uid
+#   ?? tools/track_check_mesh.json
+M1 step limit +1 m | named killer test_step_up_rise_over_probe_lift_fails_and_names_the_sample | suite exit 100 | failed: test_step_up_rise_over_probe_lift_fails_and_names_the_sample 
+M2 largest probe_lift | named killer test_step_up_limit_is_the_smallest_vehicle_probe_lift | suite exit 100 | failed: test_step_up_limit_is_the_smallest_vehicle_probe_lift 
+M3 slope limit +90 | named killer test_slope_field_in_data_is_picked_up_and_checked | suite exit 100 | failed: test_slope_field_in_data_is_picked_up_and_checked 
+M4 key groups off by one | named killer test_key_groups_warns_below_three_and_passes_at_three | suite exit 100 | failed: test_key_groups_warns_below_three_and_passes_at_three 
+M5 gap limit x2 | named killer test_main_gate_gap_warns_over_25_m | suite exit 100 | failed: test_main_gate_gap_warns_over_25_m 
+M6 turn limit 90 | named killer test_main_gate_turn_warns_over_45_deg | suite exit 100 | failed: test_main_gate_turn_warns_over_45_deg 
+M7 chain takes first link | named killer test_main_gate_chain_follows_main_at_a_fork | suite exit 100 | failed: test_main_gate_chain_follows_main_at_a_fork 
+M8 span_next never compared | named killer test_span_next_and_hint_arrays_fail_on_inconsistent_tables | suite exit 100 | failed: test_span_next_and_hint_arrays_fail_on_inconsistent_tables 
+M9 lanes past the right edge | named killer test_mover_hits_and_off_road_lanes_are_not_ground_samples | suite exit 0 | failed: NONE (survived)
+M10 mover hits count as ground | named killer test_mover_hits_and_off_road_lanes_are_not_ground_samples | suite exit 100 | failed: test_mover_hits_and_off_road_lanes_are_not_ground_samples 
+M11 no native load check | named killer test_load_check_fails_on_gate_0_out_of_group_0 | suite exit 100 | failed: test_load_check_fails_on_gate_0_out_of_group_0 
+M12 s_main order unchecked | named killer test_route_tables_fail_on_a_short_table | suite exit 100 | failed: test_route_tables_fail_on_a_short_table 
+restored: tools/track_check_mesh.gd equals the pre-mutation copy

@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # One regression command for the frozen 2.5D game (core-rebuild story 001).
 # Runs, sequentially: the core boundary greps (tools/core_greps.sh, core-rebuild story 006),
-# track_check on both tracks, the shell tests (bot race, online items, kart bump, a short online
+# track_check on both tracks, the mesh track_check on both generator-baked tracks (core-rebuild story 035), the shell tests (bot race, online items, kart bump, a short online
 # stress race), the golden-trace capture and the trace compare.
 # Prints one "PASS <check>" or "FAIL <check> (reason)" line per check, a "WARN ..." line for a
 # known intermittent behaviour of the frozen game, and a final RESULT line:
-#   RESULT PASS (10/10 checks) warnings=W              every check ran and passed (exit 0)
-#   RESULT PARTIAL PASS (n/10: names) warnings=W      a CHECKS subset ran and passed (exit 0)
-#   RESULT FAIL: k check(s) failed (n/10: names) warnings=W                       (exit 1)
+#   RESULT PASS (11/11 checks) warnings=W              every check ran and passed (exit 0)
+#   RESULT PARTIAL PASS (n/11: names) warnings=W      a CHECKS subset ran and passed (exit 0)
+#   RESULT FAIL: k check(s) failed (n/11: names) warnings=W                       (exit 1)
 # Exit 2 on bad usage (unknown CHECKS name, existing outdir, reserved port).
 #
 # Usage: tools/regression.sh [outdir (must not exist)]
 #   default outdir: production/qa/regression/<date>-<time> (logs of every check)
 # Env: GODOT (console exe), PORT (default 24690; 24680 is refused), GOLDEN (trace folder to
 #      compare with, default the story-001 golden set), RACE_SEED (bot races in the capture),
-#      CHECKS (space-separated subset of: native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces;
+#      CHECKS (space-separated subset of: native_check native_exit native_negative core_greps track_check track_check_mesh bot_race item_net bump net_stress traces;
 #      default all; a full run takes about 10 minutes, so a subset helps when time-boxed).
 # Only starts its own Godot processes, and only the shell tests' own watchdogs stop them.
 set -u
@@ -24,8 +24,8 @@ export GODOT="${GODOT:-C:/Godot/Godot_v4.8-beta3_win64_console.exe}"
 export PORT="${PORT:-24690}"
 if [ "$PORT" = 24680 ]; then echo "port 24680 is reserved for play sessions" >&2; exit 2; fi
 # Every check this script knows, in run order.
-ALL_CHECKS="native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces"
-TOTAL_CHECKS=10
+ALL_CHECKS="native_check native_exit native_negative core_greps track_check track_check_mesh bot_race item_net bump net_stress traces"
+TOTAL_CHECKS=11
 CHECKS="${CHECKS:-$ALL_CHECKS}"
 bad=""
 n_checks=0
@@ -113,6 +113,20 @@ for track in castle_circuit dungeon_depths; do
 	ok=1; [ $code = 0 ] && [ "$errs" = 0 ] && [ "$all_pass" = 1 ] && ok=0
 	result "track_check $track" $ok \
 		"exit $code, script errors $errs, $(grep -c '^FAIL' "$log") FAIL lines, $all_pass '== ALL PASS ==' lines, see track_check_$track.log"
+done
+fi
+
+# Story 035: the mesh track_check (tools/track_check_mesh.gd) on the generator-baked tracks: the CourseBuilder lines
+# plus the sampled checks (ADR-0004 section 13, ADR-0003 section 5 step-up rule). It reads build/legacy_tracks/<track>.json
+# (tools/legacy_track_export.gd) and bakes its collision (about 100 s per track).
+if want track_check_mesh; then
+for track in castle_circuit dungeon_depths; do
+	log="$OUT/track_check_mesh_$track.log"
+	timeout "$TRACK_CHECK_TIMEOUT" "$GODOT" --headless --path . -s res://tools/track_check_mesh.gd -- --track="$track" 		> "$log" 2>&1
+	code=$?; errs=$(script_errors "$log")
+	res_pass=$(grep -c '^RESULT PASS' "$log")
+	ok=1; [ $code = 0 ] && [ "$errs" = 0 ] && [ "$res_pass" = 1 ] && ok=0
+	result "track_check_mesh $track" $ok 		"exit $code, script errors $errs, $(grep -c '^FAIL' "$log") FAIL lines, $(grep -c '^WARN' "$log") WARN lines, $res_pass 'RESULT PASS' lines, see track_check_mesh_$track.log"
 done
 fi
 

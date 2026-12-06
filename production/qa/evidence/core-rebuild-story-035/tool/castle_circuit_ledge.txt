@@ -1,0 +1,50 @@
+# HEAD 8e3637bd446b3e4a2a3779e08a81d9b33cec0a81
+# git status --short src tests tools native:
+#    M tools/parity/parity_config.json
+#    M tools/regression.sh
+#   ?? tests/integration/course/mesh_track_check_test.gd
+#   ?? tests/integration/course/mesh_track_check_test.gd.uid
+#   ?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+#   ?? tools/track_check_mesh.gd
+#   ?? tools/track_check_mesh.gd.uid
+#   ?? tools/track_check_mesh.json
+# cmd: godot --headless --path . -s res://tools/track_check_mesh.gd -- --track=castle_circuit --ledge=main:10:0.6
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+NOTE ledge copy: route main along 10.50 - 14.50 m, top y 1.027 (0.600 m over the ground at sample 11), 22 m wide, surface 0
+PASS builder.input_authoring 253 gate(s), 4 route(s), 229 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 5 mover(s)
+PASS builder.gate_fields 253 gate(s)
+PASS builder.next_links 256 link(s)
+PASS builder.respawn_links 253 gate(s) name a respawn, 229 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 250 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [46, 88, 132, 172, 214, 256, 298, 338, 378] once each
+PASS builder.gate_sectors 256 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 4 route(s), 1423 sample(s) every 1.000 m, 9 span(s)
+PASS builder.respawn_progress 253 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 253 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 229 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 229 respawn(s) clear of 0 area(s) and 5 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 203 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 35.000 m after the line
+PASS mesh.load format_version 1; CourseRuntime.validate_packed accepts 253 gates, 4 routes, 12 grid poses
+PASS mesh.route_tables 4 routes: tables sized to their samples, s_main non-decreasing
+PASS mesh.span_next every route's span_next matches its spans
+PASS mesh.hint_arrays every route's hint arrays are empty or sized to its samples
+FAIL mesh.step_up route main sample 11 lateral +0.0 m at (19.98855, 1.027406, 0.0): the ground rises 0.613 m within one sample (over max_step_up 0.500 m, the smallest vehicle probe_lift, ADR-0003 section 5); put the step on the wall layer
+WARN mesh.step_up_road 34 of 21567 off-line road sample steps rise over max_step_up 0.500 m: route main sample 11 lateral -10.0 m at (19.98855, 1.027406, -10.0): the ground rises 0.613 m within one sample; route main sample 11 lateral -9.0 m at (19.98855, 1.027406, -9.0): the ground rises 0.613 m within one sample; route main sample 11 lateral -8.0 m at (19.98855, 1.027406, -8.0): the ground rises 0.613 m within one sample; route main sample 11 lateral -7.0 m at (19.98855, 1.027406, -7.0): the ground rises 0.613 m within one sample; route main sample 11 lateral -6.0 m at (19.98855, 1.027406, -6.0): the ground rises 0.613 m within one sample; and 29 more; on an authored track put them on the wall layer
+NOT_ASSESSED mesh.slope no slope limit in data/ADR: TrackImportLimits has no ground_max_slope_deg and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by mesh.step_up
+PASS mesh.key_groups 9 key groups besides group 0 [46, 88, 132, 172, 214, 256, 298, 338, 378] (at least 3)
+WARN mesh.main_gate_gap gates 202 -> 0 47.5 m apart; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
+PASS mesh.main_gate_turn 203 main gates, consecutive gates turn at most 26.3 deg (limit 45.0 deg)
+RESULT FAIL: track_check_mesh castle_circuit (copy: ledge main:10:0.6), 31 PASS, 2 WARN, 1 NOT_ASSESSED, 1 FAIL

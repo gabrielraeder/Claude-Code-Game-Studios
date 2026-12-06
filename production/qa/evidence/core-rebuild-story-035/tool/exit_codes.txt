@@ -1,0 +1,4 @@
+castle_circuit 0
+dungeon_depths 0
+castle_circuit_remove_gate 1
+castle_circuit_ledge 1

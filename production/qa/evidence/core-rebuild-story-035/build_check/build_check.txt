@@ -1,0 +1,22 @@
+# HEAD 8e3637bd446b3e4a2a3779e08a81d9b33cec0a81
+# git status --short src tests tools native:
+#    M tools/parity/parity_config.json
+#    M tools/regression.sh
+#   ?? tests/integration/course/mesh_track_check_test.gd
+#   ?? tests/integration/course/mesh_track_check_test.gd.uid
+#   ?? tests/integration/drive_test/
+#   ?? tests/integration/pipeline/fresh_clone_import_test.gd
+#   ?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+#   ?? tools/blender/make_test_track.py
+#   ?? tools/ci/
+#   ?? tools/drive_test/
+#   ?? tools/track_check_mesh.gd
+#   ?? tools/track_check_mesh.gd.uid
+#   ?? tools/track_check_mesh.json
+SH d721950dcf8c5217e32554c38cfca04bccedf7af01ee3b8cb1ba7000e1f6c5b3
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+exit 0

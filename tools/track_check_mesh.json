@@ -1,0 +1,7 @@
+{
+  "_doc": "Thresholds of tools/track_check_mesh.gd's proposal WARN lines (core-rebuild story 035). They are design/gdd/course-data.md section 8 AC4 and AC5, which cite the proposal sections 3.5.2 (key groups) and 3.5.1 (gate spacing and turn); the GDD lists them as owner open decisions 1 and 2, so they WARN, never FAIL. The step-up limit is not here: it is ADR-0003 probe_lift, read from the vehicle data. The slope limit is not here either: it is read from the optional TrackImportLimits field ground_max_slope_deg when that field exists (proposed by docs/architecture/proposals/adr-0003-slope-limit.md, not approved; none today, story 039 decision D5).",
+  "min_key_groups": 3,
+  "max_main_gate_gap_m": 25.0,
+  "max_main_gate_turn_deg": 45.0,
+  "source": "design/gdd/course-data.md section 8 AC4 (at least 3 key groups besides group 0), AC5 (consecutive main gates at most 25 m apart, turning at most 45 degrees)"
+}
