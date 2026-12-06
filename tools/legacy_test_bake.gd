@@ -11,7 +11,11 @@ extends SceneTree
 ##   godot --headless --path . -s res://tools/legacy_test_bake.gd -- [--in=DIR] [--tracks=a,b]
 ## For each track: bakes, builds the query through CollisionBootCheck.checked_query (the only
 ## construction path; it runs the story-006 load checks), does the same for the mirrored data,
-## disposes both and prints PASS / FAIL lines. Exit 0 when every track passes, else 1.
+## disposes both and prints PASS / FAIL lines. Then the course half (story 034, at the end of this
+## file): authors a CourseAuthoring from the same JSON, has CourseBuilder bake it against the query and
+## prints every check line as COURSE <verdict> <check> <message>; a FAIL or NOT_ASSESSED line fails the
+## track. --course-out=DIR also saves the CourseData as DIR/<track>_course.res. Exit 0 when every
+## track passes, else 1.
 ## From code (tests, tools/spline_mesh_equivalence.gd), the static API:
 ## [codeblock]
 ## const Bake = preload("res://tools/legacy_test_bake.gd")
@@ -563,11 +567,14 @@ class DeckCtx:
 func _initialize() -> void:
 	var in_dir: String = DEFAULT_IN
 	var tracks: PackedStringArray = DEFAULT_TRACKS
+	var course_out: String = ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--in="):
 			in_dir = arg.substr(5)
 		elif arg.begins_with("--tracks="):
 			tracks = arg.substr(9).split(",", false)
+		elif arg.begins_with("--course-out="):
+			course_out = arg.substr(13)
 	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
 	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
 	if surfaces == null or walls == null:
@@ -642,11 +649,36 @@ func _initialize() -> void:
 						print("FAIL %s: wall-chord closure, %d of %d probes pass a chord by more than %.3f m: %s" % [id, int(wc["open"]), int(wc["probes"]), WALL_CLOSURE_TOL, wc["listed"]])
 						failures += 1
 					print("TIME %s: bake %.1f s, footprint sweep %.1f s, wall closure %.1f s" % [id, bake_s, float(t2 - t1) / 1000.0, float(Time.get_ticks_msec() - t2) / 1000.0])
+					failures += print_course(id, doc, baked, checked.query, surfaces, course_out)
 				checked.query.dispose()
 			else:
 				print("FAIL %s %s: %s" % [id, variant, checked.problem])
 				failures += 1
 	quit(0 if failures == 0 else 1)
+
+
+## Course half of the run: builds the course of [param doc] on [param query], prints the oracle's counts and every
+## builder line (COURSE <line>), saves the CourseData to [param course_out]/<id>_course.res when that is set. Returns
+## 1 when the course could not be authored or a line is FAIL or NOT_ASSESSED, else 0.
+static func print_course(id: String, doc: Dictionary, baked: BakeResult, query: CollisionQuery, surfaces: SurfaceSet,
+		course_out: String) -> int:
+	var cb: CourseBuild = build_course(doc, baked, query, surfaces)
+	if not cb.problem.is_empty():
+		print("FAIL %s course: %s" % [id, cb.problem])
+		return 1
+	print("COURSE %s: %s" % [id, JSON.stringify(cb.stats)])
+	for line in cb.result.lines:
+		print("COURSE %s" % line.text())
+	if not cb.result.ok():
+		print("FAIL %s course: a CourseBuilder line is FAIL or NOT_ASSESSED" % id)
+		return 1
+	print("PASS %s course: %d CourseBuilder lines, none FAIL or NOT_ASSESSED" % [id, cb.result.lines.size()])
+	if not course_out.is_empty():
+		var path: String = course_out.path_join("%s_course.res" % id)
+		var err: Error = ResourceSaver.save(cb.result.course, path)
+		print("%s %s course saved to %s (error %d)" % ["PASS" if err == OK else "FAIL", id, path, err])
+		return 0 if err == OK else 1
+	return 0
 
 
 ## ADR-0005 I12 on [param baked]: "PASS", "WARN" or "FAIL" followed by the ground + wall count
@@ -2755,3 +2787,624 @@ static func _mover_from(m: Dictionary, id: int, deck_thickness: float, road_id: 
 static func _road_basis(t2: Vector2) -> Basis:
 	var x: Vector3 = Vector3(-t2.y, 0.0, t2.x).normalized()
 	return Basis(x, Vector3.UP, x.cross(Vector3.UP))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Course half (core-rebuild story 034; ADR-0004 section 15 consumer 1): the same JSON becomes a CourseAuthoring that
+# CourseBuilder bakes against the query of the collision half. Every number is a named oracle constant.
+#
+# Model:
+#   - Gates: gate 0 at main s = 0 (the frozen line), a gate at the first main vertex at least COURSE_GATE_SPACING_M past
+#     the previous one (none from the last grid row to the line, plus COURSE_GATE_MIN_GAP_M: the native loader wants every
+#     grid pose in a sector that ends on the line; both tracks are straight there), and a key gate at every frozen checkpoint_s (a vertex gate nearer than COURSE_GATE_MIN_GAP_M
+#     to it is dropped). Plane = the frozen mitre cross-section (forward = the mitre normal turned, up = +Y, right =
+#     forward x up = the frozen +normal side). Half width = the larger side of min(wall, reach + COURSE_OPEN_REACH_M)
+#     + COURSE_GATE_MARGIN_M, shrunk by COURSE_GATE_SHRINK per pass on both gates of a sector that breaks the gate
+#     sector rule. Origin COURSE_GATE_DROP_M under the centre line, height = level_separation.
+#   - Groups: main gate m (in s order) is group 2m (gate 0: group 0, the line); a branch gate takes 2m + 1 for the last
+#     main gate m at or before its frozen s, except a branch key gate (where the branch's linear s reaches a
+#     checkpoint), which shares the main key gate's group. key flags on every checkpoint group.
+#   - Branches: the fork gate is the last main gate at or before s_in (next = [main next, first branch gate ...]),
+#     the merge gate the first main gate at or after s_out. Branch gates from COURSE_GATE_SPACING_M in, the last at
+#     least COURSE_GATE_SPACING_M / 2 before the end.
+#   - Respawns: one per gate on its route's centre line (else COURSE_RESPAWN_LAT_STEP_M steps beside it), COURSE_RESPAWN_BACK_M
+#     (frozen respawn_back_off) behind it, facing travel; when the footprint is not on neutral ground, is on a pad or ramp, is within the largest kart
+#     radius of a hazard polygon or inside a mover's swept volume, it moves back COURSE_RESPAWN_STEP_M at a time up to
+#     COURSE_RESPAWN_MAX_BACK_M, then the gate uses the main respawn with the largest frozen s at or before its own
+#     (min_speed branch gates always do, GDD AC8). Gate 0's respawn is behind the line; no other main respawn is.
+#   - Routes: main (closed) and each branch, 3D centre points; a branch over a speed-gated hazard gets its
+#     min_cross_speed as min_speed.
+#   - Grid: frozen GDD 3.4.4: slot k at L - COURSE_GRID_BEHIND_M - floor(k / 2) x COURSE_GRID_ROW_M, lateral
+#     +COURSE_GRID_LATERAL_M (even, frozen +normal = right) or - (odd), on the frozen surface height.
+#   - Areas: each 4-vertex hazard polygon becomes a BOX area (rectangle from its vertices, COURSE_HAZARD_HALF_HEIGHT_M
+#     about its surface height); polygons with more vertices are not authored (respawns are still kept clear of them).
+#   - Not in the JSON, so not authored: item boxes, cpu / item / cut routes, lanes, hints.
+
+## Main and branch gate spacing (m). GDD 3.5.1 asks 20 m with apex gates; progress interpolates linearly between
+## gates, so the oracle uses dense gates (about four frozen vertices).
+const COURSE_GATE_SPACING_M: float = 5.0
+## A vertex gate nearer than this (m) to a key gate is dropped.
+const COURSE_GATE_MIN_GAP_M: float = 1.0
+## Gate side margin (m) past the wall or the open-edge reach (GDD 3.5.1 rule 3 asks 2 m; 1 m keeps gates of adjacent
+## legs from overlapping).
+const COURSE_GATE_MARGIN_M: float = 1.0
+## Frozen open_edge_reach (m, GDD 3.5.1 rule 3): a side whose wall is further than reach + this ends there.
+const COURSE_OPEN_REACH_M: float = 6.0
+## Gate origin depth (m) under the centre line, so a banked or slightly sunk kart is inside the quad.
+const COURSE_GATE_DROP_M: float = 0.5
+## Half-width factor per shrink pass of a sector that breaks the gate sector rule, and the pass limit.
+const COURSE_GATE_SHRINK: float = 0.9
+const COURSE_GATE_SHRINK_PASSES: int = 80
+## Respawn: frozen respawn_back_off (m, GDD 3.4.3), retry step (m), furthest back (m); and the least main s (m) a
+## non-line main respawn may have (never across the line).
+const COURSE_RESPAWN_BACK_M: float = 4.0
+const COURSE_RESPAWN_STEP_M: float = 1.0
+const COURSE_RESPAWN_MAX_BACK_M: float = 30.0
+const COURSE_RESPAWN_MIN_S: float = 0.5
+## Grid (frozen GDD 3.4.4, net_config.tres): metres behind the line, row spacing, lateral offset.
+const COURSE_GRID_BEHIND_M: float = 6.0
+const COURSE_GRID_ROW_M: float = 8.0
+const COURSE_GRID_LATERAL_M: float = 2.5
+## Hazard BOX area half height (m) about the hazard's surface height.
+const COURSE_HAZARD_HALF_HEIGHT_M: float = 1.5
+## Lateral step (m) of the offsets tried at each respawn distance: centre first, then +-step, +-2 step ... while the kart
+## radius stays inside the road half width (a mover lane can cover the centre line: Castle's barrels).
+const COURSE_RESPAWN_LAT_STEP_M: float = 0.5
+## Rebuilds at most this many times for native-loader respawn repairs.
+const COURSE_REPAIR_PASSES: int = 20
+## How many gates whose own respawn search failed are listed (with the last reason) in the stats.
+const COURSE_REJECTS_LISTED: int = 12
+## A branch end within this distance (m) of a main vertex replaces it instead of being inserted.
+const COURSE_SNAP_M: float = 0.0001
+## Builder ground cast limits mirrored by the respawn filter: step past solid movers at most this often, by this much.
+const COURSE_MOVER_SKIPS: int = 8
+const COURSE_SKIP_EPS: float = 0.001
+
+
+## What build_course() made: the authoring, the builder's result and the oracle's own numbers.
+class CourseBuild:
+	extends RefCounted
+	var authoring: CourseAuthoring = null
+	var result: CourseBuildResult = null
+	## Set when the course could not be authored (missing path or registry); result is null then.
+	var problem: String = ""
+	## Counts: gates, key gates, branch gates, shrunk sectors, respawns moved back / on main fallback, areas.
+	var stats: Dictionary = {}
+	## Per gate in kk_index order: its route id and frozen s (main s, or the branch's linear s).
+	var gate_route: PackedStringArray = PackedStringArray()
+	var gate_frozen_s: PackedFloat64Array = PackedFloat64Array()
+	var gate_group: PackedInt32Array = PackedInt32Array()
+	## The main respawns: frozen s and kk_index (for main_fallback()).
+	var main_resp_s: PackedFloat64Array = PackedFloat64Array()
+	var main_resp_index: PackedInt32Array = PackedInt32Array()
+	## Gates moved to their main fallback because the native loader refused their own respawn (see build_course).
+	var native_repairs: PackedStringArray = PackedStringArray()
+
+
+## The main respawn (kk_index) a gate at frozen s [param gate_s] falls back to: the one with the largest s <= gate_s -
+## COURSE_RESPAWN_BACK_M other than the line gate's (which sits behind the line); the line gate's when there is none.
+static func main_fallback(main_resp_s: PackedFloat64Array, main_resp_index: PackedInt32Array, gate_s: float) -> int:
+	var best: int = -1
+	var best_s: float = -INF
+	var top: int = -1
+	for k in main_resp_s.size():
+		var rs: float = main_resp_s[k]
+		if rs <= gate_s - COURSE_RESPAWN_BACK_M and rs > best_s and main_resp_index[k] != 0:
+			best = main_resp_index[k]
+			best_s = rs
+		if top < 0 or main_resp_index[k] == 0:
+			top = main_resp_index[k]
+	return best if best >= 0 else top
+
+
+## One planned gate (course_authoring internals).
+class GateSpec:
+	extends RefCounted
+	var bp: BakePath = null
+	var along: float = 0.0
+	var s: float = 0.0
+	var key: bool = false
+	var group: int = 0
+	var index: int = 0
+	var half_w: float = 0.0
+	var pose: Transform3D = Transform3D.IDENTITY
+	var next: PackedInt32Array = PackedInt32Array()
+
+
+## Loads the vehicles (cart and bike) and the build settings, builds the context from [param surfaces] and the bake's
+## movers, authors the course from [param doc] and [param baked] (respawns filtered against [param query]) and calls
+## CourseBuilder. The caller prints build.result.lines; a FAIL or NOT_ASSESSED line means the course is not usable.
+## [param settings_override] replaces the shipped CourseBuildSettings (tools/course_equivalence.gd --measure-despite only).
+static func build_course(doc: Dictionary, baked: BakeResult, query: CollisionQuery, surfaces: SurfaceSet,
+		settings_override: CourseBuildSettings = null) -> CourseBuild:
+	var out: CourseBuild = CourseBuild.new()
+	var config: KartPhysicsConfig = KartDataLoader.load_config()
+	var vehicles: Array[VehicleStats] = []
+	for path in [KartDataLoader.CART_PATH, KartDataLoader.BIKE_PATH]:
+		var v: VehicleStats = KartDataLoader.load_vehicle(path, config)
+		if v == null:
+			out.problem = "vehicle %s does not load" % path
+			return out
+		vehicles.append(v)
+	var settings: CourseBuildSettings = settings_override
+	if settings == null:
+		settings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+	if settings == null:
+		out.problem = "no CourseBuildSettings at %s" % CourseBuildSettings.CORE_PATH
+		return out
+	var movers: Array[MoverDef] = []
+	movers.assign(baked.data.movers)
+	var ctx: CourseBuildContext = CourseBuildContext.make(surfaces, vehicles, movers)
+	out.authoring = course_authoring(doc, baked, query, ctx, settings, out)
+	if out.authoring == null:
+		return out
+	out.result = CourseBuilder.new().build(out.authoring, query, settings, ctx)
+	# The native loader re-checks the packed course (CourseRuntime.validate_packed). Where it refuses a gate's own
+	# respawn as ahead of the gate (the builder's respawn_progress passed it: a builder / loader difference reported by
+	# story 034), the gate takes its main fallback and the course is rebuilt.
+	for _pass in COURSE_REPAIR_PASSES:
+		if not out.result.ok():
+			break
+		var why: String = CourseRuntime.validate_packed(out.result.course.pack_native())
+		var m: RegExMatch = RegEx.create_from_string("^packed key 'gate_respawn'[[]([0-9]+)[]]").search(why)
+		if m == null:
+			break
+		var gi: int = int(m.get_string(1))
+		var fb: int = main_fallback(out.main_resp_s, out.main_resp_index, out.gate_frozen_s[gi])
+		if fb == out.authoring.gates[gi].respawn:
+			break
+		out.native_repairs.append("gate %d: %s; now respawn %d" % [gi, why, fb])
+		out.authoring.gates[gi].respawn = fb
+		out.result = CourseBuilder.new().build(out.authoring, query, settings, ctx)
+	out.stats["native_repairs"] = out.native_repairs
+	return out
+
+
+## The CourseAuthoring of [param doc] (see the model above). [param query], [param ctx] and [param settings] (its
+## ground cast limits) filter the respawns (null query: no ground filter). Fills [param out]'s stats and per-gate
+## arrays; null with out.problem set on bad input.
+static func course_authoring(doc: Dictionary, baked: BakeResult, query: CollisionQuery, ctx: CourseBuildContext,
+		settings: CourseBuildSettings, out: CourseBuild) -> CourseAuthoring:
+	var main: BakePath = _path_of(baked.paths, -1)
+	if main == null or not main.closed:
+		out.problem = "no closed main path in the JSON"
+		return null
+	var sep: float = float(doc.get("level_separation", 0.0))
+	var lap: float = main.length
+	var r_max: float = ctx.largest_kart_radius() if ctx != null else NAN
+	var a: CourseAuthoring = CourseAuthoring.new()
+	# Main gates in s order: vertex gates plus key gates at the checkpoints.
+	var cps: Array = doc.get("checkpoint_s", [])
+	var alongs: Array = [[0.0, false]]
+	var last: float = 0.0
+	@warning_ignore("integer_division")
+	var grid_clear: float = COURSE_GRID_BEHIND_M + COURSE_GRID_ROW_M * float(CourseData.GRID_SLOTS / 2 - 1) + COURSE_GATE_MIN_GAP_M
+	for i in range(1, main.points.size()):
+		var at: float = main.cumulative[i]
+		if at - last >= COURSE_GATE_SPACING_M and lap - at > grid_clear:
+			var near_key: bool = false
+			for c in cps:
+				near_key = near_key or absf(float(c) - at) < COURSE_GATE_MIN_GAP_M
+			if not near_key:
+				alongs.append([at, false])
+			last = at
+	for c in cps:
+		alongs.append([float(c), true])
+	alongs.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) < float(y[0]))
+	var specs: Array[GateSpec] = []
+	var main_specs: Array[GateSpec] = []
+	for e in alongs:
+		var g: GateSpec = _gate_spec(main, float(e[0]), sep)
+		g.s = float(e[0])
+		g.key = bool(e[1])
+		g.group = 2 * main_specs.size()
+		g.index = specs.size()
+		specs.append(g)
+		main_specs.append(g)
+	var main_count: int = main_specs.size()
+	for m in main_count:
+		main_specs[m].next = PackedInt32Array([(m + 1) % main_count])
+	# Branch gates.
+	var key_gates: int = cps.size()
+	var branch_gates: int = 0
+	var dropped: int = 0
+	var route_ids: Dictionary = {main: &"main"}
+	for pd in doc.get("paths", []):
+		var idx: int = int(pd["index"])
+		if idx < 0:
+			continue
+		var bp: BakePath = _path_of(baked.paths, idx)
+		if bp == null:
+			out.problem = "path %d did not load" % idx
+			return null
+		route_ids[bp] = StringName(bp.id)
+		var s_in: float = float(pd["s_in"])
+		var s_out: float = float(pd["s_out"])
+		var span: float = fposmod(s_out - s_in, lap)
+		var b_alongs: Array = []
+		last = 0.0
+		for i in range(1, bp.points.size()):
+			var at: float = bp.cumulative[i]
+			if at - last >= COURSE_GATE_SPACING_M and bp.length - at >= COURSE_GATE_SPACING_M * 0.5:
+				b_alongs.append([at, -1])
+				last = at
+		for k in cps.size():
+			var rel: float = fposmod(float(cps[k]) - s_in, lap)
+			if rel > 0.0 and rel < span:
+				var at_k: float = rel / span * bp.length
+				b_alongs = b_alongs.filter(func(e: Array) -> bool: return absf(float(e[0]) - at_k) >= COURSE_GATE_MIN_GAP_M)
+				b_alongs.append([at_k, k])
+		b_alongs.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) < float(y[0]))
+		if b_alongs.is_empty():
+			continue
+		var fork: int = _main_gate_at_or_before(main_specs, s_in)
+		var merge: int = _main_gate_at_or_after(main_specs, s_out, lap)
+		var first_index: int = specs.size()
+		var prev_pose: Transform3D = main_specs[fork].pose
+		var merge_pose: Transform3D = main_specs[merge].pose
+		for e in b_alongs:
+			var g: GateSpec = _gate_spec(bp, float(e[0]), sep)
+			g.s = fposmod(s_in + float(e[0]) / bp.length * span, lap)
+			var cp: int = int(e[1])
+			# A plain branch gate whose centre is not between the previous gate's plane and the merge gate's plane (both
+			# ways, COURSE_GATE_MIN_GAP_M clear) cannot keep the sector rule at any width: it is left out.
+			if cp < 0 and not (_ahead_of(prev_pose, g.pose.origin) >= COURSE_GATE_MIN_GAP_M
+					and _ahead_of(g.pose, prev_pose.origin) <= -COURSE_GATE_MIN_GAP_M
+					and _ahead_of(merge_pose, g.pose.origin) <= -COURSE_GATE_MIN_GAP_M
+					and _ahead_of(g.pose, merge_pose.origin) >= COURSE_GATE_MIN_GAP_M):
+				dropped += 1
+				continue
+			prev_pose = g.pose
+			if cp >= 0:
+				var kg: GateSpec = _main_key_gate(main_specs, float(cps[cp]))
+				g.group = kg.group
+				g.key = true
+				key_gates += 1
+			else:
+				g.group = 2 * _main_gate_at_or_before(main_specs, g.s) + 1
+			g.index = specs.size()
+			g.next = PackedInt32Array([g.index + 1])
+			specs.append(g)
+			branch_gates += 1
+		if specs.size() == first_index:
+			continue
+		specs[specs.size() - 1].next = PackedInt32Array([main_specs[merge].index])
+		var fn: PackedInt32Array = main_specs[fork].next
+		fn.append(first_index)
+		main_specs[fork].next = fn
+	# Gate widths and the sector rule.
+	var shrunk: int = _shrink_sectors(specs)
+	# Routes.
+	a.add_route(&"main", CourseRoute.KIND_MAIN, _main_route_points(main, doc, baked)).closed = true
+	for pd in doc.get("paths", []):
+		var idx: int = int(pd["index"])
+		if idx < 0:
+			continue
+		var bp: BakePath = _path_of(baked.paths, idx)
+		var r: CourseAuthoring.Route = a.add_route(StringName(bp.id), CourseRoute.KIND_BRANCH, _route_points(bp))
+		r.min_speed = _branch_min_speed(doc, bp)
+	# Respawns, one per gate (or the main fallback).
+	var hazards: Array = doc.get("hazards", [])
+	var hazard_tol: float = float(doc.get("surface_height_tolerance", sep))
+	var main_resp_s: PackedFloat64Array = PackedFloat64Array()
+	var main_resp_index: PackedInt32Array = PackedInt32Array()
+	var moved_back: int = 0
+	var rejected: PackedStringArray = PackedStringArray()
+	var on_main: int = 0
+	var resp_of: PackedInt32Array = PackedInt32Array()
+	resp_of.resize(specs.size())
+	resp_of.fill(CourseAuthoring.NONE)
+	var gated: Dictionary = {}
+	for k in a.routes.size():
+		if a.routes[k].min_speed > 0.0:
+			gated[a.routes[k].id] = true
+	for pass_main in [true, false]:
+		for g in specs:
+			if (g.bp == main) != pass_main:
+				continue
+			if not pass_main and gated.has(route_ids[g.bp]):
+				continue
+			var back: float = COURSE_RESPAWN_BACK_M
+			while back <= COURSE_RESPAWN_MAX_BACK_M and resp_of[g.index] == CourseAuthoring.NONE:
+				var at: float = g.along - back
+				if g.bp == main:
+					at = fposmod(at, lap) if g.index == 0 else maxf(at, COURSE_RESPAWN_MIN_S)
+				elif at < 0.0:
+					break
+				var why: String = ""
+				var st_at: Vector2 = g.bp.seg_t_at(at)
+				var lat_max: float = g.bp.lx(g.bp.half[int(st_at.x)], g.bp.half[g.bp.nxt(int(st_at.x))], st_at.y) - r_max
+				var lats: PackedFloat64Array = PackedFloat64Array([0.0])
+				var step_lat: float = COURSE_RESPAWN_LAT_STEP_M
+				while step_lat <= lat_max:
+					lats.append_array([step_lat, -step_lat])
+					step_lat += COURSE_RESPAWN_LAT_STEP_M
+				for lat in lats:
+					var pose: Transform3D = _frame(g.bp, at, lat, 0.0)
+					why = _respawn_clear(query, ctx, settings, hazards, hazard_tol, r_max, pose)
+					if why.is_empty():
+						a.add_respawn(pose, g.index)
+						resp_of[g.index] = g.index
+						if g.bp == main:
+							main_resp_s.append(at)
+							main_resp_index.append(g.index)
+						if back > COURSE_RESPAWN_BACK_M or lat != 0.0:
+							moved_back += 1
+						break
+				if resp_of[g.index] == CourseAuthoring.NONE and back + COURSE_RESPAWN_STEP_M > COURSE_RESPAWN_MAX_BACK_M 						and rejected.size() < COURSE_REJECTS_LISTED:
+					rejected.append("gate %d (%s s %.1f): %s" % [g.index, route_ids[g.bp], g.s, why])
+				back += COURSE_RESPAWN_STEP_M
+	for g in specs:
+		if resp_of[g.index] != CourseAuthoring.NONE:
+			continue
+		resp_of[g.index] = main_fallback(main_resp_s, main_resp_index, g.s)
+		on_main += 1
+	out.main_resp_s = main_resp_s
+	out.main_resp_index = main_resp_index
+	for g in specs:
+		a.add_gate(g.pose, g.index, g.group, g.half_w * 2.0, sep, g.next, g.key, resp_of[g.index])
+		out.gate_route.append(String(route_ids[g.bp]))
+		out.gate_frozen_s.append(g.s)
+		out.gate_group.append(g.group)
+	# Grid.
+	for slot in CourseData.GRID_SLOTS:
+		@warning_ignore("integer_division")
+		var at_g: float = lap - COURSE_GRID_BEHIND_M - float(slot / 2) * COURSE_GRID_ROW_M
+		var lat: float = COURSE_GRID_LATERAL_M if slot % 2 == 0 else -COURSE_GRID_LATERAL_M
+		var gp: CourseAuthoring.GridPose = CourseAuthoring.GridPose.new()
+		gp.slot = slot
+		gp.pose = _frame(main, at_g, lat, 0.0)
+		a.grid.append(gp)
+	# Areas: rectangular hazards.
+	var areas: int = 0
+	for h in hazards:
+		var poly: Array = h.get("polygon", [])
+		if poly.size() != 8:
+			continue
+		var area: CourseAuthoring.Area = _hazard_box(h)
+		if area != null:
+			a.areas.append(area)
+			areas += 1
+	out.stats = {"gates": specs.size(), "main_gates": main_count, "branch_gates": branch_gates, "key_gates": key_gates,
+			"shrunk_sectors": shrunk, "branch_gates_left_out": dropped, "respawns": a.respawns.size(), "respawns_moved_back": moved_back,
+			"gates_on_main_respawn": on_main, "respawn_rejections": rejected, "areas": areas, "min_half_width": _min_half(specs)}
+	return a
+
+
+## A gate at [param along] on [param bp]: the frozen frame there, origin COURSE_GATE_DROP_M under the centre line,
+## half width from the walls (see the model).
+static func _gate_spec(bp: BakePath, along: float, sep: float) -> GateSpec:
+	var g: GateSpec = GateSpec.new()
+	g.bp = bp
+	g.along = along
+	g.pose = _frame(bp, along, 0.0, -COURSE_GATE_DROP_M)
+	var st: Vector2 = bp.seg_t_at(along)
+	var seg: int = int(st.x)
+	var reach: float = bp.reach(seg, st.y)
+	var ext_pos: float = minf(bp.wall(seg, st.y, 1), reach + COURSE_OPEN_REACH_M)
+	var ext_neg: float = minf(bp.wall(seg, st.y, -1), reach + COURSE_OPEN_REACH_M)
+	g.half_w = maxf(ext_pos, ext_neg) + COURSE_GATE_MARGIN_M
+	assert(sep > 0.0)
+	return g
+
+
+## The frozen frame at [param along] on [param bp]: origin [param lat] m to the right (frozen +normal side) on the
+## frozen surface (plus [param lift]), basis x = right, y = up, -z = travel along the mitre-lerped normal.
+static func _frame(bp: BakePath, along: float, lat: float, lift: float) -> Transform3D:
+	var st: Vector2 = bp.seg_t_at(along)
+	var seg: int = int(st.x)
+	var n: Vector2 = bp.normal(seg, st.y).normalized()
+	var right: Vector3 = Vector3(n.x, 0.0, n.y)
+	var fwd: Vector3 = Vector3(n.y, 0.0, -n.x)
+	var c: Vector2 = bp.center(seg, st.y) + n * lat
+	var y: float = bp.height(seg, st.y, lat) + lift
+	return Transform3D(Basis(right, Vector3.UP, -fwd), Vector3(c.x, y, c.y))
+
+
+## A respawn pose on [param bp]'s centre line at [param along].
+static func _respawn_pose(bp: BakePath, along: float) -> Transform3D:
+	return _frame(bp, along, 0.0, 0.0)
+
+
+## How far [param p] lies in front of the plane of [param pose] (along its travel axis, -basis.z).
+static func _ahead_of(pose: Transform3D, p: Vector3) -> float:
+	return (p - pose.origin).dot(-pose.basis.z.normalized())
+
+
+## The main route's points: the main centre line with every branch's first and last point inserted as a vertex (or
+## replacing a vertex within COURSE_SNAP_M), so the builder's fork / merge search finds main at exactly 0 m there and
+## main (route 0) wins the tie with a branch sharing the mouth (Dungeon hall_left / hall_right; else their parents
+## form a cycle).
+static func _main_route_points(main: BakePath, doc: Dictionary, baked: BakeResult) -> PackedVector3Array:
+	var pts: PackedVector3Array = _route_points(main)
+	var alongs: PackedFloat64Array = PackedFloat64Array()
+	for i in main.points.size():
+		alongs.append(main.cumulative[i])
+	for pd in doc.get("paths", []):
+		var bp: BakePath = _path_of(baked.paths, int(pd["index"]))
+		if bp == null or bp.closed:
+			continue
+		var ends: Array = [[float(pd["s_in"]), 0], [float(pd["s_out"]), bp.points.size() - 1]]
+		for e in ends:
+			var at: float = fposmod(float(e[0]), main.length)
+			var k: int = int(e[1])
+			var v: Vector3 = Vector3(bp.points[k].x, bp.y[k], bp.points[k].y)
+			var j: int = alongs.bsearch(at)
+			if j < alongs.size() and absf(alongs[j] - at) <= COURSE_SNAP_M:
+				pts[j] = v
+			elif j > 0 and absf(alongs[j - 1] - at) <= COURSE_SNAP_M:
+				pts[j - 1] = v
+			else:
+				pts.insert(j, v)
+				alongs.insert(j, at)
+	return pts
+
+
+## The 3D centre points of [param bp] (frozen centre heights).
+static func _route_points(bp: BakePath) -> PackedVector3Array:
+	var out: PackedVector3Array = PackedVector3Array()
+	for i in bp.points.size():
+		out.append(Vector3(bp.points[i].x, bp.y[i], bp.points[i].y))
+	return out
+
+
+## The largest min_cross_speed of a speed-gated hazard polygon holding a point of [param bp]; 0 when none.
+static func _branch_min_speed(doc: Dictionary, bp: BakePath) -> float:
+	var out: float = 0.0
+	for h in doc.get("hazards", []):
+		var v: float = float(h.get("min_cross_speed", 0.0))
+		if not (v > 0.0):
+			continue
+		var poly: PackedVector2Array = _v2s(h["polygon"])
+		for p in bp.points:
+			if Geometry2D.is_point_in_polygon(p, poly):
+				out = maxf(out, v)
+				break
+	return out
+
+
+## Index (in main_specs) of the last main gate with s <= [param s] (gate 0 when none).
+static func _main_gate_at_or_before(main_specs: Array[GateSpec], s: float) -> int:
+	var best: int = 0
+	for m in main_specs.size():
+		if main_specs[m].s <= s:
+			best = m
+	return best
+
+
+## Index (in main_specs) of the first main gate with s >= [param s], wrapping to gate 0.
+static func _main_gate_at_or_after(main_specs: Array[GateSpec], s: float, lap: float) -> int:
+	for m in main_specs.size():
+		if main_specs[m].s >= s:
+			return m
+	assert(lap > 0.0)
+	return 0
+
+
+## The main key gate at checkpoint [param cp].
+static func _main_key_gate(main_specs: Array[GateSpec], cp: float) -> GateSpec:
+	for g in main_specs:
+		if g.key and absf(g.s - cp) < COURSE_GATE_MIN_GAP_M:
+			return g
+	return main_specs[0]
+
+
+## Shrinks both gates of every link that breaks the gate sector rule (builder rule, tolerance 0) by COURSE_GATE_SHRINK
+## until none does or COURSE_GATE_SHRINK_PASSES; returns how many shrinks were made.
+static func _shrink_sectors(specs: Array[GateSpec]) -> int:
+	var shrinks: int = 0
+	for _pass in COURSE_GATE_SHRINK_PASSES:
+		var any: bool = false
+		for g in specs:
+			for b in g.next:
+				var h: GateSpec = specs[b]
+				if not _sector_ok(g, h):
+					g.half_w *= COURSE_GATE_SHRINK
+					h.half_w *= COURSE_GATE_SHRINK
+					shrinks += 1
+					any = true
+		if not any:
+			break
+	return shrinks
+
+
+## The builder's gate sector rule on the lateral corners (both gates are vertical with +Y up, so heights cancel).
+static func _sector_ok(a: GateSpec, b: GateSpec) -> bool:
+	var fa: Vector3 = -a.pose.basis.z
+	var fb: Vector3 = -b.pose.basis.z
+	for side in [-1.0, 1.0]:
+		var cb: Vector3 = b.pose.origin + b.pose.basis.x * b.half_w * side
+		if (cb - a.pose.origin).dot(fa) < 0.0:
+			return false
+		var ca: Vector3 = a.pose.origin + a.pose.basis.x * a.half_w * side
+		if (ca - b.pose.origin).dot(fb) > 0.0:
+			return false
+	return true
+
+
+static func _min_half(specs: Array[GateSpec]) -> float:
+	var out: float = INF
+	for g in specs:
+		out = minf(out, g.half_w)
+	return out
+
+
+## The builder's respawn rules, applied before authoring: footprint (origin and four points r_max away) on neutral
+## ground and on no pad or ramp; not within r_max of a hazard polygon whose surface height is within [param level_tol]
+## (the frozen surface_height_tolerance) of it; outside every mover's swept volume.
+## The casts use the builder's ground_cast_up_m / ground_cast_down_m. With no query, context or settings, only the
+## hazard test runs.
+static func _respawn_clear(query: CollisionQuery, ctx: CourseBuildContext, settings: CourseBuildSettings, hazards: Array,
+		level_tol: float, r_max: float, pose: Transform3D) -> String:
+	var p: Vector3 = pose.origin
+	var r: float = r_max if is_finite(r_max) else 0.0
+	for h in hazards:
+		var sh: float = float(h.get("surface_height", 0.0))
+		if absf(p.y - sh) > level_tol:
+			continue
+		var poly: PackedVector2Array = _v2s(h["polygon"])
+		var q: Vector2 = Vector2(p.x, p.z)
+		if Geometry2D.is_point_in_polygon(q, poly):
+			return "inside a %s polygon" % h.get("kind", "hazard")
+		for i in poly.size():
+			var c: Vector2 = Geometry2D.get_closest_point_to_segment(q, poly[i], poly[(i + 1) % poly.size()])
+			if c.distance_to(q) <= r:
+				return "within %.2f m of a %s polygon" % [r, h.get("kind", "hazard")]
+	if ctx == null or query == null or settings == null:
+		return ""
+	for m in ctx.movers:
+		if m.sweeps_point(p, r):
+			return "in mover %d's swept volume" % m.id
+	var cursor: QueryCursor = QueryCursor.new()
+	var hit: GroundHit = GroundHit.new()
+	var right: Vector3 = pose.basis.x.normalized() * r
+	var fwd: Vector3 = -pose.basis.z.normalized() * r
+	for q3 in [p, p + right, p - right, p + fwd, p - fwd]:
+		if not _cast_static(query, cursor, q3 + Vector3.UP * settings.ground_cast_up_m,
+				settings.ground_cast_up_m + settings.ground_cast_down_m, hit):
+			return "no ground under %s" % q3
+		var t: SurfaceType = null
+		for st in ctx.surfaces.types:
+			if st != null and st.id == hit.surface_id:
+				t = st
+				break
+		if t == null or not t.neutral or t.kind == CourseBuilder.KIND_BOOST_PAD or t.kind == CourseBuilder.KIND_TRICK_RAMP:
+			return "on surface %d (%s) at %s" % [hit.surface_id, t.kind if t != null else &"unknown", q3]
+	return ""
+
+
+## A down cast from [param from] over [param length] m that steps past solid-mover hits (the builder's _ground).
+static func _cast_static(query: CollisionQuery, cursor: QueryCursor, from: Vector3, length: float, hit: GroundHit) -> bool:
+	var at: Vector3 = from
+	var remaining: float = length
+	for _k in COURSE_MOVER_SKIPS:
+		if not query.cast_ground(cursor, at, Vector3.DOWN, remaining, 0.0, hit):
+			return false
+		if hit.collider_id == 0:
+			return true
+		var used: float = at.y - hit.point.y + COURSE_SKIP_EPS
+		at = hit.point + Vector3.DOWN * COURSE_SKIP_EPS
+		remaining -= used
+		if remaining <= 0.0:
+			return false
+	return false
+
+
+## A BOX hazard area from a 4-vertex hazard polygon (its first edge = the box's x axis), or null when degenerate.
+static func _hazard_box(h: Dictionary) -> CourseAuthoring.Area:
+	var poly: PackedVector2Array = _v2s(h["polygon"])
+	var e0: Vector2 = poly[1] - poly[0]
+	var e1: Vector2 = poly[3] - poly[0]
+	if e0.length() <= AREA_EPS or e1.length() <= AREA_EPS:
+		return null
+	var c: Vector2 = (poly[0] + poly[1] + poly[2] + poly[3]) * 0.25
+	var x: Vector3 = Vector3(e0.x, 0.0, e0.y).normalized()
+	var z: Vector3 = x.cross(Vector3.UP)
+	var area: CourseAuthoring.Area = CourseAuthoring.Area.new()
+	area.shape = CourseAuthoring.AREA_SHAPE_BOX
+	area.pose = Transform3D(Basis(x, Vector3.UP, z), Vector3(c.x, float(h.get("surface_height", 0.0)), c.y))
+	area.half_extents = Vector3(e0.length() * 0.5, COURSE_HAZARD_HALF_HEIGHT_M, absf(e1.dot(Vector2(z.x, z.z))) * 0.5)
+	var speed: float = float(h.get("min_cross_speed", 0.0))
+	area.kind = &"hazard_speed_gated" if speed > 0.0 else &"hazard_static"
+	area.param = speed
+	return area
