@@ -15,10 +15,16 @@ on:
       - "assets/data/core/**"
       - "src/**"
       - "native/**"
+      - "addons/dogworks_core/**"
       - "project.godot"
       - "tools/ci/**"
       - "tools/track_import_preset.gd"
+      - "tools/track_build.sh"
+      - "tools/build_native.sh"
+      - "tools/blender/**"
       - "tests/integration/pipeline/fixtures/**"
+      - ".gitattributes"
+      - ".gitignore"
       - ".github/workflows/fresh-clone-import.yml"
   pull_request:
     paths:
@@ -26,21 +32,36 @@ on:
       - "assets/data/core/**"
       - "src/**"
       - "native/**"
+      - "addons/dogworks_core/**"
       - "project.godot"
       - "tools/ci/**"
       - "tools/track_import_preset.gd"
+      - "tools/track_build.sh"
+      - "tools/build_native.sh"
+      - "tools/blender/**"
       - "tests/integration/pipeline/fixtures/**"
+      - ".gitattributes"
+      - ".gitignore"
       - ".github/workflows/fresh-clone-import.yml"
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fresh-clone-import-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   fresh-clone-import:
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 90  # the native build (three DLLs and godot-cpp from scratch) plus three --import passes
     defaults:
       run:
         shell: bash
     env:
+      # Duplicates the pin in docs/engine-reference/godot/VERSION.md and the C:/Godot/...beta3 defaults of the tools
+      # scripts; all move together at 4.8 stable (story 041 follow-up).
       GODOT_TAG: 4.8-beta3
     steps:
       - name: Fresh checkout (no .godot/imported, no *.track.res)
@@ -52,17 +73,28 @@ jobs:
           python-version: "3.12"
 
       - name: Godot editor (pinned in docs/engine-reference/godot/VERSION.md)
+        shell: pwsh
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_win64.exe.zip"
-          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          $zip = Join-Path $env:RUNNER_TEMP "godot.zip"
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot-builds/releases/download/$($env:GODOT_TAG)/Godot_v$($env:GODOT_TAG)_win64.exe.zip" -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath (Join-Path $env:RUNNER_TEMP "godot") -Force
+
+      - name: Toolchain paths for tools/build_native.sh (MSVC via vswhere, the setup-python interpreter, the editor)
+        run: |
+          vswhere="/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
+          vs=$("$vswhere" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath | tr -d '\r')
+          [ -n "$vs" ] || { echo "no Visual Studio with the MSVC x64 tools on this runner"; exit 1; }
+          echo "VSROOT=$(cygpath -m "$vs")" >> "$GITHUB_ENV"
+          echo "PYTHON=$(cygpath -m "$pythonLocation/python.exe")" >> "$GITHUB_ENV"
           echo "GODOT=$(cygpath -m "$RUNNER_TEMP/godot/Godot_v${GODOT_TAG}_win64_console.exe")" >> "$GITHUB_ENV"
 
-      - name: Build the native core (ADR-0007)
+      - name: Build the native core (ADR-0007; debug, release and bench DLLs)
         run: bash tools/build_native.sh
 
       - name: One headless --import on the clean checkout, then the import guards
         env:
           FRESH_CLONE_LOGS: ${{ runner.temp }}/fresh_clone_logs
+        # $GITHUB_WORKSPACE is a Windows path (D:\...); the script normalises it with cd + pwd.
         run: bash tools/ci/fresh_clone_import.sh --guards "$GITHUB_WORKSPACE"
 
       - name: Keep the import logs

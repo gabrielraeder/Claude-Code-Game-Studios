@@ -6,6 +6,10 @@ extends GdUnitTestSuite
 ##   test_parse_args_accepts_known_shots
 ##   test_parse_args_rejects_unknown_shot_and_argument
 ##   test_scene_loads_both_tracks_steps_and_switches_vehicle
+## Story 041 (package mode, --package=<id>):
+##   test_parse_args_accepts_a_package_track_and_rejects_a_bad_id
+##   test_parse_args_rejects_an_empty_package_and_package_with_track
+##   (the package-mode drive itself: drive_test_package_test.gd)
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const DriveTestScene = preload("res://tools/drive_test/drive_test.tscn")
@@ -22,7 +26,7 @@ func before() -> void:
 
 
 func test_parse_args_accepts_known_shots() -> void:
-	for shot: String in ["drift_t3", "wall_impact", "landing", "surface:grass", "surface:boost_pad"]:
+	for shot: String in ["drift_t3", "wall_impact", "landing", "drive", "surface:grass", "surface:boost_pad"]:
 		var args: Dictionary = DriveTest.parse_args(PackedStringArray(["--capture=" + shot, "--track=dungeon_depths",
 				"--vehicle=bike"]))
 		assert_str(args["problem"]).override_failure_message("shot %s: %s" % [shot, args["problem"]]).is_empty()
@@ -47,6 +51,15 @@ func test_parse_args_accepts_a_package_track_and_rejects_a_bad_id() -> void:
 	assert_str(args["package"]).is_equal("test_track")
 	var bad: Dictionary = DriveTest.parse_args(PackedStringArray(["--package=Test Track"]))
 	assert_str(bad["problem"]).starts_with("package: ")
+
+
+## Story 041: an empty --package= is refused (it would silently mean the legacy track), and so is --package with
+## --track (package mode would ignore the track).
+func test_parse_args_rejects_an_empty_package_and_package_with_track() -> void:
+	var empty: Dictionary = DriveTest.parse_args(PackedStringArray(["--package="]))
+	assert_str(empty["problem"]).starts_with("package: ")
+	var both: Dictionary = DriveTest.parse_args(PackedStringArray(["--package=test_track", "--track=castle_circuit"]))
+	assert_str(both["problem"]).contains("exclusive")
 
 
 func test_scene_loads_both_tracks_steps_and_switches_vehicle() -> void:

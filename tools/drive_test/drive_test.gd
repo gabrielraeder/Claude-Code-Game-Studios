@@ -22,7 +22,9 @@ extends Node3D
 ##   ... -- --package=test_track [--vehicle=<vehicle>] [--capture=<shot> --out=<dir>]
 ## Capture mode (one screenshot, then quit; windowed, never headless):
 ##   ... -- --capture=<shot> --track=<track> --vehicle=<vehicle> [--out=<dir>]
-##   shots: drift_t3, wall_impact, landing, surface:<kind> (a SurfaceSet kind: road, grass, boost_pad, ...).
+##   shots: drift_t3, wall_impact, landing, drive (DRIVE_CAPTURE_TICKS of main-road following at full throttle),
+##   surface:<kind> (a SurfaceSet kind: road, grass, boost_pad, ...). Every capture prints a TRACE line every
+##   TRACE_EVERY_TICKS ticks.
 ## Controls: see CONTROLS_HELP (also drawn on screen).
 
 const Bake := preload("res://tools/legacy_test_bake.gd")
@@ -36,7 +38,7 @@ const TRACK_DIR: String = "res://build/legacy_tracks"
 const TRACKS: PackedStringArray = ["castle_circuit", "dungeon_depths"]
 const VEHICLES: PackedStringArray = ["cart", "bike"]
 ## Capture shots (besides surface:<kind>).
-const SHOTS: PackedStringArray = ["drift_t3", "wall_impact", "landing"]
+const SHOTS: PackedStringArray = ["drift_t3", "wall_impact", "landing", "drive"]
 const SURFACE_SHOT_PREFIX: String = "surface:"
 ## Default screenshot folder (story 027 evidence).
 const DEFAULT_OUT: String = "res://production/qa/evidence/core-rebuild-story-027"
@@ -98,6 +100,10 @@ const HUD_FONT_SIZE: int = 18
 ## lookahead (m), the drop height when a track has no ramp (m) and the largest triangle a surface shot stands on (m2).
 const CAPTURE_ACCEL_TICKS: int = 120
 const CAPTURE_MAX_TICKS: int = 3600
+## The drive shot (story 041): ticks of main-road following at full throttle before the picture (10 s at 60 Hz).
+const DRIVE_CAPTURE_TICKS: int = 600
+## Every capture prints a TRACE line (tick, speed, distance along the main road, position, surface) this often.
+const TRACE_EVERY_TICKS: int = 60
 const CAPTURE_DELAY_TICKS: int = 2
 const WALL_STEER: float = 1.0
 const RAMP_RUNUP_M: float = 45.0
@@ -142,12 +148,16 @@ const CONTROLS_HELP: String = "W/Up or A/RT throttle | S/Down or B/LT brake | A/
 var autostart: bool = true
 ## When true, _physics_process does not tick (tests call step_tick()).
 var manual_step: bool = false
+## When true (tests), the player kart follows the main road at full throttle instead of reading the input.
+var autopilot: bool = false
 
 var _track: String = ""
 var _vehicle: String = ""
 var _doc: Dictionary = {}
 ## Package mode (story 041): the loaded pipeline track (it owns _query), or null in the legacy-JSON mode.
 var _loaded: PackageTrack = null
+## True after start_package (package mode), false after start; set_vehicle rebuilds in the same mode.
+var _package_mode: bool = false
 var _surfaces: SurfaceSet
 var _walls: WallAttrSet
 var _baked_data: TrackCollisionData
@@ -200,7 +210,6 @@ class RoadPath extends RefCounted:
 	var closed: bool = false
 	var length: float = 0.0
 
-	## The road of one "paths" entry of the extractor JSON.
 	## The road of a pipeline track's CourseRoute (package mode, story 041): its samples, distances along them.
 	static func from_route(route: CourseRoute) -> RoadPath:
 		var r := RoadPath.new()
@@ -215,6 +224,7 @@ class RoadPath extends RefCounted:
 		r.length = d + (route.pos[route.pos.size() - 1].distance_to(route.pos[0]) if route.closed and route.pos.size() > 1 else 0.0)
 		return r
 
+	## The road of one "paths" entry of the extractor JSON.
 	static func from_doc(p: Dictionary) -> RoadPath:
 		var r := RoadPath.new()
 		var flat: Array = p["points"]
@@ -280,25 +290,36 @@ class RoadPath extends RefCounted:
 		return clampi(cum.bsearch(_wrap(s), true) - 1, 0, _seg_count() - 1)
 
 
-## Parses the user arguments (after --). Returns {track, vehicle, shot, out, problem}; problem is "" when valid. An
-## unknown argument, track, vehicle or shot is a problem. The surface kind of surface:<kind> is checked against the
-## SurfaceSet here and against the track at capture time.
+## Parses the user arguments (after --). Returns {track, vehicle, shot, out, package, problem}; problem is "" when
+## valid. An unknown argument, track, vehicle or shot is a problem, and so are an empty --package= and --package with
+## --track (package mode ignores the legacy track, so the pair is ambiguous). The surface kind of surface:<kind> is
+## checked against the SurfaceSet here and against the track at capture time.
 static func parse_args(args: PackedStringArray) -> Dictionary:
 	var out: Dictionary = {"track": TRACKS[0], "vehicle": VEHICLES[0], "shot": "", "out": DEFAULT_OUT, "package": "", "problem": ""}
+	var track_given: bool = false
+	var package_given: bool = false
 	for a in args:
 		if a.begins_with("--track="):
 			out["track"] = a.substr("--track=".length())
+			track_given = true
 		elif a.begins_with("--vehicle="):
 			out["vehicle"] = a.substr("--vehicle=".length())
 		elif a.begins_with("--capture="):
 			out["shot"] = a.substr("--capture=".length())
 		elif a.begins_with("--package="):
 			out["package"] = a.substr("--package=".length())
+			package_given = true
 		elif a.begins_with("--out="):
 			out["out"] = a.substr("--out=".length())
 		else:
 			out["problem"] = "unknown argument %s" % a
 			return out
+	if package_given and out["package"] == "":
+		out["problem"] = "package: --package= needs a track id"
+		return out
+	if package_given and track_given:
+		out["problem"] = "--package and --track are exclusive (package mode loads a pipeline track, --track a legacy one)"
+		return out
 	if out["package"] != "":
 		var id_problem: String = PackageLoader.track_id_problem(StringName(out["package"]))
 		if not id_problem.is_empty():
@@ -349,7 +370,8 @@ func start(track: String, vehicle: String) -> String:
 		return "unknown track %s" % track
 	if Adapter.vehicle_path(vehicle) == "":
 		return "unknown vehicle %s" % vehicle
-	if track != _track or _query == null or _loaded != null:
+	if track != _track or _query == null or _package_mode:
+		_package_mode = false
 		var problem: String = _load_track(track)
 		if not problem.is_empty():
 			return problem
@@ -361,7 +383,8 @@ func start(track: String, vehicle: String) -> String:
 func start_package(track_id: String, vehicle: String) -> String:
 	if Adapter.vehicle_path(vehicle) == "":
 		return "unknown vehicle %s" % vehicle
-	if track_id != _track or _loaded == null:
+	if track_id != _track or _loaded == null or not _package_mode:
+		_package_mode = true
 		var problem: String = _load_package(track_id)
 		if not problem.is_empty():
 			return problem
@@ -370,7 +393,7 @@ func start_package(track_id: String, vehicle: String) -> String:
 
 ## Rebuilds the race with [param vehicle] on the loaded track: "" or the problem.
 func set_vehicle(vehicle: String) -> String:
-	return start(_track, vehicle) if _loaded == null else start_package(_track, vehicle)
+	return start_package(_track, vehicle) if _package_mode else start(_track, vehicle)
 
 
 ## The loaded track and vehicle names, the tick count and a slot's position (for tests and the HUD).
@@ -388,6 +411,25 @@ func tick_count() -> int:
 
 func kart_position(slot: int) -> Vector3:
 	return _pos[slot]
+
+
+## A slot's speed (m/s, from the last snapshot) and its distance along the main road (m, nearest centre-line point).
+func kart_speed(slot: int) -> float:
+	return _speed[slot]
+
+
+func route_distance(slot: int) -> float:
+	return _main.nearest(_pos[slot], -1).x if _main != null else 0.0
+
+
+## The main road's length (m; the lap length on a loop), 0 before a track is loaded.
+func route_length() -> float:
+	return _main.length if _main != null else 0.0
+
+
+## True while a pipeline track (package mode) is loaded.
+func package_loaded() -> bool:
+	return _loaded != null
 
 
 ## Surface kinds the loaded track's ground uses (SurfaceSet kinds, sorted).
@@ -448,18 +490,24 @@ func _load_package(track_id: String) -> String:
 	if not settings.is_empty():
 		return "boot settings: %s" % settings
 	_dispose()
+	# The requested id, also on failure: set_vehicle then retries this package and reports its problem (LP7).
+	_track = track_id
 	_surfaces = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
 	_walls = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
 	if _surfaces == null or _walls == null:
 		return "cannot load the core SurfaceSet or WallAttrSet"
 	var loaded: PackageTrack = PackageTrack.new()
 	if PackageLoader.new().load_track(StringName(track_id), false, loaded) != OK:
-		return "package: %s" % loaded.problem
+		var problem: String = loaded.problem
+		loaded.dispose()  # whatever the loader built before it refused (dispose is safe on an empty LoadedTrack)
+		return "package: %s" % problem
 	_loaded = loaded
 	_query = loaded.query
 	_baked_data = loaded.collision
+	# A stand-in so the legacy capture code keeps working: package mode has no extractor JSON. Only
+	# _first_ramp reads _doc in this mode, and it tolerates the absence (_doc.get("ramps", [])); never read
+	# _doc["paths"] or another key with [] on a path package mode can reach.
 	_doc = {"ramps": []}
-	_track = track_id
 	_kind_of_id.clear()
 	for t: SurfaceType in _surfaces.types:
 		_kind_of_id[t.id] = t.kind
@@ -501,8 +549,10 @@ func _build_sim(vehicle: String) -> String:
 	_place_on(PLAYER, _main, SPAWN_S, SPAWN_LIFT)
 	_place_on(BOT, _main, SPAWN_S + BOT_AHEAD_M, SPAWN_LIFT)
 	_sim.hold(0)
-	_build_karts()
+	# The camera first: _build_karts draws a frame, and a camera still at the origin looking at a kart spawned under it
+	# (a route that starts at the origin) gives look_at a target colinear with its up vector.
 	_snap_camera()
+	_build_karts()
 	print("[drive_test] track %s vehicle %s dll %s surfaces %s" % [_track, _vehicle, DogworksCore.build_target(),
 			",".join(track_surface_kinds())])
 	return ""
@@ -529,7 +579,7 @@ func _place_at(slot: int, pos: Vector3, yaw: float) -> void:
 func step_tick() -> void:
 	var rows := PackedFloat32Array()
 	rows.resize(RaceLayout.DRIVER_STRIDE * SLOT_COUNT)
-	var player: Vector4 = _capture_command() if _shot != "" else _player_command()
+	var player: Vector4 = _capture_command() if _shot != "" else (_follow_command(PLAYER, _main, 1.0) if autopilot else _player_command())
 	var bot: Vector4 = _follow_command(BOT, _main, BOT_THROTTLE)
 	for k in SLOT_COUNT:
 		var c: Vector4 = player if k == PLAYER else bot
@@ -650,6 +700,8 @@ func begin_capture(shot: String) -> String:
 			_cap_path = _paths[int(ramp["path"])]
 			_place_on(PLAYER, _cap_path, float(ramp["from"]) - RAMP_RUNUP_M, SPAWN_LIFT)
 			_cap_note = "ramp at s %.1f" % float(ramp["from"])
+	elif shot == "drive":
+		_cap_note = "main road at full throttle for %d ticks" % DRIVE_CAPTURE_TICKS
 	elif shot.begins_with(SURFACE_SHOT_PREFIX):
 		var kind := StringName(shot.substr(SURFACE_SHOT_PREFIX.length()))
 		var centroid: Variant = _pick_surface_point(_surfaces.type_of(kind).id)
@@ -704,6 +756,8 @@ func _capture_command() -> Vector4:
 			return Vector4(WALL_STEER, 1.0, 0.0, 0.0)
 		"landing":
 			return _follow_command(PLAYER, _cap_path, 1.0)
+		"drive":
+			return _follow_command(PLAYER, _main, 1.0)
 	return Vector4.ZERO
 
 
@@ -739,6 +793,10 @@ func _tier_of_boost(seconds: float) -> int:
 # After a capture tick: the trigger, the picture CAPTURE_DELAY_TICKS later, or the give-up.
 func _capture_progress() -> void:
 	_cap_tick += 1
+	if _cap_tick % TRACE_EVERY_TICKS == 0:
+		print("[drive_test] TRACE %s tick %d speed %.2f s %.1f pos (%.1f, %.1f, %.1f) surface %s %s" % [_shot, _cap_tick,
+				_speed[PLAYER], route_distance(PLAYER), _pos[PLAYER].x, _pos[PLAYER].y, _pos[PLAYER].z,
+				_kind_of_id.get(_surface[PLAYER], "?"), "ground" if _grounded[PLAYER] else "AIR"])
 	if _shot == "drift_t3":
 		_drift_progress()
 		return
@@ -785,6 +843,8 @@ func _triggered() -> bool:
 			return (_events[PLAYER] & KartBody.EV_WALL_IMPACT) != 0
 		"landing":
 			return (_events[PLAYER] & KartBody.EV_LANDED) != 0 and _last_air[PLAYER] >= MIN_LAND_AIRTIME
+		"drive":
+			return _cap_tick >= DRIVE_CAPTURE_TICKS
 	var kind := StringName(_shot.substr(SURFACE_SHOT_PREFIX.length()))
 	return _cap_tick >= SURFACE_SETTLE_TICKS and _grounded[PLAYER] and _surface[PLAYER] == _surfaces.type_of(kind).id
 

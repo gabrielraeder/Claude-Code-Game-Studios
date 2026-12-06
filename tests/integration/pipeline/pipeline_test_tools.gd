@@ -80,6 +80,17 @@ static func git_bash() -> String:
 	return tool_path(GIT_BASH_ENV, DEFAULT_GIT_BASH)
 
 
+## The Godot a test runs as a child: this executable, or on Windows its "_console.exe" sibling when this one is the
+## GUI build (a GUI exe's output may not reach the pipes, and a child --import would then print nothing to parse).
+## "" when this is a Windows GUI build without a console sibling (core-rebuild story 041).
+static func console_godot() -> String:
+	var exe: String = OS.get_executable_path()
+	if OS.get_name() != "Windows" or exe.ends_with("_console.exe"):
+		return exe
+	var sibling: String = exe.get_basename() + "_console.exe"
+	return sibling if FileAccess.file_exists(sibling) else ""
+
+
 ## Runs [param path] with [param args] through pipes (OS.execute_with_pipe, non-blocking), reading stdout
 ## and stderr until the process has exited and the pipes have been quiet for DRAIN_QUIET_MS, or killing it
 ## after [param timeout_ms]. Sets PYTHONUNBUFFERED, PYTHONIOENCODING and the tools-dir variable for the child. Returns {code (-1 when it did not start or
