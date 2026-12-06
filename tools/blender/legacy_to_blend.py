@@ -18,7 +18,7 @@ then: tools/track_build.sh castle_circuit
 --source defaults to build/legacy_tracks/castle_circuit_blend_source.json; --save-blend to
 art_src/tracks/<track id>.blend (ADR-0005 section 1). Exit 0 when saved, 1 on a bad source, 2 on bad usage.
 Prints "LEGACY_TO_BLEND SAVED <path> ground_tris=<n> wall_tris=<n> visual_tris=<n> movers=<n> gates=<n> respawns=<n> grid=<n>
-item_boxes=<n> routes=<n>" last, or "LEGACY_TO_BLEND FAIL <reason>".
+item_boxes=<n> routes=<n> sha256=<hex of the saved .blend>" last, or "LEGACY_TO_BLEND FAIL <reason>".
 
 What it builds (ADR-0005 section 2):
 - Ground: one mesh per surface, "ground_<surface>", material surf_<surface>, applied transform.
@@ -36,6 +36,7 @@ becomes Blender local +Y, its +Y (up) Blender +Z. A Godot triangle (a, b, c), wh
 (c - a) x (b - a), becomes the Blender face (a, c, b), whose right-hand normal is that front.
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -320,7 +321,9 @@ def main(argv):
     path = os.path.abspath(args.save_blend or os.path.join(ROOT, "art_src", "tracks", src["track_id"] + ".blend"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
-    print("LEGACY_TO_BLEND SAVED %s %s" % (path.replace("\\", "/"), " ".join("%s=%d" % kv for kv in counts.items())), flush=True)
+    with open(path, "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    print("LEGACY_TO_BLEND SAVED %s %s sha256=%s" % (path.replace("\\", "/"), " ".join("%s=%d" % kv for kv in counts.items()), digest), flush=True)
     return 0
 
 

@@ -1,0 +1,26 @@
+# 0b3ae020563b3000280949f7767c7203e5d632ac
+ M tests/integration/pipeline/castle_bootstrap_test.gd
+ M tools/blender/legacy_to_blend.py
+ M tools/legacy_blend_compare.gd
+ M tools/legacy_blend_source.gd
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tests/unit/pipeline/legacy_blend_source_test.gd
+?? tests/unit/pipeline/legacy_blend_source_test.gd.uid
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+I9 importer: 1511 FAIL, 1444 WARN; 27202 wall triangles face a route sample (1639 samples)
+I9 samples: importer 1639, blend-source replica 2569
+I9 FAIL triangles (importer samples, limit 30.0 m): 1511 of 27202 wall triangles; nearest in-front sample: max 70.511 m (walls_standard surface 0 triangle 20235 at (-21.506, 70.500, 1.150) (Blender)); 0 with no in-front sample at any distance within |dy| 5.0 m
+I9 FAIL count by limit (importer samples): {"30.0":1511,"50.0":351,"70.0":290,"70.6":0,"71.0":0,"75.0":0}
+I9 FAIL triangles that would still FAIL flipped (limit 30.0 m): 950
+I9 power: a wall flipped by mistake is caught (FAIL) at limit L when its true face passes and its back fails: {"30.0":11261,"71.0":5848} of 27202 walls
+I9 importer-only FAILs (the replica's samples put one within the limit): 9
+I9 importer-only walls_standard surface 0 triangle 564 at (24.013, -68.380, 0.350) (Blender): nearest in-front importer sample 30.009 m
+I9 importer-only walls_standard surface 0 triangle 565 at (23.952, -68.368, 1.248) (Blender): nearest in-front importer sample 30.053 m
+I9 importer-only walls_standard surface 0 triangle 2114 at (8.010, -39.246, 0.489) (Blender): nearest in-front importer sample 30.103 m
+I9 importer-only walls_standard surface 0 triangle 2440 at (4.350, -26.458, 0.529) (Blender): nearest in-front importer sample 30.242 m
+I9 importer-only walls_standard surface 0 triangle 2441 at (4.373, -26.413, 1.611) (Blender): nearest in-front importer sample 30.216 m
+I9 importer-only walls_standard surface 0 triangle 2442 at (4.420, -26.325, 0.532) (Blender): nearest in-front importer sample 30.092 m
+I9 importer-only walls_standard surface 0 triangle 2443 at (4.443, -26.281, 1.617) (Blender): nearest in-front importer sample 30.066 m
+I9 importer-only walls_standard surface 0 triangle 2460 at (4.667, -25.873, 0.542) (Blender): nearest in-front importer sample 30.073 m
+I9 importer-only walls_standard surface 0 triangle 2461 at (4.700, -25.815, 1.637) (Blender): nearest in-front importer sample 30.031 m

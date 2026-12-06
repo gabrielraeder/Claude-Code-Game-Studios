@@ -18,9 +18,16 @@ extends SceneTree
 ## triangle, surface ids, movers), and runs the mesh track_check's drive-free checks (tools/track_check_mesh.gd
 ## run_checks), unmirrored and mirrored. Only the compare.* and mesh.* lines decide RESULT (story 042 AC3).
 ##
+## The scene import differs from tools/track_build.sh's in the preset options GLTFDocument does not apply here
+## (gltf/naming_version, nodes/root_scale, nodes/apply_root_scale, nodes/use_name_suffixes): the baker inputs are the
+## import's, the scene front end is the runtime one. Castle's node names are plain, so the parse is the same
+## (compare.geometry proves the triangles are).
+##
 ## Run (inside the Godot lock; about 1 minute):
-##   godot --headless --path . -s res://tools/legacy_blend_compare.gd -- [--track=castle_circuit] [--settings=waived|shipped]
-## Prints a "# stamp" line (LF-normalised sha256 of this script, the .glb, the blend source and the generator course),
+##   godot --headless --path . -s res://tools/legacy_blend_compare.gd -- [--track=castle_circuit] [--settings=waived|shipped] [--glb=PATH]
+## --glb reads another .glb (the mutation pass exports mutated producers to build/legacy_tracks/mutants/).
+## Prints a "# stamp" line (LF-normalised sha256 of this script, the .glb, the blend source, the generator course and
+## collision, and "inputs": one sha256 over every importer / builder / producer input, see INPUT_GLOBS),
 ## then "<PASS|WARN|NOT_ASSESSED|FAIL|OBSERVE> <check> <message>" lines, then "RESULT PASS|FAIL: ...". Exit 0 when no
 ## compare.* or mesh.* line FAILs or is NOT_ASSESSED except mesh.slope (story 035: NOT_ASSESSED by design until
 ## docs/architecture/proposals/adr-0003-slope-limit.md is decided), 1 otherwise, 2 on bad usage.
@@ -42,8 +49,24 @@ const SELF_PATH: String = "res://tools/legacy_blend_compare.gd"
 ## Story 034's tolerance file; AC3 compares "within that story's tolerance": solo_norm_error_max_m (m).
 const TOLERANCE_PATH: String = "res://tools/parity/course_equivalence.json"
 const TOLERANCE_KEY: String = "solo_norm_error_max_m"
-## The only NOT_ASSESSED line the result tolerates (story 035 design, recorded as a story 042 deviation).
+## The only NOT_ASSESSED line the result tolerates (story 035 design; story 042 decision D9).
 const TOLERATED_NA: StringName = &"mesh.slope"
+## How far (degrees) a gate, respawn or grid basis column may turn between the generator course and the package.
+## Float32 and export round-off only (the run of record measured 0.0000); a tool epsilon, not tuning. A reversed gate
+## or an identity-rotated pose turns by 90-180 degrees.
+const BASIS_ANGLE_LIMIT_DEG: float = 0.1
+## Mover period and key time agreement (s): float32 round-off of a JSON number; an epsilon, not tuning.
+const TIME_EPS: float = 1e-4
+## The generator's collision (tools/legacy_blend_source.gd saves it beside the blend source).
+const COLLISION_SUFFIX: String = "_blend_source_collision.res"
+## The files whose LF-normalised sha256 make up the "inputs" stamp (story 042 revise, QL G2 / G6): everything the
+## import, the course build, the export and the two producer tools read besides the .blend / .glb. A path ending in
+## "/*.EXT" means every such file directly in that folder. Sorted by path before hashing.
+const INPUT_GLOBS: Array[String] = ["src/pipeline/*.gd", "src/pipeline/track_schema.json", "src/core/course/*.gd",
+		"assets/data/core/track_import_limits.tres", "assets/data/core/course_build_settings.tres",
+		"tools/blender/common.py", "tools/blender/export_track.py", "tools/blender/track_schema.py",
+		"tools/blender/legacy_to_blend.py", "tools/legacy_blend_source.gd", "tools/legacy_test_bake.gd",
+		"tools/parity/course_equivalence.json", "tools/track_build.sh"]
 const EXIT_PASS: int = 0
 const EXIT_FAIL: int = 1
 const EXIT_USAGE: int = 2
@@ -52,6 +75,7 @@ const EXIT_USAGE: int = 2
 func _initialize() -> void:
 	var track: String = DEFAULT_TRACK
 	var waived: bool = false
+	var glb_override: String = ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--track="):
 			track = arg.substr(8)
@@ -59,25 +83,29 @@ func _initialize() -> void:
 			waived = true
 		elif arg == "--settings=shipped":
 			waived = false
+		elif arg.begins_with("--glb="):
+			glb_override = arg.substr(6)
 		else:
 			print("FAIL usage unknown argument %s (-- [--track=ID] [--settings=waived|shipped])" % arg)
 			quit(EXIT_USAGE)
 			return
-	var r: Dictionary = run(track, waived)
+	var r: Dictionary = run(track, waived, glb_override)
 	print("\n".join(r["lines"]))
 	quit(int(r["exit"]))
 
 
 ## The whole comparison of [param track]; [param waived] bakes with the story-034 legacy settings. Returns
 ## {lines, exit, measured: {gate_max_m, route_max_m, s_max_m, lap_length_delta_m, tolerance_m, ...}}.
-static func run(track: String, waived: bool) -> Dictionary:
+static func run(track: String, waived: bool, glb_override: String = "") -> Dictionary:
 	var lines: PackedStringArray = PackedStringArray()
 	var measured: Dictionary = {}
-	var glb: String = TRACKS_ROOT.path_join(track).path_join("%s.glb" % track)
+	var glb: String = TRACKS_ROOT.path_join(track).path_join("%s.glb" % track) if glb_override.is_empty() else glb_override
 	var source_path: String = SOURCE_DIR.path_join("%s_blend_source.json" % track)
 	var course_path: String = SOURCE_DIR.path_join("%s_blend_source_course.res" % track)
-	lines.append("# stamp tool=%s glb=%s source=%s generator_course=%s settings=%s" % [lf_sha256(SELF_PATH), raw_sha256(glb),
-			lf_sha256(source_path), raw_sha256(course_path), "waived" if waived else "shipped"])
+	var collision_path: String = SOURCE_DIR.path_join(track + COLLISION_SUFFIX)
+	lines.append("# stamp tool=%s glb=%s source=%s generator_course=%s generator_collision=%s inputs=%s settings=%s" % [lf_sha256(SELF_PATH),
+			raw_sha256(glb), lf_sha256(source_path), raw_sha256(course_path), raw_sha256(collision_path), inputs_sha256(),
+			"waived" if waived else "shipped"])
 	var source: Dictionary = Bake.load_doc(source_path)
 	var gen: CourseData = load(course_path) as CourseData if ResourceLoader.exists(course_path) else null
 	var tol: float = float(Bake.load_doc(TOLERANCE_PATH).get(TOLERANCE_KEY, -1.0))
@@ -106,7 +134,7 @@ static func run(track: String, waived: bool) -> Dictionary:
 		lines.append("FAIL parse TrackBaker.parse_collision / parse_authoring returned null")
 		return _finish(lines, measured)
 	var probe: Dictionary = _BakeChecks.check_i11_probe(ctx, data, "")
-	var query: Object = probe["query"]
+	var query: CollisionQuery = probe["query"] as CollisionQuery
 	if query == null:
 		lines.append("FAIL parse no CollisionQuery from the baker's I11 probe: %s" % JSON.stringify(probe["result"]))
 		return _finish(lines, measured)
@@ -118,6 +146,8 @@ static func run(track: String, waived: bool) -> Dictionary:
 		return _finish(lines, measured)
 	compare_course(gen, got, tol, lines, measured)
 	compare_collision(source, data, lines, measured)
+	var gen_data: TrackCollisionData = load(collision_path) as TrackCollisionData if ResourceLoader.exists(collision_path) else null
+	compare_collision_vs_generator(gen_data, data, source, lines, measured)
 	mesh_checks(data, got, ctx, lines)
 	return _finish(lines, measured)
 
@@ -128,6 +158,8 @@ static func run(track: String, waived: bool) -> Dictionary:
 static func load_glb(path: String) -> Node:
 	var doc: GLTFDocument = GLTFDocument.new()
 	var state: GLTFState = GLTFState.new()
+	# The flag is GLTFDocument's own (IMPORT_FLAG_FORCE_DISABLE_MESH_COMPRESSION, bound in modules/gltf/gltf_document.cpp of
+	# 4.8-beta3 c51ff06e8; not in docs/engine-reference); compare.geometry proves it took effect.
 	if doc.append_from_file(ProjectSettings.globalize_path(path), state, GLTFDocument.IMPORT_FLAG_FORCE_DISABLE_MESH_COMPRESSION) != OK:
 		return null
 	return doc.generate_scene(state)
@@ -139,12 +171,14 @@ static func compare_course(gen: CourseData, got: CourseData, tol: float, lines: 
 	# Gates (by index: the pipeline keeps kk_index).
 	var bad: PackedStringArray = PackedStringArray()
 	var gmax: Dictionary = {"origin": 0.0, "axis": 0.0, "half": 0.0, "s": 0.0}
+	var gate_deg: float = 0.0
 	if gen.gate_count() != got.gate_count():
 		bad.append("%d gates, generator %d" % [got.gate_count(), gen.gate_count()])
 	else:
 		for i in gen.gate_count():
 			gmax["origin"] = maxf(gmax["origin"], gen.gate_xform[i].origin.distance_to(got.gate_xform[i].origin))
 			gmax["axis"] = maxf(gmax["axis"], (gen.gate_xform[i].basis.z - got.gate_xform[i].basis.z).length())
+			gate_deg = maxf(gate_deg, basis_angle_deg(gen.gate_xform[i].basis, got.gate_xform[i].basis))
 			gmax["half"] = maxf(gmax["half"], (gen.gate_half[i] - got.gate_half[i]).length())
 			gmax["s"] = maxf(gmax["s"], absf(gen.gate_s[i] - got.gate_s[i]))
 			if gen.gate_group[i] != got.gate_group[i] or gen.gate_key[i] != got.gate_key[i] or gen.gate_respawn[i] != got.gate_respawn[i]:
@@ -156,10 +190,13 @@ static func compare_course(gen: CourseData, got: CourseData, tol: float, lines: 
 	measured["gate_max_m"] = gate_max
 	measured["gate_parts_m"] = gmax
 	measured["lap_length_delta_m"] = got.lap_length - gen.lap_length
+	measured["gate_basis_deg"] = gate_deg
 	if gate_max > tol:
 		bad.append("largest gate difference %.4f m over %.2f m" % [gate_max, tol])
-	lines.append(("PASS" if bad.is_empty() else "FAIL") + " compare.gates %d gates: largest difference origin %.4f m, axis %.4f, half-size %.4f m, s %.4f m (tolerance %.2f m); groups, keys, respawns and links identical%s; lap_length %+.4f m"
-			% [got.gate_count(), gmax["origin"], gmax["axis"], gmax["half"], gmax["s"], tol, "" if bad.is_empty() else ": " + "; ".join(bad.slice(0, 5)), got.lap_length - gen.lap_length])
+	if gate_deg > BASIS_ANGLE_LIMIT_DEG:
+		bad.append("a gate basis column turns %.4f deg, over %.2f deg (a reversed or rotated gate)" % [gate_deg, BASIS_ANGLE_LIMIT_DEG])
+	lines.append(("PASS" if bad.is_empty() else "FAIL") + " compare.gates %d gates: largest difference origin %.4f m, axis %.4f, half-size %.4f m, s %.4f m (tolerance %.2f m), basis %.4f deg (limit %.2f deg); groups, keys, respawns and links identical%s; lap_length %+.4f m"
+			% [got.gate_count(), gmax["origin"], gmax["axis"], gmax["half"], gmax["s"], tol, gate_deg, BASIS_ANGLE_LIMIT_DEG, "" if bad.is_empty() else ": " + "; ".join(bad.slice(0, 5)), got.lap_length - gen.lap_length])
 	# Routes, matched by id: the pipeline orders routes by id (TrackBaker._parse_routes sorts them), the generator in
 	# authoring order, so a junction span's span_ref (the other route's index) is compared through the route ids.
 	bad = PackedStringArray()
@@ -182,6 +219,9 @@ static func compare_course(gen: CourseData, got: CourseData, tol: float, lines: 
 		if a.kind != b.kind or a.closed != b.closed:
 			bad.append("route %s is %s closed %s, generator %s closed %s" % [a.id, b.kind, b.closed, a.kind, a.closed])
 			continue
+		var attr: String = route_attr_difference(a, b)
+		if not attr.is_empty():
+			bad.append(attr)
 		if a.sample_count() != b.sample_count():
 			bad.append("route %s has %d samples, generator %d" % [a.id, b.sample_count(), a.sample_count()])
 			continue
@@ -215,23 +255,30 @@ static func compare_course(gen: CourseData, got: CourseData, tol: float, lines: 
 	measured["spans"] = spans
 	if route_max > tol or s_max > tol:
 		bad.append("largest sample / span position difference %.4f m, s difference %.4f m, over %.2f m" % [route_max, s_max, tol])
-	lines.append(("PASS" if bad.is_empty() else "FAIL") + " compare.routes %d routes matched by id: largest sample position / span end difference %.4f m, s_main difference %.4f m (tolerance %.2f m); %s%s"
+	lines.append(("PASS" if bad.is_empty() else "FAIL") + " compare.routes %d routes matched by id: largest sample position / span end difference %.4f m, s_main difference %.4f m (tolerance %.2f m); kind, closed, branch_type, min_speed, min_boost, lane_count and lane offsets identical; %s%s"
 			% [got.route_count(), route_max, s_max, tol, "; ".join(per_route), "" if bad.is_empty() else ": " + "; ".join(bad.slice(0, 5))])
 	lines.append(("PASS" if span_bad.is_empty() and spans > 0 else "FAIL") + " compare.surface_spans %d spans: kinds and surface ids (span_ref) identical%s"
 			% [spans, "" if span_bad.is_empty() else ": " + "; ".join(span_bad.slice(0, 5))])
 	# Poses.
 	var pose_max: float = 0.0
+	var respawn_deg: float = 0.0
+	var grid_deg: float = 0.0
 	var pose_bad: String = ""
 	if gen.respawn_pose.size() != got.respawn_pose.size() or gen.grid_pose.size() != got.grid_pose.size():
 		pose_bad = "respawns %d (generator %d), grid %d (generator %d)" % [got.respawn_pose.size(), gen.respawn_pose.size(), got.grid_pose.size(), gen.grid_pose.size()]
 	else:
 		for i in gen.respawn_pose.size():
 			pose_max = maxf(pose_max, gen.respawn_pose[i].origin.distance_to(got.respawn_pose[i].origin))
+			respawn_deg = maxf(respawn_deg, basis_angle_deg(gen.respawn_pose[i].basis, got.respawn_pose[i].basis))
 		for i in gen.grid_pose.size():
 			pose_max = maxf(pose_max, gen.grid_pose[i].origin.distance_to(got.grid_pose[i].origin))
+			grid_deg = maxf(grid_deg, basis_angle_deg(gen.grid_pose[i].basis, got.grid_pose[i].basis))
 	measured["pose_max_m"] = pose_max
-	lines.append(("PASS" if pose_bad.is_empty() and pose_max <= tol else "FAIL") + " compare.poses %d respawns, %d grid poses: largest origin difference %.4f m (tolerance %.2f m)%s"
-			% [got.respawn_pose.size(), got.grid_pose.size(), pose_max, tol, "" if pose_bad.is_empty() else ": " + pose_bad])
+	measured["respawn_basis_deg"] = respawn_deg
+	measured["grid_basis_deg"] = grid_deg
+	var pose_ok: bool = pose_bad.is_empty() and pose_max <= tol and respawn_deg <= BASIS_ANGLE_LIMIT_DEG and grid_deg <= BASIS_ANGLE_LIMIT_DEG
+	lines.append(("PASS" if pose_ok else "FAIL") + " compare.poses %d respawns, %d grid poses: largest origin difference %.4f m (tolerance %.2f m), basis respawn %.4f deg, grid %.4f deg (limit %.2f deg)%s"
+			% [got.respawn_pose.size(), got.grid_pose.size(), pose_max, tol, respawn_deg, grid_deg, BASIS_ANGLE_LIMIT_DEG, "" if pose_bad.is_empty() else ": " + pose_bad])
 
 
 ## Ground and wall triangle counts, the per-triangle surface histogram, the probe and the mover keys of [param data]
@@ -241,7 +288,7 @@ static func compare_collision(source: Dictionary, data: TrackCollisionData, line
 	var want: Dictionary = {}
 	var want_tris: int = 0
 	for g: Dictionary in source.get("ground", []):
-		var n: int = (g["tris"] as Array).size() / 9
+		var n: int = int((g["tris"] as Array).size() / 9.0)
 		want[String(g["surface"])] = n
 		want_tris += n
 	var got: Dictionary = {}
@@ -253,10 +300,10 @@ static func compare_collision(source: Dictionary, data: TrackCollisionData, line
 		got[kind] = int(got.get(kind, 0)) + 1
 	var wall_want: int = 0
 	for w: Dictionary in source.get("walls", []):
-		wall_want += (w["tris"] as Array).size() / 9
+		wall_want += int((w["tris"] as Array).size() / 9.0)
 	var wall_got: int = 0
 	for f in data.wall_faces:
-		wall_got += f.size() / 3
+		wall_got += int(f.size() / 3.0)
 	var same: bool = want == got and wall_want == wall_got
 	var moved: int = int(source.get("visual_vertical_tris", 0))
 	lines.append(("PASS" if same else "FAIL") + " compare.surfaces ground %d triangles (blend source %d; the generator bake %d = these + %d exactly vertical ground faces moved to Visual), per surface %s (blend source %s); walls %d triangles (blend source %d)"
@@ -284,7 +331,7 @@ static func compare_collision(source: Dictionary, data: TrackCollisionData, line
 			if wa.id == data.wall_attr_ids[w]:
 				wname = String(wa.name)
 		var faces: PackedVector3Array = data.wall_faces[w]
-		for t in faces.size() / 3:
+		for t in int(faces.size() / 3.0):
 			matched += _pool_take(pool, "w:" + wname, faces.slice(t * 3, t * 3 + 3), unmatched)
 	var left: int = 0
 	for k in pool:
@@ -292,31 +339,176 @@ static func compare_collision(source: Dictionary, data: TrackCollisionData, line
 	measured["triangles_matched"] = matched
 	lines.append(("PASS" if unmatched.is_empty() and left == 0 else "FAIL") + " compare.geometry %d ground + wall triangles identical to the blend source (float32 corners, winding and surface / wall name); %d unmatched in the package%s, %d blend-source triangles left over"
 			% [matched, unmatched.size(), "" if unmatched.is_empty() else " (first: " + ", ".join(unmatched.slice(0, 3)) + ")", left])
-	# Movers: keys within float32 of the generator's.
-	var key_max: float = 0.0
-	var mbad: String = ""
-	var movers: Array = source.get("movers", [])
-	if movers.size() != data.movers.size():
-		mbad = "%d movers, blend source %d" % [data.movers.size(), movers.size()]
+	compare_movers(source.get("movers", []), data.movers, lines, measured)
+
+
+## Every mover of [param want] (the blend source, Godot axes) against the package's [param got]: id, period, shape,
+## solid, size (half extents, radius, half height) and, at every generator key time, the key position and rotation.
+## Limits are ADR-0005 I13's own (TrackImportLimits mover_key_pos_tol_m and mover_key_rot_tol_deg).
+static func compare_movers(want: Array, got: Array[MoverDef], lines: PackedStringArray, measured: Dictionary) -> void:
+	var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
+	var pos_tol: float = limits.mover_key_pos_tol_m
+	var rot_tol: float = limits.mover_key_rot_tol_deg
+	var worst: Dictionary = {"pos": 0.0, "deg": 0.0, "size": 0.0}
+	var bad: PackedStringArray = PackedStringArray()
+	if want.size() != got.size():
+		bad.append("%d movers, blend source %d" % [got.size(), want.size()])
 	else:
-		for i in movers.size():
-			var m: Dictionary = movers[i]
-			var d: MoverDef = data.movers[i]
-			if int(m["id"]) != d.id or absf(float(m["period"]) - d.period) > 1e-4:
-				mbad = "mover %d: id %d period %.4f, blend source id %d period %.4f" % [i, d.id, d.period, int(m["id"]), float(m["period"])]
-				break
-			var keys: Array = m["keys"]
-			for k in keys.size():
-				var t: float = float(keys[k][0])
-				var p: Vector3 = Vector3(keys[k][1], keys[k][2], keys[k][3])
-				var e: int = _key_index(d.key_t, t)
-				if e < 0:
-					mbad = "mover %d has no key at t %.4f" % [d.id, t]
-					break
-				key_max = maxf(key_max, p.distance_to(d.key_pos[e]))
-	measured["mover_key_max_m"] = key_max
-	lines.append(("PASS" if mbad.is_empty() and key_max <= 0.001 else "FAIL") + " compare.movers %d movers: largest key position difference %.6f m at the generator's key times (limit 0.001 m, ADR-0005 I13's 1 mm)%s"
-			% [data.movers.size(), key_max, "" if mbad.is_empty() else ": " + mbad])
+		for i in want.size():
+			var problem: String = _mover_difference(want[i], got[i], worst)
+			if not problem.is_empty():
+				bad.append(problem)
+	measured["mover_key_max_m"] = worst["pos"]
+	measured["mover_rot_max_deg"] = worst["deg"]
+	measured["mover_size_max_m"] = worst["size"]
+	var ok: bool = bad.is_empty() and worst["pos"] <= pos_tol and worst["size"] <= pos_tol and worst["deg"] <= rot_tol
+	lines.append(("PASS" if ok else "FAIL") + " compare.movers %d movers: id, period, shape and solid identical; largest size difference %.6f m, key position difference %.6f m (limit %.3f m), key rotation difference %.4f deg (limit %.2f deg; ADR-0005 I13 limits) at the generator's key times%s"
+			% [got.size(), worst["size"], worst["pos"], pos_tol, worst["deg"], rot_tol, "" if bad.is_empty() else ": " + "; ".join(bad.slice(0, 5))])
+
+
+## "" when blend-source mover [param m] has the id, period, shape and solid of [param d]; folds the size, key position
+## and key rotation differences into [param worst].
+static func _mover_difference(m: Dictionary, d: MoverDef, worst: Dictionary) -> String:
+	var shape: String = String(MoverDef.Shape.keys()[d.shape]).to_lower()
+	if int(m["id"]) != d.id or absf(float(m["period"]) - d.period) > TIME_EPS or String(m["shape"]) != shape or bool(m["solid"]) != d.solid:
+		return "mover %d: id %d period %.4f shape %s solid %s, blend source id %d period %.4f shape %s solid %s" % [d.id, d.id, d.period, shape,
+				d.solid, int(m["id"]), float(m["period"]), m["shape"], m["solid"]]
+	var he: Array = m["half_extents"]
+	var size_d: float = maxf((Vector3(he[0], he[1], he[2]) - d.half_extents).length(),
+			maxf(absf(float(m["radius"]) - d.radius), absf(float(m["half_height"]) - d.half_height)))
+	worst["size"] = maxf(worst["size"], size_d)
+	var keys: Array = m["keys"]
+	for k in keys.size():
+		var e: int = _key_index(d.key_t, float(keys[k][0]))
+		if e < 0:
+			return "mover %d has no key at t %.4f" % [d.id, float(keys[k][0])]
+		worst["pos"] = maxf(worst["pos"], Vector3(keys[k][1], keys[k][2], keys[k][3]).distance_to(d.key_pos[e]))
+		var qa: Quaternion = Quaternion(keys[k][4], keys[k][5], keys[k][6], keys[k][7]).normalized()
+		var r: Vector4 = d.key_rot[e]
+		var qb: Quaternion = Quaternion(r.x, r.y, r.z, r.w).normalized()
+		worst["deg"] = maxf(worst["deg"], rad_to_deg(2.0 * acos(clampf(absf(qa.dot(qb)), 0.0, 1.0))))
+	return ""
+
+
+## The generator bake's own collision [param gen] (tools/legacy_blend_source.gd saved it) against the package's
+## [param data] plus the blend source's Visual faces (the exactly vertical ground decision D6 moved out of Ground):
+## triangle for triangle, as multisets tagged by surface / wall name. This measures "package collision + the 82 visual
+## faces == generator bake" instead of summing counts, so a producer that moves, drops or re-tags a triangle FAILs.
+static func compare_collision_vs_generator(gen: TrackCollisionData, data: TrackCollisionData, source: Dictionary, lines: PackedStringArray,
+		measured: Dictionary) -> void:
+	if gen == null:
+		lines.append("FAIL compare.collision_vs_generator no generator collision under %s (re-run tools/legacy_blend_source.gd)" % SOURCE_DIR)
+		return
+	var pool: Dictionary = {}
+	_pool_collision(pool, gen, false, [])
+	var unmatched: Array = []
+	var matched: int = _pool_collision(pool, data, true, unmatched)
+	var visual: int = 0
+	for v: Dictionary in source.get("visual", []):
+		var kind: String = String(v["name"]).trim_suffix("_vertical_faces")
+		var tris: Array = v["tris"]
+		for i in range(0, tris.size() - 8, 9):
+			var f: PackedVector3Array = PackedVector3Array([Vector3(tris[i], tris[i + 1], tris[i + 2]),
+					Vector3(tris[i + 3], tris[i + 4], tris[i + 5]), Vector3(tris[i + 6], tris[i + 7], tris[i + 8])])
+			visual += _pool_put_or_take(pool, "g:" + kind, f, true, unmatched)
+	var left: int = 0
+	for k in pool:
+		left += int(pool[k])
+	var gen_tris: int = gen.surface_of_face.size() + _wall_tri_count(gen)
+	measured["generator_tris"] = gen_tris
+	measured["generator_ground_tris"] = gen.surface_of_face.size()
+	lines.append(("PASS" if unmatched.is_empty() and left == 0 else "FAIL") + " compare.collision_vs_generator the generator bake's %d triangles (ground %d, walls %d) == the package's %d ground + wall triangles + %d Visual vertical faces, triangle for triangle (float32 corners, winding, surface / wall name); %d unmatched%s, %d generator triangles left over"
+			% [gen_tris, gen.surface_of_face.size(), _wall_tri_count(gen), matched, visual, unmatched.size(),
+			"" if unmatched.is_empty() else " (first: " + ", ".join(PackedStringArray(unmatched.slice(0, 3))) + ")", left])
+
+
+## Adds ([param take] false) or takes every ground and wall triangle of [param d] to / from [param pool]; returns how
+## many were taken; the first few untaken ones go to [param unmatched].
+static func _pool_collision(pool: Dictionary, d: TrackCollisionData, take: bool, unmatched: Array) -> int:
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var kinds: Dictionary = {}
+	for t in surfaces.types:
+		if not kinds.has(t.id):
+			kinds[t.id] = String(t.kind)
+	var names: Dictionary = {}
+	for w in walls.attrs:
+		names[w.id] = String(w.name)
+	var taken: int = 0
+	for t in d.surface_of_face.size():
+		var f: PackedVector3Array = d.ground_faces.slice(t * 3, t * 3 + 3)
+		taken += _pool_put_or_take(pool, "g:" + String(kinds.get(d.surface_of_face[t], "?")), f, take, unmatched)
+	for w in d.wall_faces.size():
+		var faces: PackedVector3Array = d.wall_faces[w]
+		for t in int(faces.size() / 3.0):
+			taken += _pool_put_or_take(pool, "w:" + String(names.get(d.wall_attr_ids[w], "?")), faces.slice(t * 3, t * 3 + 3), take, unmatched)
+	return taken
+
+
+## Adds triangle [param f] to [param pool] under [param tag], or ([param take]) takes it out: 1 when it was there,
+## else 0 and (the first three) listed in [param unmatched].
+static func _pool_put_or_take(pool: Dictionary, tag: String, f: PackedVector3Array, take: bool, unmatched: Array) -> int:
+	var key: String = tri_key(tag, f)
+	if not take:
+		pool[key] = int(pool.get(key, 0)) + 1
+		return 0
+	if int(pool.get(key, 0)) > 0:
+		pool[key] = int(pool[key]) - 1
+		return 1
+	if unmatched.size() < 3:
+		unmatched.append("%s %s" % [tag, f])
+	return 0
+
+
+static func _wall_tri_count(d: TrackCollisionData) -> int:
+	var n: int = 0
+	for f in d.wall_faces:
+		n += int(f.size() / 3.0)
+	return n
+
+
+## The largest angle (degrees) between matching columns of [param a] and [param b], each normalised (gate bases carry
+## no scale, but a pose's might).
+static func basis_angle_deg(a: Basis, b: Basis) -> float:
+	var worst: float = 0.0
+	for c in 3:
+		var u: Vector3 = a[c].normalized()
+		var v: Vector3 = b[c].normalized()
+		worst = maxf(worst, rad_to_deg(acos(clampf(u.dot(v), -1.0, 1.0))))
+	return worst
+
+
+## "" when routes [param a] (generator) and [param b] (package) agree on branch_type, min_speed, min_boost, lane_count
+## and lane offsets (exact: the same authored values), else the difference.
+static func route_attr_difference(a: CourseRoute, b: CourseRoute) -> String:
+	if a.branch_type != b.branch_type or not is_equal_approx(a.min_speed, b.min_speed) or not is_equal_approx(a.min_boost, b.min_boost) \
+			or a.lane_count != b.lane_count or a.lane_offset != b.lane_offset:
+		return "route %s: branch_type %s min_speed %.3f min_boost %.3f lanes %d %s, generator %s %.3f %.3f %d %s" % [a.id, b.branch_type, b.min_speed,
+				b.min_boost, b.lane_count, b.lane_offset, a.branch_type, a.min_speed, a.min_boost, a.lane_count, a.lane_offset]
+	return ""
+
+
+## One sha256 (lowercase hex) over "<LF sha256> <path>\n" for every INPUT_GLOBS file, sorted by path; the run of record's
+## bash stamp computes the same (production/qa/evidence/core-rebuild-story-042/run_of_record/run_of_record.sh).
+static func inputs_sha256() -> String:
+	var paths: PackedStringArray = PackedStringArray()
+	for g in INPUT_GLOBS:
+		if g.contains("/*."):
+			var dir: String = g.get_base_dir()
+			var ext: String = g.get_extension()
+			for f in DirAccess.get_files_at("res://" + dir):
+				if f.get_extension() == ext:
+					paths.append(dir.path_join(f))
+		else:
+			paths.append(g)
+	paths.sort()
+	var text: String = ""
+	for p in paths:
+		text += "%s %s\n" % [lf_sha256("res://" + p), p]
+	var ctx: HashingContext = HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(text.to_utf8_buffer())
+	return ctx.finish().hex_encode()
 
 
 ## Adds the triangles of the flat 9-number list [param tris] to [param pool] under [param tag] (a multiset).
@@ -355,7 +547,7 @@ static func tri_key(tag: String, f: PackedVector3Array) -> String:
 
 static func _key_index(key_t: PackedFloat32Array, t: float) -> int:
 	for e in key_t.size():
-		if absf(key_t[e] - t) < 1e-4:
+		if absf(key_t[e] - t) < TIME_EPS:
 			return e
 	return -1
 
@@ -397,12 +589,6 @@ static func _finish(lines: PackedStringArray, measured: Dictionary) -> Dictionar
 				na += 1
 	lines.append("RESULT %s: %d fail, %d not assessed (%d tolerated %s line(s), story 035 design)" % ["PASS" if fails + na == 0 else "FAIL", fails, na, tolerated, TOLERATED_NA])
 	return {"lines": lines, "exit": EXIT_PASS if fails + na == 0 else EXIT_FAIL, "measured": measured}
-
-
-## The verdict word of a "TRACK_IMPORT <verdict> ..." line ("PASS" for a line without one).
-static func _verdict_of(line: String) -> String:
-	var v: String = line.get_slice(" ", 1)
-	return v if v in ["PASS", "WARN", "NOT_ASSESSED", "FAIL"] else "PASS"
 
 
 ## LF-normalised SHA-256 (lowercase hex) of a text file; "missing" when absent.

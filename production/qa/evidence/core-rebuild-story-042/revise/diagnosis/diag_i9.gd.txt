@@ -1,0 +1,127 @@
+extends SceneTree
+# Story 042 revise, LP10 / QL G5 (diagnosis, retained as evidence): I9 numbers from the importer itself. Runs the
+# importer's check_i9_wall_normals on the .glb, then, over the importer's own route samples (route_samples of the
+# parsed authoring), measures for every FAIL triangle the nearest in-front sample distance (|dy| within the limit, any
+# distance), the FAIL count at other limits, flipped FAILs, and the triangles the blend-source replica misses.
+const Compare = preload("res://tools/legacy_blend_compare.gd")
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Checks = preload("res://src/pipeline/track_checks.gd")
+
+
+func _initialize() -> void:
+	var glb: String = "res://assets/tracks/core/castle_circuit/castle_circuit.glb"
+	var root: Node = Compare.load_glb(glb)
+	var ctx: Dictionary = _PostImport.load_context(glb)
+	var limits: TrackImportLimits = ctx[_Checks.CTX_LIMITS]
+	var a: CourseAuthoring = _Baker.parse_authoring(root)
+	var r: Dictionary = _BakeChecks.check_i9_wall_normals(root, ctx, a)
+	print("I9 importer: %d FAIL, %d WARN; %s" % [r[_Checks.FAIL].size(), r[_Checks.WARN].size(), r.get(_Checks.PASS, "")])
+	var spacing: float = (ctx[_BakeChecks.CTX_BUILD_SETTINGS] as CourseBuildSettings).sample_spacing_m
+	var samples: PackedVector3Array = _BakeChecks.route_samples(a, spacing)
+	# Replica samples: the blend source's own route points (before the exporter's re-sampling), densified the same way.
+	var src: Dictionary = Bake.load_doc("res://build/legacy_tracks/castle_circuit_blend_source.json")
+	var rep: PackedVector3Array = PackedVector3Array()
+	for rt: Dictionary in src["routes"]:
+		var pts: PackedVector3Array = PackedVector3Array()
+		var flat: Array = rt["points"]
+		for i in range(0, flat.size() - 2, 3):
+			pts.append(Vector3(flat[i], flat[i + 1], flat[i + 2]))
+		rep.append_array(_BakeChecks.densify(pts, bool(rt["closed"]) or String(rt["kind"]) == "main", spacing))
+	print("I9 samples: importer %d, blend-source replica %d" % [samples.size(), rep.size()])
+	var fails: int = 0
+	var max_front: float = 0.0
+	var max_label: String = ""
+	var no_front: int = 0
+	var flipped_fail: int = 0
+	var at: Dictionary = {30.0: 0, 50.0: 0, 70.0: 0, 70.6: 0, 71.0: 0, 75.0: 0}
+	var only_importer: PackedStringArray = PackedStringArray()
+	var all_walls: int = 0
+	var flipped_caught: Dictionary = {30.0: 0, 71.0: 0}
+	for n: Node in _Checks.nodes_of(root):
+		var mi: MeshInstance3D = n as MeshInstance3D
+		if mi == null or mi.mesh == null or _Checks.extras_of(n).get(_Checks.KEY_LAYER) != _Checks.LAYER_WALLS:
+			continue
+		var xf: Transform3D = _Checks.global_xform(root, n)
+		for s: int in mi.mesh.get_surface_count():
+			var tri: PackedVector3Array = _Checks.surface_triangles(mi.mesh, s, xf)
+			for i: int in range(0, tri.size() - 2, 3):
+				var nrm: Vector3 = (tri[i + 2] - tri[i]).cross(tri[i + 1] - tri[i])
+				if not (nrm.length() > 1e-12):
+					continue
+				nrm = nrm.normalized()
+				all_walls += 1
+				var c: Vector3 = (tri[i] + tri[i + 1] + tri[i + 2]) / 3.0
+				var f: float = _nearest_front(samples, c, nrm, limits.wall_route_max_dy_m)
+				var b: float = _nearest_front(samples, c, -nrm, limits.wall_route_max_dy_m)
+				for L: float in flipped_caught:
+					if f <= L and not (b <= L):
+						flipped_caught[L] += 1
+				for L: float in at:
+					if not (f <= L):
+						at[L] += 1
+				if f <= limits.wall_route_max_dist_m:
+					continue
+				fails += 1
+				var label: String = "%s surface %d triangle %d at %s (Blender)" % [_Checks.node_name(root, n), s, i / 3, _Checks.blender(c)]
+				if is_inf(f):
+					no_front += 1
+				elif f > max_front:
+					max_front = f
+					max_label = label
+				if not (b <= limits.wall_route_max_dist_m):
+					flipped_fail += 1
+				if _nearest_front(rep, c, nrm, limits.wall_route_max_dy_m) <= limits.wall_route_max_dist_m:
+					only_importer.append("%s: nearest in-front importer sample %.3f m" % [label, f])
+	print("I9 FAIL triangles (importer samples, limit %.1f m): %d of %d wall triangles; nearest in-front sample: max %.3f m (%s); %d with no in-front sample at any distance within |dy| %.1f m"
+			% [limits.wall_route_max_dist_m, fails, all_walls, max_front, max_label, no_front, limits.wall_route_max_dy_m])
+	print("I9 FAIL count by limit (importer samples): %s" % JSON.stringify(at))
+	print("I9 FAIL triangles that would still FAIL flipped (limit %.1f m): %d" % [limits.wall_route_max_dist_m, flipped_fail])
+	print("I9 power: a wall flipped by mistake is caught (FAIL) at limit L when its true face passes and its back fails: %s of %d walls" % [JSON.stringify(flipped_caught), all_walls])
+	print("I9 importer-only FAILs (the replica's samples put one within the limit): %d" % only_importer.size())
+	for line in only_importer:
+		print("I9 importer-only %s" % line)
+	root.free()
+	quit(0)
+
+
+const CELL: float = 25.0
+const REACH: int = 3
+var _grids: Dictionary = {}
+
+
+## Distance to the nearest sample in front of (c, nrm) with |dy| <= max_dy; INF when none. Exact: a bucketed search
+## within REACH cells (exact when the answer is within REACH * CELL), else a full scan.
+func _nearest_front(samples: PackedVector3Array, c: Vector3, nrm: Vector3, max_dy: float) -> float:
+	var key: int = samples.size()
+	if not _grids.has(key):
+		var g: Dictionary = {}
+		for p in samples:
+			var k: Vector2i = Vector2i(floori(p.x / CELL), floori(p.z / CELL))
+			if not g.has(k):
+				g[k] = PackedVector3Array()
+			g[k].append(p)
+		_grids[key] = g
+	var grid: Dictionary = _grids[key]
+	var home: Vector2i = Vector2i(floori(c.x / CELL), floori(c.z / CELL))
+	var near: float = INF
+	for dx in range(-REACH, REACH + 1):
+		for dz in range(-REACH, REACH + 1):
+			for p: Vector3 in grid.get(home + Vector2i(dx, dz), PackedVector3Array()):
+				var d: Vector3 = p - c
+				if absf(d.y) <= max_dy and d.dot(nrm) > 0.0:
+					near = minf(near, d.length())
+	if near <= REACH * CELL:
+		return near
+	return _scan(samples, c, nrm, max_dy)
+
+
+func _scan(samples: PackedVector3Array, c: Vector3, nrm: Vector3, max_dy: float) -> float:
+	var best: float = INF
+	for p in samples:
+		var d: Vector3 = p - c
+		if absf(d.y) <= max_dy and d.dot(nrm) > 0.0:
+			best = minf(best, d.length())
+	return best

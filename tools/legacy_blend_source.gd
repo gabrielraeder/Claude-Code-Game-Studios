@@ -10,8 +10,9 @@ extends SceneTree
 ## collision triangles, mover keys and course poses are the generator course's own values, so the .blend reproduces
 ## the generator course (story 042 AC3) instead of re-deriving the frozen geometry in Python. The blend source names
 ## no script, no resource path and no src/legacy file (FORBIDDEN_OUTPUT, checked before writing).
-## It also saves the generator CourseData beside it (<out>/<track>_blend_source_course.res), the reference that
-## tests/integration/pipeline/castle_bootstrap_test.gd compares the imported package with.
+## It also saves the generator CourseData and TrackCollisionData beside it (<out>/<track>_blend_source_course.res,
+## <out>/<track>_blend_source_collision.res), the references tools/legacy_blend_compare.gd compares the package with
+## (compare.gates / routes / poses, and compare.collision_vs_generator triangle for triangle).
 ##
 ## Run (inside the Godot lock; about 2 minutes for Castle, the collision bake):
 ##   godot --headless --path . -s res://tools/legacy_blend_source.gd -- [--track=castle_circuit] [--in=DIR] [--out=DIR]
@@ -112,8 +113,12 @@ func _run() -> int:
 	var err: Error = ResourceSaver.save(cb.result.course, course_path)
 	if err != OK:
 		return _fail("cannot save %s (error %d)" % [course_path, err])
+	var collision_path: String = out_dir.path_join("%s_blend_source_collision.res" % track)
+	err = ResourceSaver.save(baked.data, collision_path)
+	if err != OK:
+		return _fail("cannot save %s (error %d)" % [collision_path, err])
 	print("BLEND_SOURCE WRITTEN %s ground_tris=%d visual_vertical_tris=%d wall_tris=%d movers=%d gates=%d respawns=%d routes=%d course=%s" % [out_path,
-			baked.data.ground_faces.size() / 3 - int(source["visual_vertical_tris"]), int(source["visual_vertical_tris"]),
+			int(baked.data.ground_faces.size() / 3.0) - int(source["visual_vertical_tris"]), int(source["visual_vertical_tris"]),
 			_wall_tris(baked.data), baked.data.movers.size(), cb.authoring.gates.size(),
 			cb.authoring.respawns.size(), cb.authoring.routes.size(), ProjectSettings.globalize_path(course_path)])
 	return 0
@@ -159,7 +164,7 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 				order.append(kind)
 		var arr: PackedFloat64Array = bucket[kind]
 		for v: Vector3 in [fa, fb, fc]:
-			arr.append_array([v.x, v.y, v.z])
+			arr.append_array(PackedFloat64Array([v.x, v.y, v.z]))
 		bucket[kind] = arr
 	var ground: Array = []
 	for kind in order:
@@ -177,7 +182,7 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 			return "wall shape %d has wall attribute id %d, not in the core WallAttrSet" % [w, data.wall_attr_ids[w]]
 		var tris: PackedFloat64Array = PackedFloat64Array()
 		for v in data.wall_faces[w]:
-			tris.append_array([v.x, v.y, v.z])
+			tris.append_array(PackedFloat64Array([v.x, v.y, v.z]))
 		wall_list.append({"wall": String(attr.name), "tris": Array(tris)})
 	out["walls"] = wall_list
 	var probe_kind: String = _surface_name(surfaces, data.probe_surface_id)
@@ -218,7 +223,7 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 			return "route %s carries per-point hints; the blend source has no field for them yet" % r.id
 		var pts: PackedFloat64Array = PackedFloat64Array()
 		for p in r.points:
-			pts.append_array([p.x, p.y, p.z])
+			pts.append_array(PackedFloat64Array([p.x, p.y, p.z]))
 		routes.append({"id": String(r.id), "kind": String(r.kind), "closed": r.closed, "branch_type": String(r.branch_type),
 				"min_speed": r.min_speed, "min_boost": r.min_boost, "lanes": r.lanes, "points": Array(pts)})
 	out["routes"] = routes
@@ -267,7 +272,7 @@ static func _wall_attr(walls: WallAttrSet, id: int) -> WallAttr:
 static func _wall_tris(data: TrackCollisionData) -> int:
 	var n: int = 0
 	for f in data.wall_faces:
-		n += f.size() / 3
+		n += int(f.size() / 3.0)
 	return n
 
 
