@@ -1,4 +1,4 @@
-stats {"areas":1,"branch_gates":75,"branch_gates_left_out":2,"gates":263,"gates_on_main_respawn":31,"key_gates":14,"main_gates":188,"min_half_width":4.65,"native_repairs":[],"respawn_rejections":[],"respawns":232,"respawns_moved_back":7,"shrunk_sectors":0}
+stats {"areas":1,"branch_gates":75,"branch_gates_left_out":2,"gates":263,"gates_on_main_respawn":31,"key_gates":14,"main_gates":188,"min_half_width":4.65,"native_repairs":["gate 228: packed key 'gate_respawn'[228]: respawn 228 (s 599.890775234018) is ahead of the gate (s 583.941345214844); now respawn 101","gate 229: packed key 'gate_respawn'[229]: respawn 229 (s 602.762668902861) is ahead of the gate (s 592.801513671875); now respawn 103","gate 230: packed key 'gate_respawn'[230]: respawn 230 (s 606.635785173353) is ahead of the gate (s 601.66357421875); now respawn 104","gate 231: packed key 'gate_respawn'[231]: respawn 231 (s 611.574508193771) is ahead of the gate (s 610.524780273438); now respawn 106"],"respawn_rejections":[],"respawns":232,"respawns_moved_back":7,"shrunk_sectors":0}
 PASS input_authoring 263 gate(s), 5 route(s), 232 respawn(s)
 PASS input_query a CollisionQuery was passed
 PASS input_settings valid
@@ -23,4 +23,4 @@ PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their 
 PASS grid_behind 12 grid pose(s) behind gate 0
 PASS grid_ground 12 grid pose(s) on road ground
 PASS grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
-FAIL first_corner gate 4 turns 17.9 deg from gate 0 at s 21.223 m, under 60.000 m after the line
+PASS first_corner 1 first corner(s), each at least 21.200 m after the line

@@ -14,6 +14,8 @@ extends SceneTree
 ## Run (inside the Godot lock; about 2 minutes per track, the collision bake):
 ##   godot --headless --path . -s res://tools/course_equivalence.gd -- --out=DIR [--tracks=a,b] [--in=DIR]
 ##        [--golden=DIR] [--measure-despite=first_corner]
+## The run of record needs no --measure-despite: the legacy tracks' first_corner waiver (tolerance file legacy_waivers,
+## coordinator decision 2026-12-05) is read by the bake.
 ## --measure-despite=first_corner rebuilds with that check relaxed so equivalence can be measured while it FAILs (the run
 ## still fails).
 ## Writes DIR/<track>_build.txt (the builder lines), DIR/<trace>.json (per kart: error statistics overall and per
@@ -97,6 +99,7 @@ func _run() -> int:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 	var tol_doc: Dictionary = Bake.load_doc(TOLERANCE_PATH)
 	var tolerance: float = float(tol_doc.get("solo_norm_error_max_m", NAN))
+	# The legacy first_corner waiver (D1) is applied inside Bake.build_course for the listed tracks (track id passed below).
 	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
 	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
 	var tuning: CourseTuning = load(CourseTuning.CORE_PATH) as CourseTuning
@@ -122,7 +125,7 @@ func _run() -> int:
 			print("FAIL %s query: %s" % [id, checked.problem])
 			failures += 1
 			continue
-		var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, surfaces)
+		var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, surfaces, null, id)
 		var track_sum: Dictionary = {"build_ok": false, "stats": cb.stats, "traces": {}}
 		summary["tracks"][id] = track_sum
 		if not cb.problem.is_empty():

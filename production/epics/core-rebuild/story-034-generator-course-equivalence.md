@@ -39,6 +39,11 @@
 - Do not start until the owner approves the ADR-0001 §9 amendment (ADR-0004 §15).
 - Golden CSV columns: `x`, `z`, `height`, `track_s`, `lap`.
 
+### Coordinator decisions 2026-12-05 (for owner review)
+
+- **D1, first_corner waiver (implemented).** GDD 3.5.5 "first corner >= 60 m" is a proposal for the MVP cup (intent unknown); the frozen tracks turn earlier (Castle gate 7 at s 35.015 m, Dungeon gate 4 at s 21.223 m) and moving the line would break golden s. `tools/parity/course_equivalence.json` `legacy_waivers` lists per track the first_corner_min_m the legacy bake uses (35.0 and 21.2, the measured s rounded down to 0.1 m, so the check still runs and a track whose geometry moved earlier would FAIL). The CourseBuilder / CourseBuildSettings default (60 m) is unchanged. AC1 now passes on both tracks without `--measure-despite`.
+- **D2, CourseProgress fork fix (NOT implemented; stopped, needs the owner).** The decision asked for a re-evaluation of the sibling sectors that share the current sector's start gate. That does not reach the real defect: by the time the kart leaves the main corridor the cursor has advanced to a later main gate (Castle 98/99/100 link 0), whose sector has no sibling. Two variants were built and measured (`production/qa/evidence/core-rebuild-story-034/README.md`, `gates_fix/proposed_fork_fix/`): unrestricted, it broke the solo traces (max 5.5 / 14.3 / 7.9 m, over the 3.22 m tolerance); restricted to in-span sectors, the unit tests passed but the oracle numbers were unchanged. A working fix needs a lane concept (the other route between a fork and its merge) in ADR-0004 section 4, so it was stopped. AC2 stays open (bots Dungeon kart 8 lap count; fixture branch drive).
+
 ---
 
 ## Out of Scope

@@ -1,0 +1,84 @@
+diff --git a/tests/unit/course/course_progress_test.gd b/tests/unit/course/course_progress_test.gd
+index 76bbee6a..15e79622 100644
+--- a/tests/unit/course/course_progress_test.gd
++++ b/tests/unit/course/course_progress_test.gd
+@@ -482,6 +482,79 @@ func test_a_tie_at_the_fork_goes_to_the_lowest_link() -> void:
+ 	assert_int(r["link"]).is_equal(0)
+ 
+ 
++# --- fork siblings while outside the corridor (story 034, coordinator decision D2) -----------------------------------------
++
++func test_a_kart_entering_the_branch_after_the_fork_tick_takes_the_branch_sector_and_never_goes_off_course() -> void:
++	# Arrange: the fork tick, both next corridors inside (outside 0), so link 0 (main) wins the tie (GDD E14).
++	var c: CourseData = ring_course()
++	var rt: CourseRuntime = runtime(c)
++	var p: CourseProgress = CourseProgress.new()
++	drive_ring(rt, p, 0.0, ring_angle(2) - 0.01)
++	var fork: Dictionary = step(rt, p, ring_point(ring_angle(2) + 0.005), STEP_M)
++	assert_int(fork["link"]).is_equal(0)
++	# Act: the kart turns into the chord (23 m off the main arc at its middle), then rejoins the arc after the merge.
++	var recs: Array[Dictionary] = drive_line(rt, p, ring_point(ring_angle(2) + 0.005), ring_point(ring_angle(4)), STEP_M)
++	recs.append_array(drive_ring(rt, p, ring_angle(4), ring_angle(4) + 0.25))
++	# Assert: never off course, the branch sector (2, 1) is taken with branch s (nondecreasing, in the branch's s range), the
++	# kart passes branch gate 8 and the key groups 2 and 4 are credited.
++	var branch_ticks: int = 0
++	var last_s: float = -1.0
++	for r in recs:
++		assert_bool(r["off"]).is_false()
++		assert_float(r["s"]).is_greater_equal(last_s - TOL)
++		last_s = r["s"]
++		if int(r["gate"]) == 2 and int(r["link"]) == 1:
++			branch_ticks += 1
++	assert_int(branch_ticks).is_greater(5)
++	assert_array(gate_sequence(recs)).contains([BRANCH_GATE, 4])
++	assert_int(p.get_key_next()).is_equal(2)
++	assert_int(p.get_rejected_crossings()).is_equal(0)
++
++
++func test_a_kart_staying_on_the_main_road_through_the_fork_stays_on_main() -> void:
++	# Arrange
++	var rt: CourseRuntime = runtime(ring_course())
++	var p: CourseProgress = CourseProgress.new()
++	# Act
++	var recs: Array[Dictionary] = drive_ring(rt, p, 0.0, ring_angle(4) + 0.25)
++	# Assert
++	for r in recs:
++		assert_bool(r["off"]).is_false()
++		assert_bool(int(r["gate"]) == 2 and int(r["link"]) == 1).is_false()
++		assert_int(r["gate"]).is_not_equal(BRANCH_GATE)
++	assert_int(p.get_gate()).is_equal(4)
++
++
++func test_a_tie_in_outside_between_fork_siblings_keeps_the_current_sector() -> void:
++	# Arrange: a point 1 m over the roof, 0.4 m past gate 2's plane: both sectors out by exactly the vertical excess.
++	var rt: CourseRuntime = runtime(ring_course())
++	var p: CourseProgress = CourseProgress.new()
++	var over: Vector3 = ring_point(ring_angle(2) + 0.005, RING_R, GATE_Y + HALF.y + 1.0)
++	assert_float(rt.sector_outside(2, 0, over)).is_greater(0.0)
++	assert_float(rt.sector_outside(2, 1, over)).is_equal(rt.sector_outside(2, 0, over))
++	assert_bool(rt.relocate(p, 2, 1, over)).is_true()
++	# Act
++	var r: Dictionary = step(rt, p, over, 0.0)
++	# Assert: not switched to the lower link, not off course.
++	assert_that(Vector2i(r["gate"], r["link"])).is_equal(Vector2i(2, 1))
++	assert_bool(r["off"]).is_false()
++
++
++func test_a_kart_back_on_the_main_corridor_switches_from_the_branch_sector_to_main() -> void:
++	# Arrange: cursor on the branch sector, kart on the arc just past gate 2 (main outside 0, branch outside > 0).
++	var rt: CourseRuntime = runtime(ring_course())
++	var p: CourseProgress = CourseProgress.new()
++	var on_arc: Vector3 = ring_point(ring_angle(2) + 0.2)
++	assert_float(rt.sector_outside(2, 0, on_arc)).is_equal(0.0)
++	assert_float(rt.sector_outside(2, 1, on_arc)).is_greater(0.0)
++	assert_bool(rt.relocate(p, 2, 1, on_arc)).is_true()
++	# Act
++	var r: Dictionary = step(rt, p, on_arc, 0.0)
++	# Assert
++	assert_that(Vector2i(r["gate"], r["link"])).is_equal(Vector2i(2, 0))
++	assert_bool(r["off"]).is_false()
++
++
+ func test_outside_is_measured_per_plane_on_non_parallel_gates() -> void:
+ 	# Arrange: sector (1, 0) runs between the 45 and 90 degree gates. A point at 200 degrees is past both planes, where
+ 	# d_a - d_b < 0 and t = d_a / (d_a - d_b) is negative although the point is past gate b (story 030 carry-over).

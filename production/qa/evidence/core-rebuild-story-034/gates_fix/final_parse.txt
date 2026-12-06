@@ -1,0 +1,10 @@
+HEAD 14381f45de6464b68f885ee39cc4b601dd12acb1; git status --short src tests tools native
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/legacy_test_bake.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/course_equivalence.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/course/generator_course_equivalence_test.gd

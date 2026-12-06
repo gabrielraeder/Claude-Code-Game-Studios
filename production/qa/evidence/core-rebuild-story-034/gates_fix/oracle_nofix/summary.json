@@ -1,0 +1,112 @@
+{
+  "tolerance_m": 3.22,
+  "tracks": {
+    "castle_circuit": {
+      "build_ok": true,
+      "stats": {
+        "gates": 253,
+        "main_gates": 203,
+        "branch_gates": 50,
+        "key_gates": 11,
+        "shrunk_sectors": 9,
+        "branch_gates_left_out": 1,
+        "respawns": 229,
+        "respawns_moved_back": 29,
+        "gates_on_main_respawn": 24,
+        "respawn_rejections": [
+          "gate 61 (main s 320.0): inside a water polygon",
+          "gate 227 (drawbridge s 197.3): inside a water polygon",
+          "gate 228 (drawbridge s 204.2): inside a water polygon",
+          "gate 229 (drawbridge s 211.1): inside a water polygon",
+          "gate 230 (drawbridge s 218.0): inside a water polygon",
+          "gate 231 (drawbridge s 224.9): inside a water polygon",
+          "gate 232 (drawbridge s 229.1): inside a water polygon",
+          "gate 233 (drawbridge s 231.8): inside a water polygon",
+          "gate 234 (drawbridge s 238.7): inside a water polygon",
+          "gate 235 (drawbridge s 245.6): inside a water polygon",
+          "gate 236 (drawbridge s 252.5): inside a water polygon",
+          "gate 237 (drawbridge s 259.4): inside a water polygon"
+        ],
+        "areas": 0,
+        "min_half_width": 1.41408478485,
+        "native_repairs": [
+          "gate 251: packed key 'gate_respawn'[251]: respawn 227 (s 782.914620720781) is ahead of the gate (s 774.321411132813); now respawn 143",
+          "gate 252: packed key 'gate_respawn'[252]: respawn 228 (s 784.212020706291) is ahead of the gate (s 783.607482910156); now respawn 144"
+        ]
+      },
+      "traces": {
+        "bots_castle_circuit": {
+          "max_raw_m": 7.11252020286383,
+          "max_norm_m": 7.39412790617405,
+          "p99_norm_m": 1.01226199723897,
+          "laps_exact": true,
+          "gate": "PASS"
+        },
+        "solo_castle_circuit_bike": {
+          "max_raw_m": 2.70083326508734,
+          "max_norm_m": 2.30751844864437,
+          "p99_norm_m": 1.22651219055319,
+          "laps_exact": true,
+          "gate": "PASS"
+        },
+        "solo_castle_circuit_cart": {
+          "max_raw_m": 3.10732205974398,
+          "max_norm_m": 2.71267554638166,
+          "p99_norm_m": 1.01635220905541,
+          "laps_exact": true,
+          "gate": "PASS"
+        }
+      },
+      "lap_length_built": 1145.87480208278,
+      "lap_length_golden": 1145.26647949219
+    },
+    "dungeon_depths": {
+      "build_ok": true,
+      "stats": {
+        "gates": 263,
+        "main_gates": 188,
+        "branch_gates": 75,
+        "key_gates": 14,
+        "shrunk_sectors": 0,
+        "branch_gates_left_out": 2,
+        "respawns": 232,
+        "respawns_moved_back": 7,
+        "gates_on_main_respawn": 31,
+        "respawn_rejections": [],
+        "areas": 1,
+        "min_half_width": 4.65,
+        "native_repairs": [
+          "gate 228: packed key 'gate_respawn'[228]: respawn 228 (s 599.890775234018) is ahead of the gate (s 583.941345214844); now respawn 101",
+          "gate 229: packed key 'gate_respawn'[229]: respawn 229 (s 602.762668902861) is ahead of the gate (s 592.801513671875); now respawn 103",
+          "gate 230: packed key 'gate_respawn'[230]: respawn 230 (s 606.635785173353) is ahead of the gate (s 601.66357421875); now respawn 104",
+          "gate 231: packed key 'gate_respawn'[231]: respawn 231 (s 611.574508193771) is ahead of the gate (s 610.524780273438); now respawn 106"
+        ]
+      },
+      "traces": {
+        "bots_dungeon_depths": {
+          "max_raw_m": 22.1210896200994,
+          "max_norm_m": 22.2706674305548,
+          "p99_norm_m": 10.9268086982817,
+          "laps_exact": false,
+          "gate": "FAIL"
+        },
+        "solo_dungeon_depths_bike": {
+          "max_raw_m": 2.37880157849531,
+          "max_norm_m": 2.25466706942575,
+          "p99_norm_m": 0.487343594564663,
+          "laps_exact": true,
+          "gate": "PASS"
+        },
+        "solo_dungeon_depths_cart": {
+          "max_raw_m": 0.882833207457338,
+          "max_norm_m": 0.70936605120346,
+          "p99_norm_m": 0.279236886218655,
+          "laps_exact": true,
+          "gate": "PASS"
+        }
+      },
+      "lap_length_built": 1095.92253118224,
+      "lap_length_golden": 1095.60217285156
+    }
+  }
+}

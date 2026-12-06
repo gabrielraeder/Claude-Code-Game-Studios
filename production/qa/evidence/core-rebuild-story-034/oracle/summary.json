@@ -2,7 +2,7 @@
   "tolerance_m": 3.22,
   "tracks": {
     "castle_circuit": {
-      "build_ok": false,
+      "build_ok": true,
       "stats": {
         "gates": 253,
         "main_gates": 203,
@@ -29,7 +29,10 @@
         ],
         "areas": 0,
         "min_half_width": 1.41408478485,
-        "native_repairs": []
+        "native_repairs": [
+          "gate 251: packed key 'gate_respawn'[251]: respawn 227 (s 782.914620720781) is ahead of the gate (s 774.321411132813); now respawn 143",
+          "gate 252: packed key 'gate_respawn'[252]: respawn 228 (s 784.212020706291) is ahead of the gate (s 783.607482910156); now respawn 144"
+        ]
       },
       "traces": {
         "bots_castle_circuit": {
@@ -54,17 +57,11 @@
           "gate": "PASS"
         }
       },
-      "measured_despite": [
-        "first_corner"
-      ],
-      "measured_with": {
-        "first_corner_min_m": 0.001
-      },
       "lap_length_built": 1145.87480208278,
       "lap_length_golden": 1145.26647949219
     },
     "dungeon_depths": {
-      "build_ok": false,
+      "build_ok": true,
       "stats": {
         "gates": 263,
         "main_gates": 188,
@@ -78,7 +75,12 @@
         "respawn_rejections": [],
         "areas": 1,
         "min_half_width": 4.65,
-        "native_repairs": []
+        "native_repairs": [
+          "gate 228: packed key 'gate_respawn'[228]: respawn 228 (s 599.890775234018) is ahead of the gate (s 583.941345214844); now respawn 101",
+          "gate 229: packed key 'gate_respawn'[229]: respawn 229 (s 602.762668902861) is ahead of the gate (s 592.801513671875); now respawn 103",
+          "gate 230: packed key 'gate_respawn'[230]: respawn 230 (s 606.635785173353) is ahead of the gate (s 601.66357421875); now respawn 104",
+          "gate 231: packed key 'gate_respawn'[231]: respawn 231 (s 611.574508193771) is ahead of the gate (s 610.524780273438); now respawn 106"
+        ]
       },
       "traces": {
         "bots_dungeon_depths": {
@@ -102,12 +104,6 @@
           "laps_exact": true,
           "gate": "PASS"
         }
-      },
-      "measured_despite": [
-        "first_corner"
-      ],
-      "measured_with": {
-        "first_corner_min_m": 0.001
       },
       "lap_length_built": 1095.92253118224,
       "lap_length_golden": 1095.60217285156

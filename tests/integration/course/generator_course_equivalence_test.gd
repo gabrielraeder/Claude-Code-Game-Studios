@@ -338,6 +338,26 @@ func test_real_tracks_lap_counts_match_exactly() -> void:
 			assert_array(res["karts"][kart]["laps"]).is_equal(res["karts"][kart]["golden_laps"])
 
 
+func test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged() -> void:
+	# Arrange
+	var shipped: CourseBuildSettings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+	var listed: Dictionary = _json(Bake.WAIVER_PATH)["legacy_waivers"]["first_corner_min_m"]
+	# Act / Assert: the builder's own default and the shipped resource stay at 60 m (GDD 3.5.5 rule 2).
+	assert_float(CourseBuildSettings.new().first_corner_min_m).is_equal(60.0)
+	assert_float(shipped.first_corner_min_m).is_equal(60.0)
+	# Only the two frozen tracks are listed, each below the 60 m default, and the bake applies exactly those values.
+	assert_array(listed.keys()).contains_exactly_in_any_order(Array(TRACKS))
+	for id in TRACKS:
+		assert_float(float(listed[id])).is_less(60.0)
+		assert_float(Bake.legacy_settings(id).first_corner_min_m).is_equal(float(listed[id]))
+	# An unlisted track, a fixture (empty id) and a name that merely contains a listed one get the shipped value.
+	for other in ["", "mvp_cup_1", "castle_circuit_2", "Castle_Circuit"]:
+		assert_float(Bake.legacy_first_corner_min_m(other)).is_equal(-1.0)
+		assert_float(Bake.legacy_settings(other).first_corner_min_m).is_equal(60.0)
+	# The shipped resource object itself was not modified by the copies.
+	assert_float((load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings).first_corner_min_m).is_equal(60.0)
+
+
 func test_real_tracks_three_main_line_laps_give_laps_one_to_four() -> void:
 	# Arrange / Act / Assert
 	for id in TRACKS:

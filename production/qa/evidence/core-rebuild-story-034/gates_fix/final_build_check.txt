@@ -1,0 +1,7 @@
+HEAD 14381f45de6464b68f885ee39cc4b601dd12acb1; git status --short src tests tools native
+SH d721950dcf8c5217e32554c38cfca04bccedf7af01ee3b8cb1ba7000e1f6c5b3
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS

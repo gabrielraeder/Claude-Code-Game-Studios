@@ -662,7 +662,7 @@ func _initialize() -> void:
 ## 1 when the course could not be authored or a line is FAIL or NOT_ASSESSED, else 0.
 static func print_course(id: String, doc: Dictionary, baked: BakeResult, query: CollisionQuery, surfaces: SurfaceSet,
 		course_out: String) -> int:
-	var cb: CourseBuild = build_course(doc, baked, query, surfaces)
+	var cb: CourseBuild = build_course(doc, baked, query, surfaces, null, id)
 	if not cb.problem.is_empty():
 		print("FAIL %s course: %s" % [id, cb.problem])
 		return 1
@@ -2910,12 +2910,42 @@ class GateSpec:
 	var next: PackedInt32Array = PackedInt32Array()
 
 
+## The tolerance file holding the legacy waivers (also read by tools/course_equivalence.gd).
+const WAIVER_PATH: String = "res://tools/parity/course_equivalence.json"
+
+
+## The legacy first_corner waiver of [param track_id] in metres (core-rebuild story 034, coordinator decision 2026-12-05, for
+## owner review), or -1.0 when the track is not listed. Listed tracks are the frozen legacy ones only.
+static func legacy_first_corner_min_m(track_id: String) -> float:
+	var waivers: Variant = load_doc(WAIVER_PATH).get("legacy_waivers", {})
+	if not (waivers is Dictionary):
+		return -1.0
+	var per_track: Variant = (waivers as Dictionary).get("first_corner_min_m", {})
+	if not (per_track is Dictionary) or not (per_track as Dictionary).has(track_id):
+		return -1.0
+	return float((per_track as Dictionary)[track_id])
+
+
+## The shipped CourseBuildSettings, or (for a listed legacy track) a copy with its waived first_corner_min_m. Null when the
+## shipped resource does not load. The shipped default (60 m) is never changed.
+static func legacy_settings(track_id: String) -> CourseBuildSettings:
+	var shipped: CourseBuildSettings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+	var waived: float = legacy_first_corner_min_m(track_id)
+	if shipped == null or waived < 0.0:
+		return shipped
+	var copy: CourseBuildSettings = shipped.duplicate() as CourseBuildSettings
+	copy.first_corner_min_m = waived
+	return copy
+
+
 ## Loads the vehicles (cart and bike) and the build settings, builds the context from [param surfaces] and the bake's
 ## movers, authors the course from [param doc] and [param baked] (respawns filtered against [param query]) and calls
 ## CourseBuilder. The caller prints build.result.lines; a FAIL or NOT_ASSESSED line means the course is not usable.
 ## [param settings_override] replaces the shipped CourseBuildSettings (tools/course_equivalence.gd --measure-despite only).
+## [param track_id] names a frozen legacy track: when it is listed in the tolerance file's legacy_waivers, the shipped settings are
+## copied with that track's first_corner_min_m (legacy_settings). Empty for a fixture, which gets the shipped settings.
 static func build_course(doc: Dictionary, baked: BakeResult, query: CollisionQuery, surfaces: SurfaceSet,
-		settings_override: CourseBuildSettings = null) -> CourseBuild:
+		settings_override: CourseBuildSettings = null, track_id: String = "") -> CourseBuild:
 	var out: CourseBuild = CourseBuild.new()
 	var config: KartPhysicsConfig = KartDataLoader.load_config()
 	var vehicles: Array[VehicleStats] = []
@@ -2927,7 +2957,7 @@ static func build_course(doc: Dictionary, baked: BakeResult, query: CollisionQue
 		vehicles.append(v)
 	var settings: CourseBuildSettings = settings_override
 	if settings == null:
-		settings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+		settings = legacy_settings(track_id)
 	if settings == null:
 		out.problem = "no CourseBuildSettings at %s" % CourseBuildSettings.CORE_PATH
 		return out

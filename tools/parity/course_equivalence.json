@@ -2,5 +2,18 @@
   "_doc": "Generator-course equivalence tolerance (core-rebuild story 034; ADR-0004 Validation Criteria 'Equivalence': story 023/034 sets it). Read by tools/course_equivalence.gd (the gate) and tests/integration/course/generator_course_equivalence_test.gd. Metric: the normalised error |wrap(s x golden_main_length / built lap_length - track_s)| in metres, per tick, on the four solo golden traces (production/qa/evidence/core-rebuild-story-001/golden/solo_*.csv); the raw error |wrap(s - track_s)| is recorded beside it, not gated (the frozen s is 2D arc length, the builder's 3D: lap_length +0.608 m Castle, +0.320 m Dungeon). measured_max_m: the largest normalised error of the run of record (production/qa/evidence/core-rebuild-story-034/oracle/), solo_castle_circuit_cart tick 1919. margin_m: 0.5 m, the largest distance seen between the new s and the geometric nearest-point s on the ticks over 1 m (0.49 m): the measured errors are the golden's own offset from the geometry (1.9 - 3.0 m there), so the margin covers the new side's share only. solo_norm_error_max_m = measured_max_m + margin_m, rounded up to the centimetre. Lap counts are exact (no tolerance) on every trace. Bots traces are measured and reported, not gated (coordinator call 2026-12-05).",
   "measured_max_m": 2.713,
   "margin_m": 0.5,
-  "solo_norm_error_max_m": 3.22
+  "solo_norm_error_max_m": 3.22,
+  "legacy_waivers": {
+    "_doc": "first_corner waiver for the frozen legacy tracks only (core-rebuild story 034, coordinator decision 2026-12-05, for owner review). GDD 3.5.5 rule 2 asks for a first corner >= 60 m after the line, a proposal for the MVP cup whose intent is UNKNOWN; the frozen tracks turn earlier and moving the line would break golden s. Per track, first_corner_min_m is the measured first-corner s rounded DOWN to 0.1 m, so the check still runs at the frozen geometry and a track whose geometry moved earlier would FAIL. Read only by tools/legacy_test_bake.gd; the CourseBuildSettings default (60 m) is not changed.",
+    "first_corner_min_m": {
+      "castle_circuit": 35.0,
+      "dungeon_depths": 21.2
+    },
+    "measured_first_corner_s_m": {
+      "castle_circuit": 35.015,
+      "dungeon_depths": 21.223
+    },
+    "reason": "frozen first corner: Castle gate 7 at s 35.015 m, Dungeon gate 4 at s 21.223 m; the line cannot move without breaking golden s",
+    "decision": "coordinator decision 2026-12-05, for owner review"
+  }
 }
