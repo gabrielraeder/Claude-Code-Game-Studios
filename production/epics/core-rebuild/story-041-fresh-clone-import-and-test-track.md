@@ -1,7 +1,7 @@
 # Story 041: Fresh-clone import (NV-15) and a Blender test track end to end
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: In Review
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
@@ -101,3 +101,7 @@ Three reviews (lead-programmer LP1-LP14, QA lead G1-G8, engine 1-12). Each decis
 - **G3**: NV-15 A (literal clone) and B (no `.godot`) rerun at `1a538ee3` with the committed glb: both RESULT PASS, exit 0 (`revise/nv15/`). Mutation pass: 8 mutants (M1, M5-M9, M11, M13), each killed by its named test (`revise/mutation/summary.txt`).
 - **Gates at `1a538ee3`** (`revise/gates/`): parse 10 ok; `build_native.sh --check`, `core_greps.sh`, `native_exit_safety.sh` rc=0; `tests/unit` 1515/0; `tests/integration/pipeline` 146/0 (includes story 042's untracked suite); `tests/integration/drive_test` 9/0; regression 11/11 PASS, trace compare IDENTICAL; golden hash unchanged.
 - **Accepted**: G6 (advisory; story 042's Castle will be the second committed track, which exercises the first-pass attribution with two tracks), G8, engine 3 (unverified whether gdUnit's timeout applies to `before()`; every real run passes), engine 9-12 (no defects; engine 12's exporter flags are unverified against Blender 5.3 docs but run on every authoring pass). The engine `@tool` finding is a proposal (`docs/architecture/proposals/adr-0005-nv7-tool-marks-required.md`); its grep guard test is a follow-up.
+
+### Held at In Review (2026-12-06, coordinator)
+
+Every criterion is met except the "in CI" part of AC1 (G2 above). Status is In Review, not Complete, until the owner either pushes and runs `.github/workflows/fresh-clone-import.yml` once (then retain its log under `production/qa/evidence/core-rebuild-story-041/ci/`), or accepts a rewording of AC1 (a scope change). Then `/story-done` closes it.
