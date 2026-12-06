@@ -1,12 +1,12 @@
 # Story 035: Mesh track_check
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-05
 
 ## Context
 

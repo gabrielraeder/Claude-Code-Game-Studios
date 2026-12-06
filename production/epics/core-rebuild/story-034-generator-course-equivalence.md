@@ -1,7 +1,7 @@
 # Story 034: Generator-course equivalence oracle
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Blocked — owner decision: ADR-0004 §4 fork-lane amendment (proposal docs/architecture/proposals/adr-0004-s4-fork-lane.md); AC1 and AC10 pass, AC2 fails only on the fork defect
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
