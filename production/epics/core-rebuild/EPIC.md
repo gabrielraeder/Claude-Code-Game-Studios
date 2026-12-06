@@ -55,7 +55,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 35 | 032 | CourseProgress lap rule, respawn and grid | Logic | Complete | ADR-0004 |
 | 36 | 033 | Race ranking, progress determinism and benchmark | Integration | Complete | ADR-0004 |
 | 37 | 034 | Generator-course equivalence oracle | Integration | Ready | ADR-0004 |
-| 38 | 035 | Mesh track_check | Integration | Ready | ADR-0004, ADR-0005, ADR-0003 |
+| 38 | 035 | Mesh track_check | Integration | Complete | ADR-0004, ADR-0005, ADR-0003 |
 | 39 | 036 | Track pipeline pins, limits and schema | Integration | Complete | ADR-0005 |
 | 40 | 037 | Blender exporter and fixture .glb files | Integration | Complete | ADR-0005, ADR-0001 |
 | 41 | 038 | Post-import checks I1-I8 | Logic | Complete | ADR-0005 |
