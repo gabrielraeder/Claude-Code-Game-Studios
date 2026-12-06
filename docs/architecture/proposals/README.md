@@ -1,0 +1,14 @@
+# ADR amendment proposals
+
+Owner decision 2026-12-05: ADR amendments are written here as proposal files; the ADRs themselves are not edited until the owner accepts a proposal. Each file quotes the current ADR text and gives replacement text ready to paste.
+
+| File | Amends | One line |
+|---|---|---|
+| [adr-0004-s4-fork-lane.md](adr-0004-s4-fork-lane.md) | ADR-0004 §4 | Fork lanes derived at load; a kart inside another lane's corridor is re-assigned with no credit; unblocks story 034 AC2. |
+| [adr-0004-s5-lap-key.md](adr-0004-s5-lap-key.md) | ADR-0004 §5 | Ranking by finish tick, then current `lap`, then `distance`, as story 033 built. |
+| [adr-0005-s6-bake-key-vehiclestats.md](adr-0005-s6-bake-key-vehiclestats.md) | ADR-0005 §6 | `bake_key` also hashes `assets/data/core/vehicles/*.tres` (story 039 D3); no theme change needed. |
+| [adr-0003-slope-limit.md](adr-0003-slope-limit.md) | ADR-0003 §5 | `TrackImportLimits.ground_max_slope_deg`, recommended 26.5°, bounded by ray reach (40.5°); story 039 D5, story 035. |
+
+## Note: I3 gap (no separate proposal)
+
+Story 039 records that I3 requires `kk_route_kind` on every route point but does not check that one route's points agree; the kind is read from the first point (`src/pipeline/track_baker.gd` `_parse_routes`; `production/epics/core-rebuild/story-039-post-import-checks-i9-i16-and-bake.md`, Completion Notes deviation 4 and Calls). ADR-0005 §5 row I3 already covers it in spirit ("any `kk_*` rule in §2"), so no ADR text change seems needed: the fix is a code gap. Suggested follow-up: I3 FAILs when two points of one route disagree on `kk_route_kind` (name the route and both values), with one unit test; a small story or a story 041 add-on, at the owner's call.
