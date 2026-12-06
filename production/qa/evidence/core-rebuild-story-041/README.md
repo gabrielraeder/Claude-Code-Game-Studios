@@ -3,6 +3,8 @@
 Every gate file is headed with `git rev-parse HEAD`, `git status --short src tests tools native` and the native
 source hash. Scripts: `scripts/` (copies of the scratchpad kit that produced these files).
 
+**Revise 2026-12-06** (review findings, fixes, reruns at `1a538ee3`): `revise/README.md`.
+
 ## NV table (ADR-0005 "NEEDS VERIFICATION"; closed for story 024 / roadmap item 024)
 
 | NV | Result | Evidence |

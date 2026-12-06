@@ -1,0 +1,67 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+[drive_test] track test_track vehicle cart dll debug surfaces grass,road
+[drive_test] capture wall_impact on test_track cart 
+[drive_test] TRACE wall_impact tick 60 speed 14.00 s 5.9 pos (0.0, 0.0, -5.9) surface road ground
+[drive_test] TRACE wall_impact tick 120 speed 26.00 s 25.6 pos (0.0, 0.0, -25.6) surface road ground
+[drive_test] TRACE wall_impact tick 180 speed 26.00 s 45.1 pos (-14.0, -0.8, -45.1) surface road AIR
+[drive_test] TRACE wall_impact tick 240 speed 26.00 s 58.4 pos (-36.0, -16.3, -58.4) surface road AIR
+[drive_test] TRACE wall_impact tick 300 speed 26.00 s 71.6 pos (-58.0, -51.8, -71.6) surface road AIR
+[drive_test] TRACE wall_impact tick 360 speed 26.00 s 84.8 pos (-80.0, -107.3, -84.8) surface road AIR
+[drive_test] TRACE wall_impact tick 420 speed 26.00 s 98.0 pos (-102.0, -182.8, -98.0) surface road AIR
+[drive_test] TRACE wall_impact tick 480 speed 26.00 s 100.0 pos (-124.0, -278.3, -111.2) surface road AIR
+[drive_test] TRACE wall_impact tick 540 speed 26.00 s 100.0 pos (-146.0, -393.8, -124.4) surface road AIR
+[drive_test] TRACE wall_impact tick 600 speed 26.00 s 100.0 pos (-168.0, -529.3, -137.6) surface road AIR
+[drive_test] TRACE wall_impact tick 660 speed 26.00 s 100.0 pos (-190.0, -684.8, -150.8) surface road AIR
+[drive_test] TRACE wall_impact tick 720 speed 26.00 s 100.0 pos (-212.0, -860.3, -164.0) surface road AIR
+[drive_test] TRACE wall_impact tick 780 speed 26.00 s 100.0 pos (-234.0, -1055.8, -177.2) surface road AIR
+[drive_test] TRACE wall_impact tick 840 speed 26.00 s 100.0 pos (-256.0, -1271.3, -190.4) surface road AIR
+[drive_test] TRACE wall_impact tick 900 speed 26.00 s 100.0 pos (-278.0, -1506.8, -203.6) surface road AIR
+[drive_test] TRACE wall_impact tick 960 speed 26.00 s 100.0 pos (-300.0, -1762.3, -216.8) surface road AIR
+[drive_test] TRACE wall_impact tick 1020 speed 26.00 s 100.0 pos (-321.9, -2037.8, -230.0) surface road AIR
+[drive_test] TRACE wall_impact tick 1080 speed 26.00 s 100.0 pos (-343.9, -2333.3, -243.2) surface road AIR
+[drive_test] TRACE wall_impact tick 1140 speed 26.00 s 100.0 pos (-365.9, -2648.8, -256.4) surface road AIR
+[drive_test] TRACE wall_impact tick 1200 speed 26.00 s 100.0 pos (-387.9, -2984.3, -269.6) surface road AIR
+[drive_test] TRACE wall_impact tick 1260 speed 26.00 s 100.0 pos (-409.9, -3339.8, -282.8) surface road AIR
+[drive_test] TRACE wall_impact tick 1320 speed 26.00 s 100.0 pos (-431.9, -3715.3, -296.1) surface road AIR
+[drive_test] TRACE wall_impact tick 1380 speed 26.00 s 100.0 pos (-453.9, -4110.8, -309.3) surface road AIR
+[drive_test] TRACE wall_impact tick 1440 speed 26.00 s 100.0 pos (-475.9, -4526.3, -322.5) surface road AIR
+[drive_test] TRACE wall_impact tick 1500 speed 26.00 s 100.0 pos (-497.9, -4961.8, -335.7) surface road AIR
+[drive_test] TRACE wall_impact tick 1560 speed 26.00 s 100.0 pos (-519.9, -5417.3, -348.9) surface road AIR
+[drive_test] TRACE wall_impact tick 1620 speed 26.00 s 100.0 pos (-541.9, -5892.8, -362.1) surface road AIR
+[drive_test] TRACE wall_impact tick 1680 speed 26.00 s 100.0 pos (-563.9, -6388.3, -375.3) surface road AIR
+[drive_test] TRACE wall_impact tick 1740 speed 26.00 s 100.0 pos (-585.9, -6903.8, -388.5) surface road AIR
+[drive_test] TRACE wall_impact tick 1800 speed 26.00 s 100.0 pos (-607.9, -7439.3, -401.7) surface road AIR
+[drive_test] TRACE wall_impact tick 1860 speed 26.00 s 100.0 pos (-629.9, -7994.8, -414.9) surface road AIR
+[drive_test] TRACE wall_impact tick 1920 speed 26.00 s 100.0 pos (-651.9, -8570.3, -428.1) surface road AIR
+[drive_test] TRACE wall_impact tick 1980 speed 26.00 s 100.0 pos (-673.9, -9165.8, -441.3) surface road AIR
+[drive_test] TRACE wall_impact tick 2040 speed 26.00 s 100.0 pos (-695.9, -9781.3, -454.5) surface road AIR
+[drive_test] TRACE wall_impact tick 2100 speed 26.00 s 100.0 pos (-717.9, -10416.8, -467.7) surface road AIR
+[drive_test] TRACE wall_impact tick 2160 speed 26.00 s 100.0 pos (-739.9, -11072.3, -480.9) surface road AIR
+[drive_test] TRACE wall_impact tick 2220 speed 26.00 s 100.0 pos (-761.9, -11747.8, -494.1) surface road AIR
+[drive_test] TRACE wall_impact tick 2280 speed 26.00 s 100.0 pos (-783.9, -12443.3, -507.3) surface road AIR
+[drive_test] TRACE wall_impact tick 2340 speed 26.00 s 100.0 pos (-805.9, -13158.8, -520.5) surface road AIR
+[drive_test] TRACE wall_impact tick 2400 speed 26.00 s 100.0 pos (-827.9, -13894.3, -533.8) surface road AIR
+[drive_test] TRACE wall_impact tick 2460 speed 26.00 s 100.0 pos (-849.9, -14649.8, -547.0) surface road AIR
+[drive_test] TRACE wall_impact tick 2520 speed 26.00 s 100.0 pos (-871.9, -15425.3, -560.2) surface road AIR
+[drive_test] TRACE wall_impact tick 2580 speed 26.00 s 100.0 pos (-893.9, -16220.7, -573.4) surface road AIR
+[drive_test] TRACE wall_impact tick 2640 speed 26.00 s 100.0 pos (-915.9, -17036.2, -586.6) surface road AIR
+[drive_test] TRACE wall_impact tick 2700 speed 26.00 s 100.0 pos (-937.9, -17871.7, -599.8) surface road AIR
+[drive_test] TRACE wall_impact tick 2760 speed 26.00 s 100.0 pos (-959.9, -18727.2, -613.0) surface road AIR
+[drive_test] TRACE wall_impact tick 2820 speed 26.00 s 100.0 pos (-981.9, -19602.7, -626.2) surface road AIR
+[drive_test] TRACE wall_impact tick 2880 speed 26.00 s 100.0 pos (-1003.9, -20498.2, -639.4) surface road AIR
+[drive_test] TRACE wall_impact tick 2940 speed 26.00 s 100.0 pos (-1025.9, -21413.6, -652.6) surface road AIR
+[drive_test] TRACE wall_impact tick 3000 speed 26.00 s 100.0 pos (-1047.9, -22349.1, -665.8) surface road AIR
+[drive_test] TRACE wall_impact tick 3060 speed 26.00 s 100.0 pos (-1069.9, -23304.6, -679.0) surface road AIR
+[drive_test] TRACE wall_impact tick 3120 speed 26.00 s 100.0 pos (-1091.9, -24280.1, -692.2) surface road AIR
+[drive_test] TRACE wall_impact tick 3180 speed 26.00 s 100.0 pos (-1113.9, -25275.6, -705.4) surface road AIR
+[drive_test] TRACE wall_impact tick 3240 speed 26.00 s 100.0 pos (-1135.9, -26291.0, -718.6) surface road AIR
+[drive_test] TRACE wall_impact tick 3300 speed 26.00 s 100.0 pos (-1157.8, -27326.5, -731.8) surface road AIR
+[drive_test] TRACE wall_impact tick 3360 speed 26.00 s 100.0 pos (-1179.8, -28382.0, -745.0) surface road AIR
+[drive_test] TRACE wall_impact tick 3420 speed 26.00 s 100.0 pos (-1201.8, -29457.5, -758.2) surface road AIR
+[drive_test] TRACE wall_impact tick 3480 speed 26.00 s 100.0 pos (-1223.8, -30553.0, -771.5) surface road AIR
+[drive_test] TRACE wall_impact tick 3540 speed 26.00 s 100.0 pos (-1245.8, -31668.4, -784.7) surface road AIR
+[drive_test] TRACE wall_impact tick 3600 speed 26.00 s 100.0 pos (-1267.8, -32803.9, -797.9) surface road AIR
+[drive_test] ERROR: capture wall_impact timed out after 3600 ticks on test_track cart
+rc=4

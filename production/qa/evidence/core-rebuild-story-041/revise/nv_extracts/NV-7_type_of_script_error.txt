@@ -1,0 +1,4 @@
+# NV-7_type_of_script_error: lines matching /type_of|SCRIPT ERROR|TRACK_IMPORT RESULT|not assessed/ (grep -nE, colour codes and CR stripped) from the git-ignored logs below (story 041 revise, G4)
+## nv15/C_no_tool_marks_logs/import_1_first.log
+686:SCRIPT ERROR: Invalid call. Nonexistent function 'type_of' in base 'Resource (SurfaceSet)'.
+709:TRACK_IMPORT RESULT FAIL 0 fail, 3 not assessed, 0 warn

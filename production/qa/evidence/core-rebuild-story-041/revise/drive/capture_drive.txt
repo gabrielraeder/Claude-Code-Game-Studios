@@ -1,0 +1,17 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+[drive_test] track test_track vehicle cart dll debug surfaces grass,road
+[drive_test] capture drive on test_track cart main road at full throttle for 600 ticks
+[drive_test] TRACE drive tick 60 speed 14.00 s 5.9 pos (0.0, 0.0, -5.9) surface road ground
+[drive_test] TRACE drive tick 120 speed 26.00 s 25.6 pos (0.0, 0.0, -25.6) surface road ground
+[drive_test] TRACE drive tick 180 speed 26.00 s 51.6 pos (0.0, 0.0, -51.6) surface road ground
+[drive_test] TRACE drive tick 240 speed 26.00 s 77.6 pos (0.0, 0.0, -77.6) surface road ground
+[drive_test] TRACE drive tick 300 speed 26.00 s 103.6 pos (2.5, 0.0, -103.1) surface road ground
+[drive_test] TRACE drive tick 360 speed 26.00 s 128.8 pos (24.8, 0.0, -114.9) surface road ground
+[drive_test] TRACE drive tick 420 speed 26.00 s 154.8 pos (47.0, 0.0, -128.2) surface road ground
+[drive_test] TRACE drive tick 480 speed 26.00 s 180.8 pos (70.6, 0.0, -137.1) surface road ground
+[drive_test] TRACE drive tick 540 speed 26.00 s 206.7 pos (95.6, -0.0, -129.9) surface road ground
+[drive_test] TRACE drive tick 600 speed 26.00 s 232.7 pos (121.0, -0.0, -124.5) surface road ground
+[drive_test] CAPTURE drive -> C:/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-041/revise/drive/test_track_cart_drive.png err 0 tick 602 speed 26.00 surface road air 0.00 s main road at full throttle for 600 ticks
+rc=0

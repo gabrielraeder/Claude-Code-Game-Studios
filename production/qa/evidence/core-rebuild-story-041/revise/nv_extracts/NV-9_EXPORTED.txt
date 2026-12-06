@@ -1,0 +1,96 @@
+# NV-9_EXPORTED: lines matching /^EXPORTED|EXPORT_TRACK|Error|exit/ (grep -nE, colour codes and CR stripped) from the git-ignored logs below (story 041 revise, G4)
+## authoring/logs/l1__test_track.export.log
+2:EXPORT_TRACK PASS schema schema 1 from track_schema.json
+3:EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+4:EXPORT_TRACK PASS blender_version 5.3.0
+5:EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+6:EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+7:EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 25
+8:EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+9:EXPORT_TRACK PASS name_suffix no Godot import hints
+10:EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+11:EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+12:EXPORT_TRACK PASS negative_determinant no negative scale
+13:EXPORT_TRACK PASS empties ARROWS, scale 1
+14:EXPORT_TRACK PASS kk_keys every kk_ key known
+15:EXPORT_TRACK PASS curves 1 curve(s) -> 683 route_point(s) at 1 m
+16:EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+32:EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export
+33:EXPORT_TRACK RESULT PASS 0 fail(s)
+34:EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/assets/tracks/core/test_track/test_track.glb
+## authoring/logs/l2__test_track.export.log
+2:EXPORT_TRACK PASS schema schema 1 from track_schema.json
+3:EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+4:EXPORT_TRACK PASS blender_version 5.3.0
+5:EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+6:EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+7:EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 25
+8:EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+9:EXPORT_TRACK PASS name_suffix no Godot import hints
+10:EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+11:EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+12:EXPORT_TRACK PASS negative_determinant no negative scale
+13:EXPORT_TRACK PASS empties ARROWS, scale 1
+14:EXPORT_TRACK PASS kk_keys every kk_ key known
+15:EXPORT_TRACK PASS curves 1 curve(s) -> 683 route_point(s) at 1 m
+16:EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+32:EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export
+33:EXPORT_TRACK RESULT PASS 0 fail(s)
+34:EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/assets/tracks/core/test_track/test_track.glb
+## authoring/logs/l3__test_track.export.log
+2:EXPORT_TRACK PASS schema schema 1 from track_schema.json
+3:EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+4:EXPORT_TRACK PASS blender_version 5.3.0
+5:EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+6:EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+7:EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 2, Course 25
+8:EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+9:EXPORT_TRACK PASS name_suffix no Godot import hints
+10:EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+11:EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+12:EXPORT_TRACK PASS negative_determinant no negative scale
+13:EXPORT_TRACK PASS empties ARROWS, scale 1
+14:EXPORT_TRACK PASS kk_keys every kk_ key known
+15:EXPORT_TRACK PASS curves 1 curve(s) -> 683 route_point(s) at 1 m
+16:EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+32:EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export
+33:EXPORT_TRACK RESULT PASS 0 fail(s)
+34:EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/assets/tracks/core/test_track/test_track.glb
+## authoring/logs/d1__test_track_dense.export.log
+2:EXPORT_TRACK PASS schema schema 1 from track_schema.json
+3:EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+4:EXPORT_TRACK PASS blender_version 5.3.0
+5:EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+6:EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+7:EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 25
+8:EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+9:EXPORT_TRACK PASS name_suffix no Godot import hints
+10:EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+11:EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+12:EXPORT_TRACK PASS negative_determinant no negative scale
+13:EXPORT_TRACK PASS empties ARROWS, scale 1
+14:EXPORT_TRACK PASS kk_keys every kk_ key known
+15:EXPORT_TRACK PASS curves 1 curve(s) -> 683 route_point(s) at 1 m
+16:EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+34:EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export
+35:EXPORT_TRACK RESULT PASS 0 fail(s)
+36:EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/assets/tracks/core/test_track_dense/test_track_dense.glb
+## authoring/logs/d2__test_track_dense.export.log
+2:EXPORT_TRACK PASS schema schema 1 from track_schema.json
+3:EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+4:EXPORT_TRACK PASS blender_version 5.3.0
+5:EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+6:EXPORT_TRACK PASS scratch _scratch: 1 object(s) skipped
+7:EXPORT_TRACK PASS collections Ground 2, Walls 1, Visual 3, Course 25
+8:EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+9:EXPORT_TRACK PASS name_suffix no Godot import hints
+10:EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+11:EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+12:EXPORT_TRACK PASS negative_determinant no negative scale
+13:EXPORT_TRACK PASS empties ARROWS, scale 1
+14:EXPORT_TRACK PASS kk_keys every kk_ key known
+15:EXPORT_TRACK PASS curves 1 curve(s) -> 683 route_point(s) at 1 m
+16:EXPORT_TRACK PASS movers 0 mover(s) baked at 24 fps
+34:EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export
+35:EXPORT_TRACK RESULT PASS 0 fail(s)
+36:EXPORTED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/assets/tracks/core/test_track_dense/test_track_dense.glb

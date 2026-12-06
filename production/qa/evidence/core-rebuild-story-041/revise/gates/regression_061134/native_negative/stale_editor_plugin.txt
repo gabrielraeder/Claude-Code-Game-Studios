@@ -1,0 +1,172 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Inicialização do Projeto (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Escaneando estrutura de arquivos...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Carregando nomes de classe globais...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verificando GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Criando scripts autoload...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Inicializando plugins...[39m[0m
+ERROR: dogworks_core: stale native DLL: sources hash 0aa52f3e06bf772c2021102ee2a2f3c769aa75c25f0d77cdab82197ad4311f3a but the loaded DLL says d721950dcf8c5217e32554c38cfca04bccedf7af01ee3b8cb1ba7000e1f6c5b3; run tools/build_native.sh
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dogworks_core/plugin.gd:13)
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Iniciando escaneamento de arquivos...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Escaneando ações... (6 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | castle_circuit.glb[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importando Recursos (6 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  28% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  42% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  57% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  71% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executando operações pré-reimportação...[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Started Preparando cenas para recarregamento (1 steps)[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Analisando cena [vazio][39m[0m
+[  50% ] [90m[1mpreload_reimporting_scene[22m | Preparação concluída.[39m[0m
+[92m[ DONE ][39m [1mpreload_reimporting_scene[22m
+[0m
+[   0% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  14% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  28% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  42% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  57% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  71% ] [90m[1mreimport[22m | castle_circuit.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Importar Cena (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importando Cena...[39m[0m
+[   1% ] [90m[1mimport[22m | Executando Script Personalizado...[39m[0m
+TRACK_IMPORT PASS I1 Origin: 1931 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'castle_circuit' equals the folder
+TRACK_IMPORT PASS I3 Fields: 1921 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 1931 nodes and their vertices within +-2000 m; collision extent 438.8 m
+TRACK_IMPORT PASS I5 Ids known: 1435 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 9 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 1921 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 60149 ground triangles face up
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1219 at (30.695, -34.046, 1.277) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1220 at (29.536, -43.978, 0.363) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1221 at (28.914, -48.940, 1.274) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1222 at (27.585, -58.852, 0.362) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1223 at (26.877, -63.804, 1.272) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1265 at (24.483, -68.479, 1.253) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1282 at (24.013, -68.380, 0.350) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1283 at (23.952, -68.368, 1.248) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1284 at (23.832, -68.342, 0.349) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1285 at (23.771, -68.329, 1.247) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1286 at (23.651, -68.304, 0.348) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1287 at (23.590, -68.291, 1.245) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1298 at (23.471, -68.263, 0.347) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1299 at (23.411, -68.249, 1.243) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1300 at (23.292, -68.219, 0.346) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1301 at (23.233, -68.205, 1.240) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1302 at (23.114, -68.176, 0.344) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1303 at (23.054, -68.161, 1.238) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1304 at (22.935, -68.132, 0.343) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: walls_standard surface 0 triangle 1305 at (22.876, -68.117, 1.235) (Blender) faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it; flip its normal)
+TRACK_IMPORT FAIL I9 Wall normals: ... and 1491 more
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 296 at (-86.797, -187.369, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 297 at (-86.808, -187.349, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 298 at (-91.479, -184.126, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 299 at (-91.496, -184.138, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 310 at (-91.483, -175.520, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 311 at (-91.472, -175.542, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 312 at (-86.807, -178.748, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 313 at (-86.790, -178.739, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 352 at (-91.656, -185.273, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 353 at (-91.634, -185.256, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 354 at (-87.534, -188.902, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 355 at (-87.529, -188.925, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 382 at (-86.802, -178.941, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 383 at (-86.819, -178.965, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 416 at (-92.051, -179.525, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 417 at (-92.068, -179.515, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1234 at (26.098, -68.744, 0.360) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1235 at (26.027, -68.734, 1.269) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1236 at (25.885, -68.713, 0.359) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1237 at (25.671, -68.681, 0.358) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: ... and 1424 more
+TRACK_IMPORT WARN I10 Required empties: no item_box empty
+TRACK_IMPORT PASS I11 Probe: probe at (9.000, -0.000, 2.224) (Blender) hits surface id 0 within 2.0 m
+TRACK_IMPORT PASS I12 Triangle budget: 87351 collision triangles (ground 60149, walls 27202); visual 82 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 5 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 1932 nodes, none a collision or navigation node
+TRACK_IMPORT PASS I15.input_authoring 253 gate(s), 4 route(s), 229 respawn(s)
+TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+TRACK_IMPORT PASS I15.input_settings valid
+TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 5 mover(s)
+TRACK_IMPORT PASS I15.gate_fields 253 gate(s)
+TRACK_IMPORT PASS I15.next_links 256 link(s)
+TRACK_IMPORT PASS I15.respawn_links 253 gate(s) name a respawn, 229 respawn(s)
+TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+TRACK_IMPORT PASS I15.key_agreement 250 group(s) agree
+TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [46, 88, 132, 172, 214, 256, 298, 338, 378] once each
+TRACK_IMPORT PASS I15.gate_sectors 256 sector(s) within 0.010 m
+TRACK_IMPORT PASS I15.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+TRACK_IMPORT PASS I15.areas 0 area(s)
+TRACK_IMPORT PASS I15.routes 4 route(s), 1423 sample(s) every 1.000 m, 9 span(s)
+TRACK_IMPORT PASS I15.respawn_progress 253 gate(s): no respawn is ahead of its gate
+TRACK_IMPORT PASS I15.respawn_line 253 gate(s): no respawn lies across the line from its gate
+TRACK_IMPORT PASS I15.respawn_ground 229 respawn(s) on road ground, none on a pad or ramp
+TRACK_IMPORT PASS I15.respawn_clear 229 respawn(s) clear of 0 area(s) and 5 mover(s)
+TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+TRACK_IMPORT PASS I15.respawn_drop 203 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+TRACK_IMPORT FAIL I15.first_corner gate 7 turns 20.1 deg from gate 0 at s 35.014 m, under 60.000 m after the line
+TRACK_IMPORT FAIL I16 Climbable: route main sample 972 at (-20.070, -76.945, 5.777) (Blender): the ground rises 5.827 m within one sample (over max_step_up 0.5 m, ADR-0003 probe_lift); put the step on the wall layer
+TRACK_IMPORT RESULT FAIL 1513 fail, 0 not assessed, 1445 warn
+[92m[ DONE ][39m [1mimport[22m
+[0m
+ERROR: Condition "f.is_null()" is true. Continuing.
+   at: get_multiple_md5 (core/io/file_access.cpp:967)
+[  85% ] [90m[1mreimport[22m | Finalizando Importação de Recursos...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importando Recursos (6 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executando operações pós-reimportação...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Carregando editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Carregando layout do editor...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Carregando abas...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+ERROR: 10 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 10 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 10 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 1952 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

@@ -1,0 +1,7 @@
+# NV-3_I14: lines matching /TRACK_IMPORT (PASS|FAIL) I14|TRACK_IMPORT RESULT/ (grep -nE, colour codes and CR stripped) from the git-ignored logs below (story 041 revise, G4)
+## authoring/logs/l2__test_track.import.log
+451:TRACK_IMPORT PASS I14 No collision nodes: 713 nodes, none a collision or navigation node
+478:TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+## authoring/logs/l3__test_track.import.log
+452:TRACK_IMPORT PASS I14 No collision nodes: 713 nodes, none a collision or navigation node
+479:TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn

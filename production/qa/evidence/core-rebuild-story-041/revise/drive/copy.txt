@@ -1,0 +1,3 @@
+fresh_clone_copy: copied project.godot src assets/data assets/tracks/core/test_track tools addons/dogworks_core build/legacy_tracks/castle_circuit.json tests/integration/parity into /tmp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/rv/drive_proj_1796546193
+--import rc=0
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn

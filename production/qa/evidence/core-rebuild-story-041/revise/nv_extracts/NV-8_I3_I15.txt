@@ -1,0 +1,57 @@
+# NV-8_I3_I15: lines matching /TRACK_IMPORT (PASS|FAIL|WARN) (I3|I15)|TRACK_IMPORT RESULT/ (grep -nE, colour codes and CR stripped) from the git-ignored logs below (story 041 revise, G4)
+## authoring/logs/l2__test_track.import.log
+440:TRACK_IMPORT PASS I3 Fields: 707 course nodes match the schema
+452:TRACK_IMPORT PASS I15.input_authoring 4 gate(s), 1 route(s), 4 respawn(s)
+453:TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+454:TRACK_IMPORT PASS I15.input_settings valid
+455:TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+456:TRACK_IMPORT PASS I15.gate_fields 4 gate(s)
+457:TRACK_IMPORT PASS I15.next_links 4 link(s)
+458:TRACK_IMPORT PASS I15.respawn_links 0 gate(s) name a respawn, 4 respawn(s)
+459:TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+460:TRACK_IMPORT PASS I15.key_agreement 4 group(s) agree
+461:TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [] once each
+462:TRACK_IMPORT PASS I15.gate_sectors 4 sector(s) within 0.010 m
+463:TRACK_IMPORT PASS I15.respawn_default 4 gate(s) take the nearest respawn behind them (gate 0 wraps)
+464:TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+465:TRACK_IMPORT PASS I15.areas 1 area(s)
+466:TRACK_IMPORT PASS I15.routes 1 route(s), 684 sample(s) every 1.000 m, 10 span(s)
+467:TRACK_IMPORT PASS I15.respawn_progress 4 gate(s): no respawn is ahead of its gate
+468:TRACK_IMPORT PASS I15.respawn_line 4 gate(s): no respawn lies across the line from its gate
+469:TRACK_IMPORT PASS I15.respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+470:TRACK_IMPORT PASS I15.respawn_clear 4 respawn(s) clear of 1 area(s) and 0 mover(s)
+471:TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+472:TRACK_IMPORT PASS I15.respawn_drop 4 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+473:TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+474:TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+475:TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+476:TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 60.000 m after the line
+478:TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+## authoring/logs/l3__test_track.import.log
+441:TRACK_IMPORT PASS I3 Fields: 707 course nodes match the schema
+453:TRACK_IMPORT PASS I15.input_authoring 4 gate(s), 1 route(s), 4 respawn(s)
+454:TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+455:TRACK_IMPORT PASS I15.input_settings valid
+456:TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+457:TRACK_IMPORT PASS I15.gate_fields 4 gate(s)
+458:TRACK_IMPORT PASS I15.next_links 4 link(s)
+459:TRACK_IMPORT PASS I15.respawn_links 0 gate(s) name a respawn, 4 respawn(s)
+460:TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+461:TRACK_IMPORT PASS I15.key_agreement 4 group(s) agree
+462:TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [] once each
+463:TRACK_IMPORT PASS I15.gate_sectors 4 sector(s) within 0.010 m
+464:TRACK_IMPORT PASS I15.respawn_default 4 gate(s) take the nearest respawn behind them (gate 0 wraps)
+465:TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+466:TRACK_IMPORT PASS I15.areas 1 area(s)
+467:TRACK_IMPORT PASS I15.routes 1 route(s), 684 sample(s) every 1.000 m, 39 span(s)
+468:TRACK_IMPORT PASS I15.respawn_progress 4 gate(s): no respawn is ahead of its gate
+469:TRACK_IMPORT PASS I15.respawn_line 4 gate(s): no respawn lies across the line from its gate
+470:TRACK_IMPORT PASS I15.respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+471:TRACK_IMPORT PASS I15.respawn_clear 4 respawn(s) clear of 1 area(s) and 0 mover(s)
+472:TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+473:TRACK_IMPORT PASS I15.respawn_drop 4 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+474:TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+475:TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+476:TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+477:TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 60.000 m after the line
+479:TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
