@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/drive_test/drive_test.gd" id="1_drive"]
+
+[node name="DriveTest" type="Node3D"]
+script = ExtResource("1_drive")
