@@ -368,6 +368,7 @@ static func _package(root: Node, ctx: Dictionary, data: _CollisionData, course: 
 	pkg.bake_key = bake_key(ctx[CTX_SOURCE_BYTES], ctx[CTX_KEY_TEXTS])
 	pkg.render_collision = bool(track.get(KEY_RENDER_COLLISION, false))
 	pkg.collision = data
+	pkg.collision_format_version = _CollisionData.FORMAT_VERSION
 	pkg.course = course
 	pkg.stats = {
 		_Package.STAT_GROUND_TRIS: data.ground_triangle_count(),

@@ -1,0 +1,198 @@
+mutant M12_LP9_cache_name_pinned: tools/track_build.sh
+  - .godot/editor/filesystem_cache*; do
+  + .godot/editor/filesystem_cache10; do
+
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/track_loader_test.gd
+  res://tests/integration/pipeline/track_loader_test.gd > test_unmirrored_load_builds_a_checked_query_from_the_package_data STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_unmirrored_load_builds_a_checked_query_from_the_package_data PASSED 149ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_mirrored_load_mirrors_collision_and_course_and_leaves_the_cached_package_unchanged STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_mirrored_load_mirrors_collision_and_course_and_leaves_the_cached_package_unchanged PASSED 125ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_visual_root_is_mirrored_with_negative_x_scale STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_visual_root_is_mirrored_with_negative_x_scale PASSED 140ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_load_disposes_the_previous_track STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_load_disposes_the_previous_track PASSED 155ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_a_track_rebaked_in_the_same_process_loads_the_new_package STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_a_track_rebaked_in_the_same_process_loads_the_new_package PASSED 342ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_changed_glb_is_refused_as_stale_with_a_named_reason STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_changed_glb_is_refused_as_stale_with_a_named_reason PASSED 138ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_changed_bake_key_is_refused_as_stale STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_changed_bake_key_is_refused_as_stale PASSED 168ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_wrong_schema_is_refused STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_wrong_schema_is_refused PASSED 171ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_missing_package_is_not_imported_with_a_reimport_message STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_missing_package_is_not_imported_with_a_reimport_message PASSED 132ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_dangling_import_with_a_missing_scene_is_not_imported STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_dangling_import_with_a_missing_scene_is_not_imported PASSED 135ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_corrupt_package_is_refused_with_a_reimport_message STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_corrupt_package_is_refused_with_a_reimport_message PASSED 160ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_package_of_another_track_or_format_version_is_refused STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_package_of_another_track_or_format_version_is_refused PASSED 447ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_package_without_a_visual_scene_is_refused STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_package_without_a_visual_scene_is_refused PASSED 130ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_an_invalid_track_id_or_a_null_out_is_refused STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_an_invalid_track_id_or_a_null_out_is_refused PASSED 2ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_failing_fixture_writes_no_package_and_prints_result_fail STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_failing_fixture_writes_no_package_and_prints_result_fail PASSED 126ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_without_a_track_id_is_bad_usage STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_without_a_track_id_is_bad_usage PASSED 2s 503ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_without_a_blend_fails_at_the_export_step STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_without_a_blend_fails_at_the_export_step PASSED 666ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_passes_on_one_result_pass_line_with_a_package STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_passes_on_one_result_pass_line_with_a_package FAILED 1s 183ms
+  Report:
+  glb res://assets/tracks/core/good_track/good_track.glb
+absent C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_20904/build_19/.godot/imported/good_track.glb-850a17159ce102c4e5b9e21e77cce357.md5
+deleted C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_20904/build_19/.godot/editor/filesystem_cache10
+	at 'test_track_build_passes_on_one_result_pass_line_with_a_package' in res://tests/integration/pipeline/track_loader_test.gd:517  Expecting:
+ 'glb res://assets/tracks/core/good_track/good_track.glb
+absent C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_20904/build_19/.godot/imported/good_track.glb-850a17159ce102c4e5b9e21e77cce357.md5
+deleted C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_20904/build_19/.godot/editor/filesystem_cache10
+'
+ do contains
+ 'deleted C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_20904/build_19/.godot/editor/filesystem_cache11'	at 'test_track_build_passes_on_one_result_pass_line_with_a_package' in res://tests/integration/pipeline/track_loader_test.gd:518
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_fails_on_result_fail STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_fails_on_result_fail PASSED 1s 390ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_fail_with_a_leftover_package_names_it STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_fail_with_a_leftover_package_names_it PASSED 1s 138ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_import_exit_code_after_pass_fails STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_import_exit_code_after_pass_fails PASSED 1s 260ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_export_passes_when_a_blender_line_follows_exported STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_export_passes_when_a_blender_line_follows_exported PASSED 1s 410ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_export_failure_names_the_exporters_result_line STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_export_failure_names_the_exporters_result_line PASSED 1s 35ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_export_without_an_exported_line_fails STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_export_without_an_exported_line_fails PASSED 872ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_decides_only_from_one_anchored_result_line STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_decides_only_from_one_anchored_result_line PASSED 6s 44ms
+
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_skip_export_without_a_glb_fails STARTED
+  res://tests/integration/pipeline/track_loader_test.gd > test_track_build_skip_export_without_a_glb_fails PASSED 650ms
+
+Statistics: 26 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 20s 927ms
+
+
+Overall Summary: 26 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (26/26)
+Total execution time: 20s 927ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1663/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1663/index.html
+Exit code: 100
+Run dispose test resources
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+ERROR: Unrecognized binary resource file: 'user://story040_20904/case_11/test_track/test_track.track.res'.
+   at: open (core/io/resource_format_binary.cpp:944)
+   GDScript backtrace (most recent call first):
+       [0] _open_package (res://src/pipeline/track_loader.gd:169)
+       [1] load_track (res://src/pipeline/track_loader.gd:138)
+       [2] _load (res://tests/integration/pipeline/track_loader_test.gd:156)
+       [3] test_corrupt_package_is_refused_with_a_reimport_message (res://tests/integration/pipeline/track_loader_test.gd:339)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: Failed loading resource: user://story040_20904/case_11/test_track/test_track.track.res.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _open_package (res://src/pipeline/track_loader.gd:169)
+       [1] load_track (res://src/pipeline/track_loader.gd:138)
+       [2] _load (res://tests/integration/pipeline/track_loader_test.gd:156)
+       [3] test_corrupt_package_is_refused_with_a_reimport_message (res://tests/integration/pipeline/track_loader_test.gd:339)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: Error loading resource: 'user://story040_20904/case_11/test_track/test_track.track.res'.
+   at: load (core/core_bind.cpp:82)
+   GDScript backtrace (most recent call first):
+       [0] _open_package (res://src/pipeline/track_loader.gd:169)
+       [1] load_track (res://src/pipeline/track_loader.gd:138)
+       [2] _load (res://tests/integration/pipeline/track_loader_test.gd:156)
+       [3] test_corrupt_package_is_refused_with_a_reimport_message (res://tests/integration/pipeline/track_loader_test.gd:339)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)

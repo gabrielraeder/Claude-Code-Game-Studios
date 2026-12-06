@@ -2,22 +2,28 @@
 # One command from a track's .blend to its baked package (ADR-0005 section 4 and Key Interfaces; Migration Plan
 # step 3). Core-rebuild story 040.
 #
-# Usage: tools/track_build.sh <track_id> [--skip-export]
+# Usage: tools/track_build.sh <track_id> [--skip-export]   (or: bash tools/track_build.sh ...)
 #   1. export: headless Blender runs tools/blender/export_track.py on <blend dir>/<track_id>.blend and writes
-#      <project>/assets/tracks/core/<track_id>/<track_id>.glb; the run must exit 0 and end with "EXPORTED <path>".
+#      <project>/assets/tracks/core/<track_id>/<track_id>.glb; the run must exit 0 and the exporter's last line
+#      (EXPORT_TRACK or EXPORTED; Blender's own lines, such as its version line on exit, are skipped) must be
+#      "EXPORTED <path>".
 #      --skip-export uses the .glb already there (a .glb made another way, or a re-import after an input change,
 #      ADR-0005 section 6).
 #   2. preset: tools/track_import_preset.gd writes the import preset into <track_id>.glb.import (NV-11).
 #   3. forced reimport (ADR-0005 section 4, NV-16): deletes .godot/imported/<track_id>.glb-<md5 of the res://
-#      path>.md5 and .godot/editor/filesystem_cache10 (build caches; the editor rebuilds them), then runs
-#      godot --headless --import. A refused first import leaves a .glb.import naming a .scn that does not exist
-#      (story 038 F1); the forced reimport covers that case too.
+#      path>.md5 and every .godot/editor/filesystem_cache* (build caches; the editor rebuilds them; the version
+#      digits of the cache name are not pinned), logging each file, then runs godot --headless --import. A delete
+#      that fails fails the build (a kept .md5 would skip the reimport). Do not run it while an editor has the
+#      same project open: the editor uses that cache. A refused first import leaves a .glb.import naming a .scn
+#      that does not exist (story 038 F1); the forced reimport covers that case too.
 #   4. decision: only from the anchored "^TRACK_IMPORT RESULT" line of this track in that --import (never a bare
 #      ERROR grep: --import prints RID-leak ERROR lines). The line is attributed through the importer's progress
 #      line "[ nn% ] reimport | <track_id>.glb" that precedes it (colour codes stripped): a refused track has no
 #      .scn, so every --import reimports it (story 039 evidence gates_revise/fixture_import/import_2_plain.txt)
 #      and the log can hold other tracks' RESULT lines. Exactly one attributed line is required. A PASS also
-#      needs the package <track_id>.track.res; a FAIL also checks that no package was left.
+#      needs the package <track_id>.track.res and a --import exit code of 0 (a non-zero exit after PASS, such as
+#      a crash on exit, is a FAIL: the most conservative reading); a FAIL also checks that no package was left.
+#      The --import exit code is appended to the import log ("TRACK_BUILD --import exit code N").
 # Output: exactly one line on stdout, "TRACK_BUILD RESULT PASS <track_id>: <the TRACK_IMPORT RESULT line>" or
 # "TRACK_BUILD RESULT FAIL <track_id>: <reason>" (it names the log). Full logs go to <log dir>/<track_id>.*.log.
 # Exit: 0 pass, 1 fail, 2 bad usage.
@@ -76,11 +82,24 @@ grep -q '^TRACK_PRESET WRITTEN' <(tr -d '\r' < "$L.preset.log") || fail "preset 
 # 3. forced reimport
 HASH=$(printf '%s' "$GLB_RES" | md5sum | cut -d' ' -f1)
 MD5=$PROJECT/.godot/imported/$ID.glb-$HASH.md5
-CACHE=$PROJECT/.godot/editor/filesystem_cache10
-{ echo "glb $GLB_RES"; [ -f "$MD5" ] && rm "$MD5" && echo "deleted $MD5" || echo "absent $MD5"
-  [ -f "$CACHE" ] && rm "$CACHE" && echo "deleted $CACHE" || echo "absent $CACHE"; } > "$L.force.log" 2>&1
+# force_rm <file>: deletes it when it is there and logs "deleted", "absent" or "could not delete"; 1 when rm fails.
+force_rm() {
+	if [ ! -e "$1" ]; then echo "absent $1"; return 0; fi
+	if rm "$1"; then echo "deleted $1"; return 0; fi
+	echo "could not delete $1"; return 1
+}
+echo "glb $GLB_RES" > "$L.force.log"
+force_rm "$MD5" >> "$L.force.log" 2>&1 || fail "could not delete $MD5 (log $L.force.log)"
+caches=0
+for c in "$PROJECT"/.godot/editor/filesystem_cache*; do
+	[ -e "$c" ] || continue
+	caches=$((caches + 1))
+	force_rm "$c" >> "$L.force.log" 2>&1 || fail "could not delete $c (log $L.force.log)"
+done
+[ "$caches" -gt 0 ] || echo "absent $PROJECT/.godot/editor/filesystem_cache*" >> "$L.force.log"
 "$GODOT" --headless --path "$PROJECT" --import > "$L.import.log" 2>&1
 rc=$?
+echo "TRACK_BUILD --import exit code $rc" >> "$L.import.log"
 
 # 4. decision, from the anchored RESULT line only
 clean() { tr -d '\r' < "$L.import.log" | sed 's/\x1b\[[0-9;]*m//g'; }
@@ -94,6 +113,7 @@ n=$(printf '%s' "$results" | grep -c '^TRACK_IMPORT RESULT ')
 case "$results" in
 	"TRACK_IMPORT RESULT PASS"*)
 		[ -f "$PKG" ] || fail "$results, but no package $PKG (log $L.import.log)"
+		[ "$rc" -eq 0 ] || fail "--import exited $rc after $results (log $L.import.log)"
 		echo "TRACK_BUILD RESULT PASS $ID: $results"; exit 0 ;;
 	"TRACK_IMPORT RESULT FAIL"*)
 		left=""; [ -f "$PKG" ] && left="; a package is still there: $PKG"

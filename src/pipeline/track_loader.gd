@@ -8,21 +8,29 @@ extends RefCounted
 ## check runs at every track load. Core-rebuild story 040.
 ##
 ## Refusals (each fills LoadedTrack.problem and returns an Error, never crashes):
+## [br]- out is null: ERR_INVALID_PARAMETER (there is nothing to fill);
+## [br]- the track id is not lowercase letters, digits and _ (the rule of tools/track_build.sh, so the id names
+##   one folder under the tracks root): ERR_INVALID_PARAMETER;
 ## [br]- the pinned physics and tick settings are wrong (CollisionBootCheck.settings_error): ERR_UNCONFIGURED;
-## [br]- not imported: no <id>.track.res, or (editor and tool runs) no <id>.glb.import or the imported scene it
-##   remaps to is missing (a refused first import leaves such a dangling .glb.import, story 038 F1):
+## [br]- not imported: no <id>.track.res (ResourceLoader.exists, which follows an exported build's remaps; it is
+##   also true while the package is still cached), or (editor and tool runs) no <id>.glb.import or the imported
+##   scene it remaps to is missing (a refused first import leaves such a dangling .glb.import, story 038 F1):
 ##   ERR_FILE_NOT_FOUND, "re-import <glb>";
 ## [br]- the package does not load or is not a TrackPackage: ERR_CANT_OPEN, "re-import <glb>";
-## [br]- a wrong schema, track id or format version, or no collision or course: ERR_INVALID_DATA;
+## [br]- a wrong schema, track id, course or collision format version, or no collision, course or visual
+##   scene: ERR_INVALID_DATA, "re-import <glb>";
 ## [br]- stale (editor and tool runs only, OS.has_feature("editor"): exported builds do not ship the .glb): the
 ##   current .glb's SHA-256 differs from source_sha256, or the bake_key recomputed from the current inputs
 ##   differs: ERR_INVALID_DATA, "re-import <glb>";
 ## [br]- the collision load check fails: ERR_INVALID_DATA.
 ##
+## The package is read through the resource cache (CACHE_MODE_REUSE: every holder shares one instance, which
+## nobody modifies). In editor and tool runs, a cached instance that is stale against the current .glb and bake
+## inputs (a re-import in this process while the earlier package is still held) is not used: the file is read
+## again with CACHE_MODE_IGNORE, never CACHE_MODE_REPLACE, which would update the shared instance in place.
+##
 ## Main thread only (the query). Allocates: load time only.
 ## [codeblock]
-## const TrackLoader = preload("res://src/pipeline/track_loader.gd")
-## const LoadedTrack = preload("res://src/pipeline/loaded_track.gd")
 ## var track: LoadedTrack = LoadedTrack.new()
 ## if TrackLoader.new().load_track(&"castle", race_config.mirror, track) != OK:
 ##     push_error(track.problem)
@@ -71,13 +79,34 @@ func _init(root: String = TRACKS_ROOT, surfaces: SurfaceSet = null, walls: WallA
 
 
 ## The source .glb path of [param track_id]: <root>/<id>/<id>.glb.
+## [codeblock]
+## TrackLoader.new().glb_path(&"castle")  # "res://assets/tracks/core/castle/castle.glb"
+## [/codeblock]
 func glb_path(track_id: StringName) -> String:
 	return _root.path_join(String(track_id)).path_join(String(track_id) + GLB_EXTENSION)
 
 
 ## The package path of [param track_id]: <root>/<id>/<id>.track.res.
+## [codeblock]
+## TrackLoader.new().package_path(&"castle")  # "res://assets/tracks/core/castle/castle.track.res"
+## [/codeblock]
 func package_path(track_id: StringName) -> String:
 	return _Package.path_for(glb_path(track_id))
+
+
+## Why [param track_id] is no track id: "" when it is non-empty lowercase letters, digits and _ (the rule of
+## tools/track_build.sh), so it names one folder under the tracks root.
+## [codeblock]
+## TrackLoader.track_id_problem(&"../castle")  # "a track id is lowercase letters, digits and _: ../castle has ."
+## [/codeblock]
+static func track_id_problem(track_id: StringName) -> String:
+	var id: String = String(track_id)
+	if id.is_empty():
+		return "a track id is lowercase letters, digits and _, and it is empty"
+	for c: String in id:
+		if not ((c >= "a" and c <= "z") or (c >= "0" and c <= "9") or c == "_"):
+			return "a track id is lowercase letters, digits and _: %s has %s" % [id, c]
+	return ""
 
 
 ## Loads the package of [param track_id] into [param out] (any earlier content of [param out] is disposed
@@ -90,32 +119,26 @@ func package_path(track_id: StringName) -> String:
 ## assert(err == OK, track.problem)
 ## [/codeblock]
 func load_track(track_id: StringName, mirrored: bool, out: _Loaded) -> Error:
+	if out == null:
+		return ERR_INVALID_PARAMETER
 	out.dispose()
 	out.problem = ""
 	out.track_id = track_id
 	out.mirrored = mirrored
+	out.source_glb = ""
+	out.package_path = ""
+	var id_problem: String = track_id_problem(track_id)
+	if not id_problem.is_empty():
+		return _refuse(out, ERR_INVALID_PARAMETER, "track %s: %s" % [track_id, id_problem])
 	out.source_glb = glb_path(track_id)
 	out.package_path = package_path(track_id)
-	var glb: String = out.source_glb
 	var settings_problem: String = _BootCheck.settings_error(_BootCheck.current_settings())
 	if not settings_problem.is_empty():
 		return _refuse(out, ERR_UNCONFIGURED, "track %s: the pinned settings are wrong: %s" % [track_id, settings_problem])
-	if not FileAccess.file_exists(out.package_path):
-		return _refuse(out, ERR_FILE_NOT_FOUND, "track %s is not imported: no package %s; re-import %s" % [track_id, out.package_path, glb])
-	if _check_source:
-		var scene_problem: String = imported_scene_problem(glb)
-		if not scene_problem.is_empty():
-			return _refuse(out, ERR_FILE_NOT_FOUND, "track %s is not imported: %s; re-import %s" % [track_id, scene_problem, glb])
-	var pkg: _Package = ResourceLoader.load(out.package_path, "", ResourceLoader.CACHE_MODE_REUSE) as _Package
-	if pkg == null:
-		return _refuse(out, ERR_CANT_OPEN, "track %s: package %s did not load as a TrackPackage (a dependency may be missing); re-import %s" % [track_id, out.package_path, glb])
-	var data_problem: String = package_problem(pkg, track_id)
-	if not data_problem.is_empty():
-		return _refuse(out, ERR_INVALID_DATA, "track %s: %s; re-import %s" % [track_id, data_problem, glb])
-	if _check_source:
-		var stale: String = stale_problem(pkg, glb)
-		if not stale.is_empty():
-			return _refuse(out, ERR_INVALID_DATA, "track %s: stale package %s: %s; re-import %s" % [track_id, out.package_path, stale, glb])
+	var opened: Array = _open_package(out)
+	if opened[0] != OK:
+		return opened[0]
+	var pkg: _Package = opened[1]
 	var registries: Array = _registries()
 	if registries.is_empty():
 		return _refuse(out, ERR_UNCONFIGURED, "track %s: a core registry or the import limits did not load (%s, %s, %s)" % [track_id, SurfaceSet.CORE_PATH, WallAttrSet.CORE_PATH, _Limits.CORE_PATH])
@@ -132,9 +155,40 @@ func load_track(track_id: StringName, mirrored: bool, out: _Loaded) -> Error:
 	return OK
 
 
+## The package of out.track_id as [OK, package], or [Error, null] with out.problem filled: the not-imported,
+## package and stale refusals in the ADR-0005 section 6 order (the schema before the bake_key).
+func _open_package(out: _Loaded) -> Array:
+	var id: StringName = out.track_id
+	var glb: String = out.source_glb
+	if not ResourceLoader.exists(out.package_path):
+		return [_refuse(out, ERR_FILE_NOT_FOUND, "track %s is not imported: no package %s; re-import %s" % [id, out.package_path, glb]), null]
+	if _check_source:
+		var scene_problem: String = imported_scene_problem(glb)
+		if not scene_problem.is_empty():
+			return [_refuse(out, ERR_FILE_NOT_FOUND, "track %s is not imported: %s; re-import %s" % [id, scene_problem, glb]), null]
+	var pkg: _Package = ResourceLoader.load(out.package_path, "", ResourceLoader.CACHE_MODE_REUSE) as _Package
+	var stale: String = stale_problem(pkg, glb) if _check_source and pkg != null else ""
+	if not stale.is_empty():
+		# The cached instance predates a re-import in this process: read the file itself, leaving the shared one.
+		pkg = ResourceLoader.load(out.package_path, "", ResourceLoader.CACHE_MODE_IGNORE) as _Package
+		stale = stale_problem(pkg, glb) if pkg != null else ""
+	if pkg == null:
+		return [_refuse(out, ERR_CANT_OPEN, "track %s: package %s did not load as a TrackPackage (a dependency may be missing); re-import %s" % [id, out.package_path, glb]), null]
+	var data_problem: String = package_problem(pkg, id)
+	if not data_problem.is_empty():
+		return [_refuse(out, ERR_INVALID_DATA, "track %s: %s; re-import %s" % [id, data_problem, glb]), null]
+	if not stale.is_empty():
+		return [_refuse(out, ERR_INVALID_DATA, "track %s: stale package %s: %s; re-import %s" % [id, out.package_path, stale, glb]), null]
+	return [OK, pkg]
+
+
 ## Why [param pkg] cannot be used as track [param track_id] whatever its source: "" when its schema equals the
-## current track_schema.json SCHEMA, its track_id matches, it holds collision and course data, and the course
-## format_version is CourseData.FORMAT_VERSION.
+## current track_schema.json SCHEMA, its track_id matches, it holds collision and course data and a visual
+## scene, the course format_version is CourseData.FORMAT_VERSION and its collision_format_version is
+## TrackCollisionData.FORMAT_VERSION (exported builds skip the bake_key, which covers both versions).
+## [codeblock]
+## var why: String = TrackLoader.package_problem(load(path), &"castle")  # "" or e.g. "package schema 1, current schema 2"
+## [/codeblock]
 static func package_problem(pkg: _Package, track_id: StringName) -> String:
 	var schema: Dictionary = _Schema.load_file()
 	if not (schema.get("schema") is float or schema.get("schema") is int):
@@ -148,6 +202,10 @@ static func package_problem(pkg: _Package, track_id: StringName) -> String:
 		return "package has no %s" % ("collision" if pkg.collision == null else "course")
 	if pkg.course.format_version != _CourseData.FORMAT_VERSION:
 		return "course format_version %d, current %d" % [pkg.course.format_version, _CourseData.FORMAT_VERSION]
+	if pkg.collision_format_version != _CollisionData.FORMAT_VERSION:
+		return "collision format_version %d, current %d" % [pkg.collision_format_version, _CollisionData.FORMAT_VERSION]
+	if pkg.visual_scene == null:
+		return "package has no visual scene (the imported scene did not load)"
 	return ""
 
 
@@ -155,6 +213,9 @@ static func package_problem(pkg: _Package, track_id: StringName) -> String:
 ## SHA-256 equals pkg.source_sha256, and TrackBaker.bake_key over it and the current text inputs
 ## (track_post_import.gd key_texts()) equals pkg.bake_key. Editor and tool runs only (it reads the .glb and
 ## loads the post-import script).
+## [codeblock]
+## var stale: String = TrackLoader.stale_problem(pkg, "res://assets/tracks/core/castle/castle.glb")  # "" when current
+## [/codeblock]
 static func stale_problem(pkg: _Package, glb: String) -> String:
 	if not FileAccess.file_exists(glb):
 		return "the source %s is missing" % glb
@@ -173,6 +234,9 @@ static func stale_problem(pkg: _Package, glb: String) -> String:
 
 ## Why the imported scene of [param glb] is missing (ADR-0005 section 4; story 038 F1): "" when
 ## <glb>.import names a remap path that exists. A refused first import writes the .import but no scene.
+## [codeblock]
+## var missing: String = TrackLoader.imported_scene_problem("res://assets/tracks/core/castle/castle.glb")  # "" when imported
+## [/codeblock]
 static func imported_scene_problem(glb: String) -> String:
 	var sidecar: String = glb + IMPORT_SUFFIX
 	var cfg: ConfigFile = ConfigFile.new()

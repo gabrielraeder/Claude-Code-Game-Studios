@@ -1,0 +1,325 @@
+HEAD 14381f45de6464b68f885ee39cc4b601dd12acb1
+git status --short src tests tools native:
+ M native/src/course/course_tables.cpp
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tests/integration/pipeline/track_loader_test.gd
+ M tests/unit/course/course_progress_test.gd
+ M tools/course_equivalence.gd
+ M tools/legacy_test_bake.gd
+ M tools/parity/course_equivalence.json
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+--- the new tests against the unfixed src/pipeline/track_loader.gd, track_package.gd, track_baker.gd and tools/track_build.sh (HEAD 36b80247), --continue
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unmirrored_load_builds_a_checked_query_from_the_package_data[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unmirrored_load_builds_a_checked_query_from_the_package_data[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 182ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_load_mirrors_collision_and_course_and_leaves_the_cached_package_unchanged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mirrored_load_mirrors_collision_and_course_and_leaves_the_cached_package_unchanged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 150ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_visual_root_is_mirrored_with_negative_x_scale[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_visual_root_is_mirrored_with_negative_x_scale[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 145ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_load_disposes_the_previous_track[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_load_disposes_the_previous_track[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 116ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_track_rebaked_in_the_same_process_loads_the_new_package[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'source_sha256' on a base object of type 'Nil'.
+   at: test_a_track_rebaked_in_the_same_process_loads_the_new_package (res://tests/integration/pipeline/track_loader_test.gd:248)
+   GDScript backtrace (most recent call first):
+       [0] test_a_track_rebaked_in_the_same_process_loads_the_new_package (res://tests/integration/pipeline/track_loader_test.gd:248)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_track_rebaked_in_the_same_process_loads_the_new_package[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 231ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'source_sha256' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_a_track_rebaked_in_the_same_process_loads_the_new_package' in res://tests/integration/pipeline/track_loader_test.gd:248[0m  [38;2;128;128;128mtrack test_track: stale package user://story040_6900/case_5/test_track/test_track.track.res: the .glb changed since the import (package source_sha256 d4c2074b659134b5acbc53deff5f3215f65cae4754890e6b7c4887366e9d85a1, current 7edefc1c6dbf87bbb12c1fb6007595d47a6833690b6a3792ddb32b76dd7f8540); re-import user://story040_6900/case_5/test_track/test_track.glb[0m[38;2;173;216;230m	at 'test_a_track_rebaked_in_the_same_process_loads_the_new_package' in res://tests/integration/pipeline/track_loader_test.gd:246[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting: not to be[0m '[38;2;30;144;255m<null>[0m'[0m[38;2;173;216;230m	at 'test_a_track_rebaked_in_the_same_process_loads_the_new_package' in res://tests/integration/pipeline/track_loader_test.gd:247[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changed_glb_is_refused_as_stale_with_a_named_reason[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changed_glb_is_refused_as_stale_with_a_named_reason[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 114ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changed_bake_key_is_refused_as_stale[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changed_bake_key_is_refused_as_stale[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 122ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrong_schema_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrong_schema_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 124ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_package_is_not_imported_with_a_reimport_message[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_missing_package_is_not_imported_with_a_reimport_message[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 109ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dangling_import_with_a_missing_scene_is_not_imported[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dangling_import_with_a_missing_scene_is_not_imported[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 123ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_corrupt_package_is_refused_with_a_reimport_message[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: Unrecognized binary resource file: 'user://story040_6900/case_11/test_track/test_track.track.res'.
+   at: open (core/io/resource_format_binary.cpp:944)
+   GDScript backtrace (most recent call first):
+       [0] load_track (res://src/pipeline/track_loader.gd:109)
+       [1] _load (res://tests/integration/pipeline/track_loader_test.gd:156)
+       [2] test_corrupt_package_is_refused_with_a_reimport_message (res://tests/integration/pipeline/track_loader_test.gd:339)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: Failed loading resource: user://story040_6900/case_11/test_track/test_track.track.res.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_track (res://src/pipeline/track_loader.gd:109)
+       [1] _load (res://tests/integration/pipeline/track_loader_test.gd:156)
+       [2] test_corrupt_package_is_refused_with_a_reimport_message (res://tests/integration/pipeline/track_loader_test.gd:339)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: Error loading resource: 'user://story040_6900/case_11/test_track/test_track.track.res'.
+   at: load (core/core_bind.cpp:82)
+   GDScript backtrace (most recent call first):
+       [0] load_track (res://src/pipeline/track_loader.gd:109)
+       [1] _load (res://tests/integration/pipeline/track_loader_test.gd:156)
+       [2] test_corrupt_package_is_refused_with_a_reimport_message (res://tests/integration/pipeline/track_loader_test.gd:339)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_corrupt_package_is_refused_with_a_reimport_message[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 133ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_package_of_another_track_or_format_version_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_package_of_another_track_or_format_version_is_refused[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 356ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mno field collision_format_version[0m[38;2;173;216;230m	at '_resave_package' in res://tests/integration/pipeline/track_loader_test.gd:148
+	at 'test_package_of_another_track_or_format_version_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:356[0m  [38;2;128;128;128mcollision_format_version: [0m[38;2;173;216;230m	at 'test_package_of_another_track_or_format_version_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:359[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m<empty>[0m'
+ do contains
+ '[38;2;30;144;255mcollision format_version 99, current 1[0m'[0m[38;2;173;216;230m	at 'test_package_of_another_track_or_format_version_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:360[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m<empty>[0m'
+ to end with
+ '[38;2;30;144;255mre-import user://story040_6900/case_14/test_track/test_track.glb[0m'[0m[38;2;173;216;230m	at 'test_package_of_another_track_or_format_version_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:360[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255m<null>[0m' but was [38;2;30;144;255m<CollisionQuery>[0m[0m[38;2;173;216;230m	at 'test_package_of_another_track_or_format_version_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:361[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_package_without_a_visual_scene_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_package_without_a_visual_scene_is_refused[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 148ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m30[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_package_without_a_visual_scene_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:370[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m<empty>[0m'
+ do contains
+ '[38;2;30;144;255mpackage has no visual scene[0m'[0m[38;2;173;216;230m	at 'test_package_without_a_visual_scene_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:371[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m<empty>[0m'
+ to end with
+ '[38;2;30;144;255mre-import user://story040_6900/case_15/test_track/test_track.glb[0m'[0m[38;2;173;216;230m	at 'test_package_without_a_visual_scene_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:371[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255m<null>[0m' but was [38;2;30;144;255m<CollisionQuery>[0m[0m[38;2;173;216;230m	at 'test_package_without_a_visual_scene_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:372[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_track_id_or_a_null_out_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'dispose' in base 'Nil'.
+   at: TrackLoader.load_track (res://src/pipeline/track_loader.gd:93)
+   GDScript backtrace (most recent call first):
+       [0] load_track (res://src/pipeline/track_loader.gd:93)
+       [1] test_an_invalid_track_id_or_a_null_out_is_refused (res://tests/integration/pipeline/track_loader_test.gd:384)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_track_id_or_a_null_out_is_refused[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 10ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'dispose' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at 'load_track' in res://src/pipeline/track_loader.gd:93
+	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:384[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m31[0m
+ but was
+ [38;2;30;144;255m7[0m[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:380[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mtrack ../x is not imported: no package user://story040_6900/empty/../x/../x.track.res; re-import user://story040_6900/empty/../x/../x.glb[0m'
+ do contains
+ '[38;2;30;144;255ma track id is lowercase letters, digits and _[0m'[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:381[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255muser://story040_6900/empty/../x/../x.track.res[0m'[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:382[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m31[0m
+ but was
+ [38;2;30;144;255m7[0m[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:380[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mtrack Bad-Id is not imported: no package user://story040_6900/empty/Bad-Id/Bad-Id.track.res; re-import user://story040_6900/empty/Bad-Id/Bad-Id.glb[0m'
+ do contains
+ '[38;2;30;144;255ma track id is lowercase letters, digits and _[0m'[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:381[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255muser://story040_6900/empty/Bad-Id/Bad-Id.track.res[0m'[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:382[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m31[0m
+ but was
+ [38;2;30;144;255m7[0m[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:380[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mtrack  is not imported: no package user://story040_6900/empty/.track.res; re-import user://story040_6900/empty/.glb[0m'
+ do contains
+ '[38;2;30;144;255ma track id is lowercase letters, digits and _[0m'[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:381[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255muser://story040_6900/empty/.track.res[0m'[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:382[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m31[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at 'test_an_invalid_track_id_or_a_null_out_is_refused' in res://tests/integration/pipeline/track_loader_test.gd:384[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_failing_fixture_writes_no_package_and_prints_result_fail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_failing_fixture_writes_no_package_and_prints_result_fail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 110ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_without_a_track_id_is_bad_usage[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_without_a_track_id_is_bad_usage[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 495ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_without_a_blend_fails_at_the_export_step[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_without_a_blend_fails_at_the_export_step[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 689ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_passes_on_one_result_pass_line_with_a_package[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_passes_on_one_result_pass_line_with_a_package[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 1s 762ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mglb res://assets/tracks/core/good_track/good_track.glb
+absent C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_6900/build_19/.godot/imported/good_track.glb-850a17159ce102c4e5b9e21e77cce357.md5
+deleted C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_6900/build_19/.godot/editor/filesystem_cache10
+[0m[38;2;173;216;230m	at 'test_track_build_passes_on_one_result_pass_line_with_a_package' in res://tests/integration/pipeline/track_loader_test.gd:517[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mglb res://assets/tracks/core/good_track/good_track.glb
+absent C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_6900/build_19/.godot/imported/good_track.glb-850a17159ce102c4e5b9e21e77cce357.md5
+deleted C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_6900/build_19/.godot/editor/filesystem_cache10
+[0m'
+ do contains
+ '[38;2;30;144;255mdeleted C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story040_6900/build_19/.godot/editor/filesystem_cache11[0m'[0m[38;2;173;216;230m	at 'test_track_build_passes_on_one_result_pass_line_with_a_package' in res://tests/integration/pipeline/track_loader_test.gd:518[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m[1m[  33% ] reimport | other_track.glb[0m
+TRACK_IMPORT RESULT FAIL 1 fail, 0 not assessed, 0 warn
+[1m[  33% ] reimport | good_track.glb[0m
+ERROR: 1 RID of type "x" was leaked.
+TRACK_IMPORT PASS I1 Layers: ok
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+[ DONE ] import
+[1m[  33% ] reimport | third_track.glb[0m
+TRACK_IMPORT RESULT FAIL 2 fail, 0 not assessed, 0 warn
+[0m'
+ do contains
+ '[38;2;30;144;255mTRACK_BUILD --import exit code 0[0m'[0m[38;2;173;216;230m	at 'test_track_build_passes_on_one_result_pass_line_with_a_package' in res://tests/integration/pipeline/track_loader_test.gd:519[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_fails_on_result_fail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_fails_on_result_fail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 282ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_fail_with_a_leftover_package_names_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_fail_with_a_leftover_package_names_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 253ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_import_exit_code_after_pass_fails[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_import_exit_code_after_pass_fails[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 1s 29ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mTRACK_BUILD RESULT PASS crash_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn[0m[38;2;173;216;230m	at '_assert_one_line' in res://tests/integration/pipeline/track_loader_test.gd:484
+	at 'test_track_build_import_exit_code_after_pass_fails' in res://tests/integration/pipeline/track_loader_test.gd:542[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mTRACK_BUILD RESULT PASS crash_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn[0m'
+ to start with
+ '[38;2;30;144;255mTRACK_BUILD RESULT FAIL crash_track: --import exited 3 after TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn[0m'[0m[38;2;173;216;230m	at '_assert_one_line' in res://tests/integration/pipeline/track_loader_test.gd:486
+	at 'test_track_build_import_exit_code_after_pass_fails' in res://tests/integration/pipeline/track_loader_test.gd:542[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m[1m[  33% ] reimport | crash_track.glb[0m
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+[0m'
+ do contains
+ '[38;2;30;144;255mTRACK_BUILD --import exit code 3[0m'[0m[38;2;173;216;230m	at 'test_track_build_import_exit_code_after_pass_fails' in res://tests/integration/pipeline/track_loader_test.gd:543[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_export_passes_when_a_blender_line_follows_exported[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_export_passes_when_a_blender_line_follows_exported[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 330ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_export_failure_names_the_exporters_result_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_export_failure_names_the_exporters_result_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 899ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_export_without_an_exported_line_fails[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_export_without_an_exported_line_fails[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 764ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_decides_only_from_one_anchored_result_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_decides_only_from_one_anchored_result_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 960ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_skip_export_without_a_glb_fails[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/track_loader_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_track_build_skip_export_without_a_glb_fails[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 643ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 26 test cases | 2 errors | 27 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 20s 482ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 26 test cases | 2 errors | 27 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (26/26)[0m
+[38;2;233;150;122mTotal execution time: 20s 482ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1646/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1646/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
+rc=100

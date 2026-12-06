@@ -44,6 +44,10 @@ const STAT_VISUAL_TRIS: String = "visual_tris"
 @export var collision: _CollisionData = null
 ## The course data built by CourseBuilder (ADR-0004).
 @export var course: _CourseData = null
+## TrackCollisionData.FORMAT_VERSION at the bake. TrackLoader refuses any other value with "re-import" (a format
+## version is a bake_key input, but exported builds do not recompute the bake_key). 0: baked before this field
+## existed (core-rebuild story 040 revise, LP4).
+@export var collision_format_version: int = 0
 ## kk_render_collision of the track empty: keep the Ground and Walls meshes in the stripped scene.
 @export var render_collision: bool = false
 ## Triangle counts per layer (STAT_* keys), for reports.

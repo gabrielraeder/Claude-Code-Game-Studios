@@ -1,0 +1,20 @@
+HEAD 14381f45de6464b68f885ee39cc4b601dd12acb1  2026-12-05 23:20:07
+git status --short src tests tools native:
+ M src/pipeline/track_baker.gd
+ M src/pipeline/track_loader.gd
+ M src/pipeline/track_package.gd
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tests/integration/pipeline/track_loader_test.gd
+ M tools/course_equivalence.gd
+ M tools/legacy_test_bake.gd
+ M tools/parity/course_equivalence.json
+ M tools/parity/parity_config.json
+ M tools/track_build.sh
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+native source hash (LF): da9a9703a108433ecccf2e22e823cd25b081ab178e111cf9a1fc533188eb56ee
+---
+ok: res://src/pipeline/track_loader.gd
+ok: res://src/pipeline/loaded_track.gd
+ok: res://src/pipeline/track_package.gd
+ok: res://src/pipeline/track_baker.gd
+ok: res://tests/integration/pipeline/track_loader_test.gd

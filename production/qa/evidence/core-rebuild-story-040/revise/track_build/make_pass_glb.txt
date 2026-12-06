@@ -1,0 +1,4 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+MAKE_PASS_GLB res://assets/tracks/core/test_track/test_track.glb OK
+rc=0

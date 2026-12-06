@@ -55,10 +55,13 @@
 
 ## Files
 
-- `src/pipeline/track_loader.gd` (new)
+- `src/pipeline/track_loader.gd` (new; revise: track id and null-out refusals, ResourceLoader.exists, stale cache bypass with CACHE_MODE_IGNORE, collision format and visual scene checks)
 - `src/pipeline/loaded_track.gd` (new)
-- `tools/track_build.sh` (new)
-- `tests/integration/pipeline/track_loader_test.gd` (new, 16 tests)
+- `src/pipeline/track_package.gd` (revise: `collision_format_version` field, LP4)
+- `src/pipeline/track_baker.gd` (revise: sets `collision_format_version`, LP4)
+- `tools/track_build.sh` (new, executable; revise: filesystem_cache* glob with logged deletes, --import exit code policy)
+- `tests/integration/pipeline/track_loader_test.gd` (new, 26 tests after the revise)
+- `production/qa/evidence/core-rebuild-story-040/` (evidence; revise/ for the 2026-12-05 revise)
 
 ## QA Test Cases
 

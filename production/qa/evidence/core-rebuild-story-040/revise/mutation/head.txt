@@ -1,0 +1,19 @@
+HEAD 2b78b9506305d07eed57119cb99ba1ab3da6ba2d  2026-12-05 23:23:53
+git status --short src tests tools native:
+ M src/pipeline/track_baker.gd
+ M src/pipeline/track_loader.gd
+ M src/pipeline/track_package.gd
+ M tests/integration/pipeline/track_loader_test.gd
+ M tools/parity/parity_config.json
+ M tools/track_build.sh
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+native source hash (LF): da9a9703a108433ecccf2e22e823cd25b081ab178e111cf9a1fc533188eb56ee
+---
+after the pass:
+ M src/pipeline/track_baker.gd
+ M src/pipeline/track_loader.gd
+ M src/pipeline/track_package.gd
+ M tools/parity/parity_config.json
+ M tools/track_build.sh
+?? tools/track_check_mesh.gd
+?? tools/track_check_mesh.json
