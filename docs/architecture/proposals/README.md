@@ -8,6 +8,7 @@ Owner decision 2026-12-05: ADR amendments are written here as proposal files; th
 | [adr-0004-s5-lap-key.md](adr-0004-s5-lap-key.md) | ADR-0004 §5 | Ranking by finish tick, then current `lap`, then `distance`, as story 033 built. |
 | [adr-0005-s6-bake-key-vehiclestats.md](adr-0005-s6-bake-key-vehiclestats.md) | ADR-0005 §6 | `bake_key` also hashes `assets/data/core/vehicles/*.tres` (story 039 D3); no theme change needed. Addendum: `collision_format_version` package field (story 040 LP4). |
 | [adr-0003-slope-limit.md](adr-0003-slope-limit.md) | ADR-0003 §5 | `TrackImportLimits.ground_max_slope_deg`, recommended 26.5°, bounded by ray reach (40.5°); story 039 D5, story 035. |
+| [adr-0005-nv7-tool-marks-required.md](adr-0005-nv7-tool-marks-required.md) | ADR-0005 NV-7 | `@tool` marks are required, not insurance: a clean-clone import without them fails (story 041 NV-15 variant C). |
 
 ## Note: I3 gap (no separate proposal)
 
