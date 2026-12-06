@@ -30,7 +30,7 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [x] **Bootstrap.** `tools/blender/legacy_to_blend.py` builds `art_src/tracks/castle_circuit/castle_circuit.blend` from the extractor JSON: ground with surface materials, walls with `wall_<name>` materials, movers, checkpoint, respawn, grid and item-box empties, and routes as curves (ADR-0004 §15).
+- [x] **Bootstrap.** `tools/blender/legacy_to_blend.py` builds `art_src/tracks/castle_circuit.blend` from the extractor JSON: ground with surface materials, walls with `wall_<name>` materials, movers, checkpoint, respawn, grid and item-box empties, and routes as curves (ADR-0004 §15).
 - [ ] **Through the pipeline.** `tools/track_build.sh castle_circuit` imports it with no FAIL and no NOT_ASSESSED line, and the package loads (Course Data AC1).
 - [x] **Matches the generator course.** Gate positions, route samples and surface ids match the story-034 generator course within that story's tolerance, and the mesh `track_check` passes (story 035).
 - [ ] **Boundary.** The `.blend` and package carry no `src/legacy` reference; the script is listed for retirement at A3 (story 065).
@@ -56,19 +56,20 @@
 
 ## Files
 
-*Changed by this story (2026-12-06).*
+*Changed by this story (2026-12-06, revise included).*
 
-- `tools/legacy_blend_source.gd` (+ `.uid`, new): extractor JSON to the blend-source JSON through the story-034 generator-course path
-- `tools/blender/legacy_to_blend.py` (new): blend source to `art_src/tracks/castle_circuit.blend`
-- `tools/legacy_blend_compare.gd` (+ `.uid`, new): the exported `.glb` against the generator course and the blend source (AC3)
+- `tools/legacy_blend_source.gd` (+ `.uid`, new): extractor JSON to the blend-source JSON through the story-034 generator-course path; also saves the generator CourseData and TrackCollisionData
+- `tools/blender/legacy_to_blend.py` (new): blend source to `art_src/tracks/castle_circuit.blend`; the SAVED line prints the `.blend` sha256
+- `tools/legacy_blend_compare.gd` (+ `.uid`, new): the exported `.glb` against the generator course, the generator collision and the blend source (AC3); orientation, mover and route attributes; `inputs` stamp
 - `tools/blender/legacy_blend_audit.py` (new): `.blend` inventory and `src/legacy` boundary scan (AC1, AC4)
 - `tools/core_greps.sh`: `legacy_paths` gains the story-042 tool names
 - `art_src/tracks/castle_circuit.blend` (new; flat path, decision D4)
 - `assets/tracks/core/castle_circuit/castle_circuit.glb`, `castle_circuit.glb.import` (new)
 - `tests/integration/pipeline/castle_bootstrap_test.gd` (+ `.uid`, new)
-- `docs/architecture/proposals/adr-0004-per-track-first-corner.md`, `adr-0005-i9-wall-route-distance.md`, `adr-0005-i16-shared-edge-miss.md` (new), `docs/architecture/proposals/README.md` (index lines)
+- `tests/unit/pipeline/legacy_blend_source_test.gd` (+ `.uid`, new, revise)
+- `docs/architecture/proposals/adr-0004-per-track-first-corner.md`, `adr-0005-i9-wall-route-distance.md`, `adr-0005-i16-shared-edge-miss.md` (new), `docs/architecture/proposals/README.md` (index lines; ADR drift note)
 - `production/epics/core-rebuild/story-065-legacy-retirement.md` ("Retire at A3" list)
-- `production/qa/evidence/core-rebuild-story-042/` (run of record, gates, mutation, diagnosis)
+- `production/qa/evidence/core-rebuild-story-042/` (run of record, gates, mutation, diagnosis; `revise/` for the revise)
 
 ## QA Test Cases
 
@@ -123,3 +124,26 @@ Evidence: `production/qa/evidence/core-rebuild-story-042/README.md`. Suite: `tes
 - D1: started with story 041 not Complete (it ran in parallel; now In Review) and story 034 Blocked (its defect is the native CourseProgress fork lane, not geometry); AC3 uses story 034's comparison tolerances. Accepted dependency risk, kept 2026-12-06 (Claude, under owner delegation; for owner review).
 - D2: no `--auto-gates`: the 253 authored gates from the extractor reproduce the generator course exactly (origin difference 0.0000 m). Kept 2026-12-06 (Claude, under owner delegation; for owner review).
 - Status set to Blocked by the coordinator; reviews (LP, QA, engine) follow.
+
+### Revise (2026-12-06)
+
+After the LP, QL and engine reviews (`LP1`-`LP11`, `G1`-`G8`, engine 1-7). Story stays **Blocked** on the three proposals. Where this section and the Progress Notes above differ, this section is current. Evidence: `production/qa/evidence/core-rebuild-story-042/revise/README.md`.
+
+**Crack verdict (LP11):** not a crack. The deck under I16 sample 971 is welded (the two triangles share bit-identical vertices, in the package and the generator alike); the sample lies 35 µm inside one triangle, and the miss is an isolated float32 point (±1 float step hits; 4 of 1681 neighbouring points miss). The ground-derived CourseData there (up, half widths, clearances, edge flags, nearest respawn) is sound on both sides. `adr-0005-i16-shared-edge-miss.md` updated: the 1 mm becomes a proposed `TrackImportLimits.i16_cast_offset_m`, axes stated, run-time exposure (medium: war_bike centre probes, bots on the centre line) kept as an engine-programmer follow-up to raise now.
+
+**Decisions, each kept 2026-12-06 (Claude, under owner delegation; for owner review).**
+- D6 (revised, LP1): the 82 exactly vertical `trick_ramp` faces stay in Visual, but they are **not** inert in the generator for tilted casts: straight-down casts never hit them, while casts along a tilted `-up` (as `KartBody::cast_rays` does) beside the wedge hit them in the generator query and miss in the package query in 3 319 of 291 060 measured casts (tilt 15°: 319, 30°: 631, 45°: 967, 60°: 1 402; 0°: 0; `revise/diagnosis/tilt_run.txt`). So D6 is a **collision-content change** for a kart tilted beside the ramp, not only a pipeline detail. Alternatives for the owner: put the faces on the walls layer (the wall sweep then sees them: karts bump the ramp's sides, which the generator never did), or an ADR-0005 I8 exemption for exactly vertical ground (a fourth proposal; not written). A drive over the ramp against the legacy track is open until Castle runs from the package (story 050).
+- D9 (LP3): AC3's "the mesh `track_check` passes" is met with `mesh.slope` NOT_ASSESSED tolerated (story 035 design, until `adr-0003-slope-limit.md` is decided), and the AC3 comparison passes only under the story-034 first-corner waiver (`--settings=waived`, a measurement; the shipped settings build no course). Recorded as a deviation; the AC text is unchanged.
+- D10 (LP4): the tools' long methods (`build_source` about 100 lines, `compare_course` about 110, `compare_collision`, `run`, `legacy_to_blend.py` `build`) exceed the 40-line / complexity-10 standard; waived because the four tools and the suite retire at A3 (story 065 "Retire at A3"). The new compare code was added as small helpers (`compare_movers`, `compare_collision_vs_generator`, `basis_angle_deg`, `route_attr_difference`, `inputs_sha256`).
+- D11 (LP8): `tools/blender/legacy_to_blend.py` reads the blend source written by `tools/legacy_blend_source.gd` (the story-034 generator-course path), not the extractor JSON that ADR-0004 §15 names, so the `.blend` reproduces the generator course. ADR drift noted in `docs/architecture/proposals/README.md` (the ADRs are not edited).
+- D12 (G1, LP2, LP6): orientation and attributes are compared. Gate, respawn and grid bases by the largest column angle against `BASIS_ANGLE_LIMIT_DEG` 0.10° (a named tool epsilon; measured 0.0280° gates, 0.0198° respawns, 0.0000° grid); movers' shape, solid, sizes and key rotations against ADR-0005 I13's own `TrackImportLimits` limits (1 mm, 0.1°; measured 0.000602 m, 0.0560°); routes' branch_type, min_speed, min_boost, lane_count and lane offsets exactly. `_verdict_of` removed; literals named.
+- D13 (G2, G6): every retained output's stamp carries `inputs=`, one LF-normalised sha256 over `src/pipeline/*.gd`, `src/pipeline/track_schema.json`, `src/core/course/*.gd`, `track_import_limits.tres`, `course_build_settings.tres`, `tools/blender/{common,export_track,track_schema,legacy_to_blend}.py`, `tools/legacy_blend_source.gd`, `tools/legacy_test_bake.gd`, `tools/parity/course_equivalence.json` and `tools/track_build.sh` (`legacy_blend_compare.gd` `INPUT_GLOBS`; the bash stamp computes the same). The SAVED line prints the `.blend`'s sha256. On CI or a fresh clone the gitignored `source`, `generator_course` and `generator_collision` stamps are reported and skipped (README).
+- D14 (G3, LP5): `tools/legacy_blend_source.gd` saves the generator `TrackCollisionData`; `compare.collision_vs_generator` measures "package collision + the 82 Visual faces == generator bake" triangle for triangle (87 433 = 87 351 + 82). New unit suite `tests/unit/pipeline/legacy_blend_source_test.gd` (13 tests) on the pure `build_source`.
+- D15 (G4, LP7): the AC3 test pins the run's own figures exactly (`MEASURED`); the proposal tests assert "not Proposed" and their message names the new status (Accepted: turn into the PASS test; anything else: the owner's new plan).
+- D16 (G5, LP10): the I9 figures now come from the importer (max 70.511 m over all 1 511; the 9 importer-only triangles identified, all at 30.009-30.242 m; 950 of 1 511 would still FAIL flipped). The recommendation changed from a whole-track waiver (71 m) to a waiver scoped to one wall mesh (`walls_standard_wide`, 70.6 m), which keeps I9 at 30 m on Castle's other walls (41.4% power vs 21.5%); it needs a bootstrap mesh split after the decision.
+- D17 (LP9): first-corner proposal completed: 60 m is the GDD's "12 karts sort themselves out" proposal; Castle's front row has 40.9 m to the first corner (3 of 6 rows inside 60 m), Dungeon's about 27.2 m (GDD grid rule, not measured); waivers permanent, removed only by the owner; one shared waiver schema for both proposals; only applied values hashed into `bake_key`; a playtest line recommended per track.
+- D18 (mutation): the reversed-gate producer mutant (P5) dies in the CourseBuilder (no course), before `compare.gates`; a 2° gate mutant (P5b) proves the basis check itself.
+- Engine review: 1 (flag origin commented), 2 (header sentence), 3 (integer divisions), 4 (`PackedFloat64Array` appends), 5 (`CollisionQuery` typed), 6 (renamed shadowing names) fixed; 7 no defect.
+- G8: the evidence README cites the mutation control `revise/mutation/m0.txt` as the last pass on the restored files. Sample numbering: the I16 FAIL line names sample 972 (the rise from 971 to 972); the miss itself is at sample 971.
+
+**Open.** G7 (Dungeon Depths replicas for I9, first corner and I16): not run (no Dungeon extractor JSON or generator course on this machine; story 061). D6's drive check (story 050). The engine-programmer measurement story for the `cast_ground` point miss (to be raised by the coordinator).

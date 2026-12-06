@@ -1,0 +1,85 @@
+extends SceneTree
+# Story 042 revise LP1 (diagnosis): tilted ground casts (along -up, up tilted 0-60 deg in 8 directions) from points
+# around and over the trick-ramp wedge whose 82 exactly vertical faces left Ground (decision D6): the generator query
+# (faces still ground) against the package query (faces in Visual). Same cast as KartBody::cast_rays: origin = point +
+# up * lift, direction -up, length lift + reach.
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const Compare = preload("res://tools/legacy_blend_compare.gd")
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _Builder = preload("res://src/core/course/course_builder.gd")
+const LIFT: float = 0.5
+const REACH: float = 1.5
+
+func _initialize() -> void:
+	var glb: String = "res://assets/tracks/core/castle_circuit/castle_circuit.glb"
+	var root: Node = Compare.load_glb(glb)
+	var ctx: Dictionary = _PostImport.load_context(glb)
+	var data: TrackCollisionData = _Baker.parse_collision(root, ctx)
+	root.free()
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var baked: Bake.BakeResult = Bake.bake_doc(Bake.load_doc("res://build/legacy_tracks/castle_circuit.json"), surfaces, walls)
+	var q1: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(data, surfaces, walls, 10.0)
+	var q2: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
+	# The vertical faces' bounding box (generator ground with normal.y == 0).
+	var lo: Vector3 = Vector3.INF
+	var hi: Vector3 = -Vector3.INF
+	var nv: int = 0
+	for t in baked.data.surface_of_face.size():
+		var a: Vector3 = baked.data.ground_faces[3 * t]
+		var b: Vector3 = baked.data.ground_faces[3 * t + 1]
+		var c: Vector3 = baked.data.ground_faces[3 * t + 2]
+		var n: Vector3 = (c - a).cross(b - a)
+		if n.y == 0.0 and n.length() > 0.0:
+			nv += 1
+			for v in [a, b, c]:
+				lo = lo.min(v)
+				hi = hi.max(v)
+	print("TILT vertical faces %d, box %s .. %s (Godot)" % [nv, lo, hi])
+	var cursor := QueryCursor.new()
+	var h1 := GroundHit.new()
+	var h2 := GroundHit.new()
+	var casts: int = 0
+	var diff: int = 0
+	var gen_vertical: int = 0
+	var first: String = ""
+	var by_tilt: Dictionary = {}
+	var tilts: Array = [0.0, 15.0, 30.0, 45.0, 60.0]
+	var x: float = lo.x - 3.0
+	while x <= hi.x + 3.0:
+		var z: float = lo.z - 3.0
+		while z <= hi.z + 3.0:
+			for hy: float in [lo.y - 0.5, lo.y + 0.25, lo.y + 0.75, (lo.y + hi.y) * 0.5, hi.y + 0.25]:
+				var p: Vector3 = Vector3(x, hy, z)
+				for tilt: float in tilts:
+					for k in (1 if tilt == 0.0 else 8):
+						var az: float = TAU * k / 8.0
+						var up: Vector3 = Vector3(sin(deg_to_rad(tilt)) * cos(az), cos(deg_to_rad(tilt)), sin(deg_to_rad(tilt)) * sin(az))
+						var from: Vector3 = p + up * LIFT
+						var g1: bool = q1.query.cast_ground(cursor, from, -up, LIFT + REACH, _Builder.BAKE_T, h1)
+						var g2: bool = q2.query.cast_ground(cursor, from, -up, LIFT + REACH, _Builder.BAKE_T, h2)
+						casts += 1
+						if g2 and absf(h2.normal.y) < 1e-6:
+							gen_vertical += 1
+						var same: bool = g1 == g2 and (not g1 or (h1.point.distance_to(h2.point) < 1e-4 and h1.surface_id == h2.surface_id))
+						if not same:
+							diff += 1
+							by_tilt[tilt] = int(by_tilt.get(tilt, 0)) + 1
+							if first.is_empty():
+								first = "at %s up %s: package %s %s, generator %s %s (normal %s)" % [p, up, g1, h1.point if g1 else Vector3.ZERO, g2, h2.point if g2 else Vector3.ZERO, h2.normal if g2 else Vector3.ZERO]
+			z += 0.5
+		x += 0.5
+	print("TILT %d casts (tilt 0-60 deg, 8 azimuths, 5 heights, 0.5 m grid 3 m around the box): %d differ between package and generator; %d generator hits on a vertical face%s" % [casts, diff, gen_vertical, "" if first.is_empty() else "; first: " + first])
+	print("TILT differing casts by tilt (deg): %s" % JSON.stringify(by_tilt))
+	# The ramp's own top slope: the steepest up-facing trick_ramp triangle.
+	var steep: float = 0.0
+	for t in baked.data.surface_of_face.size():
+		var a: Vector3 = baked.data.ground_faces[3 * t]
+		var n: Vector3 = (baked.data.ground_faces[3 * t + 2] - a).cross(baked.data.ground_faces[3 * t + 1] - a)
+		if n.y > 0.0 and a.x >= lo.x - 0.01 and a.x <= hi.x + 0.01 and a.z >= lo.z - 0.01 and a.z <= hi.z + 0.01:
+			steep = maxf(steep, rad_to_deg(acos(n.normalized().y)))
+	print("TILT steepest up-facing ground inside the wedge box: %.2f deg from vertical up" % steep)
+	q1.query.dispose()
+	q2.query.dispose()
+	quit(0)

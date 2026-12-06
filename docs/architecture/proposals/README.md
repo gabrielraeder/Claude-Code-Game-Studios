@@ -28,3 +28,15 @@ Story 039 records that I3 requires `kk_route_kind` on every route point but does
   owner review: keep line FAIL + road WARN for the legacy tracks (Recommended), or require whole-road FAIL
   for Blender-authored tracks from story 042 on.
 - **Slope limit:** story 035's `mesh.slope` stays NOT_ASSESSED until `adr-0003-slope-limit.md` is decided.
+
+## ADR text drift noted 2026-12-06 (story 042 reviews; the ADRs are not edited here)
+
+- **ADR-0005, Migration Plan "Legacy tracks" (about line 596)** still says the ADR-0001 §9 amendment is
+  "pending owner approval"; ADR-0004 §15 records it approved on 2026-11-22. Update ADR-0005's line when its
+  amendments are next touched.
+- **ADR-0004 §15** says `tools/blender/legacy_to_blend.py` "reads the extractor JSON". Since story 042 it reads
+  the *blend source*, which `tools/legacy_blend_source.gd` writes from the extractor JSON through the story-034
+  generator-course path (story 042 decision D11), so the `.blend` reproduces the generator course instead of
+  re-deriving it in Python. Update §15 when its amendments are next touched.
+- **Shared waiver schema.** `adr-0004-per-track-first-corner.md` defines `legacy_track_waivers.tres` once;
+  `adr-0005-i9-wall-route-distance.md` uses the same file with a per-mesh entry.

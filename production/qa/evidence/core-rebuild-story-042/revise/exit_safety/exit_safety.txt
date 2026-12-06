@@ -1,0 +1,10 @@
+# HEAD 00f2327eb0a88cf23aaec64672cb1da316a8d555 2026-12-06 07:33:15
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+# ---
+PASS native_exit exit_clean (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit exit_rid (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit negative control exit_leak is caught (1 leak line(s) in production/qa/evidence/core-rebuild-story-042/revise/exit_safety/out/exit_leak.txt: WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).)
+PASS native_exit collision (exit 0, sentinel seen, no ERROR: line, no leak line; CollisionQuery + QueryCursor + hits held at quit)
+PASS native_exit race_sim (exit 0, sentinel seen, no ERROR: line, no leak line; body-built RaceSim + CollisionQuery held at quit)
+rc 0

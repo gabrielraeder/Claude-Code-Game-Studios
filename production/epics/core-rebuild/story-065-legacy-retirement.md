@@ -54,6 +54,7 @@ Tools that run or read the frozen game under the ADR-0001 section 9 amendment (2
 - `tools/legacy_blend_compare.gd` (story 042): the bootstrapped `.glb` against the generator course (preloads `tools/legacy_test_bake.gd`).
 - `tools/blender/legacy_blend_audit.py` (story 042): the `.blend` / `.glb` inventory and `src/legacy` boundary scan.
 - `tests/integration/pipeline/castle_bootstrap_test.gd` (story 042): reads story 042's retained outputs and preloads `tools/legacy_blend_compare.gd`; retire it with the tools (the `.blend` and `.glb` it checks stay: they are the track's source from then on).
+- `tests/unit/pipeline/legacy_blend_source_test.gd` (story 042 revise): unit tests of `tools/legacy_blend_source.gd` `build_source`; retire it with the tool.
 
 ---
 

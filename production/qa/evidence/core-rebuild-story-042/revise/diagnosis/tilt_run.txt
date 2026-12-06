@@ -1,0 +1,7 @@
+# 00f2327eb0a88cf23aaec64672cb1da316a8d555
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+TILT vertical faces 82, box (-23.98823, 7.082589, 130.1494) .. (-5.598458, 8.482772, 141.8306) (Godot)
+TILT 291060 casts (tilt 0-60 deg, 8 azimuths, 5 heights, 0.5 m grid 3 m around the box): 3319 differ between package and generator; 3319 generator hits on a vertical face; first: at (-24.98823, 7.832589, 134.1494) up (-0.866025, 0.5, 0.0): package false (0.0, 0.0, 0.0), generator true (-23.96074, 7.239367, 134.1494) (normal (-0.973631, 0.0, 0.228129))
+TILT differing casts by tilt (deg): {"15.0":319,"30.0":631,"45.0":967,"60.0":1402}
+TILT steepest up-facing ground inside the wedge box: 9.04 deg from vertical up

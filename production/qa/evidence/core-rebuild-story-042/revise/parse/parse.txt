@@ -1,0 +1,15 @@
+# HEAD 00f2327eb0a88cf23aaec64672cb1da316a8d555 2026-12-06 07:32:58
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+# ---
+ok: res://tests/integration/pipeline/castle_bootstrap_test.gd
+ok: res://tests/unit/pipeline/legacy_blend_source_test.gd
+ok: res://tools/legacy_blend_compare.gd
+ok: res://tools/legacy_blend_source.gd
+ok: bash -n tools/core_greps.sh
+ok: bash -n production/qa/evidence/core-rebuild-story-042/revise/../run_of_record/run_of_record.sh
+ok: bash -n production/qa/evidence/core-rebuild-story-042/revise/gates.sh
+ok: bash -n production/qa/evidence/core-rebuild-story-042/revise/mutation/mutation.sh
+ok: bash -n production/qa/evidence/core-rebuild-story-042/revise/mutation/mutation_p5b.sh
+ok: python ast tools/blender/legacy_to_blend.py
+ok: python ast tools/blender/legacy_blend_audit.py

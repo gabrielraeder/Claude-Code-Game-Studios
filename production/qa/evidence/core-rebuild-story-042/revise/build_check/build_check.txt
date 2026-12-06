@@ -1,0 +1,11 @@
+# HEAD 00f2327eb0a88cf23aaec64672cb1da316a8d555 2026-12-06 07:33:01
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+# ---
+SH d721950dcf8c5217e32554c38cfca04bccedf7af01ee3b8cb1ba7000e1f6c5b3
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+rc 0
