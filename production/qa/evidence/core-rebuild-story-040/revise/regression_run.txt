@@ -1,0 +1,43 @@
+Attempt 3: tools/regression.sh as committed at HEAD (git show HEAD:tools/regression.sh), because the working-tree copy was edited by another agent during attempt 1 (attempt 1 kept as regression_run_attempt1_regression_sh_edited_mid_run.txt; attempt 2 was a harness path error of this agent, nothing ran)
+BEFORE (waited 0 min for a clean native tree)
+HEAD e909d43d94e5ff1fb12b91dc967c2f35614df01b  2026-12-05 23:48:16
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+ M tools/regression.sh
+?? tests/integration/course/mesh_track_check_test.gd
+?? tests/integration/course/mesh_track_check_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/track_check_mesh.gd
+?? tools/track_check_mesh.gd.uid
+?? tools/track_check_mesh.json
+native source hash (LF): da9a9703a108433ecccf2e22e823cd25b081ab178e111cf9a1fc533188eb56ee
+---
+tools/regression.sh in the working tree:  M tools/regression.sh
+regression: out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-040/revise/regression2 port=24690 golden=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-001/golden checks=native_check native_exit native_negative core_greps track_check bot_race item_net bump net_stress traces
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT PASS (10/10 checks) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-040/revise/regression2)
+rc=0
+AFTER
+HEAD e909d43d94e5ff1fb12b91dc967c2f35614df01b  2026-12-06 00:07:28
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+ M tools/regression.sh
+?? tests/integration/course/mesh_track_check_test.gd
+?? tests/integration/course/mesh_track_check_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/track_check_mesh.gd
+?? tools/track_check_mesh.gd.uid
+?? tools/track_check_mesh.json
+native source hash (LF): da9a9703a108433ecccf2e22e823cd25b081ab178e111cf9a1fc533188eb56ee
+---
