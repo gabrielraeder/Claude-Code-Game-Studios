@@ -1,0 +1,5 @@
+b689e96a docs: story 027 run logs kept as run-logs (logs/ is git-ignored) (core-rebuild story 027)
+clone C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_B_no_godot_1796540587
+.claude .git .gitattributes .github .gitignore .worktreeinclude CHANGELOG.md CLAUDE.md CONTRIBUTING.md LICENSE README.md SECURITY.md UPGRADING.md addons art_src assets design docs native play.bat production project.godot project.yaml prototypes src studio-tests tests tools 
+ls: cannot access 'C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_B_no_godot_1796540587/.godot': No such file or directory
+1

@@ -1,0 +1,13 @@
+b689e96a41f9d936b002d8fb9f134c62faeab650
+ M tests/integration/course/mesh_track_check_test.gd
+M  tests/integration/pipeline/fresh_clone_copy.sh
+M  tools/ci/fresh_clone_import.sh
+ M tools/parity/parity_config.json
+ M tools/regression.sh
+ M tools/track_check_mesh.gd
+ M tools/track_check_mesh.json
+?? tests/integration/course/course_fixture_docs.gd
+?? tests/integration/course/course_fixture_docs.gd.uid
+?? tests/integration/course/mesh_track_check_cli_test.gd
+?? tests/integration/course/mesh_track_check_cli_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid

@@ -11,7 +11,8 @@ then: tools/track_build.sh test_track
 
 --save-blend (default art_src/tracks/<track id>.blend, ADR-0005 section 1) receives the scene. --track-id
 (default test_track) is the track's kk_track_id and file name. --along / --across split each of the road's
-six segments into an N x M grid of quads (default 1 x 1, the committed test track); --visual-along /
+six segments into an N x M grid of quads (default ALONG x ACROSS, the committed test track: quads of a few m2,
+so the drive scene's surface capture finds a road triangle under its MAX_PICK_AREA); --visual-along /
 --visual-across (default 0: none) add a Visual road mesh of that grid, 2 cm above the ground. The dense
 options exist to time the authoring loop at ADR-0005's target size (150k collision and 300k visual
 triangles: --along 250 --across 50 --visual-along 500 --visual-across 50), not for a committed track.
@@ -45,6 +46,9 @@ SCALE = 2.5
 ROAD_HALF_WIDTH = 7.0
 # The Visual road sits this far (m) above the ground so it never z-fights the collision render.
 VISUAL_LIFT_M = 0.02
+# The committed track's road grid per segment (segments are 60-180 m long and 14 m wide): about 4-6 m by 3.5 m quads.
+ALONG = 30
+ACROSS = 4
 
 
 def ring_grid(left, right, along, across, z=0.0):
@@ -101,8 +105,8 @@ def main(argv):
     parser = argparse.ArgumentParser(prog="make_test_track.py", description="Author the pipeline test track.")
     parser.add_argument("--track-id", default=TRACK_ID)
     parser.add_argument("--save-blend", default="")
-    parser.add_argument("--along", type=int, default=1)
-    parser.add_argument("--across", type=int, default=1)
+    parser.add_argument("--along", type=int, default=ALONG)
+    parser.add_argument("--across", type=int, default=ACROSS)
     parser.add_argument("--visual-along", type=int, default=0)
     parser.add_argument("--visual-across", type=int, default=0)
     try:

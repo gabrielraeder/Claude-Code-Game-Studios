@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Story 041 NV-15: real `git clone` of the local repository (HEAD), the native addon copied in (the CI workflow
+# builds it), then tools/ci/fresh_clone_import.sh --guards from the clone itself. Variants:
+#  A_literal_clone   the clone as git makes it (it holds the tracked .godot/global_script_class_cache.cfg)
+#  B_no_godot        the clone's .godot moved out of the project (no .godot at all)
+#  C_no_tool_marks   as B, and every "@tool" line removed from src/core and src/data (ADR-0005 NV-7 probe)
+. C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/kit/common.sh
+D=$E/nv15; mkdir -p $D; head_of > $D/head.txt
+for v in "$@"; do
+	C=$S/clone_${v}_$(date +%s)
+	git -c core.longpaths=true clone -q $R $C 2>> $D/${v}_clone_err.txt; git -C $C log --oneline -1 > $D/${v}_clone.txt
+	cp -r $R/addons/dogworks_core/bin $C/addons/dogworks_core/
+	case $v in B_*|C_*) mv $C/.godot $C.godot_aside ;; esac
+	if [ "${v%%_*}" = C ]; then
+		files=$(cd $C && git grep -l '^@tool' -- src/core src/data)
+		for f in $files; do sed -i '/^@tool[[:space:]]*$/d' $C/$f; done
+		{ echo "@tool removed from:"; echo "$files"; echo "remaining @tool in src/core src/data: $(cd $C && git grep -c '^@tool' -- src/core src/data | wc -l)"; } >> $D/${v}_clone.txt
+	fi
+	{ echo "clone $C"; ls -A $C | tr '\n' ' '; echo; ls -A $C/.godot 2>&1; find $C -name '*.track.res' | wc -l; } >> $D/${v}_clone.txt
+	take
+	t0=$(date +%s)
+	GODOT=$G FRESH_CLONE_LOGS=$D/${v}_logs bash $C/tools/ci/fresh_clone_import.sh --guards $C > $D/${v}.txt 2>&1; rc=$?
+	echo "exit=$rc seconds=$(( $(date +%s) - t0 ))" >> $D/${v}.txt
+	give
+done
+echo NV15_DONE

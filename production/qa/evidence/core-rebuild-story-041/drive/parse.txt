@@ -1,0 +1,14 @@
+HEAD 7391091f994127182d83d59572342c4ca33c753d
+git status --short src tests tools native:
+ M tests/integration/drive_test/drive_test_scene_test.gd
+M  tests/integration/pipeline/fresh_clone_copy.sh
+M  tools/ci/fresh_clone_import.sh
+ M tools/drive_test/drive_test.gd
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/blender/legacy_to_blend.py
+?? tools/legacy_blend_source.gd
+native source hash d8f42aee7edea972; dll c5d43f0d5c55939e 5d14981af688e05a ffa2cb5f754279d3 
+---
+ok: res://tools/drive_test/drive_test.gd
+ok: res://tests/integration/drive_test/drive_test_scene_test.gd

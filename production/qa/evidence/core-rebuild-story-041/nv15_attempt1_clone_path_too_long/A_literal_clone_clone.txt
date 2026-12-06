@@ -1,0 +1,5 @@
+46d1909e feat: fresh-clone import check, CI workflow and the Blender test track (core-rebuild story 041)
+clone C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_A_literal_clone_1796529687
+.claude .git .gitattributes .github .gitignore .godot .worktreeinclude CHANGELOG.md CLAUDE.md CONTRIBUTING.md LICENSE README.md SECURITY.md UPGRADING.md addons art_src assets design docs native play.bat production 
+global_script_class_cache.cfg
+0

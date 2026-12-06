@@ -1,0 +1,4 @@
+Info: Saved as "test_track_dense.blend"
+TEST_TRACK SAVED C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/art_src/tracks/test_track_dense.blend collision_tris=150012 visual_tris=300000 seconds=0.64
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+author rc=0

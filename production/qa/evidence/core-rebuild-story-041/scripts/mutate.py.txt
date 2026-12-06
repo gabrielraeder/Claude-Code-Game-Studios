@@ -1,0 +1,57 @@
+"""Story 041 mutants: each applied inside the Godot lock, the suite run, every file restored before release."""
+import os, subprocess, sys, time
+R = "C:/writechoice/Claude-Code-Game-Studios"
+L = "C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/godot.lock"
+G = "C:/Godot/Godot_v4.8-beta3_win64_console.exe"
+OUT = sys.argv[1]
+SUITE = "res://tests/integration/pipeline/fresh_clone_import_test.gd"
+M = [
+ ("M1_no_clean_precondition", "tools/ci/fresh_clone_import.sh",
+  '[ -e "$P/.godot/imported" ] && { problem "not a clean clone: $P/.godot/imported exists"; finish ""; }\n', "",
+  "test_a_project_imported_before_is_refused_as_not_clean"),
+ ("M2_post_import_never_saves", "src/pipeline/track_post_import.gd",
+  'var err: Error = ResourceSaver.save(report["package"], package_path)', "var err: Error = OK",
+  "test_one_import_on_a_clean_copy_bakes_the_test_track_and_the_loader_loads_it"),
+ ("M3_refusal_keeps_old_package", "src/pipeline/track_post_import.gd",
+  "\tremove_package(package_path)\n\tvar report", "\tvar report",
+  "test_a_refused_reimport_removes_the_old_package"),
+ ("M4_no_stale_check", "src/pipeline/track_loader.gd",
+  "static func stale_problem(pkg: _Package, glb: String) -> String:\n", "static func stale_problem(pkg: _Package, glb: String) -> String:\n\treturn \"\"\n",
+  "test_a_changed_glb_leaves_a_stale_package_the_loader_refuses"),
+ ("M5_unattributed_result", "tools/ci/fresh_clone_import.sh",
+  "/^TRACK_IMPORT RESULT / { if (cur == f) print }", "/^TRACK_IMPORT RESULT / { print }",
+  "test_a_failing_track_writes_no_package_and_prints_result_fail"),
+]
+os.makedirs(OUT, exist_ok=True)
+summary = []
+for name, rel, old, new, killer in M:
+    path = os.path.join(R, rel)
+    while True:
+        try:
+            os.mkdir(L); break
+        except FileExistsError:
+            time.sleep(5)
+    orig = open(path, "rb").read()
+    try:
+        text = orig.decode("utf-8")
+        crlf = "\r\n" in text
+        t = text.replace("\r\n", "\n")
+        assert t.count(old) == 1, "%s: anchor found %d times" % (name, t.count(old))
+        t = t.replace(old, new)
+        open(path, "wb").write((t.replace("\n", "\r\n") if crlf else t).encode("utf-8"))
+        p = subprocess.run([G, "--headless", "--path", ".", "-s", "-d", "--remote-debug", "tcp://127.0.0.1:24690",
+                            "res://addons/gdUnit4/bin/GdUnitCmdTool.gd", "-a", SUITE, "--ignoreHeadlessMode"],
+                           cwd=R, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3600)
+        log = p.stdout + p.stderr
+    finally:
+        open(path, "wb").write(orig)
+        os.rmdir(L)
+    open(os.path.join(OUT, name + ".txt"), "w", encoding="utf-8").write(log)
+    import re
+    clean = re.sub(r"\x1b\[[0-9;]*m", "", log)
+    failed = sorted(set(re.findall(r"(test_\w+)[^\n]*\n?[^\n]*FAILED", clean))) 
+    killed_by_named = (killer + "") in clean and p.returncode != 0 and re.search(re.escape(killer) + r".{0,200}?FAILED", clean, re.S) is not None
+    summary.append("%s rc=%d %s killer=%s failed=%s" % (name, p.returncode, "KILLED" if killed_by_named else ("KILLED-other" if p.returncode != 0 else "SURVIVED"), killer, ",".join(failed)))
+    print(summary[-1], flush=True)
+open(os.path.join(OUT, "summary.txt"), "w").write("\n".join(summary) + "\n")
+print("MUTATE_DONE")

@@ -1,0 +1,24 @@
+C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/art_src/tracks:
+total 12700
+drwxr-xr-x 1 gabri 197609       0 Dec  6 00:19 .
+drwxr-xr-x 1 gabri 197609       0 Dec  6 00:19 ..
+-rw-r--r-- 1 gabri 197609   96436 Dec  6 00:19 test_track.blend
+-rw-r--r-- 1 gabri 197609   96435 Dec  6 00:19 test_track.blend1
+-rw-r--r-- 1 gabri 197609 6399475 Dec  6 00:19 test_track_dense.blend
+-rw-r--r-- 1 gabri 197609 6399479 Dec  6 00:19 test_track_dense.blend1
+
+C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/assets/tracks/core/test_track/:
+total 228
+drwxr-xr-x 1 gabri 197609      0 Dec  6 00:19 .
+drwxr-xr-x 1 gabri 197609      0 Dec  6 00:19 ..
+-rw-r--r-- 1 gabri 197609 169412 Dec  6 00:19 test_track.glb
+-rw-r--r-- 1 gabri 197609   1270 Dec  6 00:19 test_track.glb.import
+-rw-r--r-- 1 gabri 197609  49558 Dec  6 00:19 test_track.track.res
+
+C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/proj_author_a/assets/tracks/core/test_track_dense/:
+total 16740
+drwxr-xr-x 1 gabri 197609        0 Dec  6 00:20 .
+drwxr-xr-x 1 gabri 197609        0 Dec  6 00:19 ..
+-rw-r--r-- 1 gabri 197609 11078024 Dec  6 00:19 test_track_dense.glb
+-rw-r--r-- 1 gabri 197609     1293 Dec  6 00:20 test_track_dense.glb.import
+-rw-r--r-- 1 gabri 197609  6051252 Dec  6 00:20 test_track_dense.track.res

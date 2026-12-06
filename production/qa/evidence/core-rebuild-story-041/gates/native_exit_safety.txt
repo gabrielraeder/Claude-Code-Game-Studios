@@ -1,0 +1,23 @@
+HEAD 8358aa675ecfaaaede52ac2812bb0544661c005b
+git status --short src tests tools native:
+ M tests/integration/course/mesh_track_check_test.gd
+M  tests/integration/pipeline/fresh_clone_copy.sh
+M  tools/ci/fresh_clone_import.sh
+ M tools/drive_test/drive_test.gd
+ M tools/parity/parity_config.json
+ M tools/regression.sh
+ M tools/track_check_mesh.gd
+ M tools/track_check_mesh.json
+?? tests/integration/course/course_fixture_docs.gd
+?? tests/integration/course/course_fixture_docs.gd.uid
+?? tests/integration/course/mesh_track_check_cli_test.gd
+?? tests/integration/course/mesh_track_check_cli_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+native source hash d8f42aee7edea972; dll c5d43f0d5c55939e 5d14981af688e05a ffa2cb5f754279d3 
+---
+PASS native_exit exit_clean (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit exit_rid (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit negative control exit_leak is caught (1 leak line(s) in C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/exit_safety_1796537692/exit_leak.txt: WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).)
+PASS native_exit collision (exit 0, sentinel seen, no ERROR: line, no leak line; CollisionQuery + QueryCursor + hits held at quit)
+PASS native_exit race_sim (exit 0, sentinel seen, no ERROR: line, no leak line; body-built RaceSim + CollisionQuery held at quit)
+rc=0

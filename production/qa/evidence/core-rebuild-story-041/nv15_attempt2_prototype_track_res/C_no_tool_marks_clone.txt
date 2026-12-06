@@ -1,0 +1,25 @@
+b689e96a docs: story 027 run logs kept as run-logs (logs/ is git-ignored) (core-rebuild story 027)
+@tool removed from:
+src/core/collision/mover_def.gd
+src/core/collision/track_collision_data.gd
+src/core/collision/wall_attr.gd
+src/core/collision/wall_attr_set.gd
+src/core/course/course_authoring.gd
+src/core/course/course_build_context.gd
+src/core/course/course_build_result.gd
+src/core/course/course_build_settings.gd
+src/core/course/course_builder.gd
+src/core/course/course_check_line.gd
+src/core/course/course_data.gd
+src/core/course/course_gate.gd
+src/core/course/course_route.gd
+src/core/course/course_tuning.gd
+src/core/course/route_location.gd
+src/core/course/route_sample.gd
+src/data/surface_set.gd
+src/data/surface_type.gd
+remaining @tool in src/core src/data: 0
+clone C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_C_no_tool_marks_1796540917
+.claude .git .gitattributes .github .gitignore .worktreeinclude CHANGELOG.md CLAUDE.md CONTRIBUTING.md LICENSE README.md SECURITY.md UPGRADING.md addons art_src assets design docs native play.bat production project.godot project.yaml prototypes src studio-tests tests tools 
+ls: cannot access 'C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_C_no_tool_marks_1796540917/.godot': No such file or directory
+1

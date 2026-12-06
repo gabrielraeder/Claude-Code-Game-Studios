@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Story 041 drive: the story-027 drive scene in package mode on test_track, in the NV-15 literal clone (its import
+# baked the package; the working tree's drive_test files are copied in), one windowed capture. Then the drive_test
+# gates in the repo.
+. C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/kit/common.sh
+
+D=$E/drive; mkdir -p $D; head_of > $D/head.txt
+C=$(ls -d $S/clone_A_literal_clone_* | grep -v godot_aside | tail -1); echo "clone $C ($(git -C $C log --oneline -1))" >> $D/head.txt
+cp $R/tools/drive_test/drive_test.gd $C/tools/drive_test/drive_test.gd
+take
+TRACK_PROJECT=$C TRACK_BUILD_LOGS=$D/track_build_logs GODOT=$G bash $C/tools/track_build.sh test_track --skip-export > $D/track_build.txt 2>&1; echo "rc=$?" >> $D/track_build.txt
+ls $C/assets/tracks/core/test_track/ >> $D/head.txt
+for shot in surface:road drift_t3; do
+	timeout 300 $G --path $C --windowed --resolution 1280x720 res://tools/drive_test/drive_test.tscn -- --package=test_track --vehicle=cart --capture=$shot --out=$(cygpath -m $D) > $D/capture_${shot/:/_}.log 2>&1; echo "rc=$?" >> $D/capture_${shot/:/_}.log
+done
+{ head_of; for f in tools/drive_test/drive_test.gd tests/integration/drive_test/drive_test_scene_test.gd; do timeout 120 $G --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://$f 2>&1 | grep -E "^ok|rror"; done; } > $D/parse.txt 2>&1
+{ head_of; bash tools/core_greps.sh; echo "rc=$?"; } > $D/core_greps.txt 2>&1
+{ head_of; GD res://tests/integration/drive_test; echo "rc=$?"; } > $D/drive_test_suite.txt 2>&1
+give
+ls -la $D > $D/files.txt
+echo DRIVE_DONE

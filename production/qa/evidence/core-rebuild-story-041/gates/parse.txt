@@ -1,0 +1,23 @@
+HEAD 8e3637bd446b3e4a2a3779e08a81d9b33cec0a81
+git status --short src tests tools native:
+ M tools/parity/parity_config.json
+ M tools/regression.sh
+?? tests/integration/course/mesh_track_check_test.gd
+?? tests/integration/course/mesh_track_check_test.gd.uid
+?? tests/integration/drive_test/
+?? tests/integration/pipeline/fresh_clone_copy.sh
+?? tests/integration/pipeline/fresh_clone_import_test.gd
+?? tests/integration/pipeline/fresh_clone_import_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/blender/make_test_track.py
+?? tools/ci/
+?? tools/drive_test/
+?? tools/track_check_mesh.gd
+?? tools/track_check_mesh.gd.uid
+?? tools/track_check_mesh.json
+native source hash d8f42aee7edea972; dll c5d43f0d5c55939e 5d14981af688e05a ffa2cb5f754279d3 
+---
+ok: res://tools/ci/fresh_clone_load_check.gd
+ok: res://tests/integration/pipeline/fresh_clone_import_test.gd
+ok bash -n tools/ci/fresh_clone_import.sh
+ok py_compile tools/blender/make_test_track.py

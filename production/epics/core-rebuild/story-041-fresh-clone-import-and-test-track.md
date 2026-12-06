@@ -51,14 +51,14 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
-
-- `tools/ci/fresh_clone_import.sh` (new), the CI workflow
-- `art_src/tracks/test_track/test_track.blend`, `assets/tracks/core/test_track/test_track.glb` (new)
-- `tests/integration/pipeline/fresh_clone_import_test.gd` (new)
-- `production/qa/evidence/core-rebuild-story-041/` (NV outputs, screenshot)
-
----
+- `tools/blender/make_test_track.py` (new): authors the test track (and the dense timing variant) in Blender
+- `tools/ci/fresh_clone_import.sh`, `tools/ci/fresh_clone_load_check.gd` (new): the NV-15 check and the story-039 import guards
+- `.github/workflows/fresh-clone-import.yml` (new): CI workflow (written, run locally only; not run on GitHub)
+- `art_src/tracks/test_track.blend`, `assets/tracks/core/test_track/test_track.glb`, `test_track.glb.import` (new)
+- `tools/drive_test/drive_test.gd`: `--package=<id>` mode (TrackLoader) for the story-027 drive scene
+- `tests/integration/pipeline/fresh_clone_import_test.gd`, `tests/integration/pipeline/fresh_clone_copy.sh` (new)
+- `tests/integration/drive_test/drive_test_scene_test.gd`: one parse test for `--package`
+- `production/qa/evidence/core-rebuild-story-041/` (NV table, loop time, gates, mutation, screenshot)
 
 ## QA Test Cases
 

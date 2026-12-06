@@ -17,6 +17,9 @@ extends Node3D
 ##
 ## Needs build/legacy_tracks/<track>.json (tools/legacy_track_export.gd). Launch (windowed):
 ##   godot --path . --windowed --resolution 1280x720 res://tools/drive_test/drive_test.tscn -- --track=castle_circuit --vehicle=cart
+## Package mode (core-rebuild story 041): a pipeline track baked by --import (ADR-0005), loaded through TrackLoader
+## (src/pipeline/track_loader.gd) instead of the extractor JSON; its main route is the CourseData main route:
+##   ... -- --package=test_track [--vehicle=<vehicle>] [--capture=<shot> --out=<dir>]
 ## Capture mode (one screenshot, then quit; windowed, never headless):
 ##   ... -- --capture=<shot> --track=<track> --vehicle=<vehicle> [--out=<dir>]
 ##   shots: drift_t3, wall_impact, landing, surface:<kind> (a SurfaceSet kind: road, grass, boost_pad, ...).
@@ -24,6 +27,8 @@ extends Node3D
 
 const Bake := preload("res://tools/legacy_test_bake.gd")
 const Adapter := preload("res://tests/integration/parity/new_kart_adapter.gd")
+const PackageLoader := preload("res://src/pipeline/track_loader.gd")
+const PackageTrack := preload("res://src/pipeline/loaded_track.gd")
 
 ## Extractor JSON folder (the same one the parity adapter reads).
 const TRACK_DIR: String = "res://build/legacy_tracks"
@@ -141,6 +146,8 @@ var manual_step: bool = false
 var _track: String = ""
 var _vehicle: String = ""
 var _doc: Dictionary = {}
+## Package mode (story 041): the loaded pipeline track (it owns _query), or null in the legacy-JSON mode.
+var _loaded: PackageTrack = null
 var _surfaces: SurfaceSet
 var _walls: WallAttrSet
 var _baked_data: TrackCollisionData
@@ -194,6 +201,20 @@ class RoadPath extends RefCounted:
 	var length: float = 0.0
 
 	## The road of one "paths" entry of the extractor JSON.
+	## The road of a pipeline track's CourseRoute (package mode, story 041): its samples, distances along them.
+	static func from_route(route: CourseRoute) -> RoadPath:
+		var r := RoadPath.new()
+		var d: float = 0.0
+		for i in route.pos.size():
+			if i > 0:
+				d += route.pos[i].distance_to(route.pos[i - 1])
+			r.pts.append(Vector2(route.pos[i].x, route.pos[i].z))
+			r.ys.append(route.pos[i].y)
+			r.cum.append(d)
+		r.closed = route.closed
+		r.length = d + (route.pos[route.pos.size() - 1].distance_to(route.pos[0]) if route.closed and route.pos.size() > 1 else 0.0)
+		return r
+
 	static func from_doc(p: Dictionary) -> RoadPath:
 		var r := RoadPath.new()
 		var flat: Array = p["points"]
@@ -263,7 +284,7 @@ class RoadPath extends RefCounted:
 ## unknown argument, track, vehicle or shot is a problem. The surface kind of surface:<kind> is checked against the
 ## SurfaceSet here and against the track at capture time.
 static func parse_args(args: PackedStringArray) -> Dictionary:
-	var out: Dictionary = {"track": TRACKS[0], "vehicle": VEHICLES[0], "shot": "", "out": DEFAULT_OUT, "problem": ""}
+	var out: Dictionary = {"track": TRACKS[0], "vehicle": VEHICLES[0], "shot": "", "out": DEFAULT_OUT, "package": "", "problem": ""}
 	for a in args:
 		if a.begins_with("--track="):
 			out["track"] = a.substr("--track=".length())
@@ -271,10 +292,17 @@ static func parse_args(args: PackedStringArray) -> Dictionary:
 			out["vehicle"] = a.substr("--vehicle=".length())
 		elif a.begins_with("--capture="):
 			out["shot"] = a.substr("--capture=".length())
+		elif a.begins_with("--package="):
+			out["package"] = a.substr("--package=".length())
 		elif a.begins_with("--out="):
 			out["out"] = a.substr("--out=".length())
 		else:
 			out["problem"] = "unknown argument %s" % a
+			return out
+	if out["package"] != "":
+		var id_problem: String = PackageLoader.track_id_problem(StringName(out["package"]))
+		if not id_problem.is_empty():
+			out["problem"] = "package: %s" % id_problem
 			return out
 	if not TRACKS.has(out["track"]):
 		out["problem"] = "unknown track %s (one of %s)" % [out["track"], ", ".join(TRACKS)]
@@ -304,7 +332,7 @@ func _ready() -> void:
 	if not String(args["problem"]).is_empty():
 		_fail(EXIT_ARGS, args["problem"])
 		return
-	var problem: String = start(args["track"], args["vehicle"])
+	var problem: String = start(args["track"], args["vehicle"]) if args["package"] == "" else start_package(args["package"], args["vehicle"])
 	if problem.is_empty() and args["shot"] != "":
 		_out_dir = args["out"]
 		problem = begin_capture(args["shot"])
@@ -321,8 +349,20 @@ func start(track: String, vehicle: String) -> String:
 		return "unknown track %s" % track
 	if Adapter.vehicle_path(vehicle) == "":
 		return "unknown vehicle %s" % vehicle
-	if track != _track or _query == null:
+	if track != _track or _query == null or _loaded != null:
 		var problem: String = _load_track(track)
+		if not problem.is_empty():
+			return problem
+	return _build_sim(vehicle)
+
+
+## Loads the pipeline track [param track_id] through TrackLoader (package mode, story 041) and builds the race for
+## [param vehicle]: "" or the problem.
+func start_package(track_id: String, vehicle: String) -> String:
+	if Adapter.vehicle_path(vehicle) == "":
+		return "unknown vehicle %s" % vehicle
+	if track_id != _track or _loaded == null:
+		var problem: String = _load_package(track_id)
 		if not problem.is_empty():
 			return problem
 	return _build_sim(vehicle)
@@ -330,7 +370,7 @@ func start(track: String, vehicle: String) -> String:
 
 ## Rebuilds the race with [param vehicle] on the loaded track: "" or the problem.
 func set_vehicle(vehicle: String) -> String:
-	return start(_track, vehicle)
+	return start(_track, vehicle) if _loaded == null else start_package(_track, vehicle)
 
 
 ## The loaded track and vehicle names, the tick count and a slot's position (for tests and the HUD).
@@ -372,6 +412,7 @@ func _load_track(track: String) -> String:
 	if _surfaces == null or _walls == null:
 		return "cannot load the core SurfaceSet or WallAttrSet"
 	_doc = Bake.load_doc(TRACK_DIR.path_join(track + ".json"))
+	_loaded = null
 	if _doc.is_empty():
 		return "no extractor JSON for %s in %s (run tools/legacy_track_export.gd)" % [track, TRACK_DIR]
 	var baked: Variant = Bake.bake_doc(_doc, _surfaces, _walls)
@@ -395,6 +436,45 @@ func _load_track(track: String) -> String:
 			_main = road
 	if _main == null:
 		return "the extractor JSON of %s has no main path" % track
+	_build_track_visuals()
+	return ""
+
+
+# Package mode (story 041): the TrackLoader load of [param track_id] in place of the extractor JSON bake.
+func _load_package(track_id: String) -> String:
+	if Engine.physics_ticks_per_second != DogworksCore.sim_hz():
+		return "physics_ticks_per_second %d is not the native SIM_HZ %d" % [Engine.physics_ticks_per_second, DogworksCore.sim_hz()]
+	var settings: String = CollisionBootCheck.assert_boot_settings()
+	if not settings.is_empty():
+		return "boot settings: %s" % settings
+	_dispose()
+	_surfaces = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	_walls = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	if _surfaces == null or _walls == null:
+		return "cannot load the core SurfaceSet or WallAttrSet"
+	var loaded: PackageTrack = PackageTrack.new()
+	if PackageLoader.new().load_track(StringName(track_id), false, loaded) != OK:
+		return "package: %s" % loaded.problem
+	_loaded = loaded
+	_query = loaded.query
+	_baked_data = loaded.collision
+	_doc = {"ramps": []}
+	_track = track_id
+	_kind_of_id.clear()
+	for t: SurfaceType in _surfaces.types:
+		_kind_of_id[t.id] = t.kind
+	_paths.clear()
+	_main = null
+	for i in loaded.course.routes.size():
+		var route: CourseRoute = loaded.course.routes[i]
+		var road: RoadPath = RoadPath.from_route(route)
+		if route.kind == CourseRoute.KIND_MAIN and _main == null:
+			_main = road
+			_paths[-1] = road
+		else:
+			_paths[i] = road
+	if _main == null:
+		return "the package of %s has no main route" % track_id
 	_build_track_visuals()
 	return ""
 
@@ -908,6 +988,10 @@ func _dispose() -> void:
 	if _sim != null:
 		_sim.dispose()
 		_sim = null
+	if _loaded != null:
+		_query = null  # the LoadedTrack owns its query
+		_loaded.dispose()
+		_loaded = null
 	if _query != null:
 		_query.dispose()
 		_query = null

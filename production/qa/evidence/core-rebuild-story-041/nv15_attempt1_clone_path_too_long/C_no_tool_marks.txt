@@ -1,0 +1,2 @@
+bash: C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_C_no_tool_marks_1796537187/tools/ci/fresh_clone_import.sh: No such file or directory
+exit=127 seconds=0

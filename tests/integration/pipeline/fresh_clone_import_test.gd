@@ -33,8 +33,9 @@ const BLEND: String = "res://art_src/tracks/test_track.blend"
 const ART_GDIGNORE: String = "res://art_src/.gdignore"
 const POST_IMPORT: String = "res://src/pipeline/track_post_import.gd"
 const GITIGNORE: String = "res://.gitignore"
-## What an import of the committed tracks needs, plus the failing fixture the guards use.
-const COPY_PATHS: PackedStringArray = ["project.godot", "src", "assets/data", "assets/tracks/core", "tools",
+## What an import of the test track needs, plus the failing fixture the guards use (only test_track: another
+## story's track in progress under assets/tracks/core must not decide this suite).
+const COPY_PATHS: PackedStringArray = ["project.godot", "src", "assets/data", "assets/tracks/core/test_track", "tools",
 	"addons/dogworks_core", "tests/integration/pipeline/fixtures/failing_unknown_surface.glb"]
 ## The copy step (a helper script: a shell one-liner passed through OS.execute_with_pipe loses its quotes on Windows).
 const COPY_SCRIPT: String = "res://tests/integration/pipeline/fresh_clone_copy.sh"

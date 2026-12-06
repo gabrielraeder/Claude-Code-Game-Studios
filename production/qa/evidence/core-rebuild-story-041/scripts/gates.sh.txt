@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Story 041 gates. Usage: gates.sh <outdir name> <phase...>; phases: parse fresh pipeline unit greps native regression
+. C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/kit/common.sh
+D=$E/$1; shift; mkdir -p $D
+parse() { take; { head_of; for f in tools/ci/fresh_clone_load_check.gd tests/integration/pipeline/fresh_clone_import_test.gd; do timeout 120 $G --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://$f 2>&1 | grep -E "^ok|rror"; done
+  bash -n tools/ci/fresh_clone_import.sh && echo "ok bash -n tools/ci/fresh_clone_import.sh"; python -m py_compile tools/blender/make_test_track.py && echo "ok py_compile tools/blender/make_test_track.py"; } > $D/parse.txt 2>&1; give; }
+fresh() { take; { head_of; GD res://tests/integration/pipeline/fresh_clone_import_test.gd; echo "rc=$?"; } > $D/fresh_clone_import_test.txt 2>&1; give; }
+pipeline() { take; { head_of; GD res://tests/integration/pipeline; echo "rc=$?"; } > $D/integration_pipeline.txt 2>&1; give; }
+unit() { take; { head_of; GD res://tests/unit --continue; echo "rc=$?"; } > $D/unit_full.txt 2>&1; give; }
+greps() { take; { head_of; bash tools/core_greps.sh; echo "rc=$?"; } > $D/core_greps.txt 2>&1; give; }
+native() { take; { head_of; bash tools/build_native.sh --check; echo "rc=$?"; } > $D/build_native_check.txt 2>&1
+  { head_of; bash tools/native_exit_safety.sh $S/exit_safety_$(date +%s); echo "rc=$?"; } > $D/native_exit_safety.txt 2>&1; give; }
+regression() { take; { head_of; PORT=24690 bash tools/regression.sh $D/regression_$(date +%H%M%S); echo "rc=$?"; head_of; } > $D/regression_run_$(date +%H%M%S).txt 2>&1; give; }
+drive() { take; { head_of; GD res://tests/integration/drive_test; echo "rc=$?"; } > $D/drive_test_suite.txt 2>&1; give; }
+for p in "$@"; do $p; done
+echo GATES_DONE

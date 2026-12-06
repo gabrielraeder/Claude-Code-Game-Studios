@@ -1,0 +1,6 @@
+FRESH_CLONE STATE no .godot
+FRESH_CLONE IMPORT import_1_first exit 0
+FRESH_CLONE TRACK test_track FAIL 1 attributed RESULT lines (TRACK_IMPORT RESULT FAIL 0 fail, 3 not assessed, 0 warn), package missing, --import exit 0
+FRESH_CLONE STATE class cache present after the import
+FRESH_CLONE RESULT FAIL track test_track not baked by one --import;guards need a baked track (logs /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-041/nv15/C_no_tool_marks_logs)
+exit=1 seconds=11

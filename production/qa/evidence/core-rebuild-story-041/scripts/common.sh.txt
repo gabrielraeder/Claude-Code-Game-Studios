@@ -1,0 +1,11 @@
+L=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/godot.lock
+S=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+R=/c/writechoice/Claude-Code-Game-Studios
+E=$R/production/qa/evidence/core-rebuild-story-041
+cd $R
+take() { until mkdir $L 2>/dev/null; do sleep 5; done; }
+give() { rmdir $L; }
+nhash() { echo "native source hash $(find $R/native/src -type f | sort | xargs cat | sha256sum | cut -c1-16); dll $(sha256sum $R/addons/dogworks_core/bin/*.dll 2>/dev/null | cut -c1-16 | tr '\n' ' ')"; }
+head_of() { echo "HEAD $(git -C $R rev-parse HEAD)"; echo "git status --short src tests tools native:"; git -C $R status --short src tests tools native; nhash; echo "---"; }
+GD() { $G --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a "$@" --ignoreHeadlessMode; }

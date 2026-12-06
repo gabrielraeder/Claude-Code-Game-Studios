@@ -1,0 +1,5 @@
+8358aa67 docs: proposals README - step-up coverage question from the story 035 reviews
+clone C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_B_no_godot_1796531803
+.claude .git .gitattributes .github .gitignore .worktreeinclude CHANGELOG.md CLAUDE.md CONTRIBUTING.md LICENSE README.md SECURITY.md UPGRADING.md addons art_src assets design docs native play.bat production 
+ls: cannot access 'C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_B_no_godot_1796531803/.godot': No such file or directory
+0

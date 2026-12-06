@@ -1,0 +1,13 @@
+FRESH_CLONE STATE no .godot
+FRESH_CLONE IMPORT import_1_first exit 0
+FRESH_CLONE TRACK test_track PASS TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+FRESH_CLONE STATE class cache present after the import
+FRESH_CLONE LOAD test_track OK visual=yes
+FRESH_CLONE IMPORT import_2_plain exit 0
+FRESH_CLONE GUARD no_import_cycle PASS test_track: not reimported, package kept
+FRESH_CLONE GUARD stale_package_refused PASS FRESH_CLONE LOAD test_track REFUSED Invalid data: track test_track: stale package res://assets/tracks/core/test_track/test_track.track.res: the .glb changed since the import (package source_sha256 8b9440cb91eb140cd95ed254bab39aff1fd0d0d5a5ea585aa0f16b84b5dd8fd3, current 5185525ca93919f2ba3f294e3c8bec51f6278bf325952b5cdd13c51a2ca8c1ba); re-import res://assets/tracks/core/test_track/test_track.glb
+FRESH_CLONE IMPORT import_3_failing exit 0
+FRESH_CLONE GUARD failing_fixture_writes_no_package PASS TRACK_IMPORT RESULT FAIL 1 fail, 3 not assessed, 0 warn
+FRESH_CLONE GUARD refused_reimport_removes_package PASS test_track: TRACK_IMPORT RESULT FAIL 2 fail, 3 not assessed, 0 warn
+FRESH_CLONE RESULT PASS 1 track(s) baked by one --import and loaded; 4 guards pass (logs /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-041/nv15/B_no_godot_logs)
+exit=0 seconds=22

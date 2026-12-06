@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Story 041: author the test track in Blender, run tools/track_build.sh on it in a scratch project made from
+# HEAD (git archive) plus the story's new files and the built native addon, time the authoring loop, and run
+# the same loop on a dense variant at ADR-0005's target size. Takes the Godot lock for all Godot/Blender work.
+L=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/godot.lock
+S=C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+B="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
+R=/c/writechoice/Claude-Code-Game-Studios
+E=$R/production/qa/evidence/core-rebuild-story-041/authoring
+P=$S/proj_author_${1:-a}
+[ -e $P ] && { echo "$P exists"; exit 2; }
+mkdir -p $E/logs $P
+{ echo "HEAD $(git -C $R rev-parse HEAD)"; echo "git status --short src tests tools native:"; git -C $R status --short src tests tools native; echo "project $P"; } > $E/head.txt
+git -C $R archive HEAD src assets/data tools addons project.godot art_src | tar -x -C $P
+cp $R/tools/blender/make_test_track.py $P/tools/blender/; mkdir -p $P/tools/ci; cp $R/tools/ci/* $P/tools/ci/
+cp -r $R/addons/dogworks_core/bin $P/addons/dogworks_core/
+ms() { date +%s%3N; }
+until mkdir $L 2>/dev/null; do sleep 5; done
+trap 'rmdir $L' EXIT
+# warm-up: the project as a developer has it (editor opened once); not timed
+timeout 900 $G --headless --path $P --import > $E/logs/warmup_import.log 2>&1; echo "warmup rc=$?" > $E/warmup.txt
+export TRACK_PROJECT=$P TRACK_BUILD_LOGS=$E/logs GODOT=$G
+loop() {  # loop <tag> <id> <make_test_track args...>
+	local tag=$1 id=$2; shift 2
+	local t0=$(ms)
+	"$B" --background --factory-startup --python-exit-code 1 --python $P/tools/blender/make_test_track.py -- --track-id $id --save-blend $P/art_src/tracks/$id.blend "$@" > $E/${tag}_author.txt 2>&1; echo "author rc=$?" >> $E/${tag}_author.txt
+	local t1=$(ms)
+	echo "\$ tools/track_build.sh $id" > $E/${tag}_track_build.txt; bash $P/tools/track_build.sh $id >> $E/${tag}_track_build.txt 2>&1; echo "exit=$?" >> $E/${tag}_track_build.txt
+	local t2=$(ms)
+	: > $E/${tag}_load.txt; timeout 300 $G --headless --path $P -s res://tools/ci/fresh_clone_load_check.gd -- $(cygpath -m $E/${tag}_load.txt) $id > $E/logs/${tag}_load.log 2>&1; echo "load helper rc=$?" >> $E/logs/${tag}_load.log
+	local t3=$(ms)
+	for f in $E/logs/$id.*.log; do cp "$f" $E/logs/${tag}__$(basename $f); done
+	echo "$tag $id author_save_s=$(( (t1-t0) ))ms track_build=$(( t2-t1 ))ms load=$(( t3-t2 ))ms loop_blend_saved_to_loadable=$(( t3-t1 ))ms total=$(( t3-t0 ))ms" >> $E/timing.txt
+	grep -h 'TEST_TRACK\|TRACK_BUILD RESULT' $E/${tag}_author.txt $E/${tag}_track_build.txt >> $E/timing.txt; cat $E/${tag}_load.txt >> $E/timing.txt
+}
+loop l1 test_track
+loop l2 test_track
+loop d1 test_track_dense --along 250 --across 50 --visual-along 500 --visual-across 50
+loop d2 test_track_dense --along 250 --across 50 --visual-along 500 --visual-across 50
+ls -la $P/assets/tracks/core/*/ $P/art_src/tracks > $E/outputs.txt
+echo AUTHOR_DONE

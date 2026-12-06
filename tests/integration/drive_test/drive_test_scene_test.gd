@@ -40,6 +40,15 @@ func test_parse_args_rejects_unknown_shot_and_argument() -> void:
 		assert_str(parsed["problem"]).override_failure_message("%s was accepted" % str(args)).is_not_empty()
 
 
+## Story 041: --package=<id> selects a pipeline track (TrackLoader); an invalid track id is refused.
+func test_parse_args_accepts_a_package_track_and_rejects_a_bad_id() -> void:
+	var args: Dictionary = DriveTest.parse_args(PackedStringArray(["--package=test_track", "--capture=surface:road"]))
+	assert_str(args["problem"]).is_empty()
+	assert_str(args["package"]).is_equal("test_track")
+	var bad: Dictionary = DriveTest.parse_args(PackedStringArray(["--package=Test Track"]))
+	assert_str(bad["problem"]).starts_with("package: ")
+
+
 func test_scene_loads_both_tracks_steps_and_switches_vehicle() -> void:
 	var scene: Node = auto_free(DriveTestScene.instantiate())
 	scene.autostart = false

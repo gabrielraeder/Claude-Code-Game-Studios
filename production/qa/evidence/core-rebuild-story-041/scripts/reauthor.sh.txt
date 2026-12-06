@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Story 041: re-author the committed test track with the finer road grid (make_test_track.py defaults), build it,
+# copy it into the repo and into the NV-15 clone, rebuild there and capture the drive scene.
+. C:/Users/gabri/AppData/Local/Temp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/kit/common.sh
+B="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
+P=$S/proj_author_a; A=$E/authoring; D=$E/drive
+C=$(ls -d $S/clone_A_literal_clone_* | grep -v godot_aside | tail -1)
+cp $R/tools/blender/make_test_track.py $P/tools/blender/
+take
+t0=$(date +%s%3N)
+"$B" --background --factory-startup --python-exit-code 1 --python $P/tools/blender/make_test_track.py -- --save-blend $P/art_src/tracks/test_track.blend > $A/l3_author.txt 2>&1; echo "author rc=$?" >> $A/l3_author.txt
+t1=$(date +%s%3N)
+echo '$ tools/track_build.sh test_track' > $A/l3_track_build.txt; TRACK_PROJECT=$P TRACK_BUILD_LOGS=$A/logs GODOT=$G bash $P/tools/track_build.sh test_track >> $A/l3_track_build.txt 2>&1; echo "exit=$?" >> $A/l3_track_build.txt
+t2=$(date +%s%3N)
+: > $A/l3_load.txt; timeout 300 $G --headless --path $P -s res://tools/ci/fresh_clone_load_check.gd -- $(cygpath -m $A/l3_load.txt) test_track > $A/logs/l3_load.log 2>&1
+t3=$(date +%s%3N)
+for f in $A/logs/test_track.*.log; do cp "$f" $A/logs/l3__$(basename $f); done
+{ echo "l3 test_track (committed, finer road grid) author_save_s=$((t1-t0))ms track_build=$((t2-t1))ms load=$((t3-t2))ms loop_blend_saved_to_loadable=$((t3-t1))ms total=$((t3-t0))ms"; grep -h 'TEST_TRACK\|TRACK_BUILD RESULT' $A/l3_author.txt $A/l3_track_build.txt; cat $A/l3_load.txt; } >> $A/timing.txt
+cp $P/art_src/tracks/test_track.blend $R/art_src/tracks/; cp $P/assets/tracks/core/test_track/test_track.glb $P/assets/tracks/core/test_track/test_track.glb.import $R/assets/tracks/core/test_track/
+cp $P/assets/tracks/core/test_track/test_track.glb $P/assets/tracks/core/test_track/test_track.glb.import $C/assets/tracks/core/test_track/
+cp $R/tools/drive_test/drive_test.gd $C/tools/drive_test/drive_test.gd
+TRACK_PROJECT=$C TRACK_BUILD_LOGS=$D/track_build_logs GODOT=$G bash $C/tools/track_build.sh test_track --skip-export > $D/track_build.txt 2>&1; echo "rc=$?" >> $D/track_build.txt
+for shot in surface:road drift_t3 wall_impact; do
+	timeout 300 $G --path $C --windowed --resolution 1280x720 res://tools/drive_test/drive_test.tscn -- --package=test_track --vehicle=cart --capture=$shot --out=$(cygpath -m $D) > $D/capture_${shot/:/_}.log 2>&1; echo "rc=$?" >> $D/capture_${shot/:/_}.log
+done
+give
+ls -la $D > $D/files.txt
+echo REAUTHOR_DONE

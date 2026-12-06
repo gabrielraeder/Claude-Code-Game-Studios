@@ -1,0 +1,2 @@
+FRESH_CLONE RESULT FAIL not a clean clone: /tmp/claude/25b18857ae796cc5/961fdd0e-dfb8-45ed-b4f1-eb5c3c260843/scratchpad/s041/clone_B_no_godot_1796540587/prototypes/collision-spike/import_adr45/off/fixture.track.res exists (logs /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-041/nv15/B_no_godot_logs)
+exit=1 seconds=1
