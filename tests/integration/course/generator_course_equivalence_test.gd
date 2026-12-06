@@ -1,0 +1,349 @@
+extends GdUnitTestSuite
+## Core-rebuild story 034: the course half of tools/legacy_test_bake.gd (ADR-0004 section 15 consumer 1) and the
+## generator-course equivalence oracle (ADR-0004 Validation Criteria "Equivalence"; Course Data AC1, AC10).
+##
+## In-process part: a small stadium fixture in the extractor's JSON format (two 130 m straights, the line on the first, a branch off the
+## back straight over a checkpoint) is baked (tools/legacy_test_bake.gd bake_doc), queried through
+## CollisionBootCheck.checked_query, authored and built (build_course), then CourseProgress is driven along its centre
+## lines. Real-track part: the collision bake of Castle Circuit and Dungeon Depths takes about 100 s each, past the
+## per-test timeout, so (story 026 precedent) the oracle runs outside gdUnit (tools/course_equivalence.gd, inside the
+## Godot lock) and this suite reads its retained outputs under production/qa/evidence/core-rebuild-story-034/.
+
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const Oracle = preload("res://tools/course_equivalence.gd")
+## Story 066 guard: refuses a stale dogworks_core DLL.
+const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
+
+## Retained oracle outputs (the run of record) and the tolerance file.
+const ORACLE_DIR: String = "res://production/qa/evidence/core-rebuild-story-034/oracle"
+const THREE_LAPS_DIR: String = "res://production/qa/evidence/core-rebuild-story-034/three_laps"
+const TRACKS: PackedStringArray = ["castle_circuit", "dungeon_depths"]
+const SOLO_TRACES: PackedStringArray = ["solo_castle_circuit_bike", "solo_castle_circuit_cart", "solo_dungeon_depths_bike",
+		"solo_dungeon_depths_cart"]
+const BOTS_TRACES: PackedStringArray = ["bots_castle_circuit", "bots_dungeon_depths"]
+
+## Fixture stadium: straight length (m), bend radius (m), samples per straight and per bend; the line sits at
+## LINE_SAMPLE on the first straight (x = LINE_SAMPLE x STRAIGHT / STRAIGHT_SAMPLES), so the whole grid (46 m) and the
+## first 60 m are straight.
+const STRAIGHT: float = 130.0
+const RADIUS: float = 30.0
+const STRAIGHT_SAMPLES: int = 65
+const BEND_SAMPLES: int = 48
+const LINE_SAMPLE: int = 30
+## Road half width, curb and wall offset (m).
+const HALF_WIDTH: float = 4.0
+const CURB: float = 1.0
+const WALL_OFFSET: float = 5.0
+## Branch: leaves the back straight at x = BRANCH_FROM, rejoins at x = BRANCH_TO, bulging BRANCH_BULGE m outward,
+## BRANCH_SAMPLES points; branch half width and wall offset (m).
+const BRANCH_FROM: float = 110.0
+const BRANCH_TO: float = 40.0
+const BRANCH_BULGE: float = 16.0
+const BRANCH_SAMPLES: int = 41
+const BRANCH_HALF: float = 3.0
+const BRANCH_WALL: float = 4.0
+## Checkpoints at these fractions of the lap; the second lies on the back straight between the branch mouths.
+const CHECKPOINT_FRACTIONS: Array[float] = [0.2, 0.45, 0.8]
+## Frozen-format scalars of the fixture.
+const GROUND_Y: float = -0.05
+const LEVEL_SEPARATION: float = 3.0
+## Drive: step per tick (m), and the largest |s - frozen s| (m) on the flat fixture (the gates are 5 m apart, the frozen
+## s is the 2D centre-line arc length; flat, so 2D = 3D up to float rounding).
+const DRIVE_STEP: float = 0.4
+## The branch drive starts this far (m) up main before the fork and ends this far past the merge.
+const DRIVE_LEAD: float = 15.0
+const FIXTURE_S_TOL: float = 0.05
+## gate_s of a gate against the oracle's frozen s (m) on the flat fixture.
+const GATE_S_TOL: float = 0.01
+
+var _surfaces: SurfaceSet
+var _walls: WallAttrSet
+var _query: CollisionQuery = null
+var _runtime: CourseRuntime = null
+## Where _drive_error saw its largest error (for the failure message).
+var _worst_at: String = ""
+
+
+func before() -> void:
+	assert_str(_GUARD.problem()).is_empty()
+
+
+func before_test() -> void:
+	_surfaces = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	_walls = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+
+
+func after_test() -> void:
+	if _query != null:
+		_query.dispose()
+		_query = null
+	if _runtime != null:
+		_runtime.dispose()
+		_runtime = null
+
+
+# --- fixture -----------------------------------------------------------------------------------------------------------
+
+## The main centre line, counter-clockwise, from the line on the first straight heading +x.
+static func _main_points() -> PackedVector2Array:
+	var ring: PackedVector2Array = _ring_points()
+	var out: PackedVector2Array = ring.slice(LINE_SAMPLE)
+	out.append_array(ring.slice(0, LINE_SAMPLE))
+	return out
+
+
+## The stadium from (0, 0) heading +x.
+static func _ring_points() -> PackedVector2Array:
+	var out: PackedVector2Array = PackedVector2Array()
+	for i in STRAIGHT_SAMPLES:
+		out.append(Vector2(STRAIGHT * float(i) / float(STRAIGHT_SAMPLES), 0.0))
+	for i in BEND_SAMPLES:
+		var a: float = -PI * 0.5 + PI * float(i) / float(BEND_SAMPLES)
+		out.append(Vector2(STRAIGHT, RADIUS) + Vector2(cos(a), sin(a)) * RADIUS)
+	for i in STRAIGHT_SAMPLES:
+		out.append(Vector2(STRAIGHT - STRAIGHT * float(i) / float(STRAIGHT_SAMPLES), 2.0 * RADIUS))
+	for i in BEND_SAMPLES:
+		var a: float = PI * 0.5 + PI * float(i) / float(BEND_SAMPLES)
+		out.append(Vector2(0.0, RADIUS) + Vector2(cos(a), sin(a)) * RADIUS)
+	return out
+
+
+## The branch centre line: from (BRANCH_FROM, 2R) to (BRANCH_TO, 2R), a half sine bulge outward (+z).
+static func _branch_points() -> PackedVector2Array:
+	var out: PackedVector2Array = PackedVector2Array()
+	for i in BRANCH_SAMPLES:
+		var f: float = float(i) / float(BRANCH_SAMPLES - 1)
+		out.append(Vector2(lerpf(BRANCH_FROM, BRANCH_TO, f), 2.0 * RADIUS + BRANCH_BULGE * sin(PI * f)))
+	return out
+
+
+static func _cumulative(pts: PackedVector2Array, closed: bool) -> Array:
+	var out: Array = [0.0]
+	var n: int = pts.size()
+	for i in (n if closed else n - 1):
+		out.append(float(out[i]) + pts[i].distance_to(pts[(i + 1) % n]))
+	return out
+
+
+static func _path(index: int, id: String, pts: PackedVector2Array, closed: bool, half: float, wall: float, s_in: float,
+		s_out: float) -> Dictionary:
+	var flat: Array = []
+	var ys: Array = []
+	var halves: Array = []
+	var walls: Array = []
+	var zeros: Array = []
+	for p in pts:
+		flat.append_array([p.x, p.y])
+		ys.append(0.0)
+		halves.append(half)
+		walls.append(wall)
+		zeros.append(0)
+	var cum: Array = _cumulative(pts, closed)
+	return {"index": index, "id": id, "closed": closed, "curb": CURB, "length": cum[cum.size() - 1], "s_in": s_in, "s_out": s_out,
+			"wall_drag_mult": 1.0, "floor_drag_mult": 1.0, "points": flat, "y": ys, "bank": zeros.map(func(_v: int) -> float: return 0.0),
+			"half": halves, "wall_pos": walls, "wall_neg": walls, "opening": zeros, "cumulative": cum}
+
+
+## Main s (m) of the back-straight point at x: the first straight, the bend's BEND_SAMPLES chords, then back along x.
+static func _back_s(x: float) -> float:
+	var chord: float = 2.0 * RADIUS * sin(PI / float(2 * BEND_SAMPLES))
+	return STRAIGHT * (1.0 - float(LINE_SAMPLE) / float(STRAIGHT_SAMPLES)) + chord * float(BEND_SAMPLES) + (STRAIGHT - x)
+
+
+## The fixture document, round-tripped through JSON text.
+static func _fixture_doc() -> Dictionary:
+	var main: Dictionary = _path(-1, "main", _main_points(), true, HALF_WIDTH, WALL_OFFSET, 0.0, 0.0)
+	var lap: float = float(main["length"])
+	var cps: Array = []
+	for f in CHECKPOINT_FRACTIONS:
+		cps.append(lap * f)
+	var doc: Dictionary = {
+		"format": Bake.FORMAT_NAME, "version": Bake.FORMAT_VERSION, "track_id": "fixture_stadium", "main_length": lap,
+		"ground_y": GROUND_Y, "level_separation": LEVEL_SEPARATION, "deck_thickness": 0.6, "surface_height_tolerance": 0.8,
+		"pad_height_tolerance": 2.0, "road_keep_band": 1.5, "branch_switch_margin": 0.75, "query_window": 14,
+		"checkpoint_s": cps,
+		"paths": [main, _path(0, "bulge", _branch_points(), false, BRANCH_HALF, BRANCH_WALL, _back_s(BRANCH_FROM), _back_s(BRANCH_TO))],
+		"ramps": [], "pads": [], "zones": [], "hazards": [], "movers": [],
+	}
+	return JSON.parse_string(JSON.stringify(doc, "", true, true)) as Dictionary
+
+
+## Bakes the fixture and builds its course (the query stays in _query for after_test).
+func _build() -> Bake.CourseBuild:
+	var doc: Dictionary = _fixture_doc()
+	var baked: Bake.BakeResult = Bake.bake_doc(doc, _surfaces, _walls)
+	assert_str(baked.problem).is_empty()
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	assert_str(checked.problem).is_empty()
+	_query = checked.query
+	return Bake.build_course(doc, baked, _query, _surfaces)
+
+
+## Drives a CourseProgress along [param pts] (relocated at the first point, then one progress call every DRIVE_STEP m)
+## and returns the largest |s - frozen s|, the frozen s lerped per segment from [param s_pts] (one per point, unwrapped).
+## _worst_at says where.
+func _drive_error(cb: Bake.CourseBuild, pts: PackedVector2Array, s_pts: PackedFloat64Array) -> float:
+	var course: CourseData = cb.result.course
+	assert_str(str(CourseRuntime.validate_packed(course.pack_native()))).is_empty()
+	_runtime = CourseRuntime.create(course.pack_native())
+	assert_object(_runtime).is_not_null()
+	var tuning: CourseTuning = load(CourseTuning.CORE_PATH) as CourseTuning
+	assert_str(_runtime.reload_config(tuning.pack_native())).is_empty()
+	var p: CourseProgress = CourseProgress.new()
+	assert_bool(_runtime.init_grid_progress(p, 0)).is_true()
+	var lap: float = _runtime.lap_length()
+	var worst: float = 0.0
+	var last: Vector3 = Vector3(pts[0].x, 0.0, pts[0].y)
+	assert_bool(_runtime.relocate_search(p, last)).is_true()
+	var tick: int = 0
+	for i in pts.size() - 1:
+		var seg: float = pts[i].distance_to(pts[i + 1])
+		var k: float = 0.0
+		while k < seg:
+			var f: float = k / seg
+			var q: Vector2 = pts[i].lerp(pts[i + 1], f)
+			var pos: Vector3 = Vector3(q.x, 0.0, q.y)
+			_runtime.progress(p, pos, pos.distance_to(last), true, tick, 0)
+			last = pos
+			tick += 1
+			var fs: float = lerpf(s_pts[i], s_pts[i + 1], f)
+			var e: float = absf(Oracle.wrap_m(p.get_s() - fs, lap))
+			if e > worst:
+				worst = e
+				_worst_at = "point %d + %.2f m (%.2f, %.2f): s %.3f, frozen s %.3f, gate %d link %d, off course %s" % [i, k, q.x, q.y,
+						p.get_s(), fs, p.get_gate(), p.get_link(), p.is_off_course()]
+			k += DRIVE_STEP
+	return worst
+
+
+# --- in-process: the fixture -----------------------------------------------------------------------------------------
+
+func test_fixture_course_builds_with_no_fail_or_not_assessed() -> void:
+	# Arrange / Act
+	var cb: Bake.CourseBuild = _build()
+	# Assert
+	assert_str(cb.problem).is_empty()
+	var bad: PackedStringArray = PackedStringArray()
+	for line in cb.result.lines:
+		if line.verdict == CourseCheckLine.Verdict.FAIL or line.verdict == CourseCheckLine.Verdict.NOT_ASSESSED:
+			bad.append(line.text())
+	assert_array(Array(bad)).is_empty()
+	assert_bool(cb.result.ok()).is_true()
+	assert_int(cb.result.course.grid_pose.size()).is_equal(CourseData.GRID_SLOTS)
+
+
+func test_fixture_branch_key_gate_shares_the_main_key_group() -> void:
+	# Arrange
+	var cb: Bake.CourseBuild = _build()
+	var lap: float = float(_fixture_doc()["main_length"])
+	var key_s: float = lap * CHECKPOINT_FRACTIONS[1]
+	# Act
+	var main_group: int = -1
+	var branch_groups: PackedInt32Array = PackedInt32Array()
+	for g in cb.authoring.gates:
+		if g.key and cb.gate_route[g.index] == "main" and absf(cb.gate_frozen_s[g.index] - key_s) < Bake.COURSE_GATE_MIN_GAP_M:
+			main_group = g.group
+		if g.key and cb.gate_route[g.index] == "bulge":
+			branch_groups.append(g.group)
+	# Assert
+	assert_int(main_group).is_greater(0)
+	assert_array(Array(branch_groups)).is_equal([main_group])
+	assert_array(Array(cb.result.course.key_groups)).contains([main_group])
+
+
+func test_fixture_gate_s_matches_the_frozen_linear_mapping() -> void:
+	# Arrange
+	var cb: Bake.CourseBuild = _build()
+	var course: CourseData = cb.result.course
+	# Act
+	var worst: float = 0.0
+	var where: String = ""
+	for i in course.gate_count():
+		var e: float = absf(Oracle.wrap_m(course.gate_s[i] - cb.gate_frozen_s[i], course.lap_length))
+		if e > worst:
+			worst = e
+			where = "gate %d on %s: gate_s %.4f, frozen s %.4f" % [i, cb.gate_route[i], course.gate_s[i], cb.gate_frozen_s[i]]
+	# Assert
+	assert_float(worst).override_failure_message("worst %.4f m at %s" % [worst, where]).is_less_equal(GATE_S_TOL)
+
+
+func test_fixture_main_line_drive_follows_frozen_s() -> void:
+	# Arrange
+	var cb: Bake.CourseBuild = _build()
+	var pts: PackedVector2Array = _main_points()
+	pts.append(pts[0])
+	var s_pts: PackedFloat64Array = PackedFloat64Array(_cumulative(_main_points(), true))
+	# Act
+	var worst: float = _drive_error(cb, pts, s_pts)
+	# Assert
+	assert_float(worst).override_failure_message("worst %.3f m at %s" % [worst, _worst_at]).is_less_equal(FIXTURE_S_TOL)
+
+
+func test_fixture_branch_drive_from_main_follows_the_linear_branch_s() -> void:
+	# Arrange
+	var cb: Bake.CourseBuild = _build()
+	var branch: PackedVector2Array = _branch_points()
+	var cum: Array = _cumulative(branch, false)
+	var s_in: float = _back_s(BRANCH_FROM)
+	var span: float = _back_s(BRANCH_TO) - s_in
+	var pts: PackedVector2Array = PackedVector2Array([Vector2(BRANCH_FROM + DRIVE_LEAD, 2.0 * RADIUS)])
+	var s_pts: PackedFloat64Array = PackedFloat64Array([s_in - DRIVE_LEAD])
+	for i in branch.size():
+		pts.append(branch[i])
+		s_pts.append(s_in + float(cum[i]) / float(cum[cum.size() - 1]) * span)
+	pts.append(Vector2(BRANCH_TO - DRIVE_LEAD, 2.0 * RADIUS))
+	s_pts.append(_back_s(BRANCH_TO) + DRIVE_LEAD)
+	# Act
+	var worst: float = _drive_error(cb, pts, s_pts)
+	# Assert
+	assert_float(worst).override_failure_message("worst %.3f m at %s" % [worst, _worst_at]).is_less_equal(FIXTURE_S_TOL)
+
+
+# --- retained real-track outputs ---------------------------------------------------------------------------------------
+
+func _json(path: String) -> Dictionary:
+	return Bake.load_doc(path)
+
+
+func test_real_tracks_build_with_no_fail_or_not_assessed() -> void:
+	# Arrange
+	var summary: Dictionary = _json(ORACLE_DIR.path_join("summary.json"))
+	# Act / Assert
+	for id in TRACKS:
+		assert_bool(bool(summary["tracks"][id]["build_ok"])).is_true()
+		var text: String = FileAccess.get_file_as_string(ProjectSettings.globalize_path(ORACLE_DIR.path_join("%s_build.txt" % id)))
+		assert_str(text).contains("PASS gate_sectors")
+		assert_str(text).not_contains("\nFAIL ")
+		assert_str(text).not_contains("\nNOT_ASSESSED ")
+
+
+func test_real_tracks_solo_traces_within_the_recorded_tolerance() -> void:
+	# Arrange
+	var tol: float = float(_json(Oracle.TOLERANCE_PATH)["solo_norm_error_max_m"])
+	# Act / Assert
+	assert_float(tol).is_greater(0.0)
+	for trace in SOLO_TRACES:
+		var res: Dictionary = _json(ORACLE_DIR.path_join("%s.json" % trace))
+		assert_float(float(res["max_norm_m"])).is_less_equal(tol)
+
+
+func test_real_tracks_lap_counts_match_exactly() -> void:
+	# Arrange / Act / Assert
+	var all: PackedStringArray = SOLO_TRACES.duplicate()
+	all.append_array(BOTS_TRACES)
+	for trace in all:
+		var res: Dictionary = _json(ORACLE_DIR.path_join("%s.json" % trace))
+		assert_bool(bool(res["laps_exact"])).is_true()
+		for kart in res["karts"].keys():
+			assert_array(res["karts"][kart]["laps"]).is_equal(res["karts"][kart]["golden_laps"])
+
+
+func test_real_tracks_three_main_line_laps_give_laps_one_to_four() -> void:
+	# Arrange / Act / Assert
+	for id in TRACKS:
+		var res: Dictionary = _json(THREE_LAPS_DIR.path_join("three_laps_%s.json" % id))
+		var laps: Array = (res["crossings"] as Array).map(func(c: Dictionary) -> int: return int(c["lap"]))
+		assert_array(laps).is_equal([1, 2, 3, 4])
+		assert_int(int(res["rejected_crossings"])).is_equal(0)
+		assert_int(int(res["distance_decreases"])).is_equal(0)
+		assert_str(str(res["result"])).is_equal("PASS")

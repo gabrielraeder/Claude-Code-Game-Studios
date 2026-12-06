@@ -1,0 +1,147 @@
+{
+  "trace": "solo_dungeon_depths_cart.csv",
+  "scale": 0.999707681591025,
+  "lap_length_built": 1095.92253118224,
+  "lap_length_golden": 1095.60217285156,
+  "ticks": 2521,
+  "max_raw_m": 0.882833207457338,
+  "max_norm_m": 0.70936605120346,
+  "p99_norm_m": 0.279236886218655,
+  "p95_norm_m": 0.155358713655573,
+  "p99_raw_m": 0.455477417033308,
+  "mean_norm_m": 0.0536490525806253,
+  "laps_exact": true,
+  "worst": {
+    "err_norm": 0.70936605120346,
+    "err_raw": 0.882833207457338,
+    "tick": 1477,
+    "x": -90.0585479736328,
+    "z": 309.2529296875,
+    "height": 1.18155431747437,
+    "track_s": 592.535682110234,
+    "s": 593.418515317691,
+    "gate": 103,
+    "link": 0,
+    "frozen_road": "main",
+    "cursor_road": "main",
+    "kart": 0
+  },
+  "karts": {
+    "0": {
+      "ticks": 2521,
+      "max_raw_m": 0.882833207457338,
+      "max_norm_m": 0.70936605120346,
+      "p99_norm_m": 0.279236886218655,
+      "p95_norm_m": 0.155358713655573,
+      "mean_norm_m": 0.0536490525806253,
+      "golden_laps": [
+        0,
+        1,
+        2
+      ],
+      "laps": [
+        0,
+        1,
+        2
+      ],
+      "golden_lap_ticks": [
+        0,
+        221,
+        2520
+      ],
+      "lap_ticks": [
+        0,
+        221,
+        2520
+      ],
+      "lap_tick_shift": [
+        0,
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2450,
+          "max_norm_m": 0.70936605120346,
+          "p99_norm_m": 0.27938797692218,
+          "mean_norm_m": 0.0535830992403704
+        },
+        "hall_left": {
+          "ticks": 14,
+          "max_norm_m": 0.0897114928581004,
+          "p99_norm_m": 0.0897114928581004,
+          "mean_norm_m": 0.0868301261191959
+        },
+        "hall_right": {
+          "ticks": 2,
+          "max_norm_m": 0.0592434956489569,
+          "p99_norm_m": 0.0592434956489569,
+          "mean_norm_m": 0.0589831249542954
+        },
+        "mine_rail": {
+          "ticks": 45,
+          "max_norm_m": 0.192966521891321,
+          "p99_norm_m": 0.192966521891321,
+          "mean_norm_m": 0.0474181512323715
+        },
+        "lava_gap": {
+          "ticks": 10,
+          "max_norm_m": 0.0787492610711524,
+          "p99_norm_m": 0.0787492610711524,
+          "mean_norm_m": 0.0503263595814815
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2450,
+          "max_norm_m": 0.70936605120346,
+          "p99_norm_m": 0.27938797692218,
+          "mean_norm_m": 0.0535830992403704
+        },
+        "hall_left|main": {
+          "ticks": 14,
+          "max_norm_m": 0.0897114928581004,
+          "p99_norm_m": 0.0897114928581004,
+          "mean_norm_m": 0.0868301261191959
+        },
+        "hall_right|main": {
+          "ticks": 2,
+          "max_norm_m": 0.0592434956489569,
+          "p99_norm_m": 0.0592434956489569,
+          "mean_norm_m": 0.0589831249542954
+        },
+        "mine_rail|main": {
+          "ticks": 45,
+          "max_norm_m": 0.192966521891321,
+          "p99_norm_m": 0.192966521891321,
+          "mean_norm_m": 0.0474181512323715
+        },
+        "lava_gap|main": {
+          "ticks": 10,
+          "max_norm_m": 0.0787492610711524,
+          "p99_norm_m": 0.0787492610711524,
+          "mean_norm_m": 0.0503263595814815
+        }
+      },
+      "worst": {
+        "err_norm": 0.70936605120346,
+        "err_raw": 0.882833207457338,
+        "tick": 1477,
+        "x": -90.0585479736328,
+        "z": 309.2529296875,
+        "height": 1.18155431747437,
+        "track_s": 592.535682110234,
+        "s": 593.418515317691,
+        "gate": 103,
+        "link": 0,
+        "frozen_road": "main",
+        "cursor_road": "main"
+      }
+    }
+  }
+}

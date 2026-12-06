@@ -1,0 +1,49 @@
+{
+  "track": "castle_circuit",
+  "run": "run_castle_circuit.csv",
+  "rows_used": 8634,
+  "rows": 11267,
+  "crossings": [
+    {
+      "tick": 240,
+      "lap": 1
+    },
+    {
+      "tick": 3007,
+      "lap": 2
+    },
+    {
+      "tick": 5760,
+      "lap": 3
+    },
+    {
+      "tick": 8513,
+      "lap": 4
+    }
+  ],
+  "frozen_crossings": [
+    {
+      "tick": 240,
+      "lap": 1
+    },
+    {
+      "tick": 3007,
+      "lap": 2
+    },
+    {
+      "tick": 5760,
+      "lap": 3
+    },
+    {
+      "tick": 8513,
+      "lap": 4
+    }
+  ],
+  "rejected_crossings": 0,
+  "invalid_wraps": 0,
+  "distance_decreases": 0,
+  "worst_distance_drop_m": 0.0,
+  "final_distance_m": 3489.58291201844,
+  "reached_frozen_lap_4": true,
+  "result": "PASS"
+}

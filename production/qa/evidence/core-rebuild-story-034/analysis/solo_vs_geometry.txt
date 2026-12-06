@@ -1,0 +1,16 @@
+oracle\solo_castle_circuit_bike_ticks.csv ticks with err_norm>1m: 30 max |ours-geo| 0.49 max |golden-geo| there 2.44
+   err 2.31 ours-geo 0.46 golden-geo 1.85 tick 2030 main
+   err 2.30 ours-geo 0.35 golden-geo 1.94 tick 2031 main
+   err 2.27 ours-geo 0.17 golden-geo 2.44 tick 2029 main
+   err 2.25 ours-geo 0.21 golden-geo 2.04 tick 2032 main
+oracle\solo_castle_circuit_cart_ticks.csv ticks with err_norm>1m: 28 max |ours-geo| 0.45 max |golden-geo| there 2.95
+   err 2.71 ours-geo 0.24 golden-geo 2.95 tick 1919 main
+   err 2.67 ours-geo 0.36 golden-geo 2.31 tick 1920 main
+   err 2.67 ours-geo 0.24 golden-geo 2.90 tick 1918 main
+   err 2.58 ours-geo 0.21 golden-geo 2.79 tick 1917 main
+oracle\solo_dungeon_depths_bike_ticks.csv ticks with err_norm>1m: 16 max |ours-geo| 0.32 max |golden-geo| there 2.49
+   err 2.25 ours-geo 0.24 golden-geo 2.49 tick 1070 main
+   err 2.25 ours-geo 0.14 golden-geo 2.39 tick 1069 main
+   err 2.22 ours-geo 0.07 golden-geo 2.29 tick 1068 main
+   err 2.21 ours-geo 0.32 golden-geo 1.89 tick 1071 main
+oracle\solo_dungeon_depths_cart_ticks.csv ticks with err_norm>1m: 0 max |ours-geo| 0 max |golden-geo| there 0
