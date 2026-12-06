@@ -2,7 +2,7 @@
 # Fresh-clone first import (ADR-0005 NV-15, Migration Plan step 1). Core-rebuild story 041.
 #
 # Usage: tools/ci/fresh_clone_import.sh [--guards] [<project dir>]     (default: this repository)
-#   Run it on a clean clone: no .godot/imported and no *.track.res (a clone may hold the tracked
+#   Run it on a clean clone: no .godot/imported and no *.track.res under assets/ (a clone may hold the tracked
 #   .godot/global_script_class_cache.cfg; that is what a clone has). The native core must already be built
 #   (tools/build_native.sh): the import bakes with it.
 #   1. clean: refuses a project that has been imported (.godot/imported or a *.track.res under it).
@@ -87,7 +87,7 @@ load_check() {  # load_check <tag> <id...>: TrackLoader lines into <LOGS>/<tag>.
 
 # 1. clean
 [ -e "$P/.godot/imported" ] && { problem "not a clean clone: $P/.godot/imported exists"; finish ""; }
-left=$(find "$P" -path "$P/.git" -prune -o -name '*.track.res' -print | head -n 1)
+left=$(find "$P/assets" -name '*.track.res' 2>/dev/null | head -n 1)  # packages live under assets/ (ADR-0005 section 1); prototypes/ are nested projects Godot does not scan
 [ -z "$left" ] || { problem "not a clean clone: $left exists"; finish ""; }
 if [ -d "$P/.godot" ]; then echo "FRESH_CLONE STATE .godot holds: $(ls -A "$P/.godot" | tr '\n' ' ')"; else echo "FRESH_CLONE STATE no .godot"; fi
 ids=()
