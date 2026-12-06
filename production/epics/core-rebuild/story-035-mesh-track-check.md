@@ -54,14 +54,13 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Changed by /dev-story (commit d051d34).*
 
-- `tools/track_check_mesh.gd` (new)
-- `tools/regression.sh` (mesh track_check lines)
-- `tests/integration/course/mesh_track_check_test.gd` (new)
-- `production/qa/evidence/core-rebuild-story-035/` (outputs)
-
----
+- `tools/track_check_mesh.gd` (new): the mesh track_check. It reuses the CourseBuilder lines as `builder.<id>` and adds the sampled `mesh.*` checks: load, route_tables, span_next, hint_arrays, step_up (the route line, FAIL), step_up_road (the rest of the road surface, WARN), slope (NOT_ASSESSED until the optional `TrackImportLimits.ground_max_slope_deg` exists), key_groups, main_gate_gap and main_gate_turn (WARN). It also builds the broken copies `--remove-gate` and `--ledge`
+- `tools/track_check_mesh.json` (new): the AC4/AC5 proposal thresholds (3 key groups, 25 m, 45 deg)
+- `tools/regression.sh`: adds the `track_check_mesh` check, one line per track; the total is now 11
+- `tests/integration/course/mesh_track_check_test.gd` (new, 17 tests)
+- `production/qa/evidence/core-rebuild-story-035/` (README gate table, tool outputs, gates, mutation)
 
 ## QA Test Cases
 
