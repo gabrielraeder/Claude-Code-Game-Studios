@@ -1,0 +1,74 @@
+# Classify the I9 FAIL wall triangles of the blend source (Godot axes).
+import json, math, sys, collections
+src=json.load(open(sys.argv[1]))
+def sub(a,b): return (a[0]-b[0],a[1]-b[1],a[2]-b[2])
+def cross(a,b): return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+def dot(a,b): return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+def norm(a): return math.sqrt(dot(a,a))
+samples=[]
+for r in src['routes']:
+    p=r['points']; pts=[tuple(p[i:i+3]) for i in range(0,len(p),3)]
+    closed=r['closed'] or r['kind']=='main'; n=len(pts); segs=n if closed else n-1
+    for i in range(segs):
+        a=pts[i]; b=pts[(i+1)%n]; d=norm(sub(b,a)); st=max(1,math.ceil(d))
+        for k in range(st): u=k/st; samples.append(tuple(a[j]+(b[j]-a[j])*u for j in range(3)))
+    if not closed: samples.append(pts[-1])
+C=30.0; bk=collections.defaultdict(list)
+for s in samples: bk[(math.floor(s[0]/C),math.floor(s[2]/C))].append(s)
+W=[]
+for w in src['walls']:
+    t=w['tris']
+    for i in range(0,len(t),9):
+        a,b,c=tuple(t[i:i+3]),tuple(t[i+3:i+6]),tuple(t[i+6:i+9])
+        n=cross(sub(c,a),sub(b,a)); l=norm(n)
+        if l<=1e-12: continue
+        n=(n[0]/l,n[1]/l,n[2]/l); ce=tuple((a[j]+b[j]+c[j])/3 for j in range(3))
+        W.append((w['wall'],ce,n,min(a[1],b[1],c[1]),max(a[1],b[1],c[1])))
+wb=collections.defaultdict(list)
+for idx,(_,ce,_,_,_) in enumerate(W): wb[(math.floor(ce[0]),math.floor(ce[2]))].append(idx)
+def judge(ce,n,dylim=5.0,dlim=30.0):
+    h=(math.floor(ce[0]/C),math.floor(ce[2]/C)); front=False; anyin=False; best=None
+    for dx in (-1,0,1):
+        for dz in (-1,0,1):
+            for p in bk.get((h[0]+dx,h[1]+dz),[]):
+                d=sub(p,ce); dist=norm(d)
+                hd=math.hypot(d[0],d[2])
+                if best is None or hd<best[0]: best=(hd,d[1],dot(d,n)>0)
+                if abs(d[1])<=dylim and dist<=dlim:
+                    anyin=True; front=front or dot(d,n)>0
+    return front,anyin,best
+cls=collections.Counter(); ex=collections.defaultdict(list); fails=[]
+for idx,(wall,ce,n,ylo,yhi) in enumerate(W):
+    front,anyin,best=judge(ce,n)
+    if front: continue
+    fails.append(idx)
+    # partner: opposite-facing wall tri whose centre lies within 1.5 m in front of/behind this one
+    partner=False
+    for dx in (-2,-1,0,1,2):
+        for dz in (-2,-1,0,1,2):
+            for j in wb.get((math.floor(ce[0])+dx,math.floor(ce[2])+dz),[]):
+                if j==idx: continue
+                _,c2,n2,_,_=W[j]
+                if dot(n,n2)<-0.9 and norm(sub(c2,ce))<1.5 and abs(c2[1]-ce[1])<1.0:
+                    partner=True; break
+            if partner: break
+        if partner: break
+    if best is None: k='A no route sample within 30 m horizontally (cell search)'
+    elif not anyin:
+        k='B route within 30 m horizontally but |dy|>5 (or 3D >30)' if best[0]<=30 else 'A no route sample within 30 m horizontally'
+    else: k='C route samples in range only behind'
+    k+=(' / back-to-back partner' if partner else ' / no partner')
+    cls[k]+=1
+    if len(ex[k])<4: ex[k].append((wall,tuple(round(v,2) for v in ce),'n',tuple(round(v,2) for v in n),'nearest h/dy/front',None if best is None else (round(best[0],2),round(best[1],2),best[2]),'y',round(ylo,2),round(yhi,2)))
+print('I9 FAIL total',len(fails))
+for k,v in sorted(cls.items()): print(v,k)
+for k in ex:
+    print(k); [print('   ',e) for e in ex[k]]
+# how would flipping fare
+flipok=0
+for idx in fails:
+    wall,ce,n,_,_=W[idx]; f,_,_=judge(ce,(-n[0],-n[1],-n[2]))
+    flipok+=f
+print('FAIL tris that would PASS if flipped:',flipok,'of',len(fails))
+# heights of FAIL tris relative to ground floor
+ys=sorted(W[i][1][1] for i in fails); print('FAIL centre y min/median/max',round(ys[0],2),round(ys[len(ys)//2],2),round(ys[-1],2))

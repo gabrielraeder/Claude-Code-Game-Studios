@@ -1,0 +1,38 @@
+# Option 3 for the I9 proposal: for each I9-FAIL wall tri (route metric, 30 m, |dy|<=5), the nearest GROUND tri
+# centroid in front (|dy|<=5), and whether ground also lies BEHIND within 30 m (would a flipped wall still pass?).
+import json, math, sys, collections
+src=sys.argv[1]; i9=sys.argv[2]
+code=open(i9).read().split('cls=collections.Counter()')[0]
+exec(code)
+G=[]
+for g in src["ground"]:
+    t=g['tris']
+    for i in range(0,len(t),9):
+        G.append(((t[i]+t[i+3]+t[i+6])/3,(t[i+1]+t[i+4]+t[i+7])/3,(t[i+2]+t[i+5]+t[i+8])/3))
+CG=5.0; gb=collections.defaultdict(list)
+for p in G: gb[(math.floor(p[0]/CG),math.floor(p[2]/CG))].append(p)
+def nearest(ce,n,sign,R=80.0):
+    best=1e9; h=(math.floor(ce[0]/CG),math.floor(ce[2]/CG)); r=int(R/CG)+1
+    for dx in range(-r,r+1):
+        for dz in range(-r,r+1):
+            for p in gb.get((h[0]+dx,h[1]+dz),()):
+                d=sub(p,ce)
+                if abs(d[1])>5.0 or sign*dot(d,n)<=0: continue
+                l=norm(d)
+                if l<best: best=l
+    return best
+hist=collections.Counter(); both=0; fails=0; mx=0
+for idx,(wall,ce,n,ylo,yhi) in enumerate(W):
+    front,_,_=judge(ce,n)
+    if front: continue
+    fails+=1
+    f=nearest(ce,n,1,30.0); b=nearest(ce,n,-1,30.0)
+    hist['front ground <=5' if f<=5 else '<=10' if f<=10 else '<=30' if f<=30 else '>30']+=1
+    if f<=30 and b<=30: both+=1
+print('route-metric FAIL',fails); print('nearest front ground centroid:',dict(hist)); print('also ground behind within 30 m:',both)
+# power: all walls, ground metric at 30 m
+nf=0; nb=0
+for idx,(wall,ce,n,ylo,yhi) in enumerate(W):
+    if nearest(ce,n,1,30.0)>30: nf+=1
+    if nearest(ce,n,-1,30.0)<=30: nb+=1
+print('all walls',len(W),'no ground in front within 30 m:',nf,'ground behind within 30 m:',nb)

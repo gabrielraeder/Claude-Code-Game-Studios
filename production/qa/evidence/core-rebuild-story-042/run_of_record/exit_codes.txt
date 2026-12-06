@@ -1,0 +1,8 @@
+blend_source 0
+legacy_to_blend 0
+track_build 1
+compare_waived 0
+compare_shipped 1
+audit 0
+planted_save 0
+audit_planted 1

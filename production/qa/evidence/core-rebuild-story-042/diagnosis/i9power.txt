@@ -1,0 +1,8 @@
+walls 27202 front max (finite) 70.51 no front sample within 120 m 0
+L=30: FAIL as authored 1502; a flipped wall caught 12182 of 27202 (44.8%)
+L=50: FAIL as authored 351; a flipped wall caught 8162 of 27202 (30.0%)
+L=70: FAIL as authored 290; a flipped wall caught 5908 of 27202 (21.7%)
+L=71: FAIL as authored 0; a flipped wall caught 5837 of 27202 (21.5%)
+L=75: FAIL as authored 0; a flipped wall caught 5567 of 27202 (20.5%)
+L=76: FAIL as authored 0; a flipped wall caught 5484 of 27202 (20.2%)
+L=80: FAIL as authored 0; a flipped wall caught 5208 of 27202 (19.1%)

@@ -1,0 +1,1 @@
+generator closed length 1145.8748, 922 points; exporter resampled 1146 points, closed length 1145.7290; delta -0.1458 m

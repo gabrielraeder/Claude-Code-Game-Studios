@@ -1,0 +1,27 @@
+# Ground heights under the main route near main sample 972 (I16 FAIL), generator data, Godot axes.
+import json, math, sys
+src = json.load(open(sys.argv[1]))
+tris=[]
+for g in src['ground']:
+    t=g['tris']
+    for i in range(0,len(t),9): tris.append((g['surface'],t[i:i+9]))
+def heights(x,z):
+    out=[]
+    for s,t in tris:
+        ax,ay,az,bx,by,bz,cx,cy,cz=t
+        d=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz)
+        if abs(d)<1e-12: continue
+        l1=((bz-cz)*(x-cx)+(cx-bx)*(z-cz))/d; l2=((cz-az)*(x-cx)+(ax-cx)*(z-cz))/d; l3=1-l1-l2
+        if min(l1,l2,l3)>=-1e-6: out.append((round(l1*ay+l2*by+l3*cy,3),s))
+    return sorted(set(out))
+r=[r for r in src['routes'] if r['id']=='main'][0]; p=r['points']; pts=[tuple(p[i:i+3]) for i in range(0,len(p),3)]
+# find route points near target
+tx,tz=-20.07,76.945
+best=min(range(len(pts)),key=lambda i:(pts[i][0]-tx)**2+(pts[i][2]-tz)**2)
+for i in range(best-3,best+3):
+    q=pts[i%len(pts)]; print(i, tuple(round(v,3) for v in q), heights(q[0],q[2]))
+# along the segment, every 0.25 m
+a=pts[best-1];b=pts[best+1]
+for k in range(0,9):
+    u=k/8; x=a[0]+(b[0]-a[0])*u; z=a[2]+(b[2]-a[2])*u; y=a[1]+(b[1]-a[1])*u
+    print('  u',u,round(x,2),round(y,2),round(z,2),heights(x,z))

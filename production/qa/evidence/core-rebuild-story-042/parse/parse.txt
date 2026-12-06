@@ -1,0 +1,23 @@
+# HEAD 1a538ee352ab1ad9ff88d537b4b6bbce0f666662 2026-12-06 06:01:53
+ M tools/core_greps.sh
+ M tools/parity/parity_config.json
+?? tests/integration/drive_test/drive_test_package_test.gd.uid
+?? tests/integration/drive_test/package_drive_check.gd.uid
+?? tests/integration/pipeline/castle_bootstrap_test.gd
+?? tests/integration/pipeline/castle_bootstrap_test.gd.uid
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+?? tools/blender/legacy_blend_audit.py
+?? tools/blender/legacy_to_blend.py
+?? tools/legacy_blend_compare.gd
+?? tools/legacy_blend_compare.gd.uid
+?? tools/legacy_blend_source.gd
+?? tools/legacy_blend_source.gd.uid
+# ---
+ok: res://tests/integration/pipeline/castle_bootstrap_test.gd
+ok: res://tools/legacy_blend_compare.gd
+ok: res://tools/legacy_blend_source.gd
+ok: bash -n tools/core_greps.sh
+ok: bash -n production/qa/evidence/core-rebuild-story-042/run_of_record/run_of_record.sh
+ok: bash -n production/qa/evidence/core-rebuild-story-042/gates.sh
+ok: python ast tools/blender/legacy_to_blend.py
+ok: python ast tools/blender/legacy_blend_audit.py

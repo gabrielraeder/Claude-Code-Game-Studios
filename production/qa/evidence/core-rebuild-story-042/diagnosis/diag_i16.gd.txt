@@ -1,0 +1,61 @@
+extends SceneTree
+# Story 042 diagnosis (scratch, not shipped): I16 on the imported glb vs the generator bake, at the failing samples.
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Builder = preload("res://src/core/course/course_builder.gd")
+
+func _initialize() -> void:
+	var glb: String = "res://assets/tracks/core/castle_circuit/castle_circuit.glb"
+	var doc: GLTFDocument = GLTFDocument.new()
+	var state: GLTFState = GLTFState.new()
+	var err: int = doc.append_from_file(ProjectSettings.globalize_path(glb), state, GLTFDocument.IMPORT_FLAG_FORCE_DISABLE_MESH_COMPRESSION)
+	print("DIAG append ", err)
+	var root: Node = doc.generate_scene(state)
+	var ctx: Dictionary = _PostImport.load_context(glb)
+	var data: TrackCollisionData = _Baker.parse_collision(root, ctx)
+	var a: CourseAuthoring = _Baker.parse_authoring(root)
+	root.free()
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var q1: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(data, surfaces, walls, 10.0)
+	print("DIAG pipeline query ", q1.problem)
+	var src: Dictionary = Bake.load_doc("res://build/legacy_tracks/castle_circuit.json")
+	var baked: Bake.BakeResult = Bake.bake_doc(src, surfaces, walls)
+	var q2: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
+	print("DIAG generator query ", q2.problem)
+	# identical ground?
+	var same: bool = data.ground_faces.size() == baked.data.ground_faces.size()
+	var diff: int = 0
+	print("DIAG ground faces pipeline %d generator %d" % [data.ground_faces.size(), baked.data.ground_faces.size()])
+	var settings: CourseBuildSettings = ctx[_BakeChecks.CTX_BUILD_SETTINGS]
+	var cursor := QueryCursor.new()
+	var hit := GroundHit.new()
+	for route in a.routes:
+		if route.kind == &"item":
+			continue
+		var closed: bool = route.closed or route.kind == &"main"
+		var samples: PackedVector3Array = _BakeChecks.densify(route.points, closed, settings.sample_spacing_m)
+		var bad: int = 0
+		for i in samples.size():
+			var p: Vector3 = samples[i]
+			var from: Vector3 = p + Vector3.UP * settings.ground_cast_up_m
+			var l: float = settings.ground_cast_up_m + settings.ground_cast_down_m
+			var g1: bool = q1.query.cast_ground(cursor, from, Vector3.DOWN, l, _Builder.BAKE_T, hit)
+			var y1: float = hit.point.y if g1 else NAN
+			var c1: int = hit.collider_id if g1 else -9
+			var g2: bool = q2.query.cast_ground(cursor, from, Vector3.DOWN, l, _Builder.BAKE_T, hit)
+			var y2: float = hit.point.y if g2 else NAN
+			var c2: int = hit.collider_id if g2 else -9
+			if g1 and c1 == 0 and y1 < p.y - 1.0 or g2 and c2 == 0 and y2 < p.y - 1.0:
+				bad += 1
+				var offs: PackedStringArray = PackedStringArray()
+				for o: Vector3 in [Vector3(0.001, 0, 0), Vector3(-0.001, 0, 0), Vector3(0, 0, 0.001), Vector3(0, 0, -0.001)]:
+					var g3: bool = q1.query.cast_ground(cursor, from + o, Vector3.DOWN, l, _Builder.BAKE_T, hit)
+					offs.append("%.3f" % (hit.point.y if g3 else NAN))
+				print("DIAG route %s sample %d at %s (godot) y_route %.3f: pipeline hit %.4f (collider %d), generator hit %.4f (collider %d); pipeline at +-1 mm x/z: %s" % [route.id, i, p, p.y, y1, c1, y2, c2, ", ".join(offs)])
+		print("DIAG route %s: %d samples, %d where the cast falls more than 1 m below the route point" % [route.id, samples.size(), bad])
+	q1.query.dispose()
+	q2.query.dispose()
+	quit(0)

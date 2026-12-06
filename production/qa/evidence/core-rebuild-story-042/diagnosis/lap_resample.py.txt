@@ -1,0 +1,18 @@
+# Explain compare's "lap_length -0.1458 m": replicate export_track.py _resample (float64) on the blend-source main route.
+import json, math, sys
+MIN=float(sys.argv[2]); s=json.load(open(sys.argv[1]))
+r=[r for r in s['routes'] if r['id']=='main'][0]; p=r['points']; pts=[tuple(p[i:i+3]) for i in range(0,len(p),3)]
+def L(a,b): return math.dist(a,b)
+gen=sum(L(pts[i],pts[(i+1)%len(pts)]) for i in range(len(pts)))
+chain=pts+[pts[0]]; clean=[chain[0]]
+for q in chain[1:]:
+    if L(q,clean[-1])>MIN: clean.append(q)
+cum=[0.0]
+for a,b in zip(clean,clean[1:]): cum.append(cum[-1]+L(a,b))
+n=max(1,int(round(cum[-1]/1.0))); out=[]; j=0
+for i in range(n):
+    t=min(i*cum[-1]/n,cum[-1])
+    while j<len(clean)-2 and cum[j+1]<=t+MIN: j+=1
+    a,b=clean[j],clean[j+1]; u=(t-cum[j])/(cum[j+1]-cum[j]); out.append(tuple(a[k]+(b[k]-a[k])*u for k in range(3)))
+res=sum(L(out[i],out[(i+1)%len(out)]) for i in range(len(out)))
+print('generator closed length %.4f, %d points; exporter resampled %d points, closed length %.4f; delta %+.4f m'%(gen,len(pts),len(out),res,res-gen))

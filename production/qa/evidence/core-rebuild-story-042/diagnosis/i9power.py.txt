@@ -1,0 +1,24 @@
+# I9 power by limit: for every wall tri, the nearest route sample in front and behind (|dy|<=5), any distance up to 120 m.
+# A wall PASSes at limit L if front<=L. A flipped wall is caught at L if back>L (no sample in its new front).
+import json, math, sys, collections
+code=open(sys.argv[2]).read().split('cls=collections.Counter()')[0]
+exec(code)
+CS=10.0; sb=collections.defaultdict(list)
+for s in samples: sb[(math.floor(s[0]/CS),math.floor(s[2]/CS))].append(s)
+def near(ce,n,sign,R=120.0):
+    best=1e9; h=(math.floor(ce[0]/CS),math.floor(ce[2]/CS)); r=int(R/CS)+1
+    for dx in range(-r,r+1):
+        for dz in range(-r,r+1):
+            for p in sb.get((h[0]+dx,h[1]+dz),()):
+                d=sub(p,ce)
+                if abs(d[1])>5.0 or sign*dot(d,n)<=0: continue
+                l=norm(d)
+                if l<best: best=l
+    return best
+F=[];B=[]
+for (wall,ce,n,ylo,yhi) in W:
+    F.append(near(ce,n,1)); B.append(near(ce,n,-1))
+print('walls',len(W),'front max (finite)',round(max(f for f in F if f<1e9),3),'no front sample within 120 m',sum(1 for f in F if f>=1e9))
+for L in (30.0,50.0,70.0,71.0,75.0,76.0,80.0):
+    fail=sum(1 for f in F if f>L); caught=sum(1 for b in B if b>L)
+    print('L=%.0f: FAIL as authored %d; a flipped wall caught %d of %d (%.1f%%)'%(L,fail,caught,len(W),100.0*caught/len(W)))

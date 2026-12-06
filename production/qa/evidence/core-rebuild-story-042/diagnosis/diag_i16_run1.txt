@@ -1,0 +1,11 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+DIAG append 0
+DIAG pipeline query 
+DIAG generator query 
+DIAG ground faces pipeline 180693 generator 180693
+DIAG route drawbridge: 235 samples, 0 where the cast falls more than 1 m below the route point
+DIAG route main sample 971 at (-20.15239, 5.807391, 77.94057) (godot) y_route 5.807: pipeline hit -0.0500 (collider 0), generator hit -0.0500 (collider 0); pipeline at +-1 mm x/z: 5.807, 5.807, 5.807, 5.807
+DIAG route main: 1146 samples, 1 where the cast falls more than 1 m below the route point
+DIAG route secret_passage: 53 samples, 0 where the cast falls more than 1 m below the route point
+DIAG route village_lane: 205 samples, 0 where the cast falls more than 1 m below the route point

@@ -1,0 +1,26 @@
+# For each I9 FAIL wall triangle: the nearest route sample in FRONT of it (|dy| <= 5 m), any distance; and the
+# main-path segment whose wall it is (nearest centre-line point, its opening flag and wall offsets).
+import json, math, sys, collections
+src=json.load(open(sys.argv[1])); ex=json.load(open(sys.argv[2]))
+exec(open(sys.argv[3]).read().split('cls=collections.Counter()')[0].split("src=json.load(open(sys.argv[1]))",1)[1])
+main=[p for p in ex['paths'] if p['id']=='main'][0]
+mp=main['points']; mpts=[(mp[i],mp[i+1]) for i in range(0,len(mp),2)] if not isinstance(mp[0],list) else [(q[0],q[1]) for q in mp]
+print('main points', len(mpts), 'opening len', len(main['opening']), 'wall_pos len', len(main['wall_pos']))
+allf=[]; hist=collections.Counter(); op=collections.Counter(); far=[]
+for idx,(wall,ce,n,ylo,yhi) in enumerate(W):
+    front,anyin,best=judge(ce,n)
+    if front: continue
+    bestf=1e9
+    for s in samples:
+        d=sub(s,ce)
+        if abs(d[1])<=5.0 and dot(d,n)>0: bestf=min(bestf,norm(d))
+    allf.append(bestf); hist[('<=30' if bestf<=30 else '30-50' if bestf<=50 else '50-75' if bestf<=75 else '>75')]+=1
+    # nearest main centre-line point (2D x,z)
+    k=min(range(len(mpts)),key=lambda i:(mpts[i][0]-ce[0])**2+(mpts[i][1]-ce[2])**2)
+    o=main['opening'][k] if k<len(main['opening']) else -1
+    op[(o, 'wall_pos>30' if main['wall_pos'][k]>30 else '', 'wall_neg>30' if main['wall_neg'][k]>30 else '')]+=1
+    if bestf>75 and len(far)<8: far.append((tuple(round(v,1) for v in ce),round(bestf,1),k,o,main['wall_pos'][k],main['wall_neg'][k]))
+print('nearest in-front route sample (dy<=5):',dict(hist))
+print('nearest main point: (opening flag, wide offsets):',dict(op))
+print('far examples',far)
+print('front distance max %.3f min %.3f' % (max(allf), min(allf)))

@@ -1,0 +1,4 @@
+route-metric FAIL 1502
+nearest front ground centroid: {'<=30': 825, '>30': 677}
+also ground behind within 30 m: 704
+all walls 27202 no ground in front within 30 m: 677 ground behind within 30 m: 22092
