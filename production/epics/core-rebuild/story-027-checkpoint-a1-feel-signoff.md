@@ -69,7 +69,7 @@
 
 - `tools/drive_test/drive_test.gd`, `tools/drive_test/drive_test.tscn` (new): windowed debug drive scene and its capture mode (tool, not shipping)
 - `tests/integration/drive_test/drive_test_scene_test.gd` (new): smoke test (both tracks load, both karts step, vehicle switch, argument parser)
-- `production/qa/evidence/core-rebuild-story-027/` (new): 19 screenshots, `logs/`, `README.md`, `gates/` (with `README.md`), `stamp.txt`
+- `production/qa/evidence/core-rebuild-story-027/` (new): 19 screenshots, `run-logs/`, `README.md`, `gates/` (with `README.md`), `stamp.txt`
 - `production/qa/evidence/core-rebuild-story-027-evidence.md` (new): the owner's sign-off form (unsigned)
 
 ---

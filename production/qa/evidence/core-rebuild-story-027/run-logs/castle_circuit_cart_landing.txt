@@ -1,0 +1,6 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+[drive_test] track castle_circuit vehicle cart dll debug surfaces boost_pad,grass,mud,road,shallows,slick,trick_ramp
+[drive_test] capture landing on castle_circuit cart ramp at s 907.9
+[drive_test] CAPTURE landing -> production/qa/evidence/core-rebuild-story-027/castle_circuit_cart_landing.png err 0 tick 228 speed 25.85 surface road air 0.67 s ramp at s 907.9

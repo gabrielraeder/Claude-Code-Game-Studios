@@ -5,7 +5,7 @@ Story: `production/epics/core-rebuild/story-027-checkpoint-a1-feel-signoff.md`. 
 
 Every picture was made by the drive scene's capture mode (`tools/drive_test/drive_test.gd`): a windowed run at
 1280x720 drives scripted inputs to the moment, saves the viewport and quits. One run at a time, inside the Godot lock.
-The run log of each picture is in `logs/` (the `[drive_test] CAPTURE` line gives the tick, speed, surface, airtime and
+The run log of each picture is in `run-logs/` (copies of the ignored `logs/` folder the capture script writes) (the `[drive_test] CAPTURE` line gives the tick, speed, surface, airtime and
 note). `stamp.txt` hashes the files the pictures prove.
 
 Reproduce one picture (from the repository root; needs `build/legacy_tracks/*.json`):
@@ -57,7 +57,7 @@ Dungeon: road, rubble, sand, slick, boost_pad, trick_ramp). Every kind present h
 
 ## Runs
 
-The six vehicle shots are from the second capture batch (`logs/`); the 13 surface shots from the final passes after two
+The six vehicle shots are from the second capture batch (`run-logs/` (copies of the ignored `logs/` folder the capture script writes)); the 13 surface shots from the final passes after two
 fixes that only touch surface shots (the stand-on triangle must face up, so a ramp's side face is never picked; a raised
 camera, because the first mud picture hid the kart behind a wall). The final `drive_test.gd` reproduces the vehicle
 shots unchanged (neither fix runs for them). Gates: `gates/README.md`.
