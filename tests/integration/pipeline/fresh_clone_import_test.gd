@@ -19,6 +19,8 @@ extends GdUnitTestSuite
 ##
 ## One copy and one script run serve the whole suite (before()): three --import passes take minutes. The copy
 ## takes only what an import needs (COPY_PATHS) from the working tree, so the suite tests the files on disk.
+## The whole-run verdict is the last test: gdUnit stops a suite at its first failing test, so each specific test
+## comes first and a mutant is reported by the test that names what it breaks.
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const Tools = preload("res://tests/integration/pipeline/pipeline_test_tools.gd")
@@ -114,8 +116,6 @@ func test_one_import_on_a_clean_copy_bakes_the_test_track_and_the_loader_loads_i
 		.starts_with("FRESH_CLONE TRACK %s PASS TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed" % TRACK_ID)
 	assert_str(_line(_run, "FRESH_CLONE LOAD %s " % TRACK_ID)).override_failure_message(_why(_run)) \
 		.is_equal("FRESH_CLONE LOAD %s OK visual=yes" % TRACK_ID)
-	assert_str(_line(_run, "FRESH_CLONE RESULT ")).override_failure_message(_why(_run)).starts_with("FRESH_CLONE RESULT PASS")
-	assert_int(_run.get("code", -1)).override_failure_message(_why(_run)).is_equal(0)
 
 
 func test_a_project_imported_before_is_refused_as_not_clean() -> void:
@@ -169,3 +169,10 @@ func test_a_failing_track_writes_no_package_and_prints_result_fail() -> void:
 func test_a_refused_reimport_removes_the_old_package() -> void:
 	assert_str(_line(_run, "FRESH_CLONE GUARD refused_reimport_removes_package ")).override_failure_message(_why(_run)) \
 		.starts_with("FRESH_CLONE GUARD refused_reimport_removes_package PASS %s: TRACK_IMPORT RESULT FAIL" % TRACK_ID)
+
+
+# --- the whole run (last: see the header) ------------------------------------------------------------------------
+
+func test_the_whole_run_passes_with_every_guard() -> void:
+	assert_str(_line(_run, "FRESH_CLONE RESULT ")).override_failure_message(_why(_run)) 		.starts_with("FRESH_CLONE RESULT PASS 1 track(s) baked by one --import and loaded; 4 guards pass")
+	assert_int(_run.get("code", -1)).override_failure_message(_why(_run)).is_equal(0)
