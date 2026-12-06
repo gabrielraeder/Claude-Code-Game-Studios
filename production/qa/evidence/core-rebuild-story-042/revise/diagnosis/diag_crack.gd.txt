@@ -1,0 +1,216 @@
+extends SceneTree
+# Story 042 revise, LP11 (scratch diagnosis, retained as evidence): is main sample 971 on a crack or a true shared edge?
+# Compares bit for bit the vertices of every ground triangle whose XZ projection holds the sample, in the package
+# parse (glb) and the generator bake; sweeps the miss band across the edge; reads the sample's CourseData fields.
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const Compare = preload("res://tools/legacy_blend_compare.gd")
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Builder = preload("res://src/core/course/course_builder.gd")
+
+const P: Vector3 = Vector3(-20.15239, 5.807391, 77.94057)
+
+
+func _initialize() -> void:
+	var glb: String = "res://assets/tracks/core/castle_circuit/castle_circuit.glb"
+	var root: Node = Compare.load_glb(glb)
+	var ctx: Dictionary = _PostImport.load_context(glb)
+	ctx[_BakeChecks.CTX_BUILD_SETTINGS] = Bake.legacy_settings("castle_circuit")
+	var data: TrackCollisionData = _Baker.parse_collision(root, ctx)
+	var a: CourseAuthoring = _Baker.parse_authoring(root)
+	root.free()
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var src: Dictionary = Bake.load_doc("res://build/legacy_tracks/castle_circuit.json")
+	var baked: Bake.BakeResult = Bake.bake_doc(src, surfaces, walls)
+	# The exact I16 sample point (densify of the authored main route, as check_i16_climbable does).
+	var settings: CourseBuildSettings = ctx[_BakeChecks.CTX_BUILD_SETTINGS]
+	var p: Vector3 = P
+	for route in a.routes:
+		if route.kind == &"main":
+			var smp: PackedVector3Array = _BakeChecks.densify(route.points, true, settings.sample_spacing_m)
+			p = smp[971]
+			print("CRACK i16 sample 971 exact: %s bytes %s" % [_v(p), PackedVector3Array([p]).to_byte_array().hex_encode()])
+	var tri_pkg: Array = _tris_at(data, p, "package")
+	var tri_gen: Array = _tris_at(baked.data, p, "generator")
+	_shared(data, tri_pkg, "package")
+	_shared(baked.data, tri_gen, "generator")
+	# Neighbourhood: every ground vertex within 0.5 m (XZ) of p; distinct positions and near-duplicates (cracks).
+	_near_vertices(data, p, "package")
+	# Miss band: offsets across the edge (perpendicular in XZ) in both queries.
+	var q1: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(data, surfaces, walls, 10.0)
+	var q2: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
+	var perp: Vector3 = Vector3(1, 0, 0)
+	if tri_pkg.size() == 2:
+		var e: PackedVector3Array = _edge(data, tri_pkg[0], tri_pkg[1])
+		if e.size() == 2:
+			var d: Vector3 = e[1] - e[0]
+			perp = Vector3(-d.z, 0, d.x).normalized()
+			print("CRACK edge direction (xz) %s perp %s" % [_v(Vector3(d.x, 0, d.z).normalized()), _v(perp)])
+	var cursor := QueryCursor.new()
+	var hit := GroundHit.new()
+	var up_m: float = settings.ground_cast_up_m
+	var l: float = up_m + settings.ground_cast_down_m
+	for off: float in [0.0, 1e-7, -1e-7, 1e-6, -1e-6, 1e-5, -1e-5, 1e-4, -1e-4, 1e-3, -1e-3]:
+		var from: Vector3 = p + perp * off + Vector3.UP * up_m
+		var g1: bool = q1.query.cast_ground(cursor, from, Vector3.DOWN, l, _Builder.BAKE_T, hit)
+		var y1: float = hit.point.y if g1 else NAN
+		var g2: bool = q2.query.cast_ground(cursor, from, Vector3.DOWN, l, _Builder.BAKE_T, hit)
+		var y2: float = hit.point.y if g2 else NAN
+		print("CRACK band offset %+.7f m across the edge: package y %.4f, generator y %.4f" % [off, y1, y2])
+	# Along the edge: does the whole edge miss, or only this spot?
+	if tri_pkg.size() == 2:
+		var e2: PackedVector3Array = _edge(data, tri_pkg[0], tri_pkg[1])
+		if e2.size() == 2:
+			var misses: int = 0
+			var n: int = 200
+			for k in n + 1:
+				var t: float = float(k) / n
+				var q: Vector3 = e2[0].lerp(e2[1], t)
+				var g: bool = q1.query.cast_ground(cursor, Vector3(q.x, p.y + up_m, q.z), Vector3.DOWN, l, _Builder.BAKE_T, hit)
+				if not g or hit.point.y < p.y - 1.0:
+					misses += 1
+			print("CRACK along the shared edge (%d casts on the edge line, package): %d miss the deck" % [n + 1, misses])
+			# The line through p parallel to the edge (p's own offset from it), 4001 casts over the edge's length.
+			var m2: int = 0
+			var first: String = ""
+			for k in 4001:
+				var t2: float = float(k) / 4000.0 - 0.5
+				var q2p: Vector3 = p + (e2[1] - e2[0]) * t2
+				var g2b: bool = q1.query.cast_ground(cursor, Vector3(q2p.x, p.y + up_m, q2p.z), Vector3.DOWN, l, _Builder.BAKE_T, hit)
+				if not g2b or hit.point.y < q2p.y - 1.0:
+					m2 += 1
+					if first.is_empty():
+						first = _v(q2p)
+			print("CRACK parallel line through the sample (4001 casts, package): %d miss the deck (first %s)" % [m2, first])
+			# A 41 x 41 grid of float32 neighbours around p (x and z stepped by one ulp each).
+			var gm: int = 0
+			var ux: float = 1.9073486e-6
+			var uz: float = 7.6293945e-6
+			for i in range(-20, 21):
+				for j in range(-20, 21):
+					var g3b: bool = q1.query.cast_ground(cursor, Vector3(p.x + i * ux, p.y + up_m, p.z + j * uz), Vector3.DOWN, l, _Builder.BAKE_T, hit)
+					if not g3b or hit.point.y < p.y - 1.0:
+						gm += 1
+			print("CRACK 41x41 float32-ulp grid around the sample (package): %d of 1681 miss the deck" % gm)
+			# Every I16 sample of every route in the package query: a centre miss whose +-1 ulp x neighbours both hit.
+	q1.query.dispose()
+	q2.query.dispose()
+	# Ground-derived CourseData at the sample: generator course (.res) and the package course (waived settings).
+	var gen: CourseData = load("res://build/legacy_tracks/castle_circuit_blend_source_course.res") as CourseData
+	_course_fields(gen, p, "generator")
+	var probe: Dictionary = _BakeChecks.check_i11_probe(ctx, data, "")
+	var course: Dictionary = _BakeChecks.check_i15_course(ctx, a, probe["query"], data.movers, "")
+	probe["query"].dispose()
+	_course_fields(course["course"] as CourseData, p, "package")
+	quit(0)
+
+
+func _v(v: Vector3) -> String:
+	return "(%.7f, %.7f, %.7f)" % [v.x, v.y, v.z]
+
+
+## Ground triangles whose XZ projection holds p (barycentric >= -1e-4) and whose plane is within 1 m of p.y.
+func _tris_at(d: TrackCollisionData, p: Vector3, label: String) -> Array:
+	var out: Array = []
+	var f: PackedVector3Array = d.ground_faces
+	for t in f.size() / 3:
+		var a: Vector3 = f[3 * t]
+		var b: Vector3 = f[3 * t + 1]
+		var c: Vector3 = f[3 * t + 2]
+		var bc: Vector3 = _bary(p, a, b, c)
+		if bc.x < -1e-4 or bc.y < -1e-4 or bc.z < -1e-4:
+			continue
+		var y: float = a.y * bc.x + b.y * bc.y + c.y * bc.z
+		if absf(y - p.y) > 1.0:
+			continue
+		out.append(t)
+		print("CRACK %s tri %d surface %d bary (%.9f, %.9f, %.9f) plane y %.6f" % [label, t, d.surface_of_face[t], bc.x, bc.y, bc.z, y])
+		for k in 3:
+			var v: Vector3 = f[3 * t + k]
+			print("CRACK %s tri %d v%d %s bytes %s" % [label, t, k, _v(v), PackedVector3Array([v]).to_byte_array().hex_encode()])
+	return out
+
+
+## XZ barycentric coordinates of p in (a, b, c), in double precision.
+func _bary(p: Vector3, a: Vector3, b: Vector3, c: Vector3) -> Vector3:
+	var x0: float = a.x; var z0: float = a.z
+	var d: float = (b.z - c.z) * (x0 - c.x) + (c.x - b.x) * (z0 - c.z)
+	if d == 0.0:
+		return Vector3(-1, -1, -1)
+	var l1: float = ((b.z - c.z) * (p.x - c.x) + (c.x - b.x) * (p.z - c.z)) / d
+	var l2: float = ((c.z - a.z) * (p.x - c.x) + (a.x - c.x) * (p.z - c.z)) / d
+	return Vector3(l1, l2, 1.0 - l1 - l2)
+
+
+func _edge(d: TrackCollisionData, t1: int, t2: int) -> PackedVector3Array:
+	var out: PackedVector3Array = PackedVector3Array()
+	for i in 3:
+		for j in 3:
+			if d.ground_faces[3 * t1 + i] == d.ground_faces[3 * t2 + j]:
+				out.append(d.ground_faces[3 * t1 + i])
+	return out
+
+
+func _shared(d: TrackCollisionData, tris: Array, label: String) -> void:
+	if tris.size() != 2:
+		print("CRACK %s: %d triangles hold the sample (not a two-triangle edge case)" % [label, tris.size()])
+		return
+	var e: PackedVector3Array = _edge(d, tris[0], tris[1])
+	var near: int = 0
+	for i in 3:
+		for j in 3:
+			var u: Vector3 = d.ground_faces[3 * tris[0] + i]
+			var w: Vector3 = d.ground_faces[3 * tris[1] + j]
+			if u != w and u.distance_to(w) < 1e-3:
+				near += 1
+	print("CRACK %s tris %d/%d: %d vertices bit-identical, %d vertex pairs within 1 mm but not identical (crack signature)" % [label, tris[0], tris[1], e.size(), near])
+
+
+func _near_vertices(d: TrackCollisionData, p: Vector3, label: String) -> void:
+	var seen: Dictionary = {}
+	var f: PackedVector3Array = d.ground_faces
+	for v in f:
+		if Vector2(v.x - p.x, v.z - p.z).length() < 0.5 and absf(v.y - p.y) < 1.0:
+			seen[v] = int(seen.get(v, 0)) + 1
+	var keys: Array = seen.keys()
+	var close: int = 0
+	for i in keys.size():
+		for j in range(i + 1, keys.size()):
+			if (keys[i] as Vector3).distance_to(keys[j]) < 1e-3:
+				close += 1
+	print("CRACK %s: %d distinct deck vertices within 0.5 m (xz) of the sample, %d distinct pairs closer than 1 mm (unwelded duplicates)" % [label, keys.size(), close])
+	for k in keys:
+		print("CRACK %s vertex %s used by %d triangle corner(s)" % [label, _v(k), seen[k]])
+
+
+func _course_fields(c: CourseData, p: Vector3, label: String) -> void:
+	if c == null:
+		print("CRACK %s course: none" % label)
+		return
+	var r: CourseRoute = c.main_route()
+	var best: int = -1
+	var bd: float = INF
+	for i in r.pos.size():
+		var dd: float = r.pos[i].distance_to(p)
+		if dd < bd:
+			bd = dd
+			best = i
+	for i in range(maxi(best - 1, 0), mini(best + 2, r.pos.size())):
+		print("CRACK %s course main sample %d (%.4f m from the I16 point): pos %s up %s half L/R %.3f/%.3f clear L/R %.3f/%.3f edge_flags %d s_main %.4f" % [label, i,
+				r.pos[i].distance_to(p), _v(r.pos[i]), _v(r.up[i]), r.half_left[i], r.half_right[i], r.clear_left[i], r.clear_right[i], r.edge_flags[i], r.s_main[i]])
+	var along: float = best * r.spacing
+	for k in r.span_kind.size():
+		if r.span_from[k] <= along + r.spacing and r.span_to[k] >= along - r.spacing:
+			print("CRACK %s course span %d kind %d ref %d value %.3f from %.3f to %.3f lat %.3f..%.3f side %d" % [label, k, r.span_kind[k], r.span_ref[k],
+					r.span_value[k], r.span_from[k], r.span_to[k], r.span_lat_lo[k], r.span_lat_hi[k], r.span_side[k]])
+	var rb: int = -1
+	var rd: float = INF
+	for i in c.respawn_pose.size():
+		var dd: float = c.respawn_pose[i].origin.distance_to(p)
+		if dd < rd:
+			rd = dd
+			rb = i
+	if rb >= 0:
+		print("CRACK %s nearest respawn %d at %.3f m: origin %s up %s" % [label, rb, rd, _v(c.respawn_pose[rb].origin), _v(c.respawn_pose[rb].basis.y)])

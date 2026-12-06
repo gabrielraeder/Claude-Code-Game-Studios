@@ -1,0 +1,49 @@
+# d7a20ba7d741846eecaa190f42560e3e9110b6e0
+ M tools/parity/parity_config.json
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+CRACK i16 sample 971 exact: (-20.1523933, 5.8073907, 77.9405746) bytes 1a38a1c125d6b94093e19b42
+CRACK package tri 37098 surface 0 bary (0.815339863, 0.000019228, 0.184640899) plane y 5.807390
+CRACK package tri 37098 v0 (-20.1712475, 5.8142753, 78.1699066) bytes b75ea1c18b0eba40fe569c42
+CRACK package tri 37098 v1 (-21.8682137, 5.6760306, 76.7719727) bytes 1af2aec10ba2b540408b9942
+CRACK package tri 37098 v2 (-20.0689583, 5.7770023, 76.9280090) bytes 3a8da0c134ddb84024db9942
+CRACK package tri 37099 surface 0 bary (0.815358877, 0.184660330, -0.000019228) plane y 5.807390
+CRACK package tri 37099 v0 (-20.1712475, 5.8142753, 78.1699066) bytes b75ea1c18b0eba40fe569c42
+CRACK package tri 37099 v1 (-20.0689583, 5.7770023, 76.9280090) bytes 3a8da0c134ddb84024db9942
+CRACK package tri 37099 v2 (-18.3709621, 5.9225168, 78.3134689) bytes bbf792c14285bd407fa09c42
+CRACK generator tri 36929 surface 0 bary (0.815339863, 0.000019228, 0.184640899) plane y 5.807390
+CRACK generator tri 36929 v0 (-20.1712475, 5.8142753, 78.1699066) bytes b75ea1c18b0eba40fe569c42
+CRACK generator tri 36929 v1 (-21.8682137, 5.6760306, 76.7719727) bytes 1af2aec10ba2b540408b9942
+CRACK generator tri 36929 v2 (-20.0689583, 5.7770023, 76.9280090) bytes 3a8da0c134ddb84024db9942
+CRACK generator tri 36930 surface 0 bary (0.815358877, 0.184660330, -0.000019228) plane y 5.807390
+CRACK generator tri 36930 v0 (-20.1712475, 5.8142753, 78.1699066) bytes b75ea1c18b0eba40fe569c42
+CRACK generator tri 36930 v1 (-20.0689583, 5.7770023, 76.9280090) bytes 3a8da0c134ddb84024db9942
+CRACK generator tri 36930 v2 (-18.3709621, 5.9225168, 78.3134689) bytes bbf792c14285bd407fa09c42
+CRACK package tris 37098/37099: 2 vertices bit-identical, 0 vertex pairs within 1 mm but not identical (crack signature)
+CRACK generator tris 36929/36930: 2 vertices bit-identical, 0 vertex pairs within 1 mm but not identical (crack signature)
+CRACK package: 1 distinct deck vertices within 0.5 m (xz) of the sample, 0 distinct pairs closer than 1 mm (unwelded duplicates)
+CRACK package vertex (-20.1712475, 5.8142753, 78.1699066) used by 6 triangle corner(s)
+CRACK edge direction (xz) (0.0820873, 0.0000000, -0.9966251) perp (0.9966251, 0.0000000, 0.0820873)
+CRACK band offset +0.0000000 m across the edge: package y -0.0500, generator y -0.0500
+CRACK band offset +0.0000001 m across the edge: package y -0.0500, generator y -0.0500
+CRACK band offset -0.0000001 m across the edge: package y -0.0500, generator y -0.0500
+CRACK band offset +0.0000010 m across the edge: package y 5.8074, generator y 5.8074
+CRACK band offset -0.0000010 m across the edge: package y 5.8074, generator y 5.8074
+CRACK band offset +0.0000100 m across the edge: package y 5.8074, generator y 5.8074
+CRACK band offset -0.0000100 m across the edge: package y 5.8074, generator y 5.8074
+CRACK band offset +0.0001000 m across the edge: package y 5.8074, generator y 5.8074
+CRACK band offset -0.0001000 m across the edge: package y 5.8074, generator y 5.8074
+CRACK band offset +0.0010000 m across the edge: package y 5.8075, generator y 5.8075
+CRACK band offset -0.0010000 m across the edge: package y 5.8073, generator y 5.8073
+CRACK along the shared edge (201 casts on the edge line, package): 0 miss the deck
+CRACK parallel line through the sample (4001 casts, package): 6 miss the deck (first (-20.1551304, 5.8083878, 77.9737930))
+CRACK 41x41 float32-ulp grid around the sample (package): 4 of 1681 miss the deck
+CRACK generator course main sample 970 (0.9034 m from the I16 point): pos (-20.2215481, 5.8344078, 78.8409576) up (-0.0620324, 0.9974750, -0.0345794) half L/R 8.000/9.000 clear L/R 8.950/9.079 edge_flags 17 s_main 970.0000
+CRACK generator course main sample 971 (0.0966 m from the I16 point): pos (-20.1444721, 5.8045034, 77.8443909) up (-0.0530321, 0.9980029, -0.0343205) half L/R 8.000/9.000 clear L/R 8.955/9.067 edge_flags 17 s_main 971.0000
+CRACK generator course main sample 972 (1.0966 m from the I16 point): pos (-20.0617371, 5.7746058, 76.8482666) up (-0.0492715, 0.9981909, -0.0344573) half L/R 8.000/9.000 clear L/R 8.957/9.062 edge_flags 17 s_main 972.0000
+CRACK generator nearest respawn 178 at 2.001 m: origin (-19.9797096, 5.7475634, 75.9476929) up (0.0000000, 1.0000000, 0.0000000)
+CRACK package course main sample 970 (0.7869 m from the I16 point): pos (-20.2124844, 5.8309236, 78.7248383) up (-0.0620324, 0.9974750, -0.0345794) half L/R 8.000/9.000 clear L/R 8.950/9.079 edge_flags 17 s_main 970.0000
+CRACK package course main sample 971 (0.2131 m from the I16 point): pos (-20.1349106, 5.8010197, 77.7283020) up (-0.0530321, 0.9980029, -0.0343205) half L/R 8.000/9.000 clear L/R 8.955/9.067 edge_flags 17 s_main 971.0000
+CRACK package course main sample 972 (1.2131 m from the I16 point): pos (-20.0510597, 5.7711229, 76.7322769) up (-0.0528072, 0.9979991, -0.0347736) half L/R 8.000/9.000 clear L/R 8.955/9.067 edge_flags 17 s_main 972.0000
+CRACK package nearest respawn 178 at 2.001 m: origin (-19.9797096, 5.7475634, 75.9476929) up (0.0000000, 1.0000000, 0.0000000)
