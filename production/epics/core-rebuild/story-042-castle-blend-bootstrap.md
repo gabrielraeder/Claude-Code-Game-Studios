@@ -148,4 +148,6 @@ After the LP, QL and engine reviews (`LP1`-`LP11`, `G1`-`G8`, engine 1-7). Story
 
 - G7 (Dungeon Depths replicas, `revise/diagnosis/dungeon_run.txt`, on the story-034 generator bake): I9 0 FAIL at 30 m (largest 26.965 m), I16 0 rises (one cast and five), first corner passes only at the 21.2 m waiver. One line added to each proposal. Replicas, not the importer (Dungeon cannot be bootstrapped until the blend source carries areas, story 061).
 
+**Owner decision (2026-12-06):** D6 settled. The 82 exactly vertical `trick_ramp` faces stay visual-only, as built; the walls-layer and I8-exemption alternatives are dropped. No code change. The known difference stays recorded: tilted ground casts beside the wedge hit these faces in the generator and miss them in the package.
+
 **Open.** D6's drive check (story 050). The engine-programmer measurement story for the `cast_ground` point miss (to be raised by the coordinator).
