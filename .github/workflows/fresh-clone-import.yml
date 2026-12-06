@@ -1,0 +1,73 @@
+# Fresh-clone first import (ADR-0005 NV-15, Migration Plan step 1; core-rebuild story 041).
+# A fresh checkout has no .godot/imported and no *.track.res (gitignored). One headless --import must register
+# the scripts, run the track post-import script and bake and save every committed track's package with no
+# second pass; tools/ci/fresh_clone_import.sh decides it from the anchored TRACK_IMPORT RESULT lines and then
+# runs story 039's import guards on the same throwaway checkout.
+# Written in story 041 and run locally only (a clean `git clone` of the repository); NOT YET RUN ON GITHUB.
+# Windows runner: tools/build_native.sh and the pinned editor are Windows-only in this project today.
+name: fresh-clone-import
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/tracks/core/**"
+      - "assets/data/core/**"
+      - "src/**"
+      - "native/**"
+      - "project.godot"
+      - "tools/ci/**"
+      - "tools/track_import_preset.gd"
+      - "tests/integration/pipeline/fixtures/**"
+      - ".github/workflows/fresh-clone-import.yml"
+  pull_request:
+    paths:
+      - "assets/tracks/core/**"
+      - "assets/data/core/**"
+      - "src/**"
+      - "native/**"
+      - "project.godot"
+      - "tools/ci/**"
+      - "tools/track_import_preset.gd"
+      - "tests/integration/pipeline/fixtures/**"
+      - ".github/workflows/fresh-clone-import.yml"
+  workflow_dispatch:
+
+jobs:
+  fresh-clone-import:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_TAG: 4.8-beta3
+    steps:
+      - name: Fresh checkout (no .godot/imported, no *.track.res)
+        uses: actions/checkout@v4
+
+      - name: Python for SCons (tools/build_native.sh)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Godot editor (pinned in docs/engine-reference/godot/VERSION.md)
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_win64.exe.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          echo "GODOT=$(cygpath -m "$RUNNER_TEMP/godot/Godot_v${GODOT_TAG}_win64_console.exe")" >> "$GITHUB_ENV"
+
+      - name: Build the native core (ADR-0007)
+        run: bash tools/build_native.sh
+
+      - name: One headless --import on the clean checkout, then the import guards
+        env:
+          FRESH_CLONE_LOGS: ${{ runner.temp }}/fresh_clone_logs
+        run: bash tools/ci/fresh_clone_import.sh --guards "$GITHUB_WORKSPACE"
+
+      - name: Keep the import logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-clone-import-logs
+          path: ${{ runner.temp }}/fresh_clone_logs

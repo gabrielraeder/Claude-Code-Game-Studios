@@ -1,0 +1,171 @@
+extends GdUnitTestSuite
+## Core-rebuild story 041: the fresh-clone first import (ADR-0005 NV-15) and story 039's import guards, run for
+## real: tools/ci/fresh_clone_import.sh --guards on a clean copy of this project (no .godot, no *.track.res),
+## with this Godot as the importer. Plus the committed test track and the CI workflow.
+##
+## Story criteria -> tests:
+##   NV-15        test_one_import_on_a_clean_copy_bakes_the_test_track_and_the_loader_loads_it,
+##                test_a_project_imported_before_is_refused_as_not_clean,
+##                test_ci_workflow_runs_the_fresh_clone_script_on_a_fresh_checkout
+##                (the real clone run and the CI-side deviation are retained evidence:
+##                production/qa/evidence/core-rebuild-story-041/nv15/)
+##   Test track   test_test_track_is_committed_with_its_blend_and_preset, test_baked_packages_stay_out_of_git
+##                (its track_build run, the drive and the screenshot: evidence authoring/ and drive/)
+##   039 guards   test_a_plain_second_import_does_not_reimport_the_baked_track (no import cycle),
+##                test_a_changed_glb_leaves_a_stale_package_the_loader_refuses (stale package),
+##                test_a_failing_track_writes_no_package_and_prints_result_fail (failing fixture, no package),
+##                test_a_refused_reimport_removes_the_old_package (NV-5)
+##   Loop time    retained evidence only (authoring/timing.txt): a time on the owner's PC is not a test.
+##
+## One copy and one script run serve the whole suite (before()): three --import passes take minutes. The copy
+## takes only what an import needs (COPY_PATHS) from the working tree, so the suite tests the files on disk.
+
+const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
+const Tools = preload("res://tests/integration/pipeline/pipeline_test_tools.gd")
+
+const SCRIPT: String = "res://tools/ci/fresh_clone_import.sh"
+const WORKFLOW: String = "res://.github/workflows/fresh-clone-import.yml"
+const TRACK_ID: String = "test_track"
+const GLB: String = "res://assets/tracks/core/test_track/test_track.glb"
+const BLEND: String = "res://art_src/tracks/test_track.blend"
+const ART_GDIGNORE: String = "res://art_src/.gdignore"
+const POST_IMPORT: String = "res://src/pipeline/track_post_import.gd"
+const GITIGNORE: String = "res://.gitignore"
+## What an import of the committed tracks needs, plus the failing fixture the guards use.
+const COPY_PATHS: PackedStringArray = ["project.godot", "src", "assets/data", "assets/tracks/core", "tools",
+	"addons/dogworks_core", "tests/integration/pipeline/fixtures/failing_unknown_surface.glb"]
+## The copy step (a helper script: a shell one-liner passed through OS.execute_with_pipe loses its quotes on Windows).
+const COPY_SCRIPT: String = "res://tests/integration/pipeline/fresh_clone_copy.sh"
+## Three --import passes of a small project plus helpers; generous, the script has its own timeouts.
+const RUN_TIMEOUT_MS: int = 2400000
+const COPY_TIMEOUT_MS: int = 300000
+const ENVS: PackedStringArray = ["GODOT", "FRESH_CLONE_LOGS"]
+
+var _scratch: String = ""
+var _run: Dictionary = {}
+var _rerun: Dictionary = {}
+
+
+func before() -> void:
+	assert_str(_GUARD.problem()).is_empty()
+	_scratch = ProjectSettings.globalize_path("user://fresh_clone_test_%d" % OS.get_process_id())
+	Tools.remove_tree(_scratch)
+	var project: String = _scratch.path_join("project")
+	var args: PackedStringArray = [ProjectSettings.globalize_path(COPY_SCRIPT), project, ProjectSettings.globalize_path("res://")]
+	args.append_array(COPY_PATHS)
+	var copy: Dictionary = Tools.run(Tools.git_bash(), args, COPY_TIMEOUT_MS)
+	assert_int(copy["code"]).override_failure_message("copy failed: %s %s" % [copy["error"], "\n".join(copy["lines"])]).is_equal(0)
+	_run = _script(PackedStringArray(["--guards", project]), _scratch.path_join("logs"))
+	_rerun = _script(PackedStringArray([project]), _scratch.path_join("logs_rerun"))
+
+
+func after() -> void:
+	if not _scratch.is_empty():
+		Tools.remove_tree(_scratch)
+
+
+## Runs the script with this Godot as GODOT and logs in [param logs]; restores the environment.
+func _script(args: PackedStringArray, logs: String) -> Dictionary:
+	var saved: Dictionary = {}
+	for env: String in ENVS:
+		saved[env] = OS.get_environment(env) if OS.has_environment(env) else null
+	OS.set_environment("GODOT", OS.get_executable_path())
+	OS.set_environment("FRESH_CLONE_LOGS", logs)
+	var full: PackedStringArray = [ProjectSettings.globalize_path(SCRIPT)]
+	full.append_array(args)
+	var r: Dictionary = Tools.run(Tools.git_bash(), full, RUN_TIMEOUT_MS)
+	for env: String in ENVS:
+		if saved[env] == null:
+			OS.unset_environment(env)
+		else:
+			OS.set_environment(env, saved[env])
+	return r
+
+
+## The first stdout line of [param r] that starts with [param prefix], or "".
+static func _line(r: Dictionary, prefix: String) -> String:
+	for l: String in r.get("lines", PackedStringArray()):
+		if l.begins_with(prefix):
+			return l
+	return ""
+
+
+static func _count(r: Dictionary, prefix: String) -> int:
+	var n: int = 0
+	for l: String in r.get("lines", PackedStringArray()):
+		if l.begins_with(prefix):
+			n += 1
+	return n
+
+
+func _why(r: Dictionary) -> String:
+	return "script output:\n%s\n%s" % ["\n".join(r.get("lines", PackedStringArray())), r.get("error", "")]
+
+
+# --- NV-15 ---------------------------------------------------------------------------------------------------
+
+func test_one_import_on_a_clean_copy_bakes_the_test_track_and_the_loader_loads_it() -> void:
+	assert_bool(_run.get("timed_out", true)).override_failure_message(_why(_run)).is_false()
+	assert_str(_line(_run, "FRESH_CLONE STATE ")).override_failure_message(_why(_run)).is_equal("FRESH_CLONE STATE no .godot")
+	# The track verdict comes from the first and only --import before it.
+	assert_int(_count(_run, "FRESH_CLONE IMPORT import_1_first ")).override_failure_message(_why(_run)).is_equal(1)
+	assert_str(_line(_run, "FRESH_CLONE IMPORT ")).override_failure_message(_why(_run)).is_equal("FRESH_CLONE IMPORT import_1_first exit 0")
+	assert_str(_line(_run, "FRESH_CLONE TRACK %s " % TRACK_ID)).override_failure_message(_why(_run)) \
+		.starts_with("FRESH_CLONE TRACK %s PASS TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed" % TRACK_ID)
+	assert_str(_line(_run, "FRESH_CLONE LOAD %s " % TRACK_ID)).override_failure_message(_why(_run)) \
+		.is_equal("FRESH_CLONE LOAD %s OK visual=yes" % TRACK_ID)
+	assert_str(_line(_run, "FRESH_CLONE RESULT ")).override_failure_message(_why(_run)).starts_with("FRESH_CLONE RESULT PASS")
+	assert_int(_run.get("code", -1)).override_failure_message(_why(_run)).is_equal(0)
+
+
+func test_a_project_imported_before_is_refused_as_not_clean() -> void:
+	assert_str(_line(_rerun, "FRESH_CLONE RESULT ")).override_failure_message(_why(_rerun)) \
+		.starts_with("FRESH_CLONE RESULT FAIL not a clean clone")
+	assert_int(_rerun.get("code", -1)).override_failure_message(_why(_rerun)).is_equal(1)
+	assert_int(_count(_rerun, "FRESH_CLONE IMPORT ")).override_failure_message(_why(_rerun)).is_equal(0)
+
+
+func test_ci_workflow_runs_the_fresh_clone_script_on_a_fresh_checkout() -> void:
+	var text: String = FileAccess.get_file_as_string(WORKFLOW)
+	assert_str(text).contains("actions/checkout@")
+	assert_str(text).contains("bash tools/build_native.sh")
+	assert_str(text).contains("bash tools/ci/fresh_clone_import.sh --guards")
+	# The native core is built before the import, the import before the logs are kept.
+	assert_int(text.find("tools/build_native.sh")).is_less(text.find("tools/ci/fresh_clone_import.sh --guards"))
+
+
+# --- the test track --------------------------------------------------------------------------------------------
+
+func test_test_track_is_committed_with_its_blend_and_preset() -> void:
+	assert_bool(FileAccess.file_exists(BLEND)).override_failure_message("no %s" % BLEND).is_true()
+	assert_bool(FileAccess.file_exists(ART_GDIGNORE)).override_failure_message("NV-1: no %s" % ART_GDIGNORE).is_true()
+	assert_bool(FileAccess.file_exists(GLB)).override_failure_message("no %s" % GLB).is_true()
+	var preset: String = FileAccess.get_file_as_string(GLB + ".import")
+	assert_str(preset).contains("import_script/path=\"%s\"" % POST_IMPORT)
+
+
+func test_baked_packages_stay_out_of_git() -> void:
+	var lines: PackedStringArray = FileAccess.get_file_as_string(GITIGNORE).replace("\r", "").split("\n")
+	assert_bool(lines.has("*.track.res")).is_true()
+
+
+# --- story 039's import guards -----------------------------------------------------------------------------------
+
+func test_a_plain_second_import_does_not_reimport_the_baked_track() -> void:
+	assert_str(_line(_run, "FRESH_CLONE GUARD no_import_cycle ")).override_failure_message(_why(_run)) \
+		.starts_with("FRESH_CLONE GUARD no_import_cycle PASS %s: not reimported" % TRACK_ID)
+
+
+func test_a_changed_glb_leaves_a_stale_package_the_loader_refuses() -> void:
+	assert_str(_line(_run, "FRESH_CLONE GUARD stale_package_refused ")).override_failure_message(_why(_run)) \
+		.starts_with("FRESH_CLONE GUARD stale_package_refused PASS FRESH_CLONE LOAD %s REFUSED" % TRACK_ID)
+
+
+func test_a_failing_track_writes_no_package_and_prints_result_fail() -> void:
+	assert_str(_line(_run, "FRESH_CLONE GUARD failing_fixture_writes_no_package ")).override_failure_message(_why(_run)) \
+		.starts_with("FRESH_CLONE GUARD failing_fixture_writes_no_package PASS TRACK_IMPORT RESULT FAIL")
+
+
+func test_a_refused_reimport_removes_the_old_package() -> void:
+	assert_str(_line(_run, "FRESH_CLONE GUARD refused_reimport_removes_package ")).override_failure_message(_why(_run)) \
+		.starts_with("FRESH_CLONE GUARD refused_reimport_removes_package PASS %s: TRACK_IMPORT RESULT FAIL" % TRACK_ID)
