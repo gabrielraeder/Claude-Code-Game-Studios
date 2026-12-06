@@ -49,6 +49,11 @@ Tools that run or read the frozen game under the ADR-0001 section 9 amendment (2
 - `tools/spline_mesh_equivalence.gd` (story 008): the spline-vs-mesh equivalence run.
 - `tools/legacy_bake_tri_dump.gd` (story 008): triangle dump of the baked test mesh around a point (debug).
 - `tests/integration/collision/generator_bake_test.gd` (story 008): the bake's fixture test (it preloads the bake).
+- `tools/legacy_blend_source.gd` (story 042): extractor JSON to the "blend source" JSON through the generator-course path; output `build/legacy_tracks/<id>_blend_source*.{json,res}` (gitignored).
+- `tools/blender/legacy_to_blend.py` (story 042): blend source to `art_src/tracks/<id>.blend` (already named in the Removed criterion).
+- `tools/legacy_blend_compare.gd` (story 042): the bootstrapped `.glb` against the generator course (preloads `tools/legacy_test_bake.gd`).
+- `tools/blender/legacy_blend_audit.py` (story 042): the `.blend` / `.glb` inventory and `src/legacy` boundary scan.
+- `tests/integration/pipeline/castle_bootstrap_test.gd` (story 042): reads story 042's retained outputs and preloads `tools/legacy_blend_compare.gd`; retire it with the tools (the `.blend` and `.glb` it checks stay: they are the track's source from then on).
 
 ---
 

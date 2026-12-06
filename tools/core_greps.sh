@@ -116,12 +116,12 @@ rule_absent "ToolchainProbe.crash_for_test is not called from tests (story 066)"
 # Story 008 (ADR-0004 section 15; ADR-0001 section 9 as amended 2026-11-22): tools may run or read the
 # frozen game, but nothing under src/ outside src/legacy/ may load the legacy tools, their output or
 # src/legacy/. Two checks over every .gd, .tscn and .tres under src/ outside src/legacy/:
-#  - paths: res://src/legacy/, the three story-008 tools and build/legacy_tracks (strings included,
+#  - paths: res://src/legacy/, the story-008 and story-042 legacy tools and build/legacy_tracks (strings included,
 #    since load() takes a string; .gd comment lines skipped);
 #  - class names declared under src/legacy/ (class_name lines), in .gd code with comment lines and
 #    "..." string literals removed (so a display string such as "Racer" does not count).
 legacy_rule="nothing under src/ outside src/legacy/ loads the legacy tools, their output or src/legacy/ (story 008)"
-legacy_paths='src/legacy/|legacy_track_export|legacy_test_bake|legacy_bake_tri_dump|spline_mesh_equivalence|legacy_tracks'
+legacy_paths='src/legacy/|legacy_track_export|legacy_test_bake|legacy_bake_tri_dump|spline_mesh_equivalence|legacy_tracks|legacy_blend_source|legacy_blend_compare|legacy_blend_audit|legacy_to_blend'
 if [ ! -d src/legacy ]; then
 	echo "PASS $legacy_rule (src/legacy/ is gone: nothing left to load)"
 else
