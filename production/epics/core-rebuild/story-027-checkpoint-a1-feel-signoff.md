@@ -1,7 +1,7 @@
 # Story 027: Checkpoint A1: owner drift and feel sign-off
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: In Review — awaiting owner feel sign-off (AC2, AC4)
 > **Layer**: Feature
 > **Type**: Visual/Feel
 > **Estimate**: M
@@ -65,10 +65,12 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Changed by the story 027 code half (AC1, AC3); AC2 and AC4 are the owner's.*
 
-- `tools/drive_test/drive_test.tscn`, `tools/drive_test/drive_test.gd` (new)
-- `production/qa/evidence/core-rebuild-story-027/` (screenshots), `production/qa/evidence/core-rebuild-story-027-evidence.md` (sign-off)
+- `tools/drive_test/drive_test.gd`, `tools/drive_test/drive_test.tscn` (new): windowed debug drive scene and its capture mode (tool, not shipping)
+- `tests/integration/drive_test/drive_test_scene_test.gd` (new): smoke test (both tracks load, both karts step, vehicle switch, argument parser)
+- `production/qa/evidence/core-rebuild-story-027/` (new): 19 screenshots, `logs/`, `README.md`, `gates/` (with `README.md`), `stamp.txt`
+- `production/qa/evidence/core-rebuild-story-027-evidence.md` (new): the owner's sign-off form (unsigned)
 
 ---
 
