@@ -12,3 +12,15 @@ Owner decision 2026-12-05: ADR amendments are written here as proposal files; th
 ## Note: I3 gap (no separate proposal)
 
 Story 039 records that I3 requires `kk_route_kind` on every route point but does not check that one route's points agree; the kind is read from the first point (`src/pipeline/track_baker.gd` `_parse_routes`; `production/epics/core-rebuild/story-039-post-import-checks-i9-i16-and-bake.md`, Completion Notes deviation 4 and Calls). ADR-0005 §5 row I3 already covers it in spirit ("any `kk_*` rule in §2"), so no ADR text change seems needed: the fix is a code gap. Suggested follow-up: I3 FAILs when two points of one route disagree on `kk_route_kind` (name the route and both values), with one unit test; a small story or a story 041 add-on, at the owner's call.
+
+## Open questions added 2026-12-06 (story 035 reviews)
+
+- **Step-up rule coverage (ADR-0003 §5 wording).** ADR-0003 §5 says anything a kart cannot climb "must be
+  on the wall layer" across the drivable surface; ADR-0005 I16 and story 035's `mesh.step_up` check only
+  the route line. The frozen Castle Circuit and Dungeon Depths have 6-14 off-line rises of 0.8-9.2 m (deck
+  folds and stacked decks), so a whole-road FAIL would fail both. Story 035 FAILs on the route line and
+  WARNs (`mesh.step_up_road`) on the rest, with the verdict a key in `tools/track_check_mesh.json` so an
+  authored track can be held to FAIL without a code change. Coordinator decision under delegation, for
+  owner review: keep line FAIL + road WARN for the legacy tracks (Recommended), or require whole-road FAIL
+  for Blender-authored tracks from story 042 on.
+- **Slope limit:** story 035's `mesh.slope` stays NOT_ASSESSED until `adr-0003-slope-limit.md` is decided.
