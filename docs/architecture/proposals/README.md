@@ -9,6 +9,9 @@ Owner decision 2026-12-05: ADR amendments are written here as proposal files; th
 | [adr-0005-s6-bake-key-vehiclestats.md](adr-0005-s6-bake-key-vehiclestats.md) | ADR-0005 §6 | `bake_key` also hashes `assets/data/core/vehicles/*.tres` (story 039 D3); no theme change needed. Addendum: `collision_format_version` package field (story 040 LP4). |
 | [adr-0003-slope-limit.md](adr-0003-slope-limit.md) | ADR-0003 §5 | `TrackImportLimits.ground_max_slope_deg`, recommended 26.5°, bounded by ray reach (40.5°); story 039 D5, story 035. |
 | [adr-0005-nv7-tool-marks-required.md](adr-0005-nv7-tool-marks-required.md) | ADR-0005 NV-7 | `@tool` marks are required, not insurance: a clean-clone import without them fails (story 041 NV-15 variant C). |
+| [adr-0004-per-track-first-corner.md](adr-0004-per-track-first-corner.md) | ADR-0004 §14 | Per-track first-corner waiver for the frozen legacy tracks (Castle 35.0 m, Dungeon 21.2 m) in one hashed file; story 042 D5, blocks story 042 AC2. |
+| [adr-0005-i9-wall-route-distance.md](adr-0005-i9-wall-route-distance.md) | ADR-0005 §5 I9 | Per-track `wall_route_max_dist_m` for the legacy tracks (Castle 71 m, wide openings up to 70.51 m); story 042 D7, blocks story 042 AC2. |
+| [adr-0005-i16-shared-edge-miss.md](adr-0005-i16-shared-edge-miss.md) | ADR-0005 §5 I16 | I16 takes the highest of five casts (±1 mm) so a ray on a shared deck edge cannot read the floor as a step; engine-programmer measurement of the run-time probe; story 042 D8, blocks story 042 AC2. |
 
 ## Note: I3 gap (no separate proposal)
 
