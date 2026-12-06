@@ -1,6 +1,0 @@
-SH e2a2e6346e9344ce511233e4f9cbd4e41be7e297c071bb1692f47a1b1c8182db
-FAIL bench.lock exists: a bench DLL is swapped in; run tools/build_native.sh --restore
-FAIL debug: marker target is 'bench' in addons/dogworks_core/bin/dogworks_core.windows.template_debug.x86_64.dll (expected 'debug'); a bench DLL is in the debug slot, run tools/build_native.sh --restore
-PASS release (1 marker, sh and fh match)
-PASS bench (1 marker, sh and fh match)
-CHECK FAIL (2)
