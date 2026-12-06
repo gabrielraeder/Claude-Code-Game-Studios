@@ -1,7 +1,7 @@
 # Story 042: Castle Circuit .blend bootstrap (legacy consumer 2)
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Blocked — owner decisions: three ADR amendment proposals (docs/architecture/proposals/adr-0004-per-track-first-corner.md, adr-0005-i9-wall-route-distance.md, adr-0005-i16-shared-edge-miss.md); AC1 and AC3 pass, AC4 passes except the package half, AC2 refused on I9, first corner and I16 only
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
@@ -117,3 +117,9 @@ Evidence: `production/qa/evidence/core-rebuild-story-042/README.md`. Suite: `tes
 - `tools/blender/legacy_blend_audit.py` (new): AC1 inventory and AC4 scan of the decompressed `.blend` (Blender 5 saves zstd), its ID names and string properties, the whole `.glb` and the `.glb.import`; a planted copy proves it can FAIL.
 - `tools/core_greps.sh`: `legacy_paths` gains the story-042 tool names, so nothing under `src/` may load them either.
 - The suite reads stamped retained outputs (story 035 precedent): the real-track chain takes minutes and needs Blender.
+
+### Coordinator decisions D1-D2 (2026-12-06)
+
+- D1: started with story 041 not Complete (it ran in parallel; now In Review) and story 034 Blocked (its defect is the native CourseProgress fork lane, not geometry); AC3 uses story 034's comparison tolerances. Accepted dependency risk, kept 2026-12-06 (Claude, under owner delegation; for owner review).
+- D2: no `--auto-gates`: the 253 authored gates from the extractor reproduce the generator course exactly (origin difference 0.0000 m). Kept 2026-12-06 (Claude, under owner delegation; for owner review).
+- Status set to Blocked by the coordinator; reviews (LP, QA, engine) follow.
