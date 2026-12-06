@@ -2798,8 +2798,7 @@ static func _road_basis(t2: Vector2) -> Basis:
 #     the previous one (none from the last grid row to the line, plus COURSE_GATE_MIN_GAP_M: the native loader wants every
 #     grid pose in a sector that ends on the line; both tracks are straight there), and a key gate at every frozen checkpoint_s (a vertex gate nearer than COURSE_GATE_MIN_GAP_M
 #     to it is dropped). Plane = the frozen mitre cross-section (forward = the mitre normal turned, up = +Y, right =
-#     forward x up = the frozen +normal side). Half width = the larger side of min(wall, reach + COURSE_OPEN_REACH_M)
-#     + COURSE_GATE_MARGIN_M, shrunk by COURSE_GATE_SHRINK per pass on both gates of a sector that breaks the gate
+#     forward x up = the frozen +normal side). Half width = the frozen reach (half + curb) + COURSE_GATE_MARGIN_M, shrunk by COURSE_GATE_SHRINK per pass on both gates of a sector that breaks the gate
 #     sector rule. Origin COURSE_GATE_DROP_M under the centre line, height = level_separation.
 #   - Groups: main gate m (in s order) is group 2m (gate 0: group 0, the line); a branch gate takes 2m + 1 for the last
 #     main gate m at or before its frozen s, except a branch key gate (where the branch's linear s reaches a
@@ -2825,11 +2824,11 @@ static func _road_basis(t2: Vector2) -> Basis:
 const COURSE_GATE_SPACING_M: float = 5.0
 ## A vertex gate nearer than this (m) to a key gate is dropped.
 const COURSE_GATE_MIN_GAP_M: float = 1.0
-## Gate side margin (m) past the wall or the open-edge reach (GDD 3.5.1 rule 3 asks 2 m; 1 m keeps gates of adjacent
-## legs from overlapping).
+## Gate side margin (m) past the frozen reach (half + curb). GDD 3.5.1 rule 3 asks the wall-to-wall width + 2 m; the
+## oracle keeps gates narrow because CourseProgress breaks sector ties by the lowest gate (main): a measured run with
+## wall-based gates (wall or reach + 6 m open edge, + 1 m) put Dungeon bots in main sectors on lava_gap and rejected a
+## lap (story 034 evidence, gate_width_sensitivity.md).
 const COURSE_GATE_MARGIN_M: float = 1.0
-## Frozen open_edge_reach (m, GDD 3.5.1 rule 3): a side whose wall is further than reach + this ends there.
-const COURSE_OPEN_REACH_M: float = 6.0
 ## Gate origin depth (m) under the centre line, so a banked or slightly sunk kart is inside the quad.
 const COURSE_GATE_DROP_M: float = 0.5
 ## Half-width factor per shrink pass of a sector that breaks the gate sector rule, and the pass limit.
@@ -3172,7 +3171,7 @@ static func course_authoring(doc: Dictionary, baked: BakeResult, query: Collisio
 
 
 ## A gate at [param along] on [param bp]: the frozen frame there, origin COURSE_GATE_DROP_M under the centre line,
-## half width from the walls (see the model).
+## half width the frozen reach + COURSE_GATE_MARGIN_M (see the model).
 static func _gate_spec(bp: BakePath, along: float, sep: float) -> GateSpec:
 	var g: GateSpec = GateSpec.new()
 	g.bp = bp
@@ -3180,10 +3179,7 @@ static func _gate_spec(bp: BakePath, along: float, sep: float) -> GateSpec:
 	g.pose = _frame(bp, along, 0.0, -COURSE_GATE_DROP_M)
 	var st: Vector2 = bp.seg_t_at(along)
 	var seg: int = int(st.x)
-	var reach: float = bp.reach(seg, st.y)
-	var ext_pos: float = minf(bp.wall(seg, st.y, 1), reach + COURSE_OPEN_REACH_M)
-	var ext_neg: float = minf(bp.wall(seg, st.y, -1), reach + COURSE_OPEN_REACH_M)
-	g.half_w = maxf(ext_pos, ext_neg) + COURSE_GATE_MARGIN_M
+	g.half_w = bp.reach(seg, st.y) + COURSE_GATE_MARGIN_M
 	assert(sep > 0.0)
 	return g
 

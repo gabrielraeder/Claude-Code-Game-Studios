@@ -13,7 +13,9 @@ extends SceneTree
 ##
 ## Run (inside the Godot lock; about 2 minutes per track, the collision bake):
 ##   godot --headless --path . -s res://tools/course_equivalence.gd -- --out=DIR [--tracks=a,b] [--in=DIR]
-##        [--golden=DIR]
+##        [--golden=DIR] [--measure-despite=first_corner]
+## --measure-despite=first_corner rebuilds with that check relaxed so equivalence can be measured while it FAILs (the run
+## still fails).
 ## Writes DIR/<track>_build.txt (the builder lines), DIR/<trace>.json (per kart: error statistics overall and per
 ## frozen road and cursor road, laps), DIR/<trace>_ticks.csv (every tick of the solo traces; for the bots traces the
 ## ticks whose normalised error is over the tolerance), DIR/summary.json and prints one line per trace. The gate is
