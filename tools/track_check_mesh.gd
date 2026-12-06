@@ -2,9 +2,13 @@ extends SceneTree
 ## Mesh track_check (core-rebuild story 035; ADR-0004 section 13 and Migration Plan step 1; ADR-0003 section 5
 ## step-up contract; design/gdd/course-data.md section 8 AC4, AC5). DEBUG TOOL, not game code.
 ##
-## Checks a baked track by sampling, never by driving karts: it prints one line per check,
+## Checks a baked track by sampling, never by driving karts. It prints a "# stamp" line (STAMP_KEYS: LF-normalised
+## sha256 of this script, CONFIG_PATH, tools/legacy_test_bake.gd, the BUILDER_DIR sources and the input JSON, so a
+## retained output names the sources it ran on), then one line per check,
 ##   <PASS|WARN|NOT_ASSESSED|FAIL> <check id> <message>
-## then "RESULT PASS|FAIL: ..." and exits 1 when any line is FAIL, else 0.
+## then "RESULT PASS|FAIL: ...". Exit codes: EXIT_PASS 0 (no FAIL line), EXIT_FAIL 1 (a check FAILs, or the input
+## cannot be baked, or --remove-gate names no gate), EXIT_USAGE 2 (a bad command line: no --track, an unknown
+## argument, a non-integer --remove-gate, a malformed --ledge; nothing is baked).
 ##   - builder.<id>: every CourseBuilder check line (ADR-0004 section 13, run on the track's CourseAuthoring and
 ##     CollisionQuery; the line set is CourseBuilder.CHECK_ORDER, reused, not re-implemented).
 ##   - mesh.load: the load checks (format_version, then the native loader's CourseRuntime.validate_packed).
@@ -14,11 +18,13 @@ extends SceneTree
 ##     than max_step_up between two consecutive samples (ADR-0005 I16's line, on the baked course). max_step_up is
 ##     the smallest VehicleStats.probe_lift of the vehicles (data, not a literal). Such a rise must be wall. FAIL.
 ##   - mesh.step_up_road: the same rise test on lanes every spacing metres across the rest of the road surface
-##     (half_left / half_right). WARN only: the frozen 2.5D tracks have ground steps off the line (deck folds,
-##     stacked decks) that the frozen kart's height spring hid; a WARN lists them for the author.
-##   - mesh.slope: the slope half of the same rule. It reads the optional field SLOPE_FIELD of TrackImportLimits
-##     (the field docs/architecture/proposals/adr-0003-slope-limit.md proposes, not approved); while the field does
-##     not exist or holds no value, the line is NOT_ASSESSED and names the missing value (story 039 decision D5).
+##     (half_left / half_right). Its verdict over the limit is the CONFIG_PATH key ROAD_VERDICT_KEY, "WARN" or
+##     "FAIL": WARN for the frozen 2.5D tracks, which have ground steps off the line (deck folds, stacked decks) that
+##     the frozen kart's height spring hid; FAIL is meant for authored tracks (story 042). Any other value FAILs.
+##   - mesh.slope: the slope half of the same rule, measured against the route's up at the sample. It reads the
+##     optional field SLOPE_FIELD of TrackImportLimits (the field docs/architecture/proposals/adr-0003-slope-limit.md
+##     proposes, not approved); while the field does not exist or holds no value, the line is NOT_ASSESSED and names
+##     the missing value (story 039 decision D5).
 ##   - mesh.key_groups, mesh.main_gate_gap, mesh.main_gate_turn: the GDD proposal lines (AC4, AC5), WARN only;
 ##     thresholds from CONFIG_PATH.
 ##
@@ -27,28 +33,36 @@ extends SceneTree
 ## build_course (the story-034 path, with its legacy first_corner waiver).
 ## Run (inside the Godot lock):
 ##   godot --headless --path . -s res://tools/track_check_mesh.gd -- --track=castle_circuit [--in=DIR]
-##        [--remove-gate=KK_INDEX] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]]
-## --remove-gate and --ledge check a broken copy (AC3 of the story): the authoring without that gate, or the
-## collision with a flat ground slab HEIGHT m above the road from half a sample after ALONG, LENGTH m long
-## (default LEDGE_LENGTH_M), across the road.
+##        [--remove-gate=KK_INDEX | --remove-gate-stripped=KK_INDEX] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]]
+## --remove-gate, --remove-gate-stripped and --ledge check a broken copy (AC3 of the story): the authoring without
+## that gate, its next links left naming it (--remove-gate, the AC3 copy: builder.next_links FAILs), or with it also
+## stripped from every next list (--remove-gate-stripped: what an author gets by deleting the gate; the builder
+## accepts it when the remaining gates still cover the lap, so it need not FAIL); or the collision with a flat ground slab HEIGHT m above the road from half a sample
+## after ALONG, LENGTH m long (default LEDGE_LENGTH_M), across the road.
 ## From code:
 ## [codeblock]
 ## const Check = preload("res://tools/track_check_mesh.gd")
 ## var report: Check.Report = Check.check_doc(doc, "castle_circuit", surfaces, walls, {})
 ## print("\n".join(report.lines))  # report.exit_code(): 1 on any FAIL
 ## var lines: Array[CourseCheckLine] = Check.run_checks(course, query, Check.Limits.from_data(vehicles, cfg, import_limits), settings)
+## var args: Dictionary = Check.parse_args(PackedStringArray(["--track=castle_circuit"]))  # args["problem"]: "" when valid
 ## [/codeblock]
 
 const Bake = preload("res://tools/legacy_test_bake.gd")
 
-## The proposal thresholds (data, not literals).
+## The proposal thresholds and the step_up_road verdict (data, not literals).
 const CONFIG_PATH: String = "res://tools/track_check_mesh.json"
+## CONFIG_PATH key of mesh.step_up_road's verdict over max_step_up: "WARN" (the default when absent) or "FAIL".
+const ROAD_VERDICT_KEY: String = "step_up_road_verdict"
 ## Optional TrackImportLimits field holding the steepest drivable ground slope in degrees (the name proposed by
 ## docs/architecture/proposals/adr-0003-slope-limit.md). It does not exist yet (story 039 D5); once it holds a
 ## value, mesh.slope checks it with no code change.
 const SLOPE_FIELD: StringName = &"ground_max_slope_deg"
 ## The vehicle field holding ADR-0003's max step-up (probe_lift).
 const STEP_FIELD: StringName = &"probe_lift"
+## GroundHit.collider_id of the static world (ADR-0002; course_builder.gd reads it the same way). A mover hit carries
+## the mover's id and is not ground.
+const STATIC_COLLIDER_ID: int = 0
 ## Check ids of the drive-free checks.
 const CHECK_LOAD: StringName = &"mesh.load"
 const CHECK_ROUTE_TABLES: StringName = &"mesh.route_tables"
@@ -62,6 +76,14 @@ const CHECK_MAIN_GATE_GAP: StringName = &"mesh.main_gate_gap"
 const CHECK_MAIN_GATE_TURN: StringName = &"mesh.main_gate_turn"
 ## Prefix of the reused CourseBuilder lines.
 const BUILDER_PREFIX: String = "builder."
+## The sources the "# stamp" line hashes, in STAMP_KEYS order (input: the track JSON read).
+const STAMP_KEYS: PackedStringArray = ["tool", "config", "bake", "builder", "input"]
+const STAMP_TOOL_PATH: String = "res://tools/track_check_mesh.gd"
+const STAMP_BAKE_PATH: String = "res://tools/legacy_test_bake.gd"
+## The CourseBuilder sources (every .gd here) the stamp's "builder" field hashes.
+const BUILDER_DIR: String = "res://src/core/course"
+## The usage text of a bad command line.
+const USAGE: String = "usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]]"
 ## Offenders a message names before "and N more". A report format value, not tuning.
 const MAX_LISTED: int = 5
 ## Default length (m) of a --ledge slab, and how far (m) it reaches past the widest road edge. Test-copy geometry.
@@ -74,6 +96,7 @@ const WINDING_SAMPLE: int = 200
 ## Exit codes.
 const EXIT_PASS: int = 0
 const EXIT_FAIL: int = 1
+const EXIT_USAGE: int = 2
 
 const _PASS: CourseCheckLine.Verdict = CourseCheckLine.Verdict.PASS
 const _WARN: CourseCheckLine.Verdict = CourseCheckLine.Verdict.WARN
@@ -93,6 +116,9 @@ class Limits:
 	var min_key_groups: int = -1
 	var max_main_gate_gap_m: float = -1.0
 	var max_main_gate_turn_deg: float = -1.0
+	## mesh.step_up_road's verdict over max_step_up (CONFIG_PATH ROAD_VERDICT_KEY), and why the key is unusable ("" if usable).
+	var road_verdict: CourseCheckLine.Verdict = CourseCheckLine.Verdict.WARN
+	var road_verdict_problem: String = ""
 
 	## Limits from [param vehicles] (VehicleStats, or any object with probe_lift), the parsed CONFIG_PATH
 	## [param config] and [param import_limits] (TrackImportLimits, or any object; null: none). An import_limits
@@ -111,6 +137,11 @@ class Limits:
 		out.min_key_groups = int(config.get("min_key_groups", -1))
 		out.max_main_gate_gap_m = float(config.get("max_main_gate_gap_m", -1.0))
 		out.max_main_gate_turn_deg = float(config.get("max_main_gate_turn_deg", -1.0))
+		var road: String = str(config.get(ROAD_VERDICT_KEY, "WARN"))
+		if road == "FAIL":
+			out.road_verdict = CourseCheckLine.Verdict.FAIL
+		elif road != "WARN":
+			out.road_verdict_problem = "%s is '%s' in %s; it must be WARN or FAIL" % [ROAD_VERDICT_KEY, road, CONFIG_PATH]
 		return out
 
 
@@ -123,6 +154,8 @@ class Report:
 	var counts: Dictionary = {"PASS": 0, "WARN": 0, "NOT_ASSESSED": 0, "FAIL": 0}
 	## The verdict name of each check id seen.
 	var verdicts: Dictionary = {}
+	## True when the command line was refused (exit_code() is EXIT_USAGE).
+	var usage: bool = false
 
 	## Adds [param line], its check id prefixed with [param prefix].
 	func add(line: CourseCheckLine, prefix: String = "") -> void:
@@ -141,116 +174,262 @@ class Report:
 		lines.append("RESULT %s: %s, %d PASS, %d WARN, %d NOT_ASSESSED, %d FAIL" % ["FAIL" if int(counts["FAIL"]) > 0 else "PASS",
 				what, counts["PASS"], counts["WARN"], counts["NOT_ASSESSED"], counts["FAIL"]])
 
-	## EXIT_FAIL when any line is FAIL, else EXIT_PASS.
+	## EXIT_USAGE for a refused command line, else EXIT_FAIL when any line is FAIL, else EXIT_PASS.
 	func exit_code() -> int:
+		if usage:
+			return EXIT_USAGE
 		return EXIT_FAIL if int(counts["FAIL"]) > 0 else EXIT_PASS
 
 
+## The baked track, its query and its built course while check_doc runs. dispose() frees the query.
+class Built:
+	extends RefCounted
+	var problem: String = ""
+	var data: TrackCollisionData = null
+	var query: CollisionQuery = null
+	var authoring: CourseAuthoring = null
+	var result: CourseBuildResult = null
+	var course: CourseData = null
+	var settings: CourseBuildSettings = null
+	var ctx: CourseBuildContext = null
+	var vehicles: Array[VehicleStats] = []
+
+	## Frees the native query (safe to call twice).
+	func dispose() -> void:
+		if query != null:
+			query.dispose()
+			query = null
+
+
+## The per-run state of check_ground's sampling pass (Arrays, not packed arrays: shared by reference).
+class GroundScan:
+	extends RefCounted
+	var query: Object = null
+	var limits: Limits = null
+	var settings: CourseBuildSettings = null
+	var cursor: Object = null
+	var hit: Object = null
+	var slope_on: bool = false
+	var steps: Array[String] = []
+	var road_steps: Array[String] = []
+	var slopes: Array[String] = []
+	var pairs: int = 0
+	var road_pairs: int = 0
+	var hits: int = 0
+	var routes: int = 0
+	var worst_rise: float = 0.0
+	var worst_road: float = 0.0
+	var worst_slope: float = 0.0
+
+
 func _initialize() -> void:
-	var in_dir: String = Bake.DEFAULT_IN
-	var track: String = ""
-	var breaks: Dictionary = {}
-	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--in="):
-			in_dir = arg.substr(5)
-		elif arg.begins_with("--track="):
-			track = arg.substr(8)
-		elif arg.begins_with("--remove-gate="):
-			breaks["remove_gate"] = int(arg.substr(14))
-		elif arg.begins_with("--ledge="):
-			breaks["ledge"] = arg.substr(8)
-	var report: Report = Report.new()
-	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
-	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
-	var doc: Dictionary = Bake.load_doc(in_dir.path_join("%s.json" % track)) if not track.is_empty() else {}
-	if track.is_empty():
-		report.add_line(&"input", _FAIL, "--track=ID is required")
-	elif surfaces == null or walls == null:
-		report.add_line(&"input", _FAIL, "the core SurfaceSet or WallAttrSet does not load")
-	elif doc.is_empty():
-		report.add_line(&"input", _FAIL, "no JSON at %s (run tools/legacy_track_export.gd first)" % in_dir.path_join("%s.json" % track))
-	else:
-		report = check_doc(doc, track, surfaces, walls, breaks)
-	report.finish("track_check_mesh %s%s" % [track, describe_breaks(breaks)])
+	var args: Dictionary = parse_args(OS.get_cmdline_user_args())
+	var track: String = String(args["track"])
+	var input_path: String = String(args["in_dir"]).path_join("%s.json" % track)
+	print(stamp_line(input_path))
+	var report: Report = run_cli(args, input_path)
+	report.finish("track_check_mesh %s%s" % [track, describe_breaks(args["breaks"])])
 	print("\n".join(report.lines))
 	quit(report.exit_code())
+
+
+## The command line [param args] (OS.get_cmdline_user_args()) as {"in_dir", "track", "breaks", "problem"}. Strict:
+## an unknown argument, a missing --track, a --remove-gate value that is not an integer or a malformed --ledge spec
+## gives a non-empty "problem" (the tool then exits EXIT_USAGE without baking).
+static func parse_args(args: PackedStringArray) -> Dictionary:
+	var out: Dictionary = {"in_dir": Bake.DEFAULT_IN, "track": "", "breaks": {}, "problem": ""}
+	var problems: PackedStringArray = PackedStringArray()
+	for arg in args:
+		var eq: int = arg.find("=")
+		var key: String = arg if eq < 0 else arg.substr(0, eq)
+		var value: String = "" if eq < 0 else arg.substr(eq + 1)
+		var gate_key: bool = key == "--remove-gate" or key == "--remove-gate-stripped"
+		if key == "--in" and eq > 0:
+			out["in_dir"] = value
+		elif key == "--track" and eq > 0:
+			out["track"] = value
+		elif gate_key and value.is_valid_int():
+			out["breaks"]["remove_gate"] = int(value)
+			out["breaks"]["stripped"] = key == "--remove-gate-stripped"
+		elif gate_key:
+			problems.append("%s=%s is not an integer gate index" % [key, value])
+		elif key == "--ledge" and ledge_spec_problem(value).is_empty():
+			out["breaks"]["ledge"] = value
+		elif key == "--ledge":
+			problems.append(ledge_spec_problem(value))
+		else:
+			problems.append("unknown argument '%s'" % arg)
+	if String(out["track"]).is_empty():
+		problems.append("--track=ID is required")
+	out["problem"] = "; ".join(problems)
+	return out
+
+
+## Why [param spec] is not "ROUTE:ALONG:HEIGHT[:LENGTH]" with numeric ALONG, HEIGHT and LENGTH ("" when it is).
+static func ledge_spec_problem(spec: String) -> String:
+	var parts: PackedStringArray = spec.split(":")
+	if parts.size() < 3 or parts.size() > 4 or parts[0].is_empty():
+		return "--ledge=%s is not ROUTE:ALONG:HEIGHT[:LENGTH]" % spec
+	for k in range(1, parts.size()):
+		if not parts[k].is_valid_float():
+			return "--ledge=%s: '%s' is not a number" % [spec, parts[k]]
+	return ""
+
+
+## The report of a tool run on parsed [param args] (parse_args) reading [param input_path].
+static func run_cli(args: Dictionary, input_path: String) -> Report:
+	var report: Report = Report.new()
+	if not String(args["problem"]).is_empty():
+		report.usage = true
+		report.add_line(&"input", _FAIL, "%s (%s)" % [args["problem"], USAGE])
+		return report
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var doc: Dictionary = Bake.load_doc(input_path)
+	if surfaces == null or walls == null:
+		report.add_line(&"input", _FAIL, "the core SurfaceSet or WallAttrSet does not load")
+	elif doc.is_empty():
+		report.add_line(&"input", _FAIL, "no JSON at %s (run tools/legacy_track_export.gd first)" % input_path)
+	else:
+		report = check_doc(doc, String(args["track"]), surfaces, walls, args["breaks"])
+	return report
+
+
+## sha256 of the text of [param path] with every CR removed (the same on a CRLF and an LF checkout; core.autocrlf),
+## or "missing" when there is no such file.
+static func text_sha256(path: String) -> String:
+	if not FileAccess.file_exists(path):
+		return "missing"
+	return FileAccess.get_file_as_string(path).replace("\r", "").sha256_text()
+
+
+## The STAMP_KEYS fields of a run reading [param input_path]: text_sha256 of each source; "builder" is the sha256 of
+## the sorted "<file> <text_sha256>" lines of every .gd in BUILDER_DIR.
+static func stamp_fields(input_path: String) -> Dictionary:
+	var names: PackedStringArray = DirAccess.get_files_at(BUILDER_DIR)
+	names.sort()
+	var builder: PackedStringArray = PackedStringArray()
+	for n in names:
+		if n.get_extension() == "gd":
+			builder.append("%s %s" % [n, text_sha256(BUILDER_DIR.path_join(n))])
+	return {"tool": text_sha256(STAMP_TOOL_PATH), "config": text_sha256(CONFIG_PATH), "bake": text_sha256(STAMP_BAKE_PATH),
+			"builder": "\n".join(builder).sha256_text(), "input": text_sha256(ProjectSettings.globalize_path(input_path))}
+
+
+## "# stamp tool=<sha> config=<sha> bake=<sha> builder=<sha> input=<sha>" for a run reading [param input_path].
+static func stamp_line(input_path: String) -> String:
+	var fields: Dictionary = stamp_fields(input_path)
+	var parts: PackedStringArray = PackedStringArray()
+	for key in STAMP_KEYS:
+		parts.append("%s=%s" % [key, fields[key]])
+	return "# stamp " + " ".join(parts)
 
 
 ## " (copy: ...)" naming the broken-copy options, or "" for the track itself.
 static func describe_breaks(breaks: Dictionary) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	if breaks.has("remove_gate"):
-		parts.append("gate %d removed" % int(breaks["remove_gate"]))
+		parts.append("gate %d removed%s" % [int(breaks["remove_gate"]), ", stripped from every next list" if breaks.get("stripped", false) else ""])
 	if breaks.has("ledge"):
 		parts.append("ledge %s" % breaks["ledge"])
 	return "" if parts.is_empty() else " (copy: %s)" % ", ".join(parts)
 
 
 ## Checks the generator track [param doc] (extractor JSON) with id [param track_id] (the legacy waiver key, "" for a
-## fixture). [param breaks] may hold "remove_gate" (a kk_index) and "ledge" ("ROUTE:ALONG:HEIGHT[:LENGTH]") to check
-## a broken copy. Bakes, builds, runs every check and disposes every query it made.
+## fixture). [param breaks] may hold "remove_gate" (a kk_index; with "stripped": true it is also stripped from every next list)
+## and "ledge" ("ROUTE:ALONG:HEIGHT[:LENGTH]") to check a broken copy. Bakes, builds, runs every check and disposes
+## every query it made.
 static func check_doc(doc: Dictionary, track_id: String, surfaces: SurfaceSet, walls: WallAttrSet, breaks: Dictionary) -> Report:
 	var report: Report = Report.new()
+	var b: Built = _build(doc, track_id, surfaces, walls)
+	if b.problem.is_empty():
+		b.problem = _break_copy(b, breaks, surfaces, walls, report)
+	if not b.problem.is_empty():
+		report.add_line(&"input", _FAIL, b.problem)
+		b.dispose()
+		return report
+	for line in b.result.lines:
+		report.add(line, BUILDER_PREFIX)
+	var limits: Limits = Limits.from_data(b.vehicles, Bake.load_doc(CONFIG_PATH), load(TrackImportLimits.CORE_PATH))
+	for line in run_checks(b.course, b.query, limits, b.settings):
+		report.add(line)
+	b.dispose()
+	return report
+
+
+## Bakes [param doc], makes its checked query and builds its course (Built.problem names the first failure).
+static func _build(doc: Dictionary, track_id: String, surfaces: SurfaceSet, walls: WallAttrSet) -> Built:
+	var b: Built = Built.new()
 	var baked: Bake.BakeResult = Bake.bake_doc(doc, surfaces, walls)
 	if not baked.problem.is_empty():
-		report.add_line(&"input", _FAIL, "collision bake: %s" % baked.problem)
-		return report
+		b.problem = "collision bake: %s" % baked.problem
+		return b
+	b.data = baked.data
 	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
 	if not checked.problem.is_empty():
-		report.add_line(&"input", _FAIL, "checked_query: %s" % checked.problem)
-		return report
-	var query: CollisionQuery = checked.query
-	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, query, surfaces, null, track_id)
-	var vehicles: Array[VehicleStats] = load_vehicles()
-	var settings: CourseBuildSettings = Bake.legacy_settings(track_id)
-	if not cb.problem.is_empty() or settings == null or vehicles.is_empty():
-		report.add_line(&"input", _FAIL, "course authoring: %s" % (cb.problem if not cb.problem.is_empty() else "no CourseBuildSettings or vehicles"))
-		query.dispose()
-		return report
+		b.problem = "checked_query: %s" % checked.problem
+		return b
+	b.query = checked.query
+	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, b.query, surfaces, null, track_id)
+	b.vehicles = load_vehicles()
+	b.settings = Bake.legacy_settings(track_id)
+	if not cb.problem.is_empty() or b.settings == null or b.vehicles.is_empty():
+		b.problem = "course authoring: %s" % (cb.problem if not cb.problem.is_empty() else "no CourseBuildSettings or vehicles")
+		return b
 	var movers: Array[MoverDef] = []
 	movers.assign(baked.data.movers)
-	var ctx: CourseBuildContext = CourseBuildContext.make(surfaces, vehicles, movers)
-	var result: CourseBuildResult = cb.result
-	var course: CourseData = result.course
+	b.ctx = CourseBuildContext.make(surfaces, b.vehicles, movers)
+	b.authoring = cb.authoring
+	b.result = cb.result
+	b.course = cb.result.course
+	return b
+
+
+## Applies [param breaks] to [param b] (rebuilding its course); "" or the problem that stops the copy.
+static func _break_copy(b: Built, breaks: Dictionary, surfaces: SurfaceSet, walls: WallAttrSet, report: Report) -> String:
 	if breaks.has("remove_gate"):
-		var kk: int = int(breaks["remove_gate"])
-		var at: int = -1
-		for i in cb.authoring.gates.size():
-			if cb.authoring.gates[i].index == kk:
-				at = i
-		if at < 0:
-			report.add_line(&"input", _FAIL, "--remove-gate=%d names no gate" % kk)
-			query.dispose()
-			return report
-		cb.authoring.gates.remove_at(at)
-		result = CourseBuilder.new().build(cb.authoring, query, settings, ctx)
-		course = result.course
+		var why: String = _remove_gate(b, int(breaks["remove_gate"]), bool(breaks.get("stripped", false)))
+		if not why.is_empty():
+			return why
 	if breaks.has("ledge"):
-		var ledge: Dictionary = with_ledge(baked.data, course, query, String(breaks["ledge"]))
+		var ledge: Dictionary = with_ledge(b.data, b.course, b.query, String(breaks["ledge"]))
 		if not String(ledge["problem"]).is_empty():
-			report.add_line(&"input", _FAIL, "--ledge: %s" % ledge["problem"])
-			query.dispose()
-			return report
+			return "--ledge: %s" % ledge["problem"]
 		var checked2: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(ledge["data"], surfaces, walls, Bake.PROBE_MAX_DROP)
 		if not checked2.problem.is_empty():
-			report.add_line(&"input", _FAIL, "checked_query of the ledge copy: %s" % checked2.problem)
-			query.dispose()
-			return report
-		query.dispose()
-		query = checked2.query
+			return "checked_query of the ledge copy: %s" % checked2.problem
+		b.dispose()
+		b.query = checked2.query
 		report.lines.append("NOTE %s" % ledge["note"])
-		result = CourseBuilder.new().build(cb.authoring, query, settings, ctx)
-		# The sampled checks run on the track's baked course against the ledge collision; the rebuilt course is used
-		# when the builder still accepts it.
-		if result.course != null:
-			course = result.course
-	for line in result.lines:
-		report.add(line, BUILDER_PREFIX)
-	var limits: Limits = Limits.from_data(vehicles, Bake.load_doc(CONFIG_PATH), load(TrackImportLimits.CORE_PATH))
-	for line in run_checks(course, query, limits, settings):
-		report.add(line)
-	query.dispose()
-	return report
+		var rebuilt: CourseBuildResult = CourseBuilder.new().build(b.authoring, b.query, b.settings, b.ctx)
+		# The builder lines are the rebuilt ones; the sampled checks run on the rebuilt course when the builder still
+		# accepts it, else on the track's course, against the ledge collision.
+		b.result = rebuilt
+		if rebuilt.course != null:
+			b.course = rebuilt.course
+	return ""
+
+
+## Removes gate [param kk] from [param b]'s authoring and rebuilds. With [param stripped], kk is also stripped from
+## every gate's next list (the copy an author makes by deleting the gate); "" or "--remove-gate=kk names no gate".
+static func _remove_gate(b: Built, kk: int, stripped: bool) -> String:
+	var at: int = -1
+	for i in b.authoring.gates.size():
+		if b.authoring.gates[i].index == kk:
+			at = i
+	if at < 0:
+		return "--remove-gate=%d names no gate" % kk
+	b.authoring.gates.remove_at(at)
+	if stripped:
+		for g in b.authoring.gates:
+			var kept: PackedInt32Array = PackedInt32Array()
+			for t in g.next:
+				if t != kk:
+					kept.append(t)
+			g.next = kept
+	b.result = CourseBuilder.new().build(b.authoring, b.query, b.settings, b.ctx)
+	b.course = b.result.course
+	return ""
 
 
 ## The core vehicles (cart and bike), loaded as the course bake loads them; empty when one does not load.
@@ -367,102 +546,121 @@ static func check_hint_arrays(course: CourseData) -> CourseCheckLine:
 
 
 ## ADR-0003 section 5, both halves, in one sampling pass: [CHECK_STEP_UP (the route line), CHECK_STEP_UP_ROAD (the
-## other lanes), CHECK_SLOPE (every lane)]. Lanes every spacing metres from the route line, kept where both samples
-## of a pair are on the road (within half_left / half_right). A lane
-## point is the first hit of a cast along -up from settings.ground_cast_up_m above, ground_cast_up_m +
-## ground_cast_down_m long, at CourseBuilder.BAKE_T; a mover hit or a miss gives no point. The rise of a pair is
-## the hit-to-hit offset along the pair's mean up.
+## other lanes), CHECK_SLOPE (every lane)]. Lanes every spacing metres from the route line, kept where the sample is
+## on the road (within half_left / half_right). A lane point is the first hit of a cast along -up from
+## settings.ground_cast_up_m above, ground_cast_up_m + ground_cast_down_m long, at CourseBuilder.BAKE_T; a mover hit
+## or a miss gives no point. The rise of a pair is the hit-to-hit offset along the pair's mean up; the slope of a hit
+## is the angle between its normal and the sample's up.
 static func check_ground(course: CourseData, query: Object, limits: Limits, settings: CourseBuildSettings) -> Array[CourseCheckLine]:
 	var step_na: String = ""
 	if query == null or settings == null:
 		step_na = "no CollisionQuery or CourseBuildSettings"
 	elif not (limits.max_step_up >= 0.0):
 		step_na = "no vehicle %s, so ADR-0003 max_step_up is unknown" % STEP_FIELD
-	var slope_on: bool = step_na.is_empty() and is_finite(limits.slope_limit_deg)
-	var slope_na: String = ""
-	if not slope_on:
-		slope_na = step_na if not step_na.is_empty() else ("no slope limit in data/ADR: TrackImportLimits has no %s and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by %s" % [SLOPE_FIELD, CHECK_STEP_UP])
 	if not step_na.is_empty():
 		return [CourseCheckLine.make(CHECK_STEP_UP, _NA, step_na), CourseCheckLine.make(CHECK_STEP_UP_ROAD, _NA, step_na),
-				CourseCheckLine.make(CHECK_SLOPE, _NA, slope_na)] as Array[CourseCheckLine]
-	var cursor: Object = QueryCursor.new()
-	var hit: Object = GroundHit.new()
-	var steps: PackedStringArray = PackedStringArray()
-	var road_steps: PackedStringArray = PackedStringArray()
-	var road_pairs: int = 0
-	var worst_road: float = 0.0
-	var slopes: PackedStringArray = PackedStringArray()
-	var pairs: int = 0
-	var hits: int = 0
-	var routes: int = 0
-	var worst_rise: float = 0.0
-	var worst_slope: float = 0.0
-	var reach: float = settings.ground_cast_up_m + settings.ground_cast_down_m
+				CourseCheckLine.make(CHECK_SLOPE, _NA, step_na)] as Array[CourseCheckLine]
+	var scan: GroundScan = GroundScan.new()
+	scan.query = query
+	scan.limits = limits
+	scan.settings = settings
+	scan.cursor = QueryCursor.new()
+	scan.hit = GroundHit.new()
+	scan.slope_on = is_finite(limits.slope_limit_deg)
 	for r in course.routes:
-		if r.kind == CourseRoute.KIND_ITEM or r.sample_count() < 2 or not (r.spacing > 0.0):
-			continue
-		routes += 1
-		var n: int = r.sample_count()
-		var widest: float = 0.0
-		for i in n:
-			widest = maxf(widest, maxf(r.half_left[i], r.half_right[i]))
-		var k_max: int = int(ceil(widest / r.spacing))
-		var lanes: int = 2 * k_max + 1
-		var prev: PackedVector3Array = PackedVector3Array()
-		var prev_ok: PackedByteArray = PackedByteArray()
-		prev.resize(lanes)
-		prev_ok.resize(lanes)
-		for i in n:
-			var up_i: Vector3 = r.up[i].normalized()
-			var right: Vector3 = r.tangent[i].cross(up_i).normalized()
-			for li in lanes:
-				var lat: float = float(li - k_max) * r.spacing
-				var on_road: bool = lat >= -r.half_left[i] - CourseBuilder.S_EPSILON and lat <= r.half_right[i] + CourseBuilder.S_EPSILON
-				var ok: bool = false
-				var point: Vector3 = Vector3.ZERO
-				if on_road:
-					var from: Vector3 = r.pos[i] + right * lat + up_i * settings.ground_cast_up_m
-					if query.cast_ground(cursor, from, -up_i, reach, CourseBuilder.BAKE_T, hit) and hit.collider_id == 0:
-						ok = true
-						point = hit.point
-						hits += 1
-						if slope_on:
-							var angle: float = rad_to_deg(acos(clampf(hit.normal.normalized().dot(Vector3.UP), -1.0, 1.0)))
-							worst_slope = maxf(worst_slope, angle)
-							if angle > limits.slope_limit_deg:
-								slopes.append("route %s sample %d lateral %+.1f m: ground %.1f deg steep" % [r.id, i, lat, angle])
-				if i > 0 and ok and prev_ok[li] == 1:
-					var u: Vector3 = (r.up[i - 1].normalized() + up_i).normalized()
-					var rise: float = (point - prev[li]).dot(u)
-					var line_lane: bool = li == k_max
-					if line_lane:
-						pairs += 1
-						worst_rise = maxf(worst_rise, rise)
-					else:
-						road_pairs += 1
-						worst_road = maxf(worst_road, rise)
-					if rise > limits.max_step_up:
-						(steps if line_lane else road_steps).append("route %s sample %d lateral %+.1f m at %s: the ground rises %.3f m within one sample" % [r.id, i, lat, point, rise])
-				prev[li] = point
-				prev_ok[li] = 1 if ok else 0
-	var out: Array[CourseCheckLine] = []
-	if not steps.is_empty():
-		out.append(CourseCheckLine.make(CHECK_STEP_UP, _FAIL, "%s (over max_step_up %.3f m, the smallest vehicle %s, ADR-0003 section 5); put the step on the wall layer" % [_listed(steps), limits.max_step_up, STEP_FIELD]))
-	elif pairs == 0:
-		out.append(CourseCheckLine.make(CHECK_STEP_UP, _NA, "no sample pair with ground on both samples (%d routes)" % routes))
+		if r.kind != CourseRoute.KIND_ITEM and r.sample_count() >= 2 and r.spacing > 0.0:
+			_scan_route(scan, r)
+	return [_step_line(scan), _road_line(scan), _slope_line(scan)] as Array[CourseCheckLine]
+
+
+## Samples every lane of route [param r] into [param scan].
+static func _scan_route(scan: GroundScan, r: CourseRoute) -> void:
+	scan.routes += 1
+	var n: int = r.sample_count()
+	var widest: float = 0.0
+	for i in n:
+		widest = maxf(widest, maxf(r.half_left[i], r.half_right[i]))
+	var k_max: int = int(ceil(widest / r.spacing))
+	var prev: PackedVector3Array = PackedVector3Array()
+	var prev_ok: PackedByteArray = PackedByteArray()
+	prev.resize(2 * k_max + 1)
+	prev_ok.resize(2 * k_max + 1)
+	for i in n:
+		var up_i: Vector3 = r.up[i].normalized()
+		var right: Vector3 = r.tangent[i].cross(up_i).normalized()
+		for li in prev.size():
+			var lat: float = float(li - k_max) * r.spacing
+			var ok: bool = _lane_hit(scan, r, i, lat, up_i, right)
+			var point: Vector3 = scan.hit.point if ok else Vector3.ZERO
+			if i > 0 and ok and prev_ok[li] == 1:
+				var u: Vector3 = (r.up[i - 1].normalized() + up_i).normalized()
+				_record_rise(scan, r, i, lat, li == k_max, (point - prev[li]).dot(u), point)
+			prev[li] = point
+			prev_ok[li] = 1 if ok else 0
+
+
+## Casts lane [param lat] (m right of the line) of sample [param i] of [param r] into scan.hit; true when it is a
+## static ground point on the road. Records its slope against [param up_i] when a slope limit is set.
+static func _lane_hit(scan: GroundScan, r: CourseRoute, i: int, lat: float, up_i: Vector3, right: Vector3) -> bool:
+	if lat < -r.half_left[i] - CourseBuilder.S_EPSILON or lat > r.half_right[i] + CourseBuilder.S_EPSILON:
+		return false
+	var from: Vector3 = r.pos[i] + right * lat + up_i * scan.settings.ground_cast_up_m
+	var reach: float = scan.settings.ground_cast_up_m + scan.settings.ground_cast_down_m
+	if not scan.query.cast_ground(scan.cursor, from, -up_i, reach, CourseBuilder.BAKE_T, scan.hit) or scan.hit.collider_id != STATIC_COLLIDER_ID:
+		return false
+	scan.hits += 1
+	if scan.slope_on:
+		var angle: float = rad_to_deg(acos(clampf(scan.hit.normal.normalized().dot(up_i), -1.0, 1.0)))
+		scan.worst_slope = maxf(scan.worst_slope, angle)
+		if angle > scan.limits.slope_limit_deg:
+			scan.slopes.append("route %s sample %d lateral %+.1f m: ground %.1f deg steep" % [r.id, i, lat, angle])
+	return true
+
+
+## Counts the rise [param rise] (m) into sample [param i] at lateral [param lat] of [param r]; [param line_lane]: on the
+## route line.
+static func _record_rise(scan: GroundScan, r: CourseRoute, i: int, lat: float, line_lane: bool, rise: float, point: Vector3) -> void:
+	if line_lane:
+		scan.pairs += 1
+		scan.worst_rise = maxf(scan.worst_rise, rise)
 	else:
-		out.append(CourseCheckLine.make(CHECK_STEP_UP, _PASS, "%d sample steps on the lines of %d drivable routes rise at most %.3f m (max_step_up %.3f m, the smallest vehicle %s)" % [pairs, routes, worst_rise, limits.max_step_up, STEP_FIELD]))
-	if not road_steps.is_empty():
-		out.append(CourseCheckLine.make(CHECK_STEP_UP_ROAD, _WARN, "%d of %d off-line road sample steps rise over max_step_up %.3f m: %s; on an authored track put them on the wall layer" % [road_steps.size(), road_pairs, limits.max_step_up, _listed(road_steps)]))
-	else:
-		out.append(CourseCheckLine.make(CHECK_STEP_UP_ROAD, _PASS, "%d off-line road sample steps rise at most %.3f m (max_step_up %.3f m)" % [road_pairs, worst_road, limits.max_step_up]))
-	if not slope_on:
-		out.append(CourseCheckLine.make(CHECK_SLOPE, _NA, slope_na))
-	elif not slopes.is_empty():
-		out.append(CourseCheckLine.make(CHECK_SLOPE, _FAIL, "%s (over the slope limit %.1f deg, TrackImportLimits.%s); put it on the wall layer" % [_listed(slopes), limits.slope_limit_deg, SLOPE_FIELD]))
-	else:
-		out.append(CourseCheckLine.make(CHECK_SLOPE, _PASS, "%d ground hits are at most %.1f deg steep (limit %.1f deg)" % [hits, worst_slope, limits.slope_limit_deg]))
-	return out
+		scan.road_pairs += 1
+		scan.worst_road = maxf(scan.worst_road, rise)
+	if rise > scan.limits.max_step_up:
+		var msg: String = "route %s sample %d lateral %+.1f m at %s: the ground rises %.3f m within one sample" % [r.id, i, lat, point, rise]
+		if line_lane:
+			scan.steps.append(msg)
+		else:
+			scan.road_steps.append(msg)
+
+
+## The CHECK_STEP_UP line of [param scan].
+static func _step_line(scan: GroundScan) -> CourseCheckLine:
+	if not scan.steps.is_empty():
+		return CourseCheckLine.make(CHECK_STEP_UP, _FAIL, "%s (over max_step_up %.3f m, the smallest vehicle %s, ADR-0003 section 5); put the step on the wall layer" % [_listed(PackedStringArray(scan.steps)), scan.limits.max_step_up, STEP_FIELD])
+	if scan.pairs == 0:
+		return CourseCheckLine.make(CHECK_STEP_UP, _NA, "no sample pair with ground on both samples (%d routes)" % scan.routes)
+	return CourseCheckLine.make(CHECK_STEP_UP, _PASS, "%d sample steps on the lines of %d drivable routes rise at most %.3f m (max_step_up %.3f m, the smallest vehicle %s)" % [scan.pairs, scan.routes, scan.worst_rise, scan.limits.max_step_up, STEP_FIELD])
+
+
+## The CHECK_STEP_UP_ROAD line of [param scan]: over the limit, the CONFIG_PATH ROAD_VERDICT_KEY verdict.
+static func _road_line(scan: GroundScan) -> CourseCheckLine:
+	var l: Limits = scan.limits
+	if not l.road_verdict_problem.is_empty():
+		return CourseCheckLine.make(CHECK_STEP_UP_ROAD, _FAIL, l.road_verdict_problem)
+	if not scan.road_steps.is_empty():
+		var what: String = "on an authored track put them on the wall layer" if l.road_verdict == _WARN else "put them on the wall layer (%s is FAIL)" % ROAD_VERDICT_KEY
+		return CourseCheckLine.make(CHECK_STEP_UP_ROAD, l.road_verdict, "%d of %d off-line road sample steps rise over max_step_up %.3f m: %s; %s" % [scan.road_steps.size(), scan.road_pairs, l.max_step_up, _listed(PackedStringArray(scan.road_steps)), what])
+	return CourseCheckLine.make(CHECK_STEP_UP_ROAD, _PASS, "%d off-line road sample steps rise at most %.3f m (max_step_up %.3f m)" % [scan.road_pairs, scan.worst_road, l.max_step_up])
+
+
+## The CHECK_SLOPE line of [param scan].
+static func _slope_line(scan: GroundScan) -> CourseCheckLine:
+	if not scan.slope_on:
+		return CourseCheckLine.make(CHECK_SLOPE, _NA, "no slope limit in data/ADR: TrackImportLimits has no %s and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by %s" % [SLOPE_FIELD, CHECK_STEP_UP])
+	if not scan.slopes.is_empty():
+		return CourseCheckLine.make(CHECK_SLOPE, _FAIL, "%s (over the slope limit %.1f deg, TrackImportLimits.%s); put it on the wall layer" % [_listed(PackedStringArray(scan.slopes)), scan.limits.slope_limit_deg, SLOPE_FIELD])
+	return CourseCheckLine.make(CHECK_SLOPE, _PASS, "%d ground hits are at most %.1f deg steep against the route up (limit %.1f deg)" % [scan.hits, scan.worst_slope, scan.limits.slope_limit_deg])
 
 
 ## Course Data AC4 (proposal 3.5.2): WARN when the course has fewer than limits.min_key_groups key groups besides
@@ -476,174 +674,240 @@ static func check_key_groups(course: CourseData, limits: Limits) -> CourseCheckL
 	return CourseCheckLine.make(CHECK_KEY_GROUPS, _PASS, "%d key groups besides group 0 %s (at least %d)" % [n, course.key_groups, limits.min_key_groups])
 
 
-## The main gates in lap order: from gate 0, at each gate the next link whose gate stands nearest the main route
-## (its authored origin, the centre less half its height along its up, to the nearest main sample; ties to the
-## first link), until the chain returns to gate 0 (closed: the last gate links to gate 0) or meets a gate twice.
-## Empty without a main route or gates.
+## The main gates in lap order: from gate 0, at each gate the next link that moves forward in lap distance (gate_s
+## from gate 0, wrapped by lap_length; gate 0 itself closes the lap) and whose gate stands nearest the main route
+## (gate_main_dist; ties to the smaller lap distance, then the first link), until the chain returns to gate 0 or
+## has no such link. Empty without a main route or gates.
 static func main_gate_chain(course: CourseData) -> PackedInt32Array:
 	var chain: PackedInt32Array = PackedInt32Array()
-	var main: CourseRoute = course.main_route()
-	var g_count: int = course.gate_count()
-	if main == null or g_count == 0 or main.sample_count() == 0:
+	var dist: PackedFloat64Array = gate_main_dist(course)
+	if dist.is_empty():
 		return chain
-	var dist: PackedFloat64Array = PackedFloat64Array()
-	dist.resize(g_count)
-	for g in g_count:
-		var xf: Transform3D = course.gate_xform[g]
-		var foot: Vector3 = xf.origin - xf.basis.y.normalized() * course.gate_half[g].y
-		var best: float = INF
-		for i in main.sample_count():
-			var d: float = foot.distance_squared_to(main.pos[i])
-			if d < best:
-				best = d
-		dist[g] = sqrt(best)
 	chain.append(0)
 	var g: int = 0
-	for _step in g_count:
-		var pick: int = -1
-		for k in range(course.gate_next_start[g], course.gate_next_start[g + 1]):
-			var t: int = course.gate_next[k]
-			if pick < 0 or dist[t] < dist[pick]:
-				pick = t
-		if pick < 0 or pick == 0 or chain.has(pick):
+	for _step in course.gate_count():
+		var pick: int = _next_main(course, g, dist)
+		if pick <= 0 or chain.has(pick):
 			break
 		chain.append(pick)
 		g = pick
 	return chain
 
 
+## Per gate, the distance (m) from its foot (the authored origin: the centre less half its height along its up) to
+## the nearest main sample; empty without a main route or gates.
+static func gate_main_dist(course: CourseData) -> PackedFloat64Array:
+	var dist: PackedFloat64Array = PackedFloat64Array()
+	var main: CourseRoute = course.main_route()
+	if main == null or course.gate_count() == 0 or main.sample_count() == 0:
+		return dist
+	dist.resize(course.gate_count())
+	for g in course.gate_count():
+		var xf: Transform3D = course.gate_xform[g]
+		var foot: Vector3 = xf.origin - xf.basis.y.normalized() * course.gate_half[g].y
+		var best: float = INF
+		for i in main.sample_count():
+			best = minf(best, foot.distance_squared_to(main.pos[i]))
+		dist[g] = sqrt(best)
+	return dist
+
+
+## Lap distance (m) of gate [param g] from gate 0, wrapped to [0, lap_length).
+static func _lap_s(course: CourseData, g: int) -> float:
+	if not (course.lap_length > 0.0):
+		return course.gate_s[g]
+	return fposmod(course.gate_s[g] - course.gate_s[0], course.lap_length)
+
+
+## The next link of gate [param g] main_gate_chain takes (-1: none): forward in lap distance or gate 0, nearest main.
+static func _next_main(course: CourseData, g: int, dist: PackedFloat64Array) -> int:
+	var pick: int = -1
+	for k in range(course.gate_next_start[g], course.gate_next_start[g + 1]):
+		var t: int = course.gate_next[k]
+		if t != 0 and not (_lap_s(course, t) > _lap_s(course, g)):
+			continue
+		if pick < 0 or dist[t] < dist[pick] or (dist[t] == dist[pick] and _lap_s(course, t) < _lap_s(course, pick)):
+			pick = t
+	return pick
+
+
+## Gates standing on the main line: their foot within one main sample spacing of a main sample (gate_main_dist).
+static func main_line_gate_count(course: CourseData) -> int:
+	var dist: PackedFloat64Array = gate_main_dist(course)
+	var n: int = 0
+	for g in dist.size():
+		if dist[g] <= course.main_route().spacing:
+			n += 1
+	return n
+
+
+## The 3D angle (degrees) between the forward directions (-basis.z) of gates [param a] and [param b].
+static func gate_turn_deg(course: CourseData, a: int, b: int) -> float:
+	var fa: Vector3 = -course.gate_xform[a].basis.z.normalized()
+	var fb: Vector3 = -course.gate_xform[b].basis.z.normalized()
+	return rad_to_deg(fa.angle_to(fb))
+
+
 ## Course Data AC5 (proposal 3.5.1): [CHECK_MAIN_GATE_GAP, CHECK_MAIN_GATE_TURN] over consecutive main gates
 ## (main_gate_chain, closing back to gate 0). The gap is the lap distance between them (gate_s, wrapped by
-## lap_length); the turn is the 3D angle between their forward directions (-basis.z). WARN past the CONFIG_PATH
-## thresholds, naming the gates.
+## lap_length); the turn is gate_turn_deg. WARN past the CONFIG_PATH thresholds, naming the gates; the gap line also
+## WARNs when the chain does not close or is shorter than main_line_gate_count (gates it does not check).
 static func check_main_gates(course: CourseData, limits: Limits) -> Array[CourseCheckLine]:
-	var out: Array[CourseCheckLine] = []
 	var chain: PackedInt32Array = main_gate_chain(course)
 	if chain.size() < 2 or not (course.lap_length > 0.0) or limits.max_main_gate_gap_m < 0.0 or limits.max_main_gate_turn_deg < 0.0:
 		var why: String = "fewer than 2 main gates or no lap length" if chain.size() < 2 or not (course.lap_length > 0.0) else "no max_main_gate_gap_m / max_main_gate_turn_deg in %s" % CONFIG_PATH
-		out.append(CourseCheckLine.make(CHECK_MAIN_GATE_GAP, _NA, why))
-		out.append(CourseCheckLine.make(CHECK_MAIN_GATE_TURN, _NA, why))
-		return out
+		return [CourseCheckLine.make(CHECK_MAIN_GATE_GAP, _NA, why), CourseCheckLine.make(CHECK_MAIN_GATE_TURN, _NA, why)] as Array[CourseCheckLine]
 	var gaps: PackedStringArray = PackedStringArray()
 	var turns: PackedStringArray = PackedStringArray()
 	var worst_gap: float = 0.0
 	var worst_turn: float = 0.0
-	var last: int = chain[chain.size() - 1]
-	var closed: bool = false
-	for k in range(course.gate_next_start[last], course.gate_next_start[last + 1]):
-		closed = closed or course.gate_next[k] == 0
+	var closed: bool = _links_to(course, chain[chain.size() - 1], 0)
 	for k in chain.size() if closed else chain.size() - 1:
 		var a: int = chain[k]
 		var b: int = chain[(k + 1) % chain.size()]
 		var gap: float = fposmod(course.gate_s[b] - course.gate_s[a], course.lap_length)
-		var fa: Vector3 = -course.gate_xform[a].basis.z.normalized()
-		var fb: Vector3 = -course.gate_xform[b].basis.z.normalized()
-		var turn: float = rad_to_deg(fa.angle_to(fb))
+		var turn: float = gate_turn_deg(course, a, b)
 		worst_gap = maxf(worst_gap, gap)
 		worst_turn = maxf(worst_turn, turn)
 		if gap > limits.max_main_gate_gap_m:
 			gaps.append("gates %d -> %d %.1f m apart" % [a, b, gap])
 		if turn > limits.max_main_gate_turn_deg:
 			turns.append("gates %d -> %d turn %.1f deg" % [a, b, turn])
+	gaps.append_array(_chain_gaps(course, chain, closed))
+	var gap_pass: String = "%d main gates, consecutive gates at most %.1f m apart (limit %.1f m)" % [chain.size(), worst_gap, limits.max_main_gate_gap_m]
+	var turn_pass: String = "%d main gates, consecutive gates turn at most %.1f deg (limit %.1f deg)" % [chain.size(), worst_turn, limits.max_main_gate_turn_deg]
+	return [_proposal_line(CHECK_MAIN_GATE_GAP, gaps, gap_pass, "%.1f m" % limits.max_main_gate_gap_m),
+			_proposal_line(CHECK_MAIN_GATE_TURN, turns, turn_pass, "%.1f deg" % limits.max_main_gate_turn_deg)] as Array[CourseCheckLine]
+
+
+## True when gate [param g] has a next link to gate [param to].
+static func _links_to(course: CourseData, g: int, to: int) -> bool:
+	for k in range(course.gate_next_start[g], course.gate_next_start[g + 1]):
+		if course.gate_next[k] == to:
+			return true
+	return false
+
+
+## The chain's own gap WARN items: it stops before gate 0, or it is shorter than main_line_gate_count.
+static func _chain_gaps(course: CourseData, chain: PackedInt32Array, closed: bool) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
 	if not closed:
-		gaps.append("the main gate chain stops at gate %d (no link back to gate 0); the pairs after it are not checked" % last)
-	if gaps.is_empty():
-		out.append(CourseCheckLine.make(CHECK_MAIN_GATE_GAP, _PASS, "%d main gates, consecutive gates at most %.1f m apart (limit %.1f m)" % [chain.size(), worst_gap, limits.max_main_gate_gap_m]))
-	else:
-		out.append(CourseCheckLine.make(CHECK_MAIN_GATE_GAP, _WARN, "%s; the proposal asks for at most %.1f m (Course Data AC5, proposal 3.5.1)" % [_listed(gaps), limits.max_main_gate_gap_m]))
-	if turns.is_empty():
-		out.append(CourseCheckLine.make(CHECK_MAIN_GATE_TURN, _PASS, "%d main gates, consecutive gates turn at most %.1f deg (limit %.1f deg)" % [chain.size(), worst_turn, limits.max_main_gate_turn_deg]))
-	else:
-		out.append(CourseCheckLine.make(CHECK_MAIN_GATE_TURN, _WARN, "%s; the proposal asks for at most %.1f deg (Course Data AC5, proposal 3.5.1)" % [_listed(turns), limits.max_main_gate_turn_deg]))
+		out.append("the main gate chain stops at gate %d (no forward link back to gate 0); the pairs after it are not checked" % chain[chain.size() - 1])
+	var on_line: int = main_line_gate_count(course)
+	if chain.size() < on_line:
+		out.append("the main gate chain has %d gates but %d gates stand on the main line; %d are not checked" % [chain.size(), on_line, on_line - chain.size()])
 	return out
 
 
-## A copy of [param data] with a flat ground slab on route ROUTE of [param course] (spec "ROUTE:ALONG:HEIGHT[:LENGTH]"):
-## from half a sample past ALONG for LENGTH m, LEDGE_MARGIN_M past the widest road edge, its top HEIGHT m above the
-## ground under the first sample it covers (cast on [param query]), wound like the bake's up-facing ground. Returns
-## {"data": TrackCollisionData or null, "problem": String, "note": String}.
+## A proposal line for [param id]: PASS with [param pass_msg] when [param items] is empty, else WARN listing them
+## against the limit text [param limit].
+static func _proposal_line(id: StringName, items: PackedStringArray, pass_msg: String, limit: String) -> CourseCheckLine:
+	if items.is_empty():
+		return CourseCheckLine.make(id, _PASS, pass_msg)
+	return CourseCheckLine.make(id, _WARN, "%s; the proposal asks for at most %s (Course Data AC5, proposal 3.5.1)" % [_listed(items), limit])
+
+
+## A copy of [param data] with a flat ground slab on route ROUTE of [param course] (spec "ROUTE:ALONG:HEIGHT[:LENGTH]",
+## ledge_spec_problem): from half a sample past ALONG for LENGTH m, LEDGE_MARGIN_M past the widest road edge, its top
+## HEIGHT m above the ground under the first sample it covers (cast on [param query]), wound like the bake's up-facing
+## ground. Returns {"data": TrackCollisionData or null, "problem": String, "note": String}.
 static func with_ledge(data: TrackCollisionData, course: CourseData, query: CollisionQuery, spec: String) -> Dictionary:
-	var out: Dictionary = {"data": null, "problem": "", "note": ""}
-	var parts: PackedStringArray = spec.split(":")
-	if parts.size() < 3 or course == null:
-		out["problem"] = "spec '%s' is not ROUTE:ALONG:HEIGHT[:LENGTH], or there is no course" % spec
+	var out: Dictionary = {"data": null, "problem": ledge_spec_problem(spec), "note": ""}
+	if not String(out["problem"]).is_empty():
 		return out
-	var r: CourseRoute = null
-	for route in course.routes:
-		if String(route.id) == parts[0]:
-			r = route
-	var along: float = float(parts[1])
+	var parts: PackedStringArray = spec.split(":")
+	var r: CourseRoute = _route_named(course, parts[0])
+	if r == null or r.sample_count() < 2 or not (r.spacing > 0.0):
+		out["problem"] = "no route %s (or no course)" % parts[0]
+		return out
 	var height: float = float(parts[2])
 	var length: float = float(parts[3]) if parts.size() > 3 else LEDGE_LENGTH_M
-	if r == null or r.sample_count() < 2:
-		out["problem"] = "no route %s" % parts[0]
+	var i0: int = int(floor(float(parts[1]) / r.spacing))
+	var a0: float = (float(i0) + 0.5) * r.spacing
+	if i0 < 0 or a0 + length > float(r.sample_count() - 1) * r.spacing:
+		out["problem"] = "along %.1f + %.1f m is off route %s" % [float(parts[1]), length, r.id]
 		return out
-	var sp: float = r.spacing
-	var i0: int = int(floor(along / sp))
-	var a0: float = (float(i0) + 0.5) * sp
-	var a1: float = a0 + length
-	if i0 < 0 or a1 > float(r.sample_count() - 1) * sp:
-		out["problem"] = "along %.1f + %.1f m is off route %s" % [along, length, r.id]
-		return out
-	var cursor: QueryCursor = QueryCursor.new()
 	var hit: GroundHit = GroundHit.new()
-	var first: Vector3 = r.pos[i0 + 1]
 	var probe: float = absf(height) + LEDGE_PROBE_M
-	if not query.cast_ground(cursor, first + Vector3.UP * probe, Vector3.DOWN, 2.0 * probe, CourseBuilder.BAKE_T, hit):
+	if not query.cast_ground(QueryCursor.new(), r.pos[i0 + 1] + Vector3.UP * probe, Vector3.DOWN, 2.0 * probe, CourseBuilder.BAKE_T, hit):
 		out["problem"] = "no ground under route %s sample %d" % [r.id, i0 + 1]
 		return out
 	var top_y: float = hit.point.y + height
-	var sid: int = hit.surface_id
+	var w: float = _ledge_half_width(r, i0, a0 + length)
+	out["data"] = _with_slab(data, r, _ledge_alongs(r, a0, a0 + length), w, top_y, hit.surface_id)
+	out["note"] = "ledge copy: route %s along %.2f - %.2f m, top y %.3f (%.3f m over the ground at sample %d), %d m wide, surface %d" % [
+			r.id, a0, a0 + length, top_y, height, i0 + 1, int(2.0 * w), hit.surface_id]
+	return out
+
+
+## The route of [param course] with id [param id], or null (also for a null course).
+static func _route_named(course: CourseData, id: String) -> CourseRoute:
+	if course == null:
+		return null
+	for route in course.routes:
+		if String(route.id) == id:
+			return route
+	return null
+
+
+## The slab's alongs (m): [param a0], every sample along strictly between, [param a1].
+static func _ledge_alongs(r: CourseRoute, a0: float, a1: float) -> PackedFloat64Array:
 	var alongs: PackedFloat64Array = PackedFloat64Array([a0])
-	var widest: float = 0.0
-	for i in range(i0, int(ceil(a1 / sp)) + 1):
-		widest = maxf(widest, maxf(r.half_left[i], r.half_right[i]))
-		if float(i) * sp > a0 and float(i) * sp < a1:
-			alongs.append(float(i) * sp)
+	for i in range(int(floor(a0 / r.spacing)), int(ceil(a1 / r.spacing)) + 1):
+		if float(i) * r.spacing > a0 and float(i) * r.spacing < a1:
+			alongs.append(float(i) * r.spacing)
 	alongs.append(a1)
-	var w: float = widest + LEDGE_MARGIN_M
+	return alongs
+
+
+## The slab's half width (m): the widest road edge of samples [param i0] to just past [param a1], plus LEDGE_MARGIN_M.
+static func _ledge_half_width(r: CourseRoute, i0: int, a1: float) -> float:
+	var widest: float = 0.0
+	for i in range(i0, mini(int(ceil(a1 / r.spacing)) + 1, r.sample_count())):
+		widest = maxf(widest, maxf(r.half_left[i], r.half_right[i]))
+	return widest + LEDGE_MARGIN_M
+
+
+## A copy of [param data] plus the slab over [param alongs] of [param r], [param w] m each side, top at [param top_y],
+## surface [param sid], wound like the bake's up-facing ground (_up_winding).
+static func _with_slab(data: TrackCollisionData, r: CourseRoute, alongs: PackedFloat64Array, w: float, top_y: float, sid: int) -> TrackCollisionData:
 	var up_sign: float = _up_winding(data)
 	var faces: PackedVector3Array = data.ground_faces.duplicate()
 	var face_ids: PackedInt32Array = data.surface_of_face.duplicate()
 	var prev_l: Vector3 = Vector3.ZERO
 	var prev_r: Vector3 = Vector3.ZERO
 	for k in alongs.size():
-		var f: float = alongs[k] / sp
+		var f: float = alongs[k] / r.spacing
 		var i: int = mini(int(floor(f)), r.sample_count() - 2)
 		var t: float = f - float(i)
 		var p: Vector3 = r.pos[i].lerp(r.pos[i + 1], t)
 		var right: Vector3 = r.tangent[i].lerp(r.tangent[i + 1], t).cross(r.up[i].lerp(r.up[i + 1], t)).normalized()
-		var lp: Vector3 = p - right * w
-		var rp: Vector3 = p + right * w
-		lp.y = top_y
-		rp.y = top_y
+		var lp: Vector3 = Vector3((p - right * w).x, top_y, (p - right * w).z)
+		var rp: Vector3 = Vector3((p + right * w).x, top_y, (p + right * w).z)
 		if k > 0:
-			for tri in [[prev_l, prev_r, rp], [prev_l, rp, lp]]:
-				var a: Vector3 = tri[0]
-				var b: Vector3 = tri[1]
-				var c: Vector3 = tri[2]
-				if signf((b - a).cross(c - a).y) != up_sign:
-					var swap: Vector3 = b
-					b = c
-					c = swap
-				faces.append_array(PackedVector3Array([a, b, c]))
-				face_ids.append(sid)
+			faces.append_array(_wound(prev_l, prev_r, rp, up_sign))
+			faces.append_array(_wound(prev_l, rp, lp, up_sign))
+			face_ids.append_array(PackedInt32Array([sid, sid]))
 		prev_l = lp
 		prev_r = rp
 	var copy: TrackCollisionData = data.duplicate() as TrackCollisionData
 	copy.ground_faces = faces
 	copy.surface_of_face = face_ids
-	out["data"] = copy
-	out["note"] = "ledge copy: route %s along %.2f - %.2f m, top y %.3f (%.3f m over the ground at sample %d), %d m wide, surface %d" % [
-			r.id, a0, a1, top_y, height, i0 + 1, int(2.0 * w), sid]
-	return out
+	return copy
+
+
+## Triangle [param a], [param b], [param c], its winding flipped when its (b - a) x (c - a).y sign is not [param up_sign].
+static func _wound(a: Vector3, b: Vector3, c: Vector3, up_sign: float) -> PackedVector3Array:
+	if signf((b - a).cross(c - a).y) != up_sign:
+		return PackedVector3Array([a, c, b])
+	return PackedVector3Array([a, b, c])
 
 
 ## The sign of (b - a) x (c - a).y the bake's ground faces have when they face up (the majority over the first
 ## WINDING_SAMPLE faces that are not steep).
 static func _up_winding(data: TrackCollisionData) -> float:
 	var votes: int = 0
-	for f in mini(WINDING_SAMPLE, data.ground_faces.size() / 3):
+	for f in mini(WINDING_SAMPLE, int(data.ground_faces.size() / 3.0)):
 		var a: Vector3 = data.ground_faces[3 * f]
 		var n: Vector3 = (data.ground_faces[3 * f + 1] - a).cross(data.ground_faces[3 * f + 2] - a)
 		if absf(n.normalized().y) > 0.5:

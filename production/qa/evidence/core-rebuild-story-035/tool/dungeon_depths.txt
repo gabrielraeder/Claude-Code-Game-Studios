@@ -1,16 +1,22 @@
-# HEAD 14f74b106c0d3994f10eb52ebfe853e236bb71a0
+# HEAD 8358aa675ecfaaaede52ac2812bb0544661c005b
 # git status --short src tests tools native:
+#    M tests/integration/course/mesh_track_check_test.gd
+#   M  tests/integration/pipeline/fresh_clone_copy.sh
+#   M  tools/ci/fresh_clone_import.sh
+#    M tools/drive_test/drive_test.gd
 #    M tools/parity/parity_config.json
 #    M tools/regression.sh
-#   ?? tests/integration/course/mesh_track_check_test.gd
-#   ?? tests/integration/course/mesh_track_check_test.gd.uid
+#    M tools/track_check_mesh.gd
+#    M tools/track_check_mesh.json
+#   ?? tests/integration/course/course_fixture_docs.gd
+#   ?? tests/integration/course/course_fixture_docs.gd.uid
+#   ?? tests/integration/course/mesh_track_check_cli_test.gd
+#   ?? tests/integration/course/mesh_track_check_cli_test.gd.uid
 #   ?? tests/integration/pipeline/import_checks_greps_test.gd.uid
-#   ?? tools/track_check_mesh.gd
-#   ?? tools/track_check_mesh.gd.uid
-#   ?? tools/track_check_mesh.json
 # cmd: godot --headless --path . -s res://tools/track_check_mesh.gd -- --track=dungeon_depths
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=4737e35fd787ed1571e8b2a2b97ee50a7cfbab822a6c0286d016194a1537f3fa
 PASS builder.input_authoring 263 gate(s), 5 route(s), 232 respawn(s)
 PASS builder.input_query a CollisionQuery was passed
 PASS builder.input_settings valid
@@ -44,6 +50,6 @@ PASS mesh.step_up 1517 sample steps on the lines of 5 drivable routes rise at mo
 WARN mesh.step_up_road 6 of 24452 off-line road sample steps rise over max_step_up 0.500 m: route main sample 17 lateral -7.0 m at (26.61577, 8.027542, -6.745752): the ground rises 8.163 m within one sample; route main sample 411 lateral -12.0 m at (7.000205, 3.408584, 354.4593): the ground rises 3.431 m within one sample; route main sample 700 lateral -6.0 m at (-131.804, 2.350966, 232.5698): the ground rises 2.363 m within one sample; route main sample 700 lateral +6.0 m at (-119.804, 2.350966, 232.5698): the ground rises 2.363 m within one sample; route main sample 927 lateral -9.0 m at (-161.9272, 8.205708, 11.55834): the ground rises 8.308 m within one sample; and 1 more; on an authored track put them on the wall layer
 NOT_ASSESSED mesh.slope no slope limit in data/ADR: TrackImportLimits has no ground_max_slope_deg and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by mesh.step_up
 PASS mesh.key_groups 9 key groups besides group 0 [38, 76, 114, 152, 190, 228, 272, 308, 350] (at least 3)
-WARN mesh.main_gate_gap gates 187 -> 0 51.5 m apart; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
+WARN mesh.main_gate_gap gates 187 -> 0 51.5 m apart; the main gate chain has 178 gates but 194 gates stand on the main line; 16 are not checked; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
 PASS mesh.main_gate_turn 178 main gates, consecutive gates turn at most 22.2 deg (limit 45.0 deg)
 RESULT PASS: track_check_mesh dungeon_depths, 32 PASS, 2 WARN, 1 NOT_ASSESSED, 0 FAIL

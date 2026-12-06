@@ -54,13 +54,15 @@
 
 ## Files
 
-*Changed by /dev-story (commit d051d34).*
+*Changed by /dev-story (commit d051d34) and the review revise (2026-12-06).*
 
-- `tools/track_check_mesh.gd` (new): the mesh track_check. It reuses the CourseBuilder lines as `builder.<id>` and adds the sampled `mesh.*` checks: load, route_tables, span_next, hint_arrays, step_up (the route line, FAIL), step_up_road (the rest of the road surface, WARN), slope (NOT_ASSESSED until the optional `TrackImportLimits.ground_max_slope_deg` exists), key_groups, main_gate_gap and main_gate_turn (WARN). It also builds the broken copies `--remove-gate` and `--ledge`
-- `tools/track_check_mesh.json` (new): the AC4/AC5 proposal thresholds (3 key groups, 25 m, 45 deg)
-- `tools/regression.sh`: adds the `track_check_mesh` check, one line per track; the total is now 11
-- `tests/integration/course/mesh_track_check_test.gd` (new, 17 tests)
-- `production/qa/evidence/core-rebuild-story-035/` (README gate table, tool outputs, gates, mutation)
+- `tools/track_check_mesh.gd` (new): the mesh track_check. It reuses the CourseBuilder lines as `builder.<id>` and adds the sampled `mesh.*` checks: load, route_tables, span_next, hint_arrays, step_up (the route line, FAIL), step_up_road (the rest of the road surface; verdict from the config key `step_up_road_verdict`), slope (against the route up; NOT_ASSESSED until the optional `TrackImportLimits.ground_max_slope_deg` exists), key_groups, main_gate_gap and main_gate_turn (WARN). Prints a `# stamp` line; strict arguments (exit 2 on a bad command line). Broken copies `--remove-gate`, `--remove-gate-stripped`, `--ledge`
+- `tools/track_check_mesh.json` (new): the AC4/AC5 proposal thresholds (3 key groups, 25 m, 45 deg) and `step_up_road_verdict` (WARN)
+- `tools/regression.sh`: adds the `track_check_mesh` check, one line per track, failing on any builder line that is not PASS; the total is now 11
+- `tests/integration/course/mesh_track_check_test.gd` (new, 26 tests)
+- `tests/integration/course/mesh_track_check_cli_test.gd` (new, 4 tests: the tool as a process, exit codes)
+- `tests/integration/course/course_fixture_docs.gd` (new): the shared stadium fixture (a copy of story 034's; its suite still has its own)
+- `production/qa/evidence/core-rebuild-story-035/` (README gate table, tool outputs, gates, mutation; `revise/` for the review fixes)
 
 ## QA Test Cases
 

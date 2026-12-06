@@ -4,22 +4,31 @@ extends GdUnitTestSuite
 ##
 ## AC -> tests:
 ##   AC1 Checks: test_fixture_track_passes_with_builder_and_mesh_lines, test_step_up_rise_over_probe_lift_fails_and_names_the_sample,
-##       test_step_up_limit_is_the_smallest_vehicle_probe_lift, test_slope_is_not_assessed_without_a_slope_field,
-##       test_slope_field_in_data_is_picked_up_and_checked, test_load_check_fails_on_gate_0_out_of_group_0,
-##       test_span_next_and_hint_arrays_fail_on_inconsistent_tables, test_route_tables_fail_on_a_short_table,
-##       test_mover_hits_and_off_road_lanes_are_not_ground_samples
+##       test_step_up_of_exactly_probe_lift_passes, test_step_up_limit_is_the_smallest_vehicle_probe_lift,
+##       test_step_up_road_verdict_is_the_config_key, test_slope_is_not_assessed_without_a_slope_field,
+##       test_slope_field_in_data_is_picked_up_and_checked, test_slope_is_measured_against_the_route_up,
+##       test_load_check_fails_on_gate_0_out_of_group_0, test_span_next_and_hint_arrays_fail_on_inconsistent_tables,
+##       test_route_tables_fail_on_a_short_table, test_mover_hits_and_off_road_lanes_are_not_ground_samples,
+##       test_parse_args_refuses_bad_values_and_unknown_flags (the process exit codes: mesh_track_check_cli_test.gd)
 ##   AC2 Proposal lines: test_key_groups_warns_below_three_and_passes_at_three,
-##       test_main_gate_gap_warns_over_25_m, test_main_gate_turn_warns_over_45_deg, test_main_gate_chain_follows_main_at_a_fork
-##   AC3 Both tracks and broken copies: test_fixture_removed_gate_copy_fails, test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes,
-##       test_real_tracks_pass_and_broken_copies_fail_in_the_retained_outputs
-##   AC4 Regression: test_regression_sh_has_one_mesh_track_check_line_per_track
+##       test_main_gate_gap_warns_over_25_m, test_main_gate_gap_of_exactly_25_m_passes, test_main_gate_turn_warns_over_45_deg,
+##       test_main_gate_turn_at_the_limit_passes_and_just_over_warns, test_main_gate_chain_follows_main_at_a_fork,
+##       test_main_gate_chain_moves_forward_and_warns_when_short
+##   AC3 Both tracks and broken copies: test_fixture_removed_gate_copy_fails, test_fixture_stripped_gate_copy_passes_the_builder,
+##       test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes,
+##       test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs,
+##       test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs
+##   AC4 Regression: test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines
 ## Real-track runs: the collision bake takes about 100 s per track, past the per-test timeout, so (story 026 and 034
-## precedent) the tool runs outside gdUnit inside the Godot lock and this suite reads its retained outputs.
+## precedent) the tool runs outside gdUnit inside the Godot lock and this suite reads its retained outputs. Each
+## retained output carries the tool's "# stamp" line; the suite recomputes it and fails "stale evidence" when a source
+## changed since the run of record (the input JSON, absent on a fresh clone, is reported, not asserted). The live
+## real-track check is tools/regression.sh's track_check_mesh line, which runs the tool on both tracks.
 
 const Check = preload("res://tools/track_check_mesh.gd")
 const Bake = preload("res://tools/legacy_test_bake.gd")
-## The story-034 suite's stadium fixture (extractor JSON: two 130 m straights, a branch, 3 checkpoints).
-const Stadium = preload("res://tests/integration/course/generator_course_equivalence_test.gd")
+## The shared stadium fixture (extractor JSON: two 130 m straights, a branch, 3 checkpoints).
+const Docs = preload("res://tests/integration/course/course_fixture_docs.gd")
 ## Story 066 guard: refuses a stale dogworks_core DLL.
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 
@@ -27,6 +36,15 @@ const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const TOOL_DIR: String = "res://production/qa/evidence/core-rebuild-story-035/tool"
 const REGRESSION_SH: String = "res://tools/regression.sh"
 const TRACKS: PackedStringArray = ["castle_circuit", "dungeon_depths"]
+## Builder lines of each real track's run of record: every CourseBuilder.CHECK_ORDER line, all PASS.
+const BUILDER_PASS_LINES: Dictionary = {"castle_circuit": 25, "dungeon_depths": 25}
+## The standing proposal WARN of each real track (the grid stretch between the last main gate and gate 0).
+const STANDING_GAP: Dictionary = {"castle_circuit": "gates 202 -> 0 47.5 m apart", "dungeon_depths": "gates 187 -> 0 51.5 m apart"}
+## The real-track broken copies: retained file, the exact FAIL line start and RESULT line start of the run of record.
+const BROKEN_COPIES: Array = [
+	["castle_circuit_remove_gate", "\nFAIL builder.next_links gate 1: next 2 is not a gate\n", "RESULT FAIL: track_check_mesh castle_circuit (copy: gate 2 removed),"],
+	["castle_circuit_ledge", "\nFAIL mesh.step_up route main sample 11 lateral +0.0 m", "RESULT FAIL: track_check_mesh castle_circuit (copy: ledge main:10:0.6),"],
+]
 ## ADR-0003 probe_lift of the shipped vehicles (m), and the story's broken-copy ledge (m).
 const PROBE_LIFT: float = 0.5
 const LEDGE: float = 0.6
@@ -46,6 +64,10 @@ const SPAN_TO: float = 10.0
 const GATE_HALF: Vector2 = Vector2(4.0, 1.0)
 ## Proposal thresholds the synthetic cases are built around (the tool reads them from tools/track_check_mesh.json).
 const CONFIG: Dictionary = {"min_key_groups": 3, "max_main_gate_gap_m": 25.0, "max_main_gate_turn_deg": 45.0}
+## Turns (deg) just under and just over the 45 deg proposal limit, and the route-up tilt (deg) of the slope test.
+const TURN_UNDER: float = 44.9
+const TURN_OVER: float = 45.1
+const ROUTE_TILT: float = 40.0
 
 var _surfaces: SurfaceSet
 var _walls: WallAttrSet
@@ -177,7 +199,7 @@ func _gate_at(radius: float, s: float, out_m: float) -> Transform3D:
 
 
 func _fixture_report(breaks: Dictionary) -> Check.Report:
-	return Check.check_doc(Stadium._fixture_doc(), "", _surfaces, _walls, breaks)
+	return Check.check_doc(Docs.fixture_doc(), "", _surfaces, _walls, breaks)
 
 
 func _text(report: Check.Report) -> String:
@@ -222,6 +244,33 @@ func test_step_up_rise_over_probe_lift_fails_and_names_the_sample() -> void:
 	assert_str(_verdict(drop, Check.CHECK_STEP_UP)).is_equal("PASS")
 
 
+func test_step_up_of_exactly_probe_lift_passes() -> void:
+	var lines: Array[CourseCheckLine] = Check.check_ground(_straight_course(), StepGround.new(STEP_X, 0.0, PROBE_LIFT), _limits(PROBE_LIFT), _settings())
+	assert_str(_verdict(lines, Check.CHECK_STEP_UP)).override_failure_message(_line(lines, Check.CHECK_STEP_UP).message).is_equal("PASS")
+	assert_str(_line(lines, Check.CHECK_STEP_UP).message).contains("rise at most 0.500 m")
+	assert_str(_verdict(lines, Check.CHECK_STEP_UP_ROAD)).is_equal("PASS")
+
+
+func test_step_up_road_verdict_is_the_config_key() -> void:
+	var c: CourseData = _straight_course()
+	for v: String in ["WARN", "FAIL"]:
+		var cfg: Dictionary = CONFIG.duplicate()
+		cfg[Check.ROAD_VERDICT_KEY] = v
+		var lines: Array[CourseCheckLine] = Check.check_ground(c, StepGround.new(STEP_X, 0.0, LEDGE), Check.Limits.from_data([FakeVehicle.new()], cfg), _settings())
+		assert_str(_verdict(lines, Check.CHECK_STEP_UP_ROAD)).is_equal(v)
+		# The verdict comes from the key, not from the refusal of an unknown value.
+		assert_str(_line(lines, Check.CHECK_STEP_UP_ROAD).message).contains("off-line road sample steps rise over max_step_up")
+	var absent: Array[CourseCheckLine] = Check.check_ground(c, StepGround.new(STEP_X, 0.0, LEDGE), Check.Limits.from_data([FakeVehicle.new()], CONFIG), _settings())
+	assert_str(_verdict(absent, Check.CHECK_STEP_UP_ROAD)).is_equal("WARN")
+	var bad: Dictionary = CONFIG.duplicate()
+	bad[Check.ROAD_VERDICT_KEY] = "MAYBE"
+	var refused: Array[CourseCheckLine] = Check.check_ground(c, StepGround.new(STEP_X, 0.0, 0.0), Check.Limits.from_data([FakeVehicle.new()], bad), _settings())
+	assert_str(_verdict(refused, Check.CHECK_STEP_UP_ROAD)).is_equal("FAIL")
+	assert_str(_line(refused, Check.CHECK_STEP_UP_ROAD).message).contains("'MAYBE'")
+	# The shipped config keeps the frozen tracks' WARN.
+	assert_str(str(Bake.load_doc(Check.CONFIG_PATH).get(Check.ROAD_VERDICT_KEY))).is_equal("WARN")
+
+
 func test_step_up_limit_is_the_smallest_vehicle_probe_lift() -> void:
 	var tall: FakeVehicle = FakeVehicle.new()
 	tall.probe_lift = LEDGE + PROBE_LIFT
@@ -257,6 +306,32 @@ func test_slope_field_in_data_is_picked_up_and_checked() -> void:
 	assert_str(_verdict(Check.check_ground(_straight_course(), gentle, limits, _settings()), Check.CHECK_SLOPE)).is_equal("PASS")
 
 
+func test_slope_is_measured_against_the_route_up() -> void:
+	# Arrange: a route whose up leans ROUTE_TILT deg; ground tilted the same way is level for it, world-flat ground is not.
+	var c: CourseData = _straight_course()
+	for i in STRAIGHT_SAMPLES:
+		c.main_route().up[i] = Vector3.UP.rotated(Vector3.BACK, deg_to_rad(ROUTE_TILT))
+	var limits: Check.Limits = Check.Limits.from_data([FakeVehicle.new()], CONFIG, FakeImportLimits.new())
+	var banked: StepGround = StepGround.new(STEP_X, 0.0, 0.0)
+	banked.tilt_deg = ROUTE_TILT
+	# Act / assert
+	assert_str(_verdict(Check.check_ground(c, banked, limits, _settings()), Check.CHECK_SLOPE)).is_equal("PASS")
+	assert_str(_verdict(Check.check_ground(c, StepGround.new(STEP_X, 0.0, 0.0), limits, _settings()), Check.CHECK_SLOPE)).is_equal("FAIL")
+
+
+func test_parse_args_refuses_bad_values_and_unknown_flags() -> void:
+	var ok: Dictionary = Check.parse_args(PackedStringArray(["--track=t", "--in=user://x", "--remove-gate=2", "--ledge=main:10:0.6:3"]))
+	assert_str(String(ok["problem"])).is_empty()
+	assert_int(int(ok["breaks"]["remove_gate"])).is_equal(2)
+	assert_bool(bool(ok["breaks"]["stripped"])).is_false()
+	assert_str(String(ok["breaks"]["ledge"])).is_equal("main:10:0.6:3")
+	assert_str(String(ok["in_dir"])).is_equal("user://x")
+	assert_bool(bool(Check.parse_args(PackedStringArray(["--track=t", "--remove-gate-stripped=2"]))["breaks"]["stripped"])).is_true()
+	for bad: Array in [["--track=t", "--remove-gate=abc"], ["--track=t", "--legde=x"], ["--track=t", "--ledge=main:x:0.6"],
+			["--track=t", "--ledge=main:10"], ["--remove-gate=2"], ["--track=t", "--verbose"]]:
+		assert_str(String(Check.parse_args(PackedStringArray(bad))["problem"])).override_failure_message(str(bad)).is_not_empty()
+
+
 func test_mover_hits_and_off_road_lanes_are_not_ground_samples() -> void:
 	# Past the step every hit is a mover: no pair crosses the step, so it passes.
 	var g: StepGround = StepGround.new(STEP_X, 0.0, LEDGE)
@@ -273,8 +348,6 @@ func test_mover_hits_and_off_road_lanes_are_not_ground_samples() -> void:
 
 
 func test_load_check_fails_on_gate_0_out_of_group_0() -> void:
-	var report: Check.Report = _fixture_report({})
-	assert_int(report.exit_code()).is_equal(Check.EXIT_PASS)
 	var cb: CourseData = _fixture_course()
 	assert_str(_verdict([Check.check_load(cb)] as Array[CourseCheckLine], Check.CHECK_LOAD)).is_equal("PASS")
 	cb.gate_group[0] = 1
@@ -314,7 +387,7 @@ func test_route_tables_fail_on_a_short_table() -> void:
 
 ## The fixture's baked course (a deep copy, free to mutate); disposes its query.
 func _fixture_course() -> CourseData:
-	var doc: Dictionary = Stadium._fixture_doc()
+	var doc: Dictionary = Docs.fixture_doc()
 	var baked: Bake.BakeResult = Bake.bake_doc(doc, _surfaces, _walls)
 	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
 	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, _surfaces)
@@ -350,6 +423,47 @@ func test_main_gate_gap_warns_over_25_m() -> void:
 	assert_str(_verdict(lines, Check.CHECK_MAIN_GATE_TURN)).override_failure_message(_line(lines, Check.CHECK_MAIN_GATE_TURN).message).is_equal("PASS")
 
 
+func test_main_gate_gap_of_exactly_25_m_passes() -> void:
+	# Radius 40 m (lap 251.3 m): gates every 25.0 m to 225, then 240 (15 m) and back to 0 (11.3 m); turns 35.8 deg.
+	var s_list: Array[float] = []
+	for k in 10:
+		s_list.append(25.0 * k)
+	s_list.append(240.0)
+	var lines: Array[CourseCheckLine] = Check.check_main_gates(_ring_course(40.0, s_list, PackedInt32Array([2, 4, 6])), Check.Limits.from_data([], CONFIG))
+	assert_str(_verdict(lines, Check.CHECK_MAIN_GATE_GAP)).override_failure_message(_line(lines, Check.CHECK_MAIN_GATE_GAP).message).is_equal("PASS")
+	assert_str(_line(lines, Check.CHECK_MAIN_GATE_GAP).message).contains("at most 25.0 m apart")
+
+
+## Gates on a ring of [param radius] every [param deg] degrees of turn, while short of the lap's end.
+func _even_s(radius: float, deg: float) -> Array[float]:
+	var out: Array[float] = []
+	var s: float = 0.0
+	while s < TAU * radius - 0.1:
+		out.append(s)
+		s += radius * deg_to_rad(deg)
+	return out
+
+
+func test_main_gate_turn_at_the_limit_passes_and_just_over_warns() -> void:
+	var limits: Check.Limits = Check.Limits.from_data([], CONFIG)
+	var under: CourseData = _ring_course(20.0, _even_s(20.0, TURN_UNDER), PackedInt32Array([2, 4, 6]))
+	var over: CourseData = _ring_course(20.0, _even_s(20.0, TURN_OVER), PackedInt32Array([2, 4, 6]))
+	var u: Array[CourseCheckLine] = Check.check_main_gates(under, limits)
+	assert_str(_verdict(u, Check.CHECK_MAIN_GATE_TURN)).override_failure_message(_line(u, Check.CHECK_MAIN_GATE_TURN).message).is_equal("PASS")
+	var o: Array[CourseCheckLine] = Check.check_main_gates(over, limits)
+	assert_str(_verdict(o, Check.CHECK_MAIN_GATE_TURN)).is_equal("WARN")
+	assert_str(_line(o, Check.CHECK_MAIN_GATE_TURN).message).contains("turn 45.1 deg")
+	# At the limit: the limit set to the course's own largest turn (the tool's formula) still passes.
+	var chain: PackedInt32Array = Check.main_gate_chain(under)
+	var worst: float = 0.0
+	for k in chain.size():
+		worst = maxf(worst, Check.gate_turn_deg(under, chain[k], chain[(k + 1) % chain.size()]))
+	var at: Check.Limits = Check.Limits.from_data([], CONFIG)
+	at.max_main_gate_turn_deg = worst
+	var a: Array[CourseCheckLine] = Check.check_main_gates(under, at)
+	assert_str(_verdict(a, Check.CHECK_MAIN_GATE_TURN)).override_failure_message(_line(a, Check.CHECK_MAIN_GATE_TURN).message).is_equal("PASS")
+
+
 func test_main_gate_turn_warns_over_45_deg() -> void:
 	var limits: Check.Limits = Check.Limits.from_data([], CONFIG)
 	# Radius 20 m (lap 125.7 m): 6 gates evenly spaced (20.9 m) turn 60 deg; 9 gates (14.0 m) turn 40 deg.
@@ -378,15 +492,43 @@ func test_main_gate_chain_follows_main_at_a_fork() -> void:
 	assert_array(Array(Check.main_gate_chain(c))).is_equal([0, 1, 2, 3])
 
 
+func test_main_gate_chain_moves_forward_and_warns_when_short() -> void:
+	# Gate 2 links back to gate 1 (as near main, a smaller lap distance) and on to gate 3: the chain goes forward.
+	var c: CourseData = _ring_course(40.0, [0.0, 20.0, 40.0, 60.0] as Array[float], PackedInt32Array([2, 4, 6]))
+	c.gate_next = PackedInt32Array([1, 2, 1, 3, 0])
+	c.gate_next_start = PackedInt32Array([0, 1, 2, 4, 5])
+	assert_array(Array(Check.main_gate_chain(c))).is_equal([0, 1, 2, 3])
+	# Gate 4 stands on the main line at s 50 but no link reaches it: the gap line WARNs that it is not checked.
+	c.gate_xform.append(_gate_at(40.0, 50.0, 0.0))
+	c.gate_half.append(GATE_HALF)
+	c.gate_s.append(50.0)
+	c.gate_next.append(0)
+	c.gate_next_start.append(6)
+	var lines: Array[CourseCheckLine] = Check.check_main_gates(c, Check.Limits.from_data([], CONFIG))
+	assert_str(_verdict(lines, Check.CHECK_MAIN_GATE_GAP)).is_equal("WARN")
+	assert_str(_line(lines, Check.CHECK_MAIN_GATE_GAP).message).contains("the main gate chain has 4 gates but 5 gates stand on the main line")
+
+
 # --- AC3: both tracks and broken copies --------------------------------------------------------------------------
 
 func test_fixture_removed_gate_copy_fails() -> void:
 	var report: Check.Report = _fixture_report({"remove_gate": REMOVED_GATE})
 	var text: String = _text(report)
 	assert_int(report.exit_code()).override_failure_message(text).is_equal(Check.EXIT_FAIL)
-	assert_str(str(report.verdicts.get(Check.BUILDER_PREFIX + String(CourseBuilder.CHECK_NEXT_LINKS)))).override_failure_message(text).is_equal("FAIL")
+	assert_str(text).contains("\nFAIL builder.next_links gate 1: next %d is not a gate\n" % REMOVED_GATE)
 	report.finish("removed")
 	assert_str(report.lines[report.lines.size() - 1]).starts_with("RESULT FAIL")
+
+
+func test_fixture_stripped_gate_copy_passes_the_builder() -> void:
+	# Gate REMOVED_GATE deleted and stripped from every next list: the fixture's gates stand 5 m apart, so the rest
+	# still cover the lap and every builder line passes (the copy is a valid track, not a broken one).
+	var report: Check.Report = _fixture_report({"remove_gate": REMOVED_GATE, "stripped": true})
+	var text: String = _text(report)
+	assert_int(report.exit_code()).override_failure_message(text).is_equal(Check.EXIT_PASS)
+	assert_str(text).not_contains("is not a gate")
+	for id: StringName in CourseBuilder.CHECK_ORDER:
+		assert_str(str(report.verdicts.get(Check.BUILDER_PREFIX + String(id), "missing"))).override_failure_message(text).is_equal("PASS")
 
 
 func test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes() -> void:
@@ -397,32 +539,81 @@ func test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes() -> void:
 	assert_str(str(low.verdicts.get(String(Check.CHECK_STEP_UP)))).override_failure_message(_text(low)).is_equal("PASS")
 
 
-func test_real_tracks_pass_and_broken_copies_fail_in_the_retained_outputs() -> void:
+## The "# stamp" fields of retained output [param out].
+func _stamp_of(out: String) -> Dictionary:
+	var fields: Dictionary = {}
+	for line in out.split("\n"):
+		if line.begins_with("# stamp "):
+			for part in line.substr(8).split(" "):
+				var kv: PackedStringArray = part.split("=")
+				if kv.size() == 2:
+					fields[kv[0]] = kv[1]
+	return fields
+
+
+## Fails "stale evidence" when retained output [param name] no longer matches its sources; the input JSON (not in git,
+## absent on a fresh clone) is reported and skipped when it is not on this machine.
+func _assert_fresh(name: String, out: String, track: String) -> void:
+	var stamp: Dictionary = _stamp_of(out)
+	var now: Dictionary = Check.stamp_fields(Bake.DEFAULT_IN.path_join("%s.json" % track))
+	for key: String in Check.STAMP_KEYS:
+		if key == "input" and str(now[key]) == "missing":
+			print("%s: the input JSON is not on this machine; its stamp %s is not compared" % [name, stamp.get(key, "none")])
+			continue
+		assert_str(str(stamp.get(key, "none"))).override_failure_message(
+				"stale evidence: %s: %s changed since the run of record; re-run tool/ (see the story-035 evidence README)" % [name, key]).is_equal(str(now[key]))
+
+
+func _count_lines(out: String, prefix: String) -> int:
+	var n: int = 0
+	for line in out.split("\n"):
+		if line.begins_with(prefix):
+			n += 1
+	return n
+
+
+func test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs() -> void:
 	var codes: String = _read(TOOL_DIR.path_join("exit_codes.txt"))
 	for t in TRACKS:
 		var out: String = _read(TOOL_DIR.path_join("%s.txt" % t))
+		_assert_fresh(t, out, t)
 		assert_str(out).override_failure_message("no retained output for %s" % t).contains("RESULT PASS: track_check_mesh %s," % t)
 		assert_bool(codes.contains("%s 0\n" % t)).override_failure_message(codes).is_true()
+		assert_int(_count_lines(out, "PASS " + Check.BUILDER_PREFIX)).override_failure_message(t).is_equal(int(BUILDER_PASS_LINES[t]))
+		assert_int(int(BUILDER_PASS_LINES[t])).is_equal(CourseBuilder.CHECK_ORDER.size())
+		for v: String in ["WARN ", "NOT_ASSESSED ", "FAIL "]:
+			assert_int(_count_lines(out, v + Check.BUILDER_PREFIX)).override_failure_message("%s: %sbuilder lines" % [t, v]).is_equal(0)
 		for id: StringName in [Check.CHECK_STEP_UP, Check.CHECK_LOAD]:
 			assert_bool(out.contains("\nPASS %s " % id)).override_failure_message("%s: %s not PASS" % [t, id]).is_true()
 		assert_bool(out.contains("\nNOT_ASSESSED %s no slope limit in data/ADR" % Check.CHECK_SLOPE)).is_true()
-		for id: StringName in [Check.CHECK_KEY_GROUPS, Check.CHECK_MAIN_GATE_GAP, Check.CHECK_MAIN_GATE_TURN, Check.CHECK_STEP_UP_ROAD]:
+		for id: StringName in [Check.CHECK_KEY_GROUPS, Check.CHECK_MAIN_GATE_TURN, Check.CHECK_STEP_UP_ROAD]:
 			assert_bool(out.contains("\nPASS %s " % id) or out.contains("\nWARN %s " % id)).override_failure_message("%s: no %s line" % [t, id]).is_true()
-	var removed: String = _read(TOOL_DIR.path_join("castle_circuit_remove_gate.txt"))
-	assert_str(removed).contains("\nFAIL builder.")
-	assert_str(removed).contains("RESULT FAIL")
-	assert_bool(codes.contains("castle_circuit_remove_gate 1\n")).override_failure_message(codes).is_true()
-	var ledge: String = _read(TOOL_DIR.path_join("castle_circuit_ledge.txt"))
-	assert_str(ledge).contains("\nFAIL %s " % Check.CHECK_STEP_UP)
-	assert_str(ledge).contains("RESULT FAIL")
-	assert_bool(codes.contains("castle_circuit_ledge 1\n")).override_failure_message(codes).is_true()
+		assert_str(out).contains("\nWARN %s %s" % [Check.CHECK_MAIN_GATE_GAP, STANDING_GAP[t]])
+
+
+func test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs() -> void:
+	var codes: String = _read(TOOL_DIR.path_join("exit_codes.txt"))
+	for copy: Array in BROKEN_COPIES:
+		var out: String = _read(TOOL_DIR.path_join("%s.txt" % copy[0]))
+		_assert_fresh(copy[0], out, "castle_circuit")
+		assert_str(out).override_failure_message("%s: no line %s" % [copy[0], copy[1]]).contains(copy[1])
+		assert_str(out).contains(copy[2])
+		assert_bool(codes.contains("%s 1\n" % copy[0])).override_failure_message(codes).is_true()
+	# The stripped copy (--remove-gate-stripped=2) is retained for the record: fresh, no dangling link, a RESULT line.
+	var stripped: String = _read(TOOL_DIR.path_join("castle_circuit_remove_gate_stripped.txt"))
+	_assert_fresh("castle_circuit_remove_gate_stripped", stripped, "castle_circuit")
+	assert_str(stripped).not_contains("is not a gate")
+	assert_str(stripped).contains("RESULT ")
+	assert_str(stripped).contains("(copy: gate 2 removed, stripped from every next list),")
 
 
 # --- AC4: regression -------------------------------------------------------------------------------------------
 
-func test_regression_sh_has_one_mesh_track_check_line_per_track() -> void:
+func test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines() -> void:
 	var sh: String = _read(REGRESSION_SH)
 	assert_str(sh).contains("res://tools/track_check_mesh.gd -- --track=\"$track\"")
 	assert_str(sh).contains("result \"track_check_mesh $track\"")
-	assert_str(sh).contains("for track in castle_circuit dungeon_depths; do\n\tlog=\"$OUT/track_check_mesh_$track.log\"")
+	assert_str(sh).contains("log=\"$OUT/track_check_mesh_$track.log\"")
 	assert_str(sh).contains("track_check track_check_mesh bot_race")
+	assert_str(sh).contains("builder_bad=$(grep -cE '^(WARN|NOT_ASSESSED|FAIL) builder\\.' \"$log\")")
+	assert_str(sh).contains("[ \"$builder_bad\" = 0 ]")

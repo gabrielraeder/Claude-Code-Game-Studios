@@ -1,0 +1,220 @@
+# HEAD 8358aa675ecfaaaede52ac2812bb0544661c005b
+# git status --short src tests tools native:
+#    M tests/integration/course/mesh_track_check_test.gd
+#   M  tests/integration/pipeline/fresh_clone_copy.sh
+#   M  tools/ci/fresh_clone_import.sh
+#    M tools/drive_test/drive_test.gd
+#    M tools/parity/parity_config.json
+#    M tools/regression.sh
+#    M tools/track_check_mesh.gd
+#    M tools/track_check_mesh.json
+#   ?? tests/integration/course/course_fixture_docs.gd
+#   ?? tests/integration/course/course_fixture_docs.gd.uid
+#   ?? tests/integration/course/mesh_track_check_cli_test.gd
+#   ?? tests/integration/course/mesh_track_check_cli_test.gd.uid
+#   ?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/course/mesh_track_check_cli_test.gd
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass STARTED
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture -> exit 0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+PASS mesh.load format_version 1; CourseRuntime.validate_packed accepts 81 gates, 2 routes, 12 grid poses
+PASS mesh.route_tables 2 routes: tables sized to their samples, s_main non-decreasing
+PASS mesh.span_next every route's span_next matches its spans
+PASS mesh.hint_arrays every route's hint arrays are empty or sized to its samples
+PASS mesh.step_up 528 sample steps on the lines of 2 drivable routes rise at most 0.000 m (max_step_up 0.500 m, the smallest vehicle probe_lift)
+PASS mesh.step_up_road 4846 off-line road sample steps rise at most 0.000 m (max_step_up 0.500 m)
+NOT_ASSESSED mesh.slope no slope limit in data/ADR: TrackImportLimits has no ground_max_slope_deg and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by mesh.step_up
+PASS mesh.key_groups 3 key groups besides group 0 [30, 68, 122] (at least 3)
+WARN mesh.main_gate_gap gates 68 -> 0 50.0 m apart; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
+PASS mesh.main_gate_turn 69 main gates, consecutive gates turn at most 11.4 deg (limit 45.0 deg)
+RESULT PASS: track_check_mesh cli_fixture, 33 PASS, 1 WARN, 1 NOT_ASSESSED, 0 FAIL
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass PASSED 10s 864ms
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_broken_copies_exit_1_with_result_fail STARTED
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --remove-gate=2 -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+PASS builder.input_authoring 80 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 80 gate(s)
+FAIL builder.next_links gate 1: next 2 is not a gate
+PASS builder.respawn_links 80 gate(s) name a respawn, 81 respawn(s)
+NOT_ASSESSED builder.group_order the next links are not usable (gate_fields / next_links)
+PASS builder.key_agreement 78 group(s) agree
+NOT_ASSESSED builder.key_coverage the next links are not usable (gate_fields / next_links)
+NOT_ASSESSED builder.gate_sectors the gates or links are not usable (gate_fields / next_links)
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+NOT_ASSESSED builder.structure the next links are not usable (gate_fields / next_links), so reachability is unknown
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 80 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 80 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+NOT_ASSESSED builder.first_corner the gates or links are not usable (gate_fields / next_links)
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)
+RESULT FAIL: track_check_mesh cli_fixture (copy: gate 2 removed), 19 PASS, 0 WARN, 15 NOT_ASSESSED, 1 FAIL
+
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --ledge=main:10:0.6 -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+NOTE ledge copy: route main along 10.50 - 14.50 m, top y 0.600 (0.600 m over the ground at sample 11), 12 m wide, surface 0
+PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+PASS mesh.load format_version 1; CourseRuntime.validate_packed accepts 81 gates, 2 routes, 12 grid poses
+PASS mesh.route_tables 2 routes: tables sized to their samples, s_main non-decreasing
+PASS mesh.span_next every route's span_next matches its spans
+PASS mesh.hint_arrays every route's hint arrays are empty or sized to its samples
+FAIL mesh.step_up route main sample 11 lateral +0.0 m at (71.0, 0.6, 0.0): the ground rises 0.600 m within one sample (over max_step_up 0.500 m, the smallest vehicle probe_lift, ADR-0003 section 5); put the step on the wall layer
+WARN mesh.step_up_road 10 of 4846 off-line road sample steps rise over max_step_up 0.500 m: route main sample 11 lateral -5.0 m at (71.0, 0.6, -5.0): the ground rises 0.600 m within one sample; route main sample 11 lateral -4.0 m at (71.0, 0.6, -4.0): the ground rises 0.600 m within one sample; route main sample 11 lateral -3.0 m at (71.0, 0.6, -3.0): the ground rises 0.600 m within one sample; route main sample 11 lateral -2.0 m at (71.0, 0.6, -2.0): the ground rises 0.600 m within one sample; route main sample 11 lateral -1.0 m at (71.0, 0.6, -1.0): the ground rises 0.600 m within one sample; and 5 more; on an authored track put them on the wall layer
+NOT_ASSESSED mesh.slope no slope limit in data/ADR: TrackImportLimits has no ground_max_slope_deg and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by mesh.step_up
+PASS mesh.key_groups 3 key groups besides group 0 [30, 68, 122] (at least 3)
+WARN mesh.main_gate_gap gates 68 -> 0 50.0 m apart; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
+PASS mesh.main_gate_turn 69 main gates, consecutive gates turn at most 11.4 deg (limit 45.0 deg)
+RESULT FAIL: track_check_mesh cli_fixture (copy: ledge main:10:0.6), 31 PASS, 2 WARN, 1 NOT_ASSESSED, 1 FAIL
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_broken_copies_exit_1_with_result_fail PASSED 22s 3ms
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_a_gate_the_track_lacks_exits_1 STARTED
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --remove-gate=999 -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input --remove-gate=999 names no gate
+RESULT FAIL: track_check_mesh cli_fixture (copy: gate 999 removed), 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_a_gate_the_track_lacks_exits_1 PASSED 10s 763ms
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_bad_command_lines_exit_2_without_baking STARTED
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=missing
+FAIL input --track=ID is required (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
+RESULT FAIL: track_check_mesh , 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --remove-gate=abc -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input --remove-gate=abc is not an integer gate index (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
+RESULT FAIL: track_check_mesh cli_fixture, 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --legde=x -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input unknown argument '--legde=x' (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
+RESULT FAIL: track_check_mesh cli_fixture, 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --ledge=main:ten:0.6 -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=9d37d2bcaf96df7a3c4c8511601b0e22a4b10e6ed4f3f579811402114ff112d4 input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input --ledge=main:ten:0.6: 'ten' is not a number (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
+RESULT FAIL: track_check_mesh cli_fixture, 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_bad_command_lines_exit_2_without_baking PASSED 1s 763ms
+
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 45s 441ms
+
+
+Overall Summary: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (4/4)
+Total execution time: 45s 441ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1697/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1697/index.html
+Exit code: 0
+Run dispose test resources
+exit 0

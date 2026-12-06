@@ -15,7 +15,7 @@
 # Env: GODOT (console exe), PORT (default 24690; 24680 is refused), GOLDEN (trace folder to
 #      compare with, default the story-001 golden set), RACE_SEED (bot races in the capture),
 #      CHECKS (space-separated subset of: native_check native_exit native_negative core_greps track_check track_check_mesh bot_race item_net bump net_stress traces;
-#      default all; a full run takes about 10 minutes, so a subset helps when time-boxed).
+#      default all; a full run takes about 15 minutes, track_check_mesh about 4 of them, so a subset helps when time-boxed).
 # Only starts its own Godot processes, and only the shell tests' own watchdogs stop them.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -125,8 +125,12 @@ for track in castle_circuit dungeon_depths; do
 	timeout "$TRACK_CHECK_TIMEOUT" "$GODOT" --headless --path . -s res://tools/track_check_mesh.gd -- --track="$track" 		> "$log" 2>&1
 	code=$?; errs=$(script_errors "$log")
 	res_pass=$(grep -c '^RESULT PASS' "$log")
-	ok=1; [ $code = 0 ] && [ "$errs" = 0 ] && [ "$res_pass" = 1 ] && ok=0
-	result "track_check_mesh $track" $ok 		"exit $code, script errors $errs, $(grep -c '^FAIL' "$log") FAIL lines, $(grep -c '^WARN' "$log") WARN lines, $res_pass 'RESULT PASS' lines, see track_check_mesh_$track.log"
+	# Every reused CourseBuilder line must PASS (Course Data AC1: no FAIL and no NOT_ASSESSED from the builder; a WARN is
+	# a regression too on these frozen tracks, whose run of record has every builder line PASS).
+	builder_pass=$(grep -c '^PASS builder\.' "$log")
+	builder_bad=$(grep -cE '^(WARN|NOT_ASSESSED|FAIL) builder\.' "$log")
+	ok=1; [ $code = 0 ] && [ "$errs" = 0 ] && [ "$res_pass" = 1 ] && [ "$builder_pass" -gt 0 ] && [ "$builder_bad" = 0 ] && ok=0
+	result "track_check_mesh $track" $ok 		"exit $code, script errors $errs, $(grep -c '^FAIL' "$log") FAIL lines, $(grep -c '^WARN' "$log") WARN lines, $res_pass 'RESULT PASS' lines, builder lines $builder_pass PASS / $builder_bad not PASS, see track_check_mesh_$track.log"
 done
 fi
 

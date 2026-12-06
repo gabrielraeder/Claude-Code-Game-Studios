@@ -24,6 +24,12 @@ CourseProgress, not in the baked data, so it does not affect these static checks
 
 The golden traces folder (`core-rebuild-story-001/golden/`) is untouched, and the trace compare passes against it.
 
+## Revise (2026-12-06)
+
+The review fixes and their gates: `revise/README.md`. The `tool/` runs below were re-run on the revised source
+(5 runs; `--remove-gate-stripped` is new) and now carry a `# stamp` line; the table below is the first pass, kept for
+history. Standing WARNs (LP9): Castle Circuit gates 202 -> 0 47.5 m, Dungeon Depths gates 187 -> 0 51.5 m.
+
 ## Tool outputs (AC3)
 
 `tool/exit_codes.txt` records each run's exit code:
