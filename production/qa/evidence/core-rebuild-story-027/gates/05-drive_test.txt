@@ -1,0 +1,66 @@
+HEAD 8358aa675ecfaaaede52ac2812bb0544661c005b
+status (src tests tools native):
+ M tests/integration/course/mesh_track_check_test.gd
+M  tests/integration/pipeline/fresh_clone_copy.sh
+M  tools/ci/fresh_clone_import.sh
+ M tools/drive_test/drive_test.gd
+ M tools/parity/parity_config.json
+ M tools/regression.sh
+ M tools/track_check_mesh.gd
+ M tools/track_check_mesh.json
+?? tests/integration/course/course_fixture_docs.gd
+?? tests/integration/course/mesh_track_check_cli_test.gd
+?? tests/integration/pipeline/import_checks_greps_test.gd.uid
+native dll sha256:
+c5d43f0d5c55939edd4d1001018da9ed68816b1725b359bba134bdc285bc3810 *addons/dogworks_core/bin/dogworks_core.windows.bench.x86_64.dll
+5d14981af688e05aa2e04bc97413785ff1695bcd46974aa7365a4719e7a21f39 *addons/dogworks_core/bin/dogworks_core.windows.template_debug.x86_64.dll
+ffa2cb5f754279d31c136d671af0dba3d63e5cd7273a7e44bc88dca1e2734e0f *addons/dogworks_core/bin/dogworks_core.windows.template_release.x86_64.dll
+golden hash present: tests/unit/race/race_sim_drive_wiring_test.gd 
+---
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests/integration/drive_test
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_accepts_known_shots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_accepts_known_shots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_rejects_unknown_shot_and_argument[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_rejects_unknown_shot_and_argument[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scene_loads_both_tracks_steps_and_switches_vehicle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+[drive_test] track castle_circuit vehicle cart dll debug surfaces boost_pad,grass,mud,road,shallows,slick,trick_ramp
+[drive_test] track castle_circuit vehicle bike dll debug surfaces boost_pad,grass,mud,road,shallows,slick,trick_ramp
+[drive_test] track dungeon_depths vehicle cart dll debug surfaces boost_pad,road,rubble,sand,slick,trick_ramp
+[drive_test] track dungeon_depths vehicle bike dll debug surfaces boost_pad,road,rubble,sand,slick,trick_ramp
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scene_loads_both_tracks_steps_and_switches_vehicle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3min 4s 320ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3min 4s 366ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (3/3)[0m
+[38;2;233;150;122mTotal execution time: 3min 4s 366ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1694/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1694/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources
+rc 0

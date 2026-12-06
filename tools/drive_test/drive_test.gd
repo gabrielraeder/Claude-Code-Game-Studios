@@ -8,10 +8,12 @@ extends Node3D
 ## ADR-0007) over the generator-baked test mesh of tools/legacy_test_bake.gd, built the way
 ## tests/integration/parity/new_kart_adapter.gd builds it (Bake.load_doc + Bake.bake_doc, CollisionBootCheck.checked_query,
 ## KartDataLoader, RaceSim.create, the eight RaceSim stages in order). Two LOCAL slots: slot 0 is the player, slot 1 a
-## scripted kart that follows the main road at BOT_THROTTLE (something to bump). RaceSim's start-logic and pad-test hooks
-## are still stubs (stories 016-020, 031-032); as in the adapter, the gap is covered through DriveState's own entry point:
-## no countdown (the karts start released) and DriveState.take_pad every tick, on a boost_pad surface, with PAD_SECONDS.
-## Moving colliders collide but are not drawn (the bake's movers are not rendered here).
+## scripted kart that follows the main road at BOT_THROTTLE (something to bump). The scene reads only RaceSim's published
+## snapshot rows: the RaceSim test seams are forbidden in tools/ (tools/core_greps.sh, story 068), so unlike the parity
+## adapter it injects nothing. RaceSim's start-logic and pad-test hooks are still stubs (stories 016-020, 031-032): no
+## countdown (the karts start released) and boost pads do not boost yet. The snapshot has no drift state yet (TD-024), so
+## the HUD shows how long drift is held and the boost seconds; the drift_t3 capture proves tier 3 from the release boost
+## (SNAP_BOOST against VehicleStats.drift_boost_times). Moving colliders collide but are not drawn.
 ##
 ## Needs build/legacy_tracks/<track>.json (tools/legacy_track_export.gd). Launch (windowed):
 ##   godot --path . --windowed --resolution 1280x720 res://tools/drive_test/drive_test.tscn -- --track=castle_circuit --vehicle=cart
@@ -40,8 +42,6 @@ const SLOT_COUNT: int = 2
 ## RaceSim seeds and event capacity (tool values; no system draws random numbers in these stages yet).
 const SEEDS: PackedInt64Array = [27, 28]
 const EVENT_CAPACITY: int = 16
-## Boost pad seconds: the frozen TrackData.boost_pad_time default. RaceSim's pad test is a stub until stories 031-032.
-const PAD_SECONDS: float = 1.1
 ## Spawn: distance along the main road (m), height over the road centre line (m), the scripted kart's lead (m).
 const SPAWN_S: float = 0.0
 const SPAWN_LIFT: float = 0.3
@@ -59,6 +59,9 @@ const CAM_HEIGHT: float = 2.6
 const CAM_LOOK_HEIGHT: float = 0.8
 const CAM_FOLLOW_RATE: float = 6.0
 const CAM_FOV: float = 70.0
+## Surface shots stand the kart still, often beside a wall: the camera sits this high and this far back (m) to see over it.
+const CAM_SURFACE_HEIGHT: float = 6.0
+const CAM_SURFACE_DISTANCE: float = 5.0
 ## Placeholder kart boxes (m): body sizes, how far the box centre sits over the kart origin, and the nose marker.
 const KART_SIZE_CART: Vector3 = Vector3(1.4, 0.7, 2.2)
 const KART_SIZE_BIKE: Vector3 = Vector3(0.7, 0.9, 2.0)
@@ -71,7 +74,13 @@ const NOSE_COLOR: Color = Color(1.0, 0.9, 0.2)
 const WALL_COLOR: Color = Color(0.55, 0.5, 0.47)
 const SKY_COLOR: Color = Color(0.55, 0.7, 0.9)
 const AMBIENT_COLOR: Color = Color(0.6, 0.6, 0.65)
-const AMBIENT_ENERGY: float = 0.6
+const AMBIENT_ENERGY: float = 0.35
+## Debug colour of each ground surface kind (the core SurfaceSet carries no distinct colours; WALL_COLOR for an unknown id).
+const KIND_COLORS: Dictionary = {
+	&"road": Color(0.42, 0.4, 0.38), &"grass": Color(0.3, 0.62, 0.25), &"sand": Color(0.86, 0.76, 0.48),
+	&"mud": Color(0.4, 0.27, 0.15), &"rubble": Color(0.33, 0.31, 0.36), &"shallows": Color(0.25, 0.5, 0.85),
+	&"slick": Color(0.7, 0.9, 0.95), &"boost_pad": Color(1.0, 0.5, 0.05), &"trick_ramp": Color(0.6, 0.3, 0.75),
+}
 ## Sun direction (degrees, pitch and yaw).
 const SUN_ROTATION_DEG: Vector3 = Vector3(-55.0, -35.0, 0.0)
 ## Seconds an event (wall impact, landing, bump) stays on the HUD.
@@ -93,9 +102,13 @@ const DRIFT_MIN_SPEED_FRAC: float = 0.6
 const DRIFT_TURN_MIN: float = 0.12
 const DRIFT_LOOKAHEAD_M: float = 22.0
 const DROP_HEIGHT: float = 3.0
+## Ticks the drift is held past the last tier time before the picture, and ticks after the release the boost is awaited.
+const DRIFT_HOLD_MARGIN_TICKS: int = 20
+const DRIFT_BOOST_WAIT_TICKS: int = 3
 const MAX_PICK_AREA: float = 50.0
-## Main-road sample points a surface shot's triangle is picked near, and the most candidate triangles it looks at.
-const PICK_SAMPLES: int = 64
+## Smallest |normal.y| of a triangle a surface shot stands on (a ramp's side and lip faces are trick_ramp too).
+const MIN_PICK_UP: float = 0.7
+## The most candidate triangles a surface shot looks at.
 const PICK_CANDIDATES: int = 2000
 ## Exit codes of capture mode: bad arguments, shot not possible on this track, timed out, image not written.
 const EXIT_ARGS: int = 2
@@ -138,7 +151,10 @@ var _stats: VehicleStats
 var _main: RoadPath
 var _paths: Dictionary = {}
 var _kind_of_id: Dictionary = {}
-var _pad_id: int = -1
+var _air_ticks: PackedInt32Array = [0, 0]
+var _last_air: PackedFloat32Array = [0.0, 0.0]
+var _boost: PackedFloat32Array = [0.0, 0.0]
+var _drift_held_ticks: int = 0
 var _tick: int = 0
 var _pos: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _basis: Array[Basis] = [Basis.IDENTITY, Basis.IDENTITY]
@@ -161,7 +177,9 @@ var _cap_path: RoadPath
 var _cap_tick: int = 0
 var _cap_trigger_tick: int = -1
 var _cap_note: String = ""
-var _drift_try: int = -1
+var _drift_dir: float = 0.0
+var _drift_release_tick: int = -1
+var _held_image: Image
 var _capturing: bool = false
 
 
@@ -368,7 +386,6 @@ func _load_track(track: String) -> String:
 	_kind_of_id.clear()
 	for t: SurfaceType in _surfaces.types:
 		_kind_of_id[t.id] = t.kind
-	_pad_id = _surfaces.type_of(&"boost_pad").id if _surfaces.type_of(&"boost_pad") != null else -1
 	_paths.clear()
 	_main = null
 	for p: Dictionary in _doc["paths"]:
@@ -450,8 +467,7 @@ func step_tick() -> void:
 	_sim.step_progress_items_hazards()
 	_sim.end_tick()
 	_read_snapshots()
-	for k in SLOT_COUNT:
-		_sim.debug_drive(k).take_pad(_grounded[k], _surface[k] == _pad_id, PAD_SECONDS)
+	_drift_held_ticks = _drift_held_ticks + 1 if player.w > 0.0 else 0
 	_tick += 1
 
 
@@ -468,6 +484,10 @@ func _read_snapshots() -> void:
 		_events[k] = int(snap[b + RaceLayout.SNAP_EVENTS])
 		_flags[k] = int(snap[b + RaceLayout.SNAP_FLAGS])
 		_grounded[k] = snap[b + RaceLayout.SNAP_GROUNDED] > 0.5
+		_boost[k] = snap[b + RaceLayout.SNAP_BOOST]
+		if (_events[k] & KartBody.EV_LANDED) != 0:
+			_last_air[k] = float(_air_ticks[k]) / float(DogworksCore.sim_hz())
+		_air_ticks[k] = 0 if _grounded[k] else _air_ticks[k] + 1
 
 
 func _player_command() -> Vector4:
@@ -537,7 +557,9 @@ func begin_capture(shot: String) -> String:
 	_shot = shot
 	_cap_tick = 0
 	_cap_trigger_tick = -1
-	_drift_try = -1
+	_drift_dir = 0.0
+	_drift_release_tick = -1
+	_held_image = null
 	_cap_path = _main
 	if shot == "landing":
 		var ramp: Dictionary = _first_ramp()
@@ -569,32 +591,26 @@ func _first_ramp() -> Dictionary:
 	return {}
 
 
-# Centroid of a ground triangle of surface [param id] near the main road (triangles larger than MAX_PICK_AREA skipped),
-# or null when the track has none.
+# Centroid of the largest walkable ground triangle of surface [param id] (at most MAX_PICK_AREA, so not the floor; facing
+# up at least MIN_PICK_UP, so not a ramp's side or lip face; at most PICK_CANDIDATES looked at), so the whole kart stands
+# on that surface; null when the track has none.
 func _pick_surface_point(id: int) -> Variant:
 	var faces: PackedVector3Array = _baked_data.ground_faces
 	var tris := PackedInt32Array()
 	for t in _baked_data.surface_of_face.size():
 		if _baked_data.surface_of_face[t] == id:
-			var a: Vector3 = faces[3 * t]
-			if (faces[3 * t + 1] - a).cross(faces[3 * t + 2] - a).length() * 0.5 <= MAX_PICK_AREA:
-				tris.append(t)
-	if tris.is_empty():
-		return null
-	var samples: Array[Vector3] = []
-	for k in PICK_SAMPLES:
-		samples.append(_main.point_at(_main.length * float(k) / float(PICK_SAMPLES)))
+			tris.append(t)
 	var stride: int = maxi(1, tris.size() / PICK_CANDIDATES)
-	var best: float = INF
-	var best_c := Vector3.ZERO
+	var best: float = 0.0
+	var best_c: Variant = null
 	for n in range(0, tris.size(), stride):
 		var t: int = tris[n]
-		var c: Vector3 = (faces[3 * t] + faces[3 * t + 1] + faces[3 * t + 2]) / 3.0
-		for p in samples:
-			var d: float = c.distance_squared_to(p)
-			if d < best:
-				best = d
-				best_c = c
+		var a: Vector3 = faces[3 * t]
+		var cross: Vector3 = (faces[3 * t + 1] - a).cross(faces[3 * t + 2] - a)
+		var area: float = cross.length() * 0.5
+		if area <= MAX_PICK_AREA and area > best and absf(cross.y) >= MIN_PICK_UP * cross.length():
+			best = area
+			best_c = (a + faces[3 * t + 1] + faces[3 * t + 2]) / 3.0
 	return best_c
 
 
@@ -611,28 +627,41 @@ func _capture_command() -> Vector4:
 	return Vector4.ZERO
 
 
-# Road following at full throttle; at speed, where the road bends, a drift into the bend, then steering that holds the
-# drift on the line (DriveState's drift law: yaw = dir x (base + range x steer x dir)).
+# Road following at full throttle; at speed, where the road bends, a drift into the bend held with steering that keeps
+# it on the line (DriveState's drift law: yaw = dir x (base + range x steer x dir)); past the last tier time the picture
+# is grabbed, then the drift is released and the release boost tells the tier (_capture_progress).
 func _drift_command() -> Vector4:
-	var drive: DriveState = _sim.debug_drive(PLAYER)
 	var w: float = _pursuit_yaw_rate(PLAYER, _main, LOOKAHEAD_M)
-	if drive.is_drifting():
-		var dir: float = float(drive.get_drift_dir())
-		var x: float = clampf((w * dir - _stats.drift_yaw_base) / _stats.drift_yaw_range, -1.0, 1.0)
-		return Vector4(x * dir, 1.0, 0.0, 1.0)
-	if _drift_try >= 0 and _cap_tick - _drift_try <= CAPTURE_DELAY_TICKS:
-		return Vector4(signf(w) if w != 0.0 else 1.0, 1.0, 0.0, 1.0)
-	_drift_try = -1
+	if _drift_release_tick >= 0:
+		return Vector4(_steer_for(PLAYER, w), 1.0, 0.0, 0.0)
+	if _drift_dir != 0.0:
+		if (_events[PLAYER] & (KartBody.EV_WALL_IMPACT | KartBody.EV_TOOK_OFF)) != 0:
+			_drift_dir = 0.0
+			return Vector4(_steer_for(PLAYER, w), 1.0, 0.0, 0.0)
+		var x: float = clampf((w * _drift_dir - _stats.drift_yaw_base) / _stats.drift_yaw_range, -1.0, 1.0)
+		return Vector4(x * _drift_dir, 1.0, 0.0, 1.0)
 	var bend: float = _angle_to(PLAYER, _main.point_at(_main.nearest(_pos[PLAYER], _hint[PLAYER]).x + DRIFT_LOOKAHEAD_M))
-	if _speed[PLAYER] >= DRIFT_MIN_SPEED_FRAC * _stats.max_speed and absf(bend) >= DRIFT_TURN_MIN:
-		_drift_try = _cap_tick
-		return Vector4(signf(bend), 1.0, 0.0, 1.0)
+	if _speed[PLAYER] >= DRIFT_MIN_SPEED_FRAC * _stats.max_speed and absf(bend) >= DRIFT_TURN_MIN and _grounded[PLAYER]:
+		_drift_dir = signf(bend)
+		return Vector4(_drift_dir, 1.0, 0.0, 1.0)
 	return Vector4(_steer_for(PLAYER, w), 1.0, 0.0, 0.0)
+
+
+# Drift tier (0 = none) a release boost of [param seconds] pays: the nearest VehicleStats.drift_boost_times entry.
+func _tier_of_boost(seconds: float) -> int:
+	var best: int = 0
+	for t in _stats.drift_boost_times.size():
+		if absf(seconds - _stats.drift_boost_times[t]) < absf(seconds - _stats.drift_boost_times[best]):
+			best = t
+	return best
 
 
 # After a capture tick: the trigger, the picture CAPTURE_DELAY_TICKS later, or the give-up.
 func _capture_progress() -> void:
 	_cap_tick += 1
+	if _shot == "drift_t3":
+		_drift_progress()
+		return
 	if _cap_trigger_tick < 0 and _triggered():
 		_cap_trigger_tick = _cap_tick
 	if _cap_trigger_tick >= 0 and _cap_tick >= _cap_trigger_tick + CAPTURE_DELAY_TICKS:
@@ -642,29 +671,57 @@ func _capture_progress() -> void:
 		_fail(EXIT_TIMEOUT, "capture %s timed out after %d ticks on %s %s" % [_shot, _cap_tick, _track, _vehicle])
 
 
+# drift_t3: grab the picture once the drift has been held past the last tier time, release, then save it only when the
+# release boost is the top tier's; a drift that ends early (wall, jump) is retried until CAPTURE_MAX_TICKS.
+func _drift_progress() -> void:
+	var dt: float = 1.0 / float(DogworksCore.sim_hz())
+	var top: int = _stats.drift_tier_times.size()
+	var hold_ticks: int = ceili(_stats.drift_tier_times[top - 1] / dt) + DRIFT_HOLD_MARGIN_TICKS
+	if _drift_release_tick < 0 and _drift_dir != 0.0 and _drift_held_ticks >= hold_ticks:
+		_capturing = true
+		_update_visuals(0.0)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		_held_image = get_viewport().get_texture().get_image()
+		_drift_release_tick = _cap_tick
+		_capturing = false
+	elif _drift_release_tick >= 0 and _cap_tick > _drift_release_tick:
+		var tier: int = _tier_of_boost(_boost[PLAYER])
+		if tier >= top and _boost[PLAYER] > 0.0:
+			_cap_note = "release boost %.2f s = tier %d (drift held %d ticks)" % [_boost[PLAYER], tier, hold_ticks]
+			_save_capture()
+		elif _cap_tick - _drift_release_tick >= DRIFT_BOOST_WAIT_TICKS:
+			print("[drive_test] drift retry: release boost %.2f s = tier %d" % [_boost[PLAYER], tier])
+			_drift_release_tick = -1
+			_drift_dir = 0.0
+			_held_image = null
+	if _cap_tick >= CAPTURE_MAX_TICKS:
+		_fail(EXIT_TIMEOUT, "capture drift_t3 timed out after %d ticks on %s %s" % [_cap_tick, _track, _vehicle])
+
+
 func _triggered() -> bool:
 	match _shot:
-		"drift_t3":
-			return _sim.debug_drive(PLAYER).get_drift_tier() >= _stats.drift_tier_times.size()
 		"wall_impact":
 			return (_events[PLAYER] & KartBody.EV_WALL_IMPACT) != 0
 		"landing":
-			return (_events[PLAYER] & KartBody.EV_LANDED) != 0 and _sim.debug_body(PLAYER).get_land_airtime() >= MIN_LAND_AIRTIME
+			return (_events[PLAYER] & KartBody.EV_LANDED) != 0 and _last_air[PLAYER] >= MIN_LAND_AIRTIME
 	var kind := StringName(_shot.substr(SURFACE_SHOT_PREFIX.length()))
 	return _cap_tick >= SURFACE_SETTLE_TICKS and _grounded[PLAYER] and _surface[PLAYER] == _surfaces.type_of(kind).id
 
 
 func _save_capture() -> void:
 	_capturing = true
-	await RenderingServer.frame_post_draw
-	await RenderingServer.frame_post_draw
-	var img: Image = get_viewport().get_texture().get_image()
+	var img: Image = _held_image
+	if img == null:
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		img = get_viewport().get_texture().get_image()
 	var file: String = "%s_%s_%s.png" % [_track, _vehicle, _shot.replace(":", "_")]
 	var path: String = ProjectSettings.globalize_path(_out_dir).path_join(file)
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var err: int = img.save_png(path)
-	print("[drive_test] CAPTURE %s -> %s err %d tick %d speed %.2f surface %s drift tier %d %s" % [_shot, path, err,
-			_cap_tick, _speed[PLAYER], _kind_of_id.get(_surface[PLAYER], "?"), _sim.debug_drive(PLAYER).get_drift_tier(), _cap_note])
+	print("[drive_test] CAPTURE %s -> %s err %d tick %d speed %.2f surface %s air %.2f s %s" % [_shot, path, err,
+			_cap_tick, _speed[PLAYER], _kind_of_id.get(_surface[PLAYER], "?"), _last_air[PLAYER], _cap_note])
 	get_tree().quit(OK if err == OK else EXIT_SAVE)
 
 
@@ -711,8 +768,7 @@ func _build_track_visuals() -> void:
 	var colors := PackedColorArray()
 	colors.resize(faces.size())
 	for t in _baked_data.surface_of_face.size():
-		var st: SurfaceType = _surfaces.type_of(_kind_of_id.get(_baked_data.surface_of_face[t], &"road"))
-		var col: Color = st.ground_color if st != null else WALL_COLOR
+		var col: Color = KIND_COLORS.get(_kind_of_id.get(_baked_data.surface_of_face[t], &""), WALL_COLOR)
 		colors[3 * t] = col
 		colors[3 * t + 1] = col
 		colors[3 * t + 2] = col
@@ -786,6 +842,8 @@ func _camera_target() -> Vector3:
 	var back: Vector3 = _basis[PLAYER].z
 	back.y = 0.0
 	back = back.normalized() if back.length_squared() > 0.0 else Vector3.BACK
+	if _shot.begins_with(SURFACE_SHOT_PREFIX):
+		return _pos[PLAYER] + back * CAM_SURFACE_DISTANCE + Vector3.UP * CAM_SURFACE_HEIGHT
 	return _pos[PLAYER] + back * CAM_DISTANCE + Vector3.UP * CAM_HEIGHT
 
 
@@ -799,18 +857,17 @@ func _update_visuals(delta: float) -> void:
 	if (ev & KartBody.EV_WALL_IMPACT) != 0:
 		_set_event("WALL IMPACT")
 	elif (ev & KartBody.EV_LANDED) != 0:
-		_set_event("LANDED (air %.2f s)" % _sim.debug_body(PLAYER).get_land_airtime())
+		_set_event("LANDED (air %.2f s)" % _last_air[PLAYER])
 	elif (_flags[PLAYER] & RaceLayout.SNAP_FLAG_BUMPED) != 0:
 		_set_event("BUMP")
 	elif (ev & KartBody.EV_WALL_TOUCH) != 0:
 		_set_event("wall scrape")
 	_event_left = maxf(_event_left - delta, 0.0)
-	var drive: DriveState = _sim.debug_drive(PLAYER)
+	var held: float = float(_drift_held_ticks) / float(DogworksCore.sim_hz())
 	var lines: PackedStringArray = [
 		"DRIVE TEST (tool, story 027) | %s | %s | tick %d" % [_track, _vehicle, _tick],
-		"speed %.1f m/s | surface %s | %s | drift %s tier %d | boost %.2f s | %s" % [_speed[PLAYER],
-				_kind_of_id.get(_surface[PLAYER], "?"), "ground" if _grounded[PLAYER] else "AIR",
-				"ON" if drive.is_drifting() else "off", drive.get_drift_tier(), drive.get_boost_time(),
+		"speed %.1f m/s | surface %s | %s | drift held %.2f s | boost %.2f s | %s" % [_speed[PLAYER],
+				_kind_of_id.get(_surface[PLAYER], "?"), "ground" if _grounded[PLAYER] else "AIR", held, _boost[PLAYER],
 				_event_text if _event_left > 0.0 or _shot != "" else ""],
 	]
 	if _shot != "":
