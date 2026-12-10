@@ -2,6 +2,7 @@
 
 #include "core/dogworks_core.h"
 #include "core/stage_clock.h"
+#include "race/kart_ranking.h"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
@@ -314,6 +315,7 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("debug_progress_double", "slot", "field"), &RaceSim::debug_progress_double);
 	ClassDB::bind_method(D_METHOD("debug_published_index"), &RaceSim::debug_published_index);
 	ClassDB::bind_method(D_METHOD("debug_body", "slot"), &RaceSim::debug_body);
+	ClassDB::bind_method(D_METHOD("debug_course_progress", "slot"), &RaceSim::debug_course_progress);
 	ClassDB::bind_method(D_METHOD("debug_drive", "slot"), &RaceSim::debug_drive);
 	ClassDB::bind_method(D_METHOD("debug_set_contact_state", "slot", "position", "velocity", "speed", "support_velocity"), &RaceSim::debug_set_contact_state);
 	ClassDB::bind_method(D_METHOD("debug_set_remote_sample", "slot", "distance", "pose_tick"), &RaceSim::debug_set_remote_sample);
@@ -427,6 +429,10 @@ String course_setup_problem(const Dictionary &p_packed) {
 		}
 		if (!p_packed.has("slot_vehicles")) {
 			return "setup.course: needs the body keys (slot_vehicles, config, surfaces, walls, query)";
+		}
+		// Story 051: stage 7 ranks every slot of a course race with KartRanking, which orders at most the 12 grid karts.
+		if ((int64_t)p_packed.get("slot_count", 0) > rl::MAX_RANKED) {
+			return "setup.course: a course race has at most 12 slots (KartRanking orders the grid)";
 		}
 	}
 	return String();
@@ -1213,8 +1219,38 @@ void RaceSim::hook_contact() {
 		}
 	}
 }
-/// Hook, stage 7: ranking, laps, respawn, items in flight, hazards. Filled by stories 031-032 and 051-053.
-void RaceSim::hook_progress_items_hazards() {}
+/// Hook, stage 7: ranking, laps, respawn, items in flight, hazards. Story 051 fills laps and ranking; respawn, items and
+/// hazards wait for their GDDs and stories 052-053.
+void RaceSim::hook_progress_items_hazards() {
+	if (course.is_null()) {
+		return;
+	}
+	hook_laps_and_ranking();
+}
+void RaceSim::hook_laps_and_ranking() {
+	// Story 051 (Course Data AC10; ADR-0004 section 5): PROG_LAP is the lap of the slot's own CourseProgress (0 on the grid,
+	// +1 per valid forward line crossing; a refused crossing keeps it). Remote slots keep the lap and distance of record: the
+	// wire values arrive with story 056 (ADR-0004 section 5: receivers never recompute a remote kart's progress).
+	rl::RankKey keys[rl::MAX_RANKED];
+	int32_t order[rl::MAX_RANKED];
+	for (int64_t s = 0; s < slot_count_; s++) {
+		SlotState &st = slots[(size_t)s];
+		const Ref<CourseProgress> &p = progress_states[(size_t)s];
+		if (roles[(size_t)s] != rl::ROLE_REMOTE && p.is_valid()) {
+			st.prog[rl::PROG_LAP] = (double)p->get_lap();
+		}
+		// No finish in story 051 (lap count per race is not decided: GDD course-data 3.3.2): every kart is still racing.
+		keys[s].finish_tick = rl::NOT_FINISHED;
+		keys[s].lap = (int64_t)st.prog[rl::PROG_LAP];
+		keys[s].distance = st.prog[rl::PROG_DISTANCE];
+		keys[s].slot = s;
+	}
+	// KartRanking (story 033), every tick, allocation-free: PROG_RANK is the 0-based place, ties to the lower slot.
+	rl::rank_karts(keys, slot_count_, order);
+	for (int64_t r = 0; r < slot_count_; r++) {
+		slots[(size_t)order[r]].prog[rl::PROG_RANK] = (double)r;
+	}
+}
 void RaceSim::hook_air_events(int64_t p_slot) {
 	// The caller checked with_bodies. The body's events were cleared before this tick's step (hook_integrate_body), so these are this tick's bits.
 	const KartBody &body = *bodies[(size_t)p_slot].ptr();
@@ -1493,6 +1529,12 @@ Ref<KartBody> RaceSim::debug_body(int64_t p_slot) const {
 	ERR_FAIL_COND_V_MSG(!built, Ref<KartBody>(), "RaceSim.debug_body: the object is not built");
 	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, Ref<KartBody>(), "RaceSim.debug_body: slot out of range");
 	return with_bodies ? bodies[(size_t)p_slot] : Ref<KartBody>();
+}
+
+Ref<CourseProgress> RaceSim::debug_course_progress(int64_t p_slot) const {
+	ERR_FAIL_COND_V_MSG(!built, Ref<CourseProgress>(), "RaceSim.debug_course_progress: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, Ref<CourseProgress>(), "RaceSim.debug_course_progress: slot out of range");
+	return course.is_valid() ? progress_states[(size_t)p_slot] : Ref<CourseProgress>();
 }
 
 void RaceSim::debug_set_contact_state(int64_t p_slot, const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity) {

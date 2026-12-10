@@ -83,8 +83,8 @@ constexpr int PLACE_STRIDE = 12;
 /// `progress()`: PROG_STRIDE floats per slot, in slot order.
 constexpr int PROG_STRIDE = 4;
 constexpr int PROG_DISTANCE = 0; ///< distance along the course
-constexpr int PROG_LAP = 1;      ///< completed laps
-constexpr int PROG_RANK = 2;     ///< 0-based rank
+constexpr int PROG_LAP = 1;      ///< CourseProgress lap: 0 on the grid, 1 after the first line crossing (story 051)
+constexpr int PROG_RANK = 2;     ///< 0-based rank (KartRanking, stage 7, story 051)
 constexpr int PROG_FLAGS = 3;    ///< bitmask of PROG_FLAG_*
 constexpr int PROG_FLAG_MOVED = 1;
 constexpr int PROG_FLAG_SAFE = 2;

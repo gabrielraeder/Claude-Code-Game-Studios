@@ -134,7 +134,9 @@ public:
 	/// state. A pair of two remote karts is skipped. Each touching, closing local-remote pair emits one KNOCK event for the remote
 	/// slot (header slot = the remote victim; payload: its knock share, strength, the local slot, the remote pose tick).
 	void step_contact();
-	/// GDScript: `step_progress_items_hazards() -> void`. Stage 7. Hook filled by stories 031-032 and 051-053.
+	/// GDScript: `step_progress_items_hazards() -> void`. Stage 7. With a course (story 051): each local and bot slot's lap from its
+	/// CourseProgress, then KartRanking orders every slot (lap, distance, slot) into the rank field; `progress()` shows both after
+	/// `end_tick`. Respawn, items and hazards are later stories. A course race has at most 12 slots (`validate_packed`).
 	void step_progress_items_hazards();
 	/// GDScript: `end_tick() -> void`. Stage 8. Writes the end-of-tick snapshot, projects the progress state (native doubles)
 	/// into the progress buffer, closes the stage timers and swaps the output buffers. The stage-8 timer covers the snapshot and
@@ -262,6 +264,10 @@ public:
 	/// GDScript: `debug_body(slot: int) -> KartBody`. The slot's body (null when it has none), for tests that read its event bits.
 	/// Tests must not step, place or dispose it.
 	Ref<KartBody> debug_body(int64_t p_slot) const;
+	/// GDScript: `debug_course_progress(slot: int) -> CourseProgress`. Story 051: the slot's CourseProgress (null without a course
+	/// or for a slot with none), for tests that read its lap state (max_lap, rejected_crossings, crossing_rejected). Tests must
+	/// not pass it to CourseRuntime calls that change it.
+	Ref<CourseProgress> debug_course_progress(int64_t p_slot) const;
 	/// GDScript: `debug_drive(slot: int) -> DriveState`. The slot's drive state (null when it has none), for tests that read its
 	/// intent. Tests must not drive, reset or dispose it.
 	Ref<DriveState> debug_drive(int64_t p_slot) const;
@@ -392,6 +398,10 @@ private:
 	/// tick, allocation-free.
 	void remote_progress_update(int64_t p_slot, bool p_teleported);
 	void hook_progress_items_hazards();
+	/// Stage 7, story 051 (Course Data AC10, ADR-0004 section 5): with a course, writes each local and bot slot's PROG_LAP from
+	/// its CourseProgress and ranks every slot with `rank_karts` (lap, then distance, ties to the lower slot; no finish yet)
+	/// into PROG_RANK. Every tick, held slots included. Per tick, allocation-free (stack arrays of MAX_RANKED).
+	void hook_laps_and_ranking();
 	/// Stage 7, ADR-0003 section 4 step 13 (story 019): copies the slot body's EV_TOOK_OFF / EV_LANDED bits and the landing
 	/// payload (airtime, impact, hop_airborne) into the slot's DriveState through `take_air_events_native`. Called only with
 	/// bodies, for every stepped slot (`slot_is_stepped`) before the hazard hook. The pad test (`take_pad_native`) is not wired
