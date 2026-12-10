@@ -151,3 +151,5 @@ After the LP, QL and engine reviews (`LP1`-`LP11`, `G1`-`G8`, engine 1-7). Story
 **Owner decision (2026-12-06):** D6 settled. The 82 exactly vertical `trick_ramp` faces stay visual-only, as built; the walls-layer and I8-exemption alternatives are dropped. No code change. The known difference stays recorded: tilted ground casts beside the wedge hit these faces in the generator and miss them in the package.
 
 **Open.** D6's drive check (story 050). The engine-programmer measurement story for the `cast_ground` point miss (to be raised by the coordinator).
+
+**Follow-up:** story 069 (pipeline: accepted import rules, unlocks AC2) / story 070 (run-time `cast_ground` measurement on shared deck edges), raised 2026-12-10.
