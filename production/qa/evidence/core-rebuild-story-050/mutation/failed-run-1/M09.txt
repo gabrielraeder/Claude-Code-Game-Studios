@@ -1,0 +1,17 @@
+$ git diff -- native/src/kart/kart_contact_solver.cpp
+diff --git a/native/src/kart/kart_contact_solver.cpp b/native/src/kart/kart_contact_solver.cpp
+index 215c1109..9101c6d3 100644
+--- a/native/src/kart/kart_contact_solver.cpp
++++ b/native/src/kart/kart_contact_solver.cpp
+@@ -201,7 +201,7 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
+ 			if (!ka.local && !kb.local) {
+ 				continue;
+ 			}
+-			if (!broadphase || self_crossing || !ka.key_valid || !kb.key_valid || kb.key - ka.key <= window_) {
++			if (!broadphase || !ka.key_valid || !kb.key_valid || kb.key - ka.key <= window_) {
+ 				mark(order[(size_t)a], order[(size_t)b]);
+ 			} else if (ka.key_valid && kb.key_valid && lap_length > 0.0 && ka.key + lap_length - kb.key <= window_) {
+ 				// Across the lap end: the front of the sorted list is close to its back.
+$ bash tools/build_native.sh
+API dump failed or timed out (see /mnt/c/writechoice/Claude-Code-Game-Studios/native/obj/logs/api-dump.log)
+API dump failed

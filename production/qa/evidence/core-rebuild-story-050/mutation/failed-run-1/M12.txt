@@ -1,0 +1,17 @@
+$ git diff -- native/src/race/race_sim.cpp
+diff --git a/native/src/race/race_sim.cpp b/native/src/race/race_sim.cpp
+index ba363df1..5604ac17 100644
+--- a/native/src/race/race_sim.cpp
++++ b/native/src/race/race_sim.cpp
+@@ -1059,7 +1059,7 @@ double RaceSim::broadphase_key(int64_t p_slot) const {
+ 	// Story 050, deviation D5 (proposal docs/architecture/proposals/adr-0003-s7-off-course-contact-key.md): an off-course
+ 	// CourseProgress holds s and distance, so its key can be metres away from the kart; unkeyed, it is tested against every kart.
+ 	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
+-	if (p.is_null() || p->is_off_course()) {
++	if (p.is_null()) {
+ 		return std::numeric_limits<double>::quiet_NaN();
+ 	}
+ 	return distance;
+$ bash tools/build_native.sh
+API dump failed or timed out (see /mnt/c/writechoice/Claude-Code-Game-Studios/native/obj/logs/api-dump.log)
+API dump failed

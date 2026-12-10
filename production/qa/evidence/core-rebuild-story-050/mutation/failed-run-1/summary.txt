@@ -1,0 +1,17 @@
+M01 wobble sign dropped	BUILD FAILED rc 1
+M02 sign applied to ground_yaw_rate	BUILD FAILED rc 1
+M03 sign flipped when not mirrored	BUILD FAILED rc 1
+M09 self_crossing ignored	BUILD FAILED rc 1
+M10 lap-length wrap removed	BUILD FAILED rc 1
+M11 start perfect window off by one	BUILD FAILED rc 1
+M12 D5 off-course key kept finite	BUILD FAILED rc 1
+M13 D4 remote keyed by the held (wire) distance off course	BUILD FAILED rc 1
+M14 D4 no local progress: remote key never set (pre-D4)	BUILD FAILED rc 1
+M15 D4 no relocate on teleport	BUILD FAILED rc 1
+restore build (restored sources) rc 1
+M04 RaceClock no backwards-hold	res://tests/unit/race/race_clock_test.gd	exit 127	SURVIVED	failed: 	
+M05 RaceClock no resync jump	res://tests/unit/race/race_clock_test.gd	exit 127	SURVIVED	failed: 	
+M06 RaceClock resync without the teleport flag	res://tests/integration/race/race_tick_order_test.gd	exit 127	SURVIVED	failed: 	
+M07 KartRegistry same seed for every consumer	res://tests/unit/race/kart_registry_test.gd	exit 127	SURVIVED	failed: 	
+M08 tick order: contact before remote sample	res://tests/integration/race/race_tick_order_test.gd	exit 127	SURVIVED	failed: 	
+DONE

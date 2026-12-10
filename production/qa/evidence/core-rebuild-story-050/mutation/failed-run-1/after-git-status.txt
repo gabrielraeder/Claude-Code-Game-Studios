@@ -1,0 +1,25 @@
+ M .godot/global_script_class_cache.cfg
+ M docs/architecture/proposals/README.md
+ M production/epics/core-rebuild/story-050-castle-race-clock-registry-tick.md
+ M tests/integration/race/race_tick_order_test.gd
+ M tests/unit/race/race_sim_factory_test.gd
+ M tools/parity/parity_config.json
+ M tools/track_sector_check.gd
+?? docs/architecture/proposals/adr-0007-s3-set-remote-teleported-mask.md
+?? production/qa/evidence/core-rebuild-story-050/build-native-check.txt
+?? production/qa/evidence/core-rebuild-story-050/core-greps.txt
+?? production/qa/evidence/core-rebuild-story-050/diag-contact-miss-after-d5.txt
+?? production/qa/evidence/core-rebuild-story-050/diag-contact-miss-progress.txt
+?? production/qa/evidence/core-rebuild-story-050/gates/
+?? production/qa/evidence/core-rebuild-story-050/mutation/
+?? production/qa/evidence/core-rebuild-story-050/parse-check-contact.txt
+?? production/qa/evidence/core-rebuild-story-050/parse-check.txt
+?? production/qa/evidence/core-rebuild-story-050/regression-d5d4.txt
+?? production/qa/evidence/core-rebuild-story-050/run-drive_wobble_mirror_test.txt
+?? production/qa/evidence/core-rebuild-story-050/run-kart_registry_test.txt
+?? production/qa/evidence/core-rebuild-story-050/run-networking-d5d4.txt
+?? production/qa/evidence/core-rebuild-story-050/run-race-integration-d5d4.txt
+?? production/qa/evidence/core-rebuild-story-050/run-race-integration-final.txt
+?? production/qa/evidence/core-rebuild-story-050/run-race_clock_test.txt
+?? production/qa/evidence/core-rebuild-story-050/run-race_tick_order_test-continue.txt
+?? production/qa/evidence/core-rebuild-story-050/run-race_tick_order_test.txt

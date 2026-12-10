@@ -1,0 +1,121 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+lap_length 682.257741332054 gates 4 keys []
+ gate 0 o (0.0, 2.0, 0.0) fwd (0.0, 0.0, -1.0) half (7.0, 2.0) grp 0 s 0.0 next [1]
+ gate 1 o (118.75, 2.0, -125.0) fwd (0.976187, 0.0, 0.216931) half (7.0, 2.0) grp 1 s 230.462097167969 next [2]
+ gate 2 o (181.25, 2.0, -56.25) fwd (0.110431, 0.0, 0.993884) half (7.0, 2.0) grp 2 s 344.519165039063 next [3]
+ gate 3 o (137.5, 2.0, 31.25) fwd (-0.847998, 0.0, 0.529999) half (7.0, 2.0) grp 3 s 459.928253173828 next [0]
+ grid 0 pose (-1.5, 0.0, 3.0) sec 3/0 s 675.959412989172 d -6.2983283428822 simd 0.0 frac 0.97167119667725 out 0.0 sector_of (3, 0)
+ grid 1 pose (1.5, 0.0, 3.0) sec 3/0 s 675.804385466992 d -6.45335586506201 simd 0.0 frac 0.97097390940571 out 0.0 sector_of (3, 0)
+ grid 2 pose (-1.5, 0.0, 7.0) sec 3/0 s 668.364540026446 d -13.8932013056079 simd 0.0 frac 0.93751075747667 out 3.3702149516769 sector_of (3, 0)
+ grid 3 pose (1.5, 0.0, 7.0) sec 3/0 s 668.041688787845 d -14.2160525442088 simd 0.0 frac 0.93605862784116 out 0.57888254065969 sector_of (3, 0)
+ grid 4 pose (-1.5, 0.0, 11.0) sec 3/0 s 661.556544987327 d -20.7011963447269 simd 0.0 frac 0.90688956055171 out 7.98421235981802 sector_of (3, 0)
+ grid 5 pose (1.5, 0.0, 11.0) sec 3/0 s 661.100957747869 d -21.1567835841851 simd 0.0 frac 0.90484040709378 out 5.287809772632 sector_of (3, 0)
+ grid 6 pose (-1.5, 0.0, 15.0) sec 3/0 s 655.419162344284 d -26.8385789877702 simd 0.0 frac 0.87928466345108 out 12.356084699349 sector_of (3, 0)
+ grid 7 pose (1.5, 0.0, 15.0) sec 3/0 s 654.858203968497 d -27.399537363557 simd 0.0 frac 0.8767615686496 out 9.74285275606841 sector_of (3, 0)
+ grid 8 pose (-1.5, 0.0, 19.0) sec 3/0 s 649.857956561664 d -32.3997847703902 simd 0.0 frac 0.85427131129213 out 16.5393158961132 sector_of (3, 0)
+ grid 9 pose (1.5, 0.0, 19.0) sec 3/0 s 649.213182389901 d -33.0445589421531 simd 0.0 frac 0.85137122738017 out 14.000693155523 sector_of (3, 0)
+ grid 10 pose (-1.5, 0.0, 23.0) sec 3/0 s 644.795428315907 d -37.4623130161467 simd 0.0 frac 0.83150092537664 out 20.5764410056279 sector_of (3, 0)
+ grid 11 pose (1.5, 0.0, 23.0) sec 3/0 s 644.083967482072 d -38.1737738499824 simd 0.0 frac 0.82830089626791 out 18.1061738902025 sector_of (3, 0)
+t 180 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 180 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 180 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 180 slot 6 pos (-1.5, 0.0, 15.0) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 180 slot 8 pos (-1.5, 0.0, 19.0) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 200 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 200 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 200 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 200 slot 6 pos (-1.5, 0.0, 15.0) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 200 slot 8 pos (-1.5, 0.0, 19.0) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 220 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 220 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 220 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 220 slot 6 pos (-1.5, 0.0, 15.0) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 220 slot 8 pos (-1.5, 0.0, 19.0) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 240 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 240 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 240 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 240 slot 6 pos (-1.5, 0.0, 14.99942) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 240 slot 8 pos (-1.5, 0.0, 18.99942) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 260 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 260 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 260 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 260 slot 6 pos (-1.5, 0.0, 14.44368) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 260 slot 8 pos (-1.5, 0.0, 18.44368) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 268 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 268 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 268 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 268 slot 6 pos (-1.5, 0.0, 13.82365) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 268 slot 8 pos (-1.5, 0.0, 17.82365) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 269 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 269 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 269 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 269 slot 6 pos (-1.5, 0.0, 13.72886) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 269 slot 8 pos (-1.5, 0.0, 17.72886) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 270 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 270 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 270 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 270 slot 6 pos (-1.5, 0.0, 13.63019) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 270 slot 8 pos (-1.5, 0.0, 17.6302) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 271 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 271 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 271 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 271 slot 6 pos (-1.5, 0.0, 13.52767) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 271 slot 8 pos (-1.5, 0.0, 17.52767) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 272 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 272 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 272 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 272 slot 6 pos (-1.5, 0.0, 13.42127) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 272 slot 8 pos (-1.5, 0.0, 17.42127) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 280 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 280 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 280 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 280 slot 6 pos (-1.5, 0.0, 12.43047) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 280 slot 8 pos (-1.5, 0.0, 16.43047) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 300 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 300 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 300 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 300 slot 6 pos (-1.5, 0.0, 8.865499) my g/l 3/0 s 655.419 d -26.839 off true key 0 lap 0 simd -26.839
+t 300 slot 8 pos (-1.5, 0.0, 12.8655) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 320 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 320 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 320 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 320 slot 6 pos (-1.5, 0.0, 3.745123) my g/l 3/0 s 674.479 d -18.616 off false key 0 lap 0 simd -18.616
+t 320 slot 8 pos (-1.5, 0.0, 7.745121) my g/l 3/0 s 649.858 d -32.4 off true key 0 lap 0 simd -32.4
+t 340 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 340 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 340 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 340 slot 6 pos (-1.5, 0.0, -2.930805) my g/l 0/0 s 7.198 d -4.998 off false key 0 lap 1 simd -4.998
+t 340 slot 8 pos (-1.5, 0.0, 1.069193) my g/l 3/0 s 679.949 d -18.782 off false key 0 lap 0 simd -18.782
+t 360 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 360 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 360 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 360 slot 6 pos (-1.5, 0.0, -11.07756) my g/l 0/0 s 18.644 d 5.473 off true key 0 lap 1 simd 5.473
+t 360 slot 8 pos (-1.5, 0.0, -7.077561) my g/l 0/0 s 16.495 d -2.296 off false key 0 lap 1 simd -2.296
+t 380 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 380 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 380 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 380 slot 6 pos (-1.5, 0.0, -19.71881) my g/l 0/0 s 18.644 d 5.473 off true key 0 lap 1 simd 5.473
+t 380 slot 8 pos (-1.5, 0.0, -15.71881) my g/l 0/0 s 18.305 d -0.56 off true key 0 lap 1 simd -0.56
+t 400 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 400 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 400 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 400 slot 6 pos (-1.5, 0.0, -28.38449) my g/l 0/0 s 18.644 d 5.473 off true key 0 lap 1 simd 5.473
+t 400 slot 8 pos (-1.5, 0.0, -24.38449) my g/l 0/0 s 18.305 d -0.56 off true key 0 lap 1 simd -0.56
+t 420 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 420 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 420 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 420 slot 6 pos (-1.5, 0.0, -37.05113) my g/l 0/0 s 18.644 d 5.473 off true key 0 lap 1 simd 5.473
+t 420 slot 8 pos (-1.5, 0.0, -33.05112) my g/l 0/0 s 18.305 d -0.56 off true key 0 lap 1 simd -0.56
+t 440 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 440 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 440 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 440 slot 6 pos (-1.5, 0.0, -45.71782) my g/l 0/0 s 18.644 d 5.473 off true key 0 lap 1 simd 5.473
+t 440 slot 8 pos (-1.5, 0.0, -41.71781) my g/l 0/0 s 18.305 d -0.56 off true key 0 lap 1 simd -0.56
+t 460 slot 0 pos (-1.5, 0.0, 3.0) my g/l 3/0 s 675.959 d -6.298 off false key 0 lap 0 simd -6.298
+t 460 slot 2 pos (-1.5, 0.0, 7.0) my g/l 3/0 s 668.365 d -13.893 off false key 0 lap 0 simd -13.893
+t 460 slot 4 pos (-1.5, 0.0, 11.0) my g/l 3/0 s 661.557 d -20.701 off true key 0 lap 0 simd -20.701
+t 460 slot 6 pos (-1.5, 0.0, -54.3845) my g/l 0/0 s 18.644 d 5.473 off true key 0 lap 1 simd 5.473
+t 460 slot 8 pos (-1.5, 0.0, -50.3845) my g/l 0/0 s 18.305 d -0.56 off true key 0 lap 1 simd -0.56
+go_tick 180

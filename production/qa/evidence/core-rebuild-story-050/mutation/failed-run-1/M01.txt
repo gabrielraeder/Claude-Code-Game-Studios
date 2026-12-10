@@ -1,0 +1,17 @@
+$ git diff -- native/src/drive/drive_state.cpp
+diff --git a/native/src/drive/drive_state.cpp b/native/src/drive/drive_state.cpp
+index 10266c0e..ab5fe1c1 100644
+--- a/native/src/drive/drive_state.cpp
++++ b/native/src/drive/drive_state.cpp
+@@ -220,7 +220,7 @@ double DriveState::rubble_wobble(double p_speed, const dd::SurfaceRow &p_surface
+ 		return 0.0;
+ 	}
+ 	surface_phase += Math::TAU * p_surface.bump_cycles_per_m * v * p_dt;
+-	return wobble_sign * (p_surface.bump_yaw * std::sin(surface_phase));
++	return (p_surface.bump_yaw * std::sin(surface_phase));
+ }
+ 
+ double DriveState::air_yaw(double p_steer, double p_dt) {
+$ bash tools/build_native.sh
+API dump failed or timed out (see /mnt/c/writechoice/Claude-Code-Game-Studios/native/obj/logs/api-dump.log)
+API dump failed

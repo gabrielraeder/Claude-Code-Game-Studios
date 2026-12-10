@@ -1,0 +1,17 @@
+$ git diff -- native/src/race/race_sim.cpp
+diff --git a/native/src/race/race_sim.cpp b/native/src/race/race_sim.cpp
+index ba363df1..7d20bc77 100644
+--- a/native/src/race/race_sim.cpp
++++ b/native/src/race/race_sim.cpp
+@@ -990,7 +990,7 @@ void RaceSim::decide_start(int64_t p_slot) {
+ 		const dk::VehicleParams &v = bodies[(size_t)p_slot]->vehicle_params();
+ 		const int64_t elapsed = current_tick - st.press_tick;
+ 		const double hz = (double)DogworksCore::SIM_HZ;
+-		if (elapsed <= (int64_t)std::floor(v.start_perfect_window * hz + 1e-9)) {
++		if (elapsed <= (int64_t)std::floor(v.start_perfect_window * hz + 1e-9) - 1) {
+ 			level = 3;
+ 		} else if (elapsed <= (int64_t)std::floor(v.start_good_window * hz + 1e-9)) {
+ 			level = 2;
+$ bash tools/build_native.sh
+API dump failed or timed out (see /mnt/c/writechoice/Claude-Code-Game-Studios/native/obj/logs/api-dump.log)
+API dump failed

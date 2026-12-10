@@ -1,0 +1,9 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/race_main.gd
+ok: res://src/core/race/race_clock.gd
+ok: res://src/core/race/kart_registry.gd
+ok: res://tests/unit/race/race_clock_test.gd
+ok: res://tests/unit/race/kart_registry_test.gd
+ok: res://tests/unit/drive/drive_wobble_mirror_test.gd
+ok: res://tests/integration/race/race_tick_order_test.gd

@@ -1,0 +1,26 @@
+$ git diff -- native/src/drive/drive_state.cpp
+diff --git a/native/src/drive/drive_state.cpp b/native/src/drive/drive_state.cpp
+index 10266c0e..682f6a52 100644
+--- a/native/src/drive/drive_state.cpp
++++ b/native/src/drive/drive_state.cpp
+@@ -210,7 +210,7 @@ double DriveState::step_yaw(double p_steer, double p_speed, const dd::SurfaceRow
+ 	}
+ 	ground_yaw_rate = drifting ? drift_yaw(p_steer) : steer_yaw(p_steer, p_speed, p_surface);
+ 	// The rubble wobble is added after the ground yaw is kept (story 017 note), so the air yaw seed never holds it.
+-	return ground_yaw_rate + rubble_wobble(p_speed, p_surface, p_dt);
++	return wobble_sign * ground_yaw_rate + rubble_wobble(p_speed, p_surface, p_dt);
+ }
+ 
+ double DriveState::rubble_wobble(double p_speed, const dd::SurfaceRow &p_surface, double p_dt) {
+@@ -220,7 +220,7 @@ double DriveState::rubble_wobble(double p_speed, const dd::SurfaceRow &p_surface
+ 		return 0.0;
+ 	}
+ 	surface_phase += Math::TAU * p_surface.bump_cycles_per_m * v * p_dt;
+-	return wobble_sign * (p_surface.bump_yaw * std::sin(surface_phase));
++	return (p_surface.bump_yaw * std::sin(surface_phase));
+ }
+ 
+ double DriveState::air_yaw(double p_steer, double p_dt) {
+$ bash tools/build_native.sh
+API dump failed or timed out (see /mnt/c/writechoice/Claude-Code-Game-Studios/native/obj/logs/api-dump.log)
+API dump failed

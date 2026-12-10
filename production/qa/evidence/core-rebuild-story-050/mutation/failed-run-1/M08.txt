@@ -1,0 +1,20 @@
+$ git diff -- src/race_main.gd
+diff --git a/src/race_main.gd b/src/race_main.gd
+index ccc4d6f7..416f11a3 100644
+--- a/src/race_main.gd
++++ b/src/race_main.gd
+@@ -192,10 +192,10 @@ func run_tick(tick: int) -> void:
+ 			eligible = 0
+ 		else:
+ 			teleported = remotes.teleported_mask()
+-	sim.set_remote(_remote_rows, eligible, teleported)
+-	_log("remote_sample")
+ 	sim.step_contact()
+ 	_log("contact")
++	sim.set_remote(_remote_rows, eligible, teleported)
++	_log("remote_sample")
+ 	sim.step_progress_items_hazards()
+ 	_log("items_hazards")
+ 	sim.end_tick()
+$ "C:/Godot/Godot_v4.8-beta3_win64_console.exe" --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/race/race_tick_order_test.gd --ignoreHeadlessMode --continue
+/bin/bash: line 1: C:/Godot/Godot_v4.8-beta3_win64_console.exe: No such file or directory

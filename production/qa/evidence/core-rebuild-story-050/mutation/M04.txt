@@ -1,0 +1,81 @@
+$ git diff -- src/core/race/race_clock.gd
+warning: in the working copy of 'src/core/race/race_clock.gd', LF will be replaced by CRLF the next time Git touches it
+diff --git a/src/core/race/race_clock.gd b/src/core/race/race_clock.gd
+index ebecc572..7c14ae35 100644
+--- a/src/core/race/race_clock.gd
++++ b/src/core/race/race_clock.gd
+@@ -78,7 +78,7 @@ func advance(synced_race_time: float) -> int:
+ 	if raw < _max_target:
+ 		# A backwards snap (or a time before the race): hold the highest target until synced time passes it again.
+ 		_held_calls += 1
+-	_max_target = maxi(_max_target, raw)
++	_max_target = raw
+ 	_first_tick = _local_tick + 1
+ 	_resynced = false
+ 	var behind: int = _max_target - _local_tick
+$ "C:/Godot/Godot_v4.8-beta3_win64_console.exe" --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/race/race_clock_test.gd --ignoreHeadlessMode --continue
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_target_tick_is_floor_of_synced_time_over_sim_dt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_target_tick_is_floor_of_synced_time_over_sim_dt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_tick_per_call_in_step[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_tick_per_call_in_step[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_behind_runs_at_most_catch_up_ticks_per_call[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_behind_runs_at_most_catch_up_ticks_per_call[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ahead_of_target_waits_zero_ticks[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ahead_of_target_waits_zero_ticks[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_second_hitch_with_shipped_tuning_catches_up_without_a_jump[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_half_second_hitch_with_shipped_tuning_catches_up_without_a_jump[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hitch_beyond_catch_up_plus_resync_jumps_to_the_synced_target[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hitch_beyond_catch_up_plus_resync_jumps_to_the_synced_target[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hitch_at_the_resync_limit_catches_up_without_jumping[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hitch_at_the_resync_limit_catches_up_without_jumping[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_backward_snap_holds_the_target_and_never_repeats_a_tick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_backward_snap_holds_the_target_and_never_repeats_a_tick[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m119[0m
+ but was
+ [38;2;30;144;255m118[0m[0m[38;2;173;216;230m	at 'test_backward_snap_holds_the_target_and_never_repeats_a_tick' in res://tests/unit/race/race_clock_test.gd:129[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_reads_net_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/race_clock_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_from_config_reads_net_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 9 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 91ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 9 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (9/9)[0m
+[38;2;233;150;122mTotal execution time: 91ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1833/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1833/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

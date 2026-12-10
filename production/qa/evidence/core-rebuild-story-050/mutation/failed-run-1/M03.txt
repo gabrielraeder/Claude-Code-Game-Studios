@@ -1,0 +1,17 @@
+$ git diff -- native/src/drive/drive_state.cpp
+diff --git a/native/src/drive/drive_state.cpp b/native/src/drive/drive_state.cpp
+index 10266c0e..3d28d1d0 100644
+--- a/native/src/drive/drive_state.cpp
++++ b/native/src/drive/drive_state.cpp
+@@ -477,7 +477,7 @@ Ref<DriveState> DriveState::create(const Dictionary &p_packed) {
+ 	dd::parse_surfaces(surfaces_packed, &state->surfaces);
+ 	// GDD 4.11 (story 020 owner decision 2026-12-04): on a mirrored course the rubble wobble's sign flips. Exactly +1 or -1,
+ 	// so the unmirrored wobble is unchanged bit for bit and the mirrored one is its exact negation.
+-	state->wobble_sign = (p_packed.has("mirror") && (bool)p_packed["mirror"]) ? -1.0 : 1.0;
++	state->wobble_sign = (p_packed.has("mirror") && (bool)p_packed["mirror"]) ? -1.0 : -1.0;
+ 	state->built = true;
+ 	return state;
+ }
+$ bash tools/build_native.sh
+API dump failed or timed out (see /mnt/c/writechoice/Claude-Code-Game-Studios/native/obj/logs/api-dump.log)
+API dump failed

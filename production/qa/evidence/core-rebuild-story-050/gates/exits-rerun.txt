@@ -1,0 +1,7 @@
+parse tests/unit/race/race_sim_factory_test.gd EXIT 0
+parse tools/track_sector_check.gd EXIT 0
+core_greps EXIT 0
+res://tests/unit EXIT 0
+res://tests/integration/pipeline EXIT 0
+regression EXIT 0
+DONE

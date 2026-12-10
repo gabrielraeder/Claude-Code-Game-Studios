@@ -1,0 +1,17 @@
+$ git diff -- native/src/race/race_sim.cpp
+diff --git a/native/src/race/race_sim.cpp b/native/src/race/race_sim.cpp
+index ba363df1..596b2ae2 100644
+--- a/native/src/race/race_sim.cpp
++++ b/native/src/race/race_sim.cpp
+@@ -1074,7 +1074,7 @@ void RaceSim::remote_progress_update(int64_t p_slot, bool p_teleported) {
+ 		return;
+ 	}
+ 	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
+-	if (!st.remote_tracked || p_teleported) {
++	if (!st.remote_tracked) {
+ 		// First eligible sample or a teleport: no continuity with the last pose. relocate_search clears off_course, so one
+ 		// step at the same pose (moved 0) applies the lost-distance rule before the key is read.
+ 		st.remote_tracked = course->relocate_search(p, st.position);
+$ bash tools/build_native.sh
+API dump failed or timed out (see /mnt/c/writechoice/Claude-Code-Game-Studios/native/obj/logs/api-dump.log)
+API dump failed

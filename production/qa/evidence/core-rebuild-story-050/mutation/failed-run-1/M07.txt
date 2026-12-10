@@ -1,0 +1,25 @@
+$ git diff -- src/core/race/kart_registry.gd
+diff --git a/src/core/race/kart_registry.gd b/src/core/race/kart_registry.gd
+index e0e084d9..4f90d6ef 100644
+--- a/src/core/race/kart_registry.gd
++++ b/src/core/race/kart_registry.gd
+@@ -28,7 +28,7 @@ func _init(roles: PackedInt32Array, race_seed: int) -> void:
+ 	if roles_problem(roles).is_empty():
+ 		for c in _roles.size() * SYSTEM_COUNT:
+ 			var rng := RandomNumberGenerator.new()
+-			rng.seed = seed_of(_race_seed, c / SYSTEM_COUNT, c % SYSTEM_COUNT)
++			rng.seed = seed_of(_race_seed, 0, 0)
+ 			_rngs.append(rng)
+ 
+ 
+@@ -105,7 +105,7 @@ func simulated_mask() -> int:
+ func seeds() -> PackedInt64Array:
+ 	var out := PackedInt64Array()
+ 	for c in _roles.size() * SYSTEM_COUNT:
+-		out.append(seed_of(_race_seed, c / SYSTEM_COUNT, c % SYSTEM_COUNT))
++		out.append(seed_of(_race_seed, 0, 0))
+ 	return out
+ 
+ 
+$ "C:/Godot/Godot_v4.8-beta3_win64_console.exe" --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/race/kart_registry_test.gd --ignoreHeadlessMode --continue
+/bin/bash: line 1: C:/Godot/Godot_v4.8-beta3_win64_console.exe: No such file or directory

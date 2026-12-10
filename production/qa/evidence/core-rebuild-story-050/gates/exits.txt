@@ -1,0 +1,21 @@
+parse src/race_main.gd EXIT 0
+parse src/networking/remote_kart_set.gd EXIT 0
+parse src/core/race/race_clock.gd EXIT 0
+parse src/core/race/kart_registry.gd EXIT 0
+parse tests/integration/race/race_tick_order_test.gd EXIT 0
+parse tests/unit/race/race_clock_test.gd EXIT 0
+parse tests/unit/race/kart_registry_test.gd EXIT 0
+parse tests/unit/drive/drive_wobble_mirror_test.gd EXIT 0
+parse tools/track_sector_check.gd EXIT 0
+build_native --check EXIT 0
+core_greps EXIT 1
+native_exit_safety EXIT 0
+res://tests/unit EXIT 100
+res://tests/integration/race EXIT 0
+res://tests/integration/kart EXIT 0
+res://tests/integration/course EXIT 100
+res://tests/integration/networking EXIT 0
+res://tests/integration/drive_test EXIT 0
+res://tests/integration/pipeline EXIT 100
+regression EXIT 1
+DONE

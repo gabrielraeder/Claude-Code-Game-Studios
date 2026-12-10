@@ -1,0 +1,15 @@
+$ git diff -- src/core/race/race_clock.gd
+diff --git a/src/core/race/race_clock.gd b/src/core/race/race_clock.gd
+index ebecc572..2027d08a 100644
+--- a/src/core/race/race_clock.gd
++++ b/src/core/race/race_clock.gd
+@@ -87,7 +87,6 @@ func advance(synced_race_time: float) -> int:
+ 	if _max_target - _local_tick > _resync_ticks:
+ 		_skipped_total += _max_target - _local_tick
+ 		_local_tick = _max_target
+-		_resynced = true
+ 		_resync_count += 1
+ 	return _planned
+ 
+$ "C:/Godot/Godot_v4.8-beta3_win64_console.exe" --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/race/race_tick_order_test.gd --ignoreHeadlessMode --continue
+/bin/bash: line 1: C:/Godot/Godot_v4.8-beta3_win64_console.exe: No such file or directory

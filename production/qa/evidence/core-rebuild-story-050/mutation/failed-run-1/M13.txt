@@ -1,0 +1,17 @@
+$ git diff -- native/src/race/race_sim.cpp
+diff --git a/native/src/race/race_sim.cpp b/native/src/race/race_sim.cpp
+index ba363df1..01bd15e4 100644
+--- a/native/src/race/race_sim.cpp
++++ b/native/src/race/race_sim.cpp
+@@ -1085,7 +1085,7 @@ void RaceSim::remote_progress_update(int64_t p_slot, bool p_teleported) {
+ 		course->progress(p, st.position, (double)(st.position - st.remote_prev_position).length(), false, current_tick, p_slot);
+ 	}
+ 	st.remote_prev_position = st.position;
+-	if (st.remote_tracked && !p->is_off_course()) {
++	if (st.remote_tracked) {
+ 		st.remote_key = p->get_distance();
+ 	}
+ }
+$ bash tools/build_native.sh
+API dump failed or timed out (see /mnt/c/writechoice/Claude-Code-Game-Studios/native/obj/logs/api-dump.log)
+API dump failed
