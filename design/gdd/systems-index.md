@@ -59,8 +59,8 @@ battle and adventure modes.
 | 8 | Race Session & Synced Clock (inferred) | Core | MVP | Implemented | — | Network Session & Sync |
 | 9 | Driving & Drift (control law, drift, boost, surface grip and caps; turbo-reserve rules decided here) | Gameplay | MVP | In Review (reverse-documented; owner decisions D1-D7) | design/gdd/driving-and-drift.md | Kart Physics |
 | 10 | Vehicles & Racers Roster | Gameplay | MVP | Implemented (placeholder models) | — | Driving & Drift |
-| 11 | Lap & Position Tracking (inferred) | Gameplay | MVP | Implemented (2.5D, migrate) | — | Course Data, Race Session & Synced Clock |
-| 12 | Fall & Respawn (inferred) | Gameplay | MVP | Implemented (2.5D, migrate) | — | Course Data, Kart Physics |
+| 11 | Lap & Position Tracking (inferred) | Gameplay | MVP | In Review (Draft 2026-12-10; owner review of own calls open; new core partly built, story 051) | design/gdd/lap-and-position.md | Course Data, Race Session & Synced Clock |
+| 12 | Fall & Respawn (inferred) | Gameplay | MVP | In Review (Draft 2026-12-10; owner review of own calls open; not built on the new core) | design/gdd/fall-and-respawn.md | Course Data, Kart Physics |
 | 13 | Track Features (boost pads via Driving; ramps, jumps, cannons via Physics) | Gameplay | MVP | Implemented (2.5D, migrate) | — | Kart Physics, Track Collision & Surface Attributes, Course Data |
 | 14 | Track Hazards | Gameplay | MVP | Implemented (2.5D, migrate) | — | Race Session & Synced Clock, Kart Physics, Track Collision & Surface Attributes (dynamic colliders), Fall & Respawn |
 | 15 | Items & Item Boxes | Gameplay | MVP | Implemented (2.5D, migrate) | — | Kart Physics, Track Collision & Surface Attributes, Course Data, Lap & Position Tracking, Network Session & Sync |
