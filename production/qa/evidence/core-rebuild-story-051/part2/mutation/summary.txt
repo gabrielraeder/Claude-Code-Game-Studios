@@ -1,0 +1,16 @@
+Core-rebuild story 051 part 2 -- mutation run (Git bash, 2026-12-10, head 70605269).
+Scripts: mutate.py, run.sh (this folder). Each mutant: apply, build, run tests/integration/race/castle_laps_respawn_test.gd
+and tests/unit/kart/kart_body_platform_test.gd, restore. Raw: results.txt and <id>.txt.
+
+Mutant                              Rule mutated (file)                                         Killed by
+P1a_depth_trigger_on_course         depth test also on course (race_sim.cpp hook_fall_and_respawn)  test_depth_trigger_runs_only_off_course
+P1b_airtime_one_tick_late           airtime trigger N_air + 1 (race_sim.cpp)                     test_airtime_off_course_over_fall_respawn_time_starts_the_fall
+P2_frozen_not_zeroed                FROZEN zeroing removed (kart_body.cpp set_frozen + FROZEN step) test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport (+ below-floor test)
+P3_teleport_during_fall             teleported set at the fall start (race_sim.cpp start_fall)    test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag, test_mirrored_off_edge_...
+P4_finish_input_not_cleared         finished kart keeps its driver row (race_sim.cpp)            test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop (+ ranking, flag-bit tests)
+P5_finish_tick_not_ranked           finish tick ignored in RankKey (race_sim.cpp)                test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap
+P6_respawned_bit_not_set            PROG_FLAG_RESPAWNED (64) never set (race_sim.cpp)            test_prog_flag_bits_are_one_tick_edges (+ every fall-run test)
+P7_depth_zero_accepted              configure_respawn accepts fall_respawn_depth 0 (race_sim.cpp)  test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key
+P8_release_carries_one_tick_only    story 021 note: release carries one tick only (kart_body.cpp) test_frozen_kart_released_on_a_platform_carries_from_its_last_evaluated_pose_time
+
+9/9 killed. Restore: build exit 0, --check exit 0, git diff -- native src tests: 0 bytes.

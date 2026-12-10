@@ -1,0 +1,17 @@
+Reviewed-Content-Hash: native/src/course/course_runtime.cpp df2661fc86dad3f6ee6f6e6da9b290f44829346c
+Reviewed-Content-Hash: native/src/course/course_runtime.h a07a3a04741d439ef4702b2b3456d83565aa668b
+Reviewed-Content-Hash: native/src/kart/kart_body.cpp 663cd615e0dfdedf9bd1288c11be1082bc08dffe
+Reviewed-Content-Hash: native/src/kart/kart_body.h 407affea895fa5a8661f5d474482883b06ed0607
+Reviewed-Content-Hash: native/src/race/race_layout.h 7d30d24000b208e51d92e074aba32f0b34ce0837
+Reviewed-Content-Hash: native/src/race/race_sim.cpp 53ef393d93f3ff69f74985d4f267554d76499943
+Reviewed-Content-Hash: native/src/race/race_sim.h f876fcbb8602493c90aa859089b257a1ccda826e
+Reviewed-Content-Hash: src/core/race/race_rules.gd 42b5dc5b6ecb6d8fa7a0f3a8729fa4303d39ec6c
+Reviewed-Content-Hash: src/core/race/respawn_tuning.gd cae6b5e8b245bde99641565429cee87e184b085f
+Reviewed-Content-Hash: src/core/race_layout.gd 97383561121c863bab76750ccef42a9d54c28545
+Reviewed-Content-Hash: src/race_main.gd 67a6e885a196b790f7134643ebfa85f3259925a9
+Reviewed-Content-Hash: assets/data/core/race_rules.tres 7707b5148cb140ae481a85a2193c233e3a063d15
+Reviewed-Content-Hash: assets/data/core/respawn_tuning.tres 048f8274c967195d625e763e9902ee54365e835b
+Reviewed-Content-Hash: tests/integration/race/castle_laps_respawn_test.gd 0f8ee2c79c5799a5cb83f60fca05a81c5c5805ff
+Reviewed-Content-Hash: tests/unit/kart/kart_body_platform_test.gd 0fa4e3c72731eb7cc6abefd0969aa19efd2cdb67
+Reviewed-Content-Hash: tests/unit/race/race_layout_test.gd b6b536a09fdcc43b26392caf9a79e5a5b7b84604
+Reviewed-Content-Hash: tests/unit/race/race_sim_factory_test.gd e216058beed3209d3b05a965eed928dfb62b10b7

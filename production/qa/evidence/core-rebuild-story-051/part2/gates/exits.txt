@@ -1,0 +1,18 @@
+head 70605269 start 11:49:14
+parse_check 0
+build_native 0
+build_native_check 0
+core_greps 0
+native_exit_safety 0
+unit 0
+integration_race 0
+integration_kart 0
+integration_course 100
+integration_networking 0
+integration_drive_test 0
+integration_pipeline 0
+regression 0
+bench_run1 0
+bench_run2 0
+bench_run3 0
+end 12:34:44

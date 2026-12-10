@@ -1,7 +1,7 @@
 # Story 051: Castle: laps, ranking and respawn
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress -- part 2 (2026-12-10): respawn (AC2) and finish (AC5) after the owner decisions; Castle parts still wait on story 042
+> **Status**: Blocked -- respawn (AC2) and finish (AC5) pass on the test track (part 2, 2026-12-10); the Castle parts of AC1-AC3 (shortcut, infield cut, failed jump, wrapped respawn, mirrored Castle) wait on Castle's package (stories 069 and 042)
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: M
@@ -66,6 +66,7 @@
 - `tests/unit/race/race_sim_factory_test.gd`: unbuilt refusal case for `debug_course_progress`
 - `tools/bench_race_stage7.gd` (new, stage-7 benchmark)
 - `production/qa/evidence/core-rebuild-story-051/`
+- Part 2 (d690d51c, 70605269): `native/src/race/race_sim.{h,cpp}` (Fall & Respawn and finish in stage 7, `configure_respawn`, `configure_laps`, `lap_state()`), `native/src/race/race_layout.h` (PROG_FLAG bits), `native/src/kart/kart_body.{h,cpp}` (FROZEN, story 021 carry), `native/src/course/course_runtime.{h,cpp}`, `src/core/race/respawn_tuning.gd` + `assets/data/core/respawn_tuning.tres`, `src/core/race/race_rules.gd` + `assets/data/core/race_rules.tres`, `src/core/race_layout.gd`, `src/race_main.gd`; tests: the suite, `tests/unit/kart/kart_body_platform_test.gd`, `tests/unit/race/race_layout_test.gd`, `tests/unit/race/race_sim_factory_test.gd`; evidence `production/qa/evidence/core-rebuild-story-051/part2/`
 - Not written (coordinator decision 2): `src/gameplay/race/lap_and_position.gd`, `src/gameplay/respawn/fall_and_respawn.gd`
 
 ## QA Test Cases
@@ -78,7 +79,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/race/castle_laps_respawn_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-051/`
-**Status**: Created: suite `tests/integration/race/castle_laps_respawn_test.gd` (15 cases: 8 run and pass on the debug DLL, 7 skip visibly as OPEN parts); evidence `production/qa/evidence/core-rebuild-story-051/` (README.md; the review revise in `revise/`). Partial: test track only (story 050 D1); AC2 respawn, AC11/AC12 and their mirrored parts OPEN.
+**Status**: Created: suite `tests/integration/race/castle_laps_respawn_test.gd` (part 2: 25 cases, 19 run and pass on the debug DLL, 6 skip visibly as Castle-only parts) plus `tests/unit/kart/kart_body_platform_test.gd` (story 021 carry); evidence `production/qa/evidence/core-rebuild-story-051/` (README.md, `revise/`, `part2/` with gates, bench, mutation 9/9, stamp)
 
 ---
 
@@ -106,3 +107,15 @@ Kept 2026-12-10 (Claude, under owner delegation; for owner review):
 - Autopilot gains, turn ticks and race laps live in a per-track PROFILES table, test_track only; a track without an entry fails by name (`tests/integration/race/race_autopilot.gd:26`).
 - The stage-7 bench lives in `tools/bench_race_stage7.gd` and reports stage 3 + stage 7 as an upper bound, with the DLL build hash.
 - The remote-lap test drives the remote with RemoteKartSet records, since `debug_set_remote_sample` only sets the broadphase key (`tests/integration/race/castle_laps_respawn_test.gd:350`).
+
+## Part 2 (2026-12-10): respawn and finish
+
+- Owner decisions 2026-12-10: Q1 fall trigger 2.5 m / 1.2 s / 0.8 s; Q5 4 laps, POC-style finish. Under owner delegation: Q2 `configure_respawn` + `respawn_tuning.tres`; Q4 P6 = B (FROZEN); finish added to this story (scope). Design: `design/gdd/fall-and-respawn.md`, `design/gdd/lap-and-position.md`; ADR-0003 v5, ADR-0007 v2.2.
+- Passing on the test track: AC2 respawn (off-edge, airtime, depth only off course, FROZEN, immunity, flag bits, configure refusals, mirrored respawn, story 021 carry) and AC5 finish (finish tick, input cleared, coast to a stop, finish-tick ranking). Golden unchanged; regression 11/11; unit 1568/0; race 51/0 (6 skip); course 3 known TD-029 failures; mutation 9/9; stage 3 + stage 7 p95 75-83 us <= 150 us (upper bound).
+- Still open: the Castle parts (failed speed-gated jump, wrapped-respawn refusal, shortcut, infield cut, mirrored Castle) wait on story 069 then 042; bots stopping at finish waits on story 054; the observed screenshot is owed by story 057.
+
+Calls beyond the design, part 2 (kept 2026-12-10, Claude under owner delegation; for owner review):
+
+- Story 021 carry uses an explicit `resume_carry` on hold release (`begin_tick`) and `set_frozen(false)` instead of a tick-gap heuristic (`native/src/kart/kart_body.cpp`); the hold path is not tested on a moving platform (no mover course for RaceSim tests), the frozen path is.
+- The Resource classes for respawn tuning and race rules live in `src/core/race/`.
+- The GDD own calls (fall-and-respawn.md O1-O13, lap-and-position.md O1-O13) are implemented as written; see those tables.
