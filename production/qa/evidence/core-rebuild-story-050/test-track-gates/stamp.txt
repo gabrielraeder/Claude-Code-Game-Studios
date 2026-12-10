@@ -1,0 +1,5 @@
+Reviewed-Content-Hash: tools/blender/make_test_track.py a673a4c2ce6543969701fd0144b3d03e577c3746
+Reviewed-Content-Hash: tools/track_sector_check.gd aa7d53655a6a2b2a4325a81c9f8296c995d963f2
+Reviewed-Content-Hash: art_src/tracks/test_track.blend 8c33a85255bdf8a99ccb0b195242f9ea6c34edda
+Reviewed-Content-Hash: assets/tracks/core/test_track/test_track.glb b557e8cb307dd67f7a175b2d9d365475a042ddb8
+Reviewed-Content-Hash: assets/tracks/core/test_track/test_track.glb.import 6bdb788bc94c3d9a331da6fd3127dd1f8cbebc30

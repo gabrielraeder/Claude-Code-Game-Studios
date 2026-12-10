@@ -1,0 +1,76 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests/integration/drive_test
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m
+PKG_CHECK legacy OK track castle_circuit ticks 300 package_loaded false
+PKG_CHECK package OK speed 26.00 s_start 0.0 s_end 103.1 length 681.8 y -0.00 surfaces grass,road
+PKG_CHECK vehicle OK track test_track vehicle bike package_loaded true
+PKG_CHECK legacy_again OK track castle_circuit ticks 300 package_loaded false
+PKG_CHECK refused OK package: track no_such_track is not imported: no package res://assets/tracks/core/no_such_track/no_such_track.track.res; re-import res://assets/tracks/core/no_such_track/no_such_track.glb package_loaded false
+PKG_CHECK refused_vehicle OK package: track no_such_track is not imported: no package res://assets/tracks/core/no_such_track/no_such_track.track.res; re-import res://assets/tracks/core/no_such_track/no_such_track.glb
+PKG_CHECK done
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_package_mode_drives_the_test_track_at_full_throttle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_package_mode_drives_the_test_track_at_full_throttle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_legacy_package_legacy_switch_keeps_each_mode[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_legacy_package_legacy_switch_keeps_each_mode[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_missing_package_is_refused_and_the_vehicle_switch_names_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_missing_package_is_refused_and_the_vehicle_switch_names_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_package_run_exits_clean[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_package_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_package_run_exits_clean[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3min 15s 513ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_accepts_known_shots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_accepts_known_shots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_rejects_unknown_shot_and_argument[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_rejects_unknown_shot_and_argument[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_accepts_a_package_track_and_rejects_a_bad_id[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_accepts_a_package_track_and_rejects_a_bad_id[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_rejects_an_empty_package_and_package_with_track[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_rejects_an_empty_package_and_package_with_track[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scene_loads_both_tracks_steps_and_switches_vehicle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+[drive_test] track castle_circuit vehicle cart dll debug surfaces boost_pad,grass,mud,road,shallows,slick,trick_ramp
+[drive_test] track castle_circuit vehicle bike dll debug surfaces boost_pad,grass,mud,road,shallows,slick,trick_ramp
+[drive_test] track dungeon_depths vehicle cart dll debug surfaces boost_pad,road,rubble,sand,slick,trick_ramp
+[drive_test] track dungeon_depths vehicle bike dll debug surfaces boost_pad,road,rubble,sand,slick,trick_ramp
+  [38;2;250;235;215mres://tests/integration/drive_test/drive_test_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_scene_loads_both_tracks_steps_and_switches_vehicle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3min 6s 40ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3min 6s 107ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (2/2)[0m
+[38;2;233;150;122mExecuted test cases : (9/9)[0m
+[38;2;233;150;122mTotal execution time: 6min 21s 620ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1802/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1802/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources

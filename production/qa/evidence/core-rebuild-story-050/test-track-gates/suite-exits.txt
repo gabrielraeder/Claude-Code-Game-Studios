@@ -1,0 +1,9 @@
+drive_test exit 0
+pipeline_integration exit 0
+unit_collision exit 0
+unit_course_laps exit 0
+unit_pipeline exit 0
+networking exit 0
+race_tick_order exit 100
+fresh_clone_load_check exit 0
+DONE

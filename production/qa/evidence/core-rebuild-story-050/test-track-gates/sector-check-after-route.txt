@@ -1,0 +1,94 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.258 gates 37 lost_distance 4.000 step 0.50 lift 0.50 half_width 7.00
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 99.961 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 103.958 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 107.958 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.845 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.840 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.840 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.084 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.084 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.084 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 287.970 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 291.923 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 295.923 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 299.923 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.115 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.115 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.054 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 404.966 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 408.966 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 514.891 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 518.881 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 522.869 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.258 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.258 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.258 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.258 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.258 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.258 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.258 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.258 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.258 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.258 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.258 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.258 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.258 respawn 36
+TRACK_SECTOR centre line 683 point(s)
+TRACK_SECTOR sector 0>1 s 0.000..92.000 ds 92.000 world 92.500 metric 1.0000..1.0624 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 1>2 s 92.000..96.000 ds 4.000 world 4.000 metric 0.9407..1.0521 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 2>3 s 96.000..99.961 ds 3.961 world 3.500 metric 0.9639..1.0335 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 3>4 s 99.961..103.958 ds 3.997 world 4.000 metric 0.9751..1.0457 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 4>5 s 103.958..107.958 ds 4.000 world 4.000 metric 0.9432..1.0539 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 5>6 s 107.958..168.845 ds 60.887 world 61.000 metric 1.0000..1.0273 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 6>7 s 168.845..172.840 ds 3.995 world 4.000 metric 0.9658..1.0574 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 7>8 s 172.840..176.840 ds 4.000 world 4.000 metric 0.9492..1.0557 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 8>9 s 176.840..276.084 ds 99.244 world 99.500 metric 1.0000..1.0608 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 9>10 s 276.084..280.084 ds 4.000 world 4.000 metric 0.9416..1.0596 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 10>11 s 280.084..284.084 ds 4.000 world 4.000 metric 0.9416..1.0435 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 11>12 s 284.084..287.970 ds 3.886 world 3.500 metric 0.9620..1.0387 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 12>13 s 287.970..291.923 ds 3.953 world 4.000 metric 0.9699..1.0627 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 13>14 s 291.923..295.923 ds 4.000 world 4.000 metric 0.9487..1.0519 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 14>15 s 295.923..299.923 ds 4.000 world 4.000 metric 0.9488..1.0519 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 15>16 s 299.923..393.115 ds 93.192 world 93.000 metric 1.0000..1.0074 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 16>17 s 393.115..397.115 ds 4.000 world 4.000 metric 0.9407..1.0732 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 17>18 s 397.115..401.054 ds 3.939 world 4.000 metric 0.9711..1.0568 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 18>19 s 401.054..404.966 ds 3.912 world 4.000 metric 0.9571..1.0411 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 19>20 s 404.966..408.966 ds 4.000 world 4.000 metric 0.9395..1.0646 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 20>21 s 408.966..514.891 ds 105.925 world 106.000 metric 1.0000..1.0123 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 21>22 s 514.891..518.881 ds 3.991 world 4.000 metric 0.9911..1.0131 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 22>23 s 518.881..522.869 ds 3.988 world 4.000 metric 0.9921..1.0148 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 23>24 s 522.869..583.258 ds 60.388 world 60.500 metric 1.0000..1.0620 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 24>25 s 583.258..587.258 ds 4.000 world 4.000 metric 0.9403..1.0603 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 25>26 s 587.258..591.258 ds 4.000 world 4.000 metric 0.9403..1.0603 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 26>27 s 591.258..595.258 ds 4.000 world 4.000 metric 0.9403..1.0603 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 27>28 s 595.258..599.258 ds 4.000 world 4.000 metric 0.9403..1.0603 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 28>29 s 599.258..603.258 ds 4.000 world 4.000 metric 0.9403..1.0603 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 29>30 s 603.258..607.258 ds 4.000 world 3.500 metric 0.9566..1.0935 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 30>31 s 607.258..611.258 ds 4.000 world 4.000 metric 0.9672..1.2583 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 31>32 s 611.258..615.258 ds 4.000 world 4.000 metric 0.9476..1.0532 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 32>33 s 615.258..619.258 ds 4.000 world 4.000 metric 0.9476..1.0532 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 33>34 s 619.258..623.258 ds 4.000 world 4.000 metric 0.9476..1.0532 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 34>35 s 623.258..627.258 ds 4.000 world 4.000 metric 0.9476..1.0532 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 35>36 s 627.258..631.258 ds 4.000 world 4.000 metric 0.9476..1.0532 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR sector 36>0 s 631.258..682.258 ds 51.000 world 50.763 metric 1.0000..1.0000 outside centre 0.0000 left 0.0000 right 0.0000
+TRACK_SECTOR grid 0 pose (-1.50, 0.00, 3.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 1 pose (1.50, 0.00, 3.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 2 pose (-1.50, 0.00, 7.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 3 pose (1.50, 0.00, 7.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 4 pose (-1.50, 0.00, 11.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 5 pose (1.50, 0.00, 11.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 6 pose (-1.50, 0.00, 15.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 7 pose (1.50, 0.00, 15.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 8 pose (-1.50, 0.00, 19.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 9 pose (1.50, 0.00, 19.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 10 pose (-1.50, 0.00, 23.00) sector 36/0 outside 0.0000
+TRACK_SECTOR grid 11 pose (1.50, 0.00, 23.00) sector 36/0 outside 0.0000
+TRACK_SECTOR totals samples centre 1364 left 1458 right 1389
+TRACK_SECTOR totals metric_min 0.9395 at (183.88, 2.26) metric_max 1.2583 at (0.17, 74.73)
+TRACK_SECTOR totals outside_max centre 0.0000 left 0.0000 right 0.0000 grid 0.0000; samples over 0.10 m: centre 0 left 0 right 0; over lost_distance: 0
+TRACK_SECTOR RESULT FAIL test_track metric [0.9395, 1.2583] outside_max 0.0000 lost_distance 4.000

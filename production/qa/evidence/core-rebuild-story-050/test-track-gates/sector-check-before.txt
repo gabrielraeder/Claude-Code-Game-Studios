@@ -1,0 +1,27 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.258 gates 4 lost_distance 4.000 step 0.50 lift 0.50 half_width 7.00
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (118.75, 2.00, -125.00) fwd (0.976, 0.217) width 14.000 group 1 s 230.462 respawn 1
+TRACK_SECTOR gate 2 origin (181.25, 2.00, -56.25) fwd (0.110, 0.994) width 14.000 group 2 s 344.519 respawn 2
+TRACK_SECTOR gate 3 origin (137.50, 2.00, 31.25) fwd (-0.848, 0.530) width 14.000 group 3 s 459.928 respawn 3
+TRACK_SECTOR sector 0>1 s 0.000..230.462 ds 230.462 world 230.475 metric 0.4686..2.5775 outside centre 60.9139 left 68.5660 right 54.5913
+TRACK_SECTOR sector 1>2 s 230.462..344.519 ds 114.057 world 113.963 metric 0.6717..1.5062 outside centre 25.9111 left 33.5558 right 19.4819
+TRACK_SECTOR sector 2>3 s 344.519..459.928 ds 115.409 world 121.969 metric 0.0000..109.2794 outside centre 23.4285 left 30.8320 right 16.7970
+TRACK_SECTOR sector 3>0 s 459.928..682.258 ds 222.329 world 215.146 metric -59.9475..6.7422 outside centre 67.5520 left 77.5206 right 62.0408
+TRACK_SECTOR grid 0 pose (-1.50, 0.00, 3.00) sector 3/0 outside 0.0000
+TRACK_SECTOR grid 1 pose (1.50, 0.00, 3.00) sector 3/0 outside 0.0000
+TRACK_SECTOR grid 2 pose (-1.50, 0.00, 7.00) sector 3/0 outside 3.3702
+TRACK_SECTOR grid 3 pose (1.50, 0.00, 7.00) sector 3/0 outside 0.5789
+TRACK_SECTOR grid 4 pose (-1.50, 0.00, 11.00) sector 3/0 outside 7.9842
+TRACK_SECTOR grid 5 pose (1.50, 0.00, 11.00) sector 3/0 outside 5.2878
+TRACK_SECTOR grid 6 pose (-1.50, 0.00, 15.00) sector 3/0 outside 12.3561
+TRACK_SECTOR grid 7 pose (1.50, 0.00, 15.00) sector 3/0 outside 9.7429
+TRACK_SECTOR grid 8 pose (-1.50, 0.00, 19.00) sector 3/0 outside 16.5393
+TRACK_SECTOR grid 9 pose (1.50, 0.00, 19.00) sector 3/0 outside 14.0007
+TRACK_SECTOR grid 10 pose (-1.50, 0.00, 23.00) sector 3/0 outside 20.5764
+TRACK_SECTOR grid 11 pose (1.50, 0.00, 23.00) sector 3/0 outside 18.1062
+TRACK_SECTOR totals samples centre 1364 left 1458 right 1389
+TRACK_SECTOR totals metric_min -59.9475 at (133.00, 34.06) metric_max 109.2794 at (127.49, 37.51)
+TRACK_SECTOR totals outside_max centre 67.5520 left 77.5206 right 62.0408 grid 20.5764; samples over 0.10 m: centre 1232 left 1455 right 1126; over lost_distance: 3562
+TRACK_SECTOR RESULT FAIL test_track metric [-59.9475, 109.2794] outside_max 77.5206 lost_distance 4.000

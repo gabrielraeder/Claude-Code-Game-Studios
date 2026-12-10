@@ -1,0 +1,90 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/race/race_tick_order_test.gd
+  res://tests/integration/race/race_tick_order_test.gd > test_one_tick_runs_the_adr_0003_v4_stage_order STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_one_tick_runs_the_adr_0003_v4_stage_order PASSED 63ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_on_the_course_grid_poses STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_on_the_course_grid_poses PASSED 38ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_pressed_just_before_go_gives_level_3 STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_pressed_just_before_go_gives_level_3 PASSED 38ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_held_through_the_countdown_stalls STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_held_through_the_countdown_stalls PASSED 38ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_two_headless_runs_with_same_inputs_and_seed_give_identical_traces STARTED
+RACE050_TRACE_SHA256 6840f9b854073e9776bbd5102c39450e86a819decd61e617ba1bc9328cd6fbe6
+  res://tests/integration/race/race_tick_order_test.gd > test_two_headless_runs_with_same_inputs_and_seed_give_identical_traces PASSED 90ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_half_second_hitch_catches_up_on_synced_time STARTED
+RACE050_HITCH_0_5S frames_to_level=15
+  res://tests/integration/race/race_tick_order_test.gd > test_half_second_hitch_catches_up_on_synced_time PASSED 45ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_hitch_beyond_resync_jumps_with_the_teleport_flag STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_hitch_beyond_resync_jumps_with_the_teleport_flag PASSED 42ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_progress_runs_before_contact_and_feeds_its_key STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_progress_runs_before_contact_and_feeds_its_key PASSED 41ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_broadphase_wraps_at_the_course_lap_length STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_broadphase_wraps_at_the_course_lap_length PASSED 37ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_broadphase_misses_no_contact_against_all_pairs STARTED
+RACE050_CONTACT hits=1268 candidates=7948 ticks_with_fewer_candidates=240
+  res://tests/integration/race/race_tick_order_test.gd > test_broadphase_misses_no_contact_against_all_pairs PASSED 95ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_self_crossing_course_tests_every_pair STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_self_crossing_course_tests_every_pair PASSED 68ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_flips_the_wobble_sign STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_flips_the_wobble_sign PASSED 68ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance FAILED 37ms
+  Report:
+  Expecting: 'true' but is 'false'	at 'test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance' in res://tests/integration/race/race_tick_order_test.gd:365  Expecting: 'true' but is 'false'	at 'test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance' in res://tests/integration/race/race_tick_order_test.gd:371
+
+  res://tests/integration/race/race_tick_order_test.gd > test_remote_broadphase_key_is_the_drawn_pose_course_distance STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_remote_broadphase_key_is_the_drawn_pose_course_distance PASSED 38ms
+
+  res://tests/integration/race/race_tick_order_test.gd > test_off_course_remote_is_unkeyed STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_off_course_remote_is_unkeyed FAILED 36ms
+  Report:
+  Expecting: 'true' but is 'false'	at 'test_off_course_remote_is_unkeyed' in res://tests/integration/race/race_tick_order_test.gd:472
+
+  res://tests/integration/race/race_tick_order_test.gd > test_remote_teleport_relocates_its_progress STARTED
+  res://tests/integration/race/race_tick_order_test.gd > test_remote_teleport_relocates_its_progress FAILED 37ms
+  Report:
+  tick 10	at 'test_remote_teleport_relocates_its_progress' in res://tests/integration/race/race_tick_order_test.gd:485  tick 11	at 'test_remote_teleport_relocates_its_progress' in res://tests/integration/race/race_tick_order_test.gd:485
+
+Statistics: 16 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 927ms
+
+
+Overall Summary: 16 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (16/16)
+Total execution time: 927ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1808/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1808/index.html
+Exit code: 100
+Run dispose test resources
