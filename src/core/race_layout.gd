@@ -83,6 +83,16 @@ const PROG_FLAGS: int = 3
 const PROG_FLAG_MOVED: int = 1
 const PROG_FLAG_SAFE: int = 2
 const PROG_FLAG_FINISHED: int = 4
+## Story 051 part 2 (Lap & Position 3.3): one-tick edges in PROG_FLAGS.
+const PROG_FLAG_NEW_LAP: int = 8
+const PROG_FLAG_CROSSING_REFUSED: int = 16
+const PROG_FLAG_REFUSED_WRAP: int = 32
+const PROG_FLAG_RESPAWNED: int = 64
+## `RaceSim.lap_state()`: LAP_STRIDE ints per slot (max_lap, finish_tick, lap_start_tick; Lap & Position 3.8).
+const LAP_STRIDE: int = 3
+const LAP_MAX_LAP: int = 0
+const LAP_FINISH_TICK: int = 1
+const LAP_START_TICK: int = 2
 
 ## Event pair. A header row is slot, kind and the payload offset (a float index into the payload array).
 const EVENT_HEADER_STRIDE: int = 3

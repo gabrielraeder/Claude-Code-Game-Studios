@@ -1,3 +1,4 @@
+#include <limits>
 #include "course/course_runtime.h"
 
 #include <godot_cpp/core/class_db.hpp>
@@ -116,6 +117,34 @@ bool CourseRuntime::relocate_search_quiet(const Ref<CourseProgress> &p_progress,
 		return false;
 	}
 	return dc::relocate_search(tables, p_progress->state(), p_position);
+}
+
+bool CourseRuntime::respawn_target_quiet(const Ref<CourseProgress> &p_progress, bool p_fallback, Transform3D &r_pose, int64_t &r_gate, int64_t &r_link) const {
+	if (!built || p_progress.is_null()) {
+		return false;
+	}
+	const int64_t r = dc::respawn_index(tables, p_progress->state(), p_fallback);
+	if (r < 0) {
+		return false;
+	}
+	r_pose = tables.respawn_pose[(size_t)r];
+	r_gate = tables.respawn_sector_gate[(size_t)r];
+	r_link = tables.respawn_sector_link[(size_t)r];
+	return true;
+}
+
+bool CourseRuntime::relocate_quiet(const Ref<CourseProgress> &p_progress, int64_t p_sector_gate, int64_t p_sector_link, const Vector3 &p_position) {
+	if (!built || p_progress.is_null()) {
+		return false;
+	}
+	return dc::relocate_progress(tables, p_progress->state(), p_sector_gate, p_sector_link, p_position);
+}
+
+double CourseRuntime::gate_s(int64_t p_gate) const {
+	if (!built || p_gate < 0 || p_gate >= tables.gate_count) {
+		return std::numeric_limits<double>::quiet_NaN();
+	}
+	return tables.s[(size_t)p_gate];
 }
 
 bool CourseRuntime::relocate_search(const Ref<CourseProgress> &p_progress, const Vector3 &p_position) {

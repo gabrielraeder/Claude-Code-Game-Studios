@@ -238,6 +238,16 @@ public:
 	void set_last_teleport_tick(int64_t p_tick) { last_teleport_tick = p_tick; }
 	/// True while FROZEN, for the per-tick path (no built guard: RaceSim only holds built bodies).
 	bool contact_frozen() const { return frozen; }
+	/// Fall & Respawn (story 051 part 2; ADR-0003 v5 section 8): FROZEN mode with a fall. Each FROZEN step then adds
+	/// air_gravity x SIM_DT to the downward speed (starting at max(0, `p_fall_speed`)) and moves the position down by it, X and
+	/// Z held, stopping at `p_floor_y`; a body already at or below the floor keeps its height (it is never raised). No
+	/// teleport. `set_frozen(false)` ends it. Not bound: RaceSim stage 7 only.
+	void start_fall(double p_fall_speed, double p_floor_y);
+	/// Fall & Respawn respawn (story 051 part 2, GDD F4): speed = `p_speed`, velocity = heading x `p_speed`. Not bound.
+	void set_heading_speed(double p_speed);
+	/// Story 021 note (story 051 part 2): the body sat out ticks (a RaceSim hold ended); its next step carries the platform
+	/// from the last pose time it evaluated instead of from p_t - SIM_DT. No effect after a place. Not bound: RaceSim only.
+	void resume_carry() { carry_resume = true; }
 	/// Test seam for RaceSim.debug_set_contact_state: overwrites position, velocity, speed and support_velocity between the body
 	/// step and the contact stage. Never called by the production tick.
 	void set_contact_state(const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity);
@@ -484,7 +494,7 @@ private:
 	/// `velocity` and the feed-forward's previous contact point by D (the contact point is a point on the platform, so the
 	/// ride spring reads the plane's motion relative to the carried kart). Precondition: `support_id` is a mover of `p_query`
 	/// (it came from that query's ground hit).
-	void carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r_heading);
+	void carry_on_platform(CollisionQuery &p_query, double p_t, double p_from_t, Vector3 &r_heading);
 	/// Adds `p_shove` to `knock` and caps its length at bump_knock_max (GDD 3.1.7, 4.13).
 	void add_knock(const Vector3 &p_shove);
 	/// The velocity in the frame walls and karts see (story 022 review LP6): while grounded, `velocity` is relative to the support,
@@ -527,6 +537,14 @@ private:
 	int64_t last_teleport_tick = -1;
 	/// FROZEN mode (ADR-0003 section 8, GDD P6), set by `set_frozen` only.
 	bool frozen = false;
+	/// FROZEN with a fall (start_fall): the downward speed (m/s) and the floor height (m).
+	bool falling = false;
+	double fall_speed = 0.0;
+	double fall_floor_y = 0.0;
+	/// Story 021 note (story 051 part 2): the pose time of the last non-FROZEN step; -1 after place or before any step.
+	double carry_from_t = -1.0;
+	/// The next step carries from carry_from_t (set by resume_carry and by set_frozen(false); cleared by that step and place).
+	bool carry_resume = false;
 	/// Mover the current tick started grounded on (0 when it started airborne or on static ground); set at the start of the step.
 	int64_t carried_id = 0;
 	/// The carried mover's velocity has been folded into `velocity` this tick (leave_support runs once per tick).

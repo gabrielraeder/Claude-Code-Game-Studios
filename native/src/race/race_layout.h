@@ -62,7 +62,7 @@ constexpr int SNAP_TICK = 19;  ///< tick number of this snapshot (-1 before the 
 constexpr int SNAP_SURFACE = 20; ///< surface id of the body (majority of the ground hits, kept while airborne, 0 at start; a float, exact below 2^24)
 constexpr int SNAP_EVENTS = 21;  ///< the body's event bits since its last clear (ADR-0003 section 8: bits 0 to 6 wire, 8 to 11 local), exact below 2^24
 constexpr int SNAP_GROUNDED = 22;     ///< 1.0 while the body is grounded, else 0.0 (KartBody grounded; ADR-0006 flags bit 0)
-constexpr int SNAP_SINKING = 23;      ///< 1.0 while sinking, else 0.0. Zero until Fall and Respawn adds a sink state (ADR-0006 flags bit 1)
+constexpr int SNAP_SINKING = 23;      ///< 1.0 while sinking, else 0.0. While FALLING or SINKING (Fall & Respawn FROZEN, story 051 part 2; ADR-0006 flags bit 1)
 constexpr int SNAP_HOP_AIRBORNE = 24; ///< 1.0 while the body's flight is a hop, else 0.0 (KartBody hop_airborne; ADR-0006 flags bit 2)
 constexpr int SNAP_DRIFT_STATE = 25;  ///< the DriveState drift int (ADR-0006 drift_state). Zero until Driving and Drift defines its packing
 constexpr int SNAP_BOOST = 26;        ///< DriveState boost seconds remaining after this tick's countdown (ADR-0006 boost, unquantised)
@@ -92,7 +92,21 @@ constexpr int PROG_RANK = 2;     ///< 0-based rank (KartRanking, stage 7, story 
 constexpr int PROG_FLAGS = 3;    ///< bitmask of PROG_FLAG_*
 constexpr int PROG_FLAG_MOVED = 1;
 constexpr int PROG_FLAG_SAFE = 2;
-constexpr int PROG_FLAG_FINISHED = 4;
+constexpr int PROG_FLAG_FINISHED = 4;   ///< set every tick from the finish tick on (Lap & Position 3.4; story 051 part 2)
+/// Story 051 part 2 (Lap & Position GDD 3.3, O3; ADR-0003 v5 Key Interfaces): edges, set for one tick only.
+constexpr int PROG_FLAG_NEW_LAP = 8;           ///< a valid forward line crossing raised max_lap this tick
+constexpr int PROG_FLAG_CROSSING_REFUSED = 16; ///< a refused line crossing while no wrapped respawn is pending
+constexpr int PROG_FLAG_REFUSED_WRAP = 32;     ///< a refused line crossing after a wrapped respawn (story 032 note: not a cheat)
+constexpr int PROG_FLAG_RESPAWNED = 64;        ///< Fall & Respawn respawned the kart this tick (never for a remote slot)
+/// `lap_state()`: LAP_STRIDE ints per slot, in slot order (Lap & Position GDD 3.8, O11; ADR-0007 v2.2 section 3).
+constexpr int LAP_STRIDE = 3;
+constexpr int LAP_MAX_LAP = 0;     ///< the highest lap reached (CourseProgress max_lap)
+constexpr int LAP_FINISH_TICK = 1; ///< the tick of the finishing crossing, -1 while racing
+constexpr int LAP_START_TICK = 2;  ///< the tick max_lap last rose, -1 on the grid
+/// Schema version of RespawnTuning.pack_native(), checked by RaceSim.configure_respawn (ADR-0007 v2.2 section 3).
+constexpr int RESPAWN_SCHEMA_VERSION = 1;
+/// Largest lap count configure_laps accepts: max_lap reaches lap_count + 1 and the wire lap is a u8. A format bound, not tuning.
+constexpr int MAX_LAP_COUNT = 254;
 
 /// Event pair: `event_headers()` rows of EVENT_HEADER_STRIDE ints, and `event_payload()` floats.
 /// A header row is slot, kind and the payload offset (a float index into `event_payload()`).
@@ -150,7 +164,7 @@ static_assert(SNAP_SURFACE == SNAP_TICK + 1 && SNAP_EVENTS == SNAP_SURFACE + 1 &
 static_assert(SNAP_FLAGS == SNAP_SPEED + 1 && SNAP_KNOCK == SNAP_FLAGS + 1 && SNAP_STATE == SNAP_KNOCK + 1 && SNAP_TICK == SNAP_STATE + 1, "snapshot tail is contiguous");
 static_assert(PLACE_STRIDE == 3 + 9, "place pose is position then basis");
 static_assert((SNAP_FLAG_TELEPORTED | SNAP_FLAG_BUMPED | SNAP_FLAG_HELD | SNAP_FLAG_CONTACT_ELIGIBLE) < (1 << 24), "flags stay exact in a float");
-static_assert((PROG_FLAG_MOVED | PROG_FLAG_SAFE | PROG_FLAG_FINISHED) < (1 << 24), "progress flags stay exact in a float");
+static_assert((PROG_FLAG_MOVED | PROG_FLAG_SAFE | PROG_FLAG_FINISHED | PROG_FLAG_NEW_LAP | PROG_FLAG_CROSSING_REFUSED | PROG_FLAG_REFUSED_WRAP | PROG_FLAG_RESPAWNED) < (1 << 24), "progress flags stay exact in a float");
 
 } // namespace race
 } // namespace dogworks

@@ -231,6 +231,14 @@ void RaceSim::_bind_methods() {
 	RS_CONST(PROG_FLAG_MOVED);
 	RS_CONST(PROG_FLAG_SAFE);
 	RS_CONST(PROG_FLAG_FINISHED);
+	RS_CONST(PROG_FLAG_NEW_LAP);
+	RS_CONST(PROG_FLAG_CROSSING_REFUSED);
+	RS_CONST(PROG_FLAG_REFUSED_WRAP);
+	RS_CONST(PROG_FLAG_RESPAWNED);
+	RS_CONST(LAP_STRIDE);
+	RS_CONST(LAP_MAX_LAP);
+	RS_CONST(LAP_FINISH_TICK);
+	RS_CONST(LAP_START_TICK);
 	RS_CONST(EVENT_HEADER_STRIDE);
 	RS_CONST(EVENT_SLOT);
 	RS_CONST(EVENT_KIND);
@@ -304,6 +312,9 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("mark_resynced", "slot_mask", "next_tick"), &RaceSim::mark_resynced);
 	ClassDB::bind_method(D_METHOD("is_mirrored"), &RaceSim::is_mirrored);
 	ClassDB::bind_method(D_METHOD("course_lap_length"), &RaceSim::course_lap_length);
+	ClassDB::bind_method(D_METHOD("configure_respawn", "packed"), &RaceSim::configure_respawn);
+	ClassDB::bind_method(D_METHOD("configure_laps", "lap_count"), &RaceSim::configure_laps);
+	ClassDB::bind_method(D_METHOD("lap_state"), &RaceSim::lap_state);
 #ifdef DEBUG_ENABLED
 	// Test seams: bound only in the debug DLL (LP 5, engine A6). The release DLL does not expose them.
 	ClassDB::bind_method(D_METHOD("debug_emit_event", "slot", "kind", "payload"), &RaceSim::debug_emit_event);
@@ -327,6 +338,7 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("debug_contact_hits"), &RaceSim::debug_contact_hits);
 	ClassDB::bind_method(D_METHOD("debug_contact_key", "slot"), &RaceSim::debug_contact_key);
 	ClassDB::bind_method(D_METHOD("debug_set_relocate_fails", "fails"), &RaceSim::debug_set_relocate_fails);
+	ClassDB::bind_method(D_METHOD("debug_respawn_state", "slot"), &RaceSim::debug_respawn_state);
 #endif
 }
 
@@ -513,6 +525,12 @@ void RaceSim::init_buffers() {
 		snap_buf[b].fill(0.0f);
 		prog_buf[b].resize(slot_count_ * rl::PROG_STRIDE);
 		prog_buf[b].fill(0.0f);
+		lap_buf[b].resize(slot_count_ * rl::LAP_STRIDE);
+		lap_buf[b].fill(0);
+		for (int64_t s = 0; s < slot_count_; s++) {
+			lap_buf[b].set(s * rl::LAP_STRIDE + rl::LAP_FINISH_TICK, -1);
+			lap_buf[b].set(s * rl::LAP_STRIDE + rl::LAP_START_TICK, -1);
+		}
 		usec_buf[b].resize(rl::STAGE_COUNT);
 		usec_buf[b].fill(0.0);
 		head_buf[b].resize(capacity * rl::EVENT_HEADER_STRIDE);
@@ -618,6 +636,7 @@ void RaceSim::release_buffers() {
 	for (int b = 0; b < 2; b++) {
 		snap_buf[b].clear();
 		prog_buf[b].clear();
+		lap_buf[b].clear();
 		usec_buf[b].clear();
 		head_buf[b].clear();
 		payload_buf[b].clear();
@@ -696,7 +715,8 @@ void RaceSim::write_snapshot_row(float *p_row, int64_t p_slot, int64_t p_tick) c
 	// TD-024 (owner decision 2026-12-04): the VERSION 10 record fields. Booleans are 1.0 / 0.0; times are seconds; steer and
 	// throttle are the gated intent values. No quantisation here: SnapshotCodec quantises on write.
 	p_row[rl::SNAP_GROUNDED] = st.grounded;
-	p_row[rl::SNAP_SINKING] = 0.0f;
+	// Fall & Respawn (story 051 part 2; ADR-0003 v5 section 8): 1 while FALLING or SINKING, for both.
+	p_row[rl::SNAP_SINKING] = st.fr_state != FR_ACTIVE ? 1.0f : 0.0f;
 	p_row[rl::SNAP_HOP_AIRBORNE] = st.hop_airborne;
 	p_row[rl::SNAP_DRIFT_STATE] = 0.0f;
 	float boost = 0.0f;
@@ -735,6 +755,20 @@ void RaceSim::project_progress(float *p_out) const {
 // The per-tick code. tools/core_greps.sh scans the region below: no allocation, no String/Variant/Dictionary
 // construction, no *_create( call and no random source (ADR-0007 section 4).
 // PER_TICK_BEGIN
+namespace {
+/// Lap & Position 3.4 (story 051 part 2): the driver row a finished local slot reads, all zeros. A neutral row, not tuning.
+const float ZERO_DRIVER_ROW[rl::DRIVER_STRIDE] = {};
+} // namespace
+
+void RaceSim::write_lap_state(int32_t *p_out) const {
+	for (int64_t s = 0; s < slot_count_; s++) {
+		const SlotState &st = slots[(size_t)s];
+		p_out[s * rl::LAP_STRIDE + rl::LAP_MAX_LAP] = (int32_t)st.max_lap;
+		p_out[s * rl::LAP_STRIDE + rl::LAP_FINISH_TICK] = (int32_t)st.finish_tick;
+		p_out[s * rl::LAP_STRIDE + rl::LAP_START_TICK] = (int32_t)st.lap_start_tick;
+	}
+}
+
 void RaceSim::begin_tick(int64_t p_tick) {
 	RS_GUARD_BUILT("begin_tick");
 	RS_GUARD_PHASE("begin_tick", 0);
@@ -752,8 +786,14 @@ void RaceSim::begin_tick(int64_t p_tick) {
 	contact_mask = 0;
 	collision_scratch = 0.0;
 	for (int64_t s = 0; s < slot_count_; s++) {
+		const bool was_held = slots[(size_t)s].held;
 		slots[(size_t)s].held = ((hold_active >> s) & 1) != 0;
+		if (was_held && !slots[(size_t)s].held && with_bodies && bodies[(size_t)s].is_valid()) {
+			// Story 021 note (story 051 part 2): a released body carries the platform motion of the ticks it was held.
+			bodies[(size_t)s]->resume_carry();
+		}
 		slots[(size_t)s].contact_eligible = false;
+		slots[(size_t)s].progress_ran = false;
 	}
 	// Clear the working event buffer: the one tick N-2 published, which no refreshing consumer holds any more. Only the rows
 	// it used are zeroed, and nothing is written when it is empty (no ptrw, so no detach).
@@ -830,6 +870,10 @@ void RaceSim::step_drive(const PackedFloat32Array &p_driver_input_packed) {
 		if (role == rl::ROLE_LOCAL) {
 			const float *row = rows + next_row * rl::DRIVER_STRIDE;
 			next_row++;
+			if (slots[(size_t)s].finish_tick >= 0) {
+				// Lap & Position 3.4: from the tick after its finish the kart reads an all-zero row and coasts under the coast drag.
+				row = ZERO_DRIVER_ROW;
+			}
 			if (slots[(size_t)s].held) {
 				hook_start_logic(s, row);
 			} else {
@@ -862,7 +906,10 @@ void RaceSim::step_bodies() {
 			continue;
 		}
 		hook_integrate_body(s);
-		hook_progress_update(s);
+		// Fall & Respawn 3.5 (O5): a FALLING or SINKING kart's CourseProgress is not updated (relocate resets it at the respawn).
+		if (slots[(size_t)s].fr_state == FR_ACTIVE) {
+			hook_progress_update(s);
+		}
 	}
 	phase = 4;
 	record_stage(rl::STAGE_STEP_BODIES, start);
@@ -940,6 +987,7 @@ void RaceSim::end_tick() {
 	const int work = published ^ 1;
 	write_snapshots(snap_buf[work].ptrw(), current_tick);
 	project_progress(prog_buf[work].ptrw());
+	write_lap_state(lap_buf[work].ptrw());
 	for (int64_t s = 0; s < slot_count_; s++) {
 		slots[(size_t)s].teleported_pending = false;
 		slots[(size_t)s].bumped = false;
@@ -1128,6 +1176,7 @@ void RaceSim::hook_progress_update(int64_t p_slot) {
 		moved = 0.0;
 	}
 	course->progress(p, st.position, moved, st.grounded > 0.5f, current_tick, p_slot);
+	st.progress_ran = true;
 	st.prog[rl::PROG_DISTANCE] = p->get_distance();
 }
 bool RaceSim::relocate_quiet(int64_t p_slot, const Vector3 &p_position) {
@@ -1230,6 +1279,10 @@ void RaceSim::hook_progress_items_hazards() {
 	if (course.is_null()) {
 		return;
 	}
+	// Story 051 part 2: Fall & Respawn first, then laps and ranking (fall-and-respawn.md 3.2), so a respawn's distance ranks.
+	if (with_bodies && respawn_configured) {
+		hook_fall_and_respawn();
+	}
 	hook_laps_and_ranking();
 }
 void RaceSim::hook_laps_and_ranking() {
@@ -1247,16 +1300,52 @@ void RaceSim::hook_laps_and_ranking() {
 	for (int64_t s = 0; s < slot_count_; s++) {
 		SlotState &st = slots[(size_t)s];
 		const Ref<CourseProgress> &p = progress_states[(size_t)s];
+		// Story 051 part 2 (Lap & Position 3.3, 3.4): the PROG_FLAG edges and the finish. The edges are read only when the slot's
+		// CourseProgress ran this tick (held, FROZEN or lost slots keep last tick's per-tick flags in the cursor).
+		int flags = st.tick_flags;
+		st.tick_flags = 0;
 		if (roles[(size_t)s] != rl::ROLE_REMOTE) {
 			if (p.is_valid()) {
-				st.prog[rl::PROG_LAP] = (double)p->get_lap();
+				const int64_t lap = p->get_lap();
+				if (st.progress_ran) {
+					const bool new_lap = p->was_new_lap();
+					const bool refused = p->is_crossing_rejected();
+					if (refused) {
+						// Exactly one of 16 and 32 (O3): after a wrapped respawn the refusal is by design, not a cheat (story 032 note).
+						flags |= st.wrapped_pending ? rl::PROG_FLAG_REFUSED_WRAP : rl::PROG_FLAG_CROSSING_REFUSED;
+					}
+					if (refused || new_lap || lap > (int64_t)st.prog[rl::PROG_LAP]) {
+						// The next forward line crossing clears the label (fall-and-respawn.md 3.6 step 9, O13).
+						st.wrapped_pending = false;
+					}
+					if (new_lap) {
+						flags |= rl::PROG_FLAG_NEW_LAP;
+						st.lap_start_tick = current_tick;
+					}
+				}
+				st.prog[rl::PROG_LAP] = (double)lap;
+				st.max_lap = p->get_max_lap();
 			}
 		} else if (p.is_valid() && st.remote_tracked && !p->is_off_course()) {
+			// Remote (O4): NEW_LAP from the drawn-pose CourseProgress stepped in this tick's set_remote; never 16, 32 or 64.
 			st.prog[rl::PROG_LAP] = (double)p->get_lap();
 			st.prog[rl::PROG_DISTANCE] = p->get_distance();
+			if (p->was_new_lap()) {
+				flags |= rl::PROG_FLAG_NEW_LAP;
+				st.lap_start_tick = current_tick;
+			}
+			st.max_lap = p->get_max_lap();
 		}
-		// No finish in story 051 (lap count per race is not decided: GDD course-data 3.3.2): every kart is still racing.
-		keys[s].finish_tick = rl::NOT_FINISHED;
+		// F1: finished on the tick max_lap reaches lap_count + 1; set once, never reverts (L5, L6).
+		if (lap_count > 0 && st.finish_tick < 0 && st.max_lap >= lap_count + 1) {
+			st.finish_tick = current_tick;
+		}
+		if (st.finish_tick >= 0) {
+			flags |= rl::PROG_FLAG_FINISHED;
+		}
+		st.prog[rl::PROG_FLAGS] = (double)flags;
+		// ADR-0004 section 5 v3.5: finished karts first by finish tick, then slot (KartRanking).
+		keys[s].finish_tick = st.finish_tick >= 0 ? st.finish_tick : rl::NOT_FINISHED;
 		keys[s].lap = (int64_t)st.prog[rl::PROG_LAP];
 		keys[s].distance = st.prog[rl::PROG_DISTANCE];
 		keys[s].slot = s;
@@ -1267,6 +1356,104 @@ void RaceSim::hook_laps_and_ranking() {
 		slots[(size_t)order[r]].prog[rl::PROG_RANK] = (double)r;
 	}
 }
+void RaceSim::hook_fall_and_respawn() {
+	// fall-and-respawn.md 3.2, per simulated slot in slot order: immunity countdown, the out-of-play step, then the fall check.
+	for (int64_t s = 0; s < slot_count_; s++) {
+		if (roles[(size_t)s] == rl::ROLE_REMOTE || progress_states[(size_t)s].is_null()) {
+			continue;
+		}
+		SlotState &st = slots[(size_t)s];
+		const Ref<CourseProgress> &p = progress_states[(size_t)s];
+		if (st.immunity_ticks > 0) {
+			st.immunity_ticks -= 1;
+		}
+		if (st.fr_state != FR_ACTIVE) {
+			st.out_ticks -= 1;
+			if (st.out_ticks <= 0) {
+				respawn_slot(s);
+			}
+			continue;
+		}
+		// O4: a held kart is never checked. A slot with no cursor (progress_lost) has no off-course state or safe gate to test.
+		if (st.held || st.progress_lost) {
+			st.air_ticks = 0;
+			continue;
+		}
+		// F1, O2: the airtime counter runs while airborne and off course, and resets otherwise.
+		const bool off = p->is_off_course();
+		st.air_ticks = (st.grounded < 0.5f && off) ? st.air_ticks + 1 : 0;
+		if (!off) {
+			continue;
+		}
+		Transform3D pose;
+		int64_t gate = -1;
+		int64_t link = -1;
+		if (!course->respawn_target_quiet(p, false, pose, gate, link)) {
+			continue;
+		}
+		// F1 (O1): the depth test only off course; both comparisons strict. World Y (ADR-0001 Y-up).
+		if ((double)pose.origin.y - (double)st.position.y > fall_depth || st.air_ticks > fall_air_ticks) {
+			start_fall(s);
+		}
+	}
+}
+
+void RaceSim::start_fall(int64_t p_slot) {
+	SlotState &st = slots[(size_t)p_slot];
+	KartBody &body = *bodies[(size_t)p_slot].ptr();
+	st.fr_state = FR_FALLING;
+	st.out_ticks = fall_delay_ticks;
+	// 3.4 step 5: a fall inside the last respawn's immunity takes the fallback respawn (O9).
+	st.repeat_sink = st.immunity_ticks > 0;
+	st.gate_sink = false;
+	st.air_ticks = 0;
+	// F3: v_fall(0) = max(0, -velocity . up_world), world up +Y (O7); the drop is the FROZEN body's own step (ADR-0003 v5 s8).
+	body.start_fall(std::max(0.0, -(double)st.velocity.y), fall_floor_y);
+	// 3.4 step 4: drift ended without its boost, boost and trick cleared (DriveState reset, the respawn event of GDD 3.2).
+	drives[(size_t)p_slot]->reset();
+	float row[rl::SNAP_STRIDE];
+	body.write_row(row);
+	take_body_row(p_slot, row);
+}
+
+void RaceSim::respawn_slot(int64_t p_slot) {
+	SlotState &st = slots[(size_t)p_slot];
+	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
+	const bool fallback = st.repeat_sink || st.gate_sink;
+	const int64_t safe = p->get_safe_gate();
+	Transform3D pose;
+	int64_t gate = -1;
+	int64_t link = -1;
+	if (!course->respawn_target_quiet(p, fallback, pose, gate, link) || !course->relocate_quiet(p, gate, link, pose.origin)) {
+		// Cannot happen on a loaded course (the safe gate is a gate of it): stay out of play and retry next tick.
+		st.out_ticks = 1;
+		return;
+	}
+	// 3.6 step 9 (O13): a respawn whose s lies past the safe gate's gate_s is behind the line across the wrap.
+	const double gs = course->gate_s(safe);
+	st.wrapped_pending = p->get_s() > gs + CourseRuntime::s_tolerance(gs);
+	KartBody &body = *bodies[(size_t)p_slot].ptr();
+	body.set_frozen(false);
+	// The respawn event (ADR-0003 section 8): velocity, knock, pending_push, spring, support and pair memory cleared.
+	body.place(pose.origin, pose.basis);
+	body.set_last_teleport_tick(current_tick);
+	// F4: speed = respawn_speed_frac x max_speed along the respawn's forward.
+	body.set_heading_speed(respawn_speed_frac * body.vehicle_params().max_speed);
+	drives[(size_t)p_slot]->reset();
+	float row[rl::SNAP_STRIDE];
+	body.write_row(row);
+	take_body_row(p_slot, row);
+	st.moved = 0.0;
+	st.teleported_pending = true;
+	st.fr_state = FR_ACTIVE;
+	st.out_ticks = 0;
+	st.immunity_ticks = immunity_ticks_n;
+	st.respawn_count += 1;
+	st.air_ticks = 0;
+	st.tick_flags |= rl::PROG_FLAG_RESPAWNED;
+	st.prog[rl::PROG_DISTANCE] = p->get_distance();
+}
+
 void RaceSim::hook_air_events(int64_t p_slot) {
 	// The caller checked with_bodies. The body's events were cleared before this tick's step (hook_integrate_body), so these are this tick's bits.
 	const KartBody &body = *bodies[(size_t)p_slot].ptr();
@@ -1291,6 +1478,10 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 		const Basis wanted = basis_from(pose + 3);
 		const String problem = KartBody::place_problem(Vector3(pose[0], pose[1], pose[2]), wanted);
 		ERR_FAIL_COND_MSG(!problem.is_empty(), String("RaceSim.place: ") + problem);
+		if (st.fr_state != FR_ACTIVE) {
+			// Story 051 part 2: a grid or debug place ends a fall or sink without a respawn.
+			bodies[(size_t)p_slot]->set_frozen(false);
+		}
 		bodies[(size_t)p_slot]->place(Vector3(pose[0], pose[1], pose[2]), wanted);
 		// Story 023 (ADR-0003 section 8): the teleport tick on the race timeline is the first tick after this place (the one whose
 		// snapshot carries `teleported`); a received bump detected against an earlier pose is dropped.
@@ -1315,6 +1506,9 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 	st.velocity = Vector3();
 	st.speed = 0.0f;
 	st.teleported_pending = true;
+	st.fr_state = FR_ACTIVE;
+	st.out_ticks = 0;
+	st.air_ticks = 0;
 	// Story 050: arm the race start; it is decided at the first unheld drive row after a held one (Driving & Drift 3.1.9).
 	st.start_armed = true;
 	st.start_held = false;
@@ -1336,8 +1530,14 @@ bool RaceSim::start_progress(int64_t p_slot, int64_t p_grid_index) {
 	if (!course->init_grid_progress(progress_states[(size_t)p_slot], p_grid_index)) {
 		return false;
 	}
-	slots[(size_t)p_slot].progress_lost = false;
-	slots[(size_t)p_slot].prog[rl::PROG_DISTANCE] = progress_states[(size_t)p_slot]->get_distance();
+	SlotState &st = slots[(size_t)p_slot];
+	st.progress_lost = false;
+	st.prog[rl::PROG_DISTANCE] = progress_states[(size_t)p_slot]->get_distance();
+	// Story 051 part 2: a grid start resets the lap_state() fields and the wrapped-respawn label.
+	st.max_lap = 0;
+	st.finish_tick = -1;
+	st.lap_start_tick = -1;
+	st.wrapped_pending = false;
 	return true;
 }
 
@@ -1376,6 +1576,96 @@ double RaceSim::course_lap_length() const {
 	return course.is_valid() ? course->lap_length() : 0.0;
 }
 
+namespace {
+/// configure_respawn's float keys (RespawnTuning.pack_native(), fall-and-respawn.md section 7).
+const char *const RESPAWN_FLOAT_KEYS[] = { "fall_respawn_depth", "fall_respawn_time", "fall_respawn_delay", "respawn_sink_time",
+	"respawn_speed_frac", "respawn_immunity_time", "fall_floor_y" };
+constexpr int RESPAWN_FLOAT_KEY_COUNT = 7;
+
+/// GDD F2: N(t) = max(1, round(t / SIM_DT)). Load time.
+int64_t seconds_to_ticks(double p_seconds) {
+	return std::max<int64_t>(1, (int64_t)std::llround(p_seconds / DogworksCore::SIM_DT));
+}
+
+/// The refusal of a configure_respawn packed form, naming the key; empty when usable. Load time.
+String respawn_problem(const Dictionary &p_packed) {
+	const String head = "RaceSim.configure_respawn: ";
+	const Array keys = p_packed.keys();
+	for (int64_t i = 0; i < keys.size(); i++) {
+		if (keys[i].get_type() != Variant::STRING && keys[i].get_type() != Variant::STRING_NAME) {
+			return head + String("a key is not a String");
+		}
+		const String k = keys[i];
+		bool known = k == "schema_version";
+		for (int j = 0; j < RESPAWN_FLOAT_KEY_COUNT; j++) {
+			known = known || k == RESPAWN_FLOAT_KEYS[j];
+		}
+		if (!known) {
+			return head + String("unknown key '") + k + String("'");
+		}
+	}
+	if (!p_packed.has("schema_version")) {
+		return head + String("missing key 'schema_version'");
+	}
+	const Variant version = p_packed.get("schema_version", Variant());
+	if (version.get_type() != Variant::INT) {
+		return head + String("'schema_version' is not an int");
+	}
+	if ((int64_t)version != rl::RESPAWN_SCHEMA_VERSION) {
+		return head + String("'schema_version' is ") + String::num_int64((int64_t)version) + String(", expected ") + String::num_int64(rl::RESPAWN_SCHEMA_VERSION);
+	}
+	for (int j = 0; j < RESPAWN_FLOAT_KEY_COUNT; j++) {
+		const String k = RESPAWN_FLOAT_KEYS[j];
+		if (!p_packed.has(k)) {
+			return head + String("missing key '") + k + String("'");
+		}
+		const Variant v = p_packed.get(k, Variant());
+		if (v.get_type() != Variant::FLOAT) {
+			return head + String("'") + k + String("' is not a float");
+		}
+		const double x = v;
+		if (!std::isfinite(x)) {
+			return head + String("'") + k + String("' is not finite");
+		}
+		if (k == "fall_respawn_depth" && !(x > 0.0)) {
+			return head + String("'") + k + String("' must be > 0");
+		}
+		if (k != "fall_floor_y" && k != "fall_respawn_depth" && x < 0.0) {
+			return head + String("'") + k + String("' must be >= 0");
+		}
+	}
+	return String();
+}
+} // namespace
+
+String RaceSim::configure_respawn(const Dictionary &p_packed) {
+	ERR_FAIL_COND_V_MSG(!built, "RaceSim.configure_respawn: the object is not built", "RaceSim.configure_respawn: the object is not built");
+	ERR_FAIL_COND_V_MSG(phase != 0, "RaceSim.configure_respawn: allowed only between end_tick and the next begin_tick", "RaceSim.configure_respawn: allowed only between end_tick and the next begin_tick");
+	const String problem = respawn_problem(p_packed);
+	ERR_FAIL_COND_V_MSG(!problem.is_empty(), problem, problem);
+	fall_depth = (double)p_packed.get("fall_respawn_depth", Variant());
+	fall_air_ticks = seconds_to_ticks((double)p_packed.get("fall_respawn_time", Variant()));
+	fall_delay_ticks = seconds_to_ticks((double)p_packed.get("fall_respawn_delay", Variant()));
+	sink_ticks = seconds_to_ticks((double)p_packed.get("respawn_sink_time", Variant()));
+	immunity_ticks_n = seconds_to_ticks((double)p_packed.get("respawn_immunity_time", Variant()));
+	respawn_speed_frac = (double)p_packed.get("respawn_speed_frac", Variant());
+	fall_floor_y = (double)p_packed.get("fall_floor_y", Variant());
+	respawn_configured = true;
+	return String();
+}
+
+String RaceSim::configure_laps(int64_t p_lap_count) {
+	ERR_FAIL_COND_V_MSG(!built, "RaceSim.configure_laps: the object is not built", "RaceSim.configure_laps: the object is not built");
+	ERR_FAIL_COND_V_MSG(phase != 0, "RaceSim.configure_laps: allowed only between end_tick and the next begin_tick", "RaceSim.configure_laps: allowed only between end_tick and the next begin_tick");
+	if (p_lap_count < 1 || p_lap_count > rl::MAX_LAP_COUNT) {
+		const String problem = "RaceSim.configure_laps: 'lap_count' is " + String::num_int64(p_lap_count) + ", must be 1.." + String::num_int64(rl::MAX_LAP_COUNT);
+		ERR_PRINT(problem);
+		return problem;
+	}
+	lap_count = p_lap_count;
+	return String();
+}
+
 void RaceSim::hold(int64_t p_slot_mask) {
 	RS_GUARD_BUILT("hold");
 	ERR_FAIL_COND_MSG(phase != 0, "RaceSim.hold: allowed only between end_tick and the next begin_tick");
@@ -1394,6 +1684,11 @@ PackedFloat32Array RaceSim::snapshots() const {
 PackedFloat32Array RaceSim::progress() const {
 	ERR_FAIL_COND_V_MSG(!built, PackedFloat32Array(), "RaceSim.progress: the object is not built");
 	return prog_buf[published];
+}
+
+PackedInt32Array RaceSim::lap_state() const {
+	ERR_FAIL_COND_V_MSG(!built, PackedInt32Array(), "RaceSim.lap_state: the object is not built");
+	return lap_buf[published];
 }
 
 PackedFloat64Array RaceSim::stage_usec() const {
@@ -1673,6 +1968,21 @@ double RaceSim::debug_progress_double(int64_t p_slot, int64_t p_field) const {
 	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, 0.0, "RaceSim.debug_progress_double: slot out of range");
 	ERR_FAIL_INDEX_V_MSG(p_field, rl::PROG_STRIDE, 0.0, "RaceSim.debug_progress_double: field out of range");
 	return slots[(size_t)p_slot].prog[p_field];
+}
+
+PackedInt32Array RaceSim::debug_respawn_state(int64_t p_slot) const {
+	ERR_FAIL_COND_V_MSG(!built, PackedInt32Array(), "RaceSim.debug_respawn_state: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, PackedInt32Array(), "RaceSim.debug_respawn_state: slot out of range");
+	const SlotState &st = slots[(size_t)p_slot];
+	PackedInt32Array out;
+	out.push_back(st.fr_state);
+	out.push_back((int32_t)st.out_ticks);
+	out.push_back((int32_t)st.immunity_ticks);
+	out.push_back((int32_t)st.air_ticks);
+	out.push_back(st.wrapped_pending ? 1 : 0);
+	out.push_back((int32_t)st.respawn_count);
+	out.push_back(st.repeat_sink ? 1 : 0);
+	return out;
 }
 
 int64_t RaceSim::debug_published_index() const {

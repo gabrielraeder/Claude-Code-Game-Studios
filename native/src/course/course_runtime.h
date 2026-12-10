@@ -61,6 +61,13 @@ public:
 	/// C++ only (not bound; story 050 LP3): `relocate_search` without printing, for per-tick callers (RaceSim). False when
 	/// unbuilt, on a null `p`, or when the search finds no usable sector at `position`; the cursor is then unchanged.
 	bool relocate_search_quiet(const Ref<CourseProgress> &p_progress, const Vector3 &p_position);
+	/// C++ only (story 051 part 2, RaceSim stage 7): respawn_index without printing. False when unbuilt, on a null `p` or a
+	/// foreign safe gate; otherwise the respawn's pose and baked sector.
+	bool respawn_target_quiet(const Ref<CourseProgress> &p_progress, bool p_fallback, Transform3D &r_pose, int64_t &r_gate, int64_t &r_link) const;
+	/// C++ only (story 051 part 2): relocate without printing; false when refused (the cursor is then unchanged).
+	bool relocate_quiet(const Ref<CourseProgress> &p_progress, int64_t p_sector_gate, int64_t p_sector_link, const Vector3 &p_position);
+	/// C++ only (story 051 part 2): gate `p_gate`'s lap-reference s (m); NaN when unbuilt or out of range.
+	double gate_s(int64_t p_gate) const;
 	/// GDScript: `respawn_index(p: CourseProgress, fallback: bool) -> int`. The respawn `p` uses (ADR-0004 section 9, GDD
 	/// 3.3.5): gate_respawn[safe_gate], or its fallback on main. -1 (refused) when unbuilt, on a null `p` or a foreign safe gate.
 	int64_t respawn_index(const Ref<CourseProgress> &p_progress, bool p_fallback) const;

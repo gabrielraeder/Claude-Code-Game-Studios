@@ -738,13 +738,13 @@ void KartBody::land(const GroundContact &p_c) {
 	has_prev_contact = true;
 }
 
-void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, Vector3 &r_heading) {
+void KartBody::carry_on_platform(CollisionQuery &p_query, double p_t, double p_from_t, Vector3 &r_heading) {
 	Transform3D before;
 	Transform3D now;
 	{
 		// The earlier pose first, so the query's pose cache is left at `p_t` for the sweeps and rays of this tick.
 		CollisionStamp stamp(collision_usec);
-		before = p_query.mover_pose(support_id, p_t - DogworksCore::SIM_DT);
+		before = p_query.mover_pose(support_id, p_from_t);
 		now = p_query.mover_pose(support_id, p_t);
 	}
 	PoseDelta d;
@@ -834,6 +834,13 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 		velocity = Vector3();
 		knock = Vector3();
 		pending_push = Vector3();
+		// Fall & Respawn F3 (story 051 part 2; ADR-0003 v5 section 8): a fall is this FROZEN step's own motion, no teleport.
+		if (falling) {
+			fall_speed += vehicle.air_gravity * dt;
+			if ((double)position.y > fall_floor_y) {
+				position.y = (float)std::max(fall_floor_y, (double)position.y - fall_speed * dt);
+			}
+		}
 		tick += 1;
 		return;
 	}
@@ -848,8 +855,14 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	left_carried = false;
 	// No carry for a tick before SIM_DT (story 021 revise F4): its window would start before t = 0, which the pose curve wraps
 	// to the loop's end.
+	// Story 021 note (story 051 part 2): the first step after a release (resume_carry: a RaceSim hold ended, or set_frozen(false)
+	// without a place) carries from the last pose time this body evaluated, so the ticks it sat out are carried at once; every
+	// other step keeps the window p_t - SIM_DT exactly as before.
+	const double carry_from = carry_resume && carry_from_t >= 0.0 ? carry_from_t : p_t - DogworksCore::SIM_DT;
+	carry_resume = false;
+	carry_from_t = p_t;
 	if (carried_id != 0 && p_t >= DogworksCore::SIM_DT) {
-		carry_on_platform(query, p_t, start_heading);
+		carry_on_platform(query, p_t, carry_from, start_heading);
 	}
 	// Step 3.1: rotate the heading about up by yaw_rate x dt.
 	V3d heading_d = project_unit(to_d(start_heading), up_d, to_d(last_heading));
@@ -1005,6 +1018,17 @@ void KartBody::write_row(float *p_row) const {
 		p_row[i] = values[i];
 	}
 }
+/// Story 051 part 2: called by RaceSim stage 7 (per tick, allocation-free, no print; RaceSim only holds built bodies).
+void KartBody::start_fall(double p_fall_speed, double p_floor_y) {
+	set_frozen(true);
+	falling = true;
+	fall_speed = std::max(0.0, p_fall_speed);
+	fall_floor_y = p_floor_y;
+}
+void KartBody::set_heading_speed(double p_speed) {
+	speed = p_speed;
+	velocity = last_heading * (float)p_speed;
+}
 // PER_TICK_END
 
 void KartBody::step(const PackedFloat64Array &p_intent_row, const Ref<CollisionQuery> &p_query, double p_t) {
@@ -1110,6 +1134,8 @@ void KartBody::place(const Vector3 &p_position, const Basis &p_basis) {
 	pair_bump_timer.fill(0.0);
 	last_teleport_tick = tick + 1;
 	carried_id = 0;
+	carry_from_t = -1.0;
+	carry_resume = false;
 	left_carried = false;
 	speed = 0.0;
 	ride_offset = 0.0;
@@ -1255,7 +1281,15 @@ int64_t KartBody::get_last_teleport_tick() const { KB_GUARD("last_teleport_tick"
 bool KartBody::is_frozen() const { KB_GUARD("frozen", false); return frozen; }
 void KartBody::set_frozen(bool p_frozen) {
 	ERR_FAIL_COND_MSG(!built, "KartBody.set_frozen: the object is not built (use KartBody.create)");
+	if (frozen && !p_frozen) {
+		// Story 021 note: a FROZEN body released without a place carries from its last evaluated pose time.
+		carry_resume = true;
+	}
 	frozen = p_frozen;
+	if (!frozen) {
+		falling = false;
+		fall_speed = 0.0;
+	}
 	if (frozen) {
 		speed = 0.0;
 		velocity = Vector3();

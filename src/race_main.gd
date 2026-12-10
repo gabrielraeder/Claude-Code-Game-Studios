@@ -63,6 +63,9 @@ var course_runtime: CourseRuntime = null
 var loaded: _Loaded = null
 ## The tick at which the hold is released (GO); start_countdown_time of slot 0's vehicle after tick 0.
 var go_tick: int = 0
+## Laps of this race from the race setup (solo menu, lobby); 0 = RaceRules.default_lap_count. Set before setup_race
+## (Lap & Position 3.1; story 051 part 2).
+var lap_count: int = 0
 
 var _driver_rows: PackedFloat32Array = PackedFloat32Array()
 var _remote_rows: PackedFloat32Array = PackedFloat32Array()
@@ -136,6 +139,9 @@ func _create_sim(roles: PackedInt32Array, mirror: bool, vehicle_path: String, ne
 	if not problem.is_empty():
 		return "RaceMain: " + problem
 	sim = RaceSim.create(setup)
+	problem = _configure_race_flow()
+	if not problem.is_empty():
+		return problem
 	clock = RaceClock.from_config(net)
 	clock.start(0)
 	_driver_rows.resize(registry.slots_with_role(RaceLayout.ROLE_LOCAL).size() * RaceLayout.DRIVER_STRIDE)
@@ -145,6 +151,20 @@ func _create_sim(roles: PackedInt32Array, mirror: bool, vehicle_path: String, ne
 	_remote_states.resize(registry.slots_with_role(RaceLayout.ROLE_REMOTE).size())
 	go_tick = int(round(vehicle.start_countdown_time / RaceClock.SIM_DT))
 	return ""
+
+
+## setup_race step (story 051 part 2; ADR-0007 v2.2 section 3 "Race flow calls"): the respawn tuning and the lap count reach
+## the sim after create() and before the first tick; "" or a problem. Bots stop driving at their finish only once a bot driver
+## exists (story 054): RaceSim's bot hook produces no driving yet.
+func _configure_race_flow() -> String:
+	var respawn: RespawnTuning = load(RespawnTuning.CORE_PATH) as RespawnTuning
+	var rules: RaceRules = load(RaceRules.CORE_PATH) as RaceRules
+	if sim == null or respawn == null or rules == null:
+		return "RaceMain: the sim, the respawn tuning or the race rules are missing"
+	var problem: String = sim.configure_respawn(respawn.pack_native())
+	if problem.is_empty():
+		problem = sim.configure_laps(lap_count if lap_count > 0 else rules.default_lap_count)
+	return "" if problem.is_empty() else "RaceMain: " + problem
 
 
 ## setup_race step, start grid (ADR-0004 section 10): slot i on grid pose i, its progress on the same grid slot, every

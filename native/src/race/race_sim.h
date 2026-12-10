@@ -175,6 +175,17 @@ public:
 	bool is_mirrored() const;
 	/// GDScript: `course_lap_length() -> float`. The course lap length the contact broadphase wraps at (0 without a course).
 	double course_lap_length() const;
+	/// GDScript: `configure_respawn(packed: Dictionary) -> String`. Between ticks only (ADR-0007 v2.2 section 3; story 051 part 2).
+	/// Fall & Respawn tuning from `RespawnTuning.pack_native()`: `schema_version` (int, RESPAWN_SCHEMA_VERSION) and the float keys
+	/// `fall_respawn_depth` (> 0), `fall_respawn_time`, `fall_respawn_delay`, `respawn_sink_time`, `respawn_immunity_time`,
+	/// `respawn_speed_frac` (>= 0) and `fall_floor_y` (finite). Durations become ticks once (GDD F2: max(1, round(t / SIM_DT))).
+	/// Returns "" or the refusal, which names the key (missing, unknown, wrong type or value); a refusal changes nothing. Until a
+	/// successful call the fall rule does not run (setups without it, such as the golden trace, are unchanged).
+	String configure_respawn(const Dictionary &p_packed);
+	/// GDScript: `configure_laps(lap_count: int) -> String`. Between ticks only (Lap & Position O2). 1..MAX_LAP_COUNT; "" or
+	/// the refusal naming `lap_count`. A kart finishes on the tick its max_lap reaches lap_count + 1. Until a successful call no
+	/// kart finishes.
+	String configure_laps(int64_t p_lap_count);
 
 	// ---- Outputs (double-buffered; see the class doc) ----
 
@@ -182,6 +193,9 @@ public:
 	PackedFloat32Array snapshots() const;
 	/// GDScript: `progress() -> PackedFloat32Array`. PROG_STRIDE floats per slot of the last completed tick.
 	PackedFloat32Array progress() const;
+	/// GDScript: `lap_state() -> PackedInt32Array`. LAP_STRIDE ints per slot of the last completed tick: max_lap, finish_tick
+	/// (-1 while racing), lap_start_tick (-1 on the grid). Double-buffered like `progress()` (Lap & Position 3.8, O11).
+	PackedInt32Array lap_state() const;
 	/// GDScript: `stage_usec() -> PackedFloat64Array`. STAGE_COUNT microsecond timers of the last completed tick.
 	PackedFloat64Array stage_usec() const;
 	/// GDScript: `event_headers() -> PackedInt32Array`. Full capacity; only the first `event_count()` rows are valid (the rest are zero).
@@ -304,6 +318,9 @@ public:
 	///     sim.debug_set_relocate_fails(true)
 	///     sim.place(1, RaceMain.pose_packed(pose))  # slot 1 is now unkeyed (debug_contact_key NaN)
 	void debug_set_relocate_fails(bool p_fails);
+	/// GDScript: `debug_respawn_state(slot: int) -> PackedInt32Array`. Fall & Respawn state of a slot (story 051 part 2): state
+	/// (0 ACTIVE, 1 FALLING, 2 SINKING), out_ticks, immunity_ticks, air_ticks, wrapped_respawn_pending, respawn_count, repeat_sink.
+	PackedInt32Array debug_respawn_state(int64_t p_slot) const;
 
 	RaceSim() = default;
 	~RaceSim();
@@ -357,6 +374,23 @@ private:
 		int64_t press_tick = -1;
 		/// Distance (m) the body moved in its last step (CourseProgress `moved`).
 		double moved = 0.0;
+		/// Fall & Respawn (story 051 part 2; fall-and-respawn.md 3.1-3.6): state (FR_*), ticks left out of play, immunity ticks
+		/// left, consecutive airborne off-course ticks, respawns so far, the fallback inputs and the wrapped-respawn label.
+		int fr_state = 0;
+		int64_t out_ticks = 0;
+		int64_t immunity_ticks = 0;
+		int64_t air_ticks = 0;
+		int64_t respawn_count = 0;
+		bool repeat_sink = false;
+		bool gate_sink = false;
+		bool wrapped_pending = false;
+		/// Lap & Position (story 051 part 2): CourseProgress ran for this slot this tick (its per-tick edges are this tick's), the
+		/// PROG_FLAG edges stage 7 raised before laps, and the lap_state() fields.
+		bool progress_ran = false;
+		int tick_flags = 0;
+		int64_t max_lap = 0;
+		int64_t finish_tick = -1;
+		int64_t lap_start_tick = -1;
 		int64_t drive_rows = 0;
 		int64_t start_rows = 0;
 		int64_t integrated = 0;
@@ -402,6 +436,14 @@ private:
 	/// its CourseProgress and ranks every slot with `rank_karts` (lap, then distance, ties to the lower slot; no finish yet)
 	/// into PROG_RANK. Every tick, held slots included. Per tick, allocation-free (stack arrays of MAX_RANKED).
 	void hook_laps_and_ranking();
+	/// Stage 7, Fall & Respawn (story 051 part 2): immunity, the out-of-play timer and the respawn, then the fall trigger (F1).
+	void hook_fall_and_respawn();
+	/// Starts a fall: FROZEN with the F3 drop, timer N_delay, drive state cleared (fall-and-respawn.md 3.4).
+	void start_fall(int64_t p_slot);
+	/// Respawns at the safe gate's respawn (3.6): relocate, place, teleported, speed, immunity, PROG_FLAG_RESPAWNED.
+	void respawn_slot(int64_t p_slot);
+	/// Writes the lap_state() fields (LAP_STRIDE ints per slot) into `p_out`. Per tick.
+	void write_lap_state(int32_t *p_out) const;
 	/// Stage 7, ADR-0003 section 4 step 13 (story 019): copies the slot body's EV_TOOK_OFF / EV_LANDED bits and the landing
 	/// payload (airtime, impact, hop_airborne) into the slot's DriveState through `take_air_events_native`. Called only with
 	/// bodies, for every stepped slot (`slot_is_stepped`) before the hazard hook. The pad test (`take_pad_native`) is not wired
@@ -458,6 +500,22 @@ private:
 	Ref<CourseRuntime> course;
 	std::vector<Ref<CourseProgress>> progress_states;
 	bool mirrored = false;
+	/// Fall & Respawn states (fall-and-respawn.md 3.1).
+	static constexpr int FR_ACTIVE = 0;
+	static constexpr int FR_FALLING = 1;
+	static constexpr int FR_SINKING = 2;
+	/// configure_respawn (story 051 part 2): false until configured (the rule does not run); durations in ticks (GDD F2).
+	bool respawn_configured = false;
+	double fall_depth = 0.0;
+	double fall_floor_y = 0.0;
+	double respawn_speed_frac = 0.0;
+	int64_t fall_air_ticks = 0;
+	int64_t fall_delay_ticks = 0;
+	int64_t sink_ticks = 0;
+	int64_t immunity_ticks_n = 0;
+	/// configure_laps (story 051 part 2): 0 until configured (no finish).
+	int64_t lap_count = 0;
+	PackedInt32Array lap_buf[2];
 	/// Records one driver row's accelerate edge into the slot's start state. Per tick.
 	void track_start_input(int64_t p_slot, const float *p_row);
 	/// Decides the start level of an armed slot at its first unheld drive row and applies it through its DriveState. Per tick.

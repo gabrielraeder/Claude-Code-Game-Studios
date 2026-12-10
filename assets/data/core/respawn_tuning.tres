@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RespawnTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/race/respawn_tuning.gd" id="1_rt"]
+
+[resource]
+script = ExtResource("1_rt")
+fall_respawn_depth = 2.5
+fall_respawn_time = 1.2
+fall_respawn_delay = 0.8
+respawn_sink_time = 1.0
+respawn_speed_frac = 0.2609
+respawn_immunity_time = 3.0
+fall_floor_y = -0.05
