@@ -220,7 +220,7 @@ double DriveState::rubble_wobble(double p_speed, const dd::SurfaceRow &p_surface
 		return 0.0;
 	}
 	surface_phase += Math::TAU * p_surface.bump_cycles_per_m * v * p_dt;
-	return p_surface.bump_yaw * std::sin(surface_phase);
+	return wobble_sign * (p_surface.bump_yaw * std::sin(surface_phase));
 }
 
 double DriveState::air_yaw(double p_steer, double p_dt) {
@@ -439,13 +439,17 @@ String DriveState::validate_packed(const Dictionary &p_packed) {
 		if (key.get_type() != Variant::STRING) {
 			return String("DriveState packed: unknown key ") + String(key) + " (keys must be String, not StringName)";
 		}
-		if (String(key) != "vehicle" && String(key) != "surfaces") {
+		if (String(key) != "vehicle" && String(key) != "surfaces" && String(key) != "mirror") {
 			return String("DriveState packed: unknown key ") + String(key);
 		}
 	}
 	String problem = dictionary_key_problem(p_packed, "vehicle");
 	if (problem.is_empty()) {
 		problem = dictionary_key_problem(p_packed, "surfaces");
+	}
+	if (problem.is_empty() && p_packed.has("mirror") && p_packed["mirror"].get_type() != Variant::BOOL) {
+		// Story 050: the optional mirror flag (story 020 owner decision 2026-12-04).
+		problem = "DriveState packed: mirror must be a bool";
 	}
 	if (!problem.is_empty()) {
 		return problem;
@@ -471,6 +475,9 @@ Ref<DriveState> DriveState::create(const Dictionary &p_packed) {
 	const Dictionary surfaces_packed = p_packed["surfaces"];
 	dk::parse_vehicle(vehicle_packed, &state->vehicle);
 	dd::parse_surfaces(surfaces_packed, &state->surfaces);
+	// GDD 4.11 (story 020 owner decision 2026-12-04): on a mirrored course the rubble wobble's sign flips. Exactly +1 or -1,
+	// so the unmirrored wobble is unchanged bit for bit and the mirrored one is its exact negation.
+	state->wobble_sign = (p_packed.has("mirror") && (bool)p_packed["mirror"]) ? -1.0 : 1.0;
 	state->built = true;
 	return state;
 }
@@ -668,6 +675,7 @@ double DriveState::get_last_land_impact() const { DS_GUARD("get_last_land_impact
 bool DriveState::get_last_land_hop_airborne() const { DS_GUARD("get_last_land_hop_airborne", false); return land_hop_airborne; }
 double DriveState::get_surface_tail_time() const { DS_GUARD("get_surface_tail_time", 0.0); return tail_time; }
 double DriveState::get_surface_phase() const { DS_GUARD("get_surface_phase", 0.0); return surface_phase; }
+double DriveState::get_wobble_sign() const { DS_GUARD("get_wobble_sign", 0.0); return wobble_sign; }
 
 #undef DS_GUARD
 
@@ -720,6 +728,7 @@ void DriveState::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_last_land_hop_airborne"), &DriveState::get_last_land_hop_airborne);
 	ClassDB::bind_method(D_METHOD("get_surface_tail_time"), &DriveState::get_surface_tail_time);
 	ClassDB::bind_method(D_METHOD("get_surface_phase"), &DriveState::get_surface_phase);
+	ClassDB::bind_method(D_METHOD("get_wobble_sign"), &DriveState::get_wobble_sign);
 	ClassDB::bind_integer_constant(get_class_static(), "", "INTENT_ROW_STRIDE", dd::INTENT_ROW_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "DRIVER_STRIDE", rl::DRIVER_STRIDE);
 	ClassDB::bind_integer_constant(get_class_static(), "", "SURFACE_ROW_STRIDE", dd::SURFACE_ROW_STRIDE);

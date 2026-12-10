@@ -233,6 +233,9 @@ public:
 	/// The rubble wobble phase, radians (GDD 4.11, frozen `surface_phase`): advanced by TAU x bump_cycles_per_m x |v| x dt
 	/// on grounded steps on a surface with bump_yaw above 0, so it follows the distance driven. 0 after a reset.
 	double get_surface_phase() const;
+	/// GDScript: `get_wobble_sign() -> float`. +1.0, or -1.0 when the setup's optional `mirror` key was true (a mirrored course:
+	/// GDD 4.11 `yaw_rate -= bump_yaw x sin(phase)`, story 020 owner decision 2026-12-04; wired by story 050). Fixed at create().
+	double get_wobble_sign() const;
 
 	DriveState() = default;
 
@@ -359,6 +362,8 @@ private:
 	int16_t tail_row = dogworks::drive::NO_SURFACE_ROW;
 	double tail_time = 0.0;
 	double surface_phase = 0.0;
+	/// +1.0, or -1.0 on a mirrored course (the `mirror` key of create()). Multiplies the rubble wobble only, never the ground yaw.
+	double wobble_sign = 1.0;
 	/// DRIVE_EV_* bits of the last step, and their payloads.
 	int64_t drive_events = 0;
 	int64_t ev_started_dir = 0;
