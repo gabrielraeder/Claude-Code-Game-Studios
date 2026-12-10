@@ -71,6 +71,8 @@
 **Required evidence**: a retained screenshot of each screen touched, in `production/qa/evidence/core-rebuild-story-057/`
 **Status**: [ ] Not yet created
 
+From story 051: this story owes the OBSERVED screenshot of lap and rank (PROG_LAP / PROG_RANK, RaceSim stage 7) on the HUD. Story 051 closed its run-and-observe line as N/A because no player-reachable surface showed them; its headless observation is the RACE051_* lines in `production/qa/evidence/core-rebuild-story-051/revise/gates/integration_race.txt`. Note: PROG_LAP is the ranking lap (it can drop on a backward crossing), not laps completed; the HUD lap needs `max_lap` in its own field.
+
 ---
 
 ## Dependencies

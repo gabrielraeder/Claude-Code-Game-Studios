@@ -59,7 +59,8 @@
 *Files this story changed (/dev-story).*
 
 - `native/src/race/race_sim.cpp`, `native/src/race/race_sim.h`: stage 7 laps and ranking (`hook_laps_and_ranking`), the >12-slot course refusal, `debug_course_progress` (debug DLL only)
-- `native/src/race/race_layout.h`: PROG_LAP / PROG_RANK comments
+- `native/src/race/race_layout.h`: PROG_LAP / PROG_RANK comments (revise: PROG_LAP is the ranking lap)
+- Revise (reviews LP/QL/engine): `race_sim.cpp` remote slots' lap and distance from their drawn-pose CourseProgress, >12 message from MAX_RANKED; the suite, `race_autopilot.gd` (per-track PROFILES) and `tools/bench_race_stage7.gd` (stage 3 + stage 7 upper bound, DLL hash)
 - `tests/integration/race/castle_laps_respawn_test.gd` (new), `tests/integration/race/race_autopilot.gd` (new, test tool)
 - `tests/unit/race/race_sim_factory_test.gd`: unbuilt refusal case for `debug_course_progress`
 - `tools/bench_race_stage7.gd` (new, stage-7 benchmark)
@@ -76,7 +77,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/race/castle_laps_respawn_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-051/`
-**Status**: [ ] Not yet created
+**Status**: Created: suite `tests/integration/race/castle_laps_respawn_test.gd` (15 cases: 8 run and pass on the debug DLL, 7 skip visibly as OPEN parts); evidence `production/qa/evidence/core-rebuild-story-051/` (README.md; the review revise in `revise/`). Partial: test track only (story 050 D1); AC2 respawn, AC11/AC12 and their mirrored parts OPEN.
 
 ---
 

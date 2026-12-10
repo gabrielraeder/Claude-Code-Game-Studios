@@ -1,0 +1,17 @@
+Story 051 revise mutation run, 2026-12-10 07:24-07:28, Git bash (run.sh, mutate.py in this folder).
+Code under test: commits 73062847 (fix) + 81f038f6 (test). Each mutant: exact one-occurrence replacement in
+native/src/race/race_sim.cpp, tools/build_native.sh rebuild (log <id>.build.txt), the story suite
+tests/integration/race/castle_laps_respawn_test.gd with --continue (log <id>.txt), restore.
+
+| Mutant | Change | Suite | Killed by |
+|---|---|---|---|
+| R1_remote_slot_lap_not_written | remote branch writes PROG_DISTANCE only, not PROG_LAP | 15 cases, 5 failures (assertions) | test_remote_slot_lap_comes_from_its_drawn_pose_progress_and_ranks_by_it |
+| R2_lap_key_ignored_in_ranking | keys[s].lap = 0 | 2 failures | test_higher_lap_ranks_first_when_its_distance_is_smaller |
+| R3_lap_over_distance_reversed | lap key takes PROG_DISTANCE, distance key takes PROG_LAP | 3 failures | test_higher_lap_ranks_first_when_its_distance_is_smaller, test_ranking_orders_the_twelve_karts_every_tick |
+| R4_over_12_message_limit_wrong | message built from MAX_RANKED + 1 ("at most 13") | 1 failure | test_course_race_of_thirteen_slots_is_refused |
+
+4/4 killed. R2 is killed only by the new lap-over-distance case (QL G4: the 12-kart run cannot see the lap key).
+The over-12 limit removal itself was mutant M5 of the first run (../../mutation/summary.txt), killed by the same test.
+Not mutated: the remote untracked/off-course guard (keeps last values) and the remote PROG_DISTANCE write.
+Restore: restore_build exit 0, restore_check CHECK PASS (restore_check.txt), after-git-diff.txt 0 bytes
+(git diff -- native src tests empty after restore).
