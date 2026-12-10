@@ -262,7 +262,7 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("apply_events", "headers", "payload"), &RaceSim::apply_events);
 	ClassDB::bind_method(D_METHOD("step_drive", "driver_input_packed"), &RaceSim::step_drive);
 	ClassDB::bind_method(D_METHOD("step_bodies"), &RaceSim::step_bodies);
-	ClassDB::bind_method(D_METHOD("set_remote", "remote_snaps_packed", "contact_eligible_mask"), &RaceSim::set_remote);
+	ClassDB::bind_method(D_METHOD("set_remote", "remote_snaps_packed", "contact_eligible_mask", "teleported_mask"), &RaceSim::set_remote, DEFVAL(0));
 	ClassDB::bind_method(D_METHOD("step_contact"), &RaceSim::step_contact);
 	ClassDB::bind_method(D_METHOD("step_progress_items_hazards"), &RaceSim::step_progress_items_hazards);
 	ClassDB::bind_method(D_METHOD("end_tick"), &RaceSim::end_tick);
@@ -323,6 +323,7 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("debug_contact_window"), &RaceSim::debug_contact_window);
 	ClassDB::bind_method(D_METHOD("debug_contact_candidates"), &RaceSim::debug_contact_candidates);
 	ClassDB::bind_method(D_METHOD("debug_contact_hits"), &RaceSim::debug_contact_hits);
+	ClassDB::bind_method(D_METHOD("debug_contact_key", "slot"), &RaceSim::debug_contact_key);
 #endif
 }
 
@@ -512,7 +513,8 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 			sim->contact.set_lap_length(sim->course->lap_length());
 			sim->progress_states.resize((size_t)sim->slot_count_);
 			for (int64_t s = 0; s < sim->slot_count_; s++) {
-				if (sim->bodies[(size_t)s].is_valid()) {
+				// Story 050 (D4): remote slots get a CourseProgress too; it follows the drawn pose (remote_progress_update).
+				if (sim->bodies[(size_t)s].is_valid() || sim->roles[(size_t)s] == rl::ROLE_REMOTE) {
 					sim->progress_states[(size_t)s].instantiate();
 					// A known sector until place() or start_progress() puts the kart somewhere (grid slot 0 is always baked).
 					sim->course->init_grid_progress(sim->progress_states[(size_t)s], 0);
@@ -797,15 +799,17 @@ void RaceSim::step_bodies() {
 	record_stage(rl::STAGE_STEP_BODIES, start);
 }
 
-void RaceSim::set_remote(const PackedFloat32Array &p_remote_snaps_packed, int64_t p_contact_eligible_mask) {
+void RaceSim::set_remote(const PackedFloat32Array &p_remote_snaps_packed, int64_t p_contact_eligible_mask, int64_t p_teleported_mask) {
 	RS_GUARD_BUILT("set_remote");
 	RS_GUARD_PHASE("set_remote", 4);
 	const int64_t value_count = p_remote_snaps_packed.size();
 	ERR_FAIL_COND_MSG(value_count % rl::REMOTE_STRIDE != 0, "RaceSim.set_remote: wrong row width (a remote row is REMOTE_STRIDE floats)");
 	ERR_FAIL_COND_MSG(value_count / rl::REMOTE_STRIDE != remote_count, "RaceSim.set_remote: wrong row count (one row per remote slot)");
 	ERR_FAIL_COND_MSG(p_contact_eligible_mask < 0 || (p_contact_eligible_mask >> slot_count_) != 0, "RaceSim.set_remote: the contact mask names a slot out of range");
+	ERR_FAIL_COND_MSG(p_teleported_mask < 0 || (p_teleported_mask >> slot_count_) != 0, "RaceSim.set_remote: the teleported mask names a slot out of range");
 	for (int64_t s = 0; s < slot_count_; s++) {
 		ERR_FAIL_COND_MSG(((p_contact_eligible_mask >> s) & 1) != 0 && roles[(size_t)s] != rl::ROLE_REMOTE, "RaceSim.set_remote: the contact mask names a slot that is not remote");
+		ERR_FAIL_COND_MSG(((p_teleported_mask >> s) & 1) != 0 && roles[(size_t)s] != rl::ROLE_REMOTE, "RaceSim.set_remote: the teleported mask names a slot that is not remote");
 	}
 	const float *rows = value_count > 0 ? p_remote_snaps_packed.ptr() : nullptr;
 	ERR_FAIL_COND_MSG(value_count > 0 && !all_finite(rows, value_count), "RaceSim.set_remote: a remote pose holds a non-finite value");
@@ -824,10 +828,10 @@ void RaceSim::set_remote(const PackedFloat32Array &p_remote_snaps_packed, int64_
 		st.velocity = Vector3(row[rl::SNAP_VEL], row[rl::SNAP_VEL + 1], row[rl::SNAP_VEL + 2]);
 		st.speed = row[rl::SNAP_SPEED];
 		st.contact_eligible = ((p_contact_eligible_mask >> s) & 1) != 0;
-		// Story 023: no RemoteKartView sample yet (story 046): the key is unknown (tested against every kart) and the pose tick
-		// is this tick. `debug_set_remote_sample` stands in for the sample.
-		st.remote_key = std::numeric_limits<double>::quiet_NaN();
+		// Story 023: the pose tick is this tick (`debug_set_remote_sample` stands in for the sampled record's tick). Story 050
+		// (D4): the key is the distance of the slot's own CourseProgress at the drawn pose, NaN off course or without a course.
 		st.remote_pose_tick = current_tick;
+		remote_progress_update(s, ((p_teleported_mask >> s) & 1) != 0);
 	}
 	contact_mask = p_contact_eligible_mask;
 	phase = 5;
@@ -1047,6 +1051,45 @@ void RaceSim::hook_progress_update(int64_t p_slot) {
 	course->progress(p, st.position, st.moved, st.grounded > 0.5f, current_tick, p_slot);
 	st.prog[rl::PROG_DISTANCE] = p->get_distance();
 }
+double RaceSim::broadphase_key(int64_t p_slot) const {
+	const double distance = slots[(size_t)p_slot].prog[rl::PROG_DISTANCE];
+	if (course.is_null()) {
+		return distance;
+	}
+	// Story 050, deviation D5 (proposal docs/architecture/proposals/adr-0003-s7-off-course-contact-key.md): an off-course
+	// CourseProgress holds s and distance, so its key can be metres away from the kart; unkeyed, it is tested against every kart.
+	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
+	if (p.is_null() || p->is_off_course()) {
+		return std::numeric_limits<double>::quiet_NaN();
+	}
+	return distance;
+}
+
+void RaceSim::remote_progress_update(int64_t p_slot, bool p_teleported) {
+	SlotState &st = slots[(size_t)p_slot];
+	st.remote_key = std::numeric_limits<double>::quiet_NaN();
+	if (course.is_null() || progress_states[(size_t)p_slot].is_null() || !st.contact_eligible) {
+		// An ineligible remote is not captured; it is relocated by search when it is eligible again.
+		st.remote_tracked = false;
+		return;
+	}
+	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
+	if (!st.remote_tracked || p_teleported) {
+		// First eligible sample or a teleport: no continuity with the last pose. relocate_search clears off_course, so one
+		// step at the same pose (moved 0) applies the lost-distance rule before the key is read.
+		st.remote_tracked = course->relocate_search(p, st.position);
+		if (st.remote_tracked) {
+			course->progress(p, st.position, 0.0, false, current_tick, p_slot);
+		}
+	} else {
+		course->progress(p, st.position, (double)(st.position - st.remote_prev_position).length(), false, current_tick, p_slot);
+	}
+	st.remote_prev_position = st.position;
+	if (st.remote_tracked && !p->is_off_course()) {
+		st.remote_key = p->get_distance();
+	}
+}
+
 /// Hook, stage 6: kart-vs-kart contact (stories 022 and 023).
 void RaceSim::hook_contact() {
 	if (!with_bodies) {
@@ -1057,13 +1100,16 @@ void RaceSim::hook_contact() {
 	// contact-eligible remote kart with a contact shape is captured at its sampled pose, keyed by the distance at that pose.
 	contact.begin();
 	for (int64_t s = 0; s < slot_count_; s++) {
-		const SlotState &st = slots[(size_t)s];
+		SlotState &st = slots[(size_t)s];
+		st.contact_key = std::numeric_limits<double>::quiet_NaN();
 		if (roles[(size_t)s] == rl::ROLE_REMOTE) {
 			if (st.contact_eligible && remote_has_shape[(size_t)s] != 0) {
-				contact.capture_remote(s, st.position, st.basis, st.velocity, remote_shapes[(size_t)s], st.remote_key, st.remote_pose_tick);
+				st.contact_key = st.remote_key;
+				contact.capture_remote(s, st.position, st.basis, st.velocity, remote_shapes[(size_t)s], st.contact_key, st.remote_pose_tick);
 			}
 		} else if (slot_is_stepped(s) && !bodies[(size_t)s]->contact_frozen()) {
-			contact.capture(s, *bodies[(size_t)s].ptr(), st.prog[rl::PROG_DISTANCE], roles[(size_t)s] == rl::ROLE_BOT);
+			st.contact_key = broadphase_key(s);
+			contact.capture(s, *bodies[(size_t)s].ptr(), st.contact_key, roles[(size_t)s] == rl::ROLE_BOT);
 		}
 	}
 	const uint64_t bumped = contact.resolve(bodies.data());
@@ -1152,7 +1198,7 @@ bool RaceSim::start_progress(int64_t p_slot, int64_t p_grid_index) {
 	ERR_FAIL_COND_V_MSG(phase != 0, false, "RaceSim.start_progress: allowed only between end_tick and the next begin_tick");
 	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, false, "RaceSim.start_progress: slot out of range");
 	ERR_FAIL_COND_V_MSG(course.is_null(), false, "RaceSim.start_progress: the setup has no course");
-	ERR_FAIL_COND_V_MSG(progress_states[(size_t)p_slot].is_null(), false, "RaceSim.start_progress: a remote slot has no progress");
+	ERR_FAIL_COND_V_MSG(roles[(size_t)p_slot] == rl::ROLE_REMOTE || progress_states[(size_t)p_slot].is_null(), false, "RaceSim.start_progress: a remote slot has no grid progress");
 	if (!course->init_grid_progress(progress_states[(size_t)p_slot], p_grid_index)) {
 		return false;
 	}
@@ -1416,6 +1462,12 @@ int64_t RaceSim::debug_contact_candidates() const {
 int64_t RaceSim::debug_contact_hits() const {
 	ERR_FAIL_COND_V_MSG(!built, 0, "RaceSim.debug_contact_hits: the object is not built");
 	return contact.hits();
+}
+
+double RaceSim::debug_contact_key(int64_t p_slot) const {
+	ERR_FAIL_COND_V_MSG(!built, 0.0, "RaceSim.debug_contact_key: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, 0.0, "RaceSim.debug_contact_key: slot out of range");
+	return slots[(size_t)p_slot].contact_key;
 }
 
 Ref<DriveState> RaceSim::debug_drive(int64_t p_slot) const {

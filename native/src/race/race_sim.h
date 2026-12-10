@@ -120,7 +120,16 @@ public:
 	/// GDScript: `set_remote(remote_snaps_packed: PackedFloat32Array, contact_eligible_mask: int) -> void`. Stage 5. One row
 	/// of REMOTE_STRIDE floats per REMOTE slot in slot order, copied into native structs (the array is not kept). Bit i of the
 	/// mask makes slot i contact-eligible; a bit for a slot that is not remote refuses the call.
-	void set_remote(const PackedFloat32Array &p_remote_snaps_packed, int64_t p_contact_eligible_mask);
+	/// GDScript: `set_remote(remote_snaps_packed, contact_eligible_mask, teleported_mask: int = 0)`. Story 050 (deviation D4):
+	/// with a course, each contact-eligible remote slot runs its own CourseProgress on the drawn pose (relocated by full search
+	/// on its first eligible tick and when bit s of `teleported_mask` is set, RemoteKartView.teleported), and its broadphase key
+	/// is that progress's distance, NaN while off course (as `broadphase_key`). The wire `distance` is not used: an off-course
+	/// owner sends a held distance and the wire has no off-course bit. Without a course every remote key is NaN. A teleported
+	/// bit for a slot that is not remote refuses the call. REMOTE_STRIDE and the row layout are unchanged (ADR-0003).
+	/// Example:
+	///     var mask: int = remotes.sample_into_packed(t, RemoteKartView.Consumer.SIM, rows, states)
+	///     sim.set_remote(rows, mask, remotes.teleported_mask())
+	void set_remote(const PackedFloat32Array &p_remote_snaps_packed, int64_t p_contact_eligible_mask, int64_t p_teleported_mask = 0);
 	/// GDScript: `step_contact() -> void`. Stage 6 (stories 022 and 023). Kart-vs-kart contact between the local and bot karts
 	/// stepped this tick (not FROZEN) and the contact-eligible remote karts that carry a contact shape, at their pre-contact
 	/// state. A pair of two remote karts is skipped. Each touching, closing local-remote pair emits one KNOCK event for the remote
@@ -278,6 +287,9 @@ public:
 	int64_t debug_contact_candidates() const;
 	/// GDScript: `debug_contact_hits() -> int`. Pairs the last contact stage found touching.
 	int64_t debug_contact_hits() const;
+	/// GDScript: `debug_contact_key(slot: int) -> float`. The broadphase key the last contact stage captured the slot with (NaN:
+	/// unkeyed, tested against every kart; also NaN when the slot was not captured). Story 050.
+	double debug_contact_key(int64_t p_slot) const;
 
 	RaceSim() = default;
 	~RaceSim();
@@ -309,6 +321,13 @@ private:
 		/// every kart) and the sampled record's tick. Reset by `set_remote` each tick.
 		double remote_key = 0.0;
 		int64_t remote_pose_tick = 0;
+		/// Remote slots (story 050, D4): the slot's CourseProgress follows the drawn pose (false: relocate it by full search at
+		/// the next eligible sample) and the pose it was last stepped at.
+		bool remote_tracked = false;
+		Vector3 remote_prev_position;
+		/// The broadphase key the last contact stage captured this slot with (NaN: unkeyed or not captured). Story 050; read only
+		/// by `debug_contact_key`.
+		double contact_key = 0.0;
 		/// Progress state of record (distance, lap, rank, flags), in doubles. `end_tick` projects it into the float progress buffer.
 		double prog[dogworks::race::PROG_STRIDE] = {};
 		/// Race start (story 050, Driving & Drift 3.1.9): armed by place(); `start_held` once a held tick's driver row reached
@@ -348,6 +367,15 @@ private:
 	void take_body_row(int64_t p_slot, const float *p_row);
 	void hook_progress_update(int64_t p_slot);
 	void hook_contact();
+	/// Stage 6 (story 050, deviation D5): the broadphase key of local or bot slot `p_slot`. Without a course: PROG_DISTANCE (stories
+	/// 022-023 behaviour). With a course: NaN (tested against every kart) when the slot has no CourseProgress or it is off course,
+	/// because off course holds s and distance (ADR-0004 section 4) and a held key can sit far from the kart's real position;
+	/// else PROG_DISTANCE. Per tick, allocation-free.
+	double broadphase_key(int64_t p_slot) const;
+	/// Stage 5 (story 050, D4): steps remote slot `p_slot`'s CourseProgress on its drawn pose and sets its `remote_key`
+	/// (NaN when there is no course, the slot is not contact-eligible, the search fails or the progress is off course). Per
+	/// tick, allocation-free.
+	void remote_progress_update(int64_t p_slot, bool p_teleported);
 	void hook_progress_items_hazards();
 	/// Stage 7, ADR-0003 section 4 step 13 (story 019): copies the slot body's EV_TOOK_OFF / EV_LANDED bits and the landing
 	/// payload (airtime, impact, hop_airborne) into the slot's DriveState through `take_air_events_native`. Called only with

@@ -35,6 +35,31 @@ const STEER_PATTERN: PackedFloat32Array = [0.0, 0.35, -0.35, 0.0]
 const STEER_HOLD: int = 30
 ## Position compare slack (m): float32 snapshot of a double pose.
 const POS_EPS: float = 1e-4
+## _ram_inputs: slots from this one drive (the rear half of the grid); the front half stands.
+const RAM_FIRST_DRIVER: int = 6
+
+## The slot placed off the road after GO (its grid pose is on course since the gate fix, f81e54ae / D6).
+const OFF_COURSE_SLOT: int = 4
+## Off-road poses sit this far (m) beyond road half width + lost_distance, sideways from grid pose OFF_COURSE_SLOT (test
+## value: clear of the lost-distance edge, so the precondition does not hinge on float slack).
+const OFF_ROAD_MARGIN: float = 5.0
+## Grid slot 1 lies inside its sector (0 m outside).
+const ON_COURSE_SLOT: int = 1
+## The remote slot of the remote-key tests; it is drawn from grid pose ON_COURSE_SLOT.
+const REMOTE_SLOT: int = 1
+## Remote drawn speed along its grid heading (m/s) and ticks run (test values: 5 m of straight across the line).
+const REMOTE_SPEED: float = 10.0
+const REMOTE_TICKS: int = 30
+## Tick of the remote teleport. Its destination is on the centre line at this fraction of the lap: the midpoint of the gate
+## whose s is nearest it and that gate's next gate (_teleport_to).
+const TELEPORT_TICK: int = 10
+const TELEPORT_LAP_FRACTION: float = 0.5
+## Key comparison tolerance (m): the oracle repeats RaceSim's float32 pose arithmetic.
+const KEY_EPS: float = 1e-6
+## The teleport moves the key forward by more than this (m): grid to mid-lap is well over 100 m of course.
+const TELEPORT_MIN_JUMP: float = 100.0
+## A held, finite wire distance an off-course owner would send (m); RaceSim must not key from it.
+const HELD_WIRE_DISTANCE: float = 12.5
 
 var _races: Array[RaceMain] = []
 
@@ -258,27 +283,40 @@ func _has_debug() -> bool:
 	return ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase")
 
 
+## Rear half of the grid drives, front half stands: each driving kart runs into the kart parked ahead of it, so contacts
+## really occur (story 022 note: a cross-check that sees no contact proves nothing).
+static func _ram_inputs(_tick: int, rows: PackedFloat32Array) -> void:
+	for r in rows.size() / RaceLayout.DRIVER_STRIDE:
+		rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_STEER] = 0.0
+		rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_THROTTLE] = 1.0 if r >= RAM_FIRST_DRIVER else 0.0
+
+
 func test_broadphase_misses_no_contact_against_all_pairs() -> void:
 	if not _has_debug():
 		print("SKIPPED: release DLL has no debug_set_broadphase")
 		return
-	# Arrange: two identical races, one testing every pair (AC-25 brute force).
-	var fast: RaceMain = _race(false, false, 3)
-	var brute: RaceMain = _race(false, false, 3)
+	# Arrange: two identical all-local 12-kart races, one testing every pair (AC-25 brute force); the rear karts ram the
+	# front ones so the cross-check sees real contacts.
+	var fast: RaceMain = _race(false, false, GRID)
+	var brute: RaceMain = _race(false, false, GRID)
 	brute.sim.debug_set_broadphase(false)
-	fast.input_source = _drive_inputs
-	brute.input_source = _drive_inputs
+	fast.input_source = _ram_inputs
+	brute.input_source = _ram_inputs
 	var hits: int = 0
+	var candidates: int = 0
 	var fewer: int = 0
-	# Act / Assert: tick for tick, the same hits and the same snapshots.
+	# Act / Assert: tick for tick, the same hits and the same snapshots (zero misses).
 	for tick in fast.go_tick + RUN_TICKS:
 		fast.run_tick(tick)
 		brute.run_tick(tick)
 		assert_int(fast.sim.debug_contact_hits()).override_failure_message("tick %d" % tick).is_equal(brute.sim.debug_contact_hits())
 		assert_bool(fast.sim.snapshots() == brute.sim.snapshots()).override_failure_message("tick %d" % tick).is_true()
 		hits += fast.sim.debug_contact_hits()
+		candidates += fast.sim.debug_contact_candidates()
 		fewer += 1 if fast.sim.debug_contact_candidates() < brute.sim.debug_contact_candidates() else 0
-	print("RACE050_CONTACT hits=%d ticks_with_fewer_candidates=%d" % [hits, fewer])
+	print("RACE050_CONTACT hits=%d candidates=%d ticks_with_fewer_candidates=%d" % [hits, candidates, fewer])
+	assert_int(candidates).is_greater(0)
+	assert_int(hits).is_greater(0)
 	assert_int(fewer).is_greater(0)
 
 
@@ -306,3 +344,198 @@ func test_mirrored_race_flips_the_wobble_sign() -> void:
 	if _has_debug():
 		assert_float(mirrored.sim.debug_drive(0).get_wobble_sign()).is_equal(-1.0)
 		assert_float(plain.sim.debug_drive(0).get_wobble_sign()).is_equal(1.0)
+
+
+func _snap_position(race: RaceMain, slot: int) -> Vector3:
+	var row: int = slot * RaceLayout.SNAP_STRIDE + RaceLayout.SNAP_POS
+	var snaps: PackedFloat32Array = race.sim.snapshots()
+	return Vector3(snaps[row], snaps[row + 1], snaps[row + 2])
+
+
+func test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance() -> void:
+	if not _has_debug():
+		print("SKIPPED: release DLL has no debug_contact_key")
+		return
+	# Arrange: after GO, slot OFF_COURSE_SLOT is placed off the road; the others stand on the grid.
+	var race: RaceMain = _race()
+	_run_to(race, race.go_tick + 1)
+	race.sim.place(OFF_COURSE_SLOT, RaceMain.pose_packed(_off_road_pose(race)))
+	# Act: one stepped tick, so progress and the contact stage see the placed kart.
+	_run_to(race, race.go_tick + 2)
+	# Assert (precondition): the placed kart is more than lost_distance outside every sector and an independent
+	# CourseProgress at its pose is off course; slot ON_COURSE_SLOT's grid progress at its pose is on course.
+	var off_at: Vector3 = _snap_position(race, OFF_COURSE_SLOT)
+	assert_bool(_outside_every_sector(race, off_at)).override_failure_message("%s is within lost_distance of a sector" % off_at).is_true()
+	assert_bool(_on_course(race, off_at)).is_false()
+	var on := CourseProgress.new()
+	assert_bool(race.course_runtime.init_grid_progress(on, ON_COURSE_SLOT)).is_true()
+	race.course_runtime.progress(on, _snap_position(race, ON_COURSE_SLOT), 0.0, true, race.sim.tick(), ON_COURSE_SLOT)
+	assert_bool(on.is_off_course()).is_false()
+	# Assert: the off-course slot is unkeyed (tested against every kart, D5); the on-course slot keeps its distance key.
+	assert_bool(is_nan(race.sim.debug_contact_key(OFF_COURSE_SLOT))).is_true()
+	var key: float = race.sim.debug_contact_key(ON_COURSE_SLOT)
+	assert_bool(is_finite(key)).is_true()
+	assert_float(key).is_equal(race.sim.debug_progress_double(ON_COURSE_SLOT, RaceLayout.PROG_DISTANCE))
+
+
+## Grid pose OFF_COURSE_SLOT moved sideways (its basis x) by the start gate's road half width + lost_distance +
+## OFF_ROAD_MARGIN: off the road, derived from the track and the course tuning.
+func _off_road_pose(race: RaceMain) -> Transform3D:
+	var pose: Transform3D = race.loaded.course.grid_pose[OFF_COURSE_SLOT]
+	var side: float = race.loaded.course.gate_half[0].x + _lost_distance() + OFF_ROAD_MARGIN
+	return Transform3D(pose.basis, pose.origin + pose.basis.x.normalized() * side)
+
+
+func _lost_distance() -> float:
+	var tuning: CourseTuning = load(CourseTuning.CORE_PATH) as CourseTuning
+	assert_object(tuning).is_not_null()
+	return tuning.lost_distance
+
+
+## True when [param p] is more than lost_distance outside every gate-to-gate sector of the course.
+func _outside_every_sector(race: RaceMain, p: Vector3) -> bool:
+	var c: CourseData = race.loaded.course
+	var lost: float = _lost_distance()
+	for g in c.gate_s.size():
+		for link in c.gate_next_start[g + 1] - c.gate_next_start[g]:
+			if race.course_runtime.sector_outside(g, link, p) <= lost:
+				return false
+	return true
+
+
+## True when an independent CourseProgress, relocated by search to [param p] and stepped once there, is on course.
+func _on_course(race: RaceMain, p: Vector3) -> bool:
+	var probe := CourseProgress.new()
+	if not race.course_runtime.relocate_search(probe, p):
+		return false
+	race.course_runtime.progress(probe, p, 0.0, false, race.sim.tick(), 0)
+	return not probe.is_off_course()
+
+
+## The remote teleport destination: on the centre line near TELEPORT_LAP_FRACTION of the lap (midpoint of the gate whose s
+## is nearest it and that gate's first next gate).
+func _teleport_to(race: RaceMain) -> Vector3:
+	var c: CourseData = race.loaded.course
+	var want: float = c.lap_length * TELEPORT_LAP_FRACTION
+	var best: int = 0
+	for g in c.gate_s.size():
+		if absf(c.gate_s[g] - want) < absf(c.gate_s[best] - want):
+			best = g
+	var nxt: int = c.gate_next[c.gate_next_start[best]]
+	return (c.gate_xform[best].origin + c.gate_xform[nxt].origin) / 2.0
+
+
+func _remote_race() -> RaceMain:
+	var roles := PackedInt32Array()
+	for i in GRID:
+		roles.append(RaceLayout.ROLE_LOCAL if i == 0 else (RaceLayout.ROLE_REMOTE if i == REMOTE_SLOT else RaceLayout.ROLE_BOT))
+	var race := RaceMain.new()
+	_races.append(race)
+	assert_str(race.setup_race(TRACK, false, roles, SEED)).is_empty()
+	var net: NetConfig = _net()
+	race.remotes = RemoteKartSet.new(race.registry.slots_with_role(RaceLayout.ROLE_REMOTE), net.snapshot_buffer_size,
+			net.max_extrapolation, net.contact_extrapolation_max, RaceClock.SIM_DT)
+	return race
+
+
+func _remote_rec(tick: int, position: Vector3, basis: Basis, epoch: int) -> NetKartRecord:
+	var rec := NetKartRecord.new()
+	rec.slot = REMOTE_SLOT
+	rec.tick = tick
+	rec.grounded = true
+	rec.teleport_epoch = epoch
+	rec.position = position
+	rec.basis = basis
+	rec.rotation = basis.get_rotation_quaternion()
+	return rec
+
+
+## The remote's drawn pose at tick: grid pose REMOTE_SLOT, moved forward at REMOTE_SPEED; _teleport_to from teleport_tick.
+func _remote_pose(race: RaceMain, tick: int, teleport_tick: int) -> Vector3:
+	if teleport_tick >= 0 and tick >= teleport_tick:
+		return _teleport_to(race)
+	var grid: Transform3D = race.loaded.course.grid_pose[REMOTE_SLOT]
+	return grid.origin - grid.basis.z * (REMOTE_SPEED * RaceClock.SIM_DT * tick)
+
+
+## Runs ticks 0..last with one remote record per tick, and returns the remote's contact key per tick next to an oracle: a
+## CourseProgress driven on the same drawn poses (relocated by search, with one step at the same pose, on the first tick and
+## at the teleport; else one step by the distance moved).
+func _remote_keys(race: RaceMain, last: int, teleport_tick: int) -> Array[PackedFloat64Array]:
+	var basis: Basis = race.loaded.course.grid_pose[REMOTE_SLOT].basis
+	for tick in last + 1:
+		var epoch: int = 1 if teleport_tick >= 0 and tick >= teleport_tick else 0
+		assert_bool(race.remotes.push(_remote_rec(tick, _remote_pose(race, tick, teleport_tick), basis, epoch))).is_true()
+	var oracle := CourseProgress.new()
+	race.course_runtime.init_grid_progress(oracle, 0)
+	var keys := PackedFloat64Array()
+	var expected := PackedFloat64Array()
+	var prev := Vector3.ZERO
+	for tick in last + 1:
+		race.run_tick(tick)
+		keys.append(race.sim.debug_contact_key(REMOTE_SLOT))
+		var pos: Vector3 = _remote_pose(race, tick, teleport_tick)
+		if tick == 0 or tick == teleport_tick:
+			race.course_runtime.relocate_search(oracle, pos)
+			race.course_runtime.progress(oracle, pos, 0.0, false, tick, REMOTE_SLOT)
+		else:
+			race.course_runtime.progress(oracle, pos, (pos - prev).length(), false, tick, REMOTE_SLOT)
+		prev = pos
+		expected.append(NAN if oracle.is_off_course() else oracle.get_distance())
+	return [keys, expected]
+
+
+func test_remote_broadphase_key_is_the_drawn_pose_course_distance() -> void:
+	if not _has_debug():
+		print("SKIPPED: release DLL has no debug_contact_key")
+		return
+	# Arrange
+	var race: RaceMain = _remote_race()
+	# Act
+	var out: Array[PackedFloat64Array] = _remote_keys(race, REMOTE_TICKS, -1)
+	# Assert: every tick the key is the course distance of the drawn pose, and it advances with the remote.
+	for tick in REMOTE_TICKS + 1:
+		assert_bool(is_finite(out[0][tick])).override_failure_message("tick %d" % tick).is_true()
+		assert_float(out[0][tick]).override_failure_message("tick %d" % tick).is_equal_approx(out[1][tick], KEY_EPS)
+	var lap: float = race.course_runtime.lap_length()
+	var advanced: float = fposmod(out[0][REMOTE_TICKS] - out[0][0], lap)
+	assert_float(advanced).is_greater(0.0)
+	# The first key is the full-search course position of the pose (relocate snaps distance).
+	var snap := CourseProgress.new()
+	race.course_runtime.init_grid_progress(snap, 0)
+	race.course_runtime.relocate_search(snap, _remote_pose(race, 0, -1))
+	assert_float(out[0][0]).is_equal_approx(snap.get_distance(), KEY_EPS)
+
+
+func test_off_course_remote_is_unkeyed() -> void:
+	if not _has_debug():
+		print("SKIPPED: release DLL has no debug_contact_key")
+		return
+	# Arrange: the remote is drawn standing off the road (the wire would carry a held, finite distance).
+	var race: RaceMain = _remote_race()
+	var pose: Transform3D = _off_road_pose(race)
+	assert_bool(_outside_every_sector(race, pose.origin)).override_failure_message("%s is within lost_distance of a sector" % pose.origin).is_true()
+	assert_bool(_on_course(race, pose.origin)).is_false()
+	var rec: NetKartRecord = _remote_rec(0, pose.origin, pose.basis, 0)
+	rec.distance = HELD_WIRE_DISTANCE
+	race.remotes.push(rec)
+	# Act
+	race.run_tick(0)
+	# Assert
+	assert_bool(is_nan(race.sim.debug_contact_key(REMOTE_SLOT))).is_true()
+
+
+func test_remote_teleport_relocates_its_progress() -> void:
+	if not _has_debug():
+		print("SKIPPED: release DLL has no debug_contact_key")
+		return
+	# Arrange (precondition: the destination is on the road)
+	var race: RaceMain = _remote_race()
+	assert_bool(_on_course(race, _teleport_to(race))).override_failure_message("teleport %s is off course" % _teleport_to(race)).is_true()
+	# Act: the remote jumps to mid-lap with a new teleport epoch at TELEPORT_TICK.
+	var out: Array[PackedFloat64Array] = _remote_keys(race, TELEPORT_TICK + 1, TELEPORT_TICK)
+	# Assert: relocated, so keyed at the destination's course distance (not lost off course, not the old cursor).
+	for tick in range(TELEPORT_TICK, TELEPORT_TICK + 2):
+		assert_bool(is_finite(out[0][tick])).override_failure_message("tick %d" % tick).is_true()
+		assert_float(out[0][tick]).override_failure_message("tick %d" % tick).is_equal_approx(out[1][tick], KEY_EPS)
+	assert_float(fposmod(out[0][TELEPORT_TICK] - out[0][TELEPORT_TICK - 1], race.course_runtime.lap_length())).is_greater(TELEPORT_MIN_JUMP)

@@ -7,8 +7,9 @@ extends RefCounted
 ## (native/src/race/race_layout.h, mirrored by [RaceLayout]): one row of [constant RaceLayout.REMOTE_STRIDE] floats per
 ## remote slot, in slot order: position (3) at [constant RaceLayout.SNAP_POS], basis columns x, y, z (9) at
 ## [constant RaceLayout.SNAP_BASIS], velocity (3) at [constant RaceLayout.SNAP_VEL], forward speed at
-## [constant RaceLayout.SNAP_SPEED]. The remote row carries no `distance`: the broadphase distance is the sampled one, held
-## (not extrapolated) past the newest record, read through [method sampled]. It returns the contact-eligible mask: bit s set for each remote slot s that is
+## [constant RaceLayout.SNAP_SPEED]. The remote row carries no `distance`, and the broadphase does not use the wire one (an
+## off-course owner sends a held distance with no off-course bit): RaceSim runs its own CourseProgress on the drawn pose
+## (story 050, deviation D4), relocated when [method teleported_mask] names the slot. It returns the contact-eligible mask: bit s set for each remote slot s that is
 ## contact-eligible ([method RemoteKartView.contact_eligible]). An EMPTY view writes a zero position, the identity basis and
 ## zero velocity and speed (finite, and ineligible). The sampled `distance`, `lap`, `events` (once-only for the consumer)
 ## and the rest of each record stay readable through [method sampled]; [member RemoteKartView.teleported] through
@@ -30,7 +31,7 @@ extends RefCounted
 ## # per tick:
 ## var mask: int = remotes.sample_into_packed(n * SIM_DT - view_delay, RemoteKartView.Consumer.SIM, rows, states)
 ## if mask >= 0:
-##     sim.set_remote(rows, mask)
+##     sim.set_remote(rows, mask, remotes.teleported_mask())
 ## [/codeblock]
 
 ## [method sample_into_packed] return value for a refused call. Never a valid mask.
@@ -137,6 +138,22 @@ func sample_into_packed(t: float, consumer: int, out_snaps: PackedFloat32Array, 
 		_write_vec(out_snaps, row + RaceLayout.SNAP_VEL, vel)
 		out_snaps[row + RaceLayout.SNAP_SPEED] = speed
 		if view.contact_eligible(state):
+			mask |= 1 << _slots[i]
+	return mask
+
+
+## Bit s set for each remote slot s whose view's last sample passed a teleported record ([member RemoteKartView.teleported]).
+## Call it right after [method sample_into_packed] (a later sample for another consumer overwrites the flags) and pass it to
+## `RaceSim.set_remote` as `teleported_mask`: RaceSim relocates that slot's CourseProgress instead of stepping it (story 050).
+## Allocates nothing.
+## [codeblock]
+## var mask: int = remotes.sample_into_packed(t, RemoteKartView.Consumer.SIM, rows, states)
+## sim.set_remote(rows, mask, remotes.teleported_mask())
+## [/codeblock]
+func teleported_mask() -> int:
+	var mask: int = 0
+	for i: int in _slots.size():
+		if _views[i].teleported:
 			mask |= 1 << _slots[i]
 	return mask
 

@@ -41,6 +41,15 @@ var time_source: Callable = Callable()
 var input_source: Callable = Callable()
 ## Send seam (story 056): `func(tick: int, sim: RaceSim) -> void`, called after end_tick.
 var send_sink: Callable = Callable()
+## Remote karts (story 050 seam; story 056 creates it and pushes the received records). When set, the remote sample stage
+## samples it for the SIM consumer at the tick time minus `remote_view_delay` and passes the rows, the contact-eligible mask
+## and the teleported mask to `RaceSim.set_remote`; RaceSim keys each eligible remote from its own CourseProgress on the
+## drawn pose (deviation D4). Its slots must be the registry's ROLE_REMOTE slots, or the sample is refused and no remote
+## takes part. Unset: zero rows, nothing eligible.
+## Example: `race.remotes = RemoteKartSet.new(race.registry.slots_with_role(RaceLayout.ROLE_REMOTE), ...)`
+var remotes: RemoteKartSet = null
+## Seconds the remote sample runs behind the tick time (the ADR-0006 view delay; story 056 adapts it).
+var remote_view_delay: float = 0.0
 ## Tests: record the stage labels of every tick into `stage_log`, and each tick's snapshot and event bytes into `trace`.
 var record_stages: bool = false
 var record_trace: bool = false
@@ -57,6 +66,7 @@ var go_tick: int = 0
 
 var _driver_rows: PackedFloat32Array = PackedFloat32Array()
 var _remote_rows: PackedFloat32Array = PackedFloat32Array()
+var _remote_states: PackedByteArray = PackedByteArray()
 var _inbox_headers: PackedInt32Array = PackedInt32Array()
 var _inbox_payload: PackedFloat32Array = PackedFloat32Array()
 var _released: bool = false
@@ -117,6 +127,7 @@ func setup_race(track: StringName, mirror: bool, roles: PackedInt32Array, race_s
 	_driver_rows.fill(0.0)
 	_remote_rows.resize(registry.slots_with_role(RaceLayout.ROLE_REMOTE).size() * RaceLayout.REMOTE_STRIDE)
 	_remote_rows.fill(0.0)
+	_remote_states.resize(registry.slots_with_role(RaceLayout.ROLE_REMOTE).size())
 	# Start grid (ADR-0004 section 10): slot i on grid pose i, its progress on the same grid slot.
 	for slot in registry.slots_simulated_here():
 		var pose: Transform3D = loaded.course.grid_pose[slot]
@@ -172,7 +183,16 @@ func run_tick(tick: int) -> void:
 	_log("snapshot+drive")
 	sim.step_bodies()
 	_log("step+snapshot+progress")
-	sim.set_remote(_remote_rows, 0)
+	var eligible: int = 0
+	var teleported: int = 0
+	if remotes != null:
+		eligible = remotes.sample_into_packed(RaceClock.tick_time(tick) - remote_view_delay, RemoteKartView.Consumer.SIM,
+				_remote_rows, _remote_states)
+		if eligible == RemoteKartSet.REFUSED:
+			eligible = 0
+		else:
+			teleported = remotes.teleported_mask()
+	sim.set_remote(_remote_rows, eligible, teleported)
 	_log("remote_sample")
 	sim.step_contact()
 	_log("contact")
