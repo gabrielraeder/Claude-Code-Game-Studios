@@ -148,6 +148,34 @@ func test_accelerate_pressed_just_before_go_gives_level_3() -> void:
 	assert_float(boost).is_less_equal(times[3])
 
 
+## The start level of a race whose accelerate is pressed `ticks_before_go` ticks before GO and held, read from the running
+## boost: the level L whose boost time bracket (start_boost_times[L - 1], start_boost_times[L]] holds it, 0 for none.
+func _start_level(ticks_before_go: int) -> int:
+	var race: RaceMain = _race()
+	var press: int = race.go_tick - ticks_before_go
+	race.input_source = func(tick: int, rows: PackedFloat32Array) -> void:
+		rows[RaceLayout.DRIVER_THROTTLE] = 1.0 if tick >= press else 0.0
+	_run_to(race, race.go_tick)
+	var times: PackedFloat32Array = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH).start_boost_times
+	var boost: float = race.sim.snapshots()[RaceLayout.SNAP_BOOST]
+	for level in range(times.size() - 1, 0, -1):
+		if boost > times[level - 1] and boost <= times[level]:
+			return level
+	return 0
+
+
+func test_press_at_the_perfect_window_edge_gives_level_3_and_one_tick_earlier_level_2() -> void:
+	# Arrange: the perfect window in whole ticks, as RaceSim counts it (floor(window / SIM_DT + 1e-9), vehicle data).
+	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH)
+	var edge: int = int(floor(stats.start_perfect_window / RaceClock.SIM_DT + 1e-9))
+	# Act
+	var at_edge: int = _start_level(edge)
+	var past_edge: int = _start_level(edge + 1)
+	# Assert
+	assert_int(at_edge).is_equal(3)
+	assert_int(past_edge).is_equal(2)
+
+
 func test_accelerate_held_through_the_countdown_stalls() -> void:
 	# Arrange: accelerate held from the first countdown tick (earlier than the ok window).
 	var race: RaceMain = _race()

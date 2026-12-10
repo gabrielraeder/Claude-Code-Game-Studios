@@ -114,8 +114,8 @@ func _report(track: String, args: Dictionary, lost: float) -> int:
 	var pts_line: PackedVector3Array = line_pts
 	# Per sector key "g>b": [s_a, s_b, world m, metric min, metric max, out c, out l, out r, samples]
 	var stats: Dictionary = {}
-	var worst: Dictionary = {"centre": 0.0, "left": 0.0, "right": 0.0}
-	var over: Dictionary = {"centre": 0, "left": 0, "right": 0}
+	var worst: Dictionary = {"centre": 0.0, "left_edge": 0.0, "right_edge": 0.0}
+	var over: Dictionary = {"centre": 0, "left_edge": 0, "right_edge": 0}
 	var lost_count: int = 0
 	var metric_lo: float = INF
 	var metric_hi: float = -INF
@@ -124,7 +124,7 @@ func _report(track: String, args: Dictionary, lost: float) -> int:
 	var prev_s: float = NAN
 	var prev_key: String = ""
 	var prev_p: Vector3 = Vector3.ZERO
-	for line in [["centre", centre], ["left", left], ["right", right]]:
+	for line in [["centre", centre], ["left_edge", left], ["right_edge", right]]:
 		var name: String = line[0]
 		var pts: PackedVector3Array = line[1]
 		for i in pts.size() + (1 if name == "centre" else 0):
@@ -141,7 +141,7 @@ func _report(track: String, args: Dictionary, lost: float) -> int:
 				var sb: float = lap if c.gate_group[b] == CourseData.LAP_GROUP else c.gate_s[b]
 				stats[key] = [c.gate_s[sec.x], sb, 0.0, INF, -INF, 0.0, 0.0, 0.0, 0]
 			var st: Array = stats[key]
-			var col: int = {"centre": 5, "left": 6, "right": 7}[name]
+			var col: int = {"centre": 5, "left_edge": 6, "right_edge": 7}[name]
 			st[col] = maxf(st[col], out)
 			worst[name] = maxf(worst[name], out)
 			if out > float(args["outside-max"]):
@@ -189,13 +189,13 @@ func _report(track: String, args: Dictionary, lost: float) -> int:
 	print("TRACK_SECTOR totals metric_min %.4f at (%.2f, %.2f) metric_max %.4f at (%.2f, %.2f)"
 			% [metric_lo, at_lo.x, at_lo.z, metric_hi, at_hi.x, at_hi.z])
 	print("TRACK_SECTOR totals outside_max centre %.4f left %.4f right %.4f grid %.4f; samples over %.2f m: centre %d left %d right %d; over lost_distance: %d"
-			% [worst["centre"], worst["left"], worst["right"], grid_worst, args["outside-max"], over["centre"], over["left"],
-			over["right"], lost_count])
+			% [worst["centre"], worst["left_edge"], worst["right_edge"], grid_worst, args["outside-max"], over["centre"], over["left_edge"],
+			over["right_edge"], lost_count])
 	var ok: bool = (metric_lo >= float(args["metric-lo"]) and metric_hi <= float(args["metric-hi"])
-			and over["centre"] + over["left"] + over["right"] == 0 and grid_worst <= float(args["outside-max"]))
+			and over["centre"] + over["left_edge"] + over["right_edge"] == 0 and grid_worst <= float(args["outside-max"]))
 	print("TRACK_SECTOR RESULT %s %s metric [%.4f, %.4f] outside_max %.4f lost_distance %.3f"
-			% ["PASS" if ok else "FAIL", track, metric_lo, metric_hi, maxf(maxf(worst["centre"], worst["left"]),
-			maxf(worst["right"], grid_worst)), lost])
+			% ["PASS" if ok else "FAIL", track, metric_lo, metric_hi, maxf(maxf(worst["centre"], worst["left_edge"]),
+			maxf(worst["right_edge"], grid_worst)), lost])
 	return EXIT_PASS if ok else EXIT_FAIL
 
 

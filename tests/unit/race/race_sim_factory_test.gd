@@ -145,6 +145,8 @@ const UNBUILT_CASES: Array = [
 	["debug_set_contact_state", [0, Vector3.ZERO, Vector3.ZERO, 0.0, Vector3.ZERO]], ["debug_set_broadphase", [false]], ["debug_set_lap_length", [1.0]],
 	["debug_set_remote_sample", [0, 1.0, 0]], ["debug_set_frozen", [0, true]],
 	["debug_contact_window", []], ["debug_contact_candidates", []], ["debug_contact_hits", []],
+	["start_progress", [0, 0]], ["has_course", []], ["mark_resynced", [0]], ["is_mirrored", []], ["course_lap_length", []],
+	["debug_contact_key", [0]],
 ]
 ## Bound methods that do not refuse on an unbuilt object.
 const UNBUILT_EXEMPT: PackedStringArray = ["is_built", "dispose"]
@@ -183,7 +185,10 @@ const SIGNATURES: Dictionary = {
 	"apply_events": [[["headers", TYPE_PACKED_INT32_ARRAY], ["payload", TYPE_PACKED_FLOAT32_ARRAY]], TYPE_NIL],
 	"step_drive": [[["driver_input_packed", TYPE_PACKED_FLOAT32_ARRAY]], TYPE_NIL],
 	"step_bodies": [[], TYPE_NIL],
-	"set_remote": [[["remote_snaps_packed", TYPE_PACKED_FLOAT32_ARRAY], ["contact_eligible_mask", TYPE_INT]], TYPE_NIL],
+	# Story 050 deviation D4: a third argument, teleported_mask (DEFVAL 0, so two-argument calls are unchanged); ADR-0007 s3
+	# amendment proposed in docs/architecture/proposals/adr-0007-s3-set-remote-teleported-mask.md.
+	"set_remote": [[["remote_snaps_packed", TYPE_PACKED_FLOAT32_ARRAY], ["contact_eligible_mask", TYPE_INT],
+			["teleported_mask", TYPE_INT]], TYPE_NIL],
 	"step_contact": [[], TYPE_NIL],
 	"step_progress_items_hazards": [[], TYPE_NIL],
 	"end_tick": [[], TYPE_NIL],
