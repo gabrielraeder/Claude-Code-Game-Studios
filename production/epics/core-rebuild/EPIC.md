@@ -3,7 +3,7 @@
 > **Source**: `docs/architecture/architecture.md` (Rebuild Strategy, Phase A Sequencing), `design/gdd/systems-index.md`
 > **Layer**: Foundation / Core
 > **Engine**: Godot 4.8-beta3 (GDScript; per-tick simulation in C++ via GDExtension, ADR-0007)
-> **Governing ADRs**: ADR-0001 (Accepted); ADR-0002 v5.1, ADR-0003 v4, ADR-0004 v3, ADR-0005 v3, ADR-0006 v2.1 (Accepted, owner 2026-11-22); ADR-0007 v2.1 native simulation core (Accepted, owner 2026-11-22)
+> **Governing ADRs**: ADR-0001 (Accepted); ADR-0002 v5.1, ADR-0003 v5, ADR-0004 v3.5, ADR-0005 v3.4, ADR-0006 v2.1 (Accepted, owner 2026-11-22; v5/v3.5/v3.4 amendments accepted 2026-12-10, Claude under owner delegation); ADR-0007 v2.2 native simulation core (Accepted, owner 2026-11-22; v2.2 2026-12-10, under owner delegation)
 > **Numbering**: epic story numbers are not the roadmap item numbers (022 kart physics, 023 course data, 024 Blender pipeline, 025 Castle); each story has a Roadmap step line
 
 ## Goal
