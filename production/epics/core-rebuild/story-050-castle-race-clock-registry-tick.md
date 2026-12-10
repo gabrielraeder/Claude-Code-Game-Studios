@@ -1,7 +1,7 @@
 # Story 050: Castle: race clock, kart registry and tick order
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Blocked — AC1's Castle half waits on story 042's Castle package (owner decisions on its proposals); every criterion passes on the test track; owner calls open: resync_ticks (D3), proposals adr-0003-s7, adr-0007-s3, adr-0005-sector-coverage
+> **Status**: Blocked — AC1's Castle half waits on story 042's Castle package (owner decisions on its proposals); every criterion passes on the test track; D3 settled 2026-12-10 (AC2 reworded); proposals adr-0003-s7, adr-0007-s3, adr-0005-sector-coverage accepted 2026-12-10 under owner delegation
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
@@ -32,7 +32,7 @@
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
 - [ ] **Tick order.** A new composition root (not yet `run/main_scene`) runs a 12-kart race on the Castle Circuit package built by story 042 in the ADR-0003 v4 order: inbox events -> snapshot -> `drive()` -> `step()` -> snapshot -> `progress` -> remote sample -> contact -> end-of-tick snapshot -> send.
-- [ ] **Clock.** `RaceClock` makes the synced race time authoritative and the 60 Hz tick follows it with the ADR-0001 §5 catch-up policy; with an artificial 0.5 s hitch the race clock and hazards stay on synced time and the own kart resyncs with the teleport flag (ADR-0001 Validation Criteria).
+- [ ] **Clock.** `RaceClock` makes the synced race time authoritative and the 60 Hz tick follows it with the ADR-0001 §5 catch-up policy; with an artificial 0.5 s hitch the race clock and hazards stay on synced time and the own kart catches up without a jump; a hitch beyond the NetConfig catch-up plus `resync_ticks` limit makes the own kart resync with the teleport flag (ADR-0001 Validation Criteria). *(Reworded 2026-12-10, D3, Claude under owner delegation; for owner review. Was: "with an artificial 0.5 s hitch ... the own kart resyncs with the teleport flag". Shipped NetConfig kept: a 0.5 s hitch catches up, which avoids a visible snap; covered by `race_clock_test.gd` and `race_tick_order_test.gd` hitch tests on both sides of the limit.)*
 - [ ] **Registry and determinism.** `KartRegistry` owns the 12 slots, `slots_simulated_here()` and one seeded random stream per consumer; a headless run twice with the same inputs and seed produces identical traces (ADR-0001 Validation Criteria).
 - [ ] **Start.** Karts spawn on the 12 `CourseData` grid poses and the start sequence and start boost run through `DriveState` (Driving & Drift AC-16 on track).
 
@@ -109,7 +109,7 @@
 
 **Reviews:** LP-CODE-REVIEW CONCERNS (LP1-LP11), QL-TEST-COVERAGE GAPS (G1-G13), engine check no defects; every item fixed in revise (aa615c8f .. 5f17c155) except LP11 line endings (config, owner) and G7 (deferred to story 054, note there).
 
-**Deviations:** D1 test track for Castle; D2 backwards snap holds the target tick; D3 exact 0.5 s hitch catches up under shipped NetConfig (owner: `resync_ticks` <= 26 or reword AC2); D4 remote contact key from local CourseProgress on the drawn pose (proposal `docs/architecture/proposals/adr-0007-s3-set-remote-teleported-mask.md`); D5 off-course karts unkeyed (proposal `adr-0003-s7-off-course-contact-key.md`); D6 test track gates densified to 37 (f81e54ae; Castle's equivalent check is proposal `adr-0005-sector-coverage-and-metric.md`); D7 start levels for local slots only until story 054. Defects found in Complete stories' scope: none in code (the contact miss was test-track data).
+**Deviations:** D1 test track for Castle; D2 backwards snap holds the target tick; D3 exact 0.5 s hitch catches up under shipped NetConfig (settled 2026-12-10: AC2 reworded, config kept); D4 remote contact key from local CourseProgress on the drawn pose (proposal `docs/architecture/proposals/adr-0007-s3-set-remote-teleported-mask.md`); D5 off-course karts unkeyed (proposal `adr-0003-s7-off-course-contact-key.md`); D6 test track gates densified to 37 (f81e54ae; Castle's equivalent check is proposal `adr-0005-sector-coverage-and-metric.md`); D7 start levels for local slots only until story 054. Defects found in Complete stories' scope: none in code (the contact miss was test-track data).
 
 **To finish:** when story 042's Castle package imports, run the race suite and the course coverage check on Castle and close.
 
