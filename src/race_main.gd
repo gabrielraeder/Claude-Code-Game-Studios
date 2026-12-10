@@ -95,16 +95,32 @@ func setup_race(track: StringName, mirror: bool, roles: PackedInt32Array, race_s
 	if roles.size() > loaded.course.grid_pose.size():
 		dispose_race()
 		return "RaceMain: %d slots but the course has %d grid poses" % [roles.size(), loaded.course.grid_pose.size()]
+	var problem: String = _load_course_runtime()
+	if problem.is_empty():
+		problem = _create_sim(roles, mirror, vehicle_path, net_config_path)
+	if not problem.is_empty():
+		dispose_race()
+		return problem
+	_place_grid()
+	return ""
+
+
+## setup_race step (story 050 LP5 split): the course runtime of the loaded track with the core course tuning; "" or a problem.
+func _load_course_runtime() -> String:
 	course_runtime = CourseRuntime.create(loaded.course.pack_native())
 	var tuning: CourseTuning = load(CourseTuning.CORE_PATH) as CourseTuning
 	if course_runtime == null or tuning == null or not course_runtime.reload_config(tuning.pack_native()).is_empty():
-		dispose_race()
 		return "RaceMain: the course runtime could not be built"
+	return ""
+
+
+## setup_race step: loads the vehicle, kart config and net config, builds the RaceSim setup, creates the sim and the clock,
+## and sizes the per-tick rows; "" or a problem.
+func _create_sim(roles: PackedInt32Array, mirror: bool, vehicle_path: String, net_config_path: String) -> String:
 	var vehicle: VehicleStats = KartDataLoader.load_vehicle(vehicle_path)
 	var config: KartPhysicsConfig = KartDataLoader.load_config()
 	var net: NetConfig = load(net_config_path) as NetConfig
 	if vehicle == null or config == null or net == null:
-		dispose_race()
 		return "RaceMain: vehicle, kart config or net config missing"
 	var vehicles: Array = []
 	for slot in roles.size():
@@ -118,7 +134,6 @@ func setup_race(track: StringName, mirror: bool, roles: PackedInt32Array, race_s
 	}
 	var problem: String = RaceSim.validate_packed(setup)
 	if not problem.is_empty():
-		dispose_race()
 		return "RaceMain: " + problem
 	sim = RaceSim.create(setup)
 	clock = RaceClock.from_config(net)
@@ -128,15 +143,19 @@ func setup_race(track: StringName, mirror: bool, roles: PackedInt32Array, race_s
 	_remote_rows.resize(registry.slots_with_role(RaceLayout.ROLE_REMOTE).size() * RaceLayout.REMOTE_STRIDE)
 	_remote_rows.fill(0.0)
 	_remote_states.resize(registry.slots_with_role(RaceLayout.ROLE_REMOTE).size())
-	# Start grid (ADR-0004 section 10): slot i on grid pose i, its progress on the same grid slot.
+	go_tick = int(round(vehicle.start_countdown_time / RaceClock.SIM_DT))
+	return ""
+
+
+## setup_race step, start grid (ADR-0004 section 10): slot i on grid pose i, its progress on the same grid slot, every
+## simulated slot held until GO.
+func _place_grid() -> void:
 	for slot in registry.slots_simulated_here():
 		var pose: Transform3D = loaded.course.grid_pose[slot]
 		sim.place(slot, pose_packed(pose))
 		sim.start_progress(slot, slot)
 	sim.hold(registry.simulated_mask())
 	_released = false
-	go_tick = int(round(vehicle.start_countdown_time / RaceClock.SIM_DT))
-	return ""
 
 
 ## The RaceSim place() pose of a transform: position, then basis columns x, y, z.
