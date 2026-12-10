@@ -13,6 +13,8 @@ v2, 2026-11-22: technical-director review applied; owner decisions on the bounda
 
 v2.1, 2026-11-22: second review round applied. `SIM_DT` binding, bench build, hash marker and list, stage order (progress stays inside `step_bodies()`), `hold`, factory contract, event pair, buffer contract and the editor-panel hash checks are changed; Verification Required 11 (inactive space) is removed. Still not re-measured.
 
+v2.2, 2026-12-10: Accepted 2026-12-10 (Claude, under owner delegation; for owner review); status unchanged, still Accepted. §3 stage 5 `set_remote` gains `teleported_mask: int = 0` (proposal `docs/architecture/proposals/adr-0007-s3-set-remote-teleported-mask.md`, story 050 D4). New amendment decided 2026-12-10: respawn tuning reaches `RaceSim` through the bound race-flow call `configure_respawn(packed)`, fed from `assets/data/core/respawn_tuning.tres`; `SETUP_SCHEMA_VERSION` stays 1 (§3 Race flow calls, Key Interfaces). No numbers re-measured.
+
 ## Decision Makers
 Owner (scope: "C++ já", 2026-11-22; "tudo agora", and DLLs built rather than committed, 2026-11-22; boundary, items and numbering, 2026-11-22); main session (draft); godot-specialist and technical-director (review).
 
@@ -167,7 +169,7 @@ Native code **never reads a GDScript script property**. With `Object::get("field
 | 2 | `apply_events(headers: PackedInt32Array, payload: PackedFloat32Array)` | Received events, decoded by `NetEventCodec`, in the event pair type (below): header rows of slot and kind, and a float payload. Includes `pickup` (item id from the GDScript odds roll) and item hit confirmations. | Applies each through `apply_event` (max-merge knock, speed loss); refreshes the snapshots of the slots hit. | 1 |
 | 3 | `step_drive(driver_input_packed: PackedFloat32Array)` | One row per **local** slot: steer, throttle, brake, drift, hop, item-use. Raw driver input, **not** `KartIntent` (internal now). | Runs `drive()` for local slots and the bot decisions for **bot** slots; item use and bot item decisions here. Rows for **held** slots still reach `DriveState`'s start logic (start boost). | 2 |
 | 4 | `step_bodies()` | none | Integrates every simulated body (local and bot): wall slide, ground cast, suspension, basis, timers; writes the pre-contact snapshot; then **`CourseProgress` updates for that slot** (`moved`, `safe`), per slot after each body step. Held slots do not integrate. | 3–10 |
-| 5 | `set_remote(remote_snaps_packed: PackedFloat32Array, contact_eligible_mask: int)` | Remote karts' sampled poses from `RemoteKartSet.sample_into` (SIM cursor), and the mask of remote slots eligible for contact. | Stores the remote poses for this tick (copied into native structs; the array is not kept). | 11 (inputs) |
+| 5 | `set_remote(remote_snaps_packed: PackedFloat32Array, contact_eligible_mask: int, teleported_mask: int = 0)` | Remote karts' sampled poses from `RemoteKartSet.sample_into` (SIM cursor), the mask of remote slots eligible for contact, and the mask of remote slots whose drawn pose teleported this sample (`RemoteKartSet.teleported_mask()`). v2.2: the third argument is amended (Accepted 2026-12-10, Claude, under owner delegation; for owner review; story 050 D4); it defaults to 0, so a two-argument call keeps its meaning. Rejected: a separate bound call before `set_remote`. | Stores the remote poses for this tick (copied into native structs; the array is not kept). With a course, steps each eligible remote slot's `CourseProgress` on its pose (relocated by search on its first eligible sample and on a teleported bit); that distance is the slot's broadphase key, NaN while off course (ADR-0003 §7 step 4). `REMOTE_STRIDE` and the row layout are unchanged. | 11 (inputs) |
 | 6 | `step_contact()` | none | Kart-vs-kart contact in ascending (i, j) pair order against pre-contact snapshots (the broadphase sorts by `CourseProgress` distance, ADR-0003 §7); writes knock, speed loss, `pending_push`, `bumped`; then the end-of-tick snapshot. | 11–12 |
 | 7 | `step_progress_items_hazards()` | none | Ranking, laps, respawn (including respawn placement), items in flight (motion, hits), hazard and pad tests, same-tick local effects. `CourseProgress` itself was already updated in stage 4. | 13 |
 | 8 | `end_tick()` | none | Swaps the output buffers (snapshots, events, progress, stage timers), clears the working event buffer, closes the stage timers. | 12 (end) |
@@ -189,6 +191,12 @@ Native code **never reads a GDScript script property**. With `Object::get("field
 - `place(slot, pose_packed)` for the start grid and debug only; it marks the snapshot `teleported`. Respawn placement is native code in stage 7, not a `place` call;
 - `hold(slot_mask: int)` for the countdown and the resync hold: the pose is held and the body does not integrate, but driver rows still reach `DriveState`'s start logic, for the start boost (Driving & Drift §3.1.9 and AC-16);
 - FROZEN stays with Fall & Respawn only (ADR-0003 §8). `hold` is not the FROZEN state.
+- **`configure_respawn(packed: Dictionary)`** (amended v2.2, decided 2026-12-10; Accepted 2026-12-10, Claude, under owner delegation; for owner review; story 051 Q1 and Q2). Respawn tuning reaches `RaceSim` through this bound call, made after `create()` and before the first tick. It follows the pattern of the race-flow calls story 050 added (`start_progress`, `mark_resynced`).
+  - The packed form comes from `assets/data/core/respawn_tuning.tres` through its `pack_native()` (§2: a fixed-key Dictionary with its own schema version, every key and type checked, a refusal names the key).
+  - The setup schema is unchanged: `SETUP_SCHEMA_VERSION` stays 1.
+  - Values (the frozen game's, `course-data.md` §3.4.3): fall depth 2.5 m, fall time 1.2 s, respawn delay 0.8 s, sink 1.0 s, respawn speed fraction 0.2609, immunity 3.0 s.
+  - Rationale: respawn tuning is race configuration that Fall & Respawn reads in stage 7. A separate configure call keeps it out of the setup schema, so existing setups and their tests stay valid.
+  - Rejected: new keys in the `create()` setup dictionary (a `SETUP_SCHEMA_VERSION` bump, and the setup refuses unknown keys); literals in native code (`tuning-values.md`).
 
 **Outputs are double-buffered in C++.** Packed arrays are copy-on-write: a returned array is a reference-counted alias, not a live view. If GDScript still holds it when C++ writes through `ptrw()`, the buffer detaches, which detaches it: the holder keeps an intact copy of the old data (never corrupted), and native pays a full copy (godot-specialist review). So:
 - `snapshots()` returns `KartSnapshot` fields per slot, `progress()` the progress values and `stage_usec()` the stage timers. The events come as a pair (below).
@@ -417,7 +425,7 @@ sim.begin_tick(tick)                                            # native compute
 sim.apply_events(inbox_headers, inbox_payload)                   # the event pair: PackedInt32Array, PackedFloat32Array
 sim.step_drive(driver_rows)                                      # PackedFloat32Array, one row per local slot
 sim.step_bodies()
-sim.set_remote(remote_snaps_packed, contact_eligible_mask)
+sim.set_remote(remote_snaps_packed, contact_eligible_mask, remotes.teleported_mask())   # third argument v2.2, default 0
 sim.step_contact()
 sim.step_progress_items_hazards()
 sim.end_tick()
@@ -429,6 +437,7 @@ var usec: PackedFloat64Array = sim.stage_usec()                  # last tick, pe
 # Race flow, between ticks:
 sim.place(slot, pose_packed)                                     # start grid and debug only
 sim.hold(slot_mask)                                              # countdown and resync hold
+sim.configure_respawn(respawn_tuning.pack_native())             # v2.2: after create(), before the first tick
 
 # Runtime course queries (camera, HUD, tools, native code): one implementation.
 var course: CourseRuntime = CourseRuntime.create(course_data.pack_native())
