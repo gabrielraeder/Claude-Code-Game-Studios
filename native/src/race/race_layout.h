@@ -83,7 +83,11 @@ constexpr int PLACE_STRIDE = 12;
 /// `progress()`: PROG_STRIDE floats per slot, in slot order.
 constexpr int PROG_STRIDE = 4;
 constexpr int PROG_DISTANCE = 0; ///< distance along the course
-constexpr int PROG_LAP = 1;      ///< CourseProgress lap: 0 on the grid, 1 after the first line crossing (story 051)
+/// The RANKING lap, CourseProgress get_lap(): 0 on the grid, 1 after the first line crossing; a backward crossing lowers it
+/// (story 051). Not laps completed: max_lap gets its own field when finish / HUD land, and lap events are edge-detected from
+/// was_new_lap() in stage 7, never by diffing PROG_LAP. Remote slots: from their drawn-pose CourseProgress (story 056 may
+/// replace it with the wire lap).
+constexpr int PROG_LAP = 1;
 constexpr int PROG_RANK = 2;     ///< 0-based rank (KartRanking, stage 7, story 051)
 constexpr int PROG_FLAGS = 3;    ///< bitmask of PROG_FLAG_*
 constexpr int PROG_FLAG_MOVED = 1;

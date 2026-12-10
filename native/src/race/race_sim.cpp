@@ -432,7 +432,9 @@ String course_setup_problem(const Dictionary &p_packed) {
 		}
 		// Story 051: stage 7 ranks every slot of a course race with KartRanking, which orders at most the 12 grid karts.
 		if ((int64_t)p_packed.get("slot_count", 0) > rl::MAX_RANKED) {
-			return "setup.course: a course race has at most 12 slots (KartRanking orders the grid)";
+			// Story 051 revise (LP6): the limit in the message is the constant the condition uses.
+			return String("setup.course: a course race has at most ") + String::num_int64(rl::MAX_RANKED) +
+					" slots (KartRanking orders the grid)";
 		}
 	}
 	return String();
@@ -1221,6 +1223,9 @@ void RaceSim::hook_contact() {
 }
 /// Hook, stage 7: ranking, laps, respawn, items in flight, hazards. Story 051 fills laps and ranking; respawn, items and
 /// hazards wait for their GDDs and stories 052-053.
+/// Order (story 051 revise, LP review): a respawn decided in this tick relocates the kart and overwrites PROG_DISTANCE (as
+/// place() does), so the respawn step must run BEFORE hook_laps_and_ranking in this hook, never after it: the ranking of a
+/// tick is taken on the distances that tick ends with.
 void RaceSim::hook_progress_items_hazards() {
 	if (course.is_null()) {
 		return;
@@ -1228,16 +1233,27 @@ void RaceSim::hook_progress_items_hazards() {
 	hook_laps_and_ranking();
 }
 void RaceSim::hook_laps_and_ranking() {
-	// Story 051 (Course Data AC10; ADR-0004 section 5): PROG_LAP is the lap of the slot's own CourseProgress (0 on the grid,
-	// +1 per valid forward line crossing; a refused crossing keeps it). Remote slots keep the lap and distance of record: the
-	// wire values arrive with story 056 (ADR-0004 section 5: receivers never recompute a remote kart's progress).
+	// Story 051 (Course Data AC10; ADR-0004 section 5): PROG_LAP is the RANKING lap, CourseProgress get_lap() (0 on the grid,
+	// +1 per valid forward line crossing; a refused crossing keeps it; a backward crossing lowers it). It is not laps
+	// completed: max_lap gets its own field when finish or the HUD needs it, and lap events are edge-detected here from
+	// was_new_lap() (stage 4 ran earlier this tick), never by diffing PROG_LAP.
+	// Remote slots (story 051 revise, coordinator decision 1): lap and distance come from the slot's own CourseProgress on the
+	// drawn pose (remote_progress_update, story 050 D4), the same as a local kart. An untracked or off-course remote keeps its
+	// last lap and distance. Story 056 may replace this with the lap and distance received on the wire.
+	// Stale distance (LP5): a local or bot slot with progress_lost (no cursor after place()) keeps its last PROG_DISTANCE and
+	// ranks on it until the search finds the kart again; the contact broadphase treats the same slot as unkeyed (NaN).
 	rl::RankKey keys[rl::MAX_RANKED];
 	int32_t order[rl::MAX_RANKED];
 	for (int64_t s = 0; s < slot_count_; s++) {
 		SlotState &st = slots[(size_t)s];
 		const Ref<CourseProgress> &p = progress_states[(size_t)s];
-		if (roles[(size_t)s] != rl::ROLE_REMOTE && p.is_valid()) {
+		if (roles[(size_t)s] != rl::ROLE_REMOTE) {
+			if (p.is_valid()) {
+				st.prog[rl::PROG_LAP] = (double)p->get_lap();
+			}
+		} else if (p.is_valid() && st.remote_tracked && !p->is_off_course()) {
 			st.prog[rl::PROG_LAP] = (double)p->get_lap();
+			st.prog[rl::PROG_DISTANCE] = p->get_distance();
 		}
 		// No finish in story 051 (lap count per race is not decided: GDD course-data 3.3.2): every kart is still racing.
 		keys[s].finish_tick = rl::NOT_FINISHED;
