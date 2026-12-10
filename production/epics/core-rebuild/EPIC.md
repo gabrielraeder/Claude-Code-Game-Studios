@@ -70,7 +70,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 50 | 047 | NetMetrics (TD-010) and NetConfig fork | Logic | Complete | ADR-0006 |
 | 51 | 048 | NetLink, events channel and host aggregation | Integration | Complete | ADR-0006 |
 | 52 | 049 | Version coexistence and track-package mismatch | Integration | Complete | ADR-0006 |
-| 53 | 050 | Castle: race clock, kart registry and tick order | Integration | Ready | ADR-0001, ADR-0003, ADR-0004 |
+| 53 | 050 | Castle: race clock, kart registry and tick order | Integration | Blocked | ADR-0001, ADR-0003, ADR-0004 |
 | 54 | 051 | Castle: laps, ranking and respawn | Integration | Ready | ADR-0004, ADR-0001 |
 | 55 | 052 | Castle: track features and hazards | Integration | Ready | ADR-0002, ADR-0004 |
 | 56 | 053 | Castle: items | Integration | Ready | ADR-0004, ADR-0006 |

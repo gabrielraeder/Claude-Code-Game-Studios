@@ -1,7 +1,7 @@
 # Story 050: Castle: race clock, kart registry and tick order
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Blocked — AC1's Castle half waits on story 042's Castle package (owner decisions on its proposals); every criterion passes on the test track; owner calls open: resync_ticks (D3), proposals adr-0003-s7, adr-0007-s3, adr-0005-sector-coverage
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
@@ -98,3 +98,34 @@
 
 - Depends on: `production/epics/core-rebuild/story-024-kart-determinism-and-budget.md`, `production/epics/core-rebuild/story-032-course-laps-respawn-grid.md`, `production/epics/core-rebuild/story-042-castle-blend-bootstrap.md`
 - Unlocks: `production/epics/core-rebuild/story-051-castle-laps-ranking-respawn.md`, `production/epics/core-rebuild/story-052-castle-features-and-hazards.md`
+
+---
+
+## Held at Blocked (2026-12-10, coordinator)
+
+**Criteria (on the test track, D1):** AC1 tick order passes, Castle half open; AC2 clock passes with D2/D3 (AC2 wording gap at exactly 0.5 s, owner); AC3 registry and determinism passes; AC4 start passes. Story 022 note (contact broadphase on the real course, zero misses vs all pairs) passes on the test track after D5/D6: `RACE050_CONTACT` hits > 0, identical to brute force. Story 023 note met as D4. Story 020 note (mirrored wobble) passes, golden unchanged.
+
+**Evidence:** `production/qa/evidence/core-rebuild-story-050/README.md` (gates, revise/gates, mutation 15/15 + revise 7/7, stamp of 25 files). Final gates on 6850bf44: unit 1562/0, race 26/0, kart 9/0, course 44/3 (the 3 are TD-029, story 034), networking 27/0, drive_test 9/0, pipeline 146/0, core_greps, native_exit_safety, regression 11/11, golden hash unchanged. Run result: N/A, RaceMain has no visual surface and is not the main scene (story 063 owes the screenshot).
+
+**Reviews:** LP-CODE-REVIEW CONCERNS (LP1-LP11), QL-TEST-COVERAGE GAPS (G1-G13), engine check no defects; every item fixed in revise (aa615c8f .. 5f17c155) except LP11 line endings (config, owner) and G7 (deferred to story 054, note there).
+
+**Deviations:** D1 test track for Castle; D2 backwards snap holds the target tick; D3 exact 0.5 s hitch catches up under shipped NetConfig (owner: `resync_ticks` <= 26 or reword AC2); D4 remote contact key from local CourseProgress on the drawn pose (proposal `docs/architecture/proposals/adr-0007-s3-set-remote-teleported-mask.md`); D5 off-course karts unkeyed (proposal `adr-0003-s7-off-course-contact-key.md`); D6 test track gates densified to 37 (f81e54ae; Castle's equivalent check is proposal `adr-0005-sector-coverage-and-metric.md`); D7 start levels for local slots only until story 054. Defects found in Complete stories' scope: none in code (the contact miss was test-track data).
+
+**To finish:** when story 042's Castle package imports, run the race suite and the course coverage check on Castle and close.
+
+## Calls beyond the design
+
+Each kept 2026-12-10 (Claude, under owner delegation; for owner review).
+- D1-D7 above.
+- Start windows counted in whole ticks, `floor(w * 60 + 1e-9)`; the GO tick's own row counts as pressed at GO; not holding throttle at GO gives level 0; a slot never held gets no decision (`native/src/race/race_sim.cpp` decide_start).
+- `go_tick = round(start_countdown_time / SIM_DT)` from slot 0's vehicle (`src/race_main.gd`).
+- PROG_DISTANCE is the continuous race distance (negative on the grid); the contact key reduces it modulo the lap length (`kart_contact_solver.cpp`).
+- CourseProgress is told "safe" whenever a kart is grounded (respawn rules are story 051's).
+- Remote progress: relocated on first eligible sample and on the teleport bit, stepped with `safe` false; a remote that is not contact-eligible loses tracking.
+- `mark_resynced(mask, next_tick)` sets the drop window from the first tick after the jump; `next_tick` is a required argument.
+- A failed relocate in `place()` leaves the slot unkeyed (`progress_lost`) and retried quietly each tick (`relocate_search_quiet`, C++ only).
+- `KartRegistry` per-consumer seed `hash([race_seed, slot, system_id])`, consumers bot and items; out-of-range `rng()` returns null, `role()` returns `NO_ROLE` (-1).
+- `RaceClock` clamps catch_up to at least 1 and resync to at least 0; `start(first_tick)` resets every counter.
+- RaceMain exports `self_crossing` (no authoring field yet, story 029) and seams `remotes` / `remote_view_delay = 0.0` (story 056 owns the value); EVENT_CAPACITY 64, DEFAULT_SEED 50 named constants.
+- Test track gate fan: a bisector gate per corner plus turned gates 4 m apart (cos ratio >= 0.92), widths 2*7/cos(a) + 0.2 m, a respawn 15 m behind each gate (`tools/blender/make_test_track.py`).
+- 34 MB of mutation logs retained in the evidence (owner may trim).
