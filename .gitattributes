@@ -53,3 +53,8 @@ tools/parity/*.json text eol=lf
 tests/integration/parity/new_kart_adapter.gd text eol=lf
 tools/parity/trace_pilot.gd text eol=lf
 production/qa/evidence/core-rebuild-story-026/gate-final/*.csv text eol=lf
+
+# GDScript (story 050 review LP11, decided 2026-12-10 under owner delegation). Every .gd in the index is
+# already LF; this pins the checkout so scripts whose raw bytes are hashed or compared do not change on a
+# CRLF checkout.
+*.gd text eol=lf
