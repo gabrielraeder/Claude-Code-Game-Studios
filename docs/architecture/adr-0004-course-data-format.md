@@ -306,7 +306,7 @@ Lap & Position reads these after the call. There are no signals on the per-tick 
   - Rejected: `distance` only (a remote kart can rank one place wrong for a tick at the line); `max_lap` (a kart that reversed over the line would rank ahead of a kart with more `distance`).
 - The wrong-way flag plays no part in ranking.
 - Ties are broken by `RacerRegistry` slot on every PC.
-- Remote karts are ranked from the wire's `lap` and `distance`. **Wire meaning only, here:** `lap` is a u8, and `distance` is a signed distance that is negative on the grid and continuous across laps (the encoding is ADR-0006's; float32 `distance` resolves about 2 mm at 16 km). Receivers never recompute a remote kart's progress.
+- Remote karts are ranked from the wire's `lap` and `distance`. **Wire meaning only, here:** `lap` is a u8, and `distance` is a signed distance that is negative on the grid and continuous across laps (the encoding is ADR-0006's; float32 `distance` resolves about 2 mm at 16 km). Receivers never recompute a remote kart's progress. *(Note 2026-12-10, Claude under owner delegation; for owner review: until the wire carries `lap` (story 056), receivers rank a remote kart on the `lap` and `distance` of a local `CourseProgress` run on its drawn pose, ADR-0007 v2.2 stage 5, as stories 050 (D4) and 051 built; the wire values above replace it then.)*
 
 **Kart-pair broadphase.** Kart Physics' broadphase on route distance uses `distance`.
 

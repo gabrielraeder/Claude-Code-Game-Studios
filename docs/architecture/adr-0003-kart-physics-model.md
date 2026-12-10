@@ -469,7 +469,7 @@ This section ports the frozen owner-authoritative model (`main.gd` `_resolve_kar
 - **Frozen mode (GDD P6).** `BodyState.mode` is `ACTIVE` or `FROZEN`. Fall & Respawn sets it with `set_frozen(true)` when a sink or fall starts, and clears it on respawn.
   - While FROZEN, `step` runs no integration, no queries and no contacts.
   - `speed`, `velocity`, `knock` and `pending_push` are held at zero, and the snapshot is still written each tick.
-  - **Fall & Respawn owns the rule for that time:** sink progress, the fall pose (written through `place`) and the respawn timing.
+  - **Fall & Respawn owns the rule for that time:** sink progress, the fall (the body's own FROZEN step, v5 below: no `place`, no `teleported` during the drop) and the respawn timing.
   - Received bumps are dropped while FROZEN.
   - Every place where the frozen kart's state is touched during a sink or fall (`kart_sim.gd` `tick()` top, `_respawn`) moves to Fall & Respawn.
   - **Amended v5 (decided 2026-12-10; Accepted 2026-12-10, Claude, under owner delegation; for owner review; Kart Physics GDD P6 = B, story 051 Q4).** A sinking or falling kart's body is in the `FROZEN` mode, set and cleared by Fall & Respawn. This refines the bullets above:

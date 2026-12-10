@@ -280,8 +280,8 @@ two stacked refusals the restore is 0, never more keys than the kart had. Refere
 `LapCounter.max_lap`) and `new_lap` (per tick: a valid forward line crossing reached a lap above
 `max_lap`, the frozen `LapCounter._reached_new_lap`). Lap & Position consumes them and owns lap times,
 finish and ranking events. Lap count per race is **not** Course Data: the frozen value is
-`lap_count = 3` on both tracks (`castle_circuit.tres`, `dungeon_depths.tres`); on the new core it lives
-in the `TrackDef` catalog or Race Flow (INTENT UNKNOWN which; see Open decisions).
+`lap_count = 3` on both tracks (`castle_circuit.tres`, `dungeon_depths.tres`). **Decided (owner, 2026-12-10):** on the new core
+the lap count comes from race setup, default **4** (`RaceRules.default_lap_count`, Lap & Position GDD).
 
 #### 3.3.3 Wrong way
 
@@ -296,8 +296,8 @@ The two distances are not chosen yet (story 023 sets them, ADR-0004 §2).
 
 #### 3.3.4 Ranking
 
-Finished karts by finish time; the rest by `distance`, descending; ties by `RacerRegistry` slot
-(ADR-0004 §5). The frozen equivalent is `(lap − 1) × length + track_s` (`main.gd _rank_key`, per
+Finished karts by finish tick; the rest by current `lap`, then `distance`, descending; ties by `RacerRegistry` slot
+(ADR-0004 §5 v3.5, accepted 2026-12-10; Lap & Position GDD). The frozen equivalent is `(lap − 1) × length + track_s` (`main.gd _rank_key`, per
 ADR-0004 Context). Because `distance` on a branch comes from `s_main` (interpolated fork → merge by the
 along fraction), a kart on a shorter shortcut shows progress advancing *faster than its speed* while it
 is on the shortcut — the frozen behaviour (`branch_distance_for_s`), smoothed by the rate cap (§4.3).
