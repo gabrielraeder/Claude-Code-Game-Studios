@@ -77,8 +77,7 @@ func _initialize() -> void:
 		info["string"], OS.is_debug_build(), OS.get_name(), OS.get_processor_name().strip_edges(),
 		OS.get_processor_count(), TRACK, KARTS, WARMUP_TICKS, _ticks])
 	# G7: which DLL ran (the build marker tools/build_native.sh writes; compare with addons/dogworks_core/bin/build_hash.txt).
-	_lines.append("INFO dll_target=%s dll_build_hash=%s debug_seams=%s" % [DogworksCore.build_target(), DogworksCore.build_hash(),
-		ClassDB.class_has_method(&"RaceSim", &"debug_course_progress")])
+	_lines.append("INFO dll_target=%s dll_build_hash=%s" % [DogworksCore.build_target(), DogworksCore.build_hash()])
 	var hook: Hook = Hook.new()
 	hook.tool_ref = weakref(self)
 	root.add_child(hook)
