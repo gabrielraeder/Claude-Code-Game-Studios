@@ -12,6 +12,7 @@ Owner decision 2026-12-05: ADR amendments are written here as proposal files; th
 | [adr-0004-per-track-first-corner.md](adr-0004-per-track-first-corner.md) | ADR-0004 §14 | Per-track first-corner waiver for the frozen legacy tracks (Castle 35.0 m, Dungeon 21.2 m) in one hashed file; story 042 D5, blocks story 042 AC2. |
 | [adr-0005-i9-wall-route-distance.md](adr-0005-i9-wall-route-distance.md) | ADR-0005 §5 I9 | Per-track `wall_route_max_dist_m` for the legacy tracks (Castle 71 m, wide openings up to 70.51 m); story 042 D7, blocks story 042 AC2. |
 | [adr-0005-i16-shared-edge-miss.md](adr-0005-i16-shared-edge-miss.md) | ADR-0005 §5 I16 | I16 takes the highest of five casts (±1 mm) so a ray on a shared deck edge cannot read the floor as a step; engine-programmer measurement of the run-time probe; story 042 D8, blocks story 042 AC2. |
+| [adr-0003-s7-off-course-contact-key.md](adr-0003-s7-off-course-contact-key.md) | ADR-0003 §7 | An off-course kart (held `distance`, ADR-0004 §4) gets no broadphase key (NaN) and is tested against every kart; test track missed 2-6 contacts per tick from tick 270; story 050 D5. |
 
 ## Note: I3 gap (no separate proposal)
 
