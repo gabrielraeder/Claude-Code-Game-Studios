@@ -24,6 +24,10 @@ double KartContactSolver::window() const {
 	return window_;
 }
 
+void KartContactSolver::set_self_crossing(bool p_self_crossing) {
+	self_crossing = p_self_crossing;
+}
+
 void KartContactSolver::set_broadphase(bool p_enabled) {
 	broadphase = p_enabled;
 }
@@ -197,7 +201,7 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
 			if (!ka.local && !kb.local) {
 				continue;
 			}
-			if (!broadphase || !ka.key_valid || !kb.key_valid || kb.key - ka.key <= window_) {
+			if (!broadphase || self_crossing || !ka.key_valid || !kb.key_valid || kb.key - ka.key <= window_) {
 				mark(order[(size_t)a], order[(size_t)b]);
 			} else if (ka.key_valid && kb.key_valid && lap_length > 0.0 && ka.key + lap_length - kb.key <= window_) {
 				// Across the lap end: the front of the sorted list is close to its back.

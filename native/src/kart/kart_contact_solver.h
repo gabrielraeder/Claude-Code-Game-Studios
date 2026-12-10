@@ -70,6 +70,9 @@ public:
 	double window() const;
 	/// Test seam: false makes `resolve` test every captured pair (the brute force the broadphase is checked against).
 	void set_broadphase(bool p_enabled);
+	/// Load time (story 050, ADR-0003 section 7 item 4): true on a course whose path crosses itself (a figure eight), where
+	/// course distance says nothing about world distance, so every pair is tested. False by default.
+	void set_self_crossing(bool p_self_crossing);
 	/// Lap length (m) the course distance wraps at; 0 (the default, no course loaded) means no wrap.
 	void set_lap_length(double p_lap_length);
 
@@ -142,6 +145,7 @@ private:
 	double bot_push_mult = 1.0;
 	double lap_length = 0.0;
 	bool broadphase = true;
+	bool self_crossing = false;
 	int64_t candidates_ = 0;
 	int64_t hits_ = 0;
 	std::array<ContactBump, CONTACT_MAX_EVENTS> events_{};

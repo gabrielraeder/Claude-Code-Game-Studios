@@ -73,10 +73,15 @@ Dictionary body_packed(const Variant &p_vehicle, const Variant &p_config) {
 }
 
 /// The DriveState setup Dictionary of one slot. Load time only (allocates).
-Dictionary drive_packed(const Variant &p_vehicle, const Variant &p_surfaces) {
+Dictionary drive_packed(const Variant &p_vehicle, const Variant &p_surfaces, bool p_mirror = false) {
 	Dictionary packed;
 	packed["vehicle"] = p_vehicle;
 	packed["surfaces"] = p_surfaces;
+	// Story 050 (story 020 owner decision): the course mirror flips the rubble wobble sign. Absent when false, so an
+	// unmirrored setup is the same Dictionary as before.
+	if (p_mirror) {
+		packed["mirror"] = true;
+	}
 	return packed;
 }
 
@@ -293,6 +298,11 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("slot_surface_id", "slot"), &RaceSim::slot_surface_id);
 	ClassDB::bind_method(D_METHOD("collision_usec"), &RaceSim::collision_usec);
 
+	ClassDB::bind_method(D_METHOD("start_progress", "slot", "grid_index"), &RaceSim::start_progress);
+	ClassDB::bind_method(D_METHOD("has_course"), &RaceSim::has_course);
+	ClassDB::bind_method(D_METHOD("mark_resynced", "slot_mask"), &RaceSim::mark_resynced);
+	ClassDB::bind_method(D_METHOD("is_mirrored"), &RaceSim::is_mirrored);
+	ClassDB::bind_method(D_METHOD("course_lap_length"), &RaceSim::course_lap_length);
 #ifdef DEBUG_ENABLED
 	// Test seams: bound only in the debug DLL (LP 5, engine A6). The release DLL does not expose them.
 	ClassDB::bind_method(D_METHOD("debug_emit_event", "slot", "kind", "payload"), &RaceSim::debug_emit_event);
@@ -321,7 +331,7 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 	for (int64_t i = 0; i < keys.size(); i++) {
 		const Variant key = keys[i];
 		const String name = key.get_type() == Variant::STRING || key.get_type() == Variant::STRING_NAME ? String(key) : String();
-		if (name != "schema_version" && name != "slot_count" && name != "slot_roles" && name != "seeds" && name != "event_capacity" && name != "slot_vehicles" && name != "config" && name != "surfaces" && name != "walls" && name != "query") {
+		if (name != "schema_version" && name != "slot_count" && name != "slot_roles" && name != "seeds" && name != "event_capacity" && name != "slot_vehicles" && name != "config" && name != "surfaces" && name != "walls" && name != "query" && name != "mirror" && name != "self_crossing" && name != "course") {
 			return String("setup: unknown key ") + String(key);
 		}
 	}
@@ -369,7 +379,39 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 	if (capacity < 1 || capacity > rl::MAX_EVENT_CAPACITY) {
 		return String("setup.event_capacity: must be in 1..") + String::num_int64(rl::MAX_EVENT_CAPACITY) + ", got " + String::num_int64(capacity);
 	}
-	return body_setup_problem(p_packed, roles);
+	problem = body_setup_problem(p_packed, roles);
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	// Story 050: the optional course keys. `mirror` and `self_crossing` are bools; `course` is a built, configured
+	// CourseRuntime and needs the body keys (stage 4 runs its progress on the bodies).
+	if (p_packed.has("mirror")) {
+		problem = check_key(p_packed, "mirror", Variant::BOOL);
+		if (!problem.is_empty()) {
+			return problem;
+		}
+	}
+	if (p_packed.has("self_crossing")) {
+		problem = check_key(p_packed, "self_crossing", Variant::BOOL);
+		if (!problem.is_empty()) {
+			return problem;
+		}
+	}
+	if (p_packed.has("course")) {
+		problem = check_key(p_packed, "course", Variant::OBJECT);
+		if (!problem.is_empty()) {
+			return problem;
+		}
+		const Variant course_value = p_packed.get("course", Variant());
+		CourseRuntime *course = Object::cast_to<CourseRuntime>(course_value.get_validated_object());
+		if (course == nullptr || !course->is_built() || !course->is_configured()) {
+			return "setup.course: must be a built CourseRuntime with its tuning loaded (reload_config)";
+		}
+		if (!p_packed.has("slot_vehicles")) {
+			return "setup.course: needs the body keys (slot_vehicles, config, surfaces, walls, query)";
+		}
+	}
+	return String();
 }
 
 Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
@@ -410,6 +452,7 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 		sim->payload_buf[b].fill(0.0f);
 		sim->write_snapshots(sim->snap_buf[b].ptrw(), -1);
 	}
+	sim->mirrored = p_packed.has("mirror") && (bool)p_packed.get("mirror", Variant());
 	if (p_packed.has("slot_vehicles")) {
 		const Array vehicles = p_packed.get("slot_vehicles", Variant());
 		const Variant config = p_packed.get("config", Variant());
@@ -435,7 +478,7 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 			const Variant vehicle = vehicles[s];
 			// One body and one drive state per slot, each started at the origin (the start grid places them).
 			sim->bodies[(size_t)s] = KartBody::create(body_packed(vehicle, config));
-			sim->drives[(size_t)s] = DriveState::create(drive_packed(vehicle, surfaces));
+			sim->drives[(size_t)s] = DriveState::create(drive_packed(vehicle, surfaces, sim->mirrored));
 			ERR_FAIL_COND_V_MSG(sim->bodies[(size_t)s].is_null() || sim->drives[(size_t)s].is_null(), Ref<RaceSim>(), "RaceSim.create: a slot's body or drive state could not be built");
 			// The course wall table (TD-020). validate_packed already ran the checks set_wall_attrs runs (the table and this
 			// slot's E-24), so this cannot refuse; the sim is not yet registered or built if it ever did, and its destructor
@@ -457,10 +500,24 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 				reach = std::max(reach, v.bump_half_length + v.bump_radius);
 			}
 		}
-		// Lap length (the broadphase wrap) and the course's self_crossing flag are not wired until story 050 (owner 2026-12-04,
-		// story 022 review O2): until then the key does not wrap and the window is always used.
 		if (any_body != nullptr) {
 			sim->contact.configure(reach, any_body->config_params().broadphase_margin, any_body->config_params().bot_push_mult);
+		}
+		// Story 050 (owner 2026-12-04, story 022 review O2): the broadphase wraps at the course lap length, and a self-crossing
+		// course tests every pair (ADR-0003 section 7 item 4). Without a course the key does not wrap.
+		sim->contact.set_self_crossing(p_packed.has("self_crossing") && (bool)p_packed.get("self_crossing", Variant()));
+		if (p_packed.has("course")) {
+			const Variant course_value = p_packed.get("course", Variant());
+			sim->course = Ref<CourseRuntime>(Object::cast_to<CourseRuntime>(course_value.get_validated_object()));
+			sim->contact.set_lap_length(sim->course->lap_length());
+			sim->progress_states.resize((size_t)sim->slot_count_);
+			for (int64_t s = 0; s < sim->slot_count_; s++) {
+				if (sim->bodies[(size_t)s].is_valid()) {
+					sim->progress_states[(size_t)s].instantiate();
+					// A known sector until place() or start_progress() puts the kart somewhere (grid slot 0 is always baked).
+					sim->course->init_grid_progress(sim->progress_states[(size_t)s], 0);
+				}
+			}
 		}
 		sim->with_bodies = true;
 	}
@@ -507,6 +564,8 @@ void RaceSim::release_buffers() {
 		}
 	}
 	bodies.clear();
+	progress_states.clear();
+	course.unref();
 	drives.clear();
 	remote_shapes.clear();
 	remote_has_shape.clear();
@@ -704,6 +763,11 @@ void RaceSim::step_drive(const PackedFloat32Array &p_driver_input_packed) {
 			if (slots[(size_t)s].held) {
 				hook_start_logic(s, row);
 			} else {
+				if (slots[(size_t)s].start_armed) {
+					// Race start (story 050): GO is the first unheld tick after place(); this row counts as pressed at GO.
+					track_start_input(s, row);
+					decide_start(s);
+				}
 				hook_drive(s, row);
 			}
 		} else if (role == rl::ROLE_BOT) {
@@ -886,8 +950,53 @@ void RaceSim::hook_drive(int64_t p_slot, const float *p_row) {
 	drive.drive_native(p_row, body.get_surface_id(), DogworksCore::SIM_DT);
 }
 /// Hook, stage 3: DriveState start logic for a held slot (start boost, Driving & Drift 3.1.9). Filled by stories 016 to 020; story 011 is the speed law only.
-void RaceSim::hook_start_logic(int64_t p_slot, const float *) {
+void RaceSim::hook_start_logic(int64_t p_slot, const float *p_row) {
 	slots[(size_t)p_slot].start_rows += 1;
+	if (slots[(size_t)p_slot].start_armed) {
+		slots[(size_t)p_slot].start_held = true;
+		track_start_input(p_slot, p_row);
+	}
+}
+
+void RaceSim::track_start_input(int64_t p_slot, const float *p_row) {
+	SlotState &st = slots[(size_t)p_slot];
+	// Accelerate is a throttle above 0 (the driver row's DRIVER_THROTTLE, 0..1).
+	const bool down = p_row[rl::DRIVER_THROTTLE] > 0.0f;
+	if (down && !st.throttle_down) {
+		st.press_tick = current_tick;
+	}
+	st.throttle_down = down;
+}
+
+void RaceSim::decide_start(int64_t p_slot) {
+	SlotState &st = slots[(size_t)p_slot];
+	const bool was_held = st.start_held;
+	st.start_armed = false;
+	st.start_held = false;
+	// A slot that was never held since place() had no countdown: no start decision (tests and debug placement drive at once).
+	if (!was_held || !with_bodies) {
+		return;
+	}
+	// Driving & Drift 3.1.9: the level from when accelerate was last pressed, if it is still held at GO; pressed and held
+	// earlier than the ok window is a stall; not held at GO is level 0. Windows compare in whole ticks (a window of w s
+	// admits floor(w / SIM_DT + 1e-9) ticks), so 0.15 s is exactly 9 ticks and not lost to rounding.
+	int64_t level = 0;
+	bool stalled = false;
+	if (st.throttle_down && st.press_tick >= 0) {
+		const dk::VehicleParams &v = bodies[(size_t)p_slot]->vehicle_params();
+		const int64_t elapsed = current_tick - st.press_tick;
+		const double hz = (double)DogworksCore::SIM_HZ;
+		if (elapsed <= (int64_t)std::floor(v.start_perfect_window * hz + 1e-9)) {
+			level = 3;
+		} else if (elapsed <= (int64_t)std::floor(v.start_good_window * hz + 1e-9)) {
+			level = 2;
+		} else if (elapsed <= (int64_t)std::floor(v.start_ok_window * hz + 1e-9)) {
+			level = 1;
+		} else {
+			stalled = true;
+		}
+	}
+	drives[(size_t)p_slot]->apply_start_native(level, stalled);
 }
 /// Hook, stage 3: native bot decisions and bot item use. Filled by story 054.
 void RaceSim::hook_bot_decision(int64_t p_slot) {
@@ -902,11 +1011,13 @@ void RaceSim::hook_integrate_body(int64_t p_slot) {
 	KartBody &body = *bodies[(size_t)p_slot].ptr();
 	// Events accumulate and are never auto-cleared: clear once per tick, before the step (story 010 review).
 	body.clear_events();
+	const Vector3 before = body.get_position();
 	body.step_intent(drives[(size_t)p_slot]->get_intent(), query, current_t);
 	collision_scratch += body.take_collision_usec();
 	float row[rl::SNAP_STRIDE];
 	body.write_row(row);
 	take_body_row(p_slot, row);
+	slots[(size_t)p_slot].moved = (double)(body.get_position() - before).length();
 }
 
 /// Reads the pose, velocity, speed, surface, events, grounded and hop_airborne fields of a body row into the slot. The flags,
@@ -924,7 +1035,18 @@ void RaceSim::take_body_row(int64_t p_slot, const float *p_row) {
 	st.hop_airborne = p_row[rl::SNAP_HOP_AIRBORNE];
 }
 /// Hook, stage 4: CourseProgress update for the slot just stepped. Filled by the progress stories (051-053).
-void RaceSim::hook_progress_update(int64_t) {}
+void RaceSim::hook_progress_update(int64_t p_slot) {
+	if (course.is_null()) {
+		return;
+	}
+	// Story 050: the CourseProgress cursor update (ADR-0004 section 4) after the slot's body step; the grounded flag is the
+	// "safe" report (respawn rules are story 051). PROG_DISTANCE is the continuous race distance (negative on the grid, lap
+	// length added per lap); the contact broadphase reduces it modulo the lap length. Laps and rank stay with story 051.
+	SlotState &st = slots[(size_t)p_slot];
+	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
+	course->progress(p, st.position, st.moved, st.grounded > 0.5f, current_tick, p_slot);
+	st.prog[rl::PROG_DISTANCE] = p->get_distance();
+}
 /// Hook, stage 6: kart-vs-kart contact (stories 022 and 023).
 void RaceSim::hook_contact() {
 	if (!with_bodies) {
@@ -998,6 +1120,11 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 		bodies[(size_t)p_slot]->set_last_teleport_tick(current_tick + 1);
 		// Race start and respawn reset the drive state (story 012 criterion 2).
 		drives[(size_t)p_slot]->reset();
+		if (course.is_valid()) {
+			// Keep the cursor on a sector of this course at the new pose (start_progress then sets the grid state).
+			course->relocate_search(progress_states[(size_t)p_slot], Vector3(pose[0], pose[1], pose[2]));
+			st.prog[rl::PROG_DISTANCE] = progress_states[(size_t)p_slot]->get_distance();
+		}
 		float row[rl::SNAP_STRIDE];
 		bodies[(size_t)p_slot]->write_row(row);
 		take_body_row(p_slot, row);
@@ -1008,11 +1135,62 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 	st.velocity = Vector3();
 	st.speed = 0.0f;
 	st.teleported_pending = true;
+	// Story 050: arm the race start; it is decided at the first unheld drive row after a held one (Driving & Drift 3.1.9).
+	st.start_armed = true;
+	st.start_held = false;
+	st.throttle_down = false;
+	st.press_tick = -1;
 	// Write the slot's row into the published snapshot now (between ticks only), so snapshots() shows the pose and the
 	// teleported flag before the next tick. A consumer holding the array keeps the old row (one copy is paid; the start grid
 	// is not a per-tick path). The row's tick field keeps the published tick.
 	const int64_t row_tick = (int64_t)snap_buf[published].ptr()[p_slot * rl::SNAP_STRIDE + rl::SNAP_TICK];
 	write_snapshot_row(snap_buf[published].ptrw() + p_slot * rl::SNAP_STRIDE, p_slot, row_tick);
+}
+
+bool RaceSim::start_progress(int64_t p_slot, int64_t p_grid_index) {
+	ERR_FAIL_COND_V_MSG(!built, false, "RaceSim.start_progress: the object is not built");
+	ERR_FAIL_COND_V_MSG(phase != 0, false, "RaceSim.start_progress: allowed only between end_tick and the next begin_tick");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, false, "RaceSim.start_progress: slot out of range");
+	ERR_FAIL_COND_V_MSG(course.is_null(), false, "RaceSim.start_progress: the setup has no course");
+	ERR_FAIL_COND_V_MSG(progress_states[(size_t)p_slot].is_null(), false, "RaceSim.start_progress: a remote slot has no progress");
+	if (!course->init_grid_progress(progress_states[(size_t)p_slot], p_grid_index)) {
+		return false;
+	}
+	slots[(size_t)p_slot].prog[rl::PROG_DISTANCE] = progress_states[(size_t)p_slot]->get_distance();
+	return true;
+}
+
+void RaceSim::mark_resynced(int64_t p_slot_mask) {
+	RS_GUARD_BUILT("mark_resynced");
+	ERR_FAIL_COND_MSG(phase != 0, "RaceSim.mark_resynced: allowed only between end_tick and the next begin_tick");
+	ERR_FAIL_COND_MSG(p_slot_mask < 0 || (p_slot_mask >> slot_count_) != 0, "RaceSim.mark_resynced: the mask names a slot out of range");
+	for (int64_t s = 0; s < slot_count_; s++) {
+		ERR_FAIL_COND_MSG(((p_slot_mask >> s) & 1) != 0 && roles[(size_t)s] == rl::ROLE_REMOTE, "RaceSim.mark_resynced: the mask names a remote slot");
+	}
+	for (int64_t s = 0; s < slot_count_; s++) {
+		if (((p_slot_mask >> s) & 1) == 0) {
+			continue;
+		}
+		slots[(size_t)s].teleported_pending = true;
+		if (with_bodies) {
+			bodies[(size_t)s]->set_last_teleport_tick(current_tick + 1);
+		}
+	}
+}
+
+bool RaceSim::has_course() const {
+	ERR_FAIL_COND_V_MSG(!built, false, "RaceSim.has_course: the object is not built");
+	return course.is_valid();
+}
+
+bool RaceSim::is_mirrored() const {
+	ERR_FAIL_COND_V_MSG(!built, false, "RaceSim.is_mirrored: the object is not built");
+	return mirrored;
+}
+
+double RaceSim::course_lap_length() const {
+	ERR_FAIL_COND_V_MSG(!built, 0.0, "RaceSim.course_lap_length: the object is not built");
+	return course.is_valid() ? course->lap_length() : 0.0;
 }
 
 void RaceSim::hold(int64_t p_slot_mask) {

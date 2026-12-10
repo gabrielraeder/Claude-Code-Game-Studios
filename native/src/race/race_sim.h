@@ -7,6 +7,8 @@
 /// stories named on each hook fill them.
 
 #include "collision/collision_query.h"
+#include "course/course_progress.h"
+#include "course/course_runtime.h"
 #include "drive/drive_state.h"
 #include "kart/kart_body.h"
 #include "kart/kart_contact_solver.h"
@@ -143,6 +145,24 @@ public:
 	/// GDScript: `hold(slot_mask: int) -> void`. Bit i holds slot i from the next `begin_tick`: it does not integrate, but
 	/// its driver row still reaches the start-logic hook. Persists until the next `hold`. Not the FROZEN state. Local and bot slots only.
 	void hold(int64_t p_slot_mask);
+	/// GDScript: `start_progress(slot: int, grid_index: int) -> bool`. Between ticks only, with a course (story 050). Resets the
+	/// slot's CourseProgress to grid pose `grid_index` (`CourseRuntime.init_grid_progress`: lap 0, distance = s - lap_length) and
+	/// writes that distance into the progress state of record. Call it after `place()` puts the kart on the same grid pose.
+	/// False (refused) without a course, for a remote slot or a grid index outside [0, 12). Example:
+	///     sim.place(slot, pose_packed); sim.start_progress(slot, grid_index)
+	bool start_progress(int64_t p_slot, int64_t p_grid_index);
+	/// GDScript: `has_course() -> bool`. True when the setup carried a `course` (stage 4 then runs CourseProgress per stepped slot).
+	bool has_course() const;
+	/// GDScript: `mark_resynced(slot_mask: int) -> void`. Between ticks only (story 050, ADR-0001 section 5): after the race clock
+	/// jumped over skipped ticks, each local or bot slot in the mask holds its state and its next snapshot carries `teleported`
+	/// (its body's last teleport tick becomes the next tick, so bumps detected against the old pose are dropped). Unlike `place()`
+	/// it resets nothing: speed, drive state and progress are kept. Remote slots in the mask are refused. Example:
+	///     sim.mark_resynced(registry.simulated_mask())
+	void mark_resynced(int64_t p_slot_mask);
+	/// GDScript: `is_mirrored() -> bool`. The setup's `mirror` key (false when absent).
+	bool is_mirrored() const;
+	/// GDScript: `course_lap_length() -> float`. The course lap length the contact broadphase wraps at (0 without a course).
+	double course_lap_length() const;
 
 	// ---- Outputs (double-buffered; see the class doc) ----
 
@@ -291,6 +311,15 @@ private:
 		int64_t remote_pose_tick = 0;
 		/// Progress state of record (distance, lap, rank, flags), in doubles. `end_tick` projects it into the float progress buffer.
 		double prog[dogworks::race::PROG_STRIDE] = {};
+		/// Race start (story 050, Driving & Drift 3.1.9): armed by place(); `start_held` once a held tick's driver row reached
+		/// the start logic; the accelerate state and the tick of its last rising edge (-1: never pressed). The first unheld drive
+		/// row of an armed slot that was held decides the start level and calls DriveState::apply_start_native.
+		bool start_armed = false;
+		bool start_held = false;
+		bool throttle_down = false;
+		int64_t press_tick = -1;
+		/// Distance (m) the body moved in its last step (CourseProgress `moved`).
+		double moved = 0.0;
 		int64_t drive_rows = 0;
 		int64_t start_rows = 0;
 		int64_t integrated = 0;
@@ -358,6 +387,14 @@ private:
 	std::vector<Ref<DriveState>> drives;
 	/// The setup's query, shared with the caller (RaceSim never disposes it).
 	Ref<CollisionQuery> query;
+	/// The setup's optional course (story 050): shared with the caller, never disposed here. One CourseProgress per body slot.
+	Ref<CourseRuntime> course;
+	std::vector<Ref<CourseProgress>> progress_states;
+	bool mirrored = false;
+	/// Records one driver row's accelerate edge into the slot's start state. Per tick.
+	void track_start_input(int64_t p_slot, const float *p_row);
+	/// Decides the start level of an armed slot at its first unheld drive row and applies it through its DriveState. Per tick.
+	void decide_start(int64_t p_slot);
 	/// Microseconds of CollisionQuery time this tick (scratch) and in the last completed tick (published by end_tick).
 	double collision_scratch = 0.0;
 	double collision_published = 0.0;
