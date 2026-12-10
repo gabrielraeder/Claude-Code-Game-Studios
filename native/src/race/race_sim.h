@@ -117,10 +117,9 @@ public:
 	/// progress. With bodies, per slot: `KartBody::clear_events()`, `step_intent` with the slot's DriveState intent at t, then
 	/// `write_row`, whose pose, velocity and speed become the slot's snapshot state. Hook filled by stories 013-015, 021.
 	void step_bodies();
-	/// GDScript: `set_remote(remote_snaps_packed: PackedFloat32Array, contact_eligible_mask: int) -> void`. Stage 5. One row
-	/// of REMOTE_STRIDE floats per REMOTE slot in slot order, copied into native structs (the array is not kept). Bit i of the
-	/// mask makes slot i contact-eligible; a bit for a slot that is not remote refuses the call.
-	/// GDScript: `set_remote(remote_snaps_packed, contact_eligible_mask, teleported_mask: int = 0)`. Story 050 (deviation D4):
+	/// GDScript: `set_remote(remote_snaps_packed: PackedFloat32Array, contact_eligible_mask: int, teleported_mask: int = 0) -> void`.
+	/// Stage 5. One row of REMOTE_STRIDE floats per REMOTE slot in slot order, copied into native structs (the array is not kept).
+	/// Bit i of the mask makes slot i contact-eligible; a bit for a slot that is not remote refuses the call. Story 050 (deviation D4):
 	/// with a course, each contact-eligible remote slot runs its own CourseProgress on the drawn pose (relocated by full search
 	/// on its first eligible tick and when bit s of `teleported_mask` is set, RemoteKartView.teleported), and its broadphase key
 	/// is that progress's distance, NaN while off course (as `broadphase_key`). The wire `distance` is not used: an off-course
@@ -292,6 +291,13 @@ public:
 	/// GDScript: `debug_contact_key(slot: int) -> float`. The broadphase key the last contact stage captured the slot with (NaN:
 	/// unkeyed, tested against every kart; also NaN when the slot was not captured). Story 050.
 	double debug_contact_key(int64_t p_slot) const;
+	/// GDScript: `debug_set_relocate_fails(fails: bool) -> void`. Story 050 (LP3): while true, every course relocate by search
+	/// the sim makes (place, the progress retry, remote slots) reports failure, a stand-in for a pose where no sector is usable
+	/// (unreachable on a valid course for a finite pose). Only the debug DLL honours it.
+	/// Example:
+	///     sim.debug_set_relocate_fails(true)
+	///     sim.place(1, RaceMain.pose_packed(pose))  # slot 1 is now unkeyed (debug_contact_key NaN)
+	void debug_set_relocate_fails(bool p_fails);
 
 	RaceSim() = default;
 	~RaceSim();
@@ -327,9 +333,13 @@ private:
 		/// the next eligible sample) and the pose it was last stepped at.
 		bool remote_tracked = false;
 		Vector3 remote_prev_position;
-		/// The broadphase key the last contact stage captured this slot with (NaN: unkeyed or not captured). Story 050; read only
-		/// by `debug_contact_key`.
+		/// The broadphase key the last contact stage captured this slot with (NaN: unkeyed or not captured). Story 050. Debug-only
+		/// state: written by the contact stage (one double store) but read only by the debug seam `debug_contact_key`.
 		double contact_key = 0.0;
+		/// Story 050 (LP3): place() could not relocate the slot's CourseProgress by search, so its cursor is stale. While set,
+		/// `broadphase_key` is NaN and `hook_progress_update` retries the search quietly; a successful search or
+		/// `start_progress` clears it.
+		bool progress_lost = false;
 		/// Progress state of record (distance, lap, rank, flags), in doubles. `end_tick` projects it into the float progress buffer.
 		double prog[dogworks::race::PROG_STRIDE] = {};
 		/// Race start (story 050, Driving & Drift 3.1.9): armed by place(); `start_held` once a held tick's driver row reached
@@ -368,6 +378,9 @@ private:
 	/// Reads `p_row` (a KartBody::write_row result) into the slot's pose, velocity and speed. Per tick.
 	void take_body_row(int64_t p_slot, const float *p_row);
 	void hook_progress_update(int64_t p_slot);
+	/// Story 050 (LP3): `CourseRuntime::relocate_search_quiet` on the slot's CourseProgress (no print: per-tick callers). False
+	/// when no sector is usable at `p_position` (or `debug_set_relocate_fails(true)` on the debug DLL). Needs a course. Per tick.
+	bool relocate_quiet(int64_t p_slot, const Vector3 &p_position);
 	void hook_contact();
 	/// Stage 6 (story 050, deviation D5): the broadphase key of local or bot slot `p_slot`. Without a course: PROG_DISTANCE (stories
 	/// 022-023 behaviour). With a course: NaN (tested against every kart) when the slot has no CourseProgress or it is off course,
@@ -389,11 +402,25 @@ private:
 	bool slot_is_stepped(int64_t p_slot) const;
 	/// Removes this object from the registry and drops the buffers.
 	void release_buffers();
+	/// `create` steps (story 050 LP5 split; load time only, they allocate). `init_slots`: slot count, capacity, roles, role
+	/// counts, seeds and one RandomNumberGenerator per seed. `init_buffers`: every output buffer sized and zero-filled.
+	/// `build_bodies`: one KartBody and DriveState per local or bot slot, remote contact shapes (false when one cannot be
+	/// built). `configure_contact`: the contact window and the self-crossing flag. `wire_course`: the shared CourseRuntime and a
+	/// CourseProgress per body or remote slot (false when grid slot 0 is unusable).
+	void init_slots(const Dictionary &p_packed);
+	void init_buffers();
+	bool build_bodies(const Dictionary &p_packed);
+	void configure_contact(const Dictionary &p_packed);
+	bool wire_course(const Dictionary &p_packed);
 
 	bool built = false;
 	bool registered = false;
 	/// True when the setup carried bodies; `bodies`, `drives` and `query` are then filled (null entries for remote slots).
 	bool with_bodies = false;
+#ifdef DEBUG_ENABLED
+	/// `debug_set_relocate_fails` (debug DLL only).
+	bool debug_relocate_fails = false;
+#endif
 	/// Stages completed in the current tick: 0 between ticks, 1 after begin_tick ... 7 after the 7th stage.
 	int phase = 0;
 	int64_t slot_count_ = 0;

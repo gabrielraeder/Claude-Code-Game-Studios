@@ -111,6 +111,13 @@ bool CourseRuntime::relocate(const Ref<CourseProgress> &p_progress, int64_t p_se
 	return true;
 }
 
+bool CourseRuntime::relocate_search_quiet(const Ref<CourseProgress> &p_progress, const Vector3 &p_position) {
+	if (!built || p_progress.is_null()) {
+		return false;
+	}
+	return dc::relocate_search(tables, p_progress->state(), p_position);
+}
+
 bool CourseRuntime::relocate_search(const Ref<CourseProgress> &p_progress, const Vector3 &p_position) {
 	ERR_FAIL_COND_V_MSG(!built, false, "CourseRuntime.relocate_search: the runtime is not built (use CourseRuntime.create)");
 	ERR_FAIL_COND_V_MSG(p_progress.is_null(), false, "CourseRuntime.relocate_search: the CourseProgress is null");

@@ -324,10 +324,16 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("debug_contact_candidates"), &RaceSim::debug_contact_candidates);
 	ClassDB::bind_method(D_METHOD("debug_contact_hits"), &RaceSim::debug_contact_hits);
 	ClassDB::bind_method(D_METHOD("debug_contact_key", "slot"), &RaceSim::debug_contact_key);
+	ClassDB::bind_method(D_METHOD("debug_set_relocate_fails", "fails"), &RaceSim::debug_set_relocate_fails);
 #endif
 }
 
-String RaceSim::validate_packed(const Dictionary &p_packed) {
+namespace {
+
+// Story 050 (LP5): validate_packed split into one helper per key group; the checks and their order are unchanged.
+
+/// The first key that is not a setup key, or "".
+String unknown_key_problem(const Dictionary &p_packed) {
 	const Array keys = p_packed.keys();
 	for (int64_t i = 0; i < keys.size(); i++) {
 		const Variant key = keys[i];
@@ -336,6 +342,11 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 			return String("setup: unknown key ") + String(key);
 		}
 	}
+	return String();
+}
+
+/// `schema_version`, `slot_count` and `slot_roles`.
+String slots_setup_problem(const Dictionary &p_packed) {
 	String problem = check_key(p_packed, "schema_version", Variant::INT);
 	if (!problem.is_empty()) {
 		return problem;
@@ -364,7 +375,12 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 			return String("setup.slot_roles[") + String::num_int64(i) + "]: must be 0 (local), 1 (bot) or 2 (remote), got " + String::num_int64(roles[i]);
 		}
 	}
-	problem = check_key(p_packed, "seeds", Variant::PACKED_INT64_ARRAY);
+	return String();
+}
+
+/// `seeds` and `event_capacity`.
+String capacity_setup_problem(const Dictionary &p_packed) {
+	String problem = check_key(p_packed, "seeds", Variant::PACKED_INT64_ARRAY);
 	if (!problem.is_empty()) {
 		return problem;
 	}
@@ -380,12 +396,13 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 	if (capacity < 1 || capacity > rl::MAX_EVENT_CAPACITY) {
 		return String("setup.event_capacity: must be in 1..") + String::num_int64(rl::MAX_EVENT_CAPACITY) + ", got " + String::num_int64(capacity);
 	}
-	problem = body_setup_problem(p_packed, roles);
-	if (!problem.is_empty()) {
-		return problem;
-	}
-	// Story 050: the optional course keys. `mirror` and `self_crossing` are bools; `course` is a built, configured
-	// CourseRuntime and needs the body keys (stage 4 runs its progress on the bodies).
+	return String();
+}
+
+/// Story 050: the optional course keys. `mirror` and `self_crossing` are bools; `course` is a built, configured
+/// CourseRuntime and needs the body keys (stage 4 runs its progress on the bodies).
+String course_setup_problem(const Dictionary &p_packed) {
+	String problem;
 	if (p_packed.has("mirror")) {
 		problem = check_key(p_packed, "mirror", Variant::BOOL);
 		if (!problem.is_empty()) {
@@ -415,6 +432,25 @@ String RaceSim::validate_packed(const Dictionary &p_packed) {
 	return String();
 }
 
+} // namespace
+
+String RaceSim::validate_packed(const Dictionary &p_packed) {
+	String problem = unknown_key_problem(p_packed);
+	if (problem.is_empty()) {
+		problem = slots_setup_problem(p_packed);
+	}
+	if (problem.is_empty()) {
+		problem = capacity_setup_problem(p_packed);
+	}
+	if (problem.is_empty()) {
+		problem = body_setup_problem(p_packed, p_packed.get("slot_roles", Variant()));
+	}
+	if (problem.is_empty()) {
+		problem = course_setup_problem(p_packed);
+	}
+	return problem;
+}
+
 Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 	const String problem = validate_packed(p_packed);
 	if (!problem.is_empty()) {
@@ -422,104 +458,17 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 	}
 	Ref<RaceSim> sim;
 	sim.instantiate();
-	sim->slot_count_ = (int64_t)p_packed.get("slot_count", Variant());
-	sim->capacity = (int64_t)p_packed.get("event_capacity", Variant());
-	const PackedInt32Array roles = p_packed.get("slot_roles", Variant());
-	const PackedInt64Array seeds = p_packed.get("seeds", Variant());
-	sim->roles.assign(roles.ptr(), roles.ptr() + roles.size());
-	sim->slots.assign((size_t)sim->slot_count_, SlotState());
-	for (int32_t role : sim->roles) {
-		sim->local_count += role == rl::ROLE_LOCAL ? 1 : 0;
-		sim->remote_count += role == rl::ROLE_REMOTE ? 1 : 0;
-	}
-	for (int64_t i = 0; i < seeds.size(); i++) {
-		sim->seeds.push_back(seeds[i]);
-		Ref<RandomNumberGenerator> rng;
-		rng.instantiate();
-		rng->set_seed((uint64_t)seeds[i]);
-		sim->rngs.push_back(rng);
-	}
-	// Every buffer is sized and zero-filled here (ADR-0007 section 4: no allocation after build).
-	for (int b = 0; b < 2; b++) {
-		sim->snap_buf[b].resize(sim->slot_count_ * rl::SNAP_STRIDE);
-		sim->snap_buf[b].fill(0.0f);
-		sim->prog_buf[b].resize(sim->slot_count_ * rl::PROG_STRIDE);
-		sim->prog_buf[b].fill(0.0f);
-		sim->usec_buf[b].resize(rl::STAGE_COUNT);
-		sim->usec_buf[b].fill(0.0);
-		sim->head_buf[b].resize(sim->capacity * rl::EVENT_HEADER_STRIDE);
-		sim->head_buf[b].fill(0);
-		sim->payload_buf[b].resize(sim->capacity * rl::EVENT_PAYLOAD_MAX);
-		sim->payload_buf[b].fill(0.0f);
-		sim->write_snapshots(sim->snap_buf[b].ptrw(), -1);
-	}
+	sim->init_slots(p_packed);
+	sim->init_buffers();
 	sim->mirrored = p_packed.has("mirror") && (bool)p_packed.get("mirror", Variant());
 	if (p_packed.has("slot_vehicles")) {
-		const Array vehicles = p_packed.get("slot_vehicles", Variant());
-		const Variant config = p_packed.get("config", Variant());
-		const Variant surfaces = p_packed.get("surfaces", Variant());
-		const PackedFloat64Array walls = p_packed.get("walls", Variant());
-		const Variant query_value = p_packed.get("query", Variant());
-		Object *query_object = query_value.get_validated_object();
-		sim->query = Ref<CollisionQuery>(Object::cast_to<CollisionQuery>(query_object));
-		sim->bodies.resize((size_t)sim->slot_count_);
-		sim->drives.resize((size_t)sim->slot_count_);
-		sim->remote_shapes.resize((size_t)sim->slot_count_);
-		sim->remote_has_shape.assign((size_t)sim->slot_count_, 0);
-		for (int64_t s = 0; s < sim->slot_count_; s++) {
-			if (sim->roles[(size_t)s] == rl::ROLE_REMOTE) {
-				// Story 023: a remote kart's contact shape (validate_packed already accepted the entry, so this parse fills it).
-				const Variant vehicle = vehicles[s];
-				if (vehicle.get_type() == Variant::DICTIONARY) {
-					dk::parse_vehicle(vehicle, &sim->remote_shapes[(size_t)s]);
-					sim->remote_has_shape[(size_t)s] = 1;
-				}
-				continue;
-			}
-			const Variant vehicle = vehicles[s];
-			// One body and one drive state per slot, each started at the origin (the start grid places them).
-			sim->bodies[(size_t)s] = KartBody::create(body_packed(vehicle, config));
-			sim->drives[(size_t)s] = DriveState::create(drive_packed(vehicle, surfaces, sim->mirrored));
-			ERR_FAIL_COND_V_MSG(sim->bodies[(size_t)s].is_null() || sim->drives[(size_t)s].is_null(), Ref<RaceSim>(), "RaceSim.create: a slot's body or drive state could not be built");
-			// The course wall table (TD-020). validate_packed already ran the checks set_wall_attrs runs (the table and this
-			// slot's E-24), so this cannot refuse; the sim is not yet registered or built if it ever did, and its destructor
-			// disposes the bodies built so far.
-			sim->bodies[(size_t)s]->set_wall_attrs(walls);
-			sim->drives[(size_t)s]->reset();
+		// The sim is not yet registered or built if a step fails; its destructor disposes the bodies built so far.
+		if (!sim->build_bodies(p_packed)) {
+			return Ref<RaceSim>();
 		}
-		// Story 022: the contact solver's window (GDD 4.17, max over the race's bodies) and bot_push_mult (the config is shared).
-		double reach = 0.0;
-		const KartBody *any_body = nullptr;
-		for (int64_t s = 0; s < sim->slot_count_; s++) {
-			if (sim->bodies[(size_t)s].is_valid()) {
-				const dk::VehicleParams &v = sim->bodies[(size_t)s]->vehicle_params();
-				reach = std::max(reach, v.bump_half_length + v.bump_radius);
-				any_body = sim->bodies[(size_t)s].ptr();
-			} else if (sim->remote_has_shape[(size_t)s] != 0) {
-				// The window spans every kart that can take part (GDD 4.17), remote shapes included (story 023).
-				const dk::VehicleParams &v = sim->remote_shapes[(size_t)s];
-				reach = std::max(reach, v.bump_half_length + v.bump_radius);
-			}
-		}
-		if (any_body != nullptr) {
-			sim->contact.configure(reach, any_body->config_params().broadphase_margin, any_body->config_params().bot_push_mult);
-		}
-		// Story 050 (owner 2026-12-04, story 022 review O2): the broadphase wraps at the course lap length, and a self-crossing
-		// course tests every pair (ADR-0003 section 7 item 4). Without a course the key does not wrap.
-		sim->contact.set_self_crossing(p_packed.has("self_crossing") && (bool)p_packed.get("self_crossing", Variant()));
-		if (p_packed.has("course")) {
-			const Variant course_value = p_packed.get("course", Variant());
-			sim->course = Ref<CourseRuntime>(Object::cast_to<CourseRuntime>(course_value.get_validated_object()));
-			sim->contact.set_lap_length(sim->course->lap_length());
-			sim->progress_states.resize((size_t)sim->slot_count_);
-			for (int64_t s = 0; s < sim->slot_count_; s++) {
-				// Story 050 (D4): remote slots get a CourseProgress too; it follows the drawn pose (remote_progress_update).
-				if (sim->bodies[(size_t)s].is_valid() || sim->roles[(size_t)s] == rl::ROLE_REMOTE) {
-					sim->progress_states[(size_t)s].instantiate();
-					// A known sector until place() or start_progress() puts the kart somewhere (grid slot 0 is always baked).
-					sim->course->init_grid_progress(sim->progress_states[(size_t)s], 0);
-				}
-			}
+		sim->configure_contact(p_packed);
+		if (p_packed.has("course") && !sim->wire_course(p_packed)) {
+			return Ref<RaceSim>();
 		}
 		sim->with_bodies = true;
 	}
@@ -527,6 +476,117 @@ Ref<RaceSim> RaceSim::create(const Dictionary &p_packed) {
 	sim->registered = true;
 	sim->built = true;
 	return sim;
+}
+
+void RaceSim::init_slots(const Dictionary &p_packed) {
+	slot_count_ = (int64_t)p_packed.get("slot_count", Variant());
+	capacity = (int64_t)p_packed.get("event_capacity", Variant());
+	const PackedInt32Array role_values = p_packed.get("slot_roles", Variant());
+	const PackedInt64Array seed_values = p_packed.get("seeds", Variant());
+	roles.assign(role_values.ptr(), role_values.ptr() + role_values.size());
+	slots.assign((size_t)slot_count_, SlotState());
+	for (int32_t role : roles) {
+		local_count += role == rl::ROLE_LOCAL ? 1 : 0;
+		remote_count += role == rl::ROLE_REMOTE ? 1 : 0;
+	}
+	for (int64_t i = 0; i < seed_values.size(); i++) {
+		seeds.push_back(seed_values[i]);
+		Ref<RandomNumberGenerator> rng;
+		rng.instantiate();
+		rng->set_seed((uint64_t)seed_values[i]);
+		rngs.push_back(rng);
+	}
+}
+
+void RaceSim::init_buffers() {
+	// Every buffer is sized and zero-filled here (ADR-0007 section 4: no allocation after build).
+	for (int b = 0; b < 2; b++) {
+		snap_buf[b].resize(slot_count_ * rl::SNAP_STRIDE);
+		snap_buf[b].fill(0.0f);
+		prog_buf[b].resize(slot_count_ * rl::PROG_STRIDE);
+		prog_buf[b].fill(0.0f);
+		usec_buf[b].resize(rl::STAGE_COUNT);
+		usec_buf[b].fill(0.0);
+		head_buf[b].resize(capacity * rl::EVENT_HEADER_STRIDE);
+		head_buf[b].fill(0);
+		payload_buf[b].resize(capacity * rl::EVENT_PAYLOAD_MAX);
+		payload_buf[b].fill(0.0f);
+		write_snapshots(snap_buf[b].ptrw(), -1);
+	}
+}
+
+bool RaceSim::build_bodies(const Dictionary &p_packed) {
+	const Array vehicles = p_packed.get("slot_vehicles", Variant());
+	const Variant config = p_packed.get("config", Variant());
+	const Variant surfaces = p_packed.get("surfaces", Variant());
+	const PackedFloat64Array walls = p_packed.get("walls", Variant());
+	const Variant query_value = p_packed.get("query", Variant());
+	Object *query_object = query_value.get_validated_object();
+	query = Ref<CollisionQuery>(Object::cast_to<CollisionQuery>(query_object));
+	bodies.resize((size_t)slot_count_);
+	drives.resize((size_t)slot_count_);
+	remote_shapes.resize((size_t)slot_count_);
+	remote_has_shape.assign((size_t)slot_count_, 0);
+	for (int64_t s = 0; s < slot_count_; s++) {
+		const Variant vehicle = vehicles[s];
+		if (roles[(size_t)s] == rl::ROLE_REMOTE) {
+			// Story 023: a remote kart's contact shape (validate_packed already accepted the entry, so this parse fills it).
+			if (vehicle.get_type() == Variant::DICTIONARY) {
+				dk::parse_vehicle(vehicle, &remote_shapes[(size_t)s]);
+				remote_has_shape[(size_t)s] = 1;
+			}
+			continue;
+		}
+		// One body and one drive state per slot, each started at the origin (the start grid places them).
+		bodies[(size_t)s] = KartBody::create(body_packed(vehicle, config));
+		drives[(size_t)s] = DriveState::create(drive_packed(vehicle, surfaces, mirrored));
+		ERR_FAIL_COND_V_MSG(bodies[(size_t)s].is_null() || drives[(size_t)s].is_null(), false, "RaceSim.create: a slot's body or drive state could not be built");
+		// The course wall table (TD-020). validate_packed already ran the checks set_wall_attrs runs (the table and this
+		// slot's E-24), so this cannot refuse.
+		bodies[(size_t)s]->set_wall_attrs(walls);
+		drives[(size_t)s]->reset();
+	}
+	return true;
+}
+
+void RaceSim::configure_contact(const Dictionary &p_packed) {
+	// Story 022: the contact solver's window (GDD 4.17, max over the race's bodies) and bot_push_mult (the config is shared).
+	double reach = 0.0;
+	const KartBody *any_body = nullptr;
+	for (int64_t s = 0; s < slot_count_; s++) {
+		if (bodies[(size_t)s].is_valid()) {
+			const dk::VehicleParams &v = bodies[(size_t)s]->vehicle_params();
+			reach = std::max(reach, v.bump_half_length + v.bump_radius);
+			any_body = bodies[(size_t)s].ptr();
+		} else if (remote_has_shape[(size_t)s] != 0) {
+			// The window spans every kart that can take part (GDD 4.17), remote shapes included (story 023).
+			const dk::VehicleParams &v = remote_shapes[(size_t)s];
+			reach = std::max(reach, v.bump_half_length + v.bump_radius);
+		}
+	}
+	if (any_body != nullptr) {
+		contact.configure(reach, any_body->config_params().broadphase_margin, any_body->config_params().bot_push_mult);
+	}
+	// Story 050 (owner 2026-12-04, story 022 review O2): the broadphase wraps at the course lap length, and a self-crossing
+	// course tests every pair (ADR-0003 section 7 item 4). Without a course the key does not wrap.
+	contact.set_self_crossing(p_packed.has("self_crossing") && (bool)p_packed.get("self_crossing", Variant()));
+}
+
+bool RaceSim::wire_course(const Dictionary &p_packed) {
+	const Variant course_value = p_packed.get("course", Variant());
+	course = Ref<CourseRuntime>(Object::cast_to<CourseRuntime>(course_value.get_validated_object()));
+	contact.set_lap_length(course->lap_length());
+	progress_states.resize((size_t)slot_count_);
+	for (int64_t s = 0; s < slot_count_; s++) {
+		// Story 050 (D4): remote slots get a CourseProgress too; it follows the drawn pose (remote_progress_update).
+		if (bodies[(size_t)s].is_valid() || roles[(size_t)s] == rl::ROLE_REMOTE) {
+			progress_states[(size_t)s].instantiate();
+			// A known sector until place() or start_progress() puts the kart somewhere. Grid slot 0 is baked on every valid
+			// course (LP6: checked, not assumed).
+			ERR_FAIL_COND_V_MSG(!course->init_grid_progress(progress_states[(size_t)s], 0), false, "RaceSim.create: the course has no usable grid slot 0");
+		}
+	}
+	return true;
 }
 
 int64_t RaceSim::live_count() {
@@ -773,6 +833,7 @@ void RaceSim::step_drive(const PackedFloat32Array &p_driver_input_packed) {
 				hook_drive(s, row);
 			}
 		} else if (role == rl::ROLE_BOT) {
+			// Start levels are decided for LOCAL slots only (story 050); bot starts come with story 054.
 			hook_bot_decision(s);
 		}
 	}
@@ -1048,8 +1109,26 @@ void RaceSim::hook_progress_update(int64_t p_slot) {
 	// length added per lap); the contact broadphase reduces it modulo the lap length. Laps and rank stay with story 051.
 	SlotState &st = slots[(size_t)p_slot];
 	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
-	course->progress(p, st.position, st.moved, st.grounded > 0.5f, current_tick, p_slot);
+	double moved = st.moved;
+	if (st.progress_lost) {
+		// place() could not relocate the cursor: retry the search quietly (a per-tick path never prints); until it succeeds the
+		// slot keeps PROG_DISTANCE and broadphase_key returns NaN. A found cursor gets one step at the pose (moved 0).
+		if (!relocate_quiet(p_slot, st.position)) {
+			return;
+		}
+		st.progress_lost = false;
+		moved = 0.0;
+	}
+	course->progress(p, st.position, moved, st.grounded > 0.5f, current_tick, p_slot);
 	st.prog[rl::PROG_DISTANCE] = p->get_distance();
+}
+bool RaceSim::relocate_quiet(int64_t p_slot, const Vector3 &p_position) {
+#ifdef DEBUG_ENABLED
+	if (debug_relocate_fails) {
+		return false;
+	}
+#endif
+	return course->relocate_search_quiet(progress_states[(size_t)p_slot], p_position);
 }
 double RaceSim::broadphase_key(int64_t p_slot) const {
 	const double distance = slots[(size_t)p_slot].prog[rl::PROG_DISTANCE];
@@ -1059,7 +1138,7 @@ double RaceSim::broadphase_key(int64_t p_slot) const {
 	// Story 050, deviation D5 (proposal docs/architecture/proposals/adr-0003-s7-off-course-contact-key.md): an off-course
 	// CourseProgress holds s and distance, so its key can be metres away from the kart; unkeyed, it is tested against every kart.
 	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
-	if (p.is_null() || p->is_off_course()) {
+	if (p.is_null() || slots[(size_t)p_slot].progress_lost || p->is_off_course()) {
 		return std::numeric_limits<double>::quiet_NaN();
 	}
 	return distance;
@@ -1077,7 +1156,7 @@ void RaceSim::remote_progress_update(int64_t p_slot, bool p_teleported) {
 	if (!st.remote_tracked || p_teleported) {
 		// First eligible sample or a teleport: no continuity with the last pose. relocate_search clears off_course, so one
 		// step at the same pose (moved 0) applies the lost-distance rule before the key is read.
-		st.remote_tracked = course->relocate_search(p, st.position);
+		st.remote_tracked = relocate_quiet(p_slot, st.position);
 		if (st.remote_tracked) {
 			course->progress(p, st.position, 0.0, false, current_tick, p_slot);
 		}
@@ -1167,9 +1246,12 @@ void RaceSim::place(int64_t p_slot, const PackedFloat32Array &p_pose_packed) {
 		// Race start and respawn reset the drive state (story 012 criterion 2).
 		drives[(size_t)p_slot]->reset();
 		if (course.is_valid()) {
-			// Keep the cursor on a sector of this course at the new pose (start_progress then sets the grid state).
-			course->relocate_search(progress_states[(size_t)p_slot], Vector3(pose[0], pose[1], pose[2]));
-			st.prog[rl::PROG_DISTANCE] = progress_states[(size_t)p_slot]->get_distance();
+			// Keep the cursor on a sector of this course at the new pose (start_progress then sets the grid state). A failed search
+			// (no usable sector there) leaves the cursor stale: the slot is unkeyed (NaN) until a search succeeds (story 050 LP3).
+			st.progress_lost = !relocate_quiet(p_slot, Vector3(pose[0], pose[1], pose[2]));
+			if (!st.progress_lost) {
+				st.prog[rl::PROG_DISTANCE] = progress_states[(size_t)p_slot]->get_distance();
+			}
 		}
 		float row[rl::SNAP_STRIDE];
 		bodies[(size_t)p_slot]->write_row(row);
@@ -1202,6 +1284,7 @@ bool RaceSim::start_progress(int64_t p_slot, int64_t p_grid_index) {
 	if (!course->init_grid_progress(progress_states[(size_t)p_slot], p_grid_index)) {
 		return false;
 	}
+	slots[(size_t)p_slot].progress_lost = false;
 	slots[(size_t)p_slot].prog[rl::PROG_DISTANCE] = progress_states[(size_t)p_slot]->get_distance();
 	return true;
 }
@@ -1464,6 +1547,13 @@ int64_t RaceSim::debug_contact_candidates() const {
 int64_t RaceSim::debug_contact_hits() const {
 	ERR_FAIL_COND_V_MSG(!built, 0, "RaceSim.debug_contact_hits: the object is not built");
 	return contact.hits();
+}
+
+void RaceSim::debug_set_relocate_fails(bool p_fails) {
+	ERR_FAIL_COND_MSG(!built, "RaceSim.debug_set_relocate_fails: the object is not built");
+#ifdef DEBUG_ENABLED
+	debug_relocate_fails = p_fails;
+#endif
 }
 
 double RaceSim::debug_contact_key(int64_t p_slot) const {

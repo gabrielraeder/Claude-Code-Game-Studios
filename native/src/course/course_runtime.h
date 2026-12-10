@@ -58,6 +58,9 @@ public:
 	/// relocate to the full-search sector at `position`, keeping lap and key state. False (refused) when unbuilt, on a null
 	/// `p` or a non-finite position, or when every sector is degenerate there.
 	bool relocate_search(const Ref<CourseProgress> &p_progress, const Vector3 &p_position);
+	/// C++ only (not bound; story 050 LP3): `relocate_search` without printing, for per-tick callers (RaceSim). False when
+	/// unbuilt, on a null `p`, or when the search finds no usable sector at `position`; the cursor is then unchanged.
+	bool relocate_search_quiet(const Ref<CourseProgress> &p_progress, const Vector3 &p_position);
 	/// GDScript: `respawn_index(p: CourseProgress, fallback: bool) -> int`. The respawn `p` uses (ADR-0004 section 9, GDD
 	/// 3.3.5): gate_respawn[safe_gate], or its fallback on main. -1 (refused) when unbuilt, on a null `p` or a foreign safe gate.
 	int64_t respawn_index(const Ref<CourseProgress> &p_progress, bool p_fallback) const;
