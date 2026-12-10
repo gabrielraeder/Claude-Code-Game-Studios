@@ -6,7 +6,10 @@ extends RefCounted
 ## GDScript and the native RaceSim (`seeds()` is the setup's `seeds` array, consumer index = slot x SYSTEM_COUNT + system).
 ## Every iteration is in slot order. Pure data: no engine objects, no I/O.
 ## Example:
-##     var reg := KartRegistry.new(PackedInt32Array([RaceLayout.ROLE_LOCAL] + [RaceLayout.ROLE_BOT] * 11), race_seed)
+##     var roles := PackedInt32Array([RaceLayout.ROLE_LOCAL])
+##     for i in 11:
+##         roles.append(RaceLayout.ROLE_BOT)
+##     var reg := KartRegistry.new(roles, race_seed)
 ##     setup["slot_roles"] = reg.roles(); setup["seeds"] = reg.seeds()
 ##     for slot in reg.slots_simulated_here(): ...
 
@@ -14,6 +17,8 @@ extends RefCounted
 const SYSTEMS: Array[StringName] = [&"bot", &"items"]
 ## Number of consumer systems per slot.
 const SYSTEM_COUNT: int = 2
+## `role()` of a slot outside 0..slot_count() - 1 (not a RaceLayout role).
+const NO_ROLE: int = -1
 
 var _roles: PackedInt32Array = PackedInt32Array()
 var _race_seed: int = 0
@@ -64,8 +69,12 @@ func roles() -> PackedInt32Array:
 	return _roles.duplicate()
 
 
-## The role of one slot.
+## The role of one slot; NO_ROLE (with an error) for a slot outside 0..slot_count() - 1.
+## Example: `if reg.role(slot) == RaceLayout.ROLE_BOT: ...`
 func role(slot: int) -> int:
+	if slot < 0 or slot >= _roles.size():
+		push_error("KartRegistry.role: slot %d is outside 0..%d" % [slot, _roles.size() - 1])
+		return NO_ROLE
 	return _roles[slot]
 
 
@@ -114,7 +123,12 @@ static func consumer_index(slot: int, system_id: int) -> int:
 	return slot * SYSTEM_COUNT + system_id
 
 
-## The GDScript stream of consumer (slot, system_id), seeded with seed_of (null on an unusable registry).
+## The GDScript stream of consumer (slot, system_id), seeded with seed_of. Null on an unusable registry, and null (with an
+## error) for a slot outside 0..slot_count() - 1 or a system_id outside 0..SYSTEM_COUNT - 1, so no consumer can draw from
+## another consumer's stream. Example: `var bot_rng := reg.rng(slot, KartRegistry.SYSTEMS.find(&"bot"))`
 func rng(slot: int, system_id: int) -> RandomNumberGenerator:
+	if slot < 0 or slot >= _roles.size() or system_id < 0 or system_id >= SYSTEM_COUNT:
+		push_error("KartRegistry.rng: (slot %d, system %d) is outside %d slots x %d systems" % [slot, system_id, _roles.size(), SYSTEM_COUNT])
+		return null
 	var c: int = consumer_index(slot, system_id)
-	return _rngs[c] if c >= 0 and c < _rngs.size() else null
+	return _rngs[c] if c < _rngs.size() else null
