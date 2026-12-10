@@ -71,6 +71,10 @@ func _run(args: Dictionary) -> int:
 		return EXIT_FAIL
 	_course = loaded.course
 	_rt = CourseRuntime.create(_course.pack_native())
+	if _rt == null:
+		print("TRACK_SECTOR RESULT FAIL %s: CourseRuntime.create refused the course (see the error above)" % track)
+		loaded.dispose()
+		return EXIT_FAIL
 	var tuning: CourseTuning = load(CourseTuning.CORE_PATH) as CourseTuning
 	var code: int = _report(track, args, tuning.lost_distance if tuning != null else NAN)
 	_rt.dispose()
