@@ -2,22 +2,38 @@ extends RefCounted
 ## Scripted autopilot for RaceMain driver rows (core-rebuild story 051; Course Data AC10 and AC16 "an autopilot driving the
 ## main line"). DEBUG TOOL for tests and benches, not a CPU racer: it steers each local slot at a point LOOK_AHEAD samples
 ## ahead on the course's main route (`CourseRoute.pos`, the baked centre line) and eases off the throttle in sharp turns.
-## It reads the published snapshot only (one `snapshots()` per tick), never CollisionQuery. Values are named tool constants.
+## It reads the published snapshot only (one `snapshots()` per tick), never CollisionQuery. Its gains are per track
+## (PROFILES, story 051 revise LP7): a track with no entry has no tuned autopilot, and its tests fail on that by name.
 ## Example:
-##     var pilot := RaceAutopilot.new(race.loaded.course, race.registry.slots_with_role(RaceLayout.ROLE_LOCAL))
+##     var pilot := RaceAutopilot.new(race.loaded.course, race.registry.slots_with_role(RaceLayout.ROLE_LOCAL),
+##             RaceAutopilot.profile(&"test_track"))
 ##     race.input_source = pilot.fill.bind(race)
 ## (preloaded by path: `const RaceAutopilot = preload("res://tests/integration/race/race_autopilot.gd")`)
 
-## Route samples ahead of the nearest one that the kart steers at (about 1 m each on a 1 m sample spacing).
-const LOOK_AHEAD: int = 10
 ## Samples searched forward of the last nearest sample each tick (and 2 behind).
 const SEARCH_AHEAD: int = 40
 const SEARCH_BEHIND: int = 2
-## Steer per radian of heading error, clamped to [-1, 1]. Steer > 0 is left (Driving & Drift 3.1).
-const STEER_GAIN: float = 2.5
-## Above this heading error (rad) and speed (m/s) the pilot lifts and brakes.
-const SLOW_ANGLE: float = 0.45
-const SLOW_SPEED: float = 14.0
+
+## Per-track profile of the tests and benches that drive this autopilot, keyed by the track package id (tool values, not
+## game data). Each entry:
+## - look_ahead: route samples ahead of the nearest one that the kart steers at (about 1 m each on a 1 m sample spacing)
+## - steer_gain: steer per radian of heading error, clamped to [-1, 1]; steer > 0 is left (Driving & Drift 3.1)
+## - slow_angle, slow_speed: above this heading error (rad) and speed (m/s) the pilot lifts and brakes
+## - turn_ticks: ticks after GO by which the pilot is past the first turn (test_track: the opening straight runs along
+##   x = 0 for about 100 m; the probe of 2026-12-10 had the kart at x = 20 m 420 ticks after GO)
+## - race_laps: the race length the lap tests drive (a test setting: no lap count on the new core yet)
+## Only test_track is tuned. Castle Circuit (story 042) gets its own entry when its package imports.
+const PROFILES: Dictionary = {
+	&"test_track": {"look_ahead": 10, "steer_gain": 2.5, "slow_angle": 0.45, "slow_speed": 14.0, "turn_ticks": 420,
+			"race_laps": 3},
+}
+## The keys every PROFILES entry has.
+const PROFILE_KEYS: PackedStringArray = ["look_ahead", "steer_gain", "slow_angle", "slow_speed", "turn_ticks", "race_laps"]
+
+var _look_ahead: int
+var _steer_gain: float
+var _slow_angle: float
+var _slow_speed: float
 
 var _pos: PackedVector3Array
 var _slots: PackedInt32Array
@@ -26,9 +42,20 @@ var _nearest: PackedInt32Array
 var launch_tick: PackedInt32Array
 
 
+## The PROFILES entry of [param track], or an empty Dictionary when the track has none (no tuned autopilot).
+static func profile(track: StringName) -> Dictionary:
+	var p: Dictionary = PROFILES.get(track, {})
+	return p if p.has_all(Array(PROFILE_KEYS)) else {}
+
+
 ## [param course]: the CourseData the race was built on (mirrored when the race is). [param local_slots]: the RaceMain local
-## slots in slot order (one driver row each).
-func _init(course: CourseData, local_slots: PackedInt32Array) -> void:
+## slots in slot order (one driver row each). [param gains]: a non-empty `profile(track)`.
+func _init(course: CourseData, local_slots: PackedInt32Array, gains: Dictionary) -> void:
+	assert(gains.has_all(Array(PROFILE_KEYS)), "RaceAutopilot: gains must be a PROFILES entry (profile(track))")
+	_look_ahead = gains["look_ahead"]
+	_steer_gain = gains["steer_gain"]
+	_slow_angle = gains["slow_angle"]
+	_slow_speed = gains["slow_speed"]
 	_pos = course.main_route().pos
 	_slots = local_slots
 	_nearest = PackedInt32Array()
@@ -51,8 +78,8 @@ func fill(tick: int, rows: PackedFloat32Array, race: RaceMain) -> void:
 		var throttle: float = 1.0 if tick >= launch_tick[r] else 0.0
 		var brake: float = 0.0
 		var angle: float = _heading_error(r, at, forward)
-		steer = clampf(STEER_GAIN * angle, -1.0, 1.0)
-		if absf(angle) > SLOW_ANGLE and snaps[base + RaceLayout.SNAP_SPEED] > SLOW_SPEED:
+		steer = clampf(_steer_gain * angle, -1.0, 1.0)
+		if absf(angle) > _slow_angle and snaps[base + RaceLayout.SNAP_SPEED] > _slow_speed:
 			throttle = 0.0
 			brake = 1.0
 		var row: int = r * RaceLayout.DRIVER_STRIDE
@@ -77,7 +104,7 @@ func _heading_error(r: int, at: Vector3, forward: Vector3) -> float:
 			if _pos[i].distance_squared_to(at) < _pos[best].distance_squared_to(at):
 				best = i
 	_nearest[r] = best
-	var to: Vector3 = _pos[(best + LOOK_AHEAD) % n] - at
+	var to: Vector3 = _pos[(best + _look_ahead) % n] - at
 	to.y = 0.0
 	var f := Vector3(forward.x, 0.0, forward.z)
 	if to.length_squared() < 1e-6 or f.length_squared() < 1e-6:
