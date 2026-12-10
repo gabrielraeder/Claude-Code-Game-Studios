@@ -141,7 +141,7 @@ const UNBUILT_CASES: Array = [
 	["has_bodies", []], ["slot_grounded", [0]], ["slot_surface_id", [0]], ["collision_usec", []],
 	["debug_emit_event", [0, 1, "f32"]], ["debug_write_progress", [0, 0, 1.0]], ["debug_drive_rows", [0]],
 	["debug_start_rows", [0]], ["debug_integrated", [0]], ["debug_bot_decisions", [0]], ["debug_progress_double", [0, 0]],
-	["debug_published_index", []], ["debug_body", [0]], ["debug_drive", [0]],
+	["debug_published_index", []], ["debug_body", [0]], ["debug_course_progress", [0]], ["debug_drive", [0]],
 	["debug_set_contact_state", [0, Vector3.ZERO, Vector3.ZERO, 0.0, Vector3.ZERO]], ["debug_set_broadphase", [false]], ["debug_set_lap_length", [1.0]],
 	["debug_set_remote_sample", [0, 1.0, 0]], ["debug_set_frozen", [0, true]],
 	["debug_contact_window", []], ["debug_contact_candidates", []], ["debug_contact_hits", []],
