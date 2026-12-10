@@ -162,12 +162,14 @@ public:
 	bool start_progress(int64_t p_slot, int64_t p_grid_index);
 	/// GDScript: `has_course() -> bool`. True when the setup carried a `course` (stage 4 then runs CourseProgress per stepped slot).
 	bool has_course() const;
-	/// GDScript: `mark_resynced(slot_mask: int) -> void`. Between ticks only (story 050, ADR-0001 section 5): after the race clock
+	/// GDScript: `mark_resynced(slot_mask: int, next_tick: int) -> void`. Between ticks only (story 050, ADR-0001 section 5): after the race clock
 	/// jumped over skipped ticks, each local or bot slot in the mask holds its state and its next snapshot carries `teleported`
 	/// (its body's last teleport tick becomes the next tick, so bumps detected against the old pose are dropped). Unlike `place()`
 	/// it resets nothing: speed, drive state and progress are kept. Remote slots in the mask are refused. Example:
-	///     sim.mark_resynced(registry.simulated_mask())
-	void mark_resynced(int64_t p_slot_mask);
+	///     sim.mark_resynced(registry.simulated_mask(), clock.local_tick() + 1)
+	/// `next_tick` is the first tick run after the jump (the jump target + 1), which must be after the last tick run: the
+	/// ADR-0003 section 8 drop window starts there, so a received bump stamped at a skipped tick is dropped (review G1/LP2).
+	void mark_resynced(int64_t p_slot_mask, int64_t p_next_tick);
 	/// GDScript: `is_mirrored() -> bool`. The setup's `mirror` key (false when absent).
 	bool is_mirrored() const;
 	/// GDScript: `course_lap_length() -> float`. The course lap length the contact broadphase wraps at (0 without a course).

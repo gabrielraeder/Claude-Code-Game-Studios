@@ -300,7 +300,7 @@ void RaceSim::_bind_methods() {
 
 	ClassDB::bind_method(D_METHOD("start_progress", "slot", "grid_index"), &RaceSim::start_progress);
 	ClassDB::bind_method(D_METHOD("has_course"), &RaceSim::has_course);
-	ClassDB::bind_method(D_METHOD("mark_resynced", "slot_mask"), &RaceSim::mark_resynced);
+	ClassDB::bind_method(D_METHOD("mark_resynced", "slot_mask", "next_tick"), &RaceSim::mark_resynced);
 	ClassDB::bind_method(D_METHOD("is_mirrored"), &RaceSim::is_mirrored);
 	ClassDB::bind_method(D_METHOD("course_lap_length"), &RaceSim::course_lap_length);
 #ifdef DEBUG_ENABLED
@@ -1206,10 +1206,11 @@ bool RaceSim::start_progress(int64_t p_slot, int64_t p_grid_index) {
 	return true;
 }
 
-void RaceSim::mark_resynced(int64_t p_slot_mask) {
+void RaceSim::mark_resynced(int64_t p_slot_mask, int64_t p_next_tick) {
 	RS_GUARD_BUILT("mark_resynced");
 	ERR_FAIL_COND_MSG(phase != 0, "RaceSim.mark_resynced: allowed only between end_tick and the next begin_tick");
 	ERR_FAIL_COND_MSG(p_slot_mask < 0 || (p_slot_mask >> slot_count_) != 0, "RaceSim.mark_resynced: the mask names a slot out of range");
+	ERR_FAIL_COND_MSG(p_next_tick <= current_tick, "RaceSim.mark_resynced: next_tick must be after the last tick run (the jump target + 1)");
 	for (int64_t s = 0; s < slot_count_; s++) {
 		ERR_FAIL_COND_MSG(((p_slot_mask >> s) & 1) != 0 && roles[(size_t)s] == rl::ROLE_REMOTE, "RaceSim.mark_resynced: the mask names a remote slot");
 	}
@@ -1219,7 +1220,8 @@ void RaceSim::mark_resynced(int64_t p_slot_mask) {
 		}
 		slots[(size_t)s].teleported_pending = true;
 		if (with_bodies) {
-			bodies[(size_t)s]->set_last_teleport_tick(current_tick + 1);
+			// The first tick after the jump (ADR-0003 section 8), not the last tick run + 1: ticks in between were skipped.
+			bodies[(size_t)s]->set_last_teleport_tick(p_next_tick);
 		}
 	}
 }

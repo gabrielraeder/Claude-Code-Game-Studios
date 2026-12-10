@@ -145,7 +145,7 @@ const UNBUILT_CASES: Array = [
 	["debug_set_contact_state", [0, Vector3.ZERO, Vector3.ZERO, 0.0, Vector3.ZERO]], ["debug_set_broadphase", [false]], ["debug_set_lap_length", [1.0]],
 	["debug_set_remote_sample", [0, 1.0, 0]], ["debug_set_frozen", [0, true]],
 	["debug_contact_window", []], ["debug_contact_candidates", []], ["debug_contact_hits", []],
-	["start_progress", [0, 0]], ["has_course", []], ["mark_resynced", [0]], ["is_mirrored", []], ["course_lap_length", []],
+	["start_progress", [0, 0]], ["has_course", []], ["mark_resynced", [0, 1]], ["is_mirrored", []], ["course_lap_length", []],
 	["debug_contact_key", [0]],
 ]
 ## Bound methods that do not refuse on an unbuilt object.

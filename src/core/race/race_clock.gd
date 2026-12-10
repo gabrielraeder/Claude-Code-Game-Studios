@@ -19,7 +19,7 @@ extends RefCounted
 ##     clock.start(0)                       # the first tick to run is 0
 ##     var plan: int = clock.advance(sync.synced_session_time(Time.get_ticks_usec()) - race_start_time)
 ##     for i in plan: sim_tick(clock.first_tick() + i)
-##     if clock.resynced(): sim.mark_resynced(registry.simulated_mask())
+##     if clock.resynced(): sim.mark_resynced(registry.simulated_mask(), clock.local_tick() + 1)
 
 ## The fixed step (ADR-0001 section 5: one value, also held natively as DogworksCore.SIM_DT).
 const SIM_DT: float = 1.0 / 60.0

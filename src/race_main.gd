@@ -162,7 +162,7 @@ func advance(synced_race_time: float) -> int:
 	for i in n:
 		run_tick(first + i)
 	if clock.resynced():
-		sim.mark_resynced(registry.simulated_mask())
+		sim.mark_resynced(registry.simulated_mask(), clock.local_tick() + 1)
 	return n
 
 
