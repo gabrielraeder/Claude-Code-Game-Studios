@@ -60,6 +60,33 @@ const KEY_EPS: float = 1e-6
 const TELEPORT_MIN_JUMP: float = 100.0
 ## A held, finite wire distance an off-course owner would send (m); RaceSim must not key from it.
 const HELD_WIRE_DISTANCE: float = 12.5
+## Tests that read debug-only RaceSim methods carry gdUnit's do_skip argument, so a release DLL reports them SKIPPED, not
+## PASSED (story 050 review G6; the skip_reason must be a literal, gdUnit reads the argument text).
+## RaceSim's tick rate: start windows in whole ticks use the native formula floor(window x SIM_HZ + START_WINDOW_SLACK).
+const SIM_HZ: float = 60.0
+const START_WINDOW_SLACK: float = 1e-9
+## _start_outcome: the kart stalled (start_stall_time ignores the throttle; no boost).
+const START_STALLED: int = -1
+## test_last_press_counts: an early press (ticks before GO), its release, then the press that counts (inside the perfect window).
+const EARLY_PRESS: int = 30
+const EARLY_RELEASE: int = 20
+## test_press_released_before_go_gives_level_0: pressed then released before GO; accelerate again from GO + 1.
+const RELEASED_PRESS: int = 5
+const RELEASED_AT: int = 2
+## Steer held through the countdown in the hold test (a value away from 0 and from full lock).
+const HELD_STEER: float = 0.5
+## Basis compare slack: float32 snapshot columns of a unit basis.
+const BASIS_EPS: float = 1e-4
+## test_contact_key_is_this_ticks_progress_distance_while_moving: ticks after GO before the check (the kart is rolling), and
+## the ticks checked.
+const KEY_CHECK_FROM: int = 10
+const KEY_CHECK_TICKS: int = 60
+## Synced-time compare slack (s) of tick_time.
+const TIME_EPS: float = 1e-9
+## The KNOCK row of the resync drop-window test: impulse, strength and the bumping slot (any non-local slot).
+const KNOCK_IMPULSE: Vector3 = Vector3(1.0, 0.0, 0.0)
+const KNOCK_STRENGTH: float = 1.0
+const KNOCK_FROM: int = 5
 
 var _races: Array[RaceMain] = []
 
@@ -148,26 +175,40 @@ func test_accelerate_pressed_just_before_go_gives_level_3() -> void:
 	assert_float(boost).is_less_equal(times[3])
 
 
-## The start level of a race whose accelerate is pressed `ticks_before_go` ticks before GO and held, read from the running
-## boost: the level L whose boost time bracket (start_boost_times[L - 1], start_boost_times[L]] holds it, 0 for none.
-func _start_level(ticks_before_go: int) -> int:
+## The start outcome of a race whose accelerate is held on the ticks where `throttle_at(tick - go_tick)` is true, read at
+## GO + 1: the level L whose boost time bracket (start_boost_times[L - 1], start_boost_times[L]] holds the running boost,
+## START_STALLED when there is no boost and the throttle is held but read as 0, else 0.
+func _start_outcome(throttle_at: Callable) -> int:
 	var race: RaceMain = _race()
-	var press: int = race.go_tick - ticks_before_go
+	var go: int = race.go_tick
 	race.input_source = func(tick: int, rows: PackedFloat32Array) -> void:
-		rows[RaceLayout.DRIVER_THROTTLE] = 1.0 if tick >= press else 0.0
-	_run_to(race, race.go_tick)
+		rows[RaceLayout.DRIVER_THROTTLE] = 1.0 if throttle_at.call(tick - go) else 0.0
+	_run_to(race, race.go_tick + 1)
 	var times: PackedFloat32Array = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH).start_boost_times
-	var boost: float = race.sim.snapshots()[RaceLayout.SNAP_BOOST]
+	var snaps: PackedFloat32Array = race.sim.snapshots()
+	var boost: float = snaps[RaceLayout.SNAP_BOOST]
 	for level in range(times.size() - 1, 0, -1):
 		if boost > times[level - 1] and boost <= times[level]:
 			return level
+	if boost == 0.0 and throttle_at.call(1) and snaps[RaceLayout.SNAP_THROTTLE] == 0.0:
+		return START_STALLED
 	return 0
 
 
+## The start outcome of accelerate pressed `ticks_before_go` ticks before GO and held (0: pressed on the GO row itself).
+func _start_level(ticks_before_go: int) -> int:
+	return _start_outcome(func(rel: int) -> bool: return rel >= -ticks_before_go)
+
+
+## A start window of `window` s in whole ticks, as RaceSim counts it.
+static func _window_ticks(window: float) -> int:
+	return int(floor(window * SIM_HZ + START_WINDOW_SLACK))
+
+
 func test_press_at_the_perfect_window_edge_gives_level_3_and_one_tick_earlier_level_2() -> void:
-	# Arrange: the perfect window in whole ticks, as RaceSim counts it (floor(window / SIM_DT + 1e-9), vehicle data).
+	# Arrange: the perfect window in whole ticks, as RaceSim counts it (_window_ticks, vehicle data).
 	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH)
-	var edge: int = int(floor(stats.start_perfect_window / RaceClock.SIM_DT + 1e-9))
+	var edge: int = _window_ticks(stats.start_perfect_window)
 	# Act
 	var at_edge: int = _start_level(edge)
 	var past_edge: int = _start_level(edge + 1)
@@ -232,7 +273,7 @@ func _hitch(race: RaceMain, settle: int, hitch: float) -> Array[int]:
 		race.advance(t)
 		frames += 1
 		# Every tick run in a catch-up sees its own time (tick x SIM_DT), never the continuous synced time.
-		assert_float(race.sim.tick_time()).is_equal_approx(RaceClock.tick_time(race.sim.tick()), 1e-9)
+		assert_float(race.sim.tick_time()).is_equal_approx(RaceClock.tick_time(race.sim.tick()), TIME_EPS)
 		assert_bool(race.sim.tick() >= before).is_true()
 		teleports += 1 if (race.sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_TELEPORTED) != 0 else 0
 		if race.clock.local_tick() >= RaceClock.target_of(t) and race.sim.tick() >= RaceClock.target_of(t) - 1:
@@ -274,7 +315,7 @@ func test_hitch_beyond_resync_jumps_with_the_teleport_flag() -> void:
 	race.advance(RaceClock.tick_time(target + 1) + HALF_TICK)
 	# Assert: back on synced time; every kart simulated here carries the teleport flag and kept its speed.
 	assert_int(race.sim.tick()).is_equal(target + 1)
-	assert_float(race.sim.tick_time()).is_equal_approx(RaceClock.tick_time(target + 1), 1e-9)
+	assert_float(race.sim.tick_time()).is_equal_approx(RaceClock.tick_time(target + 1), TIME_EPS)
 	for slot in GRID:
 		assert_int(race.sim.snapshot_flags(slot) & RaceLayout.SNAP_FLAG_TELEPORTED).override_failure_message("slot %d" % slot).is_not_equal(0)
 	assert_float(race.sim.snapshot_speed(0)).is_greater(0.0)
@@ -307,10 +348,6 @@ func test_broadphase_wraps_at_the_course_lap_length() -> void:
 		assert_float(d).is_greater(-lap)
 
 
-func _has_debug() -> bool:
-	return ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase")
-
-
 ## Rear half of the grid drives, front half stands: each driving kart runs into the kart parked ahead of it, so contacts
 ## really occur (story 022 note: a cross-check that sees no contact proves nothing).
 static func _ram_inputs(_tick: int, rows: PackedFloat32Array) -> void:
@@ -319,10 +356,7 @@ static func _ram_inputs(_tick: int, rows: PackedFloat32Array) -> void:
 		rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_THROTTLE] = 1.0 if r >= RAM_FIRST_DRIVER else 0.0
 
 
-func test_broadphase_misses_no_contact_against_all_pairs() -> void:
-	if not _has_debug():
-		print("SKIPPED: release DLL has no debug_set_broadphase")
-		return
+func test_broadphase_misses_no_contact_against_all_pairs(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
 	# Arrange: two identical all-local 12-kart races, one testing every pair (AC-25 brute force); the rear karts ram the
 	# front ones so the cross-check sees real contacts.
 	var fast: RaceMain = _race(false, false, GRID)
@@ -348,10 +382,7 @@ func test_broadphase_misses_no_contact_against_all_pairs() -> void:
 	assert_int(fewer).is_greater(0)
 
 
-func test_self_crossing_course_tests_every_pair() -> void:
-	if not _has_debug():
-		print("SKIPPED: release DLL has no debug_contact_candidates")
-		return
+func test_self_crossing_course_tests_every_pair(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
 	# Arrange
 	var crossing: RaceMain = _race(false, true)
 	var plain: RaceMain = _race(false, false)
@@ -369,9 +400,13 @@ func test_mirrored_race_flips_the_wobble_sign() -> void:
 	var plain: RaceMain = _race(false)
 	assert_bool(mirrored.sim.is_mirrored()).is_true()
 	assert_bool(plain.sim.is_mirrored()).is_false()
-	if _has_debug():
-		assert_float(mirrored.sim.debug_drive(0).get_wobble_sign()).is_equal(-1.0)
-		assert_float(plain.sim.debug_drive(0).get_wobble_sign()).is_equal(1.0)
+
+
+func test_mirrored_race_drive_state_carries_the_flipped_wobble_sign(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
+	var mirrored: RaceMain = _race(true)
+	var plain: RaceMain = _race(false)
+	assert_float(mirrored.sim.debug_drive(0).get_wobble_sign()).is_equal(-1.0)
+	assert_float(plain.sim.debug_drive(0).get_wobble_sign()).is_equal(1.0)
 
 
 func _snap_position(race: RaceMain, slot: int) -> Vector3:
@@ -380,10 +415,7 @@ func _snap_position(race: RaceMain, slot: int) -> Vector3:
 	return Vector3(snaps[row], snaps[row + 1], snaps[row + 2])
 
 
-func test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance() -> void:
-	if not _has_debug():
-		print("SKIPPED: release DLL has no debug_contact_key")
-		return
+func test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
 	# Arrange: after GO, slot OFF_COURSE_SLOT is placed off the road; the others stand on the grid.
 	var race: RaceMain = _race()
 	_run_to(race, race.go_tick + 1)
@@ -513,10 +545,7 @@ func _remote_keys(race: RaceMain, last: int, teleport_tick: int) -> Array[Packed
 	return [keys, expected]
 
 
-func test_remote_broadphase_key_is_the_drawn_pose_course_distance() -> void:
-	if not _has_debug():
-		print("SKIPPED: release DLL has no debug_contact_key")
-		return
+func test_remote_broadphase_key_is_the_drawn_pose_course_distance(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
 	# Arrange
 	var race: RaceMain = _remote_race()
 	# Act
@@ -535,10 +564,7 @@ func test_remote_broadphase_key_is_the_drawn_pose_course_distance() -> void:
 	assert_float(out[0][0]).is_equal_approx(snap.get_distance(), KEY_EPS)
 
 
-func test_off_course_remote_is_unkeyed() -> void:
-	if not _has_debug():
-		print("SKIPPED: release DLL has no debug_contact_key")
-		return
+func test_off_course_remote_is_unkeyed(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
 	# Arrange: the remote is drawn standing off the road (the wire would carry a held, finite distance).
 	var race: RaceMain = _remote_race()
 	var pose: Transform3D = _off_road_pose(race)
@@ -553,10 +579,7 @@ func test_off_course_remote_is_unkeyed() -> void:
 	assert_bool(is_nan(race.sim.debug_contact_key(REMOTE_SLOT))).is_true()
 
 
-func test_remote_teleport_relocates_its_progress() -> void:
-	if not _has_debug():
-		print("SKIPPED: release DLL has no debug_contact_key")
-		return
+func test_remote_teleport_relocates_its_progress(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
 	# Arrange (precondition: the destination is on the road)
 	var race: RaceMain = _remote_race()
 	assert_bool(_on_course(race, _teleport_to(race))).override_failure_message("teleport %s is off course" % _teleport_to(race)).is_true()
@@ -567,3 +590,119 @@ func test_remote_teleport_relocates_its_progress() -> void:
 		assert_bool(is_finite(out[0][tick])).override_failure_message("tick %d" % tick).is_true()
 		assert_float(out[0][tick]).override_failure_message("tick %d" % tick).is_equal_approx(out[1][tick], KEY_EPS)
 	assert_float(fposmod(out[0][TELEPORT_TICK] - out[0][TELEPORT_TICK - 1], race.course_runtime.lap_length())).is_greater(TELEPORT_MIN_JUMP)
+
+
+func test_start_level_at_each_window_edge() -> void:
+	# Arrange: the windows in whole ticks, as RaceSim counts them (vehicle data).
+	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH)
+	var good: int = _window_ticks(stats.start_good_window)
+	var ok: int = _window_ticks(stats.start_ok_window)
+	# Act / Assert: each edge and one tick past it, and a press on the GO row itself (elapsed 0).
+	assert_int(_start_level(0)).override_failure_message("press at GO").is_equal(3)
+	assert_int(_start_level(good)).override_failure_message("good edge %d" % good).is_equal(2)
+	assert_int(_start_level(good + 1)).override_failure_message("good edge + 1").is_equal(1)
+	assert_int(_start_level(ok)).override_failure_message("ok edge %d" % ok).is_equal(1)
+	assert_int(_start_level(ok + 1)).override_failure_message("ok edge + 1").is_equal(START_STALLED)
+
+
+func test_press_released_before_go_gives_level_0() -> void:
+	# Arrange / Act: pressed RELEASED_PRESS ticks before GO, released RELEASED_AT ticks before GO, pressed again after GO.
+	var level: int = _start_outcome(func(rel: int) -> bool: return (rel >= -RELEASED_PRESS and rel < -RELEASED_AT) or rel > 0)
+	# Assert: not held at GO is level 0 (no boost and no stall: the throttle after GO is read).
+	assert_int(level).is_equal(0)
+
+
+func test_last_press_counts() -> void:
+	# Arrange / Act: an early press (outside the perfect window), released, then pressed again inside the perfect window.
+	var level: int = _start_outcome(func(rel: int) -> bool:
+		return (rel >= -EARLY_PRESS and rel < -EARLY_RELEASE) or rel >= -PRESS_BEFORE_GO)
+	# Assert
+	assert_int(level).is_equal(3)
+
+
+func test_no_kart_moves_before_go_with_throttle_and_steer_held() -> void:
+	# Arrange: every slot local, accelerate and steer held through the countdown.
+	var race: RaceMain = _race(false, false, GRID)
+	race.input_source = func(_tick: int, rows: PackedFloat32Array) -> void:
+		for r in rows.size() / RaceLayout.DRIVER_STRIDE:
+			rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_THROTTLE] = 1.0
+			rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_STEER] = HELD_STEER
+	# Act
+	_run_to(race, race.go_tick - 1)
+	# Assert: still on the grid pose, origin and heading.
+	for slot in GRID:
+		var grid: Transform3D = race.loaded.course.grid_pose[slot]
+		assert_float(race.sim.snapshot_position(slot).distance_to(grid.origin)).override_failure_message("slot %d" % slot).is_less(POS_EPS)
+		_assert_basis(race.sim.snapshot_basis(slot), grid.basis, slot)
+
+
+func _assert_basis(got: Basis, want: Basis, slot: int) -> void:
+	for c in 3:
+		assert_float(got[c].distance_to(want[c])).override_failure_message("slot %d basis column %d: %s vs %s" % [slot, c, got[c], want[c]]).is_less(BASIS_EPS)
+
+
+func test_twelve_karts_spawn_with_the_grid_heading() -> void:
+	# Arrange / Act
+	var race: RaceMain = _race()
+	# Assert
+	for slot in GRID:
+		_assert_basis(race.sim.snapshot_basis(slot), race.loaded.course.grid_pose[slot].basis, slot)
+
+
+func test_contact_key_is_this_ticks_progress_distance_while_moving(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
+	# Arrange: slot 0 presses accelerate on the GO row (no stall) and drives straight.
+	var race: RaceMain = _race()
+	var go: int = race.go_tick
+	race.input_source = func(tick: int, rows: PackedFloat32Array) -> void:
+		rows[RaceLayout.DRIVER_THROTTLE] = 1.0 if tick >= go else 0.0
+	_run_to(race, go + KEY_CHECK_FROM)
+	var prev: float = race.sim.debug_contact_key(0)
+	# Act / Assert: every tick, the key contact used is this tick's stage-4 distance, and it moved since the last tick.
+	for i in KEY_CHECK_TICKS:
+		var tick: int = go + KEY_CHECK_FROM + 1 + i
+		race.run_tick(tick)
+		var key: float = race.sim.debug_contact_key(0)
+		assert_bool(is_finite(key)).override_failure_message("tick %d" % tick).is_true()
+		assert_float(key).override_failure_message("tick %d" % tick).is_equal(race.sim.debug_progress_double(0, RaceLayout.PROG_DISTANCE))
+		assert_float(key).override_failure_message("tick %d: key did not change" % tick).is_not_equal(prev)
+		prev = key
+
+
+## Queues one KNOCK row on slot 0 from KNOCK_FROM, detected at pose tick `pose_tick`, for the next tick's inbox.
+static func _queue_knock(race: RaceMain, pose_tick: int) -> void:
+	race.set_inbox(PackedInt32Array([0, RaceLayout.EVENT_KIND_KNOCK, 0]), PackedFloat32Array([KNOCK_IMPULSE.x,
+			KNOCK_IMPULSE.y, KNOCK_IMPULSE.z, KNOCK_STRENGTH, float(KNOCK_FROM), float(pose_tick)]))
+
+
+## Runs a race on synced time to a resync jump, queues a KNOCK on slot 0 stamped `offset` ticks after the first skipped tick
+## and runs the first tick after the jump. Returns [jump target, slot 0 last_teleport_tick, slot 0 bumped flag (0 or 1),
+## first skipped tick].
+func _resync_then_knock(offset: int) -> Array[int]:
+	var race: RaceMain = _race()
+	race.input_source = _drive_inputs
+	var net: NetConfig = _net()
+	var settle: int = race.go_tick + SETTLE_AFTER_GO
+	for tick in settle + 1:
+		race.advance(RaceClock.tick_time(tick) + HALF_TICK)
+	race.advance(RaceClock.tick_time(settle) + HALF_TICK + RaceClock.tick_time(net.catch_up_ticks_max + net.resync_ticks + 2))
+	assert_bool(race.clock.resynced()).is_true()
+	var target: int = race.clock.local_tick()
+	var first_skipped: int = target - race.clock.skipped_ticks() + 1
+	assert_int(first_skipped).is_less_equal(target)
+	_queue_knock(race, first_skipped + offset)
+	race.advance(RaceClock.tick_time(target + 1) + HALF_TICK)
+	assert_int(race.sim.tick()).is_equal(target + 1)
+	var bumped: int = 1 if (race.sim.snapshot_flags(0) & RaceLayout.SNAP_FLAG_BUMPED) != 0 else 0
+	return [target, race.sim.debug_body(0).get_last_teleport_tick(), bumped, first_skipped]
+
+
+func test_resync_drop_window_starts_after_the_skipped_ticks(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
+	# Arrange / Act: a KNOCK detected at the first skipped tick (against the pose before the jump).
+	var skipped: Array[int] = _resync_then_knock(0)
+	# Assert: the drop window starts at the first tick after the jump (ADR-0003 section 8), so that bump is dropped.
+	assert_int(skipped[1]).override_failure_message("last_teleport_tick %d, jump target %d" % [skipped[1], skipped[0]]).is_equal(skipped[0] + 1)
+	assert_int(skipped[2]).override_failure_message("a bump stamped at a skipped tick was applied").is_equal(0)
+	# Control: the same KNOCK stamped at the first tick after the jump is applied (the fixture can show a bump).
+	var after: Array[int] = _resync_then_knock(skipped[0] + 1 - skipped[3])
+	assert_int(after[2]).is_equal(1)
+
