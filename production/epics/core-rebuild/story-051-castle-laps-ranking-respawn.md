@@ -1,7 +1,7 @@
 # Story 051: Castle: laps, ranking and respawn
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Blocked -- every test-track criterion passes; AC2 respawn waits on owner calls (fall trigger, tuning path, KP P6, missing Lap & Position and Fall & Respawn GDDs); AC11/AC12 and their mirrored parts wait on story 042 (Castle package)
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: M
@@ -85,3 +85,23 @@
 
 - Depends on: `production/epics/core-rebuild/story-050-castle-race-clock-registry-tick.md`
 - Unlocks: `production/epics/core-rebuild/story-053-castle-items.md`, `production/epics/core-rebuild/story-054-castle-bots-on-routes.md`
+
+## Held at Blocked (2026-12-10, coordinator)
+
+- Passing on the test track (story 050 D1): AC1 three autopiloted laps [0,1,2,3,4]; AC3 mirrored AC10 with the byte-for-byte cached CourseData check; AC4 ranking every tick, incl. remote slots on their drawn-pose lap and a lap-over-distance case. Budget half of AC4: PASS as an upper bound (stage 3 + stage 7 per-tick p95 58.4 / 64.5 / 61.6 us <= 150 us, debug DLL, Ryzen 7 7800X3D; stage 3 also holds body physics, so the lap/progress share alone is not separated).
+- Gates (revise): parse, build --check, core_greps, native_exit_safety, regression 11/11 (golden 49451054...26 unchanged), unit 1563/0, race 41/0 (7 skip), kart, networking, drive_test, pipeline; course 3 known TD-029 failures. Mutation round 1 7/7, round 2 4/4 killed. Evidence: `production/qa/evidence/core-rebuild-story-051/` and `revise/`.
+- Run result: N/A -- no player-reachable surface shows laps or ranks yet (HUD is story 057, RaceMain becomes the main scene in story 063); story 057 owes the OBSERVED screenshot.
+- OPEN for the owner: Q1 fall trigger (legacy values recommended: 2.5 m drop, 1.2 s airborne, 0.8 s respawn); Q2 how respawn tuning reaches RaceSim; Q4 KP P6 hold vs frozen; Q5 lap count and finish; the missing Lap & Position and Fall & Respawn GDDs.
+- OPEN on Castle (story 042): shortcut lap, infield cut, wrapped respawn (story 032), and their mirrored stubs (skipped visibly in the suite).
+
+## Calls beyond the design
+
+Kept 2026-12-10 (Claude, under owner delegation; for owner review):
+
+- PROG_LAP is the ranking lap (`get_lap`, can drop on a backward crossing), not laps completed; `max_lap` gets its own field when finish/HUD land; lap events come from `was_new_lap()` (`native/src/race/race_layout.h`, `race_sim.cpp` hook comment).
+- Remote slots rank on the lap and distance of their own drawn-pose CourseProgress; untracked or off-course remotes keep their last values; story 056 may replace this with the wire lap (`native/src/race/race_sim.cpp:1254`).
+- Slots with `progress_lost` rank on stale distance; stage 7 must stay after any respawn decision in the same tick (`race_sim.cpp:1227`).
+- A course race over 12 slots is refused, message built from MAX_RANKED (`race_sim.cpp:436`).
+- Autopilot gains, turn ticks and race laps live in a per-track PROFILES table, test_track only; a track without an entry fails by name (`tests/integration/race/race_autopilot.gd:26`).
+- The stage-7 bench lives in `tools/bench_race_stage7.gd` and reports stage 3 + stage 7 as an upper bound, with the DLL build hash.
+- The remote-lap test drives the remote with RemoteKartSet records, since `debug_set_remote_sample` only sets the broadphase key (`tests/integration/race/castle_laps_respawn_test.gd:350`).
