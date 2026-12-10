@@ -39,6 +39,8 @@
 - Read the frozen `bot_driver.gd` as reference only; `BotPersonality` is shared data.
 - Determinism (story 024 revise, 2026-12-05): once bots have decisions, `tests/integration/kart/kart_determinism_test.gd` must gain bot-driven rows (its host-bot runs drive one local kart into parked bots today).
 
+- **From story 050 (review G7):** story 050's determinism test is vacuous in the seed dimension (no native consumer draws from the seeded streams yet). When bots draw from their streams: pin the race trace SHA (`RACE050_TRACE_SHA256`) as a golden so a cross-process change fails a test, add `test_different_race_seed_changes_the_trace`, and add a GDScript-vs-native stream-equality test per consumer (KartRegistry.rng vs the RaceSim consumer seed). Bot start levels are also decided here (story 050 decides them for local slots only, deviation D7).
+
 ---
 
 ## Out of Scope

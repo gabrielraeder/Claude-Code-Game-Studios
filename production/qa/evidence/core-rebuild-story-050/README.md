@@ -83,7 +83,16 @@ distance. M13 is the nearest equivalent (the wire carries the held distance whil
 - **D3:** an exact 0.5 s hitch catches up and does not resync under the shipped NetConfig (catch_up_ticks_max 3, resync_ticks 30: 30-31 ticks behind is caught up; a jump needs more than catch_up + resync); the owner may set `resync_ticks` to 26 or less to make a 0.5 s hitch resync.
 - **D4:** a remote kart's contact key is computed locally: RaceSim runs a CourseProgress on the drawn pose (relocated on first sample and on teleport, `set_remote(..., teleported_mask)`), NaN off course; the wire `distance` is not used. ADR-0007 s3 signature change proposed: `docs/architecture/proposals/adr-0007-s3-set-remote-teleported-mask.md`.
 - **D5:** an off-course local or bot kart is unkeyed (NaN) in the contact broadphase and tested against every kart; proposal `docs/architecture/proposals/adr-0003-s7-off-course-contact-key.md`.
-- **D6:** the test track's gates were densified to 37 (commit f81e54ae) so its sectors cover the road and course distance is near metric.
+- **D6:** the test track's gates were densified to 37 (commit f81e54ae) so its sectors cover the road and course distance is near metric. Test-track specific: Castle's coverage gate follows the owner's decision on `docs/architecture/proposals/adr-0005-sector-coverage-and-metric.md` (see `tests/integration/course/course_sector_coverage_test.gd`).
+- **D7 (review LP8):** start levels are decided for LOCAL slots only; a bot gets no start decision until story 054 (comment in `RaceSim::step_drive`).
+- **D3, AC2 wording gap (review LP10):** AC2 says the own kart "resyncs with the teleport flag" after a 0.5 s hitch. Under the shipped NetConfig it catches up instead (D3), so `test_half_second_hitch_catches_up_on_synced_time` asserts no resync; the resync-with-teleport path is covered by `test_hitch_beyond_resync_jumps_with_the_teleport_flag`. AC2's literal wording is not met at 0.5 s until the owner changes `resync_ticks` or the AC.
+- **Pre-existing course failures (review G13c):** the 3 `generator_course_equivalence_test.gd` failures are TD-029 in `docs/tech-debt-register.md`, owned by blocked story 034.
+
+## Run result and DLL
+
+Run result: N/A — RaceMain has no visual surface and is not the main scene (story 063); headless observation: RACE050_TRACE_SHA256, RACE050_HITCH_0_5S, RACE050_CONTACT lines in `revise/gates/integration-race.txt`.
+
+DLL (review G6): `addons/dogworks_core/dogworks_core.gdextension` maps `windows.debug.x86_64` to `bin/dogworks_core.windows.template_debug.x86_64.dll` and `windows.release.x86_64` to the template_release DLL. The editor and every gdUnit run here use `-d`/the editor binary, which loads the debug DLL (DEBUG_ENABLED: the `debug_*` seams exist, so no test skips; no "SKIPPED" line in the logs). CI (`.github/workflows/fresh-clone-import.yml`, the only workflow) builds with `bash tools/build_native.sh` (debug, release and bench) and runs a headless `--import` with the pinned editor (debug DLL); it runs no gdUnit suite, so the suites are run locally (debug DLL) only. A release export would load the release DLL, where the debug-only tests report SKIPPED (gdUnit `do_skip`).
 
 ## Note for the owner
 

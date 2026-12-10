@@ -76,6 +76,8 @@
 **Required evidence**: the integration run named in the criteria; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-063/`
 **Status**: [ ] Not yet created
 
+- **From story 050 (review QL run-and-observe):** story 050 closed with `Run result: N/A` because RaceMain had no visual surface and was not the main scene. This story owes RaceMain's windowed screenshot (run-and-observe) when RaceMain becomes the main scene with a view.
+
 ---
 
 ## Dependencies
