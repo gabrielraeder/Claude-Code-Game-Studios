@@ -1,0 +1,5 @@
+NOT RUN native_exit exit_clean (exit 127, sentinel PROBE_RAN not seen; see /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/td-020/final_regression/native_negative/exit_safety_missing/exit_clean.txt)
+NOT RUN native_exit exit_rid (exit 127, sentinel PROBE_RAN not seen; see /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/td-020/final_regression/native_negative/exit_safety_missing/exit_rid.txt)
+NOT RUN native_exit exit_leak (exit 127, sentinel PROBE_RAN not seen; see /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/td-020/final_regression/native_negative/exit_safety_missing/exit_leak.txt)
+NOT RUN native_exit collision (exit 127, sentinel PROBE_RAN not seen; see /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/td-020/final_regression/native_negative/exit_safety_missing/collision.txt)
+NOT RUN native_exit race_sim (exit 127, sentinel PROBE_RAN not seen; see /c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/td-020/final_regression/native_negative/exit_safety_missing/race_sim.txt)

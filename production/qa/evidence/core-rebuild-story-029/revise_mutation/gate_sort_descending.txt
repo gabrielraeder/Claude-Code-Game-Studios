@@ -1,0 +1,514 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lifted_pose_raises_a_tilted_gate_half_its_height_along_its_up[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lifted_pose_raises_a_tilted_gate_half_its_height_along_its_up[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_build_lifts_every_gate_and_halves_width_and_height[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'gate_count' in base 'Nil'.
+   at: test_build_lifts_every_gate_and_halves_width_and_height (res://tests/unit/course/course_builder_gates_test.gd:162)
+   GDScript backtrace (most recent call first):
+       [0] test_build_lifts_every_gate_and_halves_width_and_height (res://tests/unit/course/course_builder_gates_test.gd:162)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_build_lifts_every_gate_and_halves_width_and_height[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'gate_count' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_build_lifts_every_gate_and_halves_width_and_height' in res://tests/unit/course/course_builder_gates_test.gd:162[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_build_lifts_every_gate_and_halves_width_and_height' in res://tests/unit/course/course_builder_gates_test.gd:160[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_next_follows_kk_index_and_wraps_last_to_first[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'gate_next_start' on a base object of type 'Nil'.
+   at: test_default_next_follows_kk_index_and_wraps_last_to_first (res://tests/unit/course/course_builder_gates_test.gd:177)
+   GDScript backtrace (most recent call first):
+       [0] test_default_next_follows_kk_index_and_wraps_last_to_first (res://tests/unit/course/course_builder_gates_test.gd:177)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_next_follows_kk_index_and_wraps_last_to_first[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gate_next_start' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_default_next_follows_kk_index_and_wraps_last_to_first' in res://tests/unit/course/course_builder_gates_test.gd:177[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_default_next_follows_kk_index_and_wraps_last_to_first' in res://tests/unit/course/course_builder_gates_test.gd:175[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_authored_next_keeps_order_and_prev_links_are_derived[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid call. Nonexistent function 'checkpoint_into' in base 'Nil'.
+   at: test_authored_next_keeps_order_and_prev_links_are_derived (res://tests/unit/course/course_builder_gates_test.gd:186)
+   GDScript backtrace (most recent call first):
+       [0] test_authored_next_keeps_order_and_prev_links_are_derived (res://tests/unit/course/course_builder_gates_test.gd:186)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_authored_next_keeps_order_and_prev_links_are_derived[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid call. Nonexistent function 'checkpoint_into' in base 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_authored_next_keeps_order_and_prev_links_are_derived' in res://tests/unit/course/course_builder_gates_test.gd:186[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'gate_next_start' on a base object of type 'Nil'.
+   at: test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build (res://tests/unit/course/course_builder_gates_test.gd:201)
+   GDScript backtrace (most recent call first):
+       [0] test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build (res://tests/unit/course/course_builder_gates_test.gd:201)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gate_next_start' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build' in res://tests/unit/course/course_builder_gates_test.gd:201[0m  [38;2;128;128;128m["PASS input_authoring 8 gate(s), 1 route(s), 4 respawn(s)", "PASS input_query a CollisionQuery was passed", "PASS input_settings valid", "PASS gate_fields 8 gate(s)", "PASS next_links 8 link(s)", "PASS respawn_links 0 gate(s) name a respawn, 4 respawn(s)", "PASS group_order groups never decrease along a link", "PASS key_agreement 8 group(s) agree", "PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [2, 4, 6] once each", "PASS gate_sectors 8 sector(s) within 0.010 m", "FAIL respawn_default gate 70 (s 0.000 m): no respawn has s <= the gate\'s s; author kk_respawn"][0m[38;2;173;216;230m	at 'test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build' in res://tests/unit/course/course_builder_gates_test.gd:199[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_respawn_is_the_nearest_respawn_behind_the_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'gate_respawn' on a base object of type 'Nil'.
+   at: test_default_respawn_is_the_nearest_respawn_behind_the_gate (res://tests/unit/course/course_builder_gates_test.gd:221)
+   GDScript backtrace (most recent call first):
+       [0] test_default_respawn_is_the_nearest_respawn_behind_the_gate (res://tests/unit/course/course_builder_gates_test.gd:221)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_respawn_is_the_nearest_respawn_behind_the_gate[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gate_respawn' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_default_respawn_is_the_nearest_respawn_behind_the_gate' in res://tests/unit/course/course_builder_gates_test.gd:221[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_default_respawn_is_the_nearest_respawn_behind_the_gate' in res://tests/unit/course/course_builder_gates_test.gd:219[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_tie_picks_the_lowest_respawn_position[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'gate_respawn' on a base object of type 'Nil'.
+   at: test_respawn_tie_picks_the_lowest_respawn_position (res://tests/unit/course/course_builder_gates_test.gd:234)
+   GDScript backtrace (most recent call first):
+       [0] test_respawn_tie_picks_the_lowest_respawn_position (res://tests/unit/course/course_builder_gates_test.gd:234)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_tie_picks_the_lowest_respawn_position[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gate_respawn' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_respawn_tie_picks_the_lowest_respawn_position' in res://tests/unit/course/course_builder_gates_test.gd:234[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_respawn_tie_picks_the_lowest_respawn_position' in res://tests/unit/course/course_builder_gates_test.gd:233[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_s_is_zero_at_the_line_and_grows_along_main[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'lap_length' on a base object of type 'Nil'.
+   at: test_gate_s_is_zero_at_the_line_and_grows_along_main (res://tests/unit/course/course_builder_gates_test.gd:239)
+   GDScript backtrace (most recent call first):
+       [0] test_gate_s_is_zero_at_the_line_and_grows_along_main (res://tests/unit/course/course_builder_gates_test.gd:239)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_s_is_zero_at_the_line_and_grows_along_main[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'lap_length' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_gate_s_is_zero_at_the_line_and_grows_along_main' in res://tests/unit/course/course_builder_gates_test.gd:239[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_s_wraps_when_main_starts_past_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'gate_s' on a base object of type 'Nil'.
+   at: test_gate_s_wraps_when_main_starts_past_the_line (res://tests/unit/course/course_builder_gates_test.gd:253)
+   GDScript backtrace (most recent call first):
+       [0] test_gate_s_wraps_when_main_starts_past_the_line (res://tests/unit/course/course_builder_gates_test.gd:253)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_s_wraps_when_main_starts_past_the_line[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gate_s' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_gate_s_wraps_when_main_starts_past_the_line' in res://tests/unit/course/course_builder_gates_test.gd:253[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_gate_s_wraps_when_main_starts_past_the_line' in res://tests/unit/course/course_builder_gates_test.gd:251[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrap_s_maps_a_result_rounded_to_lap_length_to_zero[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wrap_s_maps_a_result_rounded_to_lap_length_to_zero[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shortcut_gate_s_is_the_projection_onto_main[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'gate_s' on a base object of type 'Nil'.
+   at: test_shortcut_gate_s_is_the_projection_onto_main (res://tests/unit/course/course_builder_gates_test.gd:273)
+   GDScript backtrace (most recent call first):
+       [0] test_shortcut_gate_s_is_the_projection_onto_main (res://tests/unit/course/course_builder_gates_test.gd:273)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shortcut_gate_s_is_the_projection_onto_main[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 7ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gate_s' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_shortcut_gate_s_is_the_projection_onto_main' in res://tests/unit/course/course_builder_gates_test.gd:273[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_build_is_deterministic[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Cannot call method 'get' on a null value.
+   at: test_build_is_deterministic (res://tests/unit/course/course_builder_gates_test.gd:281)
+   GDScript backtrace (most recent call first):
+       [0] test_build_is_deterministic (res://tests/unit/course/course_builder_gates_test.gd:281)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_build_is_deterministic[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mCannot call method 'get' on a null value.[0m'[0m[38;2;173;216;230m	at 'test_build_is_deterministic' in res://tests/unit/course/course_builder_gates_test.gd:281[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_disagreeing_kk_key_in_a_group_fails[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_disagreeing_kk_key_in_a_group_fails[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mgroup 3: gate 8 is key true, gate 3 is key false[0m'
+ do contains
+ '[38;2;30;144;255mgroup 3: gate 3 is key false, gate 8 is key true[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_disagreeing_kk_key_in_a_group_fails' in res://tests/unit/course/course_builder_gates_test.gd:290[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_passes_on_the_legal_shortcut_fixture[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Invalid access to property or key 'key_groups' on a base object of type 'Nil'.
+   at: test_key_coverage_passes_on_the_legal_shortcut_fixture (res://tests/unit/course/course_builder_gates_test.gd:299)
+   GDScript backtrace (most recent call first):
+       [0] test_key_coverage_passes_on_the_legal_shortcut_fixture (res://tests/unit/course/course_builder_gates_test.gd:299)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_passes_on_the_legal_shortcut_fixture[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'key_groups' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_key_coverage_passes_on_the_legal_shortcut_fixture' in res://tests/unit/course/course_builder_gates_test.gd:299[0m  [38;2;128;128;128mkey_coverage: FAIL key_coverage path 0 > 10 > 6 > 5 > 4 > 3 > 2 > 8 > 7 > 0 crosses key groups [6, 4, 2], expected [2, 4, 6]; link cycle through gate 3 not passing through group 0[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:124
+	at 'test_key_coverage_passes_on_the_legal_shortcut_fixture' in res://tests/unit/course/course_builder_gates_test.gd:297[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mpath 0 > 10 > 6 > 5 > 4 > 3 > 2 > 8 > 7 > 0 crosses key groups [6, 4, 2], expected [2, 4, 6]; link cycle through gate 3 not passing through group 0[0m'
+ do contains
+ '[38;2;30;144;255mcrosses key groups [2, 4, 6] once each[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_key_coverage_passes_on_the_legal_shortcut_fixture' in res://tests/unit/course/course_builder_gates_test.gd:297[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_fails_with_one_shortcut_gate_key_removed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_fails_with_one_shortcut_gate_key_removed[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mpath 0 > 10 > 6 > 5 > 4 > 3 > 2 > 8 > 7 > 0 crosses key groups [6, 4, 2], expected [2, 4, 6]; link cycle through gate 3 not passing through group 0[0m'
+ do contains
+ '[38;2;30;144;255mpath 0 > 1 > 2 > 8 > 9 > 10 > 6 > 7 > 0 crosses key groups [2, 6], expected [2, 4, 6][0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_key_coverage_fails_with_one_shortcut_gate_key_removed' in res://tests/unit/course/course_builder_gates_test.gd:307[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_fails_when_a_path_crosses_a_key_group_twice[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_fails_when_a_path_crosses_a_key_group_twice[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mpath 0 > 10 > 6 > 5 > 4 > 3 > 2 > 8 > 7 > 0 crosses key groups [6, 4, 4, 2], expected [2, 4, 6]; link cycle through gate 3 not passing through group 0[0m'
+ do contains
+ '[38;2;30;144;255mpath 0 > 1 > 2 > 3 > 4 > 5 > 6 > 7 > 0 crosses key groups [2, 4, 4, 6], expected [2, 4, 6][0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_key_coverage_fails_when_a_path_crosses_a_key_group_twice' in res://tests/unit/course/course_builder_gates_test.gd:320[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mpath 0 > 10 > 6 > 5 > 4 > 3 > 2 > 8 > 7 > 0 crosses key groups [6, 4, 4, 2], expected [2, 4, 6]; link cycle through gate 3 not passing through group 0[0m'
+ not do contain
+ '[38;2;30;144;255m> 8 >[0m'[0m[38;2;173;216;230m	at 'test_key_coverage_fails_when_a_path_crosses_a_key_group_twice' in res://tests/unit/course/course_builder_gates_test.gd:322[0m  [38;2;128;128;128mgroup_order: FAIL group_order link 9 > 8 goes from group 4 down to group 3; link 6 > 5 goes from group 6 down to group 4; link 4 > 3 goes from group 4 down to group 3; link 3 > 2 goes from group 3 down to group 2[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:124
+	at 'test_key_coverage_fails_when_a_path_crosses_a_key_group_twice' in res://tests/unit/course/course_builder_gates_test.gd:323[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_fails_on_a_direct_line_to_line_link[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_fails_on_a_direct_line_to_line_link[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mgroup_order: FAIL group_order link 9 > 8 goes from group 4 down to group 3; link 6 > 5 goes from group 6 down to group 5; link 5 > 4 goes from group 5 down to group 4; link 4 > 3 goes from group 4 down to group 3; link 3 > 2 goes from group 3 down to group 2[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:124
+	at 'test_key_coverage_fails_on_a_direct_line_to_line_link' in res://tests/unit/course/course_builder_gates_test.gd:335[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_fails_on_a_link_cycle_that_never_reaches_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_coverage_fails_on_a_link_cycle_that_never_reaches_the_line[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mpath 0 > 10 > 8 > 7 > 0 crosses key groups [], expected [2, 4, 6][0m'
+ do contains
+ '[38;2;30;144;255mlink cycle through gate 8 not passing through group 0[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_key_coverage_fails_on_a_link_cycle_that_never_reaches_the_line' in res://tests/unit/course/course_builder_gates_test.gd:342[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_walk_keeps_at_most_max_listed_plus_one_sequences[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_walk_keeps_at_most_max_listed_plus_one_sequences[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_walk_handles_a_ring_deeper_than_the_call_stack[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_walk_handles_a_ring_deeper_than_the_call_stack[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 28ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_key_walk_handles_a_ring_deeper_than_the_call_stack' in res://tests/unit/course/course_builder_gates_test.gd:373[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_line_is_emitted_once_in_check_order[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_line_is_emitted_once_in_check_order[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mFAIL group_order link 9 > 8 goes from group 4 down to group 3; link 6 > 5 goes from group 6 down to group 5; link 5 > 4 goes from group 5 down to group 4; link 4 > 3 goes from group 4 down to group 3; link 3 > 2 goes from group 3 down to group 2[0m[38;2;173;216;230m	at 'test_every_line_is_emitted_once_in_check_order' in res://tests/unit/course/course_builder_gates_test.gd:386[0m  [38;2;128;128;128mFAIL key_coverage path 0 > 10 > 6 > 5 > 4 > 3 > 2 > 8 > 7 > 0 crosses key groups [6, 4, 2], expected [2, 4, 6]; link cycle through gate 3 not passing through group 0[0m[38;2;173;216;230m	at 'test_every_line_is_emitted_once_in_check_order' in res://tests/unit/course/course_builder_gates_test.gd:386[0m  [38;2;128;128;128mFAIL gate_sectors sector 9 > 8: a corner of gate 8 lies 24.749 m behind gate 9's plane; sector 9 > 8: a corner of gate 9 lies 24.749 m in front of gate 8's plane; sector 6 > 5: a corner of gate 5 lies 38.891 m behind gate 6's plane; sector 6 > 5: a corner of gate 6 lies 38.891 m in front of gate 5's plane; sector 5 > 4: a corner of gate 4 lies 38.891 m behind gate 5's plane; and 9 more[0m[38;2;173;216;230m	at 'test_every_line_is_emitted_once_in_check_order' in res://tests/unit/course/course_builder_gates_test.gd:386[0m  [38;2;128;128;128mFAIL respawn_default gate 5 (s 1.960 m): no respawn has s <= the gate's s; author kk_respawn[0m[38;2;173;216;230m	at 'test_every_line_is_emitted_once_in_check_order' in res://tests/unit/course/course_builder_gates_test.gd:386[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_zero_width_and_on_a_duplicate_index[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_zero_width_and_on_a_duplicate_index[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_each_disjunct[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_each_disjunct[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_a_non_conformal_basis[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_a_non_conformal_basis[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_a_mirrored_basis[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_a_mirrored_basis[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_a_null_gate_and_the_rest_is_not_assessed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_fields_fails_on_a_null_gate_and_the_rest_is_not_assessed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_listed_messages_cap_at_max_listed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_listed_messages_cap_at_max_listed[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mgate 10: width 0.0 and height 4.0 must be finite and > 0; gate 9: width 0.0 and height 4.0 must be finite and > 0; gate 8: width 0.0 and height 4.0 must be finite and > 0; gate 7: width 0.0 and height 4.0 must be finite and > 0; gate 6: width 0.0 and height 4.0 must be finite and > 0; and 6 more[0m'
+ do contains
+ '[38;2;30;144;255mgate 4: width[0m'[0m[38;2;173;216;230m	at 'test_listed_messages_cap_at_max_listed' in res://tests/unit/course/course_builder_gates_test.gd:465[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_next_links_fails_on_an_unknown_self_or_repeated_next[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_next_links_fails_on_an_unknown_self_or_repeated_next[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_single_gate_course_fails_next_links[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_single_gate_course_fails_next_links[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_links_fails_on_an_unknown_kk_respawn[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_links_fails_on_an_unknown_kk_respawn[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_links_fails_on_an_unusable_respawn_entry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_links_fails_on_an_unusable_respawn_entry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_group_order_fails_when_a_link_goes_down_a_group[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_group_order_fails_when_a_link_goes_down_a_group[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mlink 9 > 8 goes from group 4 down to group 3; link 6 > 5 goes from group 6 down to group 1; link 4 > 3 goes from group 4 down to group 3; link 3 > 2 goes from group 3 down to group 2[0m'
+ do contains
+ '[38;2;30;144;255mlink 4 > 5 goes from group 4 down to group 1[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_group_order_fails_when_a_link_goes_down_a_group' in res://tests/unit/course/course_builder_gates_test.gd:525[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_sectors_fails_on_a_reversed_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_sectors_fails_on_a_reversed_gate[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255msector 9 > 8: a corner of gate 8 lies 24.749 m behind gate 9's plane; sector 9 > 8: a corner of gate 9 lies 24.749 m in front of gate 8's plane; sector 6 > 5: a corner of gate 5 lies 38.891 m behind gate 6's plane; sector 6 > 5: a corner of gate 6 lies 38.891 m in front of gate 5's plane; sector 5 > 4: a corner of gate 4 lies 38.891 m behind gate 5's plane; and 8 more[0m'
+ do contains
+ '[38;2;30;144;255msector 2 > 3: a corner of gate 2 lies[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_gate_sectors_fails_on_a_reversed_gate' in res://tests/unit/course/course_builder_gates_test.gd:533[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255msector 9 > 8: a corner of gate 8 lies 24.749 m behind gate 9's plane; sector 9 > 8: a corner of gate 9 lies 24.749 m in front of gate 8's plane; sector 6 > 5: a corner of gate 5 lies 38.891 m behind gate 6's plane; sector 6 > 5: a corner of gate 6 lies 38.891 m in front of gate 5's plane; sector 5 > 4: a corner of gate 4 lies 38.891 m behind gate 5's plane; and 8 more[0m'
+ do contains
+ '[38;2;30;144;255msector 3 > 4: a corner of gate 4 lies[0m'[0m[38;2;173;216;230m	at 'test_gate_sectors_fails_on_a_reversed_gate' in res://tests/unit/course/course_builder_gates_test.gd:534[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_sector_tolerance_boundary[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_gate_sector_tolerance_boundary[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mgate_sectors: FAIL gate_sectors sector 9 > 8: a corner of gate 8 lies 24.749 m behind gate 9's plane; sector 9 > 8: a corner of gate 9 lies 24.749 m in front of gate 8's plane; sector 6 > 5: a corner of gate 5 lies 38.891 m behind gate 6's plane; sector 6 > 5: a corner of gate 6 lies 38.891 m in front of gate 5's plane; sector 5 > 4: a corner of gate 4 lies 38.891 m behind gate 5's plane; and 9 more[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:124
+	at 'test_gate_sector_tolerance_boundary' in res://tests/unit/course/course_builder_gates_test.gd:541[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255msector 9 > 8: a corner of gate 8 lies 24.749 m behind gate 9's plane; sector 9 > 8: a corner of gate 9 lies 24.749 m in front of gate 8's plane; sector 6 > 5: a corner of gate 5 lies 38.891 m behind gate 6's plane; sector 6 > 5: a corner of gate 6 lies 38.891 m in front of gate 5's plane; sector 5 > 4: a corner of gate 4 lies 38.891 m behind gate 5's plane; and 10 more[0m'
+ do contains
+ '[38;2;30;144;255msector 2 > 3: a corner of gate 3 lies 3.536 m behind gate 2's plane[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_gate_sector_tolerance_boundary' in res://tests/unit/course/course_builder_gates_test.gd:544[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255msector 9 > 8: a corner of gate 8 lies 24.749 m behind gate 9's plane; sector 9 > 8: a corner of gate 9 lies 24.749 m in front of gate 8's plane; sector 6 > 5: a corner of gate 5 lies 38.891 m behind gate 6's plane; sector 6 > 5: a corner of gate 6 lies 38.891 m in front of gate 5's plane; sector 5 > 4: a corner of gate 4 lies 38.891 m behind gate 5's plane; and 10 more[0m'
+ do contains
+ '[38;2;30;144;255msector 3 > 4: a corner of gate 3 lies 3.536 m in front of gate 4's plane[0m'[0m[38;2;173;216;230m	at 'test_gate_sector_tolerance_boundary' in res://tests/unit/course/course_builder_gates_test.gd:545[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_default_fails_when_no_respawn_is_behind_a_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_respawn_default_fails_when_no_respawn_is_behind_a_gate[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 4ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mgate 5 (s 1.960 m): no respawn has s <= the gate's s; author kk_respawn[0m'
+ do contains
+ '[38;2;30;144;255mgate 0 (s 0.000 m): no respawn has s <= the gate's s[0m'[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:126
+	at 'test_respawn_default_fails_when_no_respawn_is_behind_a_gate' in res://tests/unit/course/course_builder_gates_test.gd:555[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255mgate 5 (s 1.960 m): no respawn has s <= the gate's s; author kk_respawn[0m'
+ do contains
+ '[38;2;30;144;255mgate 1 [0m'[0m[38;2;173;216;230m	at 'test_respawn_default_fails_when_no_respawn_is_behind_a_gate' in res://tests/unit/course/course_builder_gates_test.gd:556[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_settings_fails_on_invalid_settings_and_sectors_are_not_assessed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_input_settings_fails_on_invalid_settings_and_sectors_are_not_assessed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_null_authoring_is_not_assessed_everywhere[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_null_authoring_is_not_assessed_everywhere[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_gates_is_not_assessed_for_every_gate_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_gates_is_not_assessed_for_every_gate_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_null_query_is_not_assessed_and_refuses_the_course[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_null_query_is_not_assessed_and_refuses_the_course[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_null_settings_is_not_assessed_for_settings_and_sectors[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_null_settings_is_not_assessed_for_settings_and_sectors[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_main_route_or_no_respawn_is_not_assessed_for_respawn_default[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_main_route_or_no_respawn_is_not_assessed_for_respawn_default[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unusable_main_route_is_not_assessed_for_respawn_default[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unusable_main_route_is_not_assessed_for_respawn_default[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mrespawn_default: FAIL respawn_default gate 5 (s 1.960 m): no respawn has s <= the gate's s; author kk_respawn[0m[38;2;173;216;230m	at '_expect' in res://tests/unit/course/course_builder_gates_test.gd:124
+	at 'test_unusable_main_route_is_not_assessed_for_respawn_default' in res://tests/unit/course/course_builder_gates_test.gd:625[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_group_zero_gate_is_not_assessed_for_key_coverage[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_group_zero_gate_is_not_assessed_for_key_coverage[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_builder_version_is_a_const_int[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_builder_version_is_a_const_int[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_builder_scripts_are_tool_scripts[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/course_builder_gates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_course_builder_scripts_are_tool_scripts[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 45 test cases | 11 errors | 30 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 578ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 45 test cases | 11 errors | 30 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (45/45)[0m
+[38;2;233;150;122mTotal execution time: 578ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_537/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_537/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

@@ -1,0 +1,7 @@
+SH e267359e555fe6484de424a0af2052c71b066ee53d5a616df46896bf8f13fd18
+PASS no bench.lock
+FAIL .godot/ exists without extension_list.cfg: the first --import of that tree exits with a segfault (139) on 4.8-beta3; run tools/build_native.sh
+FAIL debug: stale DLL, source hash differs (DLL 37940d116238f681d6a5b5deb47b9393f18f2dba7768936018b48c81b1f1bc07, sources e267359e555fe6484de424a0af2052c71b066ee53d5a616df46896bf8f13fd18); run tools/build_native.sh
+FAIL release: stale DLL, source hash differs (DLL 37940d116238f681d6a5b5deb47b9393f18f2dba7768936018b48c81b1f1bc07, sources e267359e555fe6484de424a0af2052c71b066ee53d5a616df46896bf8f13fd18); run tools/build_native.sh
+FAIL bench: stale DLL, source hash differs (DLL 37940d116238f681d6a5b5deb47b9393f18f2dba7768936018b48c81b1f1bc07, sources e267359e555fe6484de424a0af2052c71b066ee53d5a616df46896bf8f13fd18); run tools/build_native.sh
+CHECK FAIL (4)

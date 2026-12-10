@@ -1,0 +1,1 @@
+refusing --bench: --check fails; run tools/build_native.sh first

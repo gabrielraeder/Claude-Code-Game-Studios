@@ -1,0 +1,6 @@
+SH 4faa36bbdeb04565f03c61b93ebad850a60fce533259752ca0ff9dd97df97a8a
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS

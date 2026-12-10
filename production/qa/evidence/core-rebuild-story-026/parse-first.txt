@@ -1,0 +1,7 @@
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://.claude/scripts/godot-parse-check.gd:27)
+PARSE FAIL: res://tools/parity/new_kart_adapter.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/parity/new_kart_diagnostics.gd

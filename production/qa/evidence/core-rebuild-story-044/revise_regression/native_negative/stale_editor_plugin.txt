@@ -1,0 +1,89 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Inicialização do Projeto (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Escaneando estrutura de arquivos...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Carregando nomes de classe globais...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verificando GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Criando scripts autoload...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Inicializando plugins...[39m[0m
+ERROR: dogworks_core: stale native DLL: sources hash 3bfcfbe8eeea99a4422bc66f187375c4107f6c257eafc49ca947330e855cdad8 but the loaded DLL says 37940d116238f681d6a5b5deb47b9393f18f2dba7768936018b48c81b1f1bc07; run tools/build_native.sh
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dogworks_core/plugin.gd:13)
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Iniciando escaneamento de arquivos...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registrando classes globais... (6 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | CourseBuilder[39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | NetEventCodec[39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | RaceConfig[39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Escaneando ações... (16 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importando Recursos (16 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[   5% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  11% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  17% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  23% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  35% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  47% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  52% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  76% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  82% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[  88% ] [90m[1mreimport[22m | Preparando arquivos para reimportação...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executando operações pré-reimportação...[39m[0m
+[   0% ] [90m[1mreimport[22m | logo.png[39m[0m
+[   5% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  11% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  17% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  23% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  29% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  35% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  41% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  47% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  52% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  58% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  64% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  70% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  76% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  82% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  88% ] [90m[1mreimport[22m | logo.png[39m[0m
+[  94% ] [90m[1mreimport[22m | Finalizando Importação de Recursos...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importando Recursos (16 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executando operações pós-reimportação...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Carregando editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Carregando layout do editor...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Carregando abas...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
