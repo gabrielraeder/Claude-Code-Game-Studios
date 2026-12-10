@@ -58,8 +58,6 @@ const TELEPORT_LAP_FRACTION: float = 0.5
 const KEY_EPS: float = 1e-6
 ## The teleport moves the key forward by more than this (m): grid to mid-lap is well over 100 m of course.
 const TELEPORT_MIN_JUMP: float = 100.0
-## A held, finite wire distance an off-course owner would send (m); RaceSim must not key from it.
-const HELD_WIRE_DISTANCE: float = 12.5
 ## Tests that read debug-only RaceSim methods carry gdUnit's do_skip argument, so a release DLL reports them SKIPPED, not
 ## PASSED (story 050 review G6; the skip_reason must be a literal, gdUnit reads the argument text).
 ## RaceSim's tick rate: start windows in whole ticks use the native formula floor(window x SIM_HZ + START_WINDOW_SLACK).
@@ -565,14 +563,13 @@ func test_remote_broadphase_key_is_the_drawn_pose_course_distance(do_skip := not
 
 
 func test_off_course_remote_is_unkeyed(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
-	# Arrange: the remote is drawn standing off the road (the wire would carry a held, finite distance).
+	# Arrange: the remote is drawn standing off the road. (The remote row has no distance field; the layout pin is
+	# race_layout_test.gd test_remote_row_is_pose_velocity_and_speed_with_no_distance_field.)
 	var race: RaceMain = _remote_race()
 	var pose: Transform3D = _off_road_pose(race)
 	assert_bool(_outside_every_sector(race, pose.origin)).override_failure_message("%s is within lost_distance of a sector" % pose.origin).is_true()
 	assert_bool(_on_course(race, pose.origin)).is_false()
-	var rec: NetKartRecord = _remote_rec(0, pose.origin, pose.basis, 0)
-	rec.distance = HELD_WIRE_DISTANCE
-	race.remotes.push(rec)
+	race.remotes.push(_remote_rec(0, pose.origin, pose.basis, 0))
 	# Act
 	race.run_tick(0)
 	# Assert
@@ -706,3 +703,35 @@ func test_resync_drop_window_starts_after_the_skipped_ticks(do_skip := not Class
 	var after: Array[int] = _resync_then_knock(skipped[0] + 1 - skipped[3])
 	assert_int(after[2]).is_equal(1)
 
+
+
+## Story 050 review LP3 / G9: a place() whose relocate by search fails leaves the slot unkeyed (NaN), not keyed by its stale
+## cursor, and the slot is keyed again once a later search succeeds. The failure is forced by the debug seam: on a valid course
+## a finite pose always finds a sector. The pose is the slot's own grid pose, where the stale cursor would give a finite key.
+func test_failed_relocate_in_place_leaves_the_slot_unkeyed_until_a_search_succeeds(do_skip := not ClassDB.class_has_method("RaceSim", "debug_set_relocate_fails"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
+	# Arrange: after GO; precondition: the grid pose is on course.
+	var race: RaceMain = _race()
+	_run_to(race, race.go_tick + 1)
+	var pose: Transform3D = race.loaded.course.grid_pose[ON_COURSE_SLOT]
+	assert_bool(_on_course(race, pose.origin)).is_true()
+	# Act: place while every search fails, then step.
+	race.sim.debug_set_relocate_fails(true)
+	race.sim.place(ON_COURSE_SLOT, RaceMain.pose_packed(pose))
+	_run_to(race, race.go_tick + 2)
+	# Assert: unkeyed while the search keeps failing.
+	assert_bool(is_nan(race.sim.debug_contact_key(ON_COURSE_SLOT))).override_failure_message("stale key after a failed relocate").is_true()
+	_run_to(race, race.go_tick + 3)
+	assert_bool(is_nan(race.sim.debug_contact_key(ON_COURSE_SLOT))).is_true()
+	# Act: the search works again.
+	race.sim.debug_set_relocate_fails(false)
+	_run_to(race, race.go_tick + 4)
+	# Assert: keyed again, at the course distance of the pose.
+	var key: float = race.sim.debug_contact_key(ON_COURSE_SLOT)
+	assert_bool(is_finite(key)).is_true()
+	assert_float(key).is_equal(race.sim.debug_progress_double(ON_COURSE_SLOT, RaceLayout.PROG_DISTANCE))
+	var probe := CourseProgress.new()
+	race.course_runtime.relocate_search(probe, _snap_position(race, ON_COURSE_SLOT))
+	race.course_runtime.progress(probe, _snap_position(race, ON_COURSE_SLOT), 0.0, true, race.sim.tick(), ON_COURSE_SLOT)
+	# The race distance is continuous (negative on the grid); a fresh probe's is lap-relative, so compare on the lap.
+	var lap: float = race.course_runtime.lap_length()
+	assert_float(fposmod(key, lap)).is_equal_approx(fposmod(probe.get_distance(), lap), KEY_EPS)

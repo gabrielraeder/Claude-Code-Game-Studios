@@ -68,3 +68,21 @@ func test_snapshot_fields_do_not_overlap_and_fill_the_stride() -> void:
 		next += widths[i]
 	assert_int(next).is_equal(RaceLayout.SNAP_STRIDE)
 	assert_int(RaceLayout.REMOTE_STRIDE).is_equal(RaceLayout.SNAP_SPEED + 1)
+
+
+## Story 050 review G10: the set_remote row is REMOTE_STRIDE = 16 floats, exactly position, basis, velocity and speed (the
+## first fields of a snapshot row), with no course-distance field: RaceSim keys a remote kart from its own CourseProgress on
+## the drawn pose (deviation D4), never from a wire distance. Adding a distance field to the row changes this pin.
+const REMOTE_ROW_FLOATS: int = 16
+func test_remote_row_is_pose_velocity_and_speed_with_no_distance_field() -> void:
+	assert_int(RaceLayout.REMOTE_STRIDE).is_equal(REMOTE_ROW_FLOATS)
+	var starts: Array[int] = [RaceLayout.SNAP_POS, RaceLayout.SNAP_BASIS, RaceLayout.SNAP_VEL, RaceLayout.SNAP_SPEED]
+	var widths: Array[int] = [3, 9, 3, 1]
+	var next: int = 0
+	for i in starts.size():
+		assert_int(starts[i]).is_equal(next)
+		next += widths[i]
+	assert_int(next).is_equal(RaceLayout.REMOTE_STRIDE)
+	for name: String in (RaceLayout as Script).get_script_constant_map():
+		var is_remote_field: bool = name.begins_with("REMOTE_") and name != "REMOTE_STRIDE"
+		assert_bool(is_remote_field).override_failure_message("unexpected remote row field %s" % name).is_false()

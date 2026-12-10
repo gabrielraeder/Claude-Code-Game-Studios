@@ -146,7 +146,7 @@ const UNBUILT_CASES: Array = [
 	["debug_set_remote_sample", [0, 1.0, 0]], ["debug_set_frozen", [0, true]],
 	["debug_contact_window", []], ["debug_contact_candidates", []], ["debug_contact_hits", []],
 	["start_progress", [0, 0]], ["has_course", []], ["mark_resynced", [0, 1]], ["is_mirrored", []], ["course_lap_length", []],
-	["debug_contact_key", [0]],
+	["debug_contact_key", [0]], ["debug_set_relocate_fails", [true]],
 ]
 ## Bound methods that do not refuse on an unbuilt object.
 const UNBUILT_EXEMPT: PackedStringArray = ["is_built", "dispose"]
@@ -237,3 +237,41 @@ func test_bound_signatures_match_the_adr_section_3_signatures() -> void:
 			assert_str(args[i]["name"]).override_failure_message("%s: argument %d name" % [method, i]).is_equal(want[0][i][0])
 			assert_int(args[i]["type"]).override_failure_message("%s: argument %d (%s) type" % [method, i, want[0][i][0]]).is_equal(want[0][i][1])
 		assert_int((entry["return"] as Dictionary)["type"]).override_failure_message("%s: return type" % method).is_equal(want[1])
+
+
+## Story 050 review G11: the optional story-050 setup keys refuse a wrong type, and `course` refuses an object that is not a
+## built, configured CourseRuntime.
+func test_story_050_setup_keys_refuse_a_wrong_type(key: String, bad: Variant, fragment: String, test_parameters := [
+	["mirror", 1, "wrong type"], ["self_crossing", "yes", "wrong type"], ["course", "test_track", "wrong type"],
+	["course", RefCounted.new(), "must be a built CourseRuntime"], ["course", CourseRuntime.new(), "must be a built CourseRuntime"]]) -> void:
+	var setup: Dictionary = setup_for(ROLES)
+	setup[key] = bad
+	var problem: String = RaceSim.validate_packed(setup)
+	assert_str(problem).contains(key)
+	assert_str(problem).contains(fragment)
+
+
+## Story 050 review G11: mark_resynced refuses a call inside a tick, a mask bit past the slots, a remote slot, and a
+## next_tick that is not after the last tick run.
+func test_mark_resynced_refuses_bad_calls() -> void:
+	# Arrange: ROLES has 4 slots, slot 2 remote; one tick run (tick 0).
+	var sim: RaceSim = _make()
+	var remote_bit: int = 1 << ROLES.find(RaceLayout.ROLE_REMOTE)
+	var past_bit: int = 1 << ROLES.size()
+	sim.begin_tick(0)
+	# Act / Assert: mid-tick.
+	refuses_unchanged(sim, func() -> void: sim.mark_resynced(1, 1), "allowed only between end_tick and the next begin_tick")
+	sim.apply_events(PackedInt32Array(), PackedFloat32Array())
+	sim.step_drive(driver_rows(sim.local_slot_count()))
+	sim.step_bodies()
+	sim.set_remote(remote_rows(1), 0)
+	sim.step_contact()
+	sim.step_progress_items_hazards()
+	sim.end_tick()
+	refuses_unchanged(sim, func() -> void: sim.mark_resynced(past_bit, 1), "out of range")
+	refuses_unchanged(sim, func() -> void: sim.mark_resynced(-1, 1), "out of range")
+	refuses_unchanged(sim, func() -> void: sim.mark_resynced(remote_bit, 1), "remote slot")
+	refuses_unchanged(sim, func() -> void: sim.mark_resynced(1, 0), "next_tick must be after the last tick run")
+	refuses_unchanged(sim, func() -> void: sim.mark_resynced(1, -1), "next_tick must be after the last tick run")
+	# A valid call is accepted (the next tick carries the teleported flag).
+	await assert_error(func() -> void: sim.mark_resynced(1, 1)).is_success()
