@@ -1,0 +1,40 @@
+== res://src/core/race/race_clock.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/core/race/race_clock.gd
+== res://src/race_main.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/race_main.gd
+== res://src/core/race/kart_registry.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/core/race/kart_registry.gd
+== res://tools/track_sector_check.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/track_sector_check.gd
+== res://tests/unit/race/race_sim_factory_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_sim_factory_test.gd
+== res://tests/unit/race/kart_registry_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/kart_registry_test.gd
+== res://tests/unit/race/race_clock_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_clock_test.gd
+== res://tests/unit/race/race_layout_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/race/race_layout_test.gd
+== res://tests/integration/race/race_tick_order_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/race/race_tick_order_test.gd
+== res://tests/integration/course/course_sector_coverage_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/course/course_sector_coverage_test.gd

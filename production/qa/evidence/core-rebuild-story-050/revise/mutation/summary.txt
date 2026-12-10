@@ -1,0 +1,15 @@
+Story 050 revise mutation (2026-12-10, HEAD 6850bf44). Each mutant applied alone; native mutants rebuilt with tools/build_native.sh
+(Git bash, C:\Program Files\Git\usr\bin\bash.exe) before the run; KILLED = the NAMED killing test failed. Raw: summary-raw.txt; per mutant: Rn.txt.
+After: restore build rc 0 (restore-build.txt), build_native.sh --check CHECK PASS (after-build-check.txt), git diff -- native src tests: 0 lines (after-git-diff.txt).
+
+| Mutant | Change | Killing test (file) | Result |
+|---|---|---|---|
+| R1 G1 teleport tick = last tick run + 1 | mark_resynced: set_last_teleport_tick(current_tick + 1) instead of p_next_tick (race_sim.cpp) | test_resync_drop_window_starts_after_the_skipped_ticks (tests/integration/race/race_tick_order_test.gd) | KILLED |
+| R2 good window one tick earlier | floor(start_good_window * hz) - 1 (race_sim.cpp) | test_start_level_at_each_window_edge (race_tick_order_test.gd) | KILLED |
+| R3 ok window one tick earlier | floor(start_ok_window * hz) - 1 (race_sim.cpp) | test_start_level_at_each_window_edge (race_tick_order_test.gd) | KILLED |
+| R4 stale key after a failed relocate | broadphase_key ignores progress_lost (race_sim.cpp) | test_failed_relocate_in_place_leaves_the_slot_unkeyed_until_a_search_succeeds (race_tick_order_test.gd) | KILLED |
+| R5 contact key taken before progress | key stashed at the top of hook_progress_update (before the cursor step), hook_contact reuses it (race_sim.cpp) | test_contact_key_is_this_ticks_progress_distance_while_moving (race_tick_order_test.gd) | KILLED |
+| R6 backwards hold ignored during catch-up | _max_target = raw instead of maxi(_max_target, raw) (race_clock.gd) | test_backward_snap_while_catching_up_keeps_catching_up_to_the_held_target (tests/unit/race/race_clock_test.gd) | KILLED |
+| R7 KartRegistry bounds removed | rng and role bound checks replaced by `if false:` (kart_registry.gd) | test_out_of_range_consumer_or_slot_is_refused (tests/unit/race/kart_registry_test.gd) | KILLED |
+
+7 of 7 KILLED, 0 SURVIVED.

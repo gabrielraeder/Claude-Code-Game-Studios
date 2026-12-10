@@ -1,0 +1,24 @@
+HEAD 6850bf44 2026-12-10T05:30:10-03:00
+parse src/core/race/race_clock.gd EXIT 0
+parse src/race_main.gd EXIT 0
+parse src/core/race/kart_registry.gd EXIT 0
+parse tools/track_sector_check.gd EXIT 0
+parse tests/unit/race/race_sim_factory_test.gd EXIT 0
+parse tests/unit/race/kart_registry_test.gd EXIT 0
+parse tests/unit/race/race_clock_test.gd EXIT 0
+parse tests/unit/race/race_layout_test.gd EXIT 0
+parse tests/integration/race/race_tick_order_test.gd EXIT 0
+parse tests/integration/course/course_sector_coverage_test.gd EXIT 0
+build_native --check EXIT 0
+core_greps EXIT 0
+native_exit_safety EXIT 0
+res://tests/unit EXIT 0
+res://tests/integration/race EXIT 0
+res://tests/integration/kart EXIT 0
+res://tests/integration/course EXIT 100
+res://tests/integration/networking EXIT 0
+res://tests/integration/drive_test EXIT 0
+res://tests/integration/pipeline EXIT 0
+regression EXIT 0
+GATES DONE 2026-12-10T06:05:49-03:00
+ALL DONE 2026-12-10T06:10:02-03:00

@@ -1,0 +1,12 @@
+ M .godot/global_script_class_cache.cfg
+ M tools/parity/parity_config.json
+?? production/qa/evidence/core-rebuild-story-050/revise/gates/
+?? production/qa/evidence/core-rebuild-story-050/revise/mutation/
+?? production/qa/evidence/core-rebuild-story-050/revise/parse-r2a.txt
+?? production/qa/evidence/core-rebuild-story-050/revise/parse-r2b.txt
+?? production/qa/evidence/core-rebuild-story-050/revise/run-course-sector-coverage.txt
+?? production/qa/evidence/core-rebuild-story-050/revise/run-integration-race-r2a.txt
+?? production/qa/evidence/core-rebuild-story-050/revise/run-integration-race-r2b.txt
+?? production/qa/evidence/core-rebuild-story-050/revise/run-integration-race-r2c.txt
+?? production/qa/evidence/core-rebuild-story-050/revise/run-unit-race-r2a.txt
+?? tests/integration/course/course_sector_coverage_test.gd.uid

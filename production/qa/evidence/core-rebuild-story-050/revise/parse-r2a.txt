@@ -1,0 +1,14 @@
+
+ok: res://src/core/race/kart_registry.gd
+
+ok: res://tests/unit/race/kart_registry_test.gd
+
+ok: res://tests/unit/race/race_clock_test.gd
+
+ok: res://tests/unit/race/race_layout_test.gd
+
+ok: res://tests/integration/race/race_tick_order_test.gd
+
+ok: res://tests/unit/race/race_sim_factory_test.gd
+
+ok: res://tools/track_sector_check.gd

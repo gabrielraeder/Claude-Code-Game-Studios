@@ -99,6 +99,80 @@ DLL (review G6): `addons/dogworks_core/dogworks_core.gdextension` maps `windows.
 - The contact broadphase assumes course distance is near metric (window in metres compared with a key difference in s). No import check bounds it: a track whose sectors stretch s (as the old 4-gate test track did, about 2.4 m of key per metre) silently misses contacts. Candidate ADR-0005 import check: the `tools/track_sector_check.gd` metric ratio and sector coverage, as a FAIL rule.
 - `tools/track_check_mesh.gd` cannot run on a Blender-only track: it needs a legacy JSON (`build/legacy_tracks/<id>.json`), so the test track has no mesh check (see `test-track-gates/track_check_mesh.txt`).
 
+## Revise
+
+Review findings (lead-programmer LP1-LP11, QA lead G1-G13) and the commits that addressed them. All runs: Godot 4.8-beta3,
+debug dogworks_core DLL built from HEAD 6850bf44.
+
+| Item | What | Commit(s) |
+|---|---|---|
+| LP1 | Live mutant left in the working tree by the first mutation run | Process: this pass ends with `git diff -- native src tests` empty (`revise/mutation/after-git-diff.txt`) |
+| LP2 / G1 | `mark_resynced` drop window started at the last tick run + 1, not after the skipped ticks | aa615c8f (fix: `mark_resynced(slot_mask, next_tick)`), f3302525 (test; failing run `revise/g1-fails-before-fix.txt`) |
+| LP3 / G9 | A failed relocate in `place()` kept a stale key; relocate printed on per-tick paths | bd1bf03a (`progress_lost`, quiet relocate), 0bd58026 (test) |
+| LP4 | Nothing stops a track's sectors regressing to non-metric s | 8e5dc09f (ADR-0005 proposal), c9e7b969 (G5 coverage test for the test track) |
+| LP5 | `setup_race` and native `create`/`validate_packed` too long | bd1bf03a (native split), 96b94589 (RaceMain split) |
+| LP6 | `create` did not check `init_grid_progress` | bd1bf03a |
+| LP7 | `KartRegistry.rng`/`role` had no bounds | 89ab8fc2 |
+| LP8 | Bots get no start decision | bd1bf03a (comment), 6850bf44 (D7, story 054 note) |
+| LP9 | `contact_key` purpose undocumented | bd1bf03a |
+| LP10 | AC2 wording vs D3 | 6850bf44 (README "AC2 wording gap") |
+| LP11 | LF/CRLF warnings on `.gd` | OPEN: `.gitattributes` covers only `*.sh`; a `*.gd` rule is a config change, left to the coordinator |
+| G2 | Start window edges untested | f3302525 (`test_start_level_at_each_window_edge`, release-before-GO, last press) |
+| G3 | Contact key not pinned to this tick's progress | f3302525 (`test_contact_key_is_this_ticks_progress_distance_while_moving`) |
+| G4 | Clock snap during catch-up and late start | 0bd58026 |
+| G5 | Test track coverage/metric not a test | c9e7b969 (`tests/integration/course/course_sector_coverage_test.gd`) |
+| G6 | Debug-only tests passed silently on a release DLL | f3302525 (`do_skip`), 6850bf44 (DLL note below) |
+| G7 | Determinism test vacuous in the seed dimension | 6850bf44 (story 054 note) |
+| G8 | Grid hold and heading untested | f3302525 |
+| G10 | Remote row layout not pinned | 0bd58026 (`race_layout_test.gd`) |
+| G11 | Setup and `mark_resynced` refusals untested | 0bd58026 (`race_sim_factory_test.gd`) |
+| G12 | Magic numbers in tests | f3302525, 89ab8fc2, 0bd58026 |
+| G13 a-d | Stamp without track data; no Run result line; course failures without an id; unrelated tree changes | this commit (stamp adds `test_track.glb` and `test_track.blend`), 6850bf44 (Run result, TD-029), close commit by pathspec |
+
+### Final gates (`revise/gates/`, HEAD 6850bf44)
+
+| Gate | Exit | Output |
+|---|---|---|
+| Parse check, 10 `.gd` changed in the revise commits | 0 (each) | `revise/gates/parse-check.txt` |
+| `tools/build_native.sh --check` | 0 (CHECK PASS) | `revise/gates/build-native-check.txt` |
+| `tools/core_greps.sh` | 0 | `revise/gates/core-greps.txt` |
+| `tools/native_exit_safety.sh` | 0 | `revise/gates/native-exit-safety.txt` |
+| Unit `res://tests/unit` (`--continue`) | 0: 1562 cases, 0 failures, 0 skipped | `revise/gates/suite-unit.txt` |
+| Integration race | 0: 26 cases, 0 failures | `revise/gates/integration-race.txt` |
+| Integration kart | 0: 9 / 0 | `revise/gates/integration-kart.txt` |
+| Integration course | 100: 44 cases, 3 failures, all in `generator_course_equivalence_test.gd` (TD-029, story 034; same messages as before) | `revise/gates/integration-course.txt` |
+| Integration networking | 0: 27 / 0 | `revise/gates/integration-networking.txt` |
+| Integration drive_test | 0: 9 / 0 | `revise/gates/integration-drive_test.txt` |
+| Integration pipeline | 0: 146 / 0 | `revise/gates/integration-pipeline.txt` |
+| `tools/regression.sh` | 0: RESULT PASS 11/11, trace compare vs golden PASS | `revise/gates/regression.txt` |
+
+Golden hash 49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged
+(`test_scripted_run_matches_the_golden_hash_of_this_machine` PASSED in `suite-unit.txt`). Exit codes: `revise/gates/exits.txt`.
+
+### Revise mutation (`revise/mutation/`)
+
+7 of 7 KILLED by the named test (`revise/mutation/summary.txt`; raw `summary-raw.txt`, per mutant `Rn.txt`). Native mutants
+were rebuilt with Git bash before the run; the restored sources were rebuilt (`restore-build.txt`, rc 0), `--check` is CHECK
+PASS (`after-build-check.txt`) and `git diff -- native src tests` is empty (`after-git-diff.txt`).
+
+| Mutant | Killing test | Result |
+|---|---|---|
+| R1 G1: teleport tick = last tick run + 1 | `test_resync_drop_window_starts_after_the_skipped_ticks` | KILLED |
+| R2 good window one tick earlier | `test_start_level_at_each_window_edge` | KILLED |
+| R3 ok window one tick earlier | `test_start_level_at_each_window_edge` | KILLED |
+| R4 stale key after a failed relocate (`progress_lost` dropped from `broadphase_key`) | `test_failed_relocate_in_place_leaves_the_slot_unkeyed_until_a_search_succeeds` | KILLED |
+| R5 contact key taken before the progress step | `test_contact_key_is_this_ticks_progress_distance_while_moving` | KILLED |
+| R6 backwards hold ignored during catch-up (`_max_target = raw`) | `test_backward_snap_while_catching_up_keeps_catching_up_to_the_held_target` | KILLED |
+| R7 KartRegistry bounds removed | `test_out_of_range_consumer_or_slot_is_refused` | KILLED |
+
+### Deviation D7
+
+Start levels are decided for LOCAL slots only; a bot gets no start decision until story 054 (comment in `RaceSim::step_drive`,
+note in story 054). See "Deviations" above.
+
 ## Stamp
 
-`stamp.txt`: `bash .claude/scripts/review-receipts.sh hash` of every code, test and tool file the story changed.
+`stamp.txt`: `bash .claude/scripts/review-receipts.sh hash` of every code, test and tool file the story changed, revise files included
+(`native/src/course/course_runtime.{h,cpp}`, `tests/integration/course/course_sector_coverage_test.gd`, `tests/unit/race/race_layout_test.gd`),
+plus the D6 track data the contact tests depend on: `assets/tracks/core/test_track/test_track.glb` and `art_src/tracks/test_track.blend`
+(re-hashed 2026-12-10 at HEAD 6850bf44, 25 files).

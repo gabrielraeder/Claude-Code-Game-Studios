@@ -1,0 +1,130 @@
+$ git diff -- src/core/race/kart_registry.gd
+warning: in the working copy of 'src/core/race/kart_registry.gd', LF will be replaced by CRLF the next time Git touches it
+diff --git a/src/core/race/kart_registry.gd b/src/core/race/kart_registry.gd
+index 3b2a4b14..7940d31d 100644
+--- a/src/core/race/kart_registry.gd
++++ b/src/core/race/kart_registry.gd
+@@ -72,7 +72,7 @@ func roles() -> PackedInt32Array:
+ ## The role of one slot; NO_ROLE (with an error) for a slot outside 0..slot_count() - 1.
+ ## Example: `if reg.role(slot) == RaceLayout.ROLE_BOT: ...`
+ func role(slot: int) -> int:
+-	if slot < 0 or slot >= _roles.size():
++	if false:
+ 		push_error("KartRegistry.role: slot %d is outside 0..%d" % [slot, _roles.size() - 1])
+ 		return NO_ROLE
+ 	return _roles[slot]
+@@ -127,7 +127,7 @@ static func consumer_index(slot: int, system_id: int) -> int:
+ ## error) for a slot outside 0..slot_count() - 1 or a system_id outside 0..SYSTEM_COUNT - 1, so no consumer can draw from
+ ## another consumer's stream. Example: `var bot_rng := reg.rng(slot, KartRegistry.SYSTEMS.find(&"bot"))`
+ func rng(slot: int, system_id: int) -> RandomNumberGenerator:
+-	if slot < 0 or slot >= _roles.size() or system_id < 0 or system_id >= SYSTEM_COUNT:
++	if false:
+ 		push_error("KartRegistry.rng: (slot %d, system %d) is outside %d slots x %d systems" % [slot, system_id, _roles.size(), SYSTEM_COUNT])
+ 		return null
+ 	var c: int = consumer_index(slot, system_id)
+[rc 0]
+$ "C:/Godot/Godot_v4.8-beta3_win64_console.exe" --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/race/kart_registry_test.gd --ignoreHeadlessMode --continue
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owns_twelve_slots_and_lists_the_simulated_ones_in_slot_order[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_owns_twelve_slots_and_lists_the_simulated_ones_in_slot_order[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_seed_is_hash_of_race_seed_slot_and_system[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_seed_is_hash_of_race_seed_slot_and_system[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_consumer_has_its_own_stream_and_same_seed_repeats[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_consumer_has_its_own_stream_and_same_seed_repeats[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bad_role_tables_are_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bad_role_tables_are_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_out_of_range_consumer_or_slot_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Out of bounds get index '12' (on base: 'PackedInt32Array')
+   at: KartRegistry.role (res://src/core/race/kart_registry.gd:78)
+   GDScript backtrace (most recent call first):
+       [0] role (res://src/core/race/kart_registry.gd:78)
+       [1] <anonymous lambda> (res://tests/unit/race/kart_registry_test.gd:81)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+       [4] test_out_of_range_consumer_or_slot_is_refused (res://tests/unit/race/kart_registry_test.gd:81)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/unit/race/kart_registry_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_out_of_range_consumer_or_slot_is_refused[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mOut of bounds get index '12' (on base: 'PackedInt32Array')[0m'[0m[38;2;173;216;230m	at 'role' in res://src/core/race/kart_registry.gd:78
+	at '<anonymous lambda>' in res://tests/unit/race/kart_registry_test.gd:81
+	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:81[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255m<null>[0m' but was [38;2;30;144;255m<RandomNumberGenerator>[0m[0m[38;2;173;216;230m	at '<anonymous lambda>' in res://tests/unit/race/kart_registry_test.gd:75
+	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:75[0m  [38;2;128;128;128mExpecting: push_error() is called.
+	expected: 'KartRegistry.rng: (slot 0, system 2) is outside 12 slots x 2 systems'
+	current: 'no errors'
+[0m[38;2;173;216;230m	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:75[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255m<null>[0m' but was [38;2;30;144;255m<RandomNumberGenerator>[0m[0m[38;2;173;216;230m	at '<anonymous lambda>' in res://tests/unit/race/kart_registry_test.gd:77
+	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:77[0m  [38;2;128;128;128mExpecting: push_error() is called.
+	expected: 'KartRegistry.rng: (slot 0, system -1) is outside 12 slots x 2 systems'
+	current: 'no errors'
+[0m[38;2;173;216;230m	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:77[0m  [38;2;128;128;128mExpecting: push_error() is called.
+	expected: 'KartRegistry.rng: (slot 12, system 0) is outside 12 slots x 2 systems'
+	current: 'no errors'
+[0m[38;2;173;216;230m	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:79[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1[0m
+ but was
+ [38;2;30;144;255m0[0m[0m[38;2;173;216;230m	at '<anonymous lambda>' in res://tests/unit/race/kart_registry_test.gd:81
+	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:81[0m  [38;2;128;128;128mExpecting: push_error() is called.
+	expected: 'KartRegistry.role: slot 12 is outside 0..11'
+	current: 'Out of bounds get index '12' (on base: 'PackedInt32Array')'
+[0m[38;2;173;216;230m	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:81[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ [38;2;30;144;255m-1[0m
+ but was
+ [38;2;30;144;255m1[0m[0m[38;2;173;216;230m	at '<anonymous lambda>' in res://tests/unit/race/kart_registry_test.gd:83
+	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:83[0m  [38;2;128;128;128mExpecting: push_error() is called.
+	expected: 'KartRegistry.role: slot -1 is outside 0..11'
+	current: 'no errors'
+[0m[38;2;173;216;230m	at 'test_out_of_range_consumer_or_slot_is_refused' in res://tests/unit/race/kart_registry_test.gd:83[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 5 test cases | 1 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 67ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 5 test cases | 1 errors | 9 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (5/5)[0m
+[38;2;233;150;122mTotal execution time: 67ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1860/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1860/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
+[rc 100]

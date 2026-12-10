@@ -1,0 +1,4 @@
+
+ok: res://src/race_main.gd
+
+ok: res://tests/integration/course/course_sector_coverage_test.gd

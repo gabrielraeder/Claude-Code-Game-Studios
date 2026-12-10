@@ -1,0 +1,3 @@
+warning: in the working copy of 'src/core/race/kart_registry.gd', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/core/race/race_clock.gd', LF will be replaced by CRLF the next time Git touches it
+git diff -- native src tests: 0 lines
