@@ -1,7 +1,7 @@
 # Story 051: Castle: laps, ranking and respawn
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Blocked -- every test-track criterion passes; AC2 respawn waits on owner calls (fall trigger, tuning path, KP P6, missing Lap & Position and Fall & Respawn GDDs); AC11/AC12 and their mirrored parts wait on story 042 (Castle package)
+> **Status**: In Progress -- part 2 (2026-12-10): respawn (AC2) and finish (AC5) after the owner decisions; Castle parts still wait on story 042
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: M
@@ -34,6 +34,7 @@
 - [ ] **Respawn.** Driving off each open edge respawns at the respawn of the last safe gate with `lap` unchanged and `distance` not greater than before; a failed speed-gated jump, where the track has one, respawns on main; the respawn sets the teleport flag (Course Data AC14, AC15; ADR-0001 §8).
 - [ ] **Mirror.** The mirrored Castle Circuit passes AC10-AC12 on the mirrored line, and the cached `CourseData` is byte-for-byte unchanged afterwards (Course Data AC16).
 - [ ] **Ranking in race.** `RaceRanking` (story 033) orders the 12 karts every tick, and the race-logic stage stays inside 0.15 ms p95 (`architecture.md`).
+- [ ] **Finish.** *(Added 2026-12-10, scope change under owner delegation; owner decision Q5: 4 laps, POC-style finish.)* With `configure_laps(4)`, a kart crossing the line to complete lap 4 gets a `finish_tick` in `lap_state()`, its driver input is cleared from the next tick and it coasts to a stop under the normal coast drag; bots stop driving; finished karts rank by finish tick ahead of every unfinished kart, same-tick finishes by slot (Lap & Position GDD; ADR-0004 s5 v3.5; ADR-0007 v2.2). The race-end timer and results screen stay with story 057.
 
 ---
 
