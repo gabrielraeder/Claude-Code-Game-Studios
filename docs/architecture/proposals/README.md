@@ -14,6 +14,7 @@ Owner decision 2026-12-05: ADR amendments are written here as proposal files; th
 | [adr-0005-i16-shared-edge-miss.md](adr-0005-i16-shared-edge-miss.md) | ADR-0005 §5 I16 | I16 takes the highest of five casts (±1 mm) so a ray on a shared deck edge cannot read the floor as a step; engine-programmer measurement of the run-time probe; story 042 D8, blocks story 042 AC2. |
 | [adr-0003-s7-off-course-contact-key.md](adr-0003-s7-off-course-contact-key.md) | ADR-0003 §7 | An off-course kart (held `distance`, ADR-0004 §4) gets no broadphase key (NaN) and is tested against every kart; test track missed 2-6 contacts per tick from tick 270; story 050 D5. |
 | [adr-0007-s3-set-remote-teleported-mask.md](adr-0007-s3-set-remote-teleported-mask.md) | ADR-0007 §3 | `set_remote` gains `teleported_mask: int = 0` so a remote's local CourseProgress is relocated on a teleport; story 050 D4. |
+| [adr-0005-sector-coverage-and-metric.md](adr-0005-sector-coverage-and-metric.md) | ADR-0005 §5 (new I18), §3 Curves | Import FAIL when road or grid lies outside the sectors (> 0.5 m) or `main`'s course distance per metre leaves [0.9, 1.1] (window 4.7 m allows ≤ 1.74; old 4-gate test track ran 2.4); six `TrackImportLimits` fields; story 050 D6. |
 
 ## Note: I3 gap (no separate proposal)
 
