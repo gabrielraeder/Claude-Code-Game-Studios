@@ -1,0 +1,6 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/race/castle_laps_respawn_test.gd
+ok: res://tests/integration/race/race_autopilot.gd
+ok: res://tests/unit/race/race_sim_factory_test.gd
+ok: res://tools/bench_race_stage7.gd

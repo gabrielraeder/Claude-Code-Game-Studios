@@ -1,12 +1,12 @@
 # Story 051: Castle: laps, ranking and respawn
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: not started (set by /dev-story)
+> **Last Updated**: 2026-12-10
 
 ## Context
 
@@ -56,12 +56,15 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Files this story changed (/dev-story).*
 
-- `src/gameplay/race/lap_and_position.gd`, `src/gameplay/respawn/fall_and_respawn.gd` (new)
-- `tests/integration/race/castle_laps_respawn_test.gd` (new)
-
----
+- `native/src/race/race_sim.cpp`, `native/src/race/race_sim.h`: stage 7 laps and ranking (`hook_laps_and_ranking`), the >12-slot course refusal, `debug_course_progress` (debug DLL only)
+- `native/src/race/race_layout.h`: PROG_LAP / PROG_RANK comments
+- `tests/integration/race/castle_laps_respawn_test.gd` (new), `tests/integration/race/race_autopilot.gd` (new, test tool)
+- `tests/unit/race/race_sim_factory_test.gd`: unbuilt refusal case for `debug_course_progress`
+- `tools/bench_race_stage7.gd` (new, stage-7 benchmark)
+- `production/qa/evidence/core-rebuild-story-051/`
+- Not written (coordinator decision 2): `src/gameplay/race/lap_and_position.gd`, `src/gameplay/respawn/fall_and_respawn.gd`
 
 ## QA Test Cases
 

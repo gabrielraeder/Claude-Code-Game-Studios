@@ -1,0 +1,3 @@
+INFO engine=4.8-beta3 (official) debug_build=true os=Windows cpu=AMD Ryzen 7 7800X3D 8-Core Processor cores=16 track=test_track karts=12 warmup_after_go=120 ticks=3600
+PHASE stage7 ticks=3600 p50_us=0.50 p95_us=0.60 max_us=10.90
+BUDGET stage7_p95_us=0.60 budget_us=150 within=true (stage 3 progress update and net send not in this figure)

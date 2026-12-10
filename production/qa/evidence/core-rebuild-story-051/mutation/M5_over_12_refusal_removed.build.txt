@@ -1,0 +1,16 @@
+building debug (timeout 900s)
+debug rc=0 seconds=10
+PASS flag scan: 2 compile line(s) scanned in /c/writechoice/Claude-Code-Game-Studios/native/obj/logs/compile_lines-debug.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+building release (timeout 900s)
+release rc=0 seconds=9
+PASS flag scan: 2 compile line(s) scanned in /c/writechoice/Claude-Code-Game-Studios/native/obj/logs/compile_lines-release.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+building bench (timeout 900s)
+bench rc=0 seconds=10
+PASS flag scan: 2 compile line(s) scanned in /c/writechoice/Claude-Code-Game-Studios/native/obj/logs/compile_lines-bench.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+total seconds=30
+SH 67fbf529517ce787b84e79fde3a5d8588e11de1246bf9e82f8be1ac69e1597ba
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS

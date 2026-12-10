@@ -1,0 +1,12 @@
+Story 051 mutation summary (2026-12-10, Git bash, debug DLL rebuilt per native mutant; script mutation/run.sh + mutate.py)
+Suite: res://tests/integration/race/castle_laps_respawn_test.gd --continue. Baseline: 11 cases, 0 failures, 5 skipped.
+mutant                                   file                             killed  killing test(s)
+M1  PROG_LAP not written                 native/src/race/race_sim.cpp     yes     test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance; test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged
+M2  rank reversed                        native/src/race/race_sim.cpp     yes     test_ranking_orders_the_twelve_karts_every_tick
+M3a rank skipped on tick 0               native/src/race/race_sim.cpp     yes     test_ranking_orders_the_twelve_karts_every_tick
+M3b rank skipped on odd ticks            native/src/race/race_sim.cpp     yes     test_ranking_orders_the_twelve_karts_every_tick
+M4a mirror: gates not reflected          src/core/course/course_data.gd   yes     test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged (laps 0,1,0,1,...; line 103)
+M4b mirror writes the cached course      src/core/course/course_data.gd   yes     test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged (byte-for-byte check; line 184)
+M5  >12-slot refusal removed             native/src/race/race_sim.cpp     yes     test_course_race_of_thirteen_slots_is_refused
+Killed 7/7. First M4a/M4b attempt did not apply (course_data.gd has CRLF lines; mutate.py fixed): M4a_apply_failed_crlf.txt, M4b_apply_failed_crlf.txt.
+Restore: restore_build.txt exit 0, restore_check.txt CHECK PASS; after-git-diff.txt (git diff -- native src tests) is empty.

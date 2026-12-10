@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\gabri\AppData\Local\Temp\claude\s\859668000659\scratchpad\s051\mut\mutate.py", line 15, in <module>
+    assert s.count(a) == 1, (mid, s.count(a))
+           ^^^^^^^^^^^^^^^
+AssertionError: ('M4b_mirror_writes_the_cached_course', 0)
