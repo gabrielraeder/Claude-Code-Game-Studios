@@ -413,7 +413,7 @@ case "$0" in /*|[A-Za-z]:*) ks_dir=$(dirname "$0") ;; *) ks_dir="$OLDPWD/$(dirna
 KART_CONSTS="${KART_CONSTS_FILE:-$ks_dir/core_greps_kart_consts.txt}"
 KART_AXIS_ALLOW='body->gravity = Vector3\(0, 1, 0\)|up / \(real_t\)up_len : Vector3\(0, 1, 0\)|^[[:space:]]*Vector3 (up|ground_normal) = Vector3\(0, 1, 0\);'
 KART_DELTA_ALLOW='(^|[^A-Za-z0-9_])delta_point[[:space:]]*\('
-KART_OUTSIDE_ALLOW='^(step|create|validate_[a-z_]+|get_[a-z_]+|place[a-z_]*|is_[a-z_]+|has_wall_contact|set_gravity|set_wall_attrs|set_frozen|set_broadphase|set_lap_length|scrape_factor_problem[a-z_]*|dispose|_bind_methods|clear_events|snapshot_row|configure|window|candidates|hits|event_count|event_at)$'
+KART_OUTSIDE_ALLOW='^(step|create|validate_[a-z_]+|get_[a-z_]+|place[a-z_]*|is_[a-z_]+|has_wall_contact|set_gravity|set_wall_attrs|set_frozen|set_broadphase|set_self_crossing|set_lap_length|scrape_factor_problem[a-z_]*|dispose|_bind_methods|clear_events|snapshot_row|configure|window|candidates|hits|event_count|event_at)$'
 # The comment stripper (an awk function; inblk is global, reset per file by the caller): strip(line, cpp) returns the line without
 # its comments. cpp 1: // and /* */ outside "..." and '...'; cpp 0: # outside "..." and '...'.
 ks_fn='function strip(line, cpp,   out, n, i, c, d, instr, q) {
