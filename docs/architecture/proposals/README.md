@@ -2,19 +2,19 @@
 
 Owner decision 2026-12-05: ADR amendments are written here as proposal files; the ADRs themselves are not edited until the owner accepts a proposal. Each file quotes the current ADR text and gives replacement text ready to paste.
 
-| File | Amends | One line |
-|---|---|---|
-| [adr-0004-s4-fork-lane.md](adr-0004-s4-fork-lane.md) | ADR-0004 §4 | Fork lanes derived at load; a kart inside another lane's corridor is re-assigned with no credit; unblocks story 034 AC2. |
-| [adr-0004-s5-lap-key.md](adr-0004-s5-lap-key.md) | ADR-0004 §5 | Ranking by finish tick, then current `lap`, then `distance`, as story 033 built. |
-| [adr-0005-s6-bake-key-vehiclestats.md](adr-0005-s6-bake-key-vehiclestats.md) | ADR-0005 §6 | `bake_key` also hashes `assets/data/core/vehicles/*.tres` (story 039 D3); no theme change needed. Addendum: `collision_format_version` package field (story 040 LP4). |
-| [adr-0003-slope-limit.md](adr-0003-slope-limit.md) | ADR-0003 §5 | `TrackImportLimits.ground_max_slope_deg`, recommended 26.5°, bounded by ray reach (40.5°); story 039 D5, story 035. |
-| [adr-0005-nv7-tool-marks-required.md](adr-0005-nv7-tool-marks-required.md) | ADR-0005 NV-7 | `@tool` marks are required, not insurance: a clean-clone import without them fails (story 041 NV-15 variant C). |
-| [adr-0004-per-track-first-corner.md](adr-0004-per-track-first-corner.md) | ADR-0004 §14 | Per-track first-corner waiver for the frozen legacy tracks (Castle 35.0 m, Dungeon 21.2 m) in one hashed file; story 042 D5, blocks story 042 AC2. |
-| [adr-0005-i9-wall-route-distance.md](adr-0005-i9-wall-route-distance.md) | ADR-0005 §5 I9 | Per-track `wall_route_max_dist_m` for the legacy tracks (Castle 71 m, wide openings up to 70.51 m); story 042 D7, blocks story 042 AC2. |
-| [adr-0005-i16-shared-edge-miss.md](adr-0005-i16-shared-edge-miss.md) | ADR-0005 §5 I16 | I16 takes the highest of five casts (±1 mm) so a ray on a shared deck edge cannot read the floor as a step; engine-programmer measurement of the run-time probe; story 042 D8, blocks story 042 AC2. |
-| [adr-0003-s7-off-course-contact-key.md](adr-0003-s7-off-course-contact-key.md) | ADR-0003 §7 | An off-course kart (held `distance`, ADR-0004 §4) gets no broadphase key (NaN) and is tested against every kart; test track missed 2-6 contacts per tick from tick 270; story 050 D5. |
-| [adr-0007-s3-set-remote-teleported-mask.md](adr-0007-s3-set-remote-teleported-mask.md) | ADR-0007 §3 | `set_remote` gains `teleported_mask: int = 0` so a remote's local CourseProgress is relocated on a teleport; story 050 D4. |
-| [adr-0005-sector-coverage-and-metric.md](adr-0005-sector-coverage-and-metric.md) | ADR-0005 §5 (new I18), §3 Curves | Import FAIL when road or grid lies outside the sectors (> 0.5 m) or `main`'s course distance per metre leaves [0.9, 1.1] (window 4.7 m allows ≤ 1.74; old 4-gate test track ran 2.4); six `TrackImportLimits` fields; story 050 D6. |
+| File | Amends | One line | Status |
+|---|---|---|---|
+| [adr-0004-s4-fork-lane.md](adr-0004-s4-fork-lane.md) | ADR-0004 §4 | Fork lanes derived at load; a kart inside another lane's corridor is re-assigned with no credit; unblocks story 034 AC2. | Accepted 2026-12-10 (Claude, under owner delegation; for owner review), folded into ADR-0004 v3.5 |
+| [adr-0004-s5-lap-key.md](adr-0004-s5-lap-key.md) | ADR-0004 §5 | Ranking by finish tick, then current `lap`, then `distance`, as story 033 built. | Accepted 2026-12-10 (Claude, under owner delegation; for owner review), folded into ADR-0004 v3.5 |
+| [adr-0005-s6-bake-key-vehiclestats.md](adr-0005-s6-bake-key-vehiclestats.md) | ADR-0005 §6 | `bake_key` also hashes `assets/data/core/vehicles/*.tres` (story 039 D3); no theme change needed. Addendum: `collision_format_version` package field (story 040 LP4). | Proposed |
+| [adr-0003-slope-limit.md](adr-0003-slope-limit.md) | ADR-0003 §5 | `TrackImportLimits.ground_max_slope_deg`, recommended 26.5°, bounded by ray reach (40.5°); story 039 D5, story 035. | Proposed |
+| [adr-0005-nv7-tool-marks-required.md](adr-0005-nv7-tool-marks-required.md) | ADR-0005 NV-7 | `@tool` marks are required, not insurance: a clean-clone import without them fails (story 041 NV-15 variant C). | Proposed |
+| [adr-0004-per-track-first-corner.md](adr-0004-per-track-first-corner.md) | ADR-0004 §14 | Per-track first-corner waiver for the frozen legacy tracks (Castle 35.0 m, Dungeon 21.2 m) in one hashed file; story 042 D5, blocks story 042 AC2. | Accepted 2026-12-10 (Claude, under owner delegation; for owner review), folded into ADR-0004 v3.5 |
+| [adr-0005-i9-wall-route-distance.md](adr-0005-i9-wall-route-distance.md) | ADR-0005 §5 I9 | Per-track `wall_route_max_dist_m` for the legacy tracks (Castle 71 m, wide openings up to 70.51 m); story 042 D7, blocks story 042 AC2. | Proposed |
+| [adr-0005-i16-shared-edge-miss.md](adr-0005-i16-shared-edge-miss.md) | ADR-0005 §5 I16 | I16 takes the highest of five casts (±1 mm) so a ray on a shared deck edge cannot read the floor as a step; engine-programmer measurement of the run-time probe; story 042 D8, blocks story 042 AC2. | Proposed |
+| [adr-0003-s7-off-course-contact-key.md](adr-0003-s7-off-course-contact-key.md) | ADR-0003 §7 | An off-course kart (held `distance`, ADR-0004 §4) gets no broadphase key (NaN) and is tested against every kart; test track missed 2-6 contacts per tick from tick 270; story 050 D5. | Proposed |
+| [adr-0007-s3-set-remote-teleported-mask.md](adr-0007-s3-set-remote-teleported-mask.md) | ADR-0007 §3 | `set_remote` gains `teleported_mask: int = 0` so a remote's local CourseProgress is relocated on a teleport; story 050 D4. | Proposed |
+| [adr-0005-sector-coverage-and-metric.md](adr-0005-sector-coverage-and-metric.md) | ADR-0005 §5 (new I18), §3 Curves | Import FAIL when road or grid lies outside the sectors (> 0.5 m) or `main`'s course distance per metre leaves [0.9, 1.1] (window 4.7 m allows ≤ 1.74; old 4-gate test track ran 2.4); six `TrackImportLimits` fields; story 050 D6. | Proposed |
 
 ## Note: I3 gap (no separate proposal)
 
