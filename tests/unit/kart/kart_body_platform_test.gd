@@ -1051,3 +1051,34 @@ func test_rising_edge_under_an_overhanging_kart_never_depenetrates_it() -> void:
 	assert_int(events & (KartBody.EV_DEPENETRATED | KartBody.EV_DEPEN_MOVER | KartBody.EV_DEPEN_GUARD)).is_equal(0)
 	assert_int(body.get_depenetrated_count()).is_equal(0)
 	assert_vector(body.get_knock()).is_equal(Vector3.ZERO)
+
+
+# --- story 051 part 2: the story 021 note (a released body carries from its last evaluated pose time) -------------------
+
+## Ticks parked before the freeze, and ticks FROZEN (the body evaluates no mover pose while FROZEN).
+const PRE_FREEZE_TICKS: int = 10
+const FROZEN_TICKS: int = 30
+
+
+func test_frozen_kart_released_on_a_platform_carries_from_its_last_evaluated_pose_time() -> void:
+	# Arrange: a cart parked on the translating box, stepped PRE_FREEZE_TICKS, then FROZEN for FROZEN_TICKS while the box moves.
+	var query: CollisionQuery = _translating_box(TRANSLATE_VELOCITY)
+	var at: Vector3 = BOX_START + Vector3(0.0, BOX_HALF.y, 0.0)
+	var body: KartBody = _body()
+	body.place(at, Basis())
+	var row: PackedFloat64Array = Fixtures.intent(0.0, INSTANT_GRIP)
+	for tick in PRE_FREEZE_TICKS:
+		body.step(row, query, tick * DT)
+	body.set_frozen(true)
+	for tick in range(PRE_FREEZE_TICKS, PRE_FREEZE_TICKS + FROZEN_TICKS):
+		body.step(row, query, tick * DT)
+	var held_at: Vector3 = body.get_position()
+	# Act: released without a place, one step.
+	body.set_frozen(false)
+	var t_release: float = (PRE_FREEZE_TICKS + FROZEN_TICKS) * DT
+	body.step(row, query, t_release)
+	# Assert: the FROZEN ticks did not move it, and the release step carried the whole platform motion since the last
+	# evaluated pose time (it is back on the platform where it was parked), not one tick of it.
+	assert_vector(held_at).is_equal_approx(at + TRANSLATE_VELOCITY * ((PRE_FREEZE_TICKS - 1) * DT), Vector3.ONE * DRIFT_TOLERANCE)
+	assert_vector(body.get_position()).is_equal_approx(at + TRANSLATE_VELOCITY * t_release, Vector3.ONE * DRIFT_TOLERANCE)
+	assert_vector(_local(query, t_release, body.get_position())).is_equal_approx(_local(query, 0.0, at), Vector3.ONE * DRIFT_TOLERANCE)

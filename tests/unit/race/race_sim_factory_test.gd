@@ -147,6 +147,7 @@ const UNBUILT_CASES: Array = [
 	["debug_contact_window", []], ["debug_contact_candidates", []], ["debug_contact_hits", []],
 	["start_progress", [0, 0]], ["has_course", []], ["mark_resynced", [0, 1]], ["is_mirrored", []], ["course_lap_length", []],
 	["debug_contact_key", [0]], ["debug_set_relocate_fails", [true]],
+	["configure_respawn", [{}]], ["configure_laps", [4]], ["lap_state", []], ["debug_respawn_state", [0]],
 ]
 ## Bound methods that do not refuse on an unbuilt object.
 const UNBUILT_EXEMPT: PackedStringArray = ["is_built", "dispose"]
@@ -196,6 +197,9 @@ const SIGNATURES: Dictionary = {
 	"hold": [[["slot_mask", TYPE_INT]], TYPE_NIL],
 	"snapshots": [[], TYPE_PACKED_FLOAT32_ARRAY],
 	"progress": [[], TYPE_PACKED_FLOAT32_ARRAY],
+	"configure_respawn": [[["packed", TYPE_DICTIONARY]], TYPE_STRING],
+	"configure_laps": [[["lap_count", TYPE_INT]], TYPE_STRING],
+	"lap_state": [[], TYPE_PACKED_INT32_ARRAY],
 	"stage_usec": [[], TYPE_PACKED_FLOAT64_ARRAY],
 	"event_headers": [[], TYPE_PACKED_INT32_ARRAY],
 	"event_payload": [[], TYPE_PACKED_FLOAT32_ARRAY],

@@ -168,15 +168,11 @@ func test_scripted_infield_cut_earns_no_lap(do_skip := TRACK != CASTLE, skip_rea
 
 # --- AC2 Respawn (Course Data AC14, AC15; ADR-0001 section 8) -- OPEN ------------------------------------------------
 
-func test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag(do_skip := true, skip_reason := "OPEN (Course Data AC14): Fall & Respawn is not built; its GDD, fall trigger and hold (kart-physics P6) are owner decisions") -> void:
-	fail("not built: Fall & Respawn (story 051 AC2 open)")
-
-
-func test_failed_speed_gated_jump_respawns_on_main(do_skip := true, skip_reason := "OPEN (Course Data AC15): no Fall & Respawn, and the test track has no speed-gated area") -> void:
+func test_failed_speed_gated_jump_respawns_on_main(do_skip := true, skip_reason := "OPEN (Course Data AC15): the test track has no speed-gated area and Track Hazards (gate_sink) is not built") -> void:
 	fail("not built: Fall & Respawn and a speed-gated area (story 051 AC2 open)")
 
 
-func test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event(do_skip := true, skip_reason := "OPEN (story 032 note): needs Fall & Respawn and key groups (on the test track the crossing is valid)") -> void:
+func test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event(do_skip := true, skip_reason := "OPEN (story 032 note): needs key groups; on the test track (key_groups = []) the crossing after the gate-0 wrapped respawn is valid. Native labels it REFUSED_WRAP (story 051 part 2)") -> void:
 	fail("not built: Fall & Respawn and Lap & Position events (story 051 AC2 open)")
 
 
@@ -473,3 +469,385 @@ func test_race_logic_stage_p95_stays_under_the_gross_ceiling() -> void:
 	# Assert: an order-of-magnitude guard only (a gdUnit run shares the machine); the budget figure is the bench report.
 	print("RACE051_STAGE7 ticks=%d p95_us=%.2f" % [BENCH_TICKS, _p95(usec)])
 	assert_float(_p95(usec)).is_less_equal(CEILING_US)
+
+
+# --- Part 2: Fall & Respawn (AC2, Course Data AC14) and finish (AC5), story 051 part 2 ----------------------------------
+# Values come from RespawnTuning / RaceRules (assets/data/core); the test-only constants below are drive scripts and bounds.
+
+## ADR-0001 section 5: SIM_DT = 1/60 s.
+const SIM_HZ: float = 60.0
+## Fall & Respawn states (debug_respawn_state()[0]; fall-and-respawn.md 3.1).
+const FR_ACTIVE: int = 0
+const FR_FALLING: int = 1
+## The fall script: full throttle, full left steer from the grid, which leaves the opening straight's left edge.
+const FALL_STEER: float = 1.0
+const FALL_MAX_TICKS: int = 2400
+## Ticks recorded after the respawn (immunity is 180 at default, so this covers its end).
+const AFTER_RESPAWN_TICKS: int = 200
+## Disables one trigger so the other is tested alone (configure_respawn override; m and s).
+const NO_DEPTH: float = 1000.0
+const NO_AIRTIME: float = 1000.0
+## The depth-gating script: a depth small enough that a kart leaving the road edge is below it while still on course.
+const SHALLOW_DEPTH: float = 0.25
+## The depth-gating script: ticks after GO before slot 0 is placed BELOW_ROAD (m) under its pose, and the ticks watched.
+const SETTLE_TICKS: int = 30
+const BELOW_ROAD: float = 1.5
+const DROP_TICKS: int = 300
+## A fall floor no kart reaches, so the F3 drop runs its full N_delay ticks.
+const DEEP_FLOOR: float = -1000.0
+## VehicleStats.air_gravity of both vehicles (assets/data/core/vehicles/*.tres:156; GDD F3) and the tolerance of the
+## per-tick second difference of a float32 Y.
+const AIR_GRAVITY: float = 20.0
+const DROP_EPS: float = 0.0005
+## The two VehicleStats max_speed values (assets/data/core/vehicles/*.tres:93; GDD F4).
+const MAX_SPEEDS: Array[float] = [26.0, 24.96]
+const SPEED_EPS: float = 0.01
+const POSE_EPS: float = 0.01
+## Finish: the tick cap of a 4-lap autopilot race, the coast window after the finish and the speed that counts as stopped.
+const FINISH_MAX_TICKS: int = 24000
+const COAST_TICKS: int = 3000
+const STOP_SPEED: float = 0.01
+## The finish-tick ranking script: one lap to finish, then a lap count no kart reaches.
+const SHORT_LAPS: int = 1
+const LONG_LAPS: int = 254
+
+
+static func _ticks(seconds: float) -> int:
+	return maxi(1, roundi(seconds * SIM_HZ))
+
+
+static func _tuning() -> RespawnTuning:
+	return load(RespawnTuning.CORE_PATH) as RespawnTuning
+
+
+## One published tick of [param slot]: Fall & Respawn state, snapshot, progress and lap_state fields.
+static func _record(race: RaceMain, slot: int, tick: int) -> Dictionary:
+	var sim: RaceSim = race.sim
+	var snaps: PackedFloat32Array = sim.snapshots()
+	var b: int = slot * RaceLayout.SNAP_STRIDE
+	var prog: PackedFloat32Array = sim.progress()
+	var pb: int = slot * RaceLayout.PROG_STRIDE
+	var fr: PackedInt32Array = sim.debug_respawn_state(slot)
+	var ls: PackedInt32Array = sim.lap_state()
+	var lb: int = slot * RaceLayout.LAP_STRIDE
+	var p: CourseProgress = sim.debug_course_progress(slot)
+	return {"tick": tick, "fr": fr[0], "imm": fr[2], "air": fr[3], "count": fr[5],
+			"teleported": (int(snaps[b + RaceLayout.SNAP_FLAGS]) & RaceLayout.SNAP_FLAG_TELEPORTED) != 0,
+			"sinking": snaps[b + RaceLayout.SNAP_SINKING], "speed": snaps[b + RaceLayout.SNAP_SPEED],
+			"knock": snaps[b + RaceLayout.SNAP_KNOCK], "velocity": sim.snapshot_velocity(slot),
+			"pos": Vector3(snaps[b + RaceLayout.SNAP_POS], snaps[b + RaceLayout.SNAP_POS + 1], snaps[b + RaceLayout.SNAP_POS + 2]),
+			"lap": int(prog[pb + RaceLayout.PROG_LAP]), "dist": prog[pb + RaceLayout.PROG_DISTANCE],
+			"pflags": int(prog[pb + RaceLayout.PROG_FLAGS]), "rank": int(prog[pb + RaceLayout.PROG_RANK]),
+			"max_lap": ls[lb + RaceLayout.LAP_MAX_LAP], "finish": ls[lb + RaceLayout.LAP_FINISH_TICK],
+			"lap_start": ls[lb + RaceLayout.LAP_START_TICK], "off": p.is_off_course(),
+			"resp": race.course_runtime.respawn_pose(p, false)}
+
+
+## Drives slot 0 off the left edge (FALL_STEER) until its first respawn, then neutral input for AFTER_RESPAWN_TICKS.
+## [param override]: configure_respawn keys replacing RespawnTuning's. Returns the records (index = tick), the fall-start
+## and respawn indices (-1 when absent) and the respawn pose chosen at the fall start.
+func _fall_run(mirror: bool, override: Dictionary) -> Dictionary:
+	var race: RaceMain = _race(mirror, 1)
+	var sim: RaceSim = race.sim
+	if not override.is_empty():
+		var packed: Dictionary = _tuning().pack_native()
+		packed.merge(override, true)
+		assert_str(sim.configure_respawn(packed)).is_empty()
+	var ctl: Dictionary = {"steer": FALL_STEER, "throttle": 1.0}
+	race.input_source = func(_tick: int, rows: PackedFloat32Array) -> void:
+		rows[RaceLayout.DRIVER_STEER] = ctl["steer"]
+		rows[RaceLayout.DRIVER_THROTTLE] = ctl["throttle"]
+	var recs: Array[Dictionary] = []
+	var fall_at: int = -1
+	var respawn_at: int = -1
+	var tick: int = 0
+	while tick < FALL_MAX_TICKS and (respawn_at < 0 or tick <= respawn_at + AFTER_RESPAWN_TICKS):
+		race.run_tick(tick)
+		var r: Dictionary = _record(race, 0, tick)
+		if fall_at < 0 and r["fr"] != FR_ACTIVE:
+			fall_at = tick
+		if respawn_at < 0 and (r["pflags"] & RaceLayout.PROG_FLAG_RESPAWNED) != 0:
+			respawn_at = tick
+			ctl["steer"] = 0.0
+			ctl["throttle"] = 0.0
+		recs.append(r)
+		tick += 1
+	var out: Dictionary = {"race": race, "recs": recs, "fall_at": fall_at, "respawn_at": respawn_at}
+	print("RACE051_FALL mirror=%s override=%s fall_at=%d respawn_at=%d" % [mirror, override, fall_at, respawn_at])
+	assert_int(fall_at).override_failure_message("the kart never fell").is_greater(0)
+	assert_int(respawn_at).override_failure_message("the kart never respawned").is_greater(fall_at)
+	return out
+
+
+## The respawn checks shared by the plain and mirrored off-edge tests.
+func _assert_respawn_at_safe_gate(run: Dictionary) -> void:
+	var recs: Array[Dictionary] = run["recs"]
+	var f: int = run["fall_at"]
+	var r: int = run["respawn_at"]
+	if f <= 0 or r <= f:
+		return
+	# Respawn after N_delay out-of-play ticks (GDD 3.4 step 6, F2), at the respawn the safe gate chose at the fall (3.6 step 1).
+	assert_int(r - f).is_equal(_ticks(_tuning().fall_respawn_delay))
+	var pose: Transform3D = recs[f]["resp"]
+	assert_bool((recs[r]["pos"] as Vector3).is_equal_approx(pose.origin) or (recs[r]["pos"] as Vector3).distance_to(pose.origin) < POSE_EPS) \
+			.override_failure_message("respawned at %s, expected %s" % [recs[r]["pos"], pose.origin]).is_true()
+	# Lap unchanged, distance not greater (ADR-0004 section 4 Relocation: no crossing credited).
+	assert_int(recs[r]["lap"]).is_equal(recs[f]["lap"])
+	assert_int(recs[r]["max_lap"]).is_equal(recs[f]["max_lap"])
+	assert_float(recs[r]["dist"]).is_less_equal(recs[f]["dist"] + BUFFER_EPS)
+	# teleported on the respawn tick only (ADR-0003 v5 section 8: the drop is no teleport).
+	for i in range(f, mini(recs.size(), r + AFTER_RESPAWN_TICKS)):
+		assert_bool(recs[i]["teleported"]).override_failure_message("teleported at tick %d (respawn %d)" % [i, r]).is_equal(i == r)
+	# F4: respawn speed = respawn_speed_frac x max_speed.
+	var want: float = recs[r]["speed"]
+	var matches: bool = false
+	for m in MAX_SPEEDS:
+		matches = matches or absf(want - _tuning().respawn_speed_frac * m) < SPEED_EPS
+	assert_bool(matches).override_failure_message("respawn speed %f" % want).is_true()
+	assert_float(recs[r]["sinking"]).is_equal(0.0)
+	assert_int(recs[r]["fr"]).is_equal(FR_ACTIVE)
+
+
+func test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Test track: one open edge (the opening straight's left); Castle's edges wait for its package (story 042).
+	_assert_respawn_at_safe_gate(_fall_run(false, {}))
+
+
+func test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	var run: Dictionary = _fall_run(true, {})
+	assert_bool((run["race"] as RaceMain).sim.is_mirrored()).is_true()
+	_assert_respawn_at_safe_gate(run)
+
+
+func test_airtime_off_course_over_fall_respawn_time_starts_the_fall(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	var run: Dictionary = _fall_run(false, {"fall_respawn_depth": NO_DEPTH})
+	var recs: Array[Dictionary] = run["recs"]
+	var f: int = run["fall_at"]
+	var n_air: int = _ticks(_tuning().fall_respawn_time)
+	if f <= 0:
+		return
+	# F1: the fall starts on the tick the counter would pass N_air (the tick before shows exactly N_air), never earlier.
+	assert_int(recs[f - 1]["air"]).is_equal(n_air)
+	for i in f:
+		assert_int(recs[i]["air"]).is_less_equal(n_air)
+
+
+func test_depth_trigger_runs_only_off_course(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Arrange: depth SHALLOW_DEPTH, airtime off; after GO slot 0 is placed BELOW_ROAD under its pose, inside the corridor, and
+	# drops through the void (no input).
+	var race: RaceMain = _race(false, 1)
+	var sim: RaceSim = race.sim
+	var packed: Dictionary = _tuning().pack_native()
+	packed.merge({"fall_respawn_depth": SHALLOW_DEPTH, "fall_respawn_time": NO_AIRTIME}, true)
+	assert_str(sim.configure_respawn(packed)).is_empty()
+	var recs: Array[Dictionary] = []
+	var fall_at: int = -1
+	var placed_at: int = race.go_tick + SETTLE_TICKS
+	var tick: int = 0
+	while tick < placed_at + DROP_TICKS and fall_at < 0:
+		race.run_tick(tick)
+		var r: Dictionary = _record(race, 0, tick)
+		r["keyed"] = not is_nan(sim.debug_contact_key(0))
+		recs.append(r)
+		if tick > placed_at and r["fr"] != FR_ACTIVE:
+			fall_at = tick
+		if tick == placed_at:
+			sim.place(0, RaceMain.pose_packed(Transform3D(sim.snapshot_basis(0), sim.snapshot_position(0) - Vector3(0.0, BELOW_ROAD, 0.0))))
+		tick += 1
+	# Precondition (non-vacuous): some ACTIVE tick had the kart deeper than the depth below its respawn while on course.
+	var deep_on_course: int = 0
+	for i in range(placed_at + 1, recs.size()):
+		var depth: float = (recs[i]["resp"] as Transform3D).origin.y - (recs[i]["pos"] as Vector3).y
+		if recs[i]["keyed"] and not recs[i]["off"] and depth > SHALLOW_DEPTH and recs[i]["fr"] == FR_ACTIVE:
+			deep_on_course += 1
+	print("RACE051_DEPTH placed_at=%d fall_at=%d deep_on_course_ticks=%d" % [placed_at, fall_at, deep_on_course])
+	assert_int(fall_at).override_failure_message("the placed kart never fell").is_greater(placed_at)
+	assert_int(deep_on_course).override_failure_message("no on-course tick below the depth: the gating is not exercised").is_greater(0)
+	if fall_at <= placed_at:
+		return
+	# F1 (O1): the fall tick is the first off-course one, and it is below the depth.
+	assert_bool(recs[fall_at]["off"]).is_true()
+	assert_bool(recs[fall_at - 1]["off"]).is_false()
+	assert_float((recs[fall_at]["resp"] as Transform3D).origin.y - (recs[fall_at]["pos"] as Vector3).y).is_greater(SHALLOW_DEPTH)
+
+func test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	var run: Dictionary = _fall_run(false, {"fall_floor_y": DEEP_FLOOR})
+	var recs: Array[Dictionary] = run["recs"]
+	var f: int = run["fall_at"]
+	var r: int = run["respawn_at"]
+	if f <= 0 or r <= f:
+		return
+	var floor_y: float = DEEP_FLOOR
+	for i in range(f, r):
+		var at: Vector3 = recs[i]["pos"]
+		# ADR-0003 v5 section 8 FROZEN: speed, velocity and knock zero every tick; SNAP_SINKING carries the state.
+		assert_float(recs[i]["speed"]).is_equal(0.0)
+		assert_float(recs[i]["knock"]).is_equal(0.0)
+		assert_vector(recs[i]["velocity"]).is_equal(Vector3.ZERO)
+		assert_float(recs[i]["sinking"]).is_equal(1.0)
+		assert_int(recs[i]["fr"]).is_equal(FR_FALLING)
+		# F3: X and Z held, Y non-increasing and not below fall_floor_y.
+		assert_float(at.x).is_equal_approx((recs[f]["pos"] as Vector3).x, POSE_EPS)
+		assert_float(at.z).is_equal_approx((recs[f]["pos"] as Vector3).z, POSE_EPS)
+		assert_bool(at.y >= floor_y - POSE_EPS).is_true()
+		if i > f:
+			assert_bool(at.y < (recs[i - 1]["pos"] as Vector3).y).override_failure_message("no drop at %d" % i).is_true()
+		if i > f + 1:
+			# F3: each tick's drop grows by air_gravity x SIM_DT^2 (the body's own FROZEN step).
+			var d1: float = (recs[i - 2]["pos"] as Vector3).y - (recs[i - 1]["pos"] as Vector3).y
+			var d2: float = (recs[i - 1]["pos"] as Vector3).y - at.y
+			assert_float(d2 - d1).is_equal_approx(AIR_GRAVITY / (SIM_HZ * SIM_HZ), DROP_EPS)
+
+
+func test_kart_already_below_fall_floor_y_holds_its_height_while_falling(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# F3 / ADR-0003 v5 section 8: y = max(fall_floor_y, ...) never raises a kart that fell below the floor before the trigger.
+	var run: Dictionary = _fall_run(false, {})
+	var recs: Array[Dictionary] = run["recs"]
+	var f: int = run["fall_at"]
+	var r: int = run["respawn_at"]
+	if f <= 0 or r <= f:
+		return
+	assert_float((recs[f]["pos"] as Vector3).y).is_less(_tuning().fall_floor_y)
+	for i in range(f, r):
+		assert_float((recs[i]["pos"] as Vector3).y).is_equal((recs[f]["pos"] as Vector3).y)
+		assert_float(recs[i]["speed"]).is_equal(0.0)
+
+
+func test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	var run: Dictionary = _fall_run(false, {})
+	var recs: Array[Dictionary] = run["recs"]
+	var r: int = run["respawn_at"]
+	var n_imm: int = _ticks(_tuning().respawn_immunity_time)
+	if r <= 0:
+		return
+	assert_int(recs[r - 1]["imm"]).is_equal(0)
+	for k in range(0, mini(n_imm + 1, recs.size() - r)):
+		assert_int(recs[r + k]["imm"]).override_failure_message("immunity at respawn + %d" % k).is_equal(n_imm - k)
+	assert_int(recs.size() - r).is_greater(n_imm)
+
+
+func test_prog_flag_bits_are_one_tick_edges(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Layout (Lap & Position O3; ADR-0003 v5 Key Interfaces).
+	assert_array([RaceLayout.PROG_FLAG_FINISHED, RaceLayout.PROG_FLAG_NEW_LAP, RaceLayout.PROG_FLAG_CROSSING_REFUSED,
+			RaceLayout.PROG_FLAG_REFUSED_WRAP, RaceLayout.PROG_FLAG_RESPAWNED]).is_equal([4, 8, 16, 32, 64])
+	# RESPAWNED: set on the respawn tick only.
+	var fall: Dictionary = _fall_run(false, {})
+	var recs: Array[Dictionary] = fall["recs"]
+	for i in recs.size():
+		assert_bool((recs[i]["pflags"] & RaceLayout.PROG_FLAG_RESPAWNED) != 0).is_equal(i == fall["respawn_at"])
+	# NEW_LAP: set exactly on the ticks max_lap rises, and lap_start_tick names that tick. No refused crossing on the test
+	# track (key_groups = []), so 16 and 32 never appear here; the refused-after-wrap case is the story-032 skip above.
+	var run: Dictionary = _finish_run(SHORT_LAPS)
+	var lrecs: Array[Dictionary] = run["recs"]
+	var rises: int = 0
+	for i in range(1, lrecs.size()):
+		var rose: bool = lrecs[i]["max_lap"] > lrecs[i - 1]["max_lap"]
+		rises += 1 if rose else 0
+		assert_bool((lrecs[i]["pflags"] & RaceLayout.PROG_FLAG_NEW_LAP) != 0).override_failure_message("NEW_LAP at %d" % i).is_equal(rose)
+		if rose:
+			assert_int(lrecs[i]["lap_start"]).is_equal(i)
+		assert_int(lrecs[i]["pflags"] & (RaceLayout.PROG_FLAG_CROSSING_REFUSED | RaceLayout.PROG_FLAG_REFUSED_WRAP)).is_equal(0)
+	assert_int(rises).is_equal(SHORT_LAPS + 1)
+
+
+## Autopilots slot 0 until it finishes [param laps] laps (0 = RaceMain's RaceRules default), then COAST_TICKS more.
+func _finish_run(laps: int) -> Dictionary:
+	var race: RaceMain = _race(false, 1)
+	if laps > 0:
+		assert_str(race.sim.configure_laps(laps)).is_empty()
+	_pilot(race)
+	var recs: Array[Dictionary] = []
+	var finish_at: int = -1
+	var tick: int = 0
+	while tick < FINISH_MAX_TICKS and (finish_at < 0 or tick <= finish_at + COAST_TICKS):
+		race.run_tick(tick)
+		var r: Dictionary = _record(race, 0, tick)
+		if finish_at < 0 and r["finish"] >= 0:
+			finish_at = tick
+		recs.append(r)
+		tick += 1
+	print("RACE051_FINISH laps=%d finish_at=%d ticks=%d end_speed=%f" % [laps, finish_at, tick, recs[recs.size() - 1]["speed"]])
+	assert_int(finish_at).override_failure_message("slot 0 never finished").is_greater(0)
+	return {"race": race, "recs": recs, "finish_at": finish_at}
+
+
+func test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	var laps: int = (load(RaceRules.CORE_PATH) as RaceRules).default_lap_count
+	var run: Dictionary = _finish_run(0)
+	var recs: Array[Dictionary] = run["recs"]
+	var f: int = run["finish_at"]
+	if f <= 0:
+		return
+	# F1: finished on the tick max_lap reaches lap_count + 1; finish_tick never changes; FINISHED from then on.
+	assert_int(recs[f]["max_lap"]).is_equal(laps + 1)
+	assert_int(recs[f - 1]["max_lap"]).is_equal(laps)
+	assert_int(recs[f]["finish"]).is_equal(f)
+	for i in range(f, recs.size()):
+		assert_int(recs[i]["finish"]).is_equal(f)
+		assert_bool((recs[i]["pflags"] & RaceLayout.PROG_FLAG_FINISHED) != 0).is_true()
+	for i in f:
+		assert_bool((recs[i]["pflags"] & RaceLayout.PROG_FLAG_FINISHED) != 0).is_false()
+	# 3.4: driver input cleared from the next tick (the autopilot still asks for throttle): speed never rises while it coasts,
+	# and reaches a stop under the coast drag.
+	var stopped_at: int = -1
+	for i in range(f + 2, recs.size()):
+		if recs[i]["count"] == recs[f]["count"]:
+			assert_float(recs[i]["speed"]).override_failure_message("speed rose at %d after the finish" % i).is_less_equal(recs[i - 1]["speed"] + SPEED_EPS)
+		if stopped_at < 0 and recs[i]["speed"] <= STOP_SPEED:
+			stopped_at = i
+	print("RACE051_COAST finish_at=%d stopped_at=%d" % [f, stopped_at])
+	assert_int(stopped_at).override_failure_message("never stopped after the finish").is_greater(f)
+
+
+func test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Arrange: slots 0 and 1 local, 1 launches LAUNCH_DELAY later; slot 0 finishes SHORT_LAPS, then no one else can finish.
+	var race: RaceMain = _race(false, 2)
+	var sim: RaceSim = race.sim
+	assert_str(sim.configure_laps(SHORT_LAPS)).is_empty()
+	var pilot = _pilot(race)
+	# The countdown holds every kart until go_tick, so the stagger counts from GO.
+	pilot.launch_tick[1] = race.go_tick + LAUNCH_DELAY
+	var tick: int = 0
+	var reconfigured: bool = false
+	var done: bool = false
+	while tick < FINISH_MAX_TICKS and not done:
+		race.run_tick(tick)
+		tick += 1
+		var ls: PackedInt32Array = sim.lap_state()
+		if not reconfigured and ls[RaceLayout.LAP_FINISH_TICK] >= 0:
+			assert_str(sim.configure_laps(LONG_LAPS)).is_empty()
+			reconfigured = true
+		done = reconfigured and sim.progress_lap(1) > sim.progress_lap(0)
+	# Assert: slot 1 is on a higher ranking lap but unfinished, slot 0 finished: ADR-0004 section 5 v3.5 puts slot 0 first.
+	var ls_end: PackedInt32Array = sim.lap_state()
+	print("RACE051_RANK ticks=%d laps=%d/%d finish=%d/%d ranks=%d/%d" % [tick, sim.progress_lap(0), sim.progress_lap(1),
+			ls_end[RaceLayout.LAP_FINISH_TICK], ls_end[RaceLayout.LAP_STRIDE + RaceLayout.LAP_FINISH_TICK], sim.progress_rank(0), sim.progress_rank(1)])
+	assert_bool(done).is_true()
+	assert_int(ls_end[RaceLayout.LAP_FINISH_TICK]).is_greater(0)
+	assert_int(ls_end[RaceLayout.LAP_STRIDE + RaceLayout.LAP_FINISH_TICK]).is_equal(-1)
+	assert_int(sim.progress_rank(0)).is_equal(0)
+	assert_int(sim.progress_rank(1)).is_equal(1)
+
+
+func test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key() -> void:
+	var race: RaceMain = _race(false, 1)
+	var sim: RaceSim = race.sim
+	var base: Dictionary = _tuning().pack_native()
+	# [key named in the refusal, key to set (or erase with null), value]
+	var cases: Array = [
+		["fall_respawn_time", "fall_respawn_time", null], ["fall_depth", "fall_depth", 1.0],
+		["schema_version", "schema_version", "1"], ["schema_version", "schema_version", RespawnTuning.NATIVE_SCHEMA_VERSION + 1],
+		["fall_respawn_delay", "fall_respawn_delay", 1], ["fall_respawn_depth", "fall_respawn_depth", 0.0],
+		["respawn_speed_frac", "respawn_speed_frac", -0.1], ["fall_floor_y", "fall_floor_y", NAN],
+	]
+	for c: Array in cases:
+		var packed: Dictionary = base.duplicate()
+		if c[2] == null:
+			packed.erase(c[1])
+		else:
+			packed[c[1]] = c[2]
+		assert_str(sim.configure_respawn(packed)).contains(c[0])
+	assert_str(sim.configure_respawn(base)).is_empty()
+	assert_str(sim.configure_laps(0)).contains("lap_count")
+	assert_str(sim.configure_laps(LONG_LAPS + 1)).contains("lap_count")
+	assert_str(sim.configure_laps(SHORT_LAPS)).is_empty()
