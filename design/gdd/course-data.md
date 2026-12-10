@@ -836,7 +836,7 @@ Each is verifiable by `track_check`, a `tests/unit/course/` test, or a scripted 
 9. **Cup 1 line-up.** Confirm cup 1 = Castle Circuit + Dungeon Depths + 2 new tracks (inferred from the
    scope table, INTENT UNKNOWN).
 10. **Lap count home.** Lap count is not Course Data; confirm it lives in the `TrackDef` catalog
-    (per-track, frozen value 3) rather than Race Flow.
+    (per-track, frozen value 3) rather than Race Flow. **Decided (owner, 2026-12-10): race setup, default 4 (Lap & Position GDD).**
 11. **ADR-0001 §9 amendment** (ADR-0004 §15): tools may run the frozen game to export Castle and
     Dungeon course data. Pending; nothing in that path can be built until approved.
 
