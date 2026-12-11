@@ -1,0 +1,12 @@
+#!/bin/bash
+# s10: story-042 run of record re-run (inputs hash changed with D12: src/pipeline/track_checks_bake.gd), then castle_bootstrap_test.
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s10
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+cd /c/writechoice/Claude-Code-Game-Studios
+echo start > $O/d_status.txt
+LOCK=$L bash production/qa/evidence/core-rebuild-story-042/run_of_record/run_of_record.sh > $O/d_chain.txt 2>&1; echo "chain exit $?" >> $O/d_status.txt
+until mkdir $L 2>/dev/null; do sleep 5; done
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/pipeline/castle_bootstrap_test.gd --ignoreHeadlessMode --continue > $O/d_bootstrap.txt 2>&1; echo "bootstrap exit $?" >> $O/d_status.txt
+rmdir $L
+echo done >> $O/d_status.txt

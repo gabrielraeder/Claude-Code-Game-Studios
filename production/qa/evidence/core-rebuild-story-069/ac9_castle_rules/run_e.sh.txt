@@ -1,0 +1,21 @@
+#!/bin/bash
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s10
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+LOG=production/qa/evidence/core-rebuild-story-042/run_of_record/castle_circuit.import.log
+cd /c/writechoice/Claude-Code-Game-Studios
+until mkdir $L 2>/dev/null; do sleep 5; done
+echo start > $O/e_status.txt
+$G --headless --path . --import > $O/e_import.txt 2>&1; echo "import exit $?" >> $O/e_status.txt
+$G --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tests/integration/pipeline/castle_import_rules_test.gd > $O/e_parse.txt 2>&1; echo "parse exit $?" >> $O/e_status.txt
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/pipeline/castle_import_rules_test.gd -a res://tests/integration/pipeline/castle_bootstrap_test.gd --ignoreHeadlessMode --continue > $O/e_suites.txt 2>&1; echo "suites exit $?" >> $O/e_status.txt
+cp $LOG $O/import_log.keep
+printf 'TRACK_IMPORT FAIL I18 Sector coverage and metric: planted\n' >> $LOG
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/pipeline/castle_import_rules_test.gd --ignoreHeadlessMode --continue > $O/e_mut_1.txt 2>&1; echo "mut 1 (planted FAIL line) exit $?" >> $O/e_status.txt
+cp $O/import_log.keep $LOG
+sed -i 's/each at least 35.000 m after the line/each at least 30.000 m after the line/' $LOG
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/pipeline/castle_import_rules_test.gd --ignoreHeadlessMode --continue > $O/e_mut_2.txt 2>&1; echo "mut 2 (first corner 30 m) exit $?" >> $O/e_status.txt
+cp $O/import_log.keep $LOG
+cmp $O/import_log.keep $LOG && echo "restored ok" >> $O/e_status.txt
+rmdir $L
+echo done >> $O/e_status.txt

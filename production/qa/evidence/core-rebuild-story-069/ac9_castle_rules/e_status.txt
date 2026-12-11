@@ -1,0 +1,8 @@
+start
+import exit 0
+parse exit 0
+suites exit 0
+mut 1 (planted FAIL line) exit 100
+mut 2 (first corner 30 m) exit 100
+restored ok
+done

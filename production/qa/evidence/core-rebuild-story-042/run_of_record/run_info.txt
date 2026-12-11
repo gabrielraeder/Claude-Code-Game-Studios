@@ -1,7 +1,2 @@
-# run_of_record 2026-12-11 05:46:31 HEAD e196f9d7702802a9c0060236456dfe44bdf795ae
- M art_src/tracks/castle_circuit.blend
- M assets/tracks/core/castle_circuit/castle_circuit.glb
- M tests/unit/pipeline/legacy_blend_source_test.gd
- M tools/blender/legacy_to_blend.py
- M tools/legacy_blend_source.gd
+# run_of_record 2026-12-11 06:12:21 HEAD ba18e19cf8c355cb3ce926226a73999a46f17326
  M tools/parity/parity_config.json

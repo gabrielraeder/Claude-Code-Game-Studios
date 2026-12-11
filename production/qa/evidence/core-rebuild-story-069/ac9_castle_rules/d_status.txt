@@ -1,0 +1,4 @@
+start
+chain exit 0
+bootstrap exit 0
+done
