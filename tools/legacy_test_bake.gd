@@ -2797,7 +2797,9 @@ static func _road_basis(t2: Vector2) -> Basis:
 #   - Gates: gate 0 at main s = 0 (the frozen line), a gate at the first main vertex at least COURSE_GATE_SPACING_M past
 #     the previous one (none from the last grid row to the line, plus COURSE_GATE_MIN_GAP_M: the native loader wants every
 #     grid pose in a sector that ends on the line; both tracks are straight there), and a key gate at every frozen checkpoint_s (a vertex gate nearer than COURSE_GATE_MIN_GAP_M
-#     to it is dropped). Plane = the frozen mitre cross-section (forward = the mitre normal turned, up = +Y, right =
+#     to it is dropped). Owner decision D14 (2026-12-11): a legacy track listed in the tolerance file's
+#     legacy_waivers.checkpoint_s_override authors listed checkpoints at the row's s instead (data, checkpoint_doc; Dungeon:
+#     checkpoint 2 on its hall fork gate, checkpoint 9 on its lava_gap merge gate, where no branch key gate is needed). Plane = the frozen mitre cross-section (forward = the mitre normal turned, up = +Y, right =
 #     forward x up = the frozen +normal side). Half width = the frozen reach (half + curb) + COURSE_GATE_MARGIN_M, shrunk by COURSE_GATE_SHRINK per pass on both gates of a sector that breaks the gate
 #     sector rule. Origin COURSE_GATE_DROP_M under the centre line, height = level_separation.
 #   - Groups: main gate m (in s order) is group 2m (gate 0: group 0, the line); a branch gate takes 2m + 1 for the last
@@ -2938,12 +2940,119 @@ static func legacy_settings(track_id: String) -> CourseBuildSettings:
 	return copy
 
 
+## Key, in the tolerance file's legacy_waivers, of the per-track checkpoint override (owner decision D14, story 034).
+const CHECKPOINT_OVERRIDE_KEY: String = "checkpoint_s_override"
+## A row's "frozen" s must equal the extractor's checkpoint_s within this (m): the row was measured on that data, so
+## re-extracted checkpoints refuse the row instead of being silently replaced. Float32 export rounding, not tuning.
+const CHECKPOINT_FROZEN_TOL_M: float = 0.001
+
+
+## What checkpoint_doc() made: the doc the course half authors from, the overridden indices, or a refusal.
+class CheckpointDoc:
+	extends RefCounted
+	## [param doc] itself when the track has no row; else a shallow copy with checkpoint_s replaced. Empty on a refusal.
+	var doc: Dictionary = {}
+	## The checkpoint indices the row replaced (ascending); empty when none.
+	var applied: PackedInt32Array = PackedInt32Array()
+	## Non-empty when the override table is malformed or its row does not fit the doc: the course must not be built.
+	var problem: String = ""
+
+
+## The doc the course half authors [param track_id] from (owner decision D14, core-rebuild story 034, 2026-12-11): the
+## extractor's [param doc] with the track's row of [param waivers] (the tolerance file's legacy_waivers) under
+## CHECKPOINT_OVERRIDE_KEY applied to checkpoint_s. The override moves only where a key gate is authored; the frozen
+## track, its golden s and the JSON on disk are unchanged. A row is {"set": {index: s}, "frozen": {index: s}, "reason",
+## "decision"}. The whole table is checked on every call, so a bad row refuses every build loudly: a key that is not a
+## frozen legacy track (DEFAULT_TRACKS), an empty reason, an empty or non-integer or non-numeric "set", a "frozen" without
+## the same indices. For [param track_id]'s row also: every index in range, its "frozen" s equal to the doc's within
+## CHECKPOINT_FROZEN_TOL_M, and the new checkpoints strictly ascending inside (0, main_length). A track with no row (a
+## fixture's empty id, Castle) gets [param doc] back unchanged.
+static func checkpoint_doc(doc: Dictionary, track_id: String, waivers: Dictionary) -> CheckpointDoc:
+	var out: CheckpointDoc = CheckpointDoc.new()
+	var table_v: Variant = waivers.get(CHECKPOINT_OVERRIDE_KEY, {})
+	if not (table_v is Dictionary):
+		out.problem = "legacy_waivers.%s is not an object" % CHECKPOINT_OVERRIDE_KEY
+		return out
+	var table: Dictionary = table_v
+	var rows: Dictionary = {}
+	for key: String in table.keys():
+		if key.begins_with("_"):
+			continue
+		var why: String = _checkpoint_row_problem(key, table[key])
+		if not why.is_empty():
+			out.problem = "legacy_waivers.%s.%s: %s" % [CHECKPOINT_OVERRIDE_KEY, key, why]
+			return out
+		rows[key] = table[key]
+	if not rows.has(track_id):
+		out.doc = doc
+		return out
+	var cps: Array = (doc.get("checkpoint_s", []) as Array).duplicate()
+	var set_rows: Dictionary = rows[track_id]["set"]
+	var frozen: Dictionary = rows[track_id]["frozen"]
+	var where: String = "legacy_waivers.%s.%s" % [CHECKPOINT_OVERRIDE_KEY, track_id]
+	var indices: Array = set_rows.keys().map(func(k: String) -> int: return int(k))
+	indices.sort()
+	for k: int in indices:
+		if k < 0 or k >= cps.size():
+			out.problem = "%s: index %d out of range (%d checkpoints)" % [where, k, cps.size()]
+			return out
+		if absf(float(frozen[str(k)]) - float(cps[k])) > CHECKPOINT_FROZEN_TOL_M:
+			out.problem = "%s: frozen s %.4f of index %d is not the extracted checkpoint %.4f" % [where, float(frozen[str(k)]), k,
+					float(cps[k])]
+			return out
+		cps[k] = float(set_rows[str(k)])
+		out.applied.append(k)
+	var lap: float = float(doc.get("main_length", 0.0))
+	for k in cps.size():
+		var s: float = float(cps[k])
+		if s <= 0.0 or s >= lap or (k > 0 and s <= float(cps[k - 1])):
+			out.problem = "%s: checkpoints not strictly ascending inside (0, %.3f) at index %d after the override: %s" % [where, lap,
+					k, cps]
+			out.applied = PackedInt32Array()
+			return out
+	out.doc = doc.duplicate()
+	out.doc["checkpoint_s"] = cps
+	return out
+
+
+## Why the override row [param row] of [param track_id] is malformed (checkpoint_doc), or "".
+static func _checkpoint_row_problem(track_id: String, row: Variant) -> String:
+	if not DEFAULT_TRACKS.has(track_id):
+		return "not a frozen legacy track (%s)" % [DEFAULT_TRACKS]
+	if not (row is Dictionary):
+		return "the row is not an object"
+	var r: Dictionary = row
+	if not (r.get("reason", null) is String) or str(r["reason"]).strip_edges().is_empty():
+		return "no reason"
+	var set_v: Variant = r.get("set", null)
+	var frozen_v: Variant = r.get("frozen", null)
+	if not (set_v is Dictionary) or (set_v as Dictionary).is_empty():
+		return "no \"set\" entries"
+	if not (frozen_v is Dictionary):
+		return "no \"frozen\" object"
+	var set_keys: Array = (set_v as Dictionary).keys()
+	var frozen_keys: Array = (frozen_v as Dictionary).keys()
+	set_keys.sort()
+	frozen_keys.sort()
+	if set_keys != frozen_keys:
+		return "\"set\" indices %s and \"frozen\" indices %s differ" % [set_keys, frozen_keys]
+	for k: String in set_keys:
+		if not k.is_valid_int():
+			return "index \"%s\" is not an integer" % k
+		for v: Variant in [(set_v as Dictionary)[k], (frozen_v as Dictionary)[k]]:
+			if not (v is float or v is int) or not is_finite(float(v)):
+				return "index %s: %s is not a number" % [k, v]
+	return ""
+
+
 ## Loads the vehicles (cart and bike) and the build settings, builds the context from [param surfaces] and the bake's
 ## movers, authors the course from [param doc] and [param baked] (respawns filtered against [param query]) and calls
 ## CourseBuilder. The caller prints build.result.lines; a FAIL or NOT_ASSESSED line means the course is not usable.
 ## [param settings_override] replaces the shipped CourseBuildSettings (tools/course_equivalence.gd --measure-despite only).
 ## [param track_id] names a frozen legacy track: when it is listed in the tolerance file's legacy_waivers, the shipped settings are
-## copied with that track's first_corner_min_m (legacy_settings). Empty for a fixture, which gets the shipped settings.
+## copied with that track's first_corner_min_m (legacy_settings), and its legacy_waivers checkpoint override, if listed, is
+## applied to the authored checkpoints (checkpoint_doc; owner decision D14): a bad override row sets problem and builds
+## nothing. Empty for a fixture, which gets the shipped settings and the JSON's own checkpoints.
 static func build_course(doc: Dictionary, baked: BakeResult, query: CollisionQuery, surfaces: SurfaceSet,
 		settings_override: CourseBuildSettings = null, track_id: String = "") -> CourseBuild:
 	var out: CourseBuild = CourseBuild.new()
@@ -2961,10 +3070,18 @@ static func build_course(doc: Dictionary, baked: BakeResult, query: CollisionQue
 	if settings == null:
 		out.problem = "no CourseBuildSettings at %s" % CourseBuildSettings.CORE_PATH
 		return out
+	var waivers_v: Variant = load_doc(WAIVER_PATH).get("legacy_waivers", {})
+	var cpd: CheckpointDoc = checkpoint_doc(doc, track_id, waivers_v if waivers_v is Dictionary else {})
+	if not cpd.problem.is_empty():
+		out.problem = cpd.problem
+		push_error("legacy_test_bake: %s" % cpd.problem)
+		return out
 	var movers: Array[MoverDef] = []
 	movers.assign(baked.data.movers)
 	var ctx: CourseBuildContext = CourseBuildContext.make(surfaces, vehicles, movers)
-	out.authoring = course_authoring(doc, baked, query, ctx, settings, out)
+	out.authoring = course_authoring(cpd.doc, baked, query, ctx, settings, out)
+	if not cpd.applied.is_empty():
+		out.stats["checkpoint_override"] = Array(cpd.applied)
 	if out.authoring == null:
 		return out
 	out.result = CourseBuilder.new().build(out.authoring, query, settings, ctx)

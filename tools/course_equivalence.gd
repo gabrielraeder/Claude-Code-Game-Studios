@@ -174,7 +174,7 @@ func _run() -> int:
 			if waived.has("lane_key_separation"):
 				relaxed.lane_key_margin_m = MEASURE_LANE_KEY_MARGIN_M
 				measured_with["lane_key_margin_m"] = MEASURE_LANE_KEY_MARGIN_M
-			cb = Bake.build_course(doc, baked, checked.query, surfaces, relaxed)
+			cb = Bake.build_course(doc, baked, checked.query, surfaces, relaxed, id)
 			track_sum["measured_despite"] = waived
 			track_sum["measured_with"] = measured_with
 			if cb.result == null or not cb.result.ok():

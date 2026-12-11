@@ -14,6 +14,21 @@
       "dungeon_depths": 21.223
     },
     "reason": "frozen first corner: Castle gate 7 at s 35.015 m, Dungeon gate 4 at s 21.223 m; the line cannot move without breaking golden s",
-    "decision": "coordinator decision 2026-12-05, for owner review"
+    "decision": "coordinator decision 2026-12-05, for owner review",
+    "checkpoint_s_override": {
+      "_doc": "Per-track checkpoint override for the frozen legacy tracks only (core-rebuild story 034, owner decision D14, 2026-12-11). Per track: set = checkpoint index -> the s (m, main centre line) the course half authors that key gate at instead; frozen = the extracted checkpoint_s it replaces (checked within 0.001 m, so a re-extraction refuses the row). Read only by tools/legacy_test_bake.gd checkpoint_doc (applied in build_course for the named track id); the frozen track, its golden s and build/legacy_tracks/<track>.json are not changed. A malformed row refuses every build. Values are the exact main-vertex s of the gate named in the reason (the extracted JSON's main cumulative).",
+      "dungeon_depths": {
+        "set": {
+          "1": 210.71128845214844,
+          "8": 1014.0576171875
+        },
+        "frozen": {
+          "1": 219.1204376220703,
+          "8": 986.0419311523438
+        },
+        "reason": "Dungeon's frozen checkpoints index 1 (s 219.120, inside the hall_left/hall_right span 214.461-294.414) and index 8 (s 986.042, inside the lava_gap span 819.276-1013.807) put a key gate on every lane of forks 36 and 144, and those key gates overlap the other lanes' corridors (lane_key_separation FAIL at 2.0 m and at 0.001 m: key gates 38/188/204 and 175/260). Index 1 is authored on fork 36's own gate (main vertex 169, s 210.711, the last main gate before s_in) and index 8 on the lava_gap merge gate (main vertex 812, s 1014.058, the first main gate after s_out), where one main key gate serves every lane.",
+        "decision": "owner decision D14, 2026-12-11 (the owner's own choice: story 034 fixes Dungeon itself, not story 061)"
+      }
+    }
   }
 }
