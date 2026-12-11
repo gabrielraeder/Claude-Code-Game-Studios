@@ -1,6 +1,6 @@
-00:01.312  blend            | Read blend: "C:\writechoice\Claude-Code-Game-Studios\build\legacy_tracks\castle_circuit_planted.blend"
-# stamp tool=fa72126b5e0be6fe7d730e4ab3509f8022637592047c355d73a433f3af9a5779 blend=8e1d5cb42c099f6979b67c7335b4abe25d4d8cee4781efc11ec9c8d019f282ff glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4 package=27ddd9de6121fb8ee95beb6cfccbd6977f61f39f9804626426519d93a7ccd983
-OBSERVE input blend build/legacy_tracks/castle_circuit_planted.blend, glb assets/tracks/core/castle_circuit/castle_circuit.glb
+00:01.016  blend            | Read blend: "C:\writechoice\Claude-Code-Game-Studios\build\legacy_tracks\castle_circuit_planted.blend"
+# stamp tool=0bcd1370c8725a2350e1735bdee297f94bc592ef257a0cfad1c77888e3a030d5 blend=8e1d5cb42c099f6979b67c7335b4abe25d4d8cee4781efc11ec9c8d019f282ff glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4 package=7884410e87ac1b98f6fc435d9b744453d5259216e9f9afd384bc29ce8fe7363e
+OBSERVE input blend build/legacy_tracks/castle_circuit_planted.blend, glb assets/tracks/core/castle_circuit/castle_circuit.glb, package build/legacy_tracks/castle_circuit_planted.track.res
 OBSERVE inventory.mesh.ground 60147 triangles: ground_boost_pad[surf_boost_pad]=454 ground_grass[surf_grass]=313 ground_mud[surf_mud]=108 ground_road[surf_road]=58314 ground_shallows[surf_shallows]=467 ground_slick[surf_slick]=171 ground_trick_ramp[surf_trick_ramp]=320
 OBSERVE inventory.mesh.visual 82 triangles: visual_trick_ramp_vertical_faces[visual_trick_ramp_vertical_faces]=82
 OBSERVE inventory.mesh.walls 27204 triangles: walls_rough[wall_rough]=686 walls_standard[wall_standard]=25014 walls_standard_slope[wall_standard]=1 walls_standard_wide[wall_standard]=1503
@@ -15,7 +15,7 @@ OBSERVE boundary.glb legacy 0
 PASS boundary.glb 6012240 bytes, none of 'src/legacy', 'src\\legacy', 'src\\\\legacy'
 OBSERVE boundary.glb_import legacy 0
 PASS boundary.glb_import 1286 bytes, none of 'src/legacy', 'src\\legacy', 'src\\\\legacy'
-OBSERVE boundary.package legacy 0
-PASS boundary.package 3655332 bytes, none of 'src/legacy', 'src\\legacy', 'src\\\\legacy'
-AUDIT RESULT FAIL: 2 boundary FAIL line(s)
+OBSERVE boundary.package legacy 1: '..r...rsrcres://src/legacy/planted.gd'
+FAIL boundary.package 3655359 bytes hold 'src/legacy' x1
+AUDIT RESULT FAIL: 3 boundary FAIL line(s)
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)

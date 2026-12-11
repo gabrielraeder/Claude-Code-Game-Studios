@@ -1,0 +1,51 @@
+# resave_export: tools/blender/export_track.py --out build/legacy_tracks/castle_circuit_resave.glb on the .blend legacy_to_blend.py just saved
+resave_blend=e1f74919a12ef29227dae75eacfe5ee0b7a42c178aef28f29a5c65b8af3f1346
+00:01.000  blend            | Read blend: "C:\writechoice\Claude-Code-Game-Studios\art_src\tracks\castle_circuit.blend"
+EXPORT_TRACK PASS schema schema 1 from track_schema.json
+EXPORT_TRACK PASS limits identity_tol=1e-05, pose_scale_tol=0.0001
+EXPORT_TRACK PASS blender_version 5.3.0
+EXPORT_TRACK PASS scale_length METRIC, scale_length 1.0
+EXPORT_TRACK PASS collections Ground 7, Walls 4, Visual 1, Course 505
+EXPORT_TRACK PASS object_type Ground / Walls meshes, Course empties and curves
+EXPORT_TRACK PASS name_suffix no Godot import hints
+EXPORT_TRACK PASS materials Ground surf_*, Walls wall_*
+EXPORT_TRACK PASS transforms Ground / Walls applied, root-level, static
+EXPORT_TRACK PASS negative_determinant no negative scale
+EXPORT_TRACK PASS empties ARROWS, scale 1
+EXPORT_TRACK PASS kk_keys every kk_ key known
+EXPORT_TRACK PASS curves 4 curve(s) -> 1661 route_point(s) at 1 m
+EXPORT_TRACK PASS movers 5 mover(s) baked at 60 fps
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+17:02:15 | INFO: Starting glTF 2.0 export
+17:02:15 | INFO: Extracting primitive: ground_boost_pad_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: ground_grass_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: ground_mud_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: ground_road_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: ground_shallows_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: ground_slick_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: ground_trick_ramp_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: visual_trick_ramp_vertical_faces_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: walls_rough_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: walls_standard_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: walls_standard_slope_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:15 | INFO: Extracting primitive: walls_standard_wide_mesh
+17:02:15 | INFO: Primitives created: 1
+17:02:16 | INFO: Finished glTF 2.0 export in 0.3735997676849365 s
+
+EXPORT_TRACK PASS export flags export_animations=False, export_apply=True, export_cameras=False, export_current_frame=True, export_extras=True, export_format=GLB, export_hierarchy_full_collections=False, export_lights=False, export_materials=EXPORT, export_morph=False, export_normals=True, export_skins=False, export_texcoords=True, export_yup=True, use_selection=True
+EXPORT_TRACK RESULT PASS 0 fail(s)
+EXPORTED C:/writechoice/Claude-Code-Game-Studios/build/legacy_tracks/castle_circuit_resave.glb
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+resave_glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4

@@ -1,9 +1,15 @@
 blend_source 0
 legacy_to_blend 0
+resave_export 0
+restore_blend 0
+remove_blend1 0
 track_build 0
 compare_accepted 0
 compare_shipped 1
 compare_waived 0
 audit 0
 planted_save 0
+planted_package 0
+rscc_package 0
 audit_planted 1
+audit_rscc 1
