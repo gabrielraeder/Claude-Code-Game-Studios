@@ -1,10 +1,20 @@
-# HEAD 15135d052bec5230a688a8fd5ded21bb853e7e47
+# HEAD 99cc4d0707d0daa23c8e7a1a0fa17f05a262d8c0
 # git status --short src tests tools native:
-#    M tools/parity/parity_config.json
+#   M src/pipeline/track_checks_bake.gd
+#   M tests/integration/course/generator_course_equivalence_test.gd
+#   M tests/unit/pipeline/import_checks_i9_i16_test.gd
+#   M tests/unit/pipeline/track_scene_fixtures.gd
+#   M tools/course_equivalence.gd
+#   M tools/legacy_blend_source.gd
+#   M tools/legacy_test_bake.gd
+#   M tools/parity/course_equivalence.json
+#   M tools/parity/parity_config.json
+#  ?? tests/integration/pipeline/castle_i9_wide_mesh_test.gd
+#  ?? tests/unit/course/legacy_checkpoint_override_test.gd
 # cmd: godot --headless --path . -s res://tools/track_check_mesh.gd -- --track=castle_circuit --remove-gate=2
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
-# stamp tool=14bb4e881d61f627912ee6e976806495d151c447ec242bd0ee12519e7b9fad2a config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=32ff2aa3da0b28aeb7a22bde8273c03f5333637d49b713fdbf1c4c0c24d96f32
+# stamp tool=14bb4e881d61f627912ee6e976806495d151c447ec242bd0ee12519e7b9fad2a config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=329a716294d945555d61e8278258937f3e035eeae279e16526641d32d567b7d0 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=32ff2aa3da0b28aeb7a22bde8273c03f5333637d49b713fdbf1c4c0c24d96f32
 PASS builder.input_authoring 252 gate(s), 4 route(s), 229 respawn(s)
 PASS builder.input_query a CollisionQuery was passed
 PASS builder.input_settings valid

@@ -1,0 +1,123 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_track_passes_with_builder_and_mesh_lines[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_track_passes_with_builder_and_mesh_lines[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11s 774ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_up_rise_over_probe_lift_fails_and_names_the_sample[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_up_rise_over_probe_lift_fails_and_names_the_sample[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_up_of_exactly_probe_lift_passes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_up_of_exactly_probe_lift_passes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_up_road_verdict_is_the_config_key[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_up_road_verdict_is_the_config_key[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_up_limit_is_the_smallest_vehicle_probe_lift[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_step_up_limit_is_the_smallest_vehicle_probe_lift[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slope_is_not_assessed_without_a_slope_field[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slope_is_not_assessed_without_a_slope_field[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shipped_slope_field_is_picked_up_from_the_core_limits[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shipped_slope_field_is_picked_up_from_the_core_limits[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slope_field_in_data_is_picked_up_and_checked[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slope_field_in_data_is_picked_up_and_checked[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slope_is_measured_against_the_route_up[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_slope_is_measured_against_the_route_up[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steep_kerb_no_taller_than_probe_lift_passes_slope[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steep_kerb_no_taller_than_probe_lift_passes_slope[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steep_face_taller_than_probe_lift_fails_slope[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_steep_face_taller_than_probe_lift_fails_slope[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_refuses_bad_values_and_unknown_flags[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parse_args_refuses_bad_values_and_unknown_flags[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_hits_and_off_road_lanes_are_not_ground_samples[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mover_hits_and_off_road_lanes_are_not_ground_samples[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_load_check_fails_on_gate_0_out_of_group_0[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_load_check_fails_on_gate_0_out_of_group_0[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23s 684ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_span_next_and_hint_arrays_fail_on_inconsistent_tables[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_span_next_and_hint_arrays_fail_on_inconsistent_tables[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11s 163ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_route_tables_fail_on_a_short_table[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_route_tables_fail_on_a_short_table[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 22s 758ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_groups_warns_below_three_and_passes_at_three[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_key_groups_warns_below_three_and_passes_at_three[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_gap_warns_over_25_m[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_gap_warns_over_25_m[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_gap_of_exactly_25_m_passes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_gap_of_exactly_25_m_passes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_turn_at_the_limit_passes_and_just_over_warns[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_turn_at_the_limit_passes_and_just_over_warns[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_turn_warns_over_45_deg[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_turn_warns_over_45_deg[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_chain_follows_main_at_a_fork[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_chain_follows_main_at_a_fork[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_chain_moves_forward_and_warns_when_short[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_main_gate_chain_moves_forward_and_warns_when_short[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_removed_gate_copy_fails[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_removed_gate_copy_fails[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11s 481ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_stripped_gate_copy_passes_the_builder[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_stripped_gate_copy_passes_the_builder[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11s 738ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 22s 924ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_castle_passes_every_builder_line_and_fails_only_the_drop_face_slope_in_fresh_retained_output[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_castle_passes_every_builder_line_and_fails_only_the_drop_face_slope_in_fresh_retained_output[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/mesh_track_check_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 30 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1min 55s 957ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 30 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (30/30)[0m
+[38;2;233;150;122mTotal execution time: 1min 55s 957ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2069/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2069/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources

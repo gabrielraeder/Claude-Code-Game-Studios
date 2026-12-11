@@ -1,0 +1,73 @@
+{
+  "track": "dungeon_depths",
+  "run": "run_dungeon_depths.csv",
+  "rows_used": 8195,
+  "rows": 10682,
+  "crossings": [
+    {
+      "tick": 240,
+      "lap": 1
+    },
+    {
+      "tick": 2860,
+      "lap": 2
+    },
+    {
+      "tick": 5468,
+      "lap": 3
+    },
+    {
+      "tick": 8074,
+      "lap": 4
+    }
+  ],
+  "frozen_crossings": [
+    {
+      "tick": 240,
+      "lap": 1
+    },
+    {
+      "tick": 2860,
+      "lap": 2
+    },
+    {
+      "tick": 5468,
+      "lap": 3
+    },
+    {
+      "tick": 8074,
+      "lap": 4
+    }
+  ],
+  "rejected_crossings": 0,
+  "invalid_wraps": 0,
+  "distance_decreases": 0,
+  "worst_distance_drop_m": 0.0,
+  "final_distance_m": 3338.12895516728,
+  "reached_frozen_lap_4": true,
+  "result": "PASS",
+  "stamp": {
+    "res://assets/data/core/course_build_settings.tres": "7d2a3b05a621063fd091110d4273f02e532a9430e8aa4d32b114a98acfee063a",
+    "res://native/src/course/course_progress.cpp": "678f2ee0a468e7cb57628d42526f5a2e9dfe3329cadc2dd2f8b90196ea364523",
+    "res://native/src/course/course_progress.h": "833b80de94a8e81fb6c5d0a4fe1a4746e1cc7db4db33a894e26c0cf7eb18f7d9",
+    "res://native/src/course/course_runtime.cpp": "a59c78bcb12ea1e116aeb96322e3bd6cc4f647ca4485da5bfce20e3007a26ef9",
+    "res://native/src/course/course_runtime.h": "770b4e2c3c2153d7f6061f6f1acd9ea53ee23e96624e5a37a35ee619caa7184f",
+    "res://native/src/course/course_tables.cpp": "29118fd845df5c292820f0d95ce25f012587871e8a990038e4006316edd8dfd3",
+    "res://native/src/course/course_tables.h": "e3d5845a8a1a914509f9934fe4545d77b7b4848ec6956b3ca23f4996f8a0e59a",
+    "res://src/core/course/course_authoring.gd": "a28e6e5fa93d6d8104b01643fb55664094e8f262a78d19f8e83979f4e58f08b5",
+    "res://src/core/course/course_build_context.gd": "68ca3222495ec4164323e7279420d29ac0a805b3d99667344a597db4d02338ca",
+    "res://src/core/course/course_build_result.gd": "6b35f6e4288aba3f83fb3857041deed132ddc6298df77012de02f04ebde10499",
+    "res://src/core/course/course_build_settings.gd": "3223b0422fdc959bbfc8af82be44432f4fbfa33a018dca6f8e736f317fe31988",
+    "res://src/core/course/course_builder.gd": "8b67300796bd905d53672bb11646e571d70703569dbf8ed76026cc0237757691",
+    "res://src/core/course/course_check_line.gd": "bd78c9f610e26205a8d786c6a1d0bb26d680cbf3afcd5b8bc32f5c013309a4f3",
+    "res://src/core/course/course_data.gd": "a1b45fb366a99ebd99c52e0b8291f94b08fecd2fa9233de48992718544a53125",
+    "res://src/core/course/course_gate.gd": "127093086228c81981fcb06362db66d613b0237b5c8cce679991e97f7deab667",
+    "res://src/core/course/course_route.gd": "ac3f7c5d0bbc75c7beed9491c0f2c52999bd38f153fe135c800b8d4fa7af2ded",
+    "res://src/core/course/course_tuning.gd": "32bdb4579adba2e5ac985ed637cae01f512d53b87393f190cec126d65af43cb2",
+    "res://src/core/course/route_location.gd": "4d0ca013b2b32c4f3dd7de2ab43c267f07c0904f496a47e226c484c1faae8bc5",
+    "res://src/core/course/route_sample.gd": "76ccb61f9dda3cd0b7cacdbad23b36923f87a551266cee6318ad0a3a029919ad",
+    "res://tools/course_equivalence.gd": "636f78dbdf7abfab9d7dd985efed528d693c509d0135c968d423c3f93ea60e4d",
+    "res://tools/legacy_test_bake.gd": "329a716294d945555d61e8278258937f3e035eeae279e16526641d32d567b7d0",
+    "res://tools/parity/course_equivalence.json": "0b60d84b08be90ec3abfaed8603b118450aa619d8a4b8ba733756e6ae807f928"
+  }
+}

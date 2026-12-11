@@ -1,0 +1,526 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_course_builds_with_no_fail_or_not_assessed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: legacy_test_bake: legacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] build_course (res://tools/legacy_test_bake.gd:3079)
+       [1] _build (res://tests/integration/course/generator_course_equivalence_test.gd:87)
+       [2] test_fixture_course_builds_with_no_fail_or_not_assessed (res://tests/integration/course/generator_course_equivalence_test.gd:159)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+SCRIPT ERROR: Invalid access to property or key 'lines' on a base object of type 'Nil'.
+   at: test_fixture_course_builds_with_no_fail_or_not_assessed (res://tests/integration/course/generator_course_equivalence_test.gd:163)
+   GDScript backtrace (most recent call first):
+       [0] test_fixture_course_builds_with_no_fail_or_not_assessed (res://tests/integration/course/generator_course_equivalence_test.gd:163)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_course_builds_with_no_fail_or_not_assessed[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 12s 180ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'lines' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_fixture_course_builds_with_no_fail_or_not_assessed' in res://tests/integration/course/generator_course_equivalence_test.gd:163[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255mlegacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463[0m'[0m[38;2;173;216;230m	at 'test_fixture_course_builds_with_no_fail_or_not_assessed' in res://tests/integration/course/generator_course_equivalence_test.gd:161[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_branch_key_gate_shares_the_main_key_group[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: legacy_test_bake: legacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] build_course (res://tools/legacy_test_bake.gd:3079)
+       [1] _build (res://tests/integration/course/generator_course_equivalence_test.gd:87)
+       [2] test_fixture_branch_key_gate_shares_the_main_key_group (res://tests/integration/course/generator_course_equivalence_test.gd:173)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'gates' on a base object of type 'Nil'.
+   at: test_fixture_branch_key_gate_shares_the_main_key_group (res://tests/integration/course/generator_course_equivalence_test.gd:179)
+   GDScript backtrace (most recent call first):
+       [0] test_fixture_branch_key_gate_shares_the_main_key_group (res://tests/integration/course/generator_course_equivalence_test.gd:179)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_branch_key_gate_shares_the_main_key_group[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 11s 463ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'gates' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_fixture_branch_key_gate_shares_the_main_key_group' in res://tests/integration/course/generator_course_equivalence_test.gd:179[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_gate_s_matches_the_frozen_linear_mapping[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: legacy_test_bake: legacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] build_course (res://tools/legacy_test_bake.gd:3079)
+       [1] _build (res://tests/integration/course/generator_course_equivalence_test.gd:87)
+       [2] test_fixture_gate_s_matches_the_frozen_linear_mapping (res://tests/integration/course/generator_course_equivalence_test.gd:192)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'course' on a base object of type 'Nil'.
+   at: test_fixture_gate_s_matches_the_frozen_linear_mapping (res://tests/integration/course/generator_course_equivalence_test.gd:193)
+   GDScript backtrace (most recent call first):
+       [0] test_fixture_gate_s_matches_the_frozen_linear_mapping (res://tests/integration/course/generator_course_equivalence_test.gd:193)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_gate_s_matches_the_frozen_linear_mapping[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 11s 736ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'course' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_fixture_gate_s_matches_the_frozen_linear_mapping' in res://tests/integration/course/generator_course_equivalence_test.gd:193[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_main_line_drive_follows_frozen_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: legacy_test_bake: legacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] build_course (res://tools/legacy_test_bake.gd:3079)
+       [1] _build (res://tests/integration/course/generator_course_equivalence_test.gd:87)
+       [2] test_fixture_main_line_drive_follows_frozen_s (res://tests/integration/course/generator_course_equivalence_test.gd:208)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'course' on a base object of type 'Nil'.
+   at: _drive_ticks (res://tests/integration/course/generator_course_equivalence_test.gd:116)
+   GDScript backtrace (most recent call first):
+       [0] _drive_ticks (res://tests/integration/course/generator_course_equivalence_test.gd:116)
+       [1] _drive_error (res://tests/integration/course/generator_course_equivalence_test.gd:95)
+       [2] test_fixture_main_line_drive_follows_frozen_s (res://tests/integration/course/generator_course_equivalence_test.gd:213)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Cannot call method 'lap_length' on a null value.
+   at: _drive_error (res://tests/integration/course/generator_course_equivalence_test.gd:96)
+   GDScript backtrace (most recent call first):
+       [0] _drive_error (res://tests/integration/course/generator_course_equivalence_test.gd:96)
+       [1] test_fixture_main_line_drive_follows_frozen_s (res://tests/integration/course/generator_course_equivalence_test.gd:213)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_main_line_drive_follows_frozen_s[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 11s 540ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'course' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at '_drive_ticks' in res://tests/integration/course/generator_course_equivalence_test.gd:116
+	at '_drive_error' in res://tests/integration/course/generator_course_equivalence_test.gd:95
+	at 'test_fixture_main_line_drive_follows_frozen_s' in res://tests/integration/course/generator_course_equivalence_test.gd:213[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mCannot call method 'lap_length' on a null value.[0m'[0m[38;2;173;216;230m	at '_drive_error' in res://tests/integration/course/generator_course_equivalence_test.gd:96
+	at 'test_fixture_main_line_drive_follows_frozen_s' in res://tests/integration/course/generator_course_equivalence_test.gd:213[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: legacy_test_bake: legacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] build_course (res://tools/legacy_test_bake.gd:3079)
+       [1] _build (res://tests/integration/course/generator_course_equivalence_test.gd:87)
+       [2] test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s (res://tests/integration/course/generator_course_equivalence_test.gd:235)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'course' on a base object of type 'Nil'.
+   at: _back_straight_main_half (res://tests/integration/course/generator_course_equivalence_test.gd:146)
+   GDScript backtrace (most recent call first):
+       [0] _back_straight_main_half (res://tests/integration/course/generator_course_equivalence_test.gd:146)
+       [1] test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s (res://tests/integration/course/generator_course_equivalence_test.gd:247)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'course' on a base object of type 'Nil'.
+   at: _drive_ticks (res://tests/integration/course/generator_course_equivalence_test.gd:116)
+   GDScript backtrace (most recent call first):
+       [0] _drive_ticks (res://tests/integration/course/generator_course_equivalence_test.gd:116)
+       [1] test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s (res://tests/integration/course/generator_course_equivalence_test.gd:249)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Cannot call method 'lap_length' on a null value.
+   at: test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s (res://tests/integration/course/generator_course_equivalence_test.gd:250)
+   GDScript backtrace (most recent call first):
+       [0] test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s (res://tests/integration/course/generator_course_equivalence_test.gd:250)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 11s 586ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'course' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at '_back_straight_main_half' in res://tests/integration/course/generator_course_equivalence_test.gd:146
+	at 'test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s' in res://tests/integration/course/generator_course_equivalence_test.gd:247[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'course' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at '_drive_ticks' in res://tests/integration/course/generator_course_equivalence_test.gd:116
+	at 'test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s' in res://tests/integration/course/generator_course_equivalence_test.gd:249[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mCannot call method 'lap_length' on a null value.[0m'[0m[38;2;173;216;230m	at 'test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s' in res://tests/integration/course/generator_course_equivalence_test.gd:250[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_native_fork_lanes_match_the_shared_fixture[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+ERROR: legacy_test_bake: legacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] build_course (res://tools/legacy_test_bake.gd:3079)
+       [1] _build (res://tests/integration/course/generator_course_equivalence_test.gd:87)
+       [2] test_fixture_native_fork_lanes_match_the_shared_fixture (res://tests/integration/course/generator_course_equivalence_test.gd:381)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'course' on a base object of type 'Nil'.
+   at: test_fixture_native_fork_lanes_match_the_shared_fixture (res://tests/integration/course/generator_course_equivalence_test.gd:383)
+   GDScript backtrace (most recent call first):
+       [0] test_fixture_native_fork_lanes_match_the_shared_fixture (res://tests/integration/course/generator_course_equivalence_test.gd:383)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_native_fork_lanes_match_the_shared_fixture[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 13s 375ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid access to property or key 'course' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'test_fixture_native_fork_lanes_match_the_shared_fixture' in res://tests/integration/course/generator_course_equivalence_test.gd:383[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_build_with_no_fail_or_not_assessed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_build_with_no_fail_or_not_assessed[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 34ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_build_with_no_fail_or_not_assessed' in res://tests/integration/course/generator_course_equivalence_test.gd:431[0m  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_build_with_no_fail_or_not_assessed' in res://tests/integration/course/generator_course_equivalence_test.gd:431[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 17ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override' in res://tests/integration/course/generator_course_equivalence_test.gd:442[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m[  1,   8][0m'
+ but was
+ '[38;2;30;144;255m[[48;2;38;0;0m[38;2;255;255;255m1.0[0m[38;2;30;144;255m[48;2;38;0;0m[0m[38;2;30;144;255m, [48;2;38;0;0m[38;2;255;255;255m8.0[0m[38;2;30;144;255m[48;2;38;0;0m[0m[38;2;30;144;255m][0m'
+
+[38;2;255;69;0mDifferences found:[0m
+[table=3][cell][right][1mIndex[0m[/right]	[/cell][cell][right][1mCurrent[0m[/right]	[/cell][cell][right][1mExpected[0m[/right]	[/cell][cell][right]0[/right]	[/cell][cell][right]1.0[/right]	[/cell][cell][right]1[/right]	[/cell][cell][right]1[/right]	[/cell][cell][right]8.0[/right]	[/cell][cell][right]8[/right]	[/cell][/table][0m[38;2;173;216;230m	at 'test_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override' in res://tests/integration/course/generator_course_equivalence_test.gd:448[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 7ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255mlegacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463[0m'[0m[38;2;173;216;230m	at 'test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason' in res://tests/integration/course/generator_course_equivalence_test.gd:471[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255mlegacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463[0m'[0m[38;2;173;216;230m	at 'test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason' in res://tests/integration/course/generator_course_equivalence_test.gd:471[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255mlegacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463[0m'[0m[38;2;173;216;230m	at 'test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason' in res://tests/integration/course/generator_course_equivalence_test.gd:471[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+SCRIPT ERROR: Assertion failed.
+   at: _gate_spec (res://tools/legacy_test_bake.gd:3332)
+   GDScript backtrace (most recent call first):
+       [0] _gate_spec (res://tools/legacy_test_bake.gd:3332)
+       [1] course_authoring (res://tools/legacy_test_bake.gd:3145)
+       [2] _course_bytes (res://tests/integration/course/generator_course_equivalence_test.gd:511)
+       [3] test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track (res://tests/integration/course/generator_course_equivalence_test.gd:488)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid assignment of property or key 's' with value of type 'float' on a base object of type 'Nil'.
+   at: course_authoring (res://tools/legacy_test_bake.gd:3146)
+   GDScript backtrace (most recent call first):
+       [0] course_authoring (res://tools/legacy_test_bake.gd:3146)
+       [1] _course_bytes (res://tests/integration/course/generator_course_equivalence_test.gd:511)
+       [2] test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track (res://tests/integration/course/generator_course_equivalence_test.gd:488)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 11s 608ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mAssertion failed.[0m'[0m[38;2;173;216;230m	at '_gate_spec' in res://tools/legacy_test_bake.gd:3332
+	at 'course_authoring' in res://tools/legacy_test_bake.gd:3145
+	at '_course_bytes' in res://tests/integration/course/generator_course_equivalence_test.gd:511
+	at 'test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track' in res://tests/integration/course/generator_course_equivalence_test.gd:488[0m  [38;2;128;128;128m[38;2;255;69;0mGodot Runtime Error ![0m
+  '[38;2;30;144;255mInvalid assignment of property or key 's' with value of type 'float' on a base object of type 'Nil'.[0m'[0m[38;2;173;216;230m	at 'course_authoring' in res://tools/legacy_test_bake.gd:3146
+	at '_course_bytes' in res://tests/integration/course/generator_course_equivalence_test.gd:511
+	at 'test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track' in res://tests/integration/course/generator_course_equivalence_test.gd:488[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ must be empty but was
+ '[38;2;30;144;255mlegacy_waivers.checkpoint_s_override.dungeon_depths: frozen s 219.1204 of index 1 is not the extracted checkpoint 219.7463[0m'[0m[38;2;173;216;230m	at 'test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track' in res://tests/integration/course/generator_course_equivalence_test.gd:491[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track' in res://tests/integration/course/generator_course_equivalence_test.gd:492[0m  [38;2;128;128;128mthe unlisted track's course changed with the override[0m[38;2;173;216;230m	at 'test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track' in res://tests/integration/course/generator_course_equivalence_test.gd:494[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_solo_traces_within_the_recorded_tolerance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_solo_traces_within_the_recorded_tolerance[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 36ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_solo_traces_within_the_recorded_tolerance' in res://tests/integration/course/generator_course_equivalence_test.gd:526[0m  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_solo_traces_within_the_recorded_tolerance' in res://tests/integration/course/generator_course_equivalence_test.gd:526[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_native_fork_lanes_match_the_shared_fixture[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_native_fork_lanes_match_the_shared_fixture[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 23ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_native_fork_lanes_match_the_shared_fixture' in res://tests/integration/course/generator_course_equivalence_test.gd:538[0m  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_native_fork_lanes_match_the_shared_fixture' in res://tests/integration/course/generator_course_equivalence_test.gd:538[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_lap_counts_match_exactly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_lap_counts_match_exactly[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 36ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_lap_counts_match_exactly' in res://tests/integration/course/generator_course_equivalence_test.gd:546[0m  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/oracle summary.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at '_fresh_summary' in res://tests/integration/course/generator_course_equivalence_test.gd:415
+	at 'test_real_tracks_lap_counts_match_exactly' in res://tests/integration/course/generator_course_equivalence_test.gd:546[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_three_main_line_laps_give_laps_one_to_four[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/course/generator_course_equivalence_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_real_tracks_three_main_line_laps_give_laps_one_to_four[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 32ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/three_laps/three_laps_castle_circuit.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at 'test_real_tracks_three_main_line_laps_give_laps_one_to_four' in res://tests/integration/course/generator_course_equivalence_test.gd:579[0m  [38;2;128;128;128mstale evidence: res://production/qa/evidence/core-rebuild-story-034/lanes/d14/three_laps/three_laps_dungeon_depths.json: res://tools/legacy_test_bake.gd differs from the file now; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)[0m[38;2;173;216;230m	at '_assert_fresh' in res://tests/integration/course/generator_course_equivalence_test.gd:408
+	at 'test_real_tracks_three_main_line_laps_give_laps_one_to_four' in res://tests/integration/course/generator_course_equivalence_test.gd:579[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 15 test cases | 11 errors | 19 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 1min 23s 864ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 15 test cases | 11 errors | 19 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (15/15)[0m
+[38;2;233;150;122mTotal execution time: 1min 23s 864ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2065/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2065/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

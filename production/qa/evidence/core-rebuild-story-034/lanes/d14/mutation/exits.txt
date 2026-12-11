@@ -1,0 +1,9 @@
+MC1 unit 100
+MC1 restored
+MC2 unit 100
+MC2 equivalence 100
+MC2 restored
+MC3 unit 100
+MC3 restored
+restored unit 0
+ALL DONE

@@ -1,0 +1,2 @@
+tools/legacy_test_bake.gd: OK
+json row written

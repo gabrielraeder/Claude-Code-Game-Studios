@@ -1,0 +1,60 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_replaces_only_the_listed_indices_of_the_listed_track[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_replaces_only_the_listed_indices_of_the_listed_track[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m
+ '[38;2;30;144;255m[[48;2;38;0;0m[38;2;255;255;255m1[0m[38;2;30;144;255m[48;2;38;0;0m[0m[38;2;30;144;255m, [48;2;38;0;0m[38;2;255;255;255m8[0m[38;2;30;144;255m[48;2;38;0;0m[0m[38;2;30;144;255m][0m'
+ but was
+ '[38;2;30;144;255m<empty>[0m'
+
+[38;2;255;69;0mDifferences found:[0m
+[table=3][cell][right][1mIndex[0m[/right]	[/cell][cell][right][1mCurrent[0m[/right]	[/cell][cell][right][1mExpected[0m[/right]	[/cell][cell][right]0[/right]	[/cell][cell][right]<N/A>[/right]	[/cell][cell][right]1[/right]	[/cell][cell][right]1[/right]	[/cell][cell][right]<N/A>[/right]	[/cell][cell][right]8[/right]	[/cell][/table][0m[38;2;173;216;230m	at 'test_checkpoint_override_replaces_only_the_listed_indices_of_the_listed_track' in res://tests/unit/course/legacy_checkpoint_override_test.gd:51[0m  [38;2;128;128;128mcheckpoint 1[0m[38;2;173;216;230m	at 'test_checkpoint_override_replaces_only_the_listed_indices_of_the_listed_track' in res://tests/unit/course/legacy_checkpoint_override_test.gd:57[0m  [38;2;128;128;128mcheckpoint 8[0m[38;2;173;216;230m	at 'test_checkpoint_override_replaces_only_the_listed_indices_of_the_listed_track' in res://tests/unit/course/legacy_checkpoint_override_test.gd:57[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_leaves_every_unlisted_track_byte_identical[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_leaves_every_unlisted_track_byte_identical[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_absent_table_changes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_absent_table_changes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_that_breaks_strict_ascending_order_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_that_breaks_strict_ascending_order_is_refused[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 5ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m{ "set": { "1": 400.0 }, "frozen": { "1": 219.120434570313 }, "reason": "test row", "decision": "test" }[0m[38;2;173;216;230m	at 'test_checkpoint_override_that_breaks_strict_ascending_order_is_refused' in res://tests/unit/course/legacy_checkpoint_override_test.gd:93[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_checkpoint_override_that_breaks_strict_ascending_order_is_refused' in res://tests/unit/course/legacy_checkpoint_override_test.gd:94[0m  [38;2;128;128;128m{ "set": { "8": 876.48173828125 }, "frozen": { "8": 986.041955566406 }, "reason": "test row", "decision": "test" }[0m[38;2;173;216;230m	at 'test_checkpoint_override_that_breaks_strict_ascending_order_is_refused' in res://tests/unit/course/legacy_checkpoint_override_test.gd:93[0m  [38;2;128;128;128m[38;2;255;69;0mExpecting:[0m '[38;2;30;144;255mtrue[0m' but is '[38;2;30;144;255mfalse[0m'[0m[38;2;173;216;230m	at 'test_checkpoint_override_that_breaks_strict_ascending_order_is_refused' in res://tests/unit/course/legacy_checkpoint_override_test.gd:94[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_bad_rows_refuse_loudly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/course/legacy_checkpoint_override_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_checkpoint_override_bad_rows_refuse_loudly[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mdungeon_depths / out of range[0m[38;2;173;216;230m	at 'test_checkpoint_override_bad_rows_refuse_loudly' in res://tests/unit/course/legacy_checkpoint_override_test.gd:132[0m  [38;2;128;128;128mdungeon_depths / out of range[0m[38;2;173;216;230m	at 'test_checkpoint_override_bad_rows_refuse_loudly' in res://tests/unit/course/legacy_checkpoint_override_test.gd:133[0m  [38;2;128;128;128mdungeon_depths / out of range[0m[38;2;173;216;230m	at 'test_checkpoint_override_bad_rows_refuse_loudly' in res://tests/unit/course/legacy_checkpoint_override_test.gd:132[0m  [38;2;128;128;128mdungeon_depths / out of range[0m[38;2;173;216;230m	at 'test_checkpoint_override_bad_rows_refuse_loudly' in res://tests/unit/course/legacy_checkpoint_override_test.gd:133[0m  [38;2;128;128;128mdungeon_depths / is not the extracted checkpoint[0m[38;2;173;216;230m	at 'test_checkpoint_override_bad_rows_refuse_loudly' in res://tests/unit/course/legacy_checkpoint_override_test.gd:132[0m  [38;2;128;128;128mdungeon_depths / is not the extracted checkpoint[0m[38;2;173;216;230m	at 'test_checkpoint_override_bad_rows_refuse_loudly' in res://tests/unit/course/legacy_checkpoint_override_test.gd:133[0m  [38;2;128;128;128mdungeon_depths / strictly ascending[0m[38;2;173;216;230m	at 'test_checkpoint_override_bad_rows_refuse_loudly' in res://tests/unit/course/legacy_checkpoint_override_test.gd:132[0m  [38;2;128;128;128mdungeon_depths / strictly ascending[0m[38;2;173;216;230m	at 'test_checkpoint_override_bad_rows_refuse_loudly' in res://tests/unit/course/legacy_checkpoint_override_test.gd:133[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 5 test cases | 0 errors | 15 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 86ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 5 test cases | 0 errors | 15 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (5/5)[0m
+[38;2;233;150;122mTotal execution time: 86ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2063/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2063/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

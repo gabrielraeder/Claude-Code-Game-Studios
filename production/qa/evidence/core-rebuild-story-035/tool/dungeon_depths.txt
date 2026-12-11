@@ -1,45 +1,55 @@
-# HEAD 15135d052bec5230a688a8fd5ded21bb853e7e47
+# HEAD 99cc4d0707d0daa23c8e7a1a0fa17f05a262d8c0
 # git status --short src tests tools native:
-#    M tools/parity/parity_config.json
+#   M src/pipeline/track_checks_bake.gd
+#   M tests/integration/course/generator_course_equivalence_test.gd
+#   M tests/unit/pipeline/import_checks_i9_i16_test.gd
+#   M tests/unit/pipeline/track_scene_fixtures.gd
+#   M tools/course_equivalence.gd
+#   M tools/legacy_blend_source.gd
+#   M tools/legacy_test_bake.gd
+#   M tools/parity/course_equivalence.json
+#   M tools/parity/parity_config.json
+#  ?? tests/integration/pipeline/castle_i9_wide_mesh_test.gd
+#  ?? tests/unit/course/legacy_checkpoint_override_test.gd
 # cmd: godot --headless --path . -s res://tools/track_check_mesh.gd -- --track=dungeon_depths
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
-# stamp tool=14bb4e881d61f627912ee6e976806495d151c447ec242bd0ee12519e7b9fad2a config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=4737e35fd787ed1571e8b2a2b97ee50a7cfbab822a6c0286d016194a1537f3fa
-PASS builder.input_authoring 263 gate(s), 5 route(s), 232 respawn(s)
+# stamp tool=14bb4e881d61f627912ee6e976806495d151c447ec242bd0ee12519e7b9fad2a config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=329a716294d945555d61e8278258937f3e035eeae279e16526641d32d567b7d0 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=4737e35fd787ed1571e8b2a2b97ee50a7cfbab822a6c0286d016194a1537f3fa
+PASS builder.input_authoring 260 gate(s), 5 route(s), 230 respawn(s)
 PASS builder.input_query a CollisionQuery was passed
 PASS builder.input_settings valid
 PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 4 mover(s)
-PASS builder.gate_fields 263 gate(s)
-PASS builder.next_links 267 link(s)
-PASS builder.respawn_links 263 gate(s) name a respawn, 232 respawn(s)
+PASS builder.gate_fields 260 gate(s)
+PASS builder.next_links 264 link(s)
+PASS builder.respawn_links 260 gate(s) name a respawn, 230 respawn(s)
 PASS builder.group_order groups never decrease along a link
-PASS builder.key_agreement 241 group(s) agree
-PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [38, 76, 114, 152, 190, 228, 272, 308, 350] once each
-PASS builder.gate_sectors 267 sector(s) within 0.010 m
+PASS builder.key_agreement 240 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [38, 72, 112, 150, 188, 226, 270, 306, 358] once each
+PASS builder.gate_sectors 264 sector(s) within 0.010 m
 PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
 PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
 PASS builder.areas 1 area(s)
 PASS builder.routes 5 route(s), 1522 sample(s) every 1.000 m, 8 span(s)
-PASS builder.respawn_progress 263 gate(s): no respawn is ahead of its gate
-PASS builder.respawn_line 263 gate(s): no respawn lies across the line from its gate
-PASS builder.respawn_ground 232 respawn(s) on road ground, none on a pad or ramp
-PASS builder.respawn_clear 232 respawn(s) clear of 1 area(s) and 4 mover(s)
-PASS builder.respawn_main 31 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_progress 260 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 260 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 230 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 230 respawn(s) clear of 1 area(s) and 4 mover(s)
+PASS builder.respawn_main 30 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
 PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
 PASS builder.grid_behind 12 grid pose(s) behind gate 0
 PASS builder.grid_ground 12 grid pose(s) on road ground
 PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
 PASS builder.first_corner 1 first corner(s), each at least 21.200 m after the line
-FAIL builder.lane_key_separation key gate 38 on lane 0 of fork 36, moved back 2.000 m, overlaps sector 36 > 188 of lane 1 at (21.946, 1.551, 178.086); key gate 188 on lane 1 of fork 36, moved back 2.000 m, overlaps sector 36 > 37 of lane 0 at (21.848, 0.619, 176.388); key gate 204 on lane 2 of fork 36, moved back 2.000 m, overlaps sector 36 > 37 of lane 0 at (15.255, 0.619, 177.458); key gate 175 on lane 0 of fork 144, moved back 2.000 m, overlaps sector 255 > 256 of lane 1 at (-102.561, 6.500, 10.900); key gate 260 on lane 1 of fork 144, moved back 2.000 m, overlaps sector 178 > 179 of lane 0 at (-85.366, 6.500, -0.876)
+PASS builder.lane_key_separation 4 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
 PASS builder.fork_lanes 3 fork(s), each with a merge
-NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
-NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)
-RESULT FAIL: track_check_mesh dungeon_depths, 26 PASS, 0 WARN, 10 NOT_ASSESSED, 1 FAIL
+PASS mesh.load format_version 1; CourseRuntime.validate_packed accepts 260 gates, 5 routes, 12 grid poses
+PASS mesh.route_tables 5 routes: tables sized to their samples, s_main non-decreasing
+PASS mesh.span_next every route's span_next matches its spans
+PASS mesh.hint_arrays every route's hint arrays are empty or sized to its samples
+PASS mesh.step_up 1517 sample steps on the lines of 5 drivable routes rise at most 0.090 m (max_step_up 0.500 m, the smallest vehicle probe_lift)
+WARN mesh.step_up_road 6 of 24452 off-line road sample steps rise over max_step_up 0.500 m: route main sample 17 lateral -7.0 m at (26.61577, 8.027542, -6.745752): the ground rises 8.163 m within one sample; route main sample 411 lateral -12.0 m at (7.000205, 3.408584, 354.4593): the ground rises 3.431 m within one sample; route main sample 700 lateral -6.0 m at (-131.804, 2.350966, 232.5698): the ground rises 2.363 m within one sample; route main sample 700 lateral +6.0 m at (-119.804, 2.350966, 232.5698): the ground rises 2.363 m within one sample; route main sample 927 lateral -9.0 m at (-161.9272, 8.205708, 11.55834): the ground rises 8.308 m within one sample; and 1 more; on an authored track put them on the wall layer
+PASS mesh.slope 26402 ground hits are at most 13.2 deg steep against the route up (limit 26.5 deg); 0 steeper hits are on risers no taller than max_step_up 0.500 m (kerbs, tallest 0.000 m)
+PASS mesh.key_groups 9 key groups besides group 0 [38, 72, 112, 150, 188, 226, 270, 306, 358] (at least 3)
+WARN mesh.main_gate_gap gates 185 -> 0 51.5 m apart; the main gate chain has 176 gates but 192 gates stand on the main line; 16 are not checked; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
+PASS mesh.main_gate_turn 176 main gates, consecutive gates turn at most 22.2 deg (limit 45.0 deg)
+RESULT PASS: track_check_mesh dungeon_depths, 35 PASS, 2 WARN, 0 NOT_ASSESSED, 0 FAIL

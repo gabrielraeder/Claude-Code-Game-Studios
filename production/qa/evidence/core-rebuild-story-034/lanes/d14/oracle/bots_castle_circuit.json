@@ -1,0 +1,1374 @@
+{
+  "trace": "bots_castle_circuit.csv",
+  "scale": 0.999469119497624,
+  "lap_length_built": 1145.87480208278,
+  "lap_length_golden": 1145.26647949219,
+  "ticks": 35316,
+  "max_raw_m": 4.47666052856891,
+  "max_norm_m": 4.07776791539789,
+  "p99_norm_m": 0.359146680865933,
+  "p95_norm_m": 0.173461844060512,
+  "p99_raw_m": 0.784365954241252,
+  "mean_norm_m": 0.0687515181651815,
+  "laps_exact": true,
+  "worst": {
+    "err_norm": 4.07776791539789,
+    "err_raw": 4.47666052856891,
+    "tick": 1870,
+    "x": -103.935333251953,
+    "z": 161.571899414063,
+    "height": 5.8154821395874,
+    "track_s": 746.902626120433,
+    "s": 751.379286649002,
+    "gate": 139,
+    "link": 0,
+    "frozen_road": "main",
+    "cursor_road": "main",
+    "kart": 5
+  },
+  "karts": {
+    "0": {
+      "ticks": 2943,
+      "max_raw_m": 3.09823969148874,
+      "max_norm_m": 2.70365919592143,
+      "p99_norm_m": 0.845783963351096,
+      "p95_norm_m": 0.201826285942843,
+      "mean_norm_m": 0.0790652781550289,
+      "golden_laps": [
+        0,
+        1,
+        2
+      ],
+      "laps": [
+        0,
+        1,
+        2
+      ],
+      "golden_lap_ticks": [
+        0,
+        219,
+        2762
+      ],
+      "lap_ticks": [
+        0,
+        219,
+        2762
+      ],
+      "lap_tick_shift": [
+        0,
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2871,
+          "max_norm_m": 2.70365919592143,
+          "p99_norm_m": 0.878077929339952,
+          "mean_norm_m": 0.0797293312476673
+        },
+        "drawbridge": {
+          "ticks": 50,
+          "max_norm_m": 0.159057693064824,
+          "p99_norm_m": 0.159057693064824,
+          "mean_norm_m": 0.0413987194788274
+        },
+        "none": {
+          "ticks": 6,
+          "max_norm_m": 0.192150194316355,
+          "p99_norm_m": 0.192150194316355,
+          "mean_norm_m": 0.0998836910517487
+        },
+        "secret_passage": {
+          "ticks": 16,
+          "max_norm_m": 0.234777969076049,
+          "p99_norm_m": 0.234777969076049,
+          "mean_norm_m": 0.0698103423715821
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2871,
+          "max_norm_m": 2.70365919592143,
+          "p99_norm_m": 0.878077929339952,
+          "mean_norm_m": 0.0797293312476673
+        },
+        "drawbridge|main": {
+          "ticks": 50,
+          "max_norm_m": 0.159057693064824,
+          "p99_norm_m": 0.159057693064824,
+          "mean_norm_m": 0.0413987194788274
+        },
+        "none|main": {
+          "ticks": 6,
+          "max_norm_m": 0.192150194316355,
+          "p99_norm_m": 0.192150194316355,
+          "mean_norm_m": 0.0998836910517487
+        },
+        "secret_passage|main": {
+          "ticks": 16,
+          "max_norm_m": 0.234777969076049,
+          "p99_norm_m": 0.234777969076049,
+          "mean_norm_m": 0.0698103423715821
+        }
+      },
+      "worst": {
+        "err_norm": 2.70365919592143,
+        "err_raw": 3.09823969148874,
+        "tick": 1926,
+        "x": -106.803337097168,
+        "z": 163.74934387207,
+        "height": 5.81883811950684,
+        "track_s": 740.158470248876,
+        "s": 743.256709940365,
+        "gate": 137,
+        "link": 0,
+        "frozen_road": "main",
+        "cursor_road": "main"
+      }
+    },
+    "1": {
+      "ticks": 2943,
+      "max_raw_m": 0.809794396075631,
+      "max_norm_m": 1.03019881403907,
+      "p99_norm_m": 0.234329884689487,
+      "p95_norm_m": 0.155360223439857,
+      "mean_norm_m": 0.0573891868114229,
+      "golden_laps": [
+        0,
+        1
+      ],
+      "laps": [
+        0,
+        1
+      ],
+      "golden_lap_ticks": [
+        0,
+        216
+      ],
+      "lap_ticks": [
+        0,
+        216
+      ],
+      "lap_tick_shift": [
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2702,
+          "max_norm_m": 0.40454339910184,
+          "p99_norm_m": 0.213444992731183,
+          "mean_norm_m": 0.0546407836246372
+        },
+        "drawbridge": {
+          "ticks": 1,
+          "max_norm_m": 0.441691103244693,
+          "p99_norm_m": 0.441691103244693,
+          "mean_norm_m": 0.441691103244693
+        },
+        "village_lane": {
+          "ticks": 228,
+          "max_norm_m": 1.03019881403907,
+          "p99_norm_m": 0.997067124388309,
+          "mean_norm_m": 0.0898214990652258
+        },
+        "secret_passage": {
+          "ticks": 12,
+          "max_norm_m": 0.0613044953340705,
+          "p99_norm_m": 0.0613044953340705,
+          "mean_norm_m": 0.0279988785109708
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2689,
+          "max_norm_m": 0.40454339910184,
+          "p99_norm_m": 0.216117407013826,
+          "mean_norm_m": 0.0546066143750019
+        },
+        "drawbridge|main": {
+          "ticks": 1,
+          "max_norm_m": 0.441691103244693,
+          "p99_norm_m": 0.441691103244693,
+          "mean_norm_m": 0.441691103244693
+        },
+        "village_lane|main": {
+          "ticks": 20,
+          "max_norm_m": 1.03019881403907,
+          "p99_norm_m": 1.03019881403907,
+          "mean_norm_m": 0.41752375874031
+        },
+        "village_lane|village_lane": {
+          "ticks": 208,
+          "max_norm_m": 0.237987842320877,
+          "p99_norm_m": 0.217878477579234,
+          "mean_norm_m": 0.0583116664041599
+        },
+        "main|village_lane": {
+          "ticks": 13,
+          "max_norm_m": 0.168895752422145,
+          "p99_norm_m": 0.168895752422145,
+          "mean_norm_m": 0.0617085614915053
+        },
+        "secret_passage|main": {
+          "ticks": 12,
+          "max_norm_m": 0.0613044953340705,
+          "p99_norm_m": 0.0613044953340705,
+          "mean_norm_m": 0.0279988785109708
+        }
+      },
+      "worst": {
+        "err_norm": 1.03019881403907,
+        "err_raw": 0.747350861647988,
+        "tick": 1507,
+        "x": 26.6910572052002,
+        "z": 228.385177612305,
+        "height": 4.51552867889404,
+        "track_s": 533.53759485306,
+        "s": 532.790243991412,
+        "gate": 99,
+        "link": 0,
+        "frozen_road": "village_lane",
+        "cursor_road": "main"
+      }
+    },
+    "2": {
+      "ticks": 2943,
+      "max_raw_m": 1.71150145881734,
+      "max_norm_m": 1.48198943531202,
+      "p99_norm_m": 0.377542960730693,
+      "p95_norm_m": 0.170042121467077,
+      "mean_norm_m": 0.0633475873007145,
+      "golden_laps": [
+        0,
+        1,
+        2
+      ],
+      "laps": [
+        0,
+        1,
+        2
+      ],
+      "golden_lap_ticks": [
+        0,
+        234,
+        2836
+      ],
+      "lap_ticks": [
+        0,
+        234,
+        2836
+      ],
+      "lap_tick_shift": [
+        0,
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2686,
+          "max_norm_m": 1.1495673055847,
+          "p99_norm_m": 0.317187943983981,
+          "mean_norm_m": 0.0603680136000048
+        },
+        "drawbridge": {
+          "ticks": 17,
+          "max_norm_m": 0.2278981987007,
+          "p99_norm_m": 0.2278981987007,
+          "mean_norm_m": 0.0326785569767146
+        },
+        "village_lane": {
+          "ticks": 228,
+          "max_norm_m": 1.48198943531202,
+          "p99_norm_m": 1.23259888845075,
+          "mean_norm_m": 0.102477798156323
+        },
+        "secret_passage": {
+          "ticks": 12,
+          "max_norm_m": 0.0684900880240775,
+          "p99_norm_m": 0.0684900880240775,
+          "mean_norm_m": 0.0302492873453654
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2674,
+          "max_norm_m": 1.1495673055847,
+          "p99_norm_m": 0.314940540018597,
+          "mean_norm_m": 0.0601845408637551
+        },
+        "drawbridge|main": {
+          "ticks": 17,
+          "max_norm_m": 0.2278981987007,
+          "p99_norm_m": 0.2278981987007,
+          "mean_norm_m": 0.0326785569767146
+        },
+        "village_lane|main": {
+          "ticks": 20,
+          "max_norm_m": 1.48198943531202,
+          "p99_norm_m": 1.48198943531202,
+          "mean_norm_m": 0.48872691270733
+        },
+        "village_lane|village_lane": {
+          "ticks": 208,
+          "max_norm_m": 0.388227069134814,
+          "p99_norm_m": 0.377542960730693,
+          "mean_norm_m": 0.0653384602187259
+        },
+        "main|village_lane": {
+          "ticks": 12,
+          "max_norm_m": 0.386074004903207,
+          "p99_norm_m": 0.386074004903207,
+          "mean_norm_m": 0.101251854994312
+        },
+        "secret_passage|main": {
+          "ticks": 12,
+          "max_norm_m": 0.0684900880240775,
+          "p99_norm_m": 0.0684900880240775,
+          "mean_norm_m": 0.0302492873453654
+        }
+      },
+      "worst": {
+        "err_norm": 1.48198943531202,
+        "err_raw": 1.1998571415163,
+        "tick": 1490,
+        "x": 27.9174537658691,
+        "z": 228.595199584961,
+        "height": 4.51925182342529,
+        "track_s": 532.642041461893,
+        "s": 531.442184320376,
+        "gate": 98,
+        "link": 0,
+        "frozen_road": "village_lane",
+        "cursor_road": "main"
+      }
+    },
+    "3": {
+      "ticks": 2943,
+      "max_raw_m": 1.3273685898132,
+      "max_norm_m": 0.935815835140716,
+      "p99_norm_m": 0.321841489011149,
+      "p95_norm_m": 0.174210383445939,
+      "mean_norm_m": 0.0640126187958503,
+      "golden_laps": [
+        0,
+        1,
+        2
+      ],
+      "laps": [
+        0,
+        1,
+        2
+      ],
+      "golden_lap_ticks": [
+        0,
+        229,
+        2849
+      ],
+      "lap_ticks": [
+        0,
+        229,
+        2849
+      ],
+      "lap_tick_shift": [
+        0,
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2927,
+          "max_norm_m": 0.935815835140716,
+          "p99_norm_m": 0.321841489011149,
+          "mean_norm_m": 0.064034440201014
+        },
+        "drawbridge": {
+          "ticks": 1,
+          "max_norm_m": 0.278574990757306,
+          "p99_norm_m": 0.278574990757306,
+          "mean_norm_m": 0.278574990757306
+        },
+        "secret_passage": {
+          "ticks": 15,
+          "max_norm_m": 0.104400823550463,
+          "p99_norm_m": 0.104400823550463,
+          "mean_norm_m": 0.0454503771374751
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2927,
+          "max_norm_m": 0.935815835140716,
+          "p99_norm_m": 0.321841489011149,
+          "mean_norm_m": 0.064034440201014
+        },
+        "drawbridge|main": {
+          "ticks": 1,
+          "max_norm_m": 0.278574990757306,
+          "p99_norm_m": 0.278574990757306,
+          "mean_norm_m": 0.278574990757306
+        },
+        "secret_passage|main": {
+          "ticks": 15,
+          "max_norm_m": 0.104400823550463,
+          "p99_norm_m": 0.104400823550463,
+          "mean_norm_m": 0.0454503771374751
+        }
+      },
+      "worst": {
+        "err_norm": 0.935815835140716,
+        "err_raw": 1.3273685898132,
+        "tick": 1960,
+        "x": -108.428588867188,
+        "z": 165.902587890625,
+        "height": 5.938645362854,
+        "track_s": 736.226097623853,
+        "s": 737.553466213666,
+        "gate": 137,
+        "link": 0,
+        "frozen_road": "main",
+        "cursor_road": "main"
+      }
+    },
+    "4": {
+      "ticks": 2943,
+      "max_raw_m": 1.84241585711277,
+      "max_norm_m": 1.45080919411566,
+      "p99_norm_m": 0.341231592529425,
+      "p95_norm_m": 0.17577128402354,
+      "mean_norm_m": 0.0652134519571997,
+      "golden_laps": [
+        0,
+        1,
+        2
+      ],
+      "laps": [
+        0,
+        1,
+        2
+      ],
+      "golden_lap_ticks": [
+        0,
+        248,
+        2791
+      ],
+      "lap_ticks": [
+        0,
+        248,
+        2791
+      ],
+      "lap_tick_shift": [
+        0,
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2688,
+          "max_norm_m": 1.45080919411566,
+          "p99_norm_m": 0.287574893165697,
+          "mean_norm_m": 0.0621924734222072
+        },
+        "drawbridge": {
+          "ticks": 14,
+          "max_norm_m": 0.271090727439514,
+          "p99_norm_m": 0.271090727439514,
+          "mean_norm_m": 0.0379412965834263
+        },
+        "village_lane": {
+          "ticks": 221,
+          "max_norm_m": 1.42188767878201,
+          "p99_norm_m": 1.21114812533608,
+          "mean_norm_m": 0.103841052444542
+        },
+        "secret_passage": {
+          "ticks": 20,
+          "max_norm_m": 0.197568443875639,
+          "p99_norm_m": 0.197568443875639,
+          "mean_norm_m": 0.0634884904366913
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2677,
+          "max_norm_m": 1.45080919411566,
+          "p99_norm_m": 0.287574893165697,
+          "mean_norm_m": 0.0621560785759283
+        },
+        "drawbridge|main": {
+          "ticks": 14,
+          "max_norm_m": 0.271090727439514,
+          "p99_norm_m": 0.271090727439514,
+          "mean_norm_m": 0.0379412965834263
+        },
+        "village_lane|main": {
+          "ticks": 20,
+          "max_norm_m": 1.42188767878201,
+          "p99_norm_m": 1.42188767878201,
+          "mean_norm_m": 0.52140132716936
+        },
+        "village_lane|village_lane": {
+          "ticks": 201,
+          "max_norm_m": 0.298290978759724,
+          "p99_norm_m": 0.273407935308796,
+          "mean_norm_m": 0.0622927664022717
+        },
+        "main|village_lane": {
+          "ticks": 11,
+          "max_norm_m": 0.194054191892064,
+          "p99_norm_m": 0.194054191892064,
+          "mean_norm_m": 0.0710496555575446
+        },
+        "secret_passage|main": {
+          "ticks": 20,
+          "max_norm_m": 0.197568443875639,
+          "p99_norm_m": 0.197568443875639,
+          "mean_norm_m": 0.0634884904366913
+        }
+      },
+      "worst": {
+        "err_norm": 1.45080919411566,
+        "err_raw": 1.84241585711277,
+        "tick": 1935,
+        "x": -107.932754516602,
+        "z": 165.984222412109,
+        "height": 5.81469297409058,
+        "track_s": 735.812595477088,
+        "s": 737.655011334201,
+        "gate": 137,
+        "link": 0,
+        "frozen_road": "main",
+        "cursor_road": "main"
+      }
+    },
+    "5": {
+      "ticks": 2943,
+      "max_raw_m": 4.47666052856891,
+      "max_norm_m": 4.07776791539789,
+      "p99_norm_m": 0.910669665925411,
+      "p95_norm_m": 0.196505631520949,
+      "mean_norm_m": 0.0864879184220061,
+      "golden_laps": [
+        0,
+        1,
+        2
+      ],
+      "laps": [
+        0,
+        1,
+        2
+      ],
+      "golden_lap_ticks": [
+        0,
+        243,
+        2695
+      ],
+      "lap_ticks": [
+        0,
+        243,
+        2695
+      ],
+      "lap_tick_shift": [
+        0,
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2695,
+          "max_norm_m": 4.07776791539789,
+          "p99_norm_m": 0.426817834459598,
+          "mean_norm_m": 0.0858150385110228
+        },
+        "drawbridge": {
+          "ticks": 2,
+          "max_norm_m": 0.342115667513553,
+          "p99_norm_m": 0.342115667513553,
+          "mean_norm_m": 0.326420628563199
+        },
+        "village_lane": {
+          "ticks": 233,
+          "max_norm_m": 1.5163635161249,
+          "p99_norm_m": 1.30418652761182,
+          "mean_norm_m": 0.0938690275376875
+        },
+        "secret_passage": {
+          "ticks": 13,
+          "max_norm_m": 0.170684161696613,
+          "p99_norm_m": 0.170684161696613,
+          "mean_norm_m": 0.0567761888730642
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2682,
+          "max_norm_m": 4.07776791539789,
+          "p99_norm_m": 0.426817834459598,
+          "mean_norm_m": 0.0858647051897855
+        },
+        "drawbridge|main": {
+          "ticks": 2,
+          "max_norm_m": 0.342115667513553,
+          "p99_norm_m": 0.342115667513553,
+          "mean_norm_m": 0.326420628563199
+        },
+        "village_lane|main": {
+          "ticks": 18,
+          "max_norm_m": 1.5163635161249,
+          "p99_norm_m": 1.5163635161249,
+          "mean_norm_m": 0.555575366138669
+        },
+        "village_lane|village_lane": {
+          "ticks": 215,
+          "max_norm_m": 0.191349230366086,
+          "p99_norm_m": 0.178788905429428,
+          "mean_norm_m": 0.0552145433757449
+        },
+        "main|village_lane": {
+          "ticks": 13,
+          "max_norm_m": 0.138424794868115,
+          "p99_norm_m": 0.138424794868115,
+          "mean_norm_m": 0.0755684206308947
+        },
+        "secret_passage|main": {
+          "ticks": 13,
+          "max_norm_m": 0.170684161696613,
+          "p99_norm_m": 0.170684161696613,
+          "mean_norm_m": 0.0567761888730642
+        }
+      },
+      "worst": {
+        "err_norm": 4.07776791539789,
+        "err_raw": 4.47666052856891,
+        "tick": 1870,
+        "x": -103.935333251953,
+        "z": 161.571899414063,
+        "height": 5.8154821395874,
+        "track_s": 746.902626120433,
+        "s": 751.379286649002,
+        "gate": 139,
+        "link": 0,
+        "frozen_road": "main",
+        "cursor_road": "main"
+      }
+    },
+    "6": {
+      "ticks": 2943,
+      "max_raw_m": 2.11281624732476,
+      "max_norm_m": 2.39346023657129,
+      "p99_norm_m": 0.254910776620022,
+      "p95_norm_m": 0.164413103477273,
+      "mean_norm_m": 0.0634026661815059,
+      "golden_laps": [
+        0,
+        1,
+        2
+      ],
+      "laps": [
+        0,
+        1,
+        2
+      ],
+      "golden_lap_ticks": [
+        0,
+        263,
+        2898
+      ],
+      "lap_ticks": [
+        0,
+        263,
+        2898
+      ],
+      "lap_tick_shift": [
+        0,
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2679,
+          "max_norm_m": 0.38096472778966,
+          "p99_norm_m": 0.24073673615726,
+          "mean_norm_m": 0.0582879684139804
+        },
+        "drawbridge": {
+          "ticks": 1,
+          "max_norm_m": 0.369426199810732,
+          "p99_norm_m": 0.369426199810732,
+          "mean_norm_m": 0.369426199810732
+        },
+        "village_lane": {
+          "ticks": 251,
+          "max_norm_m": 2.39346023657129,
+          "p99_norm_m": 2.20005206214967,
+          "mean_norm_m": 0.116155086310033
+        },
+        "secret_passage": {
+          "ticks": 12,
+          "max_norm_m": 0.231249600998808,
+          "p99_norm_m": 0.231249600998808,
+          "mean_norm_m": 0.0763521939574427
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2666,
+          "max_norm_m": 0.38096472778966,
+          "p99_norm_m": 0.24073673615726,
+          "mean_norm_m": 0.0581152610689218
+        },
+        "drawbridge|main": {
+          "ticks": 1,
+          "max_norm_m": 0.369426199810732,
+          "p99_norm_m": 0.369426199810732,
+          "mean_norm_m": 0.369426199810732
+        },
+        "village_lane|main": {
+          "ticks": 24,
+          "max_norm_m": 2.39346023657129,
+          "p99_norm_m": 2.39346023657129,
+          "mean_norm_m": 0.649869598017735
+        },
+        "village_lane|village_lane": {
+          "ticks": 227,
+          "max_norm_m": 0.256980487731653,
+          "p99_norm_m": 0.254861303535449,
+          "mean_norm_m": 0.0597271203145051
+        },
+        "main|village_lane": {
+          "ticks": 13,
+          "max_norm_m": 0.232039742409597,
+          "p99_norm_m": 0.232039742409597,
+          "mean_norm_m": 0.093706259331384
+        },
+        "secret_passage|main": {
+          "ticks": 12,
+          "max_norm_m": 0.231249600998808,
+          "p99_norm_m": 0.231249600998808,
+          "mean_norm_m": 0.0763521939574427
+        }
+      },
+      "worst": {
+        "err_norm": 2.39346023657129,
+        "err_raw": 2.11281624732476,
+        "tick": 1523,
+        "x": 30.7674388885498,
+        "z": 229.238128662109,
+        "height": 4.52823877334595,
+        "track_s": 530.751536242817,
+        "s": 528.638719995492,
+        "gate": 98,
+        "link": 0,
+        "frozen_road": "village_lane",
+        "cursor_road": "main"
+      }
+    },
+    "7": {
+      "ticks": 2943,
+      "max_raw_m": 1.28618890964958,
+      "max_norm_m": 1.56808171191176,
+      "p99_norm_m": 0.302720931301451,
+      "p95_norm_m": 0.149417952275826,
+      "mean_norm_m": 0.0602542087924057,
+      "golden_laps": [
+        0,
+        1
+      ],
+      "laps": [
+        0,
+        1
+      ],
+      "golden_lap_ticks": [
+        0,
+        258
+      ],
+      "lap_ticks": [
+        0,
+        258
+      ],
+      "lap_tick_shift": [
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2685,
+          "max_norm_m": 0.724940694174052,
+          "p99_norm_m": 0.242619594522466,
+          "mean_norm_m": 0.0555159107334797
+        },
+        "drawbridge": {
+          "ticks": 1,
+          "max_norm_m": 0.293205479455878,
+          "p99_norm_m": 0.293205479455878,
+          "mean_norm_m": 0.293205479455878
+        },
+        "village_lane": {
+          "ticks": 244,
+          "max_norm_m": 1.56808171191176,
+          "p99_norm_m": 1.36846844737011,
+          "mean_norm_m": 0.112208291029535
+        },
+        "secret_passage": {
+          "ticks": 13,
+          "max_norm_m": 0.146584707292732,
+          "p99_norm_m": 0.146584707292732,
+          "mean_norm_m": 0.0458375127688249
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2674,
+          "max_norm_m": 0.378032037956928,
+          "p99_norm_m": 0.232857931943272,
+          "mean_norm_m": 0.0545391594324602
+        },
+        "drawbridge|main": {
+          "ticks": 1,
+          "max_norm_m": 0.293205479455878,
+          "p99_norm_m": 0.293205479455878,
+          "mean_norm_m": 0.293205479455878
+        },
+        "village_lane|main": {
+          "ticks": 21,
+          "max_norm_m": 1.56808171191176,
+          "p99_norm_m": 1.56808171191176,
+          "mean_norm_m": 0.54033145437213
+        },
+        "village_lane|village_lane": {
+          "ticks": 223,
+          "max_norm_m": 0.6652723445128,
+          "p99_norm_m": 0.596553658740731,
+          "mean_norm_m": 0.0718917599524293
+        },
+        "main|village_lane": {
+          "ticks": 11,
+          "max_norm_m": 0.724940694174052,
+          "p99_norm_m": 0.724940694174052,
+          "mean_norm_m": 0.292955272454048
+        },
+        "secret_passage|main": {
+          "ticks": 13,
+          "max_norm_m": 0.146584707292732,
+          "p99_norm_m": 0.146584707292732,
+          "mean_norm_m": 0.0458375127688249
+        }
+      },
+      "worst": {
+        "err_norm": 1.56808171191176,
+        "err_raw": 1.28618890964958,
+        "tick": 1498,
+        "x": 28.3778076171875,
+        "z": 228.669921875,
+        "height": 4.52087306976318,
+        "track_s": 532.277251871295,
+        "s": 530.991062961646,
+        "gate": 98,
+        "link": 0,
+        "frozen_road": "village_lane",
+        "cursor_road": "main"
+      }
+    },
+    "8": {
+      "ticks": 2943,
+      "max_raw_m": 2.15135741890526,
+      "max_norm_m": 2.43208222363285,
+      "p99_norm_m": 0.282935314772431,
+      "p95_norm_m": 0.173553324905811,
+      "mean_norm_m": 0.0665792949711708,
+      "golden_laps": [
+        0,
+        1,
+        2
+      ],
+      "laps": [
+        0,
+        1,
+        2
+      ],
+      "golden_lap_ticks": [
+        0,
+        277,
+        2861
+      ],
+      "lap_ticks": [
+        0,
+        277,
+        2861
+      ],
+      "lap_tick_shift": [
+        0,
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2674,
+          "max_norm_m": 0.423204185228428,
+          "p99_norm_m": 0.26966377081385,
+          "mean_norm_m": 0.06109952270695
+        },
+        "drawbridge": {
+          "ticks": 1,
+          "max_norm_m": 0.211278564929898,
+          "p99_norm_m": 0.211278564929898,
+          "mean_norm_m": 0.211278564929898
+        },
+        "village_lane": {
+          "ticks": 252,
+          "max_norm_m": 2.43208222363285,
+          "p99_norm_m": 2.23620133370889,
+          "mean_norm_m": 0.123907430563757
+        },
+        "secret_passage": {
+          "ticks": 16,
+          "max_norm_m": 0.261695737710966,
+          "p99_norm_m": 0.261695737710966,
+          "mean_norm_m": 0.0704243946734024
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2661,
+          "max_norm_m": 0.423204185228428,
+          "p99_norm_m": 0.26966377081385,
+          "mean_norm_m": 0.0609423159079906
+        },
+        "drawbridge|main": {
+          "ticks": 1,
+          "max_norm_m": 0.211278564929898,
+          "p99_norm_m": 0.211278564929898,
+          "mean_norm_m": 0.211278564929898
+        },
+        "village_lane|main": {
+          "ticks": 26,
+          "max_norm_m": 2.43208222363285,
+          "p99_norm_m": 2.43208222363285,
+          "mean_norm_m": 0.682527937336444
+        },
+        "village_lane|village_lane": {
+          "ticks": 226,
+          "max_norm_m": 0.258380384275711,
+          "p99_norm_m": 0.255838397942966,
+          "mean_norm_m": 0.0596413545633596
+        },
+        "main|village_lane": {
+          "ticks": 13,
+          "max_norm_m": 0.235097306534044,
+          "p99_norm_m": 0.235097306534044,
+          "mean_norm_m": 0.0932785451708819
+        },
+        "secret_passage|main": {
+          "ticks": 16,
+          "max_norm_m": 0.261695737710966,
+          "p99_norm_m": 0.261695737710966,
+          "mean_norm_m": 0.0704243946734024
+        }
+      },
+      "worst": {
+        "err_norm": 2.43208222363285,
+        "err_raw": 2.15135741890526,
+        "tick": 1539,
+        "x": 30.6019458770752,
+        "z": 229.338012695313,
+        "height": 4.52725791931152,
+        "track_s": 530.942306552137,
+        "s": 528.790949133232,
+        "gate": 98,
+        "link": 0,
+        "frozen_road": "village_lane",
+        "cursor_road": "main"
+      }
+    },
+    "9": {
+      "ticks": 2943,
+      "max_raw_m": 2.90519488594293,
+      "max_norm_m": 3.1846845005723,
+      "p99_norm_m": 0.351603223533061,
+      "p95_norm_m": 0.170952796364418,
+      "mean_norm_m": 0.0686445229552001,
+      "golden_laps": [
+        0,
+        1
+      ],
+      "laps": [
+        0,
+        1
+      ],
+      "golden_lap_ticks": [
+        0,
+        273
+      ],
+      "lap_ticks": [
+        0,
+        273
+      ],
+      "lap_tick_shift": [
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2668,
+          "max_norm_m": 0.583688160600104,
+          "p99_norm_m": 0.322569598474502,
+          "mean_norm_m": 0.0630932471331594
+        },
+        "drawbridge": {
+          "ticks": 1,
+          "max_norm_m": 0.490967780121423,
+          "p99_norm_m": 0.490967780121423,
+          "mean_norm_m": 0.490967780121423
+        },
+        "village_lane": {
+          "ticks": 261,
+          "max_norm_m": 3.1846845005723,
+          "p99_norm_m": 2.89345517639208,
+          "mean_norm_m": 0.124964922418303
+        },
+        "secret_passage": {
+          "ticks": 13,
+          "max_norm_m": 0.109767829610632,
+          "p99_norm_m": 0.109767829610632,
+          "mean_norm_m": 0.0447103980451052
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2652,
+          "max_norm_m": 0.583688160600104,
+          "p99_norm_m": 0.289380712001503,
+          "mean_norm_m": 0.0618726007166262
+        },
+        "drawbridge|main": {
+          "ticks": 1,
+          "max_norm_m": 0.490967780121423,
+          "p99_norm_m": 0.490967780121423,
+          "mean_norm_m": 0.490967780121423
+        },
+        "village_lane|main": {
+          "ticks": 30,
+          "max_norm_m": 3.1846845005723,
+          "p99_norm_m": 3.1846845005723,
+          "mean_norm_m": 0.699220867645912
+        },
+        "village_lane|village_lane": {
+          "ticks": 231,
+          "max_norm_m": 0.116168793893735,
+          "p99_norm_m": 0.113804783585579,
+          "mean_norm_m": 0.0503862282328986
+        },
+        "main|village_lane": {
+          "ticks": 16,
+          "max_norm_m": 0.454459671734185,
+          "p99_norm_m": 0.454459671734185,
+          "mean_norm_m": 0.265415390673525
+        },
+        "secret_passage|main": {
+          "ticks": 13,
+          "max_norm_m": 0.109767829610632,
+          "p99_norm_m": 0.109767829610632,
+          "mean_norm_m": 0.0447103980451052
+        }
+      },
+      "worst": {
+        "err_norm": 3.1846845005723,
+        "err_raw": 2.90519488594293,
+        "tick": 1551,
+        "x": 33.0018730163574,
+        "z": 229.783905029297,
+        "height": 4.53588628768921,
+        "track_s": 529.369462039352,
+        "s": 526.464267153409,
+        "gate": 97,
+        "link": 0,
+        "frozen_road": "village_lane",
+        "cursor_road": "main"
+      }
+    },
+    "10": {
+      "ticks": 2943,
+      "max_raw_m": 2.32486551332295,
+      "max_norm_m": 2.13618098588097,
+      "p99_norm_m": 0.661480577497514,
+      "p95_norm_m": 0.178252070556027,
+      "mean_norm_m": 0.0743704979241902,
+      "golden_laps": [
+        0,
+        1
+      ],
+      "laps": [
+        0,
+        1
+      ],
+      "golden_lap_ticks": [
+        0,
+        292
+      ],
+      "lap_ticks": [
+        0,
+        292
+      ],
+      "lap_tick_shift": [
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2684,
+          "max_norm_m": 1.9286369023589,
+          "p99_norm_m": 0.52440193964344,
+          "mean_norm_m": 0.0699427056413483
+        },
+        "drawbridge": {
+          "ticks": 2,
+          "max_norm_m": 0.365859452372661,
+          "p99_norm_m": 0.365859452372661,
+          "mean_norm_m": 0.284367611243908
+        },
+        "village_lane": {
+          "ticks": 240,
+          "max_norm_m": 2.13618098588097,
+          "p99_norm_m": 2.04210386948728,
+          "mean_norm_m": 0.123334781666244
+        },
+        "secret_passage": {
+          "ticks": 17,
+          "max_norm_m": 0.174021000834273,
+          "p99_norm_m": 0.174021000834273,
+          "mean_norm_m": 0.0574747427721618
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2672,
+          "max_norm_m": 1.9286369023589,
+          "p99_norm_m": 0.52440193964344,
+          "mean_norm_m": 0.0697873271570192
+        },
+        "drawbridge|main": {
+          "ticks": 2,
+          "max_norm_m": 0.365859452372661,
+          "p99_norm_m": 0.365859452372661,
+          "mean_norm_m": 0.284367611243908
+        },
+        "village_lane|main": {
+          "ticks": 34,
+          "max_norm_m": 2.13618098588097,
+          "p99_norm_m": 2.13618098588097,
+          "mean_norm_m": 0.561096577143032
+        },
+        "village_lane|village_lane": {
+          "ticks": 206,
+          "max_norm_m": 0.15378598076461,
+          "p99_norm_m": 0.144837865038539,
+          "mean_norm_m": 0.0510828348399774
+        },
+        "main|village_lane": {
+          "ticks": 12,
+          "max_norm_m": 0.167442105558735,
+          "p99_norm_m": 0.167442105558735,
+          "mean_norm_m": 0.104540314818631
+        },
+        "secret_passage|main": {
+          "ticks": 17,
+          "max_norm_m": 0.174021000834273,
+          "p99_norm_m": 0.174021000834273,
+          "mean_norm_m": 0.0574747427721618
+        }
+      },
+      "worst": {
+        "err_norm": 2.13618098588097,
+        "err_raw": 1.8550035170324,
+        "tick": 1618,
+        "x": 29.732837677002,
+        "z": 229.150329589844,
+        "height": 4.52450513839722,
+        "track_s": 531.498619340597,
+        "s": 529.643615823565,
+        "gate": 98,
+        "link": 0,
+        "frozen_road": "village_lane",
+        "cursor_road": "main"
+      }
+    },
+    "11": {
+      "ticks": 2943,
+      "max_raw_m": 3.00277804077939,
+      "max_norm_m": 3.28179212375096,
+      "p99_norm_m": 0.426926821679331,
+      "p95_norm_m": 0.180731533662424,
+      "mean_norm_m": 0.0762509857154882,
+      "golden_laps": [
+        0,
+        1
+      ],
+      "laps": [
+        0,
+        1
+      ],
+      "golden_lap_ticks": [
+        0,
+        290
+      ],
+      "lap_ticks": [
+        0,
+        290
+      ],
+      "lap_tick_shift": [
+        0,
+        0
+      ],
+      "laps_exact": true,
+      "lap_mismatch_ticks": 0,
+      "off_course_ticks": 0,
+      "teleports": 0,
+      "rejected_crossings": 0,
+      "by_frozen_road": {
+        "main": {
+          "ticks": 2596,
+          "max_norm_m": 1.97705430223971,
+          "p99_norm_m": 0.347884074315971,
+          "mean_norm_m": 0.0685268818701444
+        },
+        "drawbridge": {
+          "ticks": 20,
+          "max_norm_m": 0.212368395556496,
+          "p99_norm_m": 0.212368395556496,
+          "mean_norm_m": 0.0373281210390076
+        },
+        "village_lane": {
+          "ticks": 261,
+          "max_norm_m": 3.28179212375096,
+          "p99_norm_m": 2.98522777742062,
+          "mean_norm_m": 0.152401228109712
+        },
+        "secret_passage": {
+          "ticks": 33,
+          "max_norm_m": 0.201282736720486,
+          "p99_norm_m": 0.201282736720486,
+          "mean_norm_m": 0.0719018186548992
+        },
+        "none": {
+          "ticks": 33,
+          "max_norm_m": 0.267702596807567,
+          "p99_norm_m": 0.267702596807567,
+          "mean_norm_m": 0.109540080386668
+        }
+      },
+      "by_frozen_and_cursor_road": {
+        "main|main": {
+          "ticks": 2584,
+          "max_norm_m": 1.97705430223971,
+          "p99_norm_m": 0.347884074315971,
+          "mean_norm_m": 0.0684228336628498
+        },
+        "drawbridge|main": {
+          "ticks": 20,
+          "max_norm_m": 0.212368395556496,
+          "p99_norm_m": 0.212368395556496,
+          "mean_norm_m": 0.0373281210390076
+        },
+        "village_lane|main": {
+          "ticks": 26,
+          "max_norm_m": 3.28179212375096,
+          "p99_norm_m": 3.28179212375096,
+          "mean_norm_m": 1.00433102661054
+        },
+        "village_lane|village_lane": {
+          "ticks": 235,
+          "max_norm_m": 0.252910479520551,
+          "p99_norm_m": 0.24934888028838,
+          "mean_norm_m": 0.0581451652968539
+        },
+        "main|village_lane": {
+          "ticks": 12,
+          "max_norm_m": 0.221168973154022,
+          "p99_norm_m": 0.221168973154022,
+          "mean_norm_m": 0.0909319291742653
+        },
+        "secret_passage|main": {
+          "ticks": 33,
+          "max_norm_m": 0.201282736720486,
+          "p99_norm_m": 0.201282736720486,
+          "mean_norm_m": 0.0719018186548992
+        },
+        "none|main": {
+          "ticks": 33,
+          "max_norm_m": 0.267702596807567,
+          "p99_norm_m": 0.267702596807567,
+          "mean_norm_m": 0.109540080386668
+        }
+      },
+      "worst": {
+        "err_norm": 3.28179212375096,
+        "err_raw": 3.00277804077939,
+        "tick": 1580,
+        "x": 34.0902786254883,
+        "z": 229.901092529297,
+        "height": 4.54079151153564,
+        "track_s": 528.571303769142,
+        "s": 525.568525728362,
+        "gate": 97,
+        "link": 0,
+        "frozen_road": "village_lane",
+        "cursor_road": "main"
+      }
+    }
+  }
+}

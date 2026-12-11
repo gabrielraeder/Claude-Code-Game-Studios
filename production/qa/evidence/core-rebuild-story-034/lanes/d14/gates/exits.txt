@@ -1,0 +1,14 @@
+parse 0
+equivalence_suite 100
+mesh_track_check_suite 0
+unit_full 0
+integration_course 100
+integration_race 0
+integration_pipeline 100
+build_native_check 0
+core_greps 0
+regression 1
+ALL DONE 2026-12-11T15:12:28Z
+parse_after_fix 0
+integration_course_after_fix 0
+SUITE2 DONE

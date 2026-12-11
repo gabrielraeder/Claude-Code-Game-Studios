@@ -1,0 +1,21 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+problem: ''
+gate 19 route main s 109.5602 (109.56022) KEY group 38
+gate 36 route main s 210.7113 (210.71129) FORK next=[37, 186, 202] KEY group 72
+gate 56 route main s 328.6807 (328.68066) KEY group 112
+gate 75 route main s 438.2409 (438.24088) KEY group 150
+gate 83 route main s 485.5114 (485.5114) FORK next=[84, 216]
+gate 94 route main s 547.8011 (547.8011) KEY group 188
+gate 113 route main s 657.3613 (657.3613) KEY group 226
+gate 135 route main s 766.9215 (766.9215) KEY group 270
+gate 143 route main s 815.2792 (815.2792) FORK next=[144, 230]
+gate 153 route main s 876.4818 (876.48175) KEY group 306
+gate 179 route main s 1014.0576 (1014.0576) KEY group 358
+gate 201 route hall_left s 291.4049 (291.4049160236502) LAST_BRANCH->merge 50 (s 298.1616)
+gate 215 route hall_right s 287.3863 (287.3862800237546) LAST_BRANCH->merge 50 (s 298.1616)
+gate 222 route mine_rail s 547.8011 (547.8011) KEY group 188
+gate 229 route mine_rail s 610.3374 (610.337394304308) LAST_BRANCH->merge 108 (s 625.2496)
+gate 239 route lava_gap s 876.4818 (876.48175) KEY group 306
+gate 259 route lava_gap s 994.0852 (994.0851867732441) LAST_BRANCH->merge 179 (s 1014.0576)
+stats {"areas":1,"branch_gates":74,"branch_gates_left_out":2,"checkpoint_override":[1,8],"gates":260,"gates_on_main_respawn":30,"key_gates":11,"main_gates":186,"min_half_width":4.65,"native_repairs":["gate 226: packed key 'gate_respawn'[226]: respawn 226 (s 599.890775234018) is ahead of the gate (s 583.941345214844); now respawn 100","gate 227: packed key 'gate_respawn'[227]: respawn 227 (s 602.762668902861) is ahead of the gate (s 592.801513671875); now respawn 102","gate 228: packed key 'gate_respawn'[228]: respawn 228 (s 606.635785173353) is ahead of the gate (s 601.66357421875); now respawn 103","gate 229: packed key 'gate_respawn'[229]: respawn 229 (s 611.574508193771) is ahead of the gate (s 610.524780273438); now respawn 105"],"respawn_rejections":[],"respawns":230,"respawns_moved_back":7,"shrunk_sectors":0}

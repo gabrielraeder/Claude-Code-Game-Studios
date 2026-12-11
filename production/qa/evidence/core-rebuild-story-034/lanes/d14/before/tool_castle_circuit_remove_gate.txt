@@ -1,0 +1,45 @@
+# HEAD 15135d052bec5230a688a8fd5ded21bb853e7e47
+# git status --short src tests tools native:
+#    M tools/parity/parity_config.json
+# cmd: godot --headless --path . -s res://tools/track_check_mesh.gd -- --track=castle_circuit --remove-gate=2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=14bb4e881d61f627912ee6e976806495d151c447ec242bd0ee12519e7b9fad2a config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=32ff2aa3da0b28aeb7a22bde8273c03f5333637d49b713fdbf1c4c0c24d96f32
+PASS builder.input_authoring 252 gate(s), 4 route(s), 229 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 5 mover(s)
+PASS builder.gate_fields 252 gate(s)
+FAIL builder.next_links gate 1: next 2 is not a gate
+PASS builder.respawn_links 252 gate(s) name a respawn, 229 respawn(s)
+NOT_ASSESSED builder.group_order the next links are not usable (gate_fields / next_links)
+PASS builder.key_agreement 249 group(s) agree
+NOT_ASSESSED builder.key_coverage the next links are not usable (gate_fields / next_links)
+NOT_ASSESSED builder.gate_sectors the gates or links are not usable (gate_fields / next_links)
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+NOT_ASSESSED builder.structure the next links are not usable (gate_fields / next_links), so reachability is unknown
+PASS builder.areas 0 area(s)
+PASS builder.routes 4 route(s), 1423 sample(s) every 1.000 m, 9 span(s)
+PASS builder.respawn_progress 252 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 252 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 229 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 229 respawn(s) clear of 0 area(s) and 5 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 202 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+NOT_ASSESSED builder.first_corner the gates or links are not usable (gate_fields / next_links)
+NOT_ASSESSED builder.lane_key_separation the gates or links are not usable (gate_fields / next_links)
+NOT_ASSESSED builder.fork_lanes the gates or links are not usable (gate_fields / next_links)
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)
+RESULT FAIL: track_check_mesh castle_circuit (copy: gate 2 removed), 19 PASS, 0 WARN, 17 NOT_ASSESSED, 1 FAIL

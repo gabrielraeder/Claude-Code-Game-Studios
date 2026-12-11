@@ -1,0 +1,37 @@
+extends SceneTree
+## Story 034 D14 diagnostic (scratch, gitignored): prints Dungeon's fork and merge gates (kk index, frozen s, route) and the
+## key gates, from Bake.build_course at the current tree.
+const Bake = preload("res://tools/legacy_test_bake.gd")
+
+func _initialize() -> void:
+	var id: String = "dungeon_depths"
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--track="):
+			id = arg.substr(8)
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var doc: Dictionary = Bake.load_doc(Bake.DEFAULT_IN.path_join("%s.json" % id))
+	var baked: Bake.BakeResult = Bake.bake_doc(doc, surfaces, walls)
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
+	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, surfaces, null, id)
+	print("problem: '%s'" % cb.problem)
+	if cb.authoring != null:
+		var gs: Array = cb.authoring.gates
+		for i in gs.size():
+			var g = gs[i]
+			var tag: String = ""
+			if g.next.size() > 1:
+				tag += " FORK next=%s" % [g.next]
+			if cb.gate_route[i] != "main" and g.next.size() == 1 and cb.gate_route[g.next[0]] == "main":
+				tag += " LAST_BRANCH->merge %d (s %.4f)" % [g.next[0], cb.gate_frozen_s[g.next[0]]]
+			if g.key:
+				tag += " KEY group %d" % g.group
+			if not tag.is_empty():
+				print("gate %d route %s s %.4f (%s)%s" % [i, cb.gate_route[i], cb.gate_frozen_s[i], var_to_str(cb.gate_frozen_s[i]), tag])
+		print("stats %s" % JSON.stringify(cb.stats))
+	if cb.result != null:
+		for line in cb.result.lines:
+			if line.verdict == CourseCheckLine.Verdict.FAIL or line.verdict == CourseCheckLine.Verdict.NOT_ASSESSED:
+				print("BAD %s" % line.text())
+	checked.query.dispose()
+	quit(0)
