@@ -16,6 +16,7 @@ Owner decision 2026-12-05: ADR amendments are written here as proposal files; th
 | [adr-0007-s3-set-remote-teleported-mask.md](adr-0007-s3-set-remote-teleported-mask.md) | ADR-0007 §3 | `set_remote` gains `teleported_mask: int = 0` so a remote's local CourseProgress is relocated on a teleport; story 050 D4. | Accepted 2026-12-10 (Claude, under owner delegation; for owner review), folded into ADR-0007 v2.2 |
 | [adr-0005-sector-coverage-and-metric.md](adr-0005-sector-coverage-and-metric.md) | ADR-0005 §5 (new I18), §3 Curves | Import FAIL when road or grid lies outside the sectors (> 0.5 m) or `main`'s course distance per metre leaves [0.9, 1.1] (window 4.7 m allows ≤ 1.74; old 4-gate test track ran 2.4); six `TrackImportLimits` fields; story 050 D6. | Accepted 2026-12-10 (Claude, under owner delegation; for owner review), folded into ADR-0005 v3.4 |
 | [adr-0005-i18-corner-metric.md](adr-0005-i18-corner-metric.md) | ADR-0005 §5 I18 | A sharp 90° POLY corner cannot keep `main`'s metric in [0.9, 1.1] with any gate layout (measured 0.51-1.90); recommend exempting a corner window of one road half width; story 069 AC6. | Proposed |
+| [adr-0004-s14-i18-legacy-rows.md](adr-0004-s14-i18-legacy-rows.md) | ADR-0004 §14, ADR-0005 §5 I18 | Castle and Dungeon fail I18: road edges up to 10.478 m / 5.051 m outside sectors (waiver row `sector_outside_max_m` or wider gates), and every metric FAIL is at a fork (values down to -5.80, not waivable: check fix); also Castle's one I16 slope FAIL; story 069 AC9/AC10. | Proposed |
 
 ## Note: I3 gap (no separate proposal)
 

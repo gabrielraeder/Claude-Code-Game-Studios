@@ -1,0 +1,166 @@
+extends SceneTree
+## Story 069 AC10 diagnostic (DEBUG, not game code; kept as .txt in the evidence folder): runs
+## track_checks_bake.gd check_i18_sector_metric uncapped on Castle (the importer's own inputs from the .glb, waivers
+## applied as the bake applies them) and on Dungeon Depths (generator replica: authoring from tools/legacy_test_bake.gd
+## build_course, course data from build/legacy_tracks/dungeon_depths_course.res when the build itself refuses),
+## prints every I18 line, then splits the FAIL / WARN lines by kind and by whether the sample lies inside a
+## sharp-corner window: within one road half width (max of the baked main half_left / half_right at the nearest
+## baked main sample) of an authored main vertex whose horizontal turn exceeds --corner-deg (default 30).
+## Run inside the Godot lock: godot --headless --path . -s res://build/diag069/i18_measure.gd -- [--corner-deg=30]
+
+const Compare = preload("res://tools/legacy_blend_compare.gd")
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Checks = preload("res://src/pipeline/track_checks.gd")
+
+var corner_deg: float = 30.0
+
+
+func _init() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--corner-deg="):
+			corner_deg = float(a.substr(13))
+	_castle()
+	_dungeon()
+	quit(0)
+
+
+func _castle() -> void:
+	var glb: String = "res://assets/tracks/core/castle_circuit/castle_circuit.glb"
+	var root: Node = Compare.load_glb(glb)
+	var ctx: Dictionary = _PostImport.load_context(glb)
+	var i2: Dictionary = _Checks.new_result()
+	ctx = _Baker.with_waivers(ctx, _Baker.track_id_of(root), i2)
+	var authoring: CourseAuthoring = _Baker.parse_authoring(root)
+	var data: TrackCollisionData = _Baker.parse_collision(root, ctx)
+	var probe: Dictionary = _BakeChecks.check_i11_probe(ctx, data, "")
+	var movers: Array[MoverDef] = data.movers
+	var course: Dictionary = _BakeChecks.check_i15_course(ctx, authoring, probe["query"], movers, "")
+	for v in [_Checks.FAIL, _Checks.WARN]:
+		for m in course["result"][v]:
+			if str(m).contains("lane_key") or str(m).contains("fork_lanes"):
+				print("I18M castle I15 %s %s" % [v, m])
+	_report("castle_circuit", ctx, authoring, course["course"])
+	if probe["query"] != null:
+		probe["query"].dispose()
+	root.free()
+
+
+func _dungeon() -> void:
+	var track: String = "dungeon_depths"
+	var doc: Dictionary = Bake.load_doc(Bake.DEFAULT_IN.path_join("%s.json" % track))
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var baked: Bake.BakeResult = Bake.bake_doc(doc, surfaces, walls)
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
+	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, surfaces, null, track)
+	checked.query.dispose()
+	for line in cb.result.lines:
+		if line.verdict != CourseCheckLine.Verdict.PASS or String(line.check_id) in ["lane_key_separation", "fork_lanes", "first_corner"]:
+			print("I18M dungeon_depths BUILD %s" % line.text())
+	var course: CourseData = cb.result.course
+	var src: String = "this build"
+	if course == null:
+		course = load(Bake.DEFAULT_IN.path_join("%s_course.res" % track)) as CourseData
+		src = "build/legacy_tracks/dungeon_depths_course.res (the build above refused)"
+	print("I18M dungeon_depths course data from %s" % src)
+	var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
+	_report(track, {_Checks.CTX_LIMITS: limits}, cb.authoring, course)
+
+
+func _report(track: String, ctx: Dictionary, a: CourseAuthoring, course: CourseData) -> void:
+	var r: Dictionary = _BakeChecks.check_i18_sector_metric(ctx, a, course, "")
+	var windows: Array = _windows(a, course)
+	print("I18M %s sharp main vertices (turn > %.1f deg): %d" % [track, corner_deg, windows.size()])
+	for w in windows:
+		print("I18M %s corner at %s turn %.1f deg half width %.3f m" % [track, _Checks.blender(w[0]), w[1], w[2]])
+	for v in [_Checks.PASS, _Checks.NOT_ASSESSED, _Checks.FAIL, _Checks.WARN]:
+		for m in r[v]:
+			print("I18M %s LINE %s %s" % [track, v, m])
+	var rx: RegEx = RegEx.create_from_string("at \\((-?[0-9.]+), (-?[0-9.]+), (-?[0-9.]+)\\) \\(Blender\\)")
+	var num_out: RegEx = RegEx.create_from_string("(-?[0-9.]+) m outside sector")
+	var num_metric: RegEx = RegEx.create_from_string("metric (-?[0-9.]+) outside")
+	var num_edge: RegEx = RegEx.create_from_string("edge ratio ([0-9.]+)")
+	var table: Dictionary = {}
+	for v in [_Checks.FAIL, _Checks.WARN]:
+		for m: String in r[v]:
+			var kind: String = "other"
+			var val: float = NAN
+			var mm: RegExMatch = null
+			if m.contains("outside every sector"):
+				kind = "a_outside_every"
+			elif num_out.search(m) != null:
+				kind = "a_outside"
+				val = float(num_out.search(m).get_string(1))
+			elif num_metric.search(m) != null:
+				kind = "b_metric"
+				val = float(num_metric.search(m).get_string(1))
+			elif num_edge.search(m) != null:
+				kind = "warn_edge"
+				val = float(num_edge.search(m).get_string(1))
+			if m.begins_with("grid slot"):
+				kind = "c_grid"
+			var route: String = m.get_slice(" ", 1) if m.begins_with("route ") else "-"
+			var line: String = m.get_slice(" ", 3) if m.begins_with("route ") else "-"
+			var where: String = "no_position"
+			mm = rx.search(m)
+			if mm != null:
+				var p: Vector3 = Vector3(float(mm.get_string(1)), float(mm.get_string(3)), -float(mm.get_string(2)))
+				where = "inside_corner" if _in_window(windows, p) else "outside_corner"
+			var key: String = "%s %s %s line=%s %s" % [v, kind, where, line, route]
+			if not table.has(key):
+				table[key] = {"n": 0, "lo": INF, "hi": -INF}
+			table[key]["n"] += 1
+			if not is_nan(val):
+				table[key]["lo"] = minf(table[key]["lo"], val)
+				table[key]["hi"] = maxf(table[key]["hi"], val)
+	var keys: Array = table.keys()
+	keys.sort()
+	for k in keys:
+		print("I18M %s SPLIT %s count %d value %s..%s" % [track, k, table[k]["n"], table[k]["lo"], table[k]["hi"]])
+
+
+## [position, turn deg, half width] of each authored main vertex turning more than corner_deg.
+func _windows(a: CourseAuthoring, course: CourseData) -> Array:
+	var out: Array = []
+	var main_baked: CourseRoute = null
+	if course != null:
+		for rt: CourseRoute in course.routes:
+			if rt.kind == CourseRoute.KIND_MAIN:
+				main_baked = rt
+	for route in a.routes:
+		if route.kind != CourseRoute.KIND_MAIN:
+			continue
+		var pts: PackedVector3Array = _BakeChecks.i18_distinct(route.points, true)
+		var n: int = pts.size()
+		for i in n:
+			var p0: Vector3 = pts[(i - 1 + n) % n]
+			var p1: Vector3 = pts[i]
+			var p2: Vector3 = pts[(i + 1) % n]
+			var d0: Vector2 = Vector2(p1.x - p0.x, p1.z - p0.z)
+			var d1: Vector2 = Vector2(p2.x - p1.x, p2.z - p1.z)
+			if d0.length() < 1e-6 or d1.length() < 1e-6:
+				continue
+			var turn: float = rad_to_deg(absf(d0.angle_to(d1)))
+			if turn <= corner_deg:
+				continue
+			var hw: float = 0.0
+			if main_baked != null:
+				var best: float = INF
+				for s in main_baked.pos.size():
+					var d: float = main_baked.pos[s].distance_squared_to(p1)
+					if d < best:
+						best = d
+						hw = maxf(main_baked.half_left[s], main_baked.half_right[s])
+			out.append([p1, turn, hw])
+	return out
+
+
+func _in_window(windows: Array, p: Vector3) -> bool:
+	for w in windows:
+		var c: Vector3 = w[0]
+		if Vector2(p.x - c.x, p.z - c.z).length() <= w[2]:
+			return true
+	return false
