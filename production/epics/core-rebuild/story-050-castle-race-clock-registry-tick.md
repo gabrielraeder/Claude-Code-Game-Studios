@@ -1,12 +1,12 @@
 # Story 050: Castle: race clock, kart registry and tick order
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Blocked — AC1's Castle half waits on story 042's Castle package (owner decisions on its proposals); every criterion passes on the test track; D3 settled 2026-12-10 (AC2 reworded); proposals adr-0003-s7, adr-0007-s3, adr-0005-sector-coverage accepted 2026-12-10 under owner delegation
+> **Status**: In Progress — unblocked 2026-12-11: story 042 Complete, Castle package imports; finishing AC1's Castle half
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-10
+> **Last Updated**: 2026-12-11
 
 ## Context
 
