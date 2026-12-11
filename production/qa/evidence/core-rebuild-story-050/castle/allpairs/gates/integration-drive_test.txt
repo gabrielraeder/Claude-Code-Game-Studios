@@ -1,0 +1,14 @@
+  res://tests/integration/drive_test/drive_test_package_test.gd > test_package_mode_drives_the_test_track_at_full_throttle PASSED 5ms
+  res://tests/integration/drive_test/drive_test_package_test.gd > test_legacy_package_legacy_switch_keeps_each_mode PASSED 4ms
+  res://tests/integration/drive_test/drive_test_package_test.gd > test_a_missing_package_is_refused_and_the_vehicle_switch_names_it PASSED 4ms
+  res://tests/integration/drive_test/drive_test_package_test.gd > test_the_package_run_exits_clean PASSED 5ms
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 3min 45s 439ms
+  res://tests/integration/drive_test/drive_test_scene_test.gd > test_parse_args_accepts_known_shots PASSED 7ms
+  res://tests/integration/drive_test/drive_test_scene_test.gd > test_parse_args_rejects_unknown_shot_and_argument PASSED 7ms
+  res://tests/integration/drive_test/drive_test_scene_test.gd > test_parse_args_accepts_a_package_track_and_rejects_a_bad_id PASSED 5ms
+  res://tests/integration/drive_test/drive_test_scene_test.gd > test_parse_args_rejects_an_empty_package_and_package_with_track PASSED 4ms
+  res://tests/integration/drive_test/drive_test_scene_test.gd > test_scene_loads_both_tracks_steps_and_switches_vehicle PASSED 3min 33s 127ms
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 3min 33s 195ms
+Overall Summary: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (2/2)
+Executed test cases : (9/9)

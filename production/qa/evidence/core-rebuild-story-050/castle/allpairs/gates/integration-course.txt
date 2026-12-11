@@ -1,0 +1,64 @@
+  res://tests/integration/course/course_progress_bench_test.gd > test_two_runs_give_identical_progress_traces PASSED 78ms
+  res://tests/integration/course/course_progress_bench_test.gd > test_bench_in_a_running_tree_staggers_full_searches_under_a_gross_ceiling PASSED 9s 896ms
+  res://tests/integration/course/course_progress_bench_test.gd > test_fork_case_lane_reassignment_stays_under_the_gross_ceiling PASSED 14ms
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 10s 29ms
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric PASSED 842ms
+  res://tests/integration/course/course_sector_coverage_test.gd > test_castle_circuit_sectors_cover_the_road_and_course_distance_is_near_metric PASSED 1s 208ms
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet PASSED 840ms
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_refuses_limits_that_do_not_validate PASSED 746ms
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 3s 683ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_builds_with_no_fail_or_not_assessed PASSED 20s 493ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_key_gate_shares_the_main_key_group PASSED 19s 723ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_gate_s_matches_the_frozen_linear_mapping PASSED 13s 128ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_main_line_drive_follows_frozen_s PASSED 10s 716ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s PASSED 11s 233ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_native_fork_lanes_match_the_shared_fixture PASSED 10s 813ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_build_with_no_fail_or_not_assessed PASSED 37ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override PASSED 12ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason PASSED 7ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track PASSED 12s 494ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_solo_traces_within_the_recorded_tolerance PASSED 38ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_native_fork_lanes_match_the_shared_fixture PASSED 20ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_lap_counts_match_exactly PASSED 31ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged PASSED 7ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_three_main_line_laps_give_laps_one_to_four PASSED 29ms
+Statistics: 15 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1min 38s 887ms
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass PASSED 20s 618ms
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_broken_copies_exit_1_with_result_fail PASSED 26s 703ms
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_a_gate_the_track_lacks_exits_1 PASSED 12s 403ms
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_bad_command_lines_exit_2_without_baking PASSED 2s 246ms
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1min 1s 999ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_track_passes_with_builder_and_mesh_lines PASSED 11s 689ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_rise_over_probe_lift_fails_and_names_the_sample PASSED 6ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_of_exactly_probe_lift_passes PASSED 5ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_road_verdict_is_the_config_key PASSED 7ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_limit_is_the_smallest_vehicle_probe_lift PASSED 9ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_not_assessed_without_a_slope_field PASSED 8ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_shipped_slope_field_is_picked_up_from_the_core_limits PASSED 8ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_field_in_data_is_picked_up_and_checked PASSED 12ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_measured_against_the_route_up PASSED 12ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_steep_kerb_no_taller_than_probe_lift_passes_slope PASSED 5ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_steep_face_taller_than_probe_lift_fails_slope PASSED 4ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_parse_args_refuses_bad_values_and_unknown_flags PASSED 5ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_mover_hits_and_off_road_lanes_are_not_ground_samples PASSED 6ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_load_check_fails_on_gate_0_out_of_group_0 PASSED 23s 483ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_span_next_and_hint_arrays_fail_on_inconsistent_tables PASSED 11s 453ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_route_tables_fail_on_a_short_table PASSED 23s 694ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_key_groups_warns_below_three_and_passes_at_three PASSED 5ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_warns_over_25_m PASSED 6ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_of_exactly_25_m_passes PASSED 4ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_at_the_limit_passes_and_just_over_warns PASSED 5ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_warns_over_45_deg PASSED 6ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_follows_main_at_a_fork PASSED 4ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_moves_forward_and_warns_when_short PASSED 5ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_removed_gate_copy_fails PASSED 11s 822ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_stripped_gate_copy_passes_the_builder PASSED 11s 951ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes PASSED 23s 789ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_castle_passes_every_builder_line_and_fails_only_the_drop_face_slope_in_fresh_retained_output PASSED 29ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output PASSED 23ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs PASSED 46ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines PASSED 4ms
+Statistics: 30 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1min 58s 280ms
+Overall Summary: 56 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (5/5)
+Executed test cases : (56/56)

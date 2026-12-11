@@ -1,9 +1,9 @@
 Reviewed-Content-Hash: native/src/drive/drive_state.h 7cc3f97011cb44b5844b766c334e555700bbb96f
 Reviewed-Content-Hash: native/src/drive/drive_state.cpp 10266c0e7c3c9f46f2629f9faef1cc75b6b762ff
-Reviewed-Content-Hash: native/src/kart/kart_contact_solver.h f360822112c180b686619540168065e728c6261a
-Reviewed-Content-Hash: native/src/kart/kart_contact_solver.cpp 215c110942ab91c842a8940988bb0639ddbb1ed2
-Reviewed-Content-Hash: native/src/race/race_sim.h f876fcbb8602493c90aa859089b257a1ccda826e
-Reviewed-Content-Hash: native/src/race/race_sim.cpp 53ef393d93f3ff69f74985d4f267554d76499943
+Reviewed-Content-Hash: native/src/kart/kart_contact_solver.h 72d98aa898b694bc4182ddf321d9048621cbd28d
+Reviewed-Content-Hash: native/src/kart/kart_contact_solver.cpp 0b1702226ed3bc25442c7182425cc6094dd0a43d
+Reviewed-Content-Hash: native/src/race/race_sim.h 9df1011e60b14d104c0cb5e4193aead4fd91835e
+Reviewed-Content-Hash: native/src/race/race_sim.cpp eabfdc8076620c3dfbad0bcab9261adbae7e630a
 Reviewed-Content-Hash: native/src/course/course_runtime.h cd7efcf155ffb4817edef57ca3257336cbd7fc00
 Reviewed-Content-Hash: native/src/course/course_runtime.cpp f9234459c6aa85972d788212aab4291d4cc5b500
 Reviewed-Content-Hash: src/race_main.gd 67a6e885a196b790f7134643ebfa85f3259925a9
@@ -11,7 +11,7 @@ Reviewed-Content-Hash: src/race_main.tscn 9baf0c858b1c9a4d4066a2d848b22f3d326a74
 Reviewed-Content-Hash: src/networking/remote_kart_set.gd 99daf51b8404a5cca81a8bea88efd0dfc13cca61
 Reviewed-Content-Hash: src/core/race/race_clock.gd 59991886e3ce8f251c358cdcf7982e129abab831
 Reviewed-Content-Hash: src/core/race/kart_registry.gd 3b2a4b14088ef4807b49528a8ddd1678c1bb58c2
-Reviewed-Content-Hash: tests/integration/race/race_tick_order_test.gd 9d7c4df313059148037f45e2c4bd812e27063baa
+Reviewed-Content-Hash: tests/integration/race/race_tick_order_test.gd 6ead31eb6797fac5a9d592fb3892b3f806db7f84
 Reviewed-Content-Hash: tests/integration/course/course_sector_coverage_test.gd 30218da851433f0324e3656862abf38f516ee1c4
 Reviewed-Content-Hash: tests/unit/race/race_clock_test.gd d1465263a18aea9ca34e91854307ef1da462bb6d
 Reviewed-Content-Hash: tests/unit/race/kart_registry_test.gd d61a468b15949b1522467f325302e202128dc8d3
@@ -23,6 +23,8 @@ Reviewed-Content-Hash: tools/track_sector_check.gd 6a2fb25f8f3a04f09a80e598f3a1d
 Reviewed-Content-Hash: tools/blender/make_test_track.py a673a4c2ce6543969701fd0144b3d03e577c3746
 Reviewed-Content-Hash: assets/tracks/core/test_track/test_track.glb ce81ff438e6371eda4c074c27133bb1485f8b91e
 Reviewed-Content-Hash: art_src/tracks/test_track.blend 8c33a85255bdf8a99ccb0b195242f9ea6c34edda
-Reviewed-Content-Hash: tests/integration/race/castle_race_tick_order_test.gd cfe673061f9f45c59791cf86be6f83ce1a01fd70
+Reviewed-Content-Hash: tests/integration/race/castle_race_tick_order_test.gd 000e9acabd56309d2b061c05ee9a2635c7444a0c
 Reviewed-Content-Hash: assets/tracks/core/castle_circuit/castle_circuit.glb 19dee54de6108395a49ec1612ec2a84819c74ba5
 Reviewed-Content-Hash: art_src/tracks/castle_circuit.blend 95e12998e9b462755c56aa8784d6715f663c0d15
+Reviewed-Content-Hash: tests/unit/kart/kart_contact_local_test.gd 77ee415983b9edf31750ab44f6e211b151cb7fc2
+Reviewed-Content-Hash: tests/unit/kart/kart_contact_remote_test.gd 14327bd629ef93dd33e47803b850ca5485556d18

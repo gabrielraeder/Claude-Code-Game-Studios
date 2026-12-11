@@ -1,0 +1,16 @@
+== res://tests/integration/race/castle_race_tick_order_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/race/castle_race_tick_order_test.gd
+== res://tests/integration/race/race_tick_order_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/race/race_tick_order_test.gd
+== res://tests/unit/kart/kart_contact_local_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/kart/kart_contact_local_test.gd
+== res://tests/unit/kart/kart_contact_remote_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/kart/kart_contact_remote_test.gd

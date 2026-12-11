@@ -1,0 +1,33 @@
+  res://tests/integration/race/race_tick_order_test.gd > test_one_tick_runs_the_adr_0003_v4_stage_order PASSED 80ms
+  res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_on_the_course_grid_poses PASSED 43ms
+  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_pressed_just_before_go_gives_level_3 PASSED 48ms
+  res://tests/integration/race/race_tick_order_test.gd > test_press_at_the_perfect_window_edge_gives_level_3_and_one_tick_earlier_level_2 PASSED 87ms
+  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_held_through_the_countdown_stalls PASSED 45ms
+RACE050_TRACE_SHA256 6840f9b854073e9776bbd5102c39450e86a819decd61e617ba1bc9328cd6fbe6
+  res://tests/integration/race/race_tick_order_test.gd > test_two_headless_runs_with_same_inputs_and_seed_give_identical_traces PASSED 123ms
+RACE050_HITCH_0_5S frames_to_level=15
+  res://tests/integration/race/race_tick_order_test.gd > test_half_second_hitch_catches_up_on_synced_time PASSED 56ms
+  res://tests/integration/race/race_tick_order_test.gd > test_hitch_beyond_resync_jumps_with_the_teleport_flag PASSED 53ms
+  res://tests/integration/race/race_tick_order_test.gd > test_progress_runs_before_contact_and_feeds_its_key PASSED 51ms
+  res://tests/integration/race/race_tick_order_test.gd > test_broadphase_wraps_at_the_course_lap_length PASSED 46ms
+RACE050_CONTACT hits=1268 candidates=15840 ticks_with_all_66_pairs=240
+  res://tests/integration/race/race_tick_order_test.gd > test_broadphase_misses_no_contact_against_all_pairs PASSED 125ms
+  res://tests/integration/race/race_tick_order_test.gd > test_self_crossing_course_tests_every_pair PASSED 113ms
+  res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_flips_the_wobble_sign PASSED 104ms
+  res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_drive_state_carries_the_flipped_wobble_sign PASSED 81ms
+  res://tests/integration/race/race_tick_order_test.gd > test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance PASSED 51ms
+  res://tests/integration/race/race_tick_order_test.gd > test_remote_broadphase_key_is_the_drawn_pose_course_distance PASSED 47ms
+  res://tests/integration/race/race_tick_order_test.gd > test_off_course_remote_is_unkeyed PASSED 45ms
+  res://tests/integration/race/race_tick_order_test.gd > test_remote_teleport_relocates_its_progress PASSED 43ms
+  res://tests/integration/race/race_tick_order_test.gd > test_start_level_at_each_window_edge PASSED 204ms
+  res://tests/integration/race/race_tick_order_test.gd > test_press_released_before_go_gives_level_0 PASSED 43ms
+  res://tests/integration/race/race_tick_order_test.gd > test_last_press_counts PASSED 45ms
+  res://tests/integration/race/race_tick_order_test.gd > test_no_kart_moves_before_go_with_throttle_and_steer_held PASSED 55ms
+  res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_with_the_grid_heading PASSED 60ms
+  res://tests/integration/race/race_tick_order_test.gd > test_contact_key_is_this_ticks_progress_distance_while_moving PASSED 68ms
+  res://tests/integration/race/race_tick_order_test.gd > test_resync_drop_window_starts_after_the_skipped_ticks PASSED 98ms
+  res://tests/integration/race/race_tick_order_test.gd > test_failed_relocate_in_place_leaves_the_slot_unkeyed_until_a_search_succeeds PASSED 47ms
+Statistics: 26 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 430ms
+Overall Summary: 26 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (26/26)

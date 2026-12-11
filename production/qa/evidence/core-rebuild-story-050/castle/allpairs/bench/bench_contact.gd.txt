@@ -1,0 +1,96 @@
+extends SceneTree
+## Story 050 all-pairs contact cost (scratch bench, not committed). Times sim.step_contact() per tick with
+## Time.get_ticks_usec() (1 us resolution, includes one GDScript->native call) in a 12-kart RaceMain race.
+## Scenarios: race (all 12 drive, steering pattern), ram (rear 6 ram the front 6 on the grid), stacked (all 12 placed
+## within 1.65 m of grid pose 0 every tick, all ramming: every pair in reach). Modes: allpairs (shipped), cull (debug seam).
+## Args: -- --track=castle_circuit --ticks=1200
+const GRID := 12
+const STEER := [0.0, 0.35, -0.35, 0.0]
+
+var _mode_ram_first := 0
+
+func _drive(tick: int, rows: PackedFloat32Array) -> void:
+	for r in rows.size() / RaceLayout.DRIVER_STRIDE:
+		rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_STEER] = STEER[(tick / 30) % 4]
+		rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_THROTTLE] = 1.0
+
+func _ram(_tick: int, rows: PackedFloat32Array) -> void:
+	for r in rows.size() / RaceLayout.DRIVER_STRIDE:
+		rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_STEER] = 0.0
+		rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_THROTTLE] = 1.0 if r >= _mode_ram_first else 0.0
+
+func _pct(a: Array, q: float) -> float:
+	var s := a.duplicate()
+	s.sort()
+	return float(s[mini(s.size() - 1, int(ceil(q * s.size())) - 1)])
+
+func _run(track: StringName, scenario: String, cull: bool, ticks: int) -> void:
+	var roles := PackedInt32Array()
+	for i in GRID:
+		roles.append(RaceLayout.ROLE_LOCAL)
+	var race := RaceMain.new()
+	var err: String = race.setup_race(track, false, roles, 50)
+	if not err.is_empty():
+		print("BENCH_ERR ", err)
+		race.free()
+		return
+	var sim: RaceSim = race.sim
+	if cull:
+		sim.debug_set_broadphase(true)
+	_mode_ram_first = 0 if scenario == "stacked" else 6
+	var src: Callable = _drive if scenario == "race" else _ram
+	var base: Transform3D = race.loaded.course.grid_pose[0]
+	var us: Array = []
+	var call_us: Array = []
+	var hits_sum := 0
+	var hits_max := 0
+	var cand_max := 0
+	var last := race.go_tick + ticks
+	for tick in last + 1:
+		if scenario == "stacked" and tick > race.go_tick:
+			for s in GRID:
+				var p := base
+				p.origin += base.basis.x * (0.15 * (s % 4) - 0.225) + base.basis.z * (0.1 * (s / 4) - 0.1)
+				sim.place(s, RaceMain.pose_packed(p))
+		if not race._released and tick >= race.go_tick:
+			sim.hold(0)
+			race._released = true
+		sim.begin_tick(tick)
+		sim.apply_events(race._inbox_headers, race._inbox_payload)
+		src.call(tick, race._driver_rows)
+		sim.step_drive(race._driver_rows)
+		sim.step_bodies()
+		sim.set_remote(race._remote_rows, 0, 0)
+		var t0 := Time.get_ticks_usec()
+		sim.step_contact()
+		var t1 := Time.get_ticks_usec()
+		var c0 := Time.get_ticks_usec()
+		sim.tick()
+		var c1 := Time.get_ticks_usec()
+		sim.step_progress_items_hazards()
+		sim.end_tick()
+		if tick > race.go_tick:
+			us.append(t1 - t0)
+			call_us.append(c1 - c0)
+			var h: int = sim.debug_contact_hits()
+			hits_sum += h
+			hits_max = maxi(hits_max, h)
+			cand_max = maxi(cand_max, sim.debug_contact_candidates())
+	print("BENCH track=%s scenario=%s mode=%s ticks=%d median_us=%.1f p95_us=%.1f p99_us=%.1f max_us=%.1f call_overhead_p95_us=%.1f hits_total=%d hits_max=%d candidates_max=%d" % [
+		track, scenario, "cull" if cull else "allpairs", us.size(), _pct(us, 0.5), _pct(us, 0.95), _pct(us, 0.99), _pct(us, 1.0),
+		_pct(call_us, 0.95), hits_sum, hits_max, cand_max])
+	race.dispose_race()
+	race.free()
+
+func _init() -> void:
+	var track := &"castle_circuit"
+	var ticks := 1200
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--track="):
+			track = StringName(a.substr(8))
+		elif a.begins_with("--ticks="):
+			ticks = int(a.substr(8))
+	for scenario in ["race", "ram", "stacked"]:
+		for cull in [false, true]:
+			_run(track, scenario, cull, ticks)
+	quit(0)

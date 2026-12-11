@@ -1,0 +1,32 @@
+  res://tests/integration/networking/net_coexistence_test.gd > test_a_bake_key_mismatch_at_race_start_excludes_that_client_with_a_message PASSED 466ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_a_client_reporting_ok_with_another_bake_key_is_excluded_by_the_host PASSED 44ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_race_ready_timeout_excludes_a_silent_client_and_not_before PASSED 245ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_an_ok_reply_waits_for_the_clock_and_its_round_trip_feeds_the_epoch_lead_check PASSED 299ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_a_race_ready_before_any_race_is_an_anomaly_and_excludes_no_one PASSED 237ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_a_non_finite_or_negative_round_trip_counts_as_none PASSED 85ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_an_oversized_bake_key_is_dropped_and_a_non_hex_one_is_shown_as_invalid PASSED 44ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_the_largest_round_trip_of_two_clients_wins_in_either_order_and_a_duplicate_is_listed_once PASSED 79ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_each_refusal_code_is_excluded_with_its_own_reason PASSED 57ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_an_excluded_client_still_connected_gets_nothing_and_its_messages_are_dropped PASSED 251ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_a_client_whose_clock_never_syncs_sends_clock_not_synced_after_race_ready_timeout PASSED 245ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_a_client_that_leaves_and_joins_again_has_no_race_config_or_held_reply PASSED 444ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_a_new_v10_client_is_refused_by_the_frozen_v9_host_with_a_message PASSED 15s 552ms
+  res://tests/integration/networking/net_coexistence_test.gd > test_a_frozen_v9_client_is_refused_by_the_new_v10_host_with_a_message PASSED 12s 305ms
+Statistics: 14 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 30s 429ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_v10_client_and_v10_host_pass_the_handshake PASSED 20ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_the_constant_v9_packet_is_refused_with_a_message_on_both_sides PASSED 230ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_snapshots_use_channel_1_unreliable_ordered_and_events_channel_2_reliable PASSED 5ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_server_relay_is_false_on_host_and_client PASSED 19ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_records_and_bumps_over_enet_are_merged_routed_or_dropped_and_logged PASSED 44ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_fake_lag_holds_an_event_until_due_and_fake_loss_drops_only_snapshots PASSED 457ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_a_client_leaving_is_forgotten_by_metrics_and_its_slots_go_stale PASSED 42ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_ping_and_pong_feed_the_clients_clock_and_rtt PASSED 78ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_end_race_flushes_suppressed_anomalies_and_logs_the_summary PASSED 5ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_an_invalid_config_is_refused_before_any_socket_opens PASSED 8ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_with_two_clients_a_bump_reaches_only_its_victim_and_other_events_everyone_but_the_sender PASSED 240ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_a_new_race_and_a_new_session_start_metrics_from_zero PASSED 36ms
+  res://tests/integration/networking/net_link_handshake_test.gd > test_start_race_warns_when_race_epoch_lead_is_short_for_the_measured_rtt PASSED 6ms
+Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 270ms
+Overall Summary: 27 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (2/2)
+Executed test cases : (27/27)

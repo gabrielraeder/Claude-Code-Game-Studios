@@ -226,3 +226,78 @@ net_stress PASS (no TD-014 line), trace compare vs golden PASS: golden
   by D5, is unkeyed (tested against every kart), so a miss cannot come from it; it does hold progress there (story 051).
 
 **Stamp** re-hashed 2026-12-11 after these runs (28 files): the 25 before, plus `tests/integration/race/castle_race_tick_order_test.gd`, `assets/tracks/core/castle_circuit/castle_circuit.glb` and `art_src/tracks/castle_circuit.blend` (the package is gitignored; its sha256 is above). 30 MB of Castle gate and mutation logs are retained (owner may trim).
+
+## All pairs (2026-12-11)
+
+Owner decision 2026-12-11 after the corner MISS above (`castle/corner/`): the contact stage tests **every pair** of captured
+karts (66 for 12) every tick on every track, with no course-distance cull. ADR-0003 section 7 is amended by the coordinator
+after owner approval (this story did not edit it). Godot 4.8-beta3, debug dogworks_core DLL, port 24690, every run inside
+the shared Godot lock. Evidence: `castle/allpairs/`.
+
+**Change.** `KartContactSolver` (`native/src/kart/kart_contact_solver.{h,cpp}`): `broadphase` now defaults to false; with it
+off (shipped) `resolve` marks every captured pair except two remote karts, with no sort. The course-distance window cull
+(sort by key, window 4.7 m, lap wrap, unkeyed karts against all, self-crossing skip) is kept unchanged as a debug seam,
+`RaceSim.debug_set_broadphase(true)`. Pair resolution order is unchanged: the narrow phase always walked the pair bits in
+ascending (i, j) slot order; the key sort only chose candidates. Doc comments updated in `race_sim.{h,cpp}`. No data,
+schema or bound-method change.
+
+**Cost** (`castle/allpairs/bench/`; scratch bench `bench_contact.gd.txt`: `Time.get_ticks_usec()` around `step_contact()`
+in a 12-kart all-local RaceMain race, 1200 ticks after GO, 3 processes per track, 1 us resolution, the GDScript call
+included; debug DLL, template_debug). Budget: 0.2 ms (200 us) p95.
+
+| Track | Scenario | All pairs p95 (us), 3 runs | Old cull p95 (us) | Max hits/tick | Candidates max |
+|---|---|---|---|---|---|
+| Castle | race: all 12 drive, steering pattern | 5 / 4 / 4 | 2 / 2 / 2 | 9 | 66 (cull 26) |
+| Castle | ram: rear six ram the front six on the grid | 5 / 5 / 4 | 3 / 3 / 3 | 12 | 66 (cull 62) |
+| Castle | stacked worst case: all 12 placed within 0.5 m of grid pose 0 every tick, all ramming (66 hits every tick) | 6 / 6 / 4 | 6 / 6 / 5 | 66 | 66 |
+| test track | race | 4 / 3 / 3 | 2 / 2 / 2 | 15 | 66 |
+| test track | ram | 4 / 4 / 4 | 3 / 3 / 4 | 17 | 66 (cull 60) |
+| test track | stacked worst case | 5 / 5 / 5 | 5 / 4 / 5 | 66 | 66 |
+
+Worst p95 6 us = 0.006 ms, 3% of the budget; p99 at most 7 us. Single-tick maxima reach 151 us (one tick in 1200, in
+both modes: scheduler noise). Hit totals are equal in both modes in these runs (Castle race 3423, ram 1789; the scripted
+races never put two karts on a corner the cull misses). Not measured: the release or bench DLL (`build_native.sh --bench`
+swaps DLLs and refuses while any Godot runs).
+
+**Before / after hits at the corners.**
+
+| Check | Before (cull, `castle/corner/`) | After (all pairs, `castle/allpairs/run/castle-suite.txt`) |
+|---|---|---|
+| Sweep (observation of the old window): 104412 poses, 6359837 pairs within 2.7 m, 78286 pairs with key gap over 4.7 m, 12 miss sites, max gap 28.248 m | FAIL (the shipped window missed them) | Observation only; the 12 miss sites' runtime pairs are placed: 9 placeable (3 sites have no miss pair 0.3 m inside reach), 2 rounds: candidates 66 / 66, hits 6 of 6 placed, 5 of 3 placed |
+| Runtime top 5 sites (gates 234, 131, 249, 53, 31): shipped vs all pairs | shipped 0 hits, all pairs 1 per tick | shipped = all pairs at every site and tick: 2 / 2 / 2 / 1 / 2 hits; the old cull, run alongside, 0 at every site |
+| Grid-stretch ram, 12 karts, GO + 240 inclusive, both mirrors | hits 612 equal, cull fewer candidates on 240 ticks | candidates and hits equal to explicit all pairs every tick: hits 614, candidates 15906, all 66 pairs on 241 ticks |
+
+**Tests changed.** `castle_race_tick_order_test.gd`: the corner tests restated (`test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_touch`,
+`test_castle_corner_sites_shipped_contact_matches_all_pairs`), the ram cross-checks renamed
+`test_castle_contact_tests_every_pair_on_the_grid_stretch` and `test_castle_mirrored_contact_tests_every_pair_on_the_grid_stretch`
+(assert equal candidates, hits and snapshots against explicit all pairs every tick, loop to GO + 240 inclusive, messages
+name shipped vs all-pairs values); review items: MIN_PROGRESS 18 m with grid distances read after tick 0 (gains 46.0 to
+53.9 m), idle bot slots 3 to 11 gain at most 0.5 m (measured 0.0 and -2.3e-5 m), skips probe `debug_set_broadphase`, header
+states the order proof is the composition root's call order and lists the cases. `race_tick_order_test.gd`: the
+cross-check asserts equal candidates (was "fewer"); `test_self_crossing_course_tests_every_pair` runs both races under the
+debug cull. `kart_contact_local_test.gd` (lap wrap, invalid progress) and `kart_contact_remote_test.gd` (drawn-pose key)
+enable the debug cull, which they test; `test_pair_of_two_remote_karts_is_skipped` now expects 2 candidates (the two
+local-remote pairs; the remote pair would make 3).
+
+**Mutation** (`castle/allpairs/mutation/`): M1 sets the solver default back to `broadphase = true` (the key cull shipped
+again), native rebuilt: killed. Castle suite exit 100, 4 cases fail (both grid-stretch cross-checks: 0 ticks with all 66
+pairs; the corner sweep: candidates 1 and 0, hits 0; the corner sites: shipped 0 hits vs all pairs 2/2/2/1/2);
+`race_tick_order_test.gd` exit 100 (`test_broadphase_misses_no_contact_against_all_pairs`). Restored from a copy: `cmp`
+equal, sha256 lists of the kart and race native sources identical before and after, rebuilt (exit 0), `--check` exit 0,
+Castle suite 7/7 again. (`summary.txt` prints "M1 NOT RESTORED": a false negative of the script's second clause, explained
+at its end.)
+
+**Gates** (`castle/allpairs/gates/`; `exits-run3.txt` is the first full pass, `exits.txt` the re-run after the test
+fixes): parse 0 (4 changed `.gd`); `build_native.sh --check` 0; core_greps 0; native_exit_safety 0; unit 1642/0 (golden
+test `test_scripted_run_matches_the_golden_hash_of_this_machine` PASSED); integration race 61 (55 run, 6 skipped: the OPEN
+cases of `castle_laps_respawn_test.gd`), kart 9/0, course 56/0, networking 27/0, drive_test 9/0, pipeline 157/0 (these four
+from the first pass; the later edits touched only race and kart tests). `PORT=24690 tools/regression.sh` exit 1, 10/11:
+the one FAIL is `track_check_mesh castle_circuit` `mesh.slope route main sample 767`, the story 069 D11 tripwire, expected;
+net_stress PASS (no TD-014 line); trace compare vs golden PASS: golden
+49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged. Castle determinism trace sha256 1059fe95...e5c7
+unchanged (no contact in that run's three driving karts differs). No pinned new-core trace or snapshot hash changed
+(`race_sim_snapshot_fields_test` PREFIX_SHA256 passes).
+
+**Stamp** re-hashed after these runs (30 files): the 28 before plus `tests/unit/kart/kart_contact_local_test.gd` and
+`tests/unit/kart/kart_contact_remote_test.gd`.
+

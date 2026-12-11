@@ -1,0 +1,72 @@
+diff --git a/native/src/kart/kart_contact_solver.h b/native/src/kart/kart_contact_solver.h
+index f3608221..d3dec749 100644
+--- a/native/src/kart/kart_contact_solver.h
++++ b/native/src/kart/kart_contact_solver.h
+@@ -4,9 +4,11 @@
+ /// RaceSim owns one and calls it from `step_contact()` only.
+ ///
+ /// Per tick: `begin()`, then `capture()` for every kart that may take part (the pre-contact snapshot: pose, total velocity,
+-/// course distance), then `resolve()`. The broadphase sorts the captured karts by course distance (mod lap length when one is
+-/// set) and keeps the pairs within `window()`; the pairs are then resolved in ascending (i, j) slot order against the captured
+-/// values only, so an earlier pair's effect never changes a later pair's geometry or closing speed. Effects go to the bodies:
++/// course distance), then `resolve()`. Every captured pair is a candidate (owner decision 2026-12-11, story 050: at Castle's
++/// tight corners touching karts differ by up to 28 m in course distance, so a course-distance window misses real contacts; 66
++/// pairs for 12 karts). The pairs are resolved in ascending (i, j) slot order against the captured values only, so an earlier
++/// pair's effect never changes a later pair's geometry or closing speed. The course-distance window cull (sort by course
++/// distance mod lap length, keep the pairs within `window()`) survives only as a debug seam, off unless `set_broadphase(true)`. Effects go to the bodies:
+ /// `pending_push` (never `position`), knock (capped) and the cooldown-gated speed loss (`KartBody::take_bump`).
+ ///
+ /// Story 023 (ADR-0003 section 7, GDD 3.1.11; Kart Physics AC-22): remote karts are captured from their sampled pose and contact
+@@ -68,10 +70,12 @@ public:
+ 	void configure(double p_max_reach, double p_broadphase_margin, double p_bot_push_mult);
+ 	/// The broadphase window (m) set by `configure`.
+ 	double window() const;
+-	/// Test seam: false makes `resolve` test every captured pair (the brute force the broadphase is checked against).
++	/// Debug seam (story 050, owner 2026-12-11): true re-enables the course-distance window cull, which the shipped solver no
++	/// longer runs (it tests every captured pair). Off by default. Kept so tests can show what the cull would miss.
++	/// Example (the RaceSim debug seam): `sim.debug_set_broadphase(true)  # cull by course distance, as before 2026-12-11`
+ 	void set_broadphase(bool p_enabled);
+-	/// Load time (story 050, ADR-0003 section 7 item 4): true on a course whose path crosses itself (a figure eight), where
+-	/// course distance says nothing about world distance, so every pair is tested. False by default.
++	/// Load time (story 050, ADR-0003 section 7 item 4): true on a course whose path crosses itself (a figure eight). It only
++	/// matters while the debug cull is on (`set_broadphase(true)`): the cull is then skipped. False by default.
+ 	void set_self_crossing(bool p_self_crossing);
+ 	/// Lap length (m) the course distance wraps at; 0 (the default, no course loaded) means no wrap.
+ 	void set_lap_length(double p_lap_length);
+@@ -79,18 +83,18 @@ public:
+ 	/// Per tick: forgets the captured karts and the counters.
+ 	void begin();
+ 	/// Per tick: captures slot `p_slot` from its body after the body step (the pre-contact snapshot). `p_distance` is the
+-	/// course distance; a non-finite one tests against every kart. `p_bot` marks a bot slot (bot_push_mult).
++	/// course distance (the debug cull's key; a non-finite one is tested against every kart). `p_bot` marks a bot slot.
+ 	void capture(int64_t p_slot, const godot::KartBody &p_body, double p_distance, bool p_bot);
+ 	/// Per tick (story 023): captures remote slot `p_slot` at its sampled pose (`p_basis` column y is up, minus column z the
+ 	/// heading), its velocity (total world velocity as received) and the contact shape of `p_vehicle`. `p_distance` is the course
+ 	/// distance sampled at that pose (non-finite: tested against every kart); `p_pose_tick` is the sampled record's tick, carried
+ 	/// into any bump this kart receives. A remote kart counts as a human for bot_push_mult (its role is not known here).
+ 	void capture_remote(int64_t p_slot, const godot::Vector3 &p_position, const godot::Basis &p_basis, const godot::Vector3 &p_velocity, const VehicleParams &p_vehicle, double p_distance, int64_t p_pose_tick);
+-	/// Per tick: broadphase, then the pairs in ascending (i, j) order. `p_bodies` is indexed by slot (every captured local slot has a
++	/// Per tick: every captured pair (except two remote karts; the debug cull when enabled), in ascending (i, j) slot order. `p_bodies` is indexed by slot (every captured local slot has a
+ 	/// body). Returns a mask of the slots whose speed loss ran this tick (the `bumped` bit).
+ 	uint64_t resolve(godot::Ref<godot::KartBody> *p_bodies);
+ 
+-	/// Pairs the last `resolve` tested in the narrow phase (after the broadphase).
++	/// Pairs the last `resolve` tested in the narrow phase (every captured pair but remote-remote; fewer under the debug cull).
+ 	int64_t candidates() const;
+ 	/// Pairs the last `resolve` found in contact.
+ 	int64_t hits() const;
+@@ -138,12 +142,13 @@ private:
+ 
+ 	std::array<Kart, CONTACT_MAX_KARTS> karts{};
+ 	std::array<uint64_t, CONTACT_MAX_KARTS> pairs{};
+-	/// Captured slots, in capture order, then sorted by (key, slot) by the broadphase.
++	/// Captured slots, in capture order (sorted by (key, slot) only under the debug cull).
+ 	std::array<int64_t, CONTACT_MAX_KARTS> order{};
+ 	int count = 0;
+ 	double window_ = 0.0;
+ 	double bot_push_mult = 1.0;
+ 	double lap_length = 0.0;
++	/// The debug course-distance cull (`set_broadphase`); false in the shipped solver (owner 2026-12-11).
+ 	bool broadphase = true;
+ 	bool self_crossing = false;
+ 	int64_t candidates_ = 0;

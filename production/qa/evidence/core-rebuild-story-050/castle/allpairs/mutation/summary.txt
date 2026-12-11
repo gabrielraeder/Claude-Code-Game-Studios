@@ -1,0 +1,11 @@
+HEAD c4853e73 2026-12-11T19:49:05-03:00
+M1 build EXIT 0
+M1 res://tests/integration/race/castle_race_tick_order_test.gd EXIT 100
+M1 res://tests/integration/race/race_tick_order_test.gd EXIT 100
+M1 NOT RESTORED
+restore build EXIT 0
+after --check EXIT 0
+cmp before/after sha256 lists EXIT 0
+BASE res://tests/integration/race/castle_race_tick_order_test.gd EXIT 0
+M3 DONE 2026-12-11T19:51:09-03:00
+Note (12th agent): the line 'M1 NOT RESTORED' is a false negative of the check's second clause: git diff of the header contains '-	bool broadphase = true;' from the story's own change (the pre-change default). cmp against the pre-mutant copy was equal and the sha256 lists before/after are identical (cmp EXIT 0).

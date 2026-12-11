@@ -1,0 +1,25 @@
+HEAD c4853e73 2026-12-11T19:01:59-03:00
+parse tests/integration/race/castle_race_tick_order_test.gd EXIT 0
+parse tests/integration/race/race_tick_order_test.gd EXIT 0
+parse tests/unit/kart/kart_contact_local_test.gd EXIT 0
+parse tests/unit/kart/kart_contact_remote_test.gd EXIT 0
+A res://tests/integration/race/castle_race_tick_order_test.gd EXIT 100
+A res://tests/integration/race/race_tick_order_test.gd EXIT 0
+A res://tests/unit/kart EXIT 100
+M1 build EXIT 0
+M1 res://tests/integration/race/castle_race_tick_order_test.gd EXIT 100
+M1 res://tests/integration/race/race_tick_order_test.gd EXIT 100
+M1 restored (cmp equal to pre-mutant copy)
+M1 restore build EXIT 0
+build_native --check EXIT 0
+core_greps EXIT 0
+native_exit_safety EXIT 0
+G res://tests/unit EXIT 100
+G res://tests/integration/race EXIT 100
+G res://tests/integration/kart EXIT 0
+G res://tests/integration/course EXIT 0
+G res://tests/integration/networking EXIT 0
+G res://tests/integration/drive_test EXIT 0
+G res://tests/integration/pipeline EXIT 0
+regression EXIT 1
+ALL DONE 2026-12-11T19:45:38-03:00
