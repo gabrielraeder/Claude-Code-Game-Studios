@@ -1,0 +1,10 @@
+# HEAD 667664129145408589fca2d24a92527f9374396b 2026-12-11 06:33:34
+ M tools/parity/parity_config.json
+# ---
+SH d316fe9064a5d04b559729ab2e38e5524026482ffb9efae4d29b509edb4db99c
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+rc 0

@@ -1,0 +1,35 @@
+# HEAD 667664129145408589fca2d24a92527f9374396b 2026-12-11 06:33:14
+ M tools/parity/parity_config.json
+# ---
+ok: res://src/core/course/course_build_settings.gd
+ok: res://src/core/course/course_builder.gd
+ok: res://src/pipeline/legacy_track_waiver.gd
+ok: res://src/pipeline/legacy_track_waivers.gd
+ok: res://src/pipeline/track_baker.gd
+ok: res://src/pipeline/track_checks_bake.gd
+ok: res://src/pipeline/track_import_limits.gd
+ok: res://src/pipeline/track_loader.gd
+ok: res://src/pipeline/track_post_import.gd
+ok: res://tests/integration/course/course_sector_coverage_test.gd
+ok: res://tests/integration/course/mesh_track_check_test.gd
+ok: res://tests/integration/pipeline/castle_bootstrap_test.gd
+ok: res://tests/integration/pipeline/castle_import_rules_test.gd
+ok: res://tests/integration/pipeline/exporter_round_trip_test.gd
+ok: res://tests/integration/pipeline/pipeline_pins_test.gd
+ok: res://tests/integration/race/castle_circuit_laps_test.gd
+ok: res://tests/integration/race/race_autopilot.gd
+ok: res://tests/unit/course/course_builder_fixtures.gd
+ok: res://tests/unit/course/course_builder_lane_key_test.gd
+ok: res://tests/unit/pipeline/import_check_i18_test.gd
+ok: res://tests/unit/pipeline/import_checks_i9_i16_test.gd
+ok: res://tests/unit/pipeline/legacy_blend_source_test.gd
+ok: res://tests/unit/pipeline/legacy_track_waivers_test.gd
+ok: res://tests/unit/pipeline/track_scene_fixtures.gd
+ok: res://tools/legacy_blend_compare.gd
+ok: res://tools/legacy_blend_source.gd
+ok: res://tools/track_check_mesh.gd
+ok: res://tools/track_sector_check.gd
+ok: bash -n gates.sh
+ok: python ast tools/blender/export_track.py
+ok: python ast tools/blender/legacy_to_blend.py
+rc 0
