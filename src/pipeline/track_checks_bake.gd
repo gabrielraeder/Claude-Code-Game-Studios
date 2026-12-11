@@ -673,6 +673,7 @@ static func _i16_route_steps(r: Dictionary, route: StringName, samples: PackedVe
 					route, j, _Checks.blender(samples[j]), rise, step])
 	return [tested, worst]
 
+
 ## The I16 slope clause (ADR-0003 section 5 v5; ADR-0005 I16 v3.4): a ground-layer triangle with
 ## |normal . up| < cos(ground_max_slope_deg) and a vertical extent (its own) above [param step] FAILs when a
 ## point of it (a vertex or the centre) lies in a drivable route's corridor: within half a sample spacing along
@@ -921,6 +922,7 @@ static func _i18_pass(r: Dictionary, limits: _Limits, stats: Dictionary) -> void
 	if not r[_Checks.FAIL].is_empty():
 		r[_Checks.FAIL][0] = "%s [I18 total: %s]" % [r[_Checks.FAIL][0], road_text]
 
+
 ## I18's edge road test inputs: {"query", "cursor", "hit", "road" (neutral surface id -> true), "up", "len"}, or
 ## {"why": reason} when [param query], the context's SurfaceSet or CourseBuildSettings is missing.
 static func i18_road_probe(ctx: Dictionary, query: Object) -> Dictionary:
@@ -1017,13 +1019,21 @@ static func _i18_metric(r: Dictionary, rt: CourseRuntime, course: _CourseData, l
 		var step: float = walk["step"]
 		var n: int = walk["n"]
 		var dw: float = step if i < n else float(walk["total"]) - step * (n - 1)
-		if dw > I18_MIN_PIECE_M and walk["line"] == "centre" and (i18_in_corner_window(stats["corners"], p)
-				or i18_in_corner_window(stats["corners"], walk["prev_p"])):
-			stats["corner_skipped"] += 1
-		elif dw > I18_MIN_PIECE_M:
-			_i18_ratio(r, course, limits, stats, walk, p, sec, ds / dw)
+		if dw > I18_MIN_PIECE_M:
+			if _i18_in_corner_step(stats, walk, p):
+				stats["corner_skipped"] += 1
+			else:
+				_i18_ratio(r, course, limits, stats, walk, p, sec, ds / dw)
 	walk["prev_s"] = s
 	walk["prev_p"] = p
+
+
+## Whether the I18 metric step of [param walk] ending at [param p] is skipped as a sharp-corner step: a centre
+## step whose end [param p] or start walk["prev_p"] lies in a window of stats["corners"] (i18_in_corner_window()).
+## Edge steps are never skipped.
+static func _i18_in_corner_step(stats: Dictionary, walk: Dictionary, p: Vector3) -> bool:
+	return walk["line"] == "centre" and (i18_in_corner_window(stats["corners"], p)
+			or i18_in_corner_window(stats["corners"], walk["prev_p"]))
 
 
 ## One I18 metric ratio [param m] at [param p] in sector [param sec]: on the centre line it widens the main metric
@@ -1043,6 +1053,7 @@ static func _i18_ratio(r: Dictionary, course: _CourseData, limits: _Limits, stat
 		if m > limits.sector_edge_metric_warn:
 			r[_Checks.WARN].append("route %s line %s at %s (Blender): sector %s edge ratio %.4f (over sector_edge_metric_warn %s)" % [
 					walk["route"], walk["line"], _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_edge_metric_warn])
+
 
 ## The sharp-corner windows of the authored main polyline [param main_line] (closed; ADR-0005 I18 v3.6): for each
 ## vertex whose horizontal turn (i18_vertex_turn_deg()) exceeds [param turn_deg], Vector3(x, z, radius) with the
