@@ -1,0 +1,21 @@
+#!/bin/bash
+# s10: AC9 tail: integration race + course_sector_coverage on the rebuilt test_track package, then fresh clone of HEAD.
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s10
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+cd /c/writechoice/Claude-Code-Game-Studios
+echo start > $O/b_status.txt
+until mkdir $L 2>/dev/null; do sleep 5; done
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/race --ignoreHeadlessMode --continue > $O/b_race.txt 2>&1; echo "race exit $?" >> $O/b_status.txt
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/course/course_sector_coverage_test.gd --ignoreHeadlessMode --continue > $O/b_coverage.txt 2>&1; echo "coverage exit $?" >> $O/b_status.txt
+rmdir $L
+D=$O/fc_$(date +%H%M%S)
+git clone -q . "$D" > $O/b_fresh.txt 2>&1
+mkdir -p "$D/addons/dogworks_core/bin" && cp addons/dogworks_core/bin/*.dll addons/dogworks_core/bin/build_hash.txt "$D/addons/dogworks_core/bin/"
+echo "clone $D at $(git rev-parse HEAD) + native dlls (gitignored build output)" >> $O/b_fresh.txt
+(cd "$D" && git status --short) >> $O/b_fresh.txt
+until mkdir $L 2>/dev/null; do sleep 5; done
+bash tools/ci/fresh_clone_import.sh "$D" >> $O/b_fresh.txt 2>&1
+echo "fresh_clone_import exit $?" >> $O/b_status.txt
+rmdir $L
+echo done >> $O/b_status.txt

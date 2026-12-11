@@ -1,0 +1,5 @@
+start
+race exit 0
+coverage exit 100
+fresh_clone_import exit 0
+done

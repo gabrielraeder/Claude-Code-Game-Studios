@@ -1,0 +1,66 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/course/course_sector_coverage_test.gd
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric STARTED
+track_sector_check --track=test_track --restore-corners=1 --metric-lo=0.9 --metric-hi=1.1 --outside-max=0.1 -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL usage: unknown argument --restore-corners=1 (usage: -- --track=<id>)
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric FAILED 634ms
+  Report:
+  Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL usage: unknown argument --restore-corners=1 (usage: -- --track=<id>)
+	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:45  Expecting:
+ 'PASS'
+ but was
+ 'PFASSIL'	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:48  Expecting to be greater than or equal:
+ 0.900000 but was 0.000000	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:49
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet STARTED
+track_sector_check --track=test_track --restore-corners=1 --metric-lo=1.0 --metric-hi=1.0 --outside-max=0.1 -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL usage: unknown argument --restore-corners=1 (usage: -- --track=<id>)
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet FAILED 441ms
+  Report:
+  Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL usage: unknown argument --restore-corners=1 (usage: -- --track=<id>)
+	at 'test_track_sector_check_fails_a_band_the_track_cannot_meet' in res://tests/integration/course/course_sector_coverage_test.gd:58  Expecting:
+ 'TRACK_SECTOR RESULT FAIL usage: unknown argument --restore-corners=1 (usage: -- --track=<id>)'
+ to start with
+ 'TRACK_SECTOR RESULT FAIL test_track metric'	at 'test_track_sector_check_fails_a_band_the_track_cannot_meet' in res://tests/integration/course/course_sector_coverage_test.gd:59
+
+Statistics: 2 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 102ms
+
+
+Overall Summary: 2 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (2/2)
+Total execution time: 1s 102ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2014/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2014/index.html
+Exit code: 100
+Run dispose test resources

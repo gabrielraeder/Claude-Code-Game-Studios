@@ -1,0 +1,9 @@
+clone /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s10/fc_060437 at 631a5005292b16019cccd5968cae6b627a0fa703 + native dlls (gitignored build output)
+FRESH_CLONE STATE .godot holds: global_script_class_cache.cfg 
+FRESH_CLONE IMPORT import_1_first exit 0
+FRESH_CLONE TRACK castle_circuit PASS TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2503 warn
+FRESH_CLONE TRACK test_track PASS TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 62 warn
+FRESH_CLONE STATE class cache present after the import
+FRESH_CLONE LOAD castle_circuit OK visual=yes
+FRESH_CLONE LOAD test_track OK visual=yes
+FRESH_CLONE RESULT PASS 2 track(s) baked by one --import and loaded (logs /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s10/fc_060437.fresh_clone_logs)
