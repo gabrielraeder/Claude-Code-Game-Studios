@@ -1,7 +1,7 @@
 ## Technical Debt Register
 
 Last updated: 2026-12-11
-Total items: 34 | Estimated total effort: not re-summed (2026-12-11; see the Effort column)
+Total items: 35 | Estimated total effort: not re-summed (2026-12-11; see the Effort column)
 
 | ID | Category | Description | Files | Effort | Impact | Priority | Status | Added | Sprint |
 |----|----------|-------------|-------|--------|--------|----------|--------|-------|--------|
@@ -39,3 +39,4 @@ Total items: 34 | Estimated total effort: not re-summed (2026-12-11; see the Eff
 | TD-032 | Documentation | Two doc comments in `tools/course_equivalence.gd` sit above the wrong functions (LP round 2 low finding; the file is a stamp input, so the move re-makes the retained runs) — from production/epics/core-rebuild/story-034-generator-course-equivalence.md | tools/course_equivalence.gd | S | Low | — | Open | 2026-12-11 | With TD-030 |
 | TD-033 | Test | The story 034 evidence stamp (`stamp()` in `tools/course_equivalence.gd`, and `stamp.txt`) hashes the code and data files but not the collision folders or the extracted input JSONs (`build/legacy_tracks/*.json`), so a changed extraction would not mark retained runs stale — from production/epics/core-rebuild/story-034-generator-course-equivalence.md | tools/course_equivalence.gd, production/qa/evidence/core-rebuild-story-034/stamp.txt | S | Med | — | Open | 2026-12-11 | Backlog |
 | TD-034 | Test | Dungeon Depths `mesh.step_up_road` WARN, newly visible now that a course builds (D14): 6 of 24452 off-line road samples step more than 0.5 m, up to 8.163 m (main sample 17, lateral -7 m; also 411, 700 x2, 927). Find whether they are reachable road edges or overpass and wall seams; the tripwire `DUNGEON_WARNS` pins only the WARN name, not the count (QL-TEST-COVERAGE D14 advisory 3) — from production/epics/core-rebuild/story-034-generator-course-equivalence.md | tests/integration/course/mesh_track_check_test.gd, Dungeon track data | M | Med | — | Open | 2026-12-11 | Story 061 |
+| TD-035 | Dependency | `.github/workflows/fresh-clone-import.yml` pins `GODOT_TAG: 4.8-beta3`, duplicating `docs/engine-reference/godot/VERSION.md` and the `C:/Godot/...beta3` tool defaults; move all of them together when 4.8 stable is pinned (`/setup-engine refresh`). Actions are pinned by version tag, not commit SHA (no project convention) — from production/epics/core-rebuild/story-041-fresh-clone-import-and-test-track.md (LP12, kept by the owner 2026-12-11) | .github/workflows/fresh-clone-import.yml, docs/engine-reference/godot/VERSION.md, tools/*.sh defaults | S | Low | — | Open | 2026-12-11 | At 4.8 stable |

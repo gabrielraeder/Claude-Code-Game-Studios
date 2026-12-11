@@ -1,12 +1,12 @@
 # Story 041: Fresh-clone import (NV-15) and a Blender test track end to end
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Review
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-06
+> **Last Updated**: 2026-12-11
 
 ## Context
 
@@ -107,3 +107,16 @@ Three reviews (lead-programmer LP1-LP14, QA lead G1-G8, engine 1-12). Each decis
 Every criterion is met except the "in CI" part of AC1 (G2 above). Status is In Review, not Complete, until the owner either pushes and runs `.github/workflows/fresh-clone-import.yml` once (then retain its log under `production/qa/evidence/core-rebuild-story-041/ci/`), or accepts a rewording of AC1 (a scope change). Then `/story-done` closes it.
 
 **G2 met on GitHub (2026-12-11, coordinator).** The owner authorized the push on 2026-12-11. The first GitHub runs exposed three faults, fixed in order: a BEL byte made the workflow file unparseable (5ae71004); the clean-clone check refused the `extension_list.cfg` seed that `tools/build_native.sh` writes (89575032, regression test watched failing first); the committed Castle `.glb` and then `test_track` failed the new story 069 import rules (story 069 D9-D12). Run 48751352343 on e5621d9e (windows-latest, push) concluded **success**: `FRESH_CLONE RESULT PASS 2 track(s) baked by one --import and loaded; 5 guard checks pass` (Castle `TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2503 warn`; test_track `PASS 0 fail, 0 not assessed, 62 warn`). Logs: `production/qa/evidence/core-rebuild-story-041/ci/github_run_48751352343.log.txt` (pass), `github_run_48722003209.log.txt` (the earlier Castle failure). AC1 is met as written; the story waits only for the owner's `/story-done` close.
+
+## Completion Notes
+**Completed**: 2026-12-11
+**Criteria**: all passing; AC1's "in CI" met by GitHub run 48751352343 (success, `ci/github_run_48751352343.log.txt`)
+**Deviations**: advisory: `GODOT_TAG: 4.8-beta3` in the workflow duplicates the VERSION.md pin and must move with it at 4.8 stable (TD-035); drift_t3 and wall_impact shots do not complete on the test track for track reasons (kept call 3)
+**Test Evidence**: `tests/integration/pipeline/fresh_clone_import_test.gd`, `tests/integration/drive_test/drive_test_package_test.gd`, `production/qa/evidence/core-rebuild-story-041/` (README, `revise/`, `ci/`)
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW LP1-LP14), qa-lead (QL-TEST-COVERAGE G1-G8) and the engine specialist, 2026-12-06; findings fixed or accepted in the Revise section; the CI fixes 5ae71004 and 89575032 came after the reviews (89575032 with a regression test watched failing first)
+
+## Calls beyond the design
+- The CI workflow pins the editor as `GODOT_TAG: 4.8-beta3`, duplicating the version pin; both move together at 4.8 stable; GitHub actions pinned by version tag, not commit SHA (`.github/workflows/fresh-clone-import.yml`) · kept 2026-12-11
+- The clean-clone check accepts the `extension_list.cfg` seed that `tools/build_native.sh` writes (`tools/ci/fresh_clone_import.sh`, 89575032) · kept 2026-12-11
+- On the test track the drift and wall-impact shots time out for track reasons (no inner wall at corner 1, no wall on the start straight) and are not captured; the drive shot is (`revise/drive/`) · kept 2026-12-11
+- The `@tool` marks stay required (ADR-0005 NV-7, `proposals/adr-0005-nv7-tool-marks-required.md`) · kept 2026-12-11
