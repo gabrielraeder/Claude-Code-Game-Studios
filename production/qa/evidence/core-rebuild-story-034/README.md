@@ -166,7 +166,9 @@ unchanged.
   4.078 m, solo 2.308 / 2.713 m, laps exact); **Dungeon still FAILs at 0.001 m**
   (`lanes/d6/oracle_dungeon_lines.txt`), so the gates overlap the other lane's corridor outright and, per D6, nothing
   further was tried. Dungeon's equivalence of record stays the 61d5ab9d + D5 measurement
-  (`lanes/equivalence_suite_d5.txt`, `oracle/`): `git diff 61d5ab9d HEAD -- native/` is empty and `src/core/` changed
+  (`lanes/equivalence_suite_d5.txt`, `oracle/`; superseded by D8 Q1, below): `git diff 61d5ab9d HEAD -- native/` was
+  empty at aed2742d; since d2b66f0e it is comments only (two hunks in `course_tables.h`, one in `course_tables.cpp`, no
+  code line: `lanes/native_diff_61d5ab9d_head.txt`, measured at f6f9716c) and `src/core/` changed
   only in dc55cef3's CourseBuilder check and its setting (`lanes/d6/native_runtime_diff_61d5ab9d_head.txt`).
 - Dungeon gates for story 061 (d), lane_key_separation FAIL at 2.0 m and at 0.001 m:
 
@@ -257,3 +259,70 @@ The worktree loaded the dogworks_core DLL copied from the main checkout, built f
 
 **Q3 (AC2 bots).** AC2's tolerance gate covers the solo traces only; bot traces are classified by diagnosis (branch
 analysis above), not gated. The coordinator puts "solo-only tolerance" to the owner.
+
+## D8 QA-lead items Q1-Q4 (2026-12-11, agent 7; coordinator decision D8, for owner review)
+
+**Q1 freshness.** `tools/course_equivalence.gd` `stamp()` records the run's inputs as res:// path -> SHA-256 of the
+file's text with carriage returns removed (so the CRLF main checkout and an LF worktree stamp alike): every `.h`/`.cpp`
+in `native/src/course/`, every `.gd` in `src/core/course/`, `tools/course_equivalence.gd`, `tools/legacy_test_bake.gd`,
+`tools/parity/course_equivalence.json` and `assets/data/core/course_build_settings.tres` (22 files). The oracle writes
+it to `summary.json`, `--three-laps` to `three_laps_<track>.json`. In `generator_course_equivalence_test.gd`,
+`_assert_fresh` fails "stale evidence" when the input set or any hash differs from the files now; every real-track
+test reads the newest run per track (`RUN_DIR`, `THREE_LAPS_RUN_DIR`) through it.
+
+- **Runs** (clean worktree at f6f9716c + the stamp edit; `run_header.txt` and `exits.txt` in each directory; logs kept
+  as `*.log.txt` because `*.log` is gitignored):
+  - `lanes/fresh_head/oracle/` (normal, exit 1): Castle builds, 27 lines, none FAIL; bots 4.078 m, solo 2.308 / 2.713 m,
+    laps exact: the same numbers as the run of record. Dungeon's only bad line is `FAIL lane_key_separation` at the
+    five D6 key gates, so no Dungeon course.
+  - `lanes/fresh_head/oracle_measure/` (`--measure-despite=lane_key_separation`, exit 1): Castle the same; Dungeon's
+    relaxed build (0.001 m) still FAILs, at the same five gates.
+  - `lanes/fresh_head/three_laps/` (Castle AC10, exit 0): laps 1, 2, 3, 4; rejected_crossings 0; no distance decrease.
+  - `lanes/fresh_dungeon_d6/` (D6): the same worktree with only `src/core/course/course_builder.gd`,
+    `course_build_settings.gd` and `assets/data/core/course_build_settings.tres` checked out from 61d5ab9d (before
+    dc55cef3), the current native and the current tools. The current tool parses and runs against the old
+    CourseBuildSettings (`--import` then parse exit 0; the relaxed path is not reached because Dungeon builds there).
+    Oracle `--tracks=dungeon_depths` exit 0: 25 lines, none FAIL; bots 18.528 m, solo 2.255 / 0.709 m, laps exact
+    (the same numbers as the run of record).
+- **Guard.** For Dungeon's run, `ACCEPTED` lists exactly those three files at their 61d5ab9d hashes (`D6_BUILDER_FILES`;
+  the stamps the run wrote equal the hashes computed with `git show 61d5ab9d:<path> | tr -d '\r' | sha256sum`). Any
+  other difference, or those files at any other content, is "stale evidence". Castle accepts nothing.
+- **Story-061 tripwire.** `test_real_tracks_at_head_dungeon_fails_only_lane_key_separation_at_the_story_061_gates`
+  reads the HEAD run (fresh, nothing accepted): Castle builds, Dungeon does not, Dungeon has exactly one FAIL /
+  NOT_ASSESSED line, it is `lane_key_separation`, and its [fork, key gate] pairs are exactly
+  [36, 38], [36, 188], [36, 204], [144, 175], [144, 260]. When story 061 changes them the test goes red.
+- **Native since 61d5ab9d:** comments only (`lanes/native_diff_61d5ab9d_head.txt`: two hunks in `course_tables.h`,
+  one in `course_tables.cpp`, from d2b66f0e). The earlier "`git diff 61d5ab9d HEAD -- native/` is empty" sentence
+  (D6 section) is corrected to say so.
+- **Mutants** (`lanes/mutation_q1/`, `exits.txt`): MQ1 a stamp input changes after the runs (a comment appended to
+  `src/core/course/course_data.gd`); MQ2 a wrong accepted D6 hash for `course_builder.gd`; MQ3 the tripwire list
+  without [144, 260]. All three KILLED, each run exit 100: MQ1 fails all six real-track stamp tests (11 failures);
+  MQ2 fails the five that read the Dungeon D6 run; MQ3 fails only the story-061 tripwire test. Restored: 13/13 PASS.
+
+**Q2 AC10 Dungeon.** `lanes/fresh_dungeon_d6/three_laps/three_laps_dungeon_depths.json` (exit 0): laps 1, 2, 3, 4 at
+the crossings, rejected_crossings 0, distance never decreases; stamp and `run_header.txt` retained.
+`test_real_tracks_three_main_line_laps_give_laps_one_to_four` now reads Castle from `lanes/fresh_head/three_laps/` and
+Dungeon from `lanes/fresh_dungeon_d6/three_laps/`, each through `_assert_fresh`.
+
+**Q3 mine_rail maxima** (`analysis/q3_geo.py` on the fresh Dungeon ticks, `lanes/q3/q3_geo.txt`). Kart 2 tick 1405 at
+(-73.173, 1.067, 341.754): the nearest road is mine_rail (0.121 m away), geometric s 533.638; ours 533.658 (0.020 m from
+it), golden 515.365 (18.273 m from it). Kart 3 tick 1461: nearest mine_rail (1.179 m), geometric s 534.801; ours 534.820
+(0.019 m), golden 516.292 (18.509 m). On main the kart is 8.2 to 8.5 m from the line. Both maxima are frozen-side.
+
+**Q4 fixture.** `tests/integration/course/course_fixture_docs.gd` `CHECKPOINT_FRACTIONS` is [0.2, 0.49, 0.8] (D6), and
+the equivalence suite uses that file instead of its own copy (the copy was identical apart from 0.45 / 0.49). Same
+numbers, re-measured in the gate run: suite 13/13 PASS (`lanes/gates_d8/equivalence_suite.txt`).
+`mesh_track_check_test.gd` (`lanes/gates_d8/mesh_track_check_test.txt`): 25 of 27 PASS, every fixture case included;
+the two failures are the real-track cases `test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs`
+and `test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs`, both "stale evidence: builder
+changed since the run of record" (story 035's retained outputs predate dc55cef3; owned by 069 / 035).
+
+**Gates** (`lanes/gates_d8/`, worktree at f6f9716c + this change; `exits.txt`): parse 0; equivalence suite 0 (13/13);
+`tests/unit/course` 0; course bench 0; `build_native.sh --check` 0; `core_greps.sh` 0; mesh_track_check_test 100 (above);
+`regression.sh` 1: RESULT FAIL 2 of 11, track_check_mesh Castle (mesh.slope, route main sample 767) and Dungeon
+(builder.lane_key_separation, D6 / story 061); every other check PASS, trace compare IDENTICAL on every golden trace
+(not re-captured). `tests/unit/race/race_sim_drive_wiring_test.gd` 39/39 PASS, including
+`test_scripted_run_matches_the_golden_hash_of_this_machine` (golden
+49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged, `golden_hash_test.txt`). The suite also
+passes 13/13 in the main checkout, with story 069's uncommitted files present (none is a stamp input):
+`equivalence_suite_main_checkout.txt`.

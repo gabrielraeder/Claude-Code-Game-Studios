@@ -1,0 +1,129 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/course/mesh_track_check_test.gd
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_track_passes_with_builder_and_mesh_lines STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_track_passes_with_builder_and_mesh_lines PASSED 10s 620ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_rise_over_probe_lift_fails_and_names_the_sample STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_rise_over_probe_lift_fails_and_names_the_sample PASSED 7ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_of_exactly_probe_lift_passes STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_of_exactly_probe_lift_passes PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_road_verdict_is_the_config_key STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_road_verdict_is_the_config_key PASSED 8ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_limit_is_the_smallest_vehicle_probe_lift STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_limit_is_the_smallest_vehicle_probe_lift PASSED 9ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_not_assessed_without_a_slope_field STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_not_assessed_without_a_slope_field PASSED 8ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_shipped_slope_field_is_picked_up_from_the_core_limits STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_shipped_slope_field_is_picked_up_from_the_core_limits PASSED 9ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_field_in_data_is_picked_up_and_checked STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_field_in_data_is_picked_up_and_checked PASSED 6ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_measured_against_the_route_up STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_measured_against_the_route_up PASSED 6ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_parse_args_refuses_bad_values_and_unknown_flags STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_parse_args_refuses_bad_values_and_unknown_flags PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_mover_hits_and_off_road_lanes_are_not_ground_samples STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_mover_hits_and_off_road_lanes_are_not_ground_samples PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_load_check_fails_on_gate_0_out_of_group_0 STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_load_check_fails_on_gate_0_out_of_group_0 PASSED 20s 830ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_span_next_and_hint_arrays_fail_on_inconsistent_tables STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_span_next_and_hint_arrays_fail_on_inconsistent_tables PASSED 10s 555ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_route_tables_fail_on_a_short_table STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_route_tables_fail_on_a_short_table PASSED 21s 415ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_key_groups_warns_below_three_and_passes_at_three STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_key_groups_warns_below_three_and_passes_at_three PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_warns_over_25_m STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_warns_over_25_m PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_of_exactly_25_m_passes STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_of_exactly_25_m_passes PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_at_the_limit_passes_and_just_over_warns STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_at_the_limit_passes_and_just_over_warns PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_warns_over_45_deg STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_warns_over_45_deg PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_follows_main_at_a_fork STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_follows_main_at_a_fork PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_moves_forward_and_warns_when_short STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_moves_forward_and_warns_when_short PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_removed_gate_copy_fails STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_removed_gate_copy_fails PASSED 10s 419ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_stripped_gate_copy_passes_the_builder STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_stripped_gate_copy_passes_the_builder PASSED 10s 409ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes PASSED 21s 518ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs FAILED 24ms
+  Report:
+  stale evidence: castle_circuit: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:594  Expecting:
+ 27
+ but was
+ 25	at 'test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:598  stale evidence: dungeon_depths: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:594  Expecting:
+ 27
+ but was
+ 25	at 'test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:598
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs FAILED 34ms
+  Report:
+  stale evidence: castle_circuit_remove_gate: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:613  stale evidence: castle_circuit_ledge: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:613  stale evidence: castle_circuit_remove_gate_stripped: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:619
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines PASSED 5ms
+
+Statistics: 27 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1min 46s 97ms
+
+
+Overall Summary: 27 test cases | 0 errors | 7 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (27/27)
+Total execution time: 1min 46s 97ms
+ Open XML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_17/results.xml
+Open HTML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_17/index.html
+Exit code: 100
+Run dispose test resources

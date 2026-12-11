@@ -1,0 +1,38 @@
+git diff 61d5ab9d 3f690442 -- native/ src/core/ tools/course_equivalence.gd tools/legacy_test_bake.gd tools/parity/course_equivalence.json assets/data/core/course_build_settings.tres (--stat), then the native/ hunks
+ assets/data/core/course_build_settings.tres |   1 +
+ native/src/course/course_tables.cpp         |   2 +
+ native/src/course/course_tables.h           |   5 +-
+ src/core/course/course_build_settings.gd    |   8 +-
+ src/core/course/course_builder.gd           | 196 +++++++++++++++++++++++++++-
+ tools/course_equivalence.gd                 |  32 +++--
+ 6 files changed, 232 insertions(+), 12 deletions(-)
+
+diff --git a/native/src/course/course_tables.cpp b/native/src/course/course_tables.cpp
+index 5d06413d..8b46fa15 100644
+--- a/native/src/course/course_tables.cpp
++++ b/native/src/course/course_tables.cpp
+@@ -1072,6 +1072,8 @@ void step_progress(const CourseTables &p_c, const ProgressTuning &p_tuning, Prog
+ 		// Step 2b runs whether or not the kart is off course: a kart held off course on one lane but inside another lane's
+ 		// corridor is recovered here, with no search and nothing credited. Otherwise step 3's searches run as before.
+ 		eval_sector(p_c, r_st.gate, r_st.link, point, e);
++		// lane_reassign moves the cursor to X even when X's outside is still beyond lost_distance: the kart then stays off
++		// course, s and distance stay held, and step 3's searches run from X.
+ 		if (lane_reassign(p_c, r_st, point, e) && e.outside <= p_tuning.lost_distance) {
+ 			r_st.off_course = false;
+ 		} else {
+diff --git a/native/src/course/course_tables.h b/native/src/course/course_tables.h
+index 24b47f45..fa801d6b 100644
+--- a/native/src/course/course_tables.h
++++ b/native/src/course/course_tables.h
+@@ -92,8 +92,9 @@ struct CourseTables {
+ 	/// CourseData. A sector id is its CSR index into `next` (next_start[gate] + link), so ascending ids are ascending
+ 	/// (gate, link). Per sector id: its start gate.
+ 	std::vector<int32_t> sector_gate;
+-	/// Per fork (a gate with two or more next links), ascending gate: the gate, its merge (-1 when no merge is reached before
+-	/// group 0: no lanes) and its first lane index (fork_count + 1 starts; a fork with no merge has none).
++	/// Per fork (a gate with two or more next links), ascending gate: the gate, its merge (the first gate every path from the
++	/// fork reaches; -1 when no gate, a group-0 gate included, is reached by every path: no lanes) and its first lane index
++	/// (fork_count + 1 starts; a fork with no merge has none).
+ 	std::vector<int32_t> fork_gate;
+ 	std::vector<int32_t> fork_merge;
+ 	std::vector<int32_t> fork_lane_start;

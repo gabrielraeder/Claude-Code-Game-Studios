@@ -82,6 +82,13 @@
 - `tools/course_equivalence.gd`: writes fork_lanes; D6 lane_key_separation in RELAXABLE.
 - `production/qa/evidence/core-rebuild-story-034/lanes/`: d4, d5, d6, three_laps (AC10 at HEAD), mutation (M1-M4), gates; `stamp.txt`.
 
+*D8 Q1-Q4 (agent 7):*
+
+- `tools/course_equivalence.gd`: `stamp()` (input hashes) written to `summary.json` and `three_laps_<track>.json`.
+- `tests/integration/course/generator_course_equivalence_test.gd`: uses `course_fixture_docs.gd`; real-track tests read the newest run per track through `_assert_fresh` (D6 builder files accepted for Dungeon only); story-061 tripwire test.
+- `tests/integration/course/course_fixture_docs.gd`: `CHECKPOINT_FRACTIONS` [0.2, 0.49, 0.8] (D6).
+- `production/qa/evidence/core-rebuild-story-034/`: `lanes/fresh_head/`, `lanes/fresh_dungeon_d6/`, `lanes/q3/`, `lanes/mutation_q1/`, `lanes/gates_d8/`, `lanes/native_diff_61d5ab9d_head.txt`, `analysis/q3_geo.py`.
+
 ## QA Test Cases
 
 *N/A — QL-STORY-READY not run in this autonomous drafting pass; implement against the Acceptance Criteria above.*
@@ -93,6 +100,7 @@
 **Story Type**: Integration
 **Required evidence**: `tests/integration/course/generator_course_equivalence_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-034/`
 **D8 (2026-12-11)**: lane unit tests 37/37; mutants M1, M3, M5 (no off-course re-assignment) and M6 (tie `<=`) each killed by a named test (`lanes/mutation_d8/`). Performance: fork bench p95 22 us per tick (gate run; 37 us first run) against the 150 us race-logic row; step 2b scans O(sectors in other lanes) only while outside the corridor and inside the span. See the evidence README "D8 review fixes".
+**D8 Q1-Q4 (2026-12-11)**: every real-track test reads a stamped run and fails "stale evidence" on a changed input (Castle: `lanes/fresh_head/` at HEAD; Dungeon: `lanes/fresh_dungeon_d6/`, HEAD with only the pre-dc55cef3 builder files, D6). Dungeon AC10 PASS on that setup (laps 1-4, 0 rejected, no decrease). Story-061 tripwire: Dungeon at HEAD FAILs only lane_key_separation at fork 36 gates 38/188/204 and fork 144 gates 175/260. Suite 13/13; guard mutants MQ1-MQ3 killed; Q3 geometric check: ours 0.02 m from the mine_rail nearest point, golden 18.3 / 18.5 m. See the evidence README "D8 QA-lead items Q1-Q4".
 **Status**: [x] Created and run. At HEAD + D6: equivalence suite 12/12 PASS (`lanes/d6/equivalence_suite_d6b.txt`); lane unit tests in `tests/unit/course/course_progress_test.gd` 35/35; mutants M1-M4 each killed by a named test (`lanes/mutation/`); AC10 Castle at HEAD in `lanes/three_laps/`; Dungeon AC10 not runnable at HEAD (D6, story 061); gates in `lanes/gates/` (see the evidence README "Fork lanes: AC10, mutation, gates").
 
 ---

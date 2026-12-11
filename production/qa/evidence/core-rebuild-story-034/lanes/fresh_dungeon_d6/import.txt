@@ -1,0 +1,178 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Inicialização do Projeto (5 steps)
+[   0% ] first_scan_filesystem | Escaneando estrutura de arquivos...
+[  16% ] first_scan_filesystem | Carregando nomes de classe globais...
+[  33% ] first_scan_filesystem | Verificando GDExtensions...
+[  50% ] first_scan_filesystem | Criando scripts autoload...
+[  66% ] first_scan_filesystem | Inicializando plugins...
+[  83% ] first_scan_filesystem | Iniciando escaneamento de arquivos...
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started Registrando classes globais... (3 steps)
+[   0% ] update_scripts_classes | CourseBuilder
+[  25% ] update_scripts_classes | CourseBuildSettings
+[  50% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] reimport | Started (Re)Importando Recursos (1 steps)
+[   0% ] reimport | Preparando arquivos para reimportação...
+[   0% ] reimport | Executando operações pré-reimportação...
+[   0% ] preload_reimporting_scene | Started Preparando cenas para recarregamento (1 steps)
+[   0% ] preload_reimporting_scene | Analisando cena [vazio]
+[  50% ] preload_reimporting_scene | Preparação concluída.
+[ DONE ] preload_reimporting_scene
+
+[   0% ] reimport | castle_circuit.glb
+[   0% ] import | Started Importar Cena (104 steps)
+[   0% ] import | Importando Cena...
+[   1% ] import | Executando Script Personalizado...
+TRACK_IMPORT PASS I1 Origin: 2173 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'castle_circuit' equals the folder
+TRACK_IMPORT PASS I3 Fields: 2162 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 2173 nodes and their vertices within +-2000 m; collision extent 438.8 m
+TRACK_IMPORT PASS I5 Ids known: 1677 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 10 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 2162 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 60149 ground triangles face up
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 296 at (-86.797, -187.369, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 297 at (-86.808, -187.349, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 298 at (-91.479, -184.126, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 299 at (-91.496, -184.138, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 310 at (-91.483, -175.520, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 311 at (-91.472, -175.542, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 312 at (-86.807, -178.748, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 313 at (-86.790, -178.739, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 352 at (-91.656, -185.273, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 353 at (-91.634, -185.256, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 354 at (-87.534, -188.902, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 355 at (-87.529, -188.925, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 382 at (-86.802, -178.941, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 383 at (-86.819, -178.965, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 416 at (-92.051, -179.525, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 417 at (-92.068, -179.515, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1229 at (26.098, -68.744, 0.360) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1230 at (26.027, -68.734, 1.269) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1231 at (25.885, -68.713, 0.359) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1232 at (25.671, -68.681, 0.358) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: ... and 2321 more
+TRACK_IMPORT WARN I10 Required empties: no item_box empty
+TRACK_IMPORT PASS I11 Probe: probe at (9.000, -0.000, 2.224) (Blender) hits surface id 0 within 2.0 m
+TRACK_IMPORT PASS I12 Triangle budget: 87351 collision triangles (ground 60149, walls 27202); visual 82 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 5 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 2174 nodes, none a collision or navigation node
+TRACK_IMPORT PASS I15.input_authoring 253 gate(s), 4 route(s), 229 respawn(s)
+TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+TRACK_IMPORT PASS I15.input_settings valid
+TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 5 mover(s)
+TRACK_IMPORT PASS I15.gate_fields 253 gate(s)
+TRACK_IMPORT PASS I15.next_links 256 link(s)
+TRACK_IMPORT PASS I15.respawn_links 253 gate(s) name a respawn, 229 respawn(s)
+TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+TRACK_IMPORT PASS I15.key_agreement 250 group(s) agree
+TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [46, 88, 132, 172, 214, 256, 298, 338, 378] once each
+TRACK_IMPORT PASS I15.gate_sectors 256 sector(s) within 0.010 m
+TRACK_IMPORT PASS I15.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+TRACK_IMPORT PASS I15.areas 0 area(s)
+TRACK_IMPORT PASS I15.routes 4 route(s), 1423 sample(s) every 1.000 m, 9 span(s)
+TRACK_IMPORT PASS I15.respawn_progress 253 gate(s): no respawn is ahead of its gate
+TRACK_IMPORT PASS I15.respawn_line 253 gate(s): no respawn lies across the line from its gate
+TRACK_IMPORT PASS I15.respawn_ground 229 respawn(s) on road ground, none on a pad or ramp
+TRACK_IMPORT PASS I15.respawn_clear 229 respawn(s) clear of 0 area(s) and 5 mover(s)
+TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+TRACK_IMPORT PASS I15.respawn_drop 203 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 35.000 m after the line
+TRACK_IMPORT FAIL I16 Climbable: ground_road surface 0 triangle 29231 at (-100.847, -162.494, 5.522) (Blender): ground slope 31.3 deg over ground_max_slope_deg 26.5 and 0.585 m tall (over max_step_up 0.5 m) inside the corridor of route main at sample 759; put it on the wall layer
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (30.739, -112.847, 0.626) (Blender): 0.764 m outside sector 224>225 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (31.221, -112.979, 0.626) (Blender): 1.201 m outside sector 224>225 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (31.239, -113.295, 0.625) (Blender): 1.146 m outside sector 224>225 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (30.977, -113.721, 0.625) (Blender): 0.790 m outside sector 224>225 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (33.071, -117.009, 0.619) (Blender): 0.663 m outside sector 225>226 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (33.561, -116.913, 0.619) (Blender): 1.034 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (34.052, -116.816, 0.618) (Blender): 1.377 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (34.529, -116.666, 0.618) (Blender): 1.759 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (35.005, -116.514, 0.617) (Blender): 2.143 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (35.464, -116.319, 0.617) (Blender): 2.555 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (35.910, -116.094, 0.616) (Blender): 2.988 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (36.354, -115.863, 0.616) (Blender): 3.428 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (36.789, -115.617, 0.615) (Blender): 3.880 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (37.225, -115.391, 0.614) (Blender): 4.324 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (37.664, -115.630, 0.613) (Blender): 4.423 m outside sector 226>227 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (38.114, -115.847, 0.612) (Blender): 4.487 m outside sector 227>228 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (38.576, -116.040, 0.611) (Blender): 4.470 m outside sector 227>228 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (39.040, -116.226, 0.610) (Blender): 4.461 m outside sector 227>228 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (39.505, -116.409, 0.609) (Blender): 4.457 m outside sector 227>228 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route drawbridge line left at (39.971, -116.590, 0.609) (Blender): 4.456 m outside sector 227>228 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: ... and 585 more
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (28.566, -111.623, 0.500) (Blender): sector 224>225 edge ratio 22.2552 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (29.835, -113.777, 0.500) (Blender): sector 224>225 edge ratio 1.7296 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (30.089, -114.208, 0.500) (Blender): sector 224>225 edge ratio 1.7671 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (30.342, -114.639, 0.500) (Blender): sector 225>226 edge ratio 1.7975 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (30.596, -115.070, 0.500) (Blender): sector 225>226 edge ratio 1.7882 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (25.277, -136.448, 0.500) (Blender): sector 39>40 edge ratio 1.7072 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (28.183, -137.778, 0.500) (Blender): sector 40>41 edge ratio 1.9186 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (31.219, -138.600, 0.500) (Blender): sector 41>42 edge ratio 2.0438 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (31.550, -138.975, 0.500) (Blender): sector 41>42 edge ratio 2.1830 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (31.917, -139.273, 0.500) (Blender): sector 41>42 edge ratio 2.0553 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (33.375, -139.382, 0.500) (Blender): sector 42>43 edge ratio 1.9429 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (33.761, -139.700, 0.500) (Blender): sector 42>43 edge ratio 2.3529 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (34.151, -140.012, 0.500) (Blender): sector 42>43 edge ratio 2.3590 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (34.558, -140.302, 0.500) (Blender): sector 43>44 edge ratio 2.3588 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (34.969, -140.588, 0.500) (Blender): sector 43>44 edge ratio 2.3471 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (35.400, -140.841, 0.500) (Blender): sector 43>44 edge ratio 2.3451 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (35.833, -141.092, 0.500) (Blender): sector 43>44 edge ratio 2.3497 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (36.301, -140.983, 0.500) (Blender): sector 44>45 edge ratio 1.7418 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (36.775, -140.823, 0.500) (Blender): sector 44>45 edge ratio 1.7382 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (37.248, -140.678, 0.500) (Blender): sector 44>45 edge ratio 1.8605 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: ... and 138 more
+TRACK_IMPORT RESULT FAIL 606 fail, 0 not assessed, 2500 warn
+[ DONE ] import
+
+ERROR: Condition "f.is_null()" is true. Continuing.
+   at: get_multiple_md5 (core/io/file_access.cpp:967)
+[  50% ] reimport | Finalizando Importação de Recursos...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importando Recursos (1 steps)
+[   0% ] reimport | Executando operações pós-reimportação...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Carregando editor (5 steps)
+[   0% ] loading_editor_layout | Carregando layout do editor...
+[  16% ] loading_editor_layout | Carregando abas...
+[ DONE ] loading_editor_layout
+
+ERROR: 10 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 11 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 11 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 2195 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

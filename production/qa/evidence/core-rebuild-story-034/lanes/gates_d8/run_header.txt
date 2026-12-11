@@ -1,0 +1,6 @@
+worktree HEAD f6f9716ccd6864e2e77b1649693170a41ac5a104; 2026-12-11T07:42:09Z
+git status --short src tests tools native assets/data/core (agent 7 edits; surface_params.cpp = main's CRLF bytes):
+ M native/src/drive/surface_params.cpp
+ M tests/integration/course/course_fixture_docs.gd
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tools/course_equivalence.gd

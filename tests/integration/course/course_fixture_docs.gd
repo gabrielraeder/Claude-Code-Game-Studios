@@ -2,8 +2,7 @@ extends RefCounted
 ## Shared course fixtures for the tests/integration/course suites: the stadium fixture in the extractor's JSON format
 ## (two 130 m straights, the line on the first, a branch off the back straight over a checkpoint), as baked by
 ## tools/legacy_test_bake.gd. Moved here from story 034's generator_course_equivalence_test.gd so that story 035's suite
-## does not preload another suite (story 035 review LP11). Story 034's suite still holds its own copy (it is Blocked;
-## its revise should switch to this file).
+## does not preload another suite (story 035 review LP11). Story 034's suite uses this file (coordinator decision D8 Q4).
 ## [codeblock]
 ## const Docs = preload("res://tests/integration/course/course_fixture_docs.gd")
 ## var doc: Dictionary = Docs.fixture_doc()
@@ -32,8 +31,11 @@ const BRANCH_BULGE: float = 16.0
 const BRANCH_SAMPLES: int = 41
 const BRANCH_HALF: float = 3.0
 const BRANCH_WALL: float = 4.0
-## Checkpoints at these fractions of the lap; the second lies on the back straight between the branch mouths.
-const CHECKPOINT_FRACTIONS: Array[float] = [0.2, 0.45, 0.8]
+## Checkpoints at these fractions of the lap; the second lies on the back straight between the branch mouths, at the
+## branch apex (main x about 74.5 m, branch fraction about 0.51; the mouths are x = 110 and 40), so both of its key gates,
+## moved back lane_key_margin_m, are clear of the other lane's corridor (ADR-0004 v3.5 section 13, CourseBuilder
+## lane_key_separation; story 034 coordinator decision D6: was 0.45, 18 m past the fork mouth, which FAILs that check).
+const CHECKPOINT_FRACTIONS: Array[float] = [0.2, 0.49, 0.8]
 ## Frozen-format scalars of the fixture.
 const GROUND_Y: float = -0.05
 const LEVEL_SEPARATION: float = 3.0

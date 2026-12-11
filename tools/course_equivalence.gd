@@ -57,6 +57,12 @@ const MEASURE_LANE_KEY_MARGIN_M: float = 0.001
 ## Check ids --measure-despite may relax.
 const RELAXABLE: PackedStringArray = ["first_corner", "lane_key_separation"]
 ## Percentiles reported.
+## Freshness stamp (story 034 coordinator decision D8 Q1): every file in these directories (with these extensions) and
+## these files are the inputs of a run; stamp() hashes them into summary.json and three_laps_<track>.json, and the
+## equivalence suite fails "stale evidence" when one changed since the run.
+const STAMP_DIRS: Dictionary = {"res://native/src/course": ["h", "cpp"], "res://src/core/course": ["gd"]}
+const STAMP_FILES: PackedStringArray = ["res://tools/course_equivalence.gd", "res://tools/legacy_test_bake.gd", TOLERANCE_PATH,
+		"res://assets/data/core/course_build_settings.tres"]
 const P95: float = 0.95
 const P99: float = 0.99
 
@@ -111,7 +117,7 @@ func _run() -> int:
 		print("FAIL course_equivalence: core registries or CourseTuning do not load")
 		return 1
 	var failures: int = 0
-	var summary: Dictionary = {"tolerance_m": tolerance, "tracks": {}}
+	var summary: Dictionary = {"tolerance_m": tolerance, "stamp": stamp(), "tracks": {}}
 	for id in tracks:
 		var doc: Dictionary = Bake.load_doc(in_dir.path_join("%s.json" % id))
 		if doc.is_empty():
@@ -238,6 +244,29 @@ static func plain_lanes(table: Array) -> Array:
 
 
 ## True when every id of [param ids] is in RELAXABLE.
+## The input stamp of a run: res:// path -> SHA-256 of the file's text with carriage returns removed (a CRLF and an LF
+## checkout of the same source stamp alike), for every STAMP_DIRS file and every STAMP_FILES file ("missing" when absent).
+## [codeblock]
+## var now: Dictionary = Oracle.stamp()
+## var stale: bool = now != recorded_stamp
+## [/codeblock]
+static func stamp() -> Dictionary:
+	var paths: PackedStringArray = STAMP_FILES.duplicate()
+	for dir_path: String in STAMP_DIRS.keys():
+		var dir: DirAccess = DirAccess.open(dir_path)
+		if dir == null:
+			paths.append(dir_path)
+			continue
+		for f in dir.get_files():
+			if (STAMP_DIRS[dir_path] as Array).has(f.get_extension()):
+				paths.append(dir_path.path_join(f))
+	paths.sort()
+	var out: Dictionary = {}
+	for p in paths:
+		out[p] = FileAccess.get_file_as_string(p).replace("\r", "").sha256_text() if FileAccess.file_exists(p) else "missing"
+	return out
+
+
 static func _relaxable(ids: PackedStringArray) -> bool:
 	for i in ids:
 		if not RELAXABLE.has(i):
@@ -424,7 +453,7 @@ static func run_three_laps(in_dir: String, track: String, run_path: String, out_
 	var res: Dictionary = {"track": track, "run": run_path.get_file(), "rows_used": used, "rows": n, "crossings": crossings,
 			"frozen_crossings": frozen_crossings, "rejected_crossings": p.get_rejected_crossings(), "invalid_wraps": p.get_invalid_wraps(),
 			"distance_decreases": decreases, "worst_distance_drop_m": worst_drop, "final_distance_m": p.get_distance(),
-			"reached_frozen_lap_4": end_tick >= 0, "result": "PASS" if ok else "FAIL"}
+			"reached_frozen_lap_4": end_tick >= 0, "result": "PASS" if ok else "FAIL", "stamp": stamp()}
 	runtime.dispose()
 	if not out_dir.is_empty():
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))

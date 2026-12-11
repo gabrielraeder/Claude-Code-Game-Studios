@@ -1,0 +1,8 @@
+MQ1 stale input (course_data.gd comment) exit 100
+MQ2 wrong D6 course_builder.gd hash exit 100
+MQ3 tripwire list without [144, 260] exit 100
+restored exit 0
+ M tests/integration/course/course_fixture_docs.gd
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tools/course_equivalence.gd
+ALL DONE

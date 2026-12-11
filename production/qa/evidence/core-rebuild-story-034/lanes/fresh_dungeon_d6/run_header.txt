@@ -1,0 +1,9 @@
+worktree HEAD f6f9716ccd6864e2e77b1649693170a41ac5a104; 2026-12-11T07:39:24Z
+D6 Dungeon run: HEAD with only the pre-dc55cef3 builder files from 61d5ab9d (src/core/course/course_builder.gd src/core/course/course_build_settings.gd assets/data/core/course_build_settings.tres)
+git status --short src tests tools native assets/data/core (surface_params.cpp = main's CRLF bytes, no content change):
+M  assets/data/core/course_build_settings.tres
+ M native/src/drive/surface_params.cpp
+M  src/core/course/course_build_settings.gd
+M  src/core/course/course_builder.gd
+ M tools/course_equivalence.gd
+done 2026-12-11T07:41:37Z

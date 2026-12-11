@@ -1,0 +1,10 @@
+ticks csv: ../lanes/fresh_dungeon_d6/oracle/bots_dungeon_depths_ticks.csv
+kart 2 tick 1405 at (-73.173, 1.067, 341.754): ours s_norm 533.658, golden track_s 515.365, err_norm 18.2931, gate 222 link 0, cursor mine_rail, frozen mine_rail
+   nearest overall: road mine_rail, geo s 533.638, distance 0.121 m; |ours-geo| 0.020 m, |golden-geo| 18.273 m
+   nearest on main     : geo s 509.893, distance 8.497 m; |ours-geo| 23.765 m, |golden-geo| 5.472 m
+   nearest on mine_rail: geo s 533.638, distance 0.121 m; |ours-geo| 0.020 m, |golden-geo| 18.273 m
+kart 3 tick 1461 at (-72.826, 1.073, 340.320): ours s_norm 534.820, golden track_s 516.292, err_norm 18.5279, gate 222 link 0, cursor mine_rail, frozen mine_rail
+   nearest overall: road mine_rail, geo s 534.801, distance 1.179 m; |ours-geo| 0.019 m, |golden-geo| 18.509 m
+   nearest on main     : geo s 510.697, distance 8.216 m; |ours-geo| 24.123 m, |golden-geo| 5.595 m
+   nearest on mine_rail: geo s 534.801, distance 1.179 m; |ours-geo| 0.019 m, |golden-geo| 18.509 m
+q3 exit 0

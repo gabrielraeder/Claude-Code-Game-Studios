@@ -1,0 +1,6 @@
+worktree HEAD f6f9716ccd6864e2e77b1649693170a41ac5a104; 2026-12-11T07:32:08Z
+HEAD runs: oracle (normal), oracle_measure (--measure-despite=lane_key_separation), three_laps castle_circuit
+git status --short src tests tools native assets/data/core (surface_params.cpp = main's CRLF bytes, no content change):
+ M native/src/drive/surface_params.cpp
+ M tools/course_equivalence.gd
+done 2026-12-11T07:39:24Z

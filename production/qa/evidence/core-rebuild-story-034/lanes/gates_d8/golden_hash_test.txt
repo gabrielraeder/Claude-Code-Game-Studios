@@ -1,0 +1,313 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/race/race_sim_drive_wiring_test.gd
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_cart_on_grass_settles_at_14_158_through_race_sim STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_cart_on_grass_settles_at_14_158_through_race_sim PASSED 15ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_cart_on_road_passes_the_grass_speed_through_race_sim STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_cart_on_road_passes_the_grass_speed_through_race_sim PASSED 13ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_drive_reads_the_body_speed_on_the_same_tick STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_drive_reads_the_body_speed_on_the_same_tick PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_place_resets_the_drive_state_and_stops_the_kart STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_place_resets_the_drive_state_and_stops_the_kart PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_body_moves_in_step_bodies_not_in_step_drive STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_body_moves_in_step_bodies_not_in_step_drive PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_step_bodies_before_step_drive_is_refused_and_no_body_moves STARTED
+ERROR: RaceSim.step_bodies: stage called out of order
+   at: godot::RaceSim::step_bodies (src\race\race_sim.cpp:902)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:229)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_step_bodies_before_step_drive_is_refused_and_no_body_moves (res://tests/unit/race/race_sim_drive_wiring_test.gd:229)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_step_bodies_before_step_drive_is_refused_and_no_body_moves PASSED 12ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_remote_slot_has_no_body_and_bot_has_a_neutral_one STARTED
+ERROR: RaceSim.slot_grounded: the slot has no body
+   at: godot::RaceSim::slot_grounded (src\race\race_sim.cpp:1823)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:244)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_remote_slot_has_no_body_and_bot_has_a_neutral_one (res://tests/unit/race/race_sim_drive_wiring_test.gd:244)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.slot_surface_id: the slot has no body
+   at: godot::RaceSim::slot_surface_id (src\race\race_sim.cpp:1830)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:245)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_remote_slot_has_no_body_and_bot_has_a_neutral_one (res://tests/unit/race/race_sim_drive_wiring_test.gd:245)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_remote_slot_has_no_body_and_bot_has_a_neutral_one PASSED 16ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_collision_stage_is_part_of_step_bodies_and_not_all_of_it STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_collision_stage_is_part_of_step_bodies_and_not_all_of_it PASSED 15ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_scripted_run_matches_the_golden_hash_of_this_machine PASSED 16ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_two_identical_runs_give_bit_equal_snapshots STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_two_identical_runs_give_bit_equal_snapshots PASSED 24ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_body_events_are_cleared_before_each_step STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_body_events_are_cleared_before_each_step PASSED 10ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_held_slot_body_is_not_stepped_or_cleared STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_held_slot_body_is_not_stepped_or_cleared PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_held_slot_publishes_the_teleported_event_on_its_first_tick_only STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_held_slot_publishes_the_teleported_event_on_its_first_tick_only PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_first_drive_tick_after_place_reads_surface_zero_whatever_is_underneath STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_first_drive_tick_after_place_reads_surface_zero_whatever_is_underneath PASSED 12ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_distinct_driver_rows_reach_their_own_local_slots STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_distinct_driver_rows_reach_their_own_local_slots PASSED 14ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_swapped_driver_rows_move_the_other_local_slot STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_swapped_driver_rows_move_the_other_local_slot PASSED 13ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_each_local_slot_reads_back_its_own_row_through_debug_drive STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_each_local_slot_reads_back_its_own_row_through_debug_drive PASSED 12ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_kart_crossing_from_grass_to_road_speeds_up_the_drive_follows_the_surface_each_tick STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_kart_crossing_from_grass_to_road_speeds_up_the_drive_follows_the_surface_each_tick PASSED 17ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_two_slots_on_different_surfaces_settle_at_their_own_speeds STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_two_slots_on_different_surfaces_settle_at_their_own_speeds PASSED 16ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_published_row_carries_surface_id_and_event_bits_and_clears_them_next_tick STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_published_row_carries_surface_id_and_event_bits_and_clears_them_next_tick PASSED 13ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_airborne_kart_gets_no_grip_from_the_drive_stage STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_airborne_kart_gets_no_grip_from_the_drive_stage PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_unknown_surface_counter_counts_through_race_sim_and_survives_place STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_unknown_surface_counter_counts_through_race_sim_and_survives_place PASSED 10ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_some_body_keys_but_not_all_is_refused STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_some_body_keys_but_not_all_is_refused PASSED 24ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_a_bad_slot_entry_names_the_slot STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_a_bad_slot_entry_names_the_slot PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_an_unbuilt_query_is_refused STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_an_unbuilt_query_is_refused PASSED 8ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_a_bad_surface_table_is_refused STARTED
+ERROR: setup.slot_vehicles[0]: surfaces key 'schema_version' is missing
+   at: godot::RaceSim::create (src\race\race_sim.cpp:477)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:574)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_with_a_bad_surface_table_is_refused (res://tests/unit/race/race_sim_drive_wiring_test.gd:574)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_a_bad_surface_table_is_refused PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_a_bad_config_is_refused STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_a_bad_config_is_refused PASSED 9ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_slot_vehicles_that_is_not_an_array_is_refused STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_slot_vehicles_that_is_not_an_array_is_refused PASSED 9ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_a_remote_slot_given_a_vehicle_gives_a_shape_not_a_body STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_a_remote_slot_given_a_vehicle_gives_a_shape_not_a_body PASSED 15ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_the_largest_slot_count_builds_every_body STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_with_the_largest_slot_count_builds_every_body PASSED 34ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_query_disposed_before_the_sim_refuses_begin_tick_and_changes_nothing STARTED
+ERROR: RaceSim.begin_tick: the CollisionQuery of the setup was disposed before the RaceSim (dispose the RaceSim first)
+   at: godot::RaceSim::begin_tick (src\race\race_sim.cpp:778)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:632)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_query_disposed_before_the_sim_refuses_begin_tick_and_changes_nothing (res://tests/unit/race/race_sim_drive_wiring_test.gd:632)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_query_disposed_before_the_sim_refuses_begin_tick_and_changes_nothing PASSED 14ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_without_body_keys_has_no_bodies STARTED
+ERROR: RaceSim.slot_grounded: the slot has no body
+   at: godot::RaceSim::slot_grounded (src\race\race_sim.cpp:1823)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:641)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_without_body_keys_has_no_bodies (res://tests/unit/race/race_sim_drive_wiring_test.gd:641)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_setup_without_body_keys_has_no_bodies PASSED 5ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_place_with_a_basis_that_has_no_heading_is_refused_and_changes_nothing STARTED
+ERROR: RaceSim.place: the basis has no heading on its up plane
+   at: godot::RaceSim::place (src\race\race_sim.cpp:1480)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_drive_wiring_test.gd:650)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_with_a_basis_that_has_no_heading_is_refused_and_changes_nothing (res://tests/unit/race/race_sim_drive_wiring_test.gd:650)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_place_with_a_basis_that_has_no_heading_is_refused_and_changes_nothing PASSED 13ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_dispose_releases_the_bodies_and_leaves_the_query_to_the_caller STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_dispose_releases_the_bodies_and_leaves_the_query_to_the_caller PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_air_events_reach_the_drive_state_through_the_step_13_copy_and_pay_the_trick PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_a_flight_without_a_press_pays_no_trick_through_race_sim STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_a_flight_without_a_press_pays_no_trick_through_race_sim PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_each_slot_gets_its_own_bodys_air_events STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_each_slot_gets_its_own_bodys_air_events PASSED 12ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_a_held_slot_gets_no_air_event_copy STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_a_held_slot_gets_no_air_event_copy PASSED 11ms
+
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_a_bot_slot_gets_the_landing_payload_and_no_trick STARTED
+  res://tests/unit/race/race_sim_drive_wiring_test.gd > test_a_bot_slot_gets_the_landing_payload_and_no_trick PASSED 11ms
+
+Statistics: 39 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 911ms
+
+
+Overall Summary: 39 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (39/39)
+Total execution time: 911ms
+ Open XML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_25/results.xml
+Open HTML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_25/index.html
+Exit code: 0
+Run dispose test resources

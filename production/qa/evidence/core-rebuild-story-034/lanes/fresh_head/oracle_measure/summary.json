@@ -1,0 +1,637 @@
+{
+  "tolerance_m": 3.22,
+  "stamp": {
+    "res://assets/data/core/course_build_settings.tres": "7d2a3b05a621063fd091110d4273f02e532a9430e8aa4d32b114a98acfee063a",
+    "res://native/src/course/course_progress.cpp": "678f2ee0a468e7cb57628d42526f5a2e9dfe3329cadc2dd2f8b90196ea364523",
+    "res://native/src/course/course_progress.h": "833b80de94a8e81fb6c5d0a4fe1a4746e1cc7db4db33a894e26c0cf7eb18f7d9",
+    "res://native/src/course/course_runtime.cpp": "a59c78bcb12ea1e116aeb96322e3bd6cc4f647ca4485da5bfce20e3007a26ef9",
+    "res://native/src/course/course_runtime.h": "770b4e2c3c2153d7f6061f6f1acd9ea53ee23e96624e5a37a35ee619caa7184f",
+    "res://native/src/course/course_tables.cpp": "29118fd845df5c292820f0d95ce25f012587871e8a990038e4006316edd8dfd3",
+    "res://native/src/course/course_tables.h": "e3d5845a8a1a914509f9934fe4545d77b7b4848ec6956b3ca23f4996f8a0e59a",
+    "res://src/core/course/course_authoring.gd": "a28e6e5fa93d6d8104b01643fb55664094e8f262a78d19f8e83979f4e58f08b5",
+    "res://src/core/course/course_build_context.gd": "68ca3222495ec4164323e7279420d29ac0a805b3d99667344a597db4d02338ca",
+    "res://src/core/course/course_build_result.gd": "6b35f6e4288aba3f83fb3857041deed132ddc6298df77012de02f04ebde10499",
+    "res://src/core/course/course_build_settings.gd": "3223b0422fdc959bbfc8af82be44432f4fbfa33a018dca6f8e736f317fe31988",
+    "res://src/core/course/course_builder.gd": "8b67300796bd905d53672bb11646e571d70703569dbf8ed76026cc0237757691",
+    "res://src/core/course/course_check_line.gd": "bd78c9f610e26205a8d786c6a1d0bb26d680cbf3afcd5b8bc32f5c013309a4f3",
+    "res://src/core/course/course_data.gd": "a1b45fb366a99ebd99c52e0b8291f94b08fecd2fa9233de48992718544a53125",
+    "res://src/core/course/course_gate.gd": "127093086228c81981fcb06362db66d613b0237b5c8cce679991e97f7deab667",
+    "res://src/core/course/course_route.gd": "ac3f7c5d0bbc75c7beed9491c0f2c52999bd38f153fe135c800b8d4fa7af2ded",
+    "res://src/core/course/course_tuning.gd": "32bdb4579adba2e5ac985ed637cae01f512d53b87393f190cec126d65af43cb2",
+    "res://src/core/course/route_location.gd": "4d0ca013b2b32c4f3dd7de2ab43c267f07c0904f496a47e226c484c1faae8bc5",
+    "res://src/core/course/route_sample.gd": "76ccb61f9dda3cd0b7cacdbad23b36923f87a551266cee6318ad0a3a029919ad",
+    "res://tools/course_equivalence.gd": "c226feaf0f2498ad7bedb85b9dd1ee3ca81d976e8ffbdaef8b01749fad69589f",
+    "res://tools/legacy_test_bake.gd": "a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59",
+    "res://tools/parity/course_equivalence.json": "3db3358deb07dc0fd6252eee6aa33e0b64787ea7771d9341aad1f4fcebbedd34"
+  },
+  "tracks": {
+    "castle_circuit": {
+      "build_ok": true,
+      "stats": {
+        "gates": 253,
+        "main_gates": 203,
+        "branch_gates": 50,
+        "key_gates": 11,
+        "shrunk_sectors": 9,
+        "branch_gates_left_out": 1,
+        "respawns": 229,
+        "respawns_moved_back": 29,
+        "gates_on_main_respawn": 24,
+        "respawn_rejections": [
+          "gate 61 (main s 320.0): inside a water polygon",
+          "gate 227 (drawbridge s 197.3): inside a water polygon",
+          "gate 228 (drawbridge s 204.2): inside a water polygon",
+          "gate 229 (drawbridge s 211.1): inside a water polygon",
+          "gate 230 (drawbridge s 218.0): inside a water polygon",
+          "gate 231 (drawbridge s 224.9): inside a water polygon",
+          "gate 232 (drawbridge s 229.1): inside a water polygon",
+          "gate 233 (drawbridge s 231.8): inside a water polygon",
+          "gate 234 (drawbridge s 238.7): inside a water polygon",
+          "gate 235 (drawbridge s 245.6): inside a water polygon",
+          "gate 236 (drawbridge s 252.5): inside a water polygon",
+          "gate 237 (drawbridge s 259.4): inside a water polygon"
+        ],
+        "areas": 0,
+        "min_half_width": 1.41408478485,
+        "native_repairs": [
+          "gate 251: packed key 'gate_respawn'[251]: respawn 227 (s 782.914620720781) is ahead of the gate (s 774.321411132813); now respawn 143",
+          "gate 252: packed key 'gate_respawn'[252]: respawn 228 (s 784.212020706291) is ahead of the gate (s 783.607482910156); now respawn 144"
+        ]
+      },
+      "traces": {
+        "bots_castle_circuit": {
+          "max_raw_m": 4.47666052856891,
+          "max_norm_m": 4.07776791539789,
+          "p99_norm_m": 0.359146680865933,
+          "laps_exact": true,
+          "gate": "PASS"
+        },
+        "solo_castle_circuit_bike": {
+          "max_raw_m": 2.70083326508734,
+          "max_norm_m": 2.30751844864437,
+          "p99_norm_m": 1.22651219055319,
+          "laps_exact": true,
+          "gate": "PASS"
+        },
+        "solo_castle_circuit_cart": {
+          "max_raw_m": 3.10732205974398,
+          "max_norm_m": 2.71267554638166,
+          "p99_norm_m": 1.01635220905541,
+          "laps_exact": true,
+          "gate": "PASS"
+        }
+      },
+      "lap_length_built": 1145.87480208278,
+      "lap_length_golden": 1145.26647949219,
+      "fork_lanes": [
+        {
+          "fork": 29,
+          "merge": 61,
+          "lanes": [
+            [
+              [
+                29,
+                0
+              ],
+              [
+                30,
+                0
+              ],
+              [
+                31,
+                0
+              ],
+              [
+                32,
+                0
+              ],
+              [
+                33,
+                0
+              ],
+              [
+                34,
+                0
+              ],
+              [
+                35,
+                0
+              ],
+              [
+                36,
+                0
+              ],
+              [
+                37,
+                0
+              ],
+              [
+                38,
+                0
+              ],
+              [
+                39,
+                0
+              ],
+              [
+                40,
+                0
+              ],
+              [
+                41,
+                0
+              ],
+              [
+                42,
+                0
+              ],
+              [
+                43,
+                0
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                45,
+                0
+              ],
+              [
+                46,
+                0
+              ],
+              [
+                47,
+                0
+              ],
+              [
+                48,
+                0
+              ],
+              [
+                49,
+                0
+              ],
+              [
+                50,
+                0
+              ],
+              [
+                51,
+                0
+              ],
+              [
+                52,
+                0
+              ],
+              [
+                53,
+                0
+              ],
+              [
+                54,
+                0
+              ],
+              [
+                55,
+                0
+              ],
+              [
+                56,
+                0
+              ],
+              [
+                57,
+                0
+              ],
+              [
+                58,
+                0
+              ],
+              [
+                59,
+                0
+              ],
+              [
+                60,
+                0
+              ]
+            ],
+            [
+              [
+                29,
+                1
+              ],
+              [
+                222,
+                0
+              ],
+              [
+                223,
+                0
+              ],
+              [
+                224,
+                0
+              ],
+              [
+                225,
+                0
+              ],
+              [
+                226,
+                0
+              ],
+              [
+                227,
+                0
+              ],
+              [
+                228,
+                0
+              ],
+              [
+                229,
+                0
+              ],
+              [
+                230,
+                0
+              ],
+              [
+                231,
+                0
+              ],
+              [
+                232,
+                0
+              ],
+              [
+                233,
+                0
+              ],
+              [
+                234,
+                0
+              ],
+              [
+                235,
+                0
+              ],
+              [
+                236,
+                0
+              ],
+              [
+                237,
+                0
+              ],
+              [
+                238,
+                0
+              ],
+              [
+                239,
+                0
+              ],
+              [
+                240,
+                0
+              ],
+              [
+                241,
+                0
+              ],
+              [
+                242,
+                0
+              ],
+              [
+                243,
+                0
+              ],
+              [
+                244,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "fork": 96,
+          "merge": 117,
+          "lanes": [
+            [
+              [
+                96,
+                0
+              ],
+              [
+                97,
+                0
+              ],
+              [
+                98,
+                0
+              ],
+              [
+                99,
+                0
+              ],
+              [
+                100,
+                0
+              ],
+              [
+                101,
+                0
+              ],
+              [
+                102,
+                0
+              ],
+              [
+                103,
+                0
+              ],
+              [
+                104,
+                0
+              ],
+              [
+                105,
+                0
+              ],
+              [
+                106,
+                0
+              ],
+              [
+                107,
+                0
+              ],
+              [
+                108,
+                0
+              ],
+              [
+                109,
+                0
+              ],
+              [
+                110,
+                0
+              ],
+              [
+                111,
+                0
+              ],
+              [
+                112,
+                0
+              ],
+              [
+                113,
+                0
+              ],
+              [
+                114,
+                0
+              ],
+              [
+                115,
+                0
+              ],
+              [
+                116,
+                0
+              ]
+            ],
+            [
+              [
+                96,
+                1
+              ],
+              [
+                203,
+                0
+              ],
+              [
+                204,
+                0
+              ],
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                0
+              ],
+              [
+                207,
+                0
+              ],
+              [
+                208,
+                0
+              ],
+              [
+                209,
+                0
+              ],
+              [
+                210,
+                0
+              ],
+              [
+                211,
+                0
+              ],
+              [
+                212,
+                0
+              ],
+              [
+                213,
+                0
+              ],
+              [
+                214,
+                0
+              ],
+              [
+                215,
+                0
+              ],
+              [
+                216,
+                0
+              ],
+              [
+                217,
+                0
+              ],
+              [
+                218,
+                0
+              ],
+              [
+                219,
+                0
+              ],
+              [
+                220,
+                0
+              ],
+              [
+                221,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "fork": 130,
+          "merge": 147,
+          "lanes": [
+            [
+              [
+                130,
+                0
+              ],
+              [
+                131,
+                0
+              ],
+              [
+                132,
+                0
+              ],
+              [
+                133,
+                0
+              ],
+              [
+                134,
+                0
+              ],
+              [
+                135,
+                0
+              ],
+              [
+                136,
+                0
+              ],
+              [
+                137,
+                0
+              ],
+              [
+                138,
+                0
+              ],
+              [
+                139,
+                0
+              ],
+              [
+                140,
+                0
+              ],
+              [
+                141,
+                0
+              ],
+              [
+                142,
+                0
+              ],
+              [
+                143,
+                0
+              ],
+              [
+                144,
+                0
+              ],
+              [
+                145,
+                0
+              ],
+              [
+                146,
+                0
+              ]
+            ],
+            [
+              [
+                130,
+                1
+              ],
+              [
+                245,
+                0
+              ],
+              [
+                246,
+                0
+              ],
+              [
+                247,
+                0
+              ],
+              [
+                248,
+                0
+              ],
+              [
+                249,
+                0
+              ],
+              [
+                250,
+                0
+              ],
+              [
+                251,
+                0
+              ],
+              [
+                252,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "dungeon_depths": {
+      "build_ok": false,
+      "stats": {
+        "gates": 263,
+        "main_gates": 188,
+        "branch_gates": 75,
+        "key_gates": 14,
+        "shrunk_sectors": 0,
+        "branch_gates_left_out": 2,
+        "respawns": 232,
+        "respawns_moved_back": 7,
+        "gates_on_main_respawn": 31,
+        "respawn_rejections": [],
+        "areas": 1,
+        "min_half_width": 4.65,
+        "native_repairs": []
+      },
+      "traces": {},
+      "measured_despite": [
+        "lane_key_separation"
+      ],
+      "measured_with": {
+        "lane_key_margin_m": 0.001
+      }
+    }
+  }
+}

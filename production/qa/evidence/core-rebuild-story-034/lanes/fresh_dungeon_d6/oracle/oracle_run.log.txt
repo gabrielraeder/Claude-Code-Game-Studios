@@ -1,0 +1,8 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+MESH HASH dungeon_depths: 797b0d15193c8e11890fabb4ed845ba093a03f5946e5439fad293b26549503e2
+PASS dungeon_depths course: 25 CourseBuilder lines, none FAIL or NOT_ASSESSED; {"areas":1,"branch_gates":75,"branch_gates_left_out":2,"gates":263,"gates_on_main_respawn":31,"key_gates":14,"main_gates":188,"min_half_width":4.65,"native_repairs":["gate 228: packed key 'gate_respawn'[228]: respawn 228 (s 599.890775234018) is ahead of the gate (s 583.941345214844); now respawn 101","gate 229: packed key 'gate_respawn'[229]: respawn 229 (s 602.762668902861) is ahead of the gate (s 592.801513671875); now respawn 103","gate 230: packed key 'gate_respawn'[230]: respawn 230 (s 606.635785173353) is ahead of the gate (s 601.66357421875); now respawn 104","gate 231: packed key 'gate_respawn'[231]: respawn 231 (s 611.574508193771) is ahead of the gate (s 610.524780273438); now respawn 106"],"respawn_rejections":[],"respawns":232,"respawns_moved_back":7,"shrunk_sectors":0}
+PASS bots_dungeon_depths: max raw 18.684 m, max normalised 18.528 m (p99 11.701 m, tolerance 3.220 m, gated false), laps exact true
+PASS solo_dungeon_depths_bike: max raw 2.379 m, max normalised 2.255 m (p99 0.487 m, tolerance 3.220 m, gated true), laps exact true
+PASS solo_dungeon_depths_cart: max raw 0.883 m, max normalised 0.709 m (p99 0.279 m, tolerance 3.220 m, gated true), laps exact true
+PASS course_equivalence: 0 failure(s)

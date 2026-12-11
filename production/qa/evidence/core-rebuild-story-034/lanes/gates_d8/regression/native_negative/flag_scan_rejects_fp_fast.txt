@@ -1,0 +1,2 @@
+FAIL flag scan: forbidden flag in /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/native/obj/negative_tmp/flags_fast.txt:
+1:cl /Fox.obj /c x.cpp /MT /fp:precise /fp:fast
