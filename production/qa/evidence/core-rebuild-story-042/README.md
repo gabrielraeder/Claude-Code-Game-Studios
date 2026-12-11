@@ -148,3 +148,76 @@ Regression (`regression.txt`, `out/regression/`): 9/11 PASS, RESULT FAIL, attrib
   track_check_mesh dungeon_depths and item_net_test PASS this run.
 
 regression.sh was not loosened.
+
+### Review fixes 2026-12-11
+
+The owner decided to fix all four review findings, then close. Settled, not changed here: AC3 = the mesh checks on the
+imported package; AC1 checks the SAVED counts and `.glb` byte identity, not the `.blend` sha256 (Blender saves are not
+byte-deterministic); `track_build` loading the package is story 071. Where this subsection and the text above differ,
+this subsection is current (it supersedes the "downstream re-run" and the `track_build.txt`-stamp reading of AC1).
+
+**Fixes.**
+1. AC1 `.glb` identity reads the right export. `run_of_record.sh` now exports the `.blend` that `legacy_to_blend.py`
+   has just saved, before any restore, with `tools/blender/export_track.py --out build/legacy_tracks/castle_circuit_resave.glb`
+   (`run_of_record/resave_export.txt`: `resave_blend=` the saved `.blend`'s sha256, the exporter's output,
+   `resave_glb=` the export's sha256). The AC1 test asserts `resave_blend` equals the SAVED line's sha256 and
+   `resave_glb` equals the committed `.glb`'s; the false comment ("the .blend that run saved is the committed one") is
+   gone: after the restore, track_build and the audit read the committed `.blend`.
+2. `run_of_record.sh` reproduces the evidence by itself, in one run: blend source, bootstrap save, the re-save export,
+   `git restore art_src/tracks/castle_circuit.blend`, removal of Blender's backup `art_src/tracks/castle_circuit.blend1`
+   (that exact path, plain `rm`, only when it exists), track_build, the three compares, the audit and the negative
+   controls. `run_info.txt` (HEAD, `git status` before and after, the `.blend`'s sha256 after the restore, the
+   `.blend1` presence) and `exit_codes.txt` are written by the script.
+3. The accepted compare is tied to its package and waivers. `tools/legacy_blend_compare.gd`'s stamp gains `package=`
+   (the package's sha256; `missing` on a machine without it, then reported and skipped like the other gitignored
+   inputs); `INPUT_GLOBS` and the script's bash `inputs_sha()` gain `assets/data/core/legacy_track_waivers.tres` and
+   `tools/track_check_mesh.gd` (both hashes agreed, 3663428a..., before the run). The suite's `_compare` freshness
+   check compares `package`; `inputs` covers the two new files.
+4. `boundary.package` is seen failing. `tools/blender/legacy_blend_audit.py --package=PATH` scans another package file
+   (the "OBSERVE input" line names it). The run copies the package to `build/legacy_tracks/` (never the repository
+   tree): `castle_circuit_planted.track.res` with `res://src/legacy/planted.gd` appended, audited with the planted
+   `.blend` copy (`audit_planted.txt`: `FAIL boundary.package 3655359 bytes hold 'src/legacy' x1`, 3 FAIL lines,
+   exit 1), and `castle_circuit_rscc.track.res`, the package with its first four bytes `RSCC`, audited with the
+   committed `.blend` (`audit_rscc.txt`: `FAIL boundary.package ...: not an uncompressed RSRC resource, cannot scan`,
+   exit 1). The AC4 test asserts both.
+
+**Run of record** (2026-12-11 17:00, HEAD 28d2cb5e plus these changes; `run_info.txt`, `exit_codes.txt`): blend_source
+0, legacy_to_blend 0, resave_export 0, restore_blend 0, remove_blend1 0, track_build 0, compare_accepted 0,
+compare_shipped 1, compare_waived 0, audit 0, planted_save 0, planted_package 0, rscc_package 0, audit_planted 1,
+audit_rscc 1. The bootstrap saved a `.blend` with sha256 e1f74919... (SAVED counts unchanged); its export
+`resave_glb=6dcc8892...` is byte-identical to the committed `.glb`. After the restore the `.blend` is the committed
+5dacc704... and no `.blend1` is left (`run_info.txt`; `git status` shows no change under `art_src/`). Every other
+figure is as in the run above: import PASS 0 fail 0 not assessed 2503 warn; `compare_accepted.txt` RESULT PASS 0 fail
+0 not assessed; audit PASS (package 3655332 bytes, sha256 27ddd9de...).
+
+**Tolerated WARN lines in `compare_accepted.txt`** (WARN only, accepted; outside decision (a), which is about the
+mesh checks passing, and not FAIL or NOT_ASSESSED): `*.mesh.main_gate_gap` and `package.*.mesh.main_gate_gap`, gates
+202 -> 0 are 47.5 m apart against the proposed 25 m (Course Data AC5, proposal 3.5.1), and 3 of the 206 gates on the
+main line are not in the 203-gate main chain, so they are not checked; `*.mesh.step_up_road` and
+`package.*.mesh.step_up_road`, 14 of 21560 off-line road sample steps rise over max_step_up 0.5 m (frozen geometry;
+on an authored track those faces would go on the wall layer).
+
+**net_stress in the gates.** The regression gate above recorded one net_stress failure, the host log line `ERROR:
+Unable to send packet on channel 0, max channels: 0` at the race end. The coordinator re-ran it three times
+(`CHECKS=net_stress`, 2026-12-11) and it passed 3/3: intermittent, in the frozen game (enet), and not a story-042
+regression (story 042 changes no runtime code).
+
+**Suite** `tests/integration/pipeline/castle_bootstrap_test.gd`: 11 cases, 11 PASS (`unblocked/mutation/review/baseline.txt`,
+again after every restore in `final.txt`).
+
+**Mutation** (`unblocked/mutation/review/mutants4.sh.txt`, `summary.txt`; every mutant exit 100, every file restored
+and checked with `cmp`, the sha256 lists before and after identical):
+
+| Mutant | Killer |
+|---|---|
+| M8 (fix 1) `resave_glb` differs from the committed `.glb` (first hex digit 6 -> 7) | `test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source` |
+| M9 (fix 3) `assets/data/core/legacy_track_waivers.tres` edited after the run (one trailing newline): `compare_accepted.txt` and `track_build.txt` stale | `test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output` (also the AC2 import and package tests, the AC3 collision and shipped tests: 5 FAILED) |
+| M10 (fix 3) `compare_accepted.txt`'s stamp names another package (`package=` first hex digit 2 -> 3) | `test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output` (also the AC2 package and AC3 collision tests: 3 FAILED) |
+| M11 (fix 4) the package scan always PASSes (scans no bytes); the planted audit re-run with that tool into `audit_planted.txt`, tool restored | `test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package` (no `FAIL boundary.package` in the planted audit) |
+| M12 (fix 4) the RSRC header guard dropped; the RSCC audit re-run with that tool (it scans and PASSes, exit 0) into `audit_rscc.txt`, tool restored | `test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package` |
+
+**Gates** (inputs changed: two `.gd`, one `.py`, one `.sh`; `unblocked/review/gates.sh`, outputs and `exits.txt` beside
+it): parse ok (`tools/legacy_blend_compare.gd`, `tests/integration/pipeline/castle_bootstrap_test.gd`); `bash -n`
+ok (`run_of_record.sh`, `gates.sh`); python ast ok (`tools/blender/legacy_blend_audit.py`); integration pipeline
+157/157 (exit 0; `castle_import_rules_test.gd` reads the re-run `track_build.txt` with the new `inputs`). Native,
+runtime and the other suites have no changed input and were not re-run; their results above stand.

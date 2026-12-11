@@ -1,0 +1,41 @@
+== baseline rc=0
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 756ms
+M8 mutated lines: 1
+== m8 rc=100
+test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source FAILED
+Statistics: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 888ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/resave_export.txt (cmp identical)
+M9 waivers sha now 73f9db994358c43d, was ebf9f95935b11dc3
+== m9 rc=100
+test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed FAILED
+test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader FAILED
+test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output FAILED
+test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces FAILED
+test_ac3_shipped_settings_without_the_waiver_build_no_course FAILED
+Statistics: 11 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 837ms
+restored assets/data/core/legacy_track_waivers.tres (cmp identical)
+M10 mutated lines: 1
+== m10 rc=100
+test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader FAILED
+test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output FAILED
+test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces FAILED
+Statistics: 11 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 813ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/compare_accepted.txt (cmp identical)
+M11 mutated lines: 1
+M11 mutant audit rc=1
+restored tools/blender/legacy_blend_audit.py (cmp identical)
+== m11 rc=100
+test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package FAILED
+Statistics: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 753ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/audit_planted.txt (cmp identical)
+M12 mutated lines: 1
+M12 mutant audit rc=0
+restored tools/blender/legacy_blend_audit.py (cmp identical)
+== m12 rc=100
+test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package FAILED
+Statistics: 11 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 753ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/audit_rscc.txt (cmp identical)
+ALL RESTORED (sha lists identical)
+== final rc=0
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 750ms
+MUTANTS DONE

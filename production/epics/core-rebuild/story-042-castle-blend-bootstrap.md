@@ -60,8 +60,8 @@
 
 - `tools/legacy_blend_source.gd` (+ `.uid`, new): extractor JSON to the blend-source JSON through the story-034 generator-course path; also saves the generator CourseData and TrackCollisionData
 - `tools/blender/legacy_to_blend.py` (new): blend source to `art_src/tracks/castle_circuit.blend`; the SAVED line prints the `.blend` sha256
-- `tools/legacy_blend_compare.gd` (+ `.uid`, new): the exported `.glb` against the generator course, the generator collision and the blend source (AC3); orientation, mover and route attributes; `inputs` stamp. Unblock 2026-12-11: `--settings=accepted` (the accepted legacy waivers applied as the import applies them; the package loaded through `TrackLoader` unmirrored and mirrored, its course compared, the mesh checks run on it); the D9 `mesh.slope` NOT_ASSESSED tolerance removed; `finish` public
-- `tools/blender/legacy_blend_audit.py` (new): `.blend` inventory and `src/legacy` boundary scan (AC1, AC4). Unblock 2026-12-11: scans the package (`boundary.package`), stamp `package=`
+- `tools/legacy_blend_compare.gd` (+ `.uid`, new): the exported `.glb` against the generator course, the generator collision and the blend source (AC3); orientation, mover and route attributes; `inputs` stamp. Unblock 2026-12-11: `--settings=accepted` (the accepted legacy waivers applied as the import applies them; the package loaded through `TrackLoader` unmirrored and mirrored, its course compared, the mesh checks run on it); the D9 `mesh.slope` NOT_ASSESSED tolerance removed; `finish` public. Review fixes 2026-12-11: stamp `package=`; `INPUT_GLOBS` gains `legacy_track_waivers.tres` and `tools/track_check_mesh.gd`
+- `tools/blender/legacy_blend_audit.py` (new): `.blend` inventory and `src/legacy` boundary scan (AC1, AC4). Unblock 2026-12-11: scans the package (`boundary.package`), stamp `package=`. Review fixes 2026-12-11: `--package=PATH` scans another package file (the negative controls)
 - `tools/core_greps.sh`: `legacy_paths` gains the story-042 tool names
 - `art_src/tracks/castle_circuit.blend` (new; flat path, decision D4)
 - `assets/tracks/core/castle_circuit/castle_circuit.glb`, `castle_circuit.glb.import` (new)
@@ -69,7 +69,7 @@
 - `tests/unit/pipeline/legacy_blend_source_test.gd` (+ `.uid`, new, revise)
 - `docs/architecture/proposals/adr-0004-per-track-first-corner.md`, `adr-0005-i9-wall-route-distance.md`, `adr-0005-i16-shared-edge-miss.md` (new), `docs/architecture/proposals/README.md` (index lines; ADR drift note)
 - `production/epics/core-rebuild/story-065-legacy-retirement.md` ("Retire at A3" list)
-- `production/qa/evidence/core-rebuild-story-042/` (run of record, gates, mutation, diagnosis; `revise/` for the revise; `unblocked/` for the 2026-12-11 gates and mutation; `run_of_record/run_of_record.sh` runs the accepted compare; `stamp.txt`)
+- `production/qa/evidence/core-rebuild-story-042/` (run of record, gates, mutation, diagnosis; `revise/` for the revise; `unblocked/` for the 2026-12-11 gates and mutation; `run_of_record/run_of_record.sh` runs the accepted compare; `stamp.txt`). Review fixes 2026-12-11: `run_of_record.sh` runs the whole sequence in one run (the re-save export `resave_export.txt`, the restore of the `.blend` and removal of its `.blend1`, the planted package and non-RSRC negative controls `audit_planted.txt` / `audit_rscc.txt`, `run_info.txt` and `exit_codes.txt` written by the script); `unblocked/mutation/review/` (M8-M12) and `unblocked/review/` (gates)
 
 ## QA Test Cases
 
@@ -81,7 +81,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/pipeline/castle_bootstrap_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-042/`
-**Status**: [x] Created, 11 tests, 11 passing at the unblock (2026-12-11): AC2 is the PASS test under the accepted rules plus the package load, AC3 reads the accepted compare on the imported package; mutants M1-M7 each killed (`production/qa/evidence/core-rebuild-story-042/unblocked/mutation/`); gates in `unblocked/`; evidence README `production/qa/evidence/core-rebuild-story-042/README.md` section "Unblocked 2026-12-11"; review stamp `production/qa/evidence/core-rebuild-story-042/stamp.txt`
+**Status**: [x] Created, 11 tests, 11 passing at the unblock (2026-12-11): AC2 is the PASS test under the accepted rules plus the package load, AC3 reads the accepted compare on the imported package; mutants M1-M7 each killed (`production/qa/evidence/core-rebuild-story-042/unblocked/mutation/`); gates in `unblocked/`. Review fixes (2026-12-11): 11 tests, 11 passing on a single end-to-end run of record; AC1 asserts the export of the freshly saved `.blend` (`resave_export.txt`) is the committed `.glb`, AC4 sees the planted package and a non-RSRC package FAIL, the compare stamp carries `package=` and `inputs` covers the waivers and the mesh checks; mutants M8-M12 each killed (`unblocked/mutation/review/`); gates in `unblocked/review/` (parse, `bash -n`, python ast, pipeline 157/157); evidence README `production/qa/evidence/core-rebuild-story-042/README.md` section "Unblocked 2026-12-11"; review stamp `production/qa/evidence/core-rebuild-story-042/stamp.txt`
 
 ---
 

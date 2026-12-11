@@ -1,0 +1,11 @@
+# HEAD 28d2cb5edb3e34efa0048ad15f83a1bf63040822 2026-12-11 17:05:36
+ M tests/integration/pipeline/castle_bootstrap_test.gd
+ M tools/blender/legacy_blend_audit.py
+ M tools/legacy_blend_compare.gd
+ M tools/parity/parity_config.json
+# ---
+ok: res://tools/legacy_blend_compare.gd
+ok: res://tests/integration/pipeline/castle_bootstrap_test.gd
+ok: bash -n run_of_record.sh gates.sh
+ok: python ast tools/blender/legacy_blend_audit.py
+rc 0

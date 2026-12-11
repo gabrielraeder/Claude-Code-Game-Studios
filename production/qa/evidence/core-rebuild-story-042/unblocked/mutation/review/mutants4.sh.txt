@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Story 042 review fixes (successor 4): baseline suite + mutants M8-M12 for the new checks. Each Godot run inside the
+# shared lock (this script's own mkdir/rmdir). Blender runs need no lock.
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+B="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s042/mut4
+LOCK=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+R=production/qa/evidence/core-rebuild-story-042/run_of_record
+A=tools/blender/legacy_blend_audit.py
+W=assets/data/core/legacy_track_waivers.tres
+SUM=$S/summary.txt
+suite() {  # $1 = log name
+	until mkdir "$LOCK" 2>/dev/null; do sleep 5; done
+	"$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/pipeline/castle_bootstrap_test.gd --ignoreHeadlessMode --continue > "$S/$1.log" 2>&1
+	rc=$?
+	rmdir "$LOCK"
+	echo "== $1 rc=$rc" >> "$SUM"
+	sed 's/\x1b\[[0-9;]*m//g' "$S/$1.log" | grep -oE "test_[a-z0-9_]+ FAILED|Statistics.*" >> "$SUM"
+}
+restore() {  # $1 = path, $2 = backup
+	cp "$2" "$1"; if cmp -s "$1" "$2"; then echo "restored $1 (cmp identical)" >> "$SUM"; else echo "RESTORE MISMATCH $1" >> "$SUM"; fi
+}
+: > "$SUM"
+for f in $A $W $R/compare_accepted.txt $R/resave_export.txt $R/audit_planted.txt $R/audit_rscc.txt; do cp "$f" "$S/$(basename $f).orig"; done
+sha256sum $A $W $R/* > "$S/pre_sha.txt"
+
+suite baseline
+
+# M8 (fix 1): the re-save's export differs from the committed .glb (resave_glb first hex digit 6 -> 7)
+sed -i 's/^resave_glb=6dcc8892/resave_glb=7dcc8892/' $R/resave_export.txt
+echo "M8 mutated lines: $(grep -c '^resave_glb=7dcc8892' $R/resave_export.txt)" >> "$SUM"
+suite m8
+restore $R/resave_export.txt "$S/resave_export.txt.orig"
+
+# M9 (fix 3): the waivers .tres is edited after the run of record (one trailing newline added) -> compare_accepted.txt stale
+printf '\n' >> $W
+echo "M9 waivers sha now $(sha256sum $W | cut -c1-16), was $(sha256sum $S/legacy_track_waivers.tres.orig | cut -c1-16)" >> "$SUM"
+suite m9
+restore $W "$S/legacy_track_waivers.tres.orig"
+
+# M10 (fix 3): compare_accepted.txt's stamp names another package (package= first hex digit 2 -> 3)
+sed -i '/^# stamp /s/ package=27ddd9de/ package=37ddd9de/' $R/compare_accepted.txt
+echo "M10 mutated lines: $(grep -c ' package=37ddd9de' $R/compare_accepted.txt)" >> "$SUM"
+suite m10
+restore $R/compare_accepted.txt "$S/compare_accepted.txt.orig"
+
+# M11 (fix 4): the package scan always PASSes (scans no bytes); the planted audit re-run with that tool
+sed -i 's/^        fails += scan("package", package_raw, lines)$/        fails += scan("package", b"", lines)  # M11/' $A
+echo "M11 mutated lines: $(grep -c '# M11' $A)" >> "$SUM"
+"$B" --background --factory-startup build/legacy_tracks/castle_circuit_planted.blend --python-exit-code 1 --python $A -- --track castle_circuit \
+	--package=build/legacy_tracks/castle_circuit_planted.track.res > "$S/m11_audit_planted_mutant_output.txt" 2>&1; echo "M11 mutant audit rc=$?" >> "$SUM"
+restore $A "$S/legacy_blend_audit.py.orig"
+cp "$S/m11_audit_planted_mutant_output.txt" $R/audit_planted.txt
+suite m11
+restore $R/audit_planted.txt "$S/audit_planted.txt.orig"
+
+# M12 (fix 4, RSRC guard): the header check is dropped, so a non-RSRC package is scanned (and PASSes)
+sed -i 's/^    if package_raw is None or not package_raw.startswith(RSRC_MAGIC):$/    if package_raw is None:  # M12/' $A
+echo "M12 mutated lines: $(grep -c '# M12' $A)" >> "$SUM"
+"$B" --background --factory-startup art_src/tracks/castle_circuit.blend --python-exit-code 1 --python $A -- --track castle_circuit \
+	--package=build/legacy_tracks/castle_circuit_rscc.track.res > "$S/m12_audit_rscc_mutant_output.txt" 2>&1; echo "M12 mutant audit rc=$?" >> "$SUM"
+restore $A "$S/legacy_blend_audit.py.orig"
+cp "$S/m12_audit_rscc_mutant_output.txt" $R/audit_rscc.txt
+suite m12
+restore $R/audit_rscc.txt "$S/audit_rscc.txt.orig"
+
+sha256sum $A $W $R/* > "$S/post_sha.txt"
+if cmp -s "$S/pre_sha.txt" "$S/post_sha.txt"; then echo "ALL RESTORED (sha lists identical)" >> "$SUM"; else echo "SHA LIST DIFFERS" >> "$SUM"; fi
+git status --short art_src >> "$SUM"
+suite final
+echo MUTANTS DONE >> "$SUM"

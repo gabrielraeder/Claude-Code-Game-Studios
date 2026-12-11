@@ -1,0 +1,21 @@
+00:01.047  blend            | Read blend: "C:\writechoice\Claude-Code-Game-Studios\art_src\tracks\castle_circuit.blend"
+# stamp tool=74035f0d36bfbbaaffbfb7056ee3315d015906f9e35594ba3d8aada4a1b741b4 blend=5dacc7049818bd47228f9eaddd8bc872939cdd980281a1a560be71c185524125 glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4 package=284b9b2ca9e21145cb13d25613c968ef1a5e2f49ab709262483cfad6e61dddfc
+OBSERVE input blend art_src/tracks/castle_circuit.blend, glb assets/tracks/core/castle_circuit/castle_circuit.glb, package build/legacy_tracks/castle_circuit_rscc.track.res
+OBSERVE inventory.mesh.ground 60147 triangles: ground_boost_pad[surf_boost_pad]=454 ground_grass[surf_grass]=313 ground_mud[surf_mud]=108 ground_road[surf_road]=58314 ground_shallows[surf_shallows]=467 ground_slick[surf_slick]=171 ground_trick_ramp[surf_trick_ramp]=320
+OBSERVE inventory.mesh.visual 82 triangles: visual_trick_ramp_vertical_faces[visual_trick_ramp_vertical_faces]=82
+OBSERVE inventory.mesh.walls 27204 triangles: walls_rough[wall_rough]=686 walls_standard[wall_standard]=25014 walls_standard_slope[wall_standard]=1 walls_standard_wide[wall_standard]=1503
+OBSERVE inventory.empties checkpoint=253 grid=12 mover=5 probe=1 respawn=229 track=1
+OBSERVE inventory.routes 4: drawbridge(kind=branch,POLY,open,469 points) main(kind=main,POLY,cyclic,922 points) secret_passage(kind=branch,POLY,open,109 points) village_lane(kind=branch,POLY,open,161 points)
+OBSERVE inventory.texts 0 text datablock(s)
+OBSERVE boundary.blend_file_zstd legacy 4: '.depth.modification.legacy_noise.step_size.sig' | 'rom_collection.flag_legacy.local_collections_b' | 't.outliner.use_undo_legacy.no_override_auto_re'
+PASS boundary.blend_file_zstd 9040415 bytes, none of 'src/legacy', 'src\\legacy', 'src\\\\legacy'
+OBSERVE boundary.blend_ids legacy 0
+PASS boundary.blend_ids 69209 bytes, none of 'src/legacy', 'src\\legacy', 'src\\\\legacy'
+OBSERVE boundary.glb legacy 0
+PASS boundary.glb 6012240 bytes, none of 'src/legacy', 'src\\legacy', 'src\\\\legacy'
+OBSERVE boundary.glb_import legacy 0
+PASS boundary.glb_import 1286 bytes, none of 'src/legacy', 'src\\legacy', 'src\\\\legacy'
+OBSERVE boundary.package legacy 0
+PASS boundary.package 3655332 bytes, none of 'src/legacy', 'src\\legacy', 'src\\\\legacy'
+AUDIT RESULT PASS: 0 boundary FAIL line(s)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
