@@ -92,6 +92,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/course/generator_course_equivalence_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-034/`
+**D8 (2026-12-11)**: lane unit tests 37/37; mutants M1, M3, M5 (no off-course re-assignment) and M6 (tie `<=`) each killed by a named test (`lanes/mutation_d8/`). Performance: fork bench p95 22 us per tick (gate run; 37 us first run) against the 150 us race-logic row; step 2b scans O(sectors in other lanes) only while outside the corridor and inside the span. See the evidence README "D8 review fixes".
 **Status**: [x] Created and run. At HEAD + D6: equivalence suite 12/12 PASS (`lanes/d6/equivalence_suite_d6b.txt`); lane unit tests in `tests/unit/course/course_progress_test.gd` 35/35; mutants M1-M4 each killed by a named test (`lanes/mutation/`); AC10 Castle at HEAD in `lanes/three_laps/`; Dungeon AC10 not runnable at HEAD (D6, story 061); gates in `lanes/gates/` (see the evidence README "Fork lanes: AC10, mutation, gates").
 
 ---

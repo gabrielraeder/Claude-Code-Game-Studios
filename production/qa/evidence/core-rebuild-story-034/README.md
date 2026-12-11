@@ -212,9 +212,48 @@ investigated), so M1's kill rests on the branch-drive test.
 | `tools/native_exit_safety.sh` | exit 0 | `native_exit_safety.txt` |
 | unit (`res://tests/unit`) | 1600/1600 PASS, exit 0; golden-hash test PASSED | `unit_full.txt` |
 | integration kart / networking / drive_test | 9/9, 27/27, 9/9 PASS | `integration_*.txt` |
-| integration course | 48 cases, 35 failures in `course_sector_coverage_test` (stale test_track package), `mesh_track_check_cli_test` and `mesh_track_check_test` (real tracks: Castle mesh.slope, Dungeon lane_key_separation); generator equivalence 12/12 and the course bench PASS | `integration_course.txt` |
+| integration course | 48 cases, 35 failures in `course_sector_coverage_test` (stale test_track package), `mesh_track_check_cli_test` and `mesh_track_check_test` (corrected by D8 Q4: most are the shared stadium fixture failing `lane_key_separation`, fork 31, key gates 34 and 71, 15 lines each; the real-track cases fail as "stale evidence", builder changed since the story-035 run; not Castle mesh.slope); generator equivalence 12/12 and the course bench PASS | `integration_course.txt` |
 | integration race | 51 cases, 6 skipped; every failure is `castle_laps_respawn_test` (no `assets/tracks/core/castle_circuit/castle_circuit.track.res`: the Castle import FAILs at HEAD, absent in the main checkout too) | `integration_race.txt` |
 | `tools/regression.sh` | RESULT FAIL 4 of 11: core_greps (above), track_check_mesh Castle (mesh.slope, sample 767) and Dungeon (lane_key_separation, D6), native_negative `build_refused_while_dll_held` (exit 0, wanted 2: in the worktree, which has no godot-cpp or venv, the build ran its cold setup and built instead of refusing; a worktree effect, not a story 034 change: `git diff 61d5ab9d HEAD -- native/ tools/build_native.sh` touches no native file). Re-run in the main checkout (`CHECKS=native_negative`, `regression_native_negative_main.txt`, `native_negative_main_exits.txt`): `build_refused_while_dll_held` PASSES there; the only failing case is `classdb_fed_greps_on_the_real_tree_pass`, which is core_greps on the real tree (the story 069 files above); `--check` exit 0 and `git diff --quiet -- native/` exit 0 after it. PASS: native_check, native_exit, track_check x2, bot_race, item_net, bump, net_stress, trace capture, **trace compare IDENTICAL** (golden 49451054...6226 unchanged, never re-captured) | `regression.txt`, `regression/` |
 
 None of the failing suites or checks reads a file this story changed since 61d5ab9d (`tools/course_equivalence.gd`,
 the equivalence test, `fork_lane_fixtures.gd`); they are HEAD conditions owned by stories 069 / 061 / 041.
+
+## D8 review fixes (2026-12-11, agent 6; coordinator decision D8, for owner review)
+
+**L1, L2, tie (`lanes/mutation_d8/`, `exits.txt`).** `tests/unit/course/course_progress_test.gd` 37/37 PASS before the
+mutants and after the restore (`base_unit.txt`, `restored_unit.txt`); restore build exit 0, `--check` exit 0, restored
+source byte-identical.
+
+- L1: the off-course recovery test now runs on `parallel_course` (fork gate 1, merge gate 10, branch 30 m to the side).
+  The cursor is on main (6, 0); the branch sector beside it is 6 links away (6-5-4-3-2-1-branch), past
+  `LOCAL_SEARCH_LINKS` (2), and the recovery tick is not the slot's full-search tick, so only step 2b can reach it.
+- L2 finding: under M1 the old `test_lane_reassignment_credits_no_key` still reached (2, 1) because main (2, 0)'s
+  outside passed lost_distance, the kart was held off course one tick, and step 3's local search (gate 2's own sectors)
+  put the cursor on (2, 1) the next tick, crediting nothing. The walk cannot switch lanes there (the kart never leaves
+  (2, 0)'s span). The test now asserts no held tick, no full search and main's outside within lost_distance on the
+  switch tick, which only step 2b produces.
+- Tie tests: `test_a_lane_reassignment_tie_with_the_current_sector_keeps_it` (mirror lanes at -20 m and +20 m, kart on
+  the centre line: equal outsides, cursor stays) and `test_a_lane_reassignment_tie_between_other_lanes_goes_to_the_lowest_sector`
+  (main at +60 m, lanes at -20 m and +20 m: the lower sector id wins).
+
+| Mutant | Edit (`course_tables.cpp`) | Killed by | Result |
+|---|---|---|---|
+| M1 no re-assignment | trigger always returns false | `test_a_kart_driving_the_branch...`, `test_lane_reassignment_credits_no_key`, `test_an_off_course_kart_inside_the_other_lane...`, tie-order test (7 failures) | KILLED, unit exit 100 |
+| M3 no span trigger | `if (!(r_e.outside > 0.0))` | `test_a_kart_past_the_end_plane_is_a_crossing_not_a_lane_change` | KILLED, unit exit 100 |
+| M5 no off-course re-assignment | `if (false && lane_reassign(...)...)` in step_progress's off-course branch only | `test_an_off_course_kart_inside_the_other_lane_is_recovered_by_reassignment_without_a_search` | KILLED, unit exit 100 |
+| M6 tie takes the later sector | `e.outside < best_outside` to `<=` in lane_reassign | both tie tests | KILLED, unit exit 100 |
+
+**L5 performance.** The fork bench case (`tests/integration/course/course_progress_bench_test.gd`, 12 karts, 76-sector
+other lane) measured p95 22 us per tick in the gate run (`lanes/gates/`) and 37 us in the first run; the race-logic,
+lap/progress row of the architecture budget is 150 us p95 per tick, so the fork case uses at most 25% of that row
+(113 us or more headroom). Step 2b's scan costs O(sectors in the other lanes of the enclosing forks), and only on a tick
+where the kart is inside its sector's span with a nonzero outside; on the centre line it returns before the scan.
+
+**Q5 worktree runs.** `M native/src/drive/surface_params.cpp` in the worktree run headers is a line-ending difference
+only: the main checkout's CRLF copy was placed in the worktree because the stale-DLL hash is over file bytes, and with
+the LF checkout `--check` refused the DLL. `git -C <wt> diff --stat -- native/` is empty apart from the CRLF warning.
+The worktree loaded the dogworks_core DLL copied from the main checkout, built from the same native sources.
+
+**Q3 (AC2 bots).** AC2's tolerance gate covers the solo traces only; bot traces are classified by diagnosis (branch
+analysis above), not gated. The coordinator puts "solo-only tolerance" to the owner.
