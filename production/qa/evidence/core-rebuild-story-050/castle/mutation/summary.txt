@@ -1,0 +1,5 @@
+HEAD e6254994 2026-12-11T17:20:57-03:00
+C1 EXIT 100 restored (cmp equal, git diff empty)
+C2 EXIT 100 restored (cmp equal, git diff empty)
+C3 EXIT 100 restored (cmp equal, git diff empty)
+MUTATION DONE 2026-12-11T17:23:37-03:00

@@ -1,0 +1,14 @@
+MUTANT APPLIED
+diff --git a/tools/track_sector_check.gd b/tools/track_sector_check.gd
+index 6a2fb25f..9221caa0 100644
+--- a/tools/track_sector_check.gd
++++ b/tools/track_sector_check.gd
+@@ -73,7 +73,7 @@ func _init() -> void:
+ static func import_ctx(track: String, limits: TrackImportLimits) -> Dictionary:
+ 	var ctx: Dictionary = _PostImport.load_context("")
+ 	ctx[_Checks.CTX_LIMITS] = limits
+-	return _Baker.with_waivers(ctx, StringName(track), _Checks.new_result())
++	return ctx
+ 
+ 
+ func _run(track: String, limits: TrackImportLimits) -> int:

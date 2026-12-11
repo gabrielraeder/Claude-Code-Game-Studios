@@ -1,0 +1,151 @@
+C1 mutant run, trimmed 2026-12-11 on the owner's decision: the full log was 295998 lines (26987018 bytes, sha256 53f9bee0e89240917363b56081a60048b4bb24a70861f6189b709af741021501); the tick-order assertion fails once per tick, so it repeats one block. Kept here: the first 60 lines (the first failure block) and the last 80 lines (the summary). ANSI colour codes removed.
+----- first 60 lines -----
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/race/castle_race_tick_order_test.gd
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order STARTED
+ERROR: RaceSim.step_contact: stage called out of order
+   at: godot::RaceSim::step_contact (src\race\race_sim.cpp:959)
+   GDScript backtrace (most recent call first):
+       [0] run_tick (res://src/race_main.gd:234)
+       [1] _ordered_run (res://tests/integration/race/castle_race_tick_order_test.gd:108)
+       [2] test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order (res://tests/integration/race/castle_race_tick_order_test.gd:132)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+ERROR: RaceSim.step_progress_items_hazards: stage called out of order
+   at: godot::RaceSim::step_progress_items_hazards (src\race\race_sim.cpp:968)
+   GDScript backtrace (most recent call first):
+       [0] run_tick (res://src/race_main.gd:238)
+       [1] _ordered_run (res://tests/integration/race/castle_race_tick_order_test.gd:108)
+       [2] test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order (res://tests/integration/race/castle_race_tick_order_test.gd:132)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+ERROR: RaceSim.end_tick: stage called out of order
+   at: godot::RaceSim::end_tick (src\race\race_sim.cpp:985)
+   GDScript backtrace (most recent call first):
+       [0] run_tick (res://src/race_main.gd:240)
+       [1] _ordered_run (res://tests/integration/race/castle_race_tick_order_test.gd:108)
+       [2] test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order (res://tests/integration/race/castle_race_tick_order_test.gd:132)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+----- ... 295858 lines omitted ... -----
+----- every test's result line, from the full log -----
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order FAILED 3s 151ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order FAILED 3s 289ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_two_headless_runs_with_same_inputs_and_seed_give_identical_traces PASSED 6s 603ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_broadphase_misses_no_contact_against_all_pairs PASSED 7s 72ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_broadphase_misses_no_contact_against_all_pairs PASSED 6s 446ms
+Statistics: 5 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 26s 754ms
+----- last 80 lines -----
+       [1] _contact_cross_check (res://tests/integration/race/castle_race_tick_order_test.gd:176)
+       [2] test_castle_mirrored_broadphase_misses_no_contact_against_all_pairs (res://tests/integration/race/castle_race_tick_order_test.gd:193)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.step_bodies: stage called out of order
+   at: godot::RaceSim::step_bodies (src\race\race_sim.cpp:902)
+   GDScript backtrace (most recent call first):
+       [0] run_tick (res://src/race_main.gd:223)
+       [1] _contact_cross_check (res://tests/integration/race/castle_race_tick_order_test.gd:176)
+       [2] test_castle_mirrored_broadphase_misses_no_contact_against_all_pairs (res://tests/integration/race/castle_race_tick_order_test.gd:193)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.set_remote: stage called out of order
+   at: godot::RaceSim::set_remote (src\race\race_sim.cpp:920)
+   GDScript backtrace (most recent call first):
+       [0] run_tick (res://src/race_main.gd:236)
+       [1] _contact_cross_check (res://tests/integration/race/castle_race_tick_order_test.gd:176)
+       [2] test_castle_mirrored_broadphase_misses_no_contact_against_all_pairs (res://tests/integration/race/castle_race_tick_order_test.gd:193)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+RACE050_CASTLE_CONTACT mirrored=true hits=4 candidates=1550 ticks_with_fewer_candidates=239
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_broadphase_misses_no_contact_against_all_pairs PASSED 6s 446ms
+
+Statistics: 5 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 26s 754ms
+
+
+Overall Summary: 5 test cases | 0 errors | 8 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (5/5)
+Total execution time: 26s 754ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2135/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2135/index.html
+Exit code: 100
+Run dispose test resources
+EXIT 100

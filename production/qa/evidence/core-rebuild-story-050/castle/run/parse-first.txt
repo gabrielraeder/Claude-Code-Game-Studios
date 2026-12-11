@@ -1,0 +1,10 @@
+== res://tests/integration/race/castle_race_tick_order_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/race/castle_race_tick_order_test.gd
+parse EXIT 0
+== res://tests/integration/course/course_sector_coverage_test.gd
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/course/course_sector_coverage_test.gd
+parse EXIT 0

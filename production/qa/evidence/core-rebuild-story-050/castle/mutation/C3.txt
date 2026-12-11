@@ -1,0 +1,14 @@
+MUTANT APPLIED
+diff --git a/native/src/race/race_sim.cpp b/native/src/race/race_sim.cpp
+index 53ef393d..77eae52c 100644
+--- a/native/src/race/race_sim.cpp
++++ b/native/src/race/race_sim.cpp
+@@ -1198,7 +1198,7 @@ double RaceSim::broadphase_key(int64_t p_slot) const {
+ 	if (p.is_null() || slots[(size_t)p_slot].progress_lost || p->is_off_course()) {
+ 		return std::numeric_limits<double>::quiet_NaN();
+ 	}
+-	return distance;
++	return distance * 2.0;
+ }
+ 
+ void RaceSim::remote_progress_update(int64_t p_slot, bool p_teleported) {

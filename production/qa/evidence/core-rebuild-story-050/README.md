@@ -176,3 +176,53 @@ note in story 054). See "Deviations" above.
 (`native/src/course/course_runtime.{h,cpp}`, `tests/integration/course/course_sector_coverage_test.gd`, `tests/unit/race/race_layout_test.gd`),
 plus the D6 track data the contact tests depend on: `assets/tracks/core/test_track/test_track.glb` and `art_src/tracks/test_track.blend`
 (re-hashed 2026-12-10 at HEAD 6850bf44, 25 files).
+
+## Castle (2026-12-11)
+
+AC1's Castle half, run after story 042 closed (8ae813c9). Godot 4.8-beta3, debug dogworks_core DLL, port 24690, every run
+inside the shared Godot lock. Package `assets/tracks/core/castle_circuit/castle_circuit.track.res` sha256 27ddd9de...d983
+(the one story 042's run of record built; gitignored, so not stamped), `.glb` 6dcc8892..., `.blend` 5dacc704... (the
+committed one; no run here re-saved it): `castle/run/package-sha.txt`. Tests: commit 26a742c0.
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC1 tick order, Castle unmirrored: 12 karts (3 local driving, 9 bots), 421 ticks to GO + 240, every tick the eight stages in STAGE_LABELS order then the send; spawn on the 12 grid poses with the grid heading (AC4); course distance of each driving kart +42.2 / +40.1 / +35.8 m | PASS | `test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order` |
+| AC1 tick order, Castle mirrored (loaded reflected through `TrackLoader`; `is_mirrored`) | PASS (+47.0 / +44.2 / +39.9 m) | `test_castle_mirrored_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order` |
+| AC3 determinism on Castle: two runs, same inputs and seed, byte-identical per tick | PASS, `RACE050_CASTLE_TRACE_SHA256 1059fe95...e5c7` | `test_castle_two_headless_runs_with_same_inputs_and_seed_give_identical_traces` |
+| Story 022 note on Castle: brute force (every pair) against the broadphase, tick for tick, 12 all-local karts, rear six ramming the front six | PASS both sides: hits 612, candidates 4670, fewer candidates than all pairs on 240 ticks, zero misses (same hits and snapshots every tick) | `test_castle_broadphase_misses_no_contact_against_all_pairs`, `test_castle_mirrored_...` |
+| Course coverage check on Castle (I18, proposal `adr-0005-sector-coverage-and-metric.md`, Accepted; ADR-0005 v3.6) | PASS: 9387 samples, main metric 0.9847..1.0293 (bounds 0.9..1.1), outside max 10.4785 m (legacy waiver 10.5 m), grid 0.0000 m | `tests/integration/course/course_sector_coverage_test.gd` `test_castle_circuit_sectors_cover_the_road_and_course_distance_is_near_metric` |
+
+Suite file: `tests/integration/race/castle_race_tick_order_test.gd` (new, 5 cases). On a machine without the package every
+case skips with "the Castle package is not on this machine (gitignored): build it with tools/track_build.sh castle_circuit
+(story 042)"; the two contact cases also skip on the release DLL. First runs: `castle/run/castle-race-first.txt` (5/5),
+`castle/run/coverage-first.txt` (4/4), parse `castle/run/parse-first.txt`.
+
+**Mutation** (`castle/mutation/`, `summary.txt`): 3 of 3 killed (exit 100), each file restored from a copy and checked with
+`cmp` and an empty `git diff`; the sha256 lists before and after are identical (`sha-compare.txt`); after C3 the restored
+native sources were rebuilt (`restore-build.txt` exit 0), `--check` exit 0 (`after-build-check.txt`); both suites pass again
+after the restore (`baseline-after-restore-*.txt`).
+
+| Mutant | Change | Killed by |
+|---|---|---|
+| C1 | `RaceMain.run_tick`: contact before the remote sample (`src/race_main.gd`) | both Castle tick-order tests (`C1-run.txt`) |
+| C2 | `tools/track_sector_check.gd` `import_ctx` skips `TrackBaker.with_waivers` (Castle measured without its accepted 10.5 m row) | `test_castle_circuit_sectors_cover_...` only; the test-track case still passes (`C2-run.txt`) |
+| C3 | `RaceSim::broadphase_key` returns 2 x distance (a stretched, non-metric key), native rebuilt | both Castle contact cross-checks (`C3-run.txt`, 456 failed asserts) |
+
+**Gates** (`castle/gates/`, `exits.txt`, HEAD 26a742c0; `tree.txt` is `git status` of src tests tools native): parse 0
+(both changed `.gd`); `build_native.sh --check` 0; core_greps 0; native_exit_safety 0; unit 1642/0 (golden test
+`test_scripted_run_matches_the_golden_hash_of_this_machine` PASSED); integration race 59 (53 run, 6 skipped: the OPEN
+cases of `castle_laps_respawn_test.gd`, not this story's), kart 9/0, course 56/0 (the 3 TD-029 failures no longer
+occur), networking 27/0, drive_test 9/0, pipeline 157/0. `PORT=24690 tools/regression.sh` exit 1, 10/11: the one FAIL
+is `track_check_mesh castle_circuit` `mesh.slope route main sample 767` on the frozen generator bake
+(`castle/gates/regression-track_check_mesh-castle-fail-lines.txt`), the deliberate story 069 D11 tripwire, expected.
+net_stress PASS (no TD-014 line), trace compare vs golden PASS: golden
+49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged.
+
+**Observations (not failures; for the owner).**
+- Castle's I18 edge-ratio WARN reaches 45.7 on `main` (283 WARN lines, e.g. 3.2 at Blender (7, 92.5) and (63.1, 129.7)),
+  over the 1.74 the contact window allows at full reach. I18 makes that a WARN by design (ADR-0005 v3.6). The ram run
+  here covers the grid stretch only, so two touching karts on the inside of one of those turns are not exercised.
+- Castle's accepted coverage waiver (10.5 m outside) is over `lost_distance` (4.0 m): a kart there goes off course and,
+  by D5, is unkeyed (tested against every kart), so a miss cannot come from it; it does hold progress there (story 051).
+
+**Stamp** re-hashed 2026-12-11 after these runs (28 files): the 25 before, plus `tests/integration/race/castle_race_tick_order_test.gd`, `assets/tracks/core/castle_circuit/castle_circuit.glb` and `art_src/tracks/castle_circuit.blend` (the package is gitignored; its sha256 is above). 30 MB of Castle gate and mutation logs are retained (owner may trim).

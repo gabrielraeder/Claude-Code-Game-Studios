@@ -1,0 +1,3 @@
+2cbbcea47037aa3dd9c8c8484227b3409e076d7fd96fae2978e866d1e9c56382 *src/race_main.gd
+0f5d0e8d7c183f8274a793603232675207ebcb43a3eadf912aaa6abdb9265add *tools/track_sector_check.gd
+a90e2edc84db1e3008610c039727f24a9444006f568cbae8b84ba9cf567d3f05 *native/src/race/race_sim.cpp

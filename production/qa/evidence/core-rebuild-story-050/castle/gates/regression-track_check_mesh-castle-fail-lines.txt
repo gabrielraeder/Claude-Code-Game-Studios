@@ -1,0 +1,1 @@
+FAIL mesh.slope route main sample 767 lateral -9.0 m: ground 85.0 deg steep, the steep run 9.620 m tall (over the slope limit 26.5 deg, TrackImportLimits.ground_max_slope_deg, and taller than max_step_up 0.500 m, ADR-0003 section 5); put it on the wall layer
