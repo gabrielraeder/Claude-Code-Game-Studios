@@ -1,7 +1,7 @@
 # Story 042: Castle Circuit .blend bootstrap (legacy consumer 2)
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress — unblocked 2026-12-11: the three proposals are Accepted (ADR-0004 v3.5, ADR-0005 v3.4) and story 069 is Complete; re-verifying AC2-AC4 at HEAD
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
@@ -163,3 +163,22 @@ Evidence: `production/qa/evidence/core-rebuild-story-042/README.md` section "Unb
 **Owner decisions (2026-12-11).** AC1's test no longer compares the SAVED line's `.blend` sha256 with the committed `.blend`: Blender saves are not byte-deterministic. The run's re-saved `.blend` was restored with `git restore` (not committed); `art_src/tracks/castle_circuit.blend1` was deleted on the owner's yes (2026-12-11); since the review fixes, `run_of_record.sh` restores the `.blend` and removes that one backup file itself. AC3's "mesh `track_check` passes" means on the imported package.
 
 **Other calls (own, for review).** See the evidence README section and the hand-off: `compare_waived.txt` kept as an observation; the AC1 `.glb` identity read from `resave_export.txt` (the export of the `.blend` the bootstrap just saved; review fix 2026-12-11, superseding the `track_build.txt` stamp reading); the AC3 test pins the package's gates, routes and poses figures per line.
+
+## Completion Notes
+**Completed**: 2026-12-11
+**Criteria**: 4/4 passing (AC3 on the imported package, owner decision 2026-12-11)
+**Deviations**: Advisory, logged as tech debt: TD-042 (AC1 `missing`/`none` vacuous pass), TD-043 (`run_of_record.sh` discards an uncommitted `.blend` edit; bash/GDScript `inputs` missing-file divergence), TD-044 (AC4 negative-control asserts). The frozen generator bake's `mesh.slope` FAIL at main 767 stays as regression.sh's tripwire (story 069 D11). `net_stress` failed once in the gates with the TD-014 ENet line and passed 3 of 3 on re-run (TD-014 updated).
+**Test Evidence**: `tests/integration/pipeline/castle_bootstrap_test.gd` (11/11), `tests/unit/pipeline/legacy_blend_source_test.gd`; `production/qa/evidence/core-rebuild-story-042/` (README sections "Unblocked 2026-12-11" and "Review fixes 2026-12-11", `run_of_record/`, `unblocked/`, `stamp.txt`); mutants M1-M12 each killed
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW round 1 CONCERNS, four findings fixed; round 2 APPROVE), qa-lead (QL-TEST-COVERAGE round 1 GAPS on AC1, fixed; round 2 ADEQUATE)
+**Run result**: N/A — a pipeline and evidence story: nothing changed in the game a player runs (the legacy game is still the main scene; the package is drivable only once story 063 switches the composition root)
+
+## Calls beyond the design
+- D2: the 253 authored gates come from the extractor, no `--auto-gates` · kept 2026-12-11
+- D4: flat source path `art_src/tracks/castle_circuit.blend` · kept 2026-12-11
+- D6: the 82 exactly vertical `trick_ramp` faces go to a Visual mesh, not ground collision (`tools/legacy_blend_source.gd`, `tools/blender/legacy_to_blend.py`) · kept 2026-12-11
+- D10: the legacy tools' long methods are waived until their retirement at A3 (story 065) · kept 2026-12-11
+- D11: `legacy_to_blend.py` reads the generator blend source, not the extractor JSON · kept 2026-12-11
+- D12: gate, respawn and grid orientation compared against `BASIS_ANGLE_LIMIT_DEG` 0.10° · kept 2026-12-11
+- D1, D3, D5, D7-D9, D13-D18 as recorded in the Progress Notes above · kept 2026-12-11
+- WARN-only lines accepted in `compare_accepted.txt`: `package.*.mesh.main_gate_gap` 47.5 m against the proposed 25 m (3 gates unchecked) and `step_up_road` 14 of 21 560 steps · kept 2026-12-11
+- `run_of_record.sh` restores the `.blend` from git and removes `art_src/tracks/castle_circuit.blend1` (exact path) itself; the AC1 `.glb` identity is read from `resave_export.txt` · kept 2026-12-11
