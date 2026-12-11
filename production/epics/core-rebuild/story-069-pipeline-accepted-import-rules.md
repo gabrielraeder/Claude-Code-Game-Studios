@@ -1,7 +1,7 @@
 # Story 069: Pipeline: accepted import rules (legacy waivers, I16 five casts, slope limit, I18 sector coverage, lane separation)
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: L
@@ -128,3 +128,23 @@
 
 - Depends on: `production/epics/core-rebuild/story-039-post-import-checks-i9-i16-and-bake.md`, `production/epics/core-rebuild/story-040-track-loader-and-build-script.md`, `production/epics/core-rebuild/story-042-castle-blend-bootstrap.md` (its blend-source tools and `.blend`); coordination with `production/epics/core-rebuild/story-034-generator-course-equivalence.md` (fork-lane split above)
 - Unlocks: story 042 AC2 (and through it `story-050-castle-race-clock-registry-tick.md` and `story-061-dungeon-blend-bootstrap.md`); `production/epics/core-rebuild/story-070-runtime-ground-probe-shared-edges.md` (the Castle package)
+
+## Completion Notes
+**Completed**: 2026-12-11
+**Criteria**: all passing (AC3 text corrected to 1 503 with owner approval; AC6 sharp corner by owner decision, ADR-0005 v3.6, `sector_corner_turn_deg` 45)
+**Deviations**: advisory, logged as TD-036 to TD-041: edge samples over no ground counted but never warned (LP round 1 finding 4); turns of 45-60 deg still FAIL with the corner window (ADR-0005 note 0099dd13); reviewers' test suggestions (exact-45 boundary, 45-60 characterization assert, metric FAIL line naming the corner, branch longer than main, Blender position in metric and grid FAIL lines, skipped-step count pin); driving off Castle's 9.62 m drop edge is untested; Castle gates to widen in the .blend so the 10.5 m `sector_outside_max_m` row can go; the 9e5fb821 commit carries a no-content `.blend` re-save
+**Test Evidence**: the tests listed under Test Evidence; `production/qa/evidence/core-rebuild-story-069/` (README, `review_fixes/`, `ac6_corner/`, `lp_round2/`, `gates/`); stamp `stamp.txt` (41 files)
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW round 1 CONCERNS fixed; round 2 CONCERNS low, items 1-2 fixed in 4817bcf0 by owner choice), qa-lead (QL-TEST-COVERAGE round 1 GAPS fixed; round 2 ADEQUATE)
+
+## Calls beyond the design
+- D9: legacy rows `sector_outside_max_m` Castle 10.5 m, Dungeon 5.1 m (measured, rounded up; new tracks 0.5 m); at forks the I18 metric reads `main`'s own lane (`src/pipeline/track_checks_bake.gd`, `assets/data/core/legacy_track_waivers.tres`) · kept 2026-12-11
+- D10: a steep ground face no taller than `probe_lift` (0.5 m) is a climbable kerb; taller must be a wall (I16 / mesh.slope height test) · kept 2026-12-11
+- D11: Castle's 9.62 m drop face at main 767 goes into `walls_standard_wide` (`tools/legacy_blend_source.gd`) · kept 2026-12-11
+- D12: I18 coverage tests road-edge samples only where a cast lands on road ground; others are counted (`track_checks_bake.gd`) · kept 2026-12-11
+- D13: `tools/track_sector_check.gd` runs I18 with the import's inputs and `--limits` · kept 2026-12-11
+- Sharp-corner window: `sector_corner_turn_deg` 45 (largest measured passing turn), radius one road half width (larger side) at the nearest baked sample, a step skipped when either sample is in a window (`track_checks_bake.gd`, `track_import_limits.tres`) · kept 2026-12-11
+- POLY exporter: round(length / spacing) points per segment, at least one, Bezier and NURBS untouched (`tools/blender/export_track.py`) · kept 2026-12-11
+- Castle laps test tolerates a 0.001 m drop for the float32 progress buffer (`tests/integration/race/castle_circuit_laps_test.gd`) · kept 2026-12-11
+- Castle mesh.slope (frozen generator bake) kept as a tripwire test; `regression.sh` not loosened (`tests/integration/course/mesh_track_check_test.gd`) · kept 2026-12-11
+- The waiver text enters `bake_key` only when non-empty, so `test_track`'s key is unchanged (`src/pipeline/track_baker.gd`) · kept 2026-12-11
+- The other successor calls listed in `production/qa/evidence/core-rebuild-story-069/README.md` "Own calls" · kept 2026-12-11

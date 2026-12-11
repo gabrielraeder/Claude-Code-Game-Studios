@@ -86,5 +86,5 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 66 | 063 | Composition root switch to the new core | Integration | Ready | ADR-0001, ADR-0006 |
 | 67 | 064 | Checkpoint A3: both tracks on the new core | Integration | Ready | ADR-0003, ADR-0004, ADR-0006 |
 | 68 | 065 | Retire the frozen 2.5D modules (owner-approved deletion) | Integration | Blocked | ADR-0001, ADR-0004 |
-| 69 | 069 | Pipeline: accepted import rules (legacy waivers, I16 five casts, slope limit, I18 sector coverage, lane separation) | Integration | In Progress | ADR-0005, ADR-0004, ADR-0003 |
+| 69 | 069 | Pipeline: accepted import rules (legacy waivers, I16 five casts, slope limit, I18 sector coverage, lane separation) | Integration | Complete | ADR-0005, ADR-0004, ADR-0003 |
 | 70 | 070 | Engine: run-time ground probe on shared deck edges (cast_ground measurement) | Logic | Ready | ADR-0002, ADR-0003, ADR-0007, ADR-0005 |
