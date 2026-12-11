@@ -5,11 +5,14 @@ extends GdUnitTestSuite
 ## AC -> tests:
 ##   AC1 Bootstrap: test_ac1_blend_holds_ground_walls_course_empties_and_route_curves_in_the_fresh_audit,
 ##       test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source
-##   AC2 Through the pipeline (story 069 AC9): test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed
-##   AC3 Matches the generator course: test_ac3_waived_compare_passes_every_compare_and_mesh_line_in_fresh_output,
+##   AC2 Through the pipeline (story 069 AC9): test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed,
+##       test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader
+##   AC3 Matches the generator course (on the imported package, owner decision 2026-12-11):
+##       test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output,
 ##       test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces,
-##       test_ac3_shipped_settings_without_the_waiver_build_no_course
-##   AC4 Boundary: test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_and_import_file,
+##       test_ac3_shipped_settings_without_the_waiver_build_no_course,
+##       test_ac3_compare_result_counts_a_mesh_slope_not_assessed_line_as_a_failure
+##   AC4 Boundary: test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package,
 ##       test_ac4_live_glb_json_chunk_names_no_src_legacy,
 ##       test_ac4_bootstrap_tools_are_listed_for_retirement_at_a3
 ##
@@ -26,12 +29,20 @@ extends GdUnitTestSuite
 ## outputs. Each one carries a "# stamp" line; the suite recomputes it and fails "stale evidence" when the .blend,
 ## the .glb or a tool changed since the run of record. The blend-source JSON and generator course under
 ## build/legacy_tracks/ are gitignored (absent on a fresh clone): when missing they are reported, not compared.
+## So is the package (assets/tracks/core/castle_circuit/castle_circuit.track.res, written by a passing import).
+##
+## Since 2026-12-11 AC3 reads compare_accepted.txt: the shipped settings with the accepted legacy waivers applied as the
+## import applies them, plus the package itself loaded through TrackLoader (unmirrored and mirrored), its course
+## compared with the generator course and the mesh checks run on it. compare_waived.txt (the story-034 legacy copy)
+## stays an observation; the frozen generator bake's own tools/track_check_mesh.gd mesh.slope FAIL at main sample 767
+## (story 069 D11 moved that face to a wall in the .blend and package only) is regression.sh's deliberate tripwire.
 
 const Compare = preload("res://tools/legacy_blend_compare.gd")
 
 const RUN_DIR: String = "res://production/qa/evidence/core-rebuild-story-042/run_of_record"
 const BLEND: String = "res://art_src/tracks/castle_circuit.blend"
 const GLB: String = "res://assets/tracks/core/castle_circuit/castle_circuit.glb"
+const PACKAGE: String = "res://assets/tracks/core/castle_circuit/castle_circuit.track.res"
 const AUDIT_TOOL: String = "res://tools/blender/legacy_blend_audit.py"
 const COMPARE_TOOL: String = "res://tools/legacy_blend_compare.gd"
 const SOURCE_JSON: String = "res://build/legacy_tracks/castle_circuit_blend_source.json"
@@ -117,7 +128,7 @@ func _assert_fresh(label: String, out: String, now: Dictionary) -> void:
 	var stamp: Dictionary = _stamp_of(out)
 	assert_bool(stamp.is_empty()).override_failure_message("%s: no retained output or no # stamp line under %s" % [label, RUN_DIR]).is_false()
 	for key: String in now:
-		if str(now[key]) == "missing" and key in ["source", "generator_course", "generator_collision"]:
+		if str(now[key]) == "missing" and key in ["source", "generator_course", "generator_collision", "package"]:
 			print("%s: %s is not on this machine (gitignored build/legacy_tracks/); its stamp %s is not compared" % [label, key, stamp.get(key, "none")])
 			continue
 		assert_str(str(stamp.get(key, "none"))).override_failure_message(
@@ -141,7 +152,8 @@ func _assert_accepted(check: String, path: String) -> void:
 
 func _audit() -> String:
 	var out: String = _read(RUN_DIR.path_join("audit.txt"))
-	_assert_fresh("audit.txt", out, {"tool": Compare.lf_sha256(AUDIT_TOOL), "blend": Compare.raw_sha256(BLEND), "glb": Compare.raw_sha256(GLB)})
+	_assert_fresh("audit.txt", out, {"tool": Compare.lf_sha256(AUDIT_TOOL), "blend": Compare.raw_sha256(BLEND), "glb": Compare.raw_sha256(GLB),
+			"package": Compare.raw_sha256(PACKAGE)})
 	return out
 
 
@@ -181,10 +193,18 @@ func test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source() -
 	var source: String = _read(RUN_DIR.path_join("blend_source.txt"))
 	var saved: String = _read(RUN_DIR.path_join("legacy_to_blend.txt"))
 	assert_str(source).contains("BLEND_SOURCE WRITTEN ")
-	assert_str(saved).contains("LEGACY_TO_BLEND SAVED ")
-	assert_str(saved).contains(SAVED_COUNTS)
-	# The SAVED line names the .blend it wrote by hash: the committed one (QL G6).
-	assert_str(saved).contains(" sha256=" + Compare.raw_sha256(BLEND))
+	# Arrange
+	var saved_lines: PackedStringArray = _lines_starting(saved, "LEGACY_TO_BLEND SAVED ")
+	var build_stamp: Dictionary = _stamp_of(_read(RUN_DIR.path_join("track_build.txt")))
+	# Assert
+	assert_int(saved_lines.size()).override_failure_message("legacy_to_blend.txt has no single SAVED line").is_equal(1)
+	assert_str(saved_lines[0] if saved_lines.size() == 1 else "").contains(" " + SAVED_COUNTS + " ")
+	# Blender saves are not byte-deterministic (owner decision 2026-12-11): re-saving the same scene gives a .blend
+	# with a new sha256, so the SAVED line's .blend hash is not a stable fact and is not compared with the committed
+	# .blend. What the save must reproduce is its content: the SAVED counts above, and the .glb exported from it,
+	# which must be byte-identical to the committed one (track_build.txt's stamp glb is the export's sha256).
+	assert_str(str(build_stamp.get("glb", "none"))).override_failure_message(
+			"the run of record's exported .glb differs from the committed %s" % GLB).is_equal(Compare.raw_sha256(GLB))
 	assert_str(_exit_code("blend_source")).is_equal("0")
 	assert_str(_exit_code("legacy_to_blend")).is_equal("0")
 	# The .blend that run saved is the committed one: its hash is the audit's stamp (checked fresh above).
@@ -215,9 +235,25 @@ func test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assesse
 
 # --- AC3: matches the generator course --------------------------------------------------------------------------
 
-func test_ac3_waived_compare_passes_every_compare_and_mesh_line_in_fresh_output() -> void:
-	var out: String = _compare("waived")
-	assert_str(_exit_code("compare_waived")).is_equal("0")
+## The package the import wrote loads through the runtime loader both ways (Course Data AC1).
+func test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader() -> void:
+	var out: String = _compare("accepted")
+	for side: String in ["unmirrored", "mirrored"]:
+		assert_int(_lines_starting(out, "PASS package.load %s " % side).size()).override_failure_message("no PASS package.load %s" % side).is_equal(1)
+	assert_int(_lines_starting(out, "FAIL package.").size()).override_failure_message("\n".join(_lines_starting(out, "FAIL package."))).is_equal(0)
+
+
+func test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output() -> void:
+	var out: String = _compare("accepted")
+	assert_str(_exit_code("compare_accepted")).is_equal("0")
+	assert_str(out).contains("PASS measure settings accepted: first_corner_min_m 35.000")
+	assert_str(out).contains("\nPASS measure waivers ")
+	# The package's own course against the generator course, and the mesh checks on the package (owner 2026-12-11).
+	for id: String in COMPARE_LINES.slice(0, 4):
+		assert_int(_lines_starting(out, "PASS %s " % id.replace("compare.", "compare.package.")).size()).override_failure_message("no PASS package %s" % id).is_equal(1)
+	for id: String in MESH_PASS + ["mesh.slope"]:
+		for side: String in ["unmirrored", "mirrored"]:
+			assert_int(_lines_starting(out, "PASS package.%s.%s " % [side, id]).size()).override_failure_message("no PASS package.%s.%s" % [side, id]).is_equal(1)
 	assert_str(out).contains("\nRESULT PASS: 0 fail, 0 not assessed")
 	for id: String in COMPARE_LINES:
 		assert_int(_lines_starting(out, "PASS %s " % id).size()).override_failure_message("no PASS %s" % id).is_equal(1)
@@ -233,11 +269,17 @@ func test_ac3_waived_compare_passes_every_compare_and_mesh_line_in_fresh_output(
 	assert_str(out).contains("(tolerance 3.22 m)")
 	# The run of record's own figures (QL G4 / LP7): a regression inside the 3.22 m tolerance still changes them.
 	for pinned: String in MEASURED:
-		assert_str(out).override_failure_message("compare_waived.txt no longer measures: %s" % pinned).contains(pinned)
+		assert_str(out).override_failure_message("compare_accepted.txt no longer measures: %s" % pinned).contains(pinned)
+	# The package's own lines carry the same figures (a contains() on the whole output would find them on the
+	# compare.* line alone): gates MEASURED[0], routes MEASURED[1], poses MEASURED[2].
+	var package_pins: Dictionary = {"compare.package.gates": MEASURED[0], "compare.package.routes": MEASURED[1], "compare.package.poses": MEASURED[2]}
+	for id: String in package_pins:
+		var got: PackedStringArray = _lines_starting(out, "PASS %s " % id)
+		assert_str(got[0] if got.size() == 1 else "").override_failure_message("%s no longer measures: %s" % [id, package_pins[id]]).contains(package_pins[id])
 
 
 func test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces() -> void:
-	var out: String = _compare("waived")
+	var out: String = _compare("accepted")
 	# Measured, not summed (QL G3): the package's collision plus the Visual faces is the generator bake, triangle for triangle.
 	assert_str(out).contains("PASS compare.collision_vs_generator the generator bake's %d triangles (ground %d, walls %d) == the package's %d ground + wall triangles + %d Visual vertical faces"
 			% [GENERATOR_GROUND + GENERATOR_WALLS, GENERATOR_GROUND, GENERATOR_WALLS, GENERATOR_GROUND - VERTICAL_FACES + GENERATOR_WALLS, VERTICAL_FACES])
@@ -263,13 +305,25 @@ func test_ac3_shipped_settings_without_the_waiver_build_no_course() -> void:
 	assert_str(out).contains("OBSERVE bake." + I16_LINE)
 
 
+## Story 042 D9 tolerated a mesh.slope NOT_ASSESSED line; story 069 gave the check its limit, so the compare's result
+## now counts one like any other NOT_ASSESSED line.
+func test_ac3_compare_result_counts_a_mesh_slope_not_assessed_line_as_a_failure() -> void:
+	# Arrange
+	var lines: PackedStringArray = PackedStringArray(["PASS unmirrored.mesh.load fixture", "NOT_ASSESSED unmirrored.mesh.slope fixture"])
+	# Act
+	var r: Dictionary = Compare.finish(lines, {})
+	# Assert
+	assert_int(int(r["exit"])).is_equal(1)
+	assert_str(r["lines"][-1]).is_equal("RESULT FAIL: 0 fail, 1 not assessed")
+
+
 # --- AC4: boundary ----------------------------------------------------------------------------------------------
 
-func test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_and_import_file() -> void:
+func test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package() -> void:
 	var out: String = _audit()
 	assert_str(_exit_code("audit")).is_equal("0")
 	assert_str(out).contains("\nAUDIT RESULT PASS: 0 boundary FAIL line(s)")
-	for label: String in ["blend_file_zstd", "blend_ids", "glb", "glb_import"]:
+	for label: String in ["blend_file_zstd", "blend_ids", "glb", "glb_import", "package"]:
 		assert_int(_lines_starting(out, "PASS boundary.%s " % label).size()).override_failure_message("no PASS boundary.%s" % label).is_equal(1)
 	assert_int(_lines_starting(out, "FAIL ").size()).is_equal(0)
 	# The planted copy (a src/legacy custom property on the track empty) must FAIL: the audit can see one.
