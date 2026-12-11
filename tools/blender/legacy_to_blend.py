@@ -22,7 +22,8 @@ item_boxes=<n> routes=<n> sha256=<hex of the saved .blend>" last, or "LEGACY_TO_
 
 What it builds (ADR-0005 section 2):
 - Ground: one mesh per surface, "ground_<surface>", material surf_<surface>, applied transform.
-- Walls: one mesh per wall attribute, "walls_<name>", material wall_<name>.
+- Walls: one mesh per wall attribute, "walls_<name>", material wall_<name>; a wall entry with "mesh" (v2) is its
+  own mesh of that name and material (Castle: "walls_standard_wide", story 069 AC3).
 - Course: the track empty (kk_render_collision true: a blockout, the collision is the visual), the probe, one
   checkpoint empty per gate (kk_index, kk_group, kk_width, kk_height, kk_next, kk_key, kk_respawn), respawn, grid and
   item-box empties, one mover empty per mover keyed at every frame of its period at FPS, and one POLY curve per
@@ -54,7 +55,7 @@ DEFAULT_TRACK = "castle_circuit"
 SOURCE_DIR = os.path.join(ROOT, "build", "legacy_tracks")
 # The blend-source format this reads (tools/legacy_blend_source.gd FORMAT_NAME / FORMAT_VERSION).
 FORMAT_NAME = "dogworks-legacy-blend-source"
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 # Scene frame rate: the sim tick rate (ADR-0001 section 5), so a mover keyed at every frame carries the
 # generator's key at every tick time and the exporter's per-frame sampling reproduces it. Not tuning.
 FPS = 60
@@ -230,7 +231,8 @@ def build(src, schema):
     for g in src["ground"]:
         counts["ground_tris"] += b.mesh("ground_" + g["surface"], "Ground", g["tris"], "surf_" + g["surface"])
     for w in src["walls"]:
-        counts["wall_tris"] += b.mesh("walls_" + w["wall"], "Walls", w["tris"], "wall_" + w["wall"])
+        # v2: "mesh" names the wall mesh (story 069 AC3: walls_standard_wide holds I9's wide-opening triangles).
+        counts["wall_tris"] += b.mesh(w.get("mesh", "walls_" + w["wall"]), "Walls", w["tris"], "wall_" + w["wall"])
     for v in src.get("visual", []):
         counts["visual_tris"] += b.mesh("visual_" + v["name"], "Visual", v["tris"], "visual_" + v["name"])
     b.empty("track", {"kk_type": "track", "kk_schema": int(schema["schema"]), "kk_track_id": track_id, "kk_render_collision": True})

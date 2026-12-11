@@ -1,0 +1,8 @@
+# run_of_record 2026-12-11 04:04:19 HEAD 0d420d357a1e946fdd373dca4c6aaa58cb94f21f
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tests/unit/course/fork_lane_fixtures.gd
+ M tests/unit/pipeline/legacy_blend_source_test.gd
+ M tools/blender/legacy_to_blend.py
+ M tools/course_equivalence.gd
+ M tools/legacy_blend_source.gd
+ M tools/parity/parity_config.json

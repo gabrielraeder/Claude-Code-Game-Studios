@@ -39,7 +39,13 @@ const Bake = preload("res://tools/legacy_test_bake.gd")
 
 ## Blend-source format name and version; bumped on any change of the document's shape. A format number, not tuning.
 const FORMAT_NAME: String = "dogworks-legacy-blend-source"
-const FORMAT_VERSION: int = 1
+## v2 (story 069 AC3): a wall entry may carry "mesh", the Blender wall mesh name (default "walls_<wall>").
+const FORMAT_VERSION: int = 2
+## Suffix of the wall mesh that holds a wall attribute's I9-FAIL triangles (story 069 AC3, ADR-0005 I9 v3.4: Castle's
+## "walls_standard_wide", the mesh the legacy waiver names). A mesh name, not tuning.
+const WIDE_SUFFIX: String = "_wide"
+const _ImportBake = preload("res://src/pipeline/track_checks_bake.gd")
+const _ImportChecks = preload("res://src/pipeline/track_checks.gd")
 const DEFAULT_TRACK: String = "castle_circuit"
 ## Strings the output must not contain (ADR-0004 section 15: no src/legacy reference; the extractor's own list).
 const FORBIDDEN_OUTPUT: PackedStringArray = ["src/legacy", "res://", ".gd", ".tres"]
@@ -93,7 +99,11 @@ func _run() -> int:
 	var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
 	if limits == null:
 		return _fail("the core TrackImportLimits does not load (%s)" % TrackImportLimits.CORE_PATH)
-	var problem: String = build_source(source, track, json_path, baked.data, cb.authoring, surfaces, walls, limits.degenerate_area_m2)
+	var settings: CourseBuildSettings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+	if settings == null:
+		return _fail("the core CourseBuildSettings does not load (%s)" % CourseBuildSettings.CORE_PATH)
+	var problem: String = build_source(source, track, json_path, baked.data, cb.authoring, surfaces, walls, limits.degenerate_area_m2,
+			limits, settings.sample_spacing_m)
 	if not problem.is_empty():
 		return _fail(problem)
 	var text: String = JSON.stringify(source, "", true, true)
@@ -117,9 +127,9 @@ func _run() -> int:
 	err = ResourceSaver.save(baked.data, collision_path)
 	if err != OK:
 		return _fail("cannot save %s (error %d)" % [collision_path, err])
-	print("BLEND_SOURCE WRITTEN %s ground_tris=%d visual_vertical_tris=%d wall_tris=%d movers=%d gates=%d respawns=%d routes=%d course=%s" % [out_path,
+	print("BLEND_SOURCE WRITTEN %s ground_tris=%d visual_vertical_tris=%d wall_tris=%d wide_wall_tris=%d movers=%d gates=%d respawns=%d routes=%d course=%s" % [out_path,
 			int(baked.data.ground_faces.size() / 3.0) - int(source["visual_vertical_tris"]), int(source["visual_vertical_tris"]),
-			_wall_tris(baked.data), baked.data.movers.size(), cb.authoring.gates.size(),
+			_wall_tris(baked.data), int(source["wide_wall_tris"]), baked.data.movers.size(), cb.authoring.gates.size(),
 			cb.authoring.respawns.size(), cb.authoring.routes.size(), ProjectSettings.globalize_path(course_path)])
 	return 0
 
@@ -128,8 +138,13 @@ func _run() -> int:
 ## no file I/O except hashing [param json_path]. Every surface and wall id is written as its registry name (the
 ## Blender material name without its surf_ / wall_ prefix). Vertical ground triangles of at least
 ## [param min_area] m^2 go to "visual" (see the file comment); "visual_vertical_tris" counts them.
+## With [param limits] (story 069 AC3), each wall shape's triangles that the importer's own I9 predicate
+## (track_checks_bake.gd _wall_triangle, at the shared wall_route_max_dist_m, against [param a]'s routes densified at
+## [param spacing] as I9 densifies them) FAILs go to a second entry of the same wall attribute with "mesh"
+## "walls_<wall>_wide"; "wide_wall_tris" counts them. The collision is unchanged triangle for triangle: same
+## triangles, same attribute, only the Blender mesh differs.
 static func build_source(out: Dictionary, track: String, json_path: String, data: TrackCollisionData, a: CourseAuthoring,
-		surfaces: SurfaceSet, walls: WallAttrSet, min_area: float) -> String:
+		surfaces: SurfaceSet, walls: WallAttrSet, min_area: float, limits: TrackImportLimits = null, spacing: float = 0.0) -> String:
 	out["format"] = FORMAT_NAME
 	out["version"] = FORMAT_VERSION
 	out["track_id"] = track
@@ -176,15 +191,35 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 	out["visual"] = visual
 	out["visual_vertical_tris"] = vertical_count
 	var wall_list: Array = []
+	var buckets: Dictionary = wide_buckets(a, limits, spacing) if limits != null else {}
+	var wide_count: int = 0
+	# One wide entry per wall attribute, after the plain ones: two Blender objects of one name would export as
+	# "walls_<wall>_wide.001", a mesh the waiver does not name.
+	var wide_by_wall: Dictionary = {}
 	for w in data.wall_faces.size():
 		var attr: WallAttr = _wall_attr(walls, data.wall_attr_ids[w])
 		if attr == null:
 			return "wall shape %d has wall attribute id %d, not in the core WallAttrSet" % [w, data.wall_attr_ids[w]]
 		var tris: PackedFloat64Array = PackedFloat64Array()
-		for v in data.wall_faces[w]:
-			tris.append_array(PackedFloat64Array([v.x, v.y, v.z]))
+		var wide: PackedFloat64Array = wide_by_wall.get(String(attr.name), PackedFloat64Array())
+		var faces: PackedVector3Array = data.wall_faces[w]
+		for i in range(0, faces.size() - 2, 3):
+			var is_wide: bool = limits != null and fails_i9(buckets, limits, faces[i], faces[i + 1], faces[i + 2])
+			var dst: PackedFloat64Array = PackedFloat64Array()
+			for v: Vector3 in [faces[i], faces[i + 1], faces[i + 2]]:
+				dst.append_array(PackedFloat64Array([v.x, v.y, v.z]))
+			if is_wide:
+				wide.append_array(dst)
+				wide_count += 1
+			else:
+				tris.append_array(dst)
 		wall_list.append({"wall": String(attr.name), "tris": Array(tris)})
+		if not wide.is_empty():
+			wide_by_wall[String(attr.name)] = wide
+	for wall: String in wide_by_wall:
+		wall_list.append({"wall": wall, "mesh": "walls_%s%s" % [wall, WIDE_SUFFIX], "tris": Array(wide_by_wall[wall])})
 	out["walls"] = wall_list
+	out["wide_wall_tris"] = wide_count
 	var probe_kind: String = _surface_name(surfaces, data.probe_surface_id)
 	if probe_kind.is_empty():
 		return "probe surface id %d is not in the core SurfaceSet" % data.probe_surface_id
@@ -231,6 +266,27 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 		return "%d area(s): the blend source does not carry areas yet (Castle has none; story 061 adds them for Dungeon)" % a.areas.size()
 	out["areas"] = []
 	return ""
+
+
+## I9's route-sample buckets for [param a] (track_checks_bake.gd check_i9_wall_normals: every route densified at
+## [param spacing], cells of wall_route_max_dist_m).
+static func wide_buckets(a: CourseAuthoring, limits: TrackImportLimits, spacing: float) -> Dictionary:
+	var cell: float = limits.wall_route_max_dist_m
+	var buckets: Dictionary = {}
+	for s: Vector3 in _ImportBake.route_samples(a, spacing):
+		var k: Vector2i = Vector2i(floori(s.x / cell), floori(s.z / cell))
+		if not buckets.has(k):
+			buckets[k] = PackedVector3Array()
+		buckets[k].append(s)
+	return buckets
+
+
+## True when the importer's I9 predicate (_wall_triangle, called, not copied) FAILs the wall triangle a, b, c at the
+## shared wall_route_max_dist_m.
+static func fails_i9(buckets: Dictionary, limits: TrackImportLimits, a: Vector3, b: Vector3, c: Vector3) -> bool:
+	var r: Dictionary = _ImportChecks.new_result()
+	_ImportBake._wall_triangle(r, buckets, limits, limits.wall_route_max_dist_m, "", a, b, c)
+	return not r[_ImportChecks.FAIL].is_empty()
 
 
 ## [param t] as 12 numbers: basis x, y, z (columns), origin.

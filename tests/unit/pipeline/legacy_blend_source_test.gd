@@ -182,3 +182,42 @@ func test_pose12_is_basis_columns_x_y_z_then_origin() -> void:
 	var p: Array = Source.pose12(t)
 	# Assert
 	assert_array(p).is_equal([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0])
+
+
+# --- story 069 AC3: the I9 wide-wall split --------------------------------------------------------------------
+
+## The importer's I9 sample spacing (CourseBuildSettings.sample_spacing_m default).
+const SPACING: float = 1.0
+
+
+func test_wall_facing_away_from_every_route_goes_to_the_wide_mesh() -> void:
+	# Arrange: _data()'s wall faces -x; the route runs along +x from its edge, so no sample is in front of it.
+	var out: Dictionary = {}
+	var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
+	# Act
+	var problem: String = Source.build_source(out, "unit_track", "res://build/legacy_tracks/absent.json", _data(), _authoring(),
+			_surfaces(), _walls(), MIN_AREA, limits, SPACING)
+	# Assert: the triangle moves, with the same wall attribute, into walls_standard_wide; the plain entry keeps none.
+	assert_str(problem).is_empty()
+	assert_int(int(out["wide_wall_tris"])).is_equal(1)
+	assert_int(out["walls"].size()).is_equal(2)
+	assert_array(out["walls"][0]["tris"]).is_empty()
+	assert_str(out["walls"][1]["wall"]).is_equal("standard")
+	assert_str(out["walls"][1]["mesh"]).is_equal("walls_standard_wide")
+	assert_array(out["walls"][1]["tris"]).is_equal([0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0])
+
+
+func test_wall_facing_the_route_stays_in_its_mesh() -> void:
+	# Arrange: the same wall wound the other way faces +x, towards the route.
+	var d: TrackCollisionData = _data()
+	d.wall_faces[0] = PackedVector3Array([Vector3(0, 0, 0), Vector3(0, 0, 1), Vector3(0, 1, 0)])
+	var out: Dictionary = {}
+	var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
+	# Act
+	var problem: String = Source.build_source(out, "unit_track", "res://build/legacy_tracks/absent.json", d, _authoring(),
+			_surfaces(), _walls(), MIN_AREA, limits, SPACING)
+	# Assert
+	assert_str(problem).is_empty()
+	assert_int(int(out["wide_wall_tris"])).is_equal(0)
+	assert_int(out["walls"].size()).is_equal(1)
+	assert_bool(out["walls"][0].has("mesh")).is_false()

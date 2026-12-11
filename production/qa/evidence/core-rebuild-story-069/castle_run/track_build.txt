@@ -1,0 +1,2 @@
+# stamp blend=66c7fb77b9d7d337e4cd0736f8f3c1de547bb89f425fb3f08e7457960925dce8 glb=aaa4451f752388d1ada364b2e4fe7b9a6f2d160b1eee2c11e790b6a6a693bed7 inputs=c2b25eecda70f47316a53bb89e64279913854b38305f0213e996d391f431d2c6
+TRACK_BUILD RESULT FAIL castle_circuit: TRACK_IMPORT RESULT FAIL 606 fail, 0 not assessed, 2500 warn (log /c/writechoice/Claude-Code-Game-Studios/.godot/track_build/castle_circuit.import.log)
