@@ -17,6 +17,8 @@ const IMPOSSIBLE_METRIC_MIN: float = 0.9999
 const IMPOSSIBLE_METRIC_MAX: float = 1.0001
 ## Where the control run's TrackImportLimits copy is written (removed after the test).
 const CONTROL_LIMITS_PATH: String = "user://course_sector_coverage_control_limits.tres"
+## Story 042's Castle Circuit package (gitignored; tools/track_build.sh castle_circuit builds it).
+const CASTLE_PACKAGE: String = "res://assets/tracks/core/castle_circuit/castle_circuit.track.res"
 
 
 func after_test() -> void:
@@ -49,6 +51,19 @@ func test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric()
 	assert_str(run["result"]).contains("edge samples off the road not tested for (a)")
 	assert_str(run["text"]).not_contains("TRACK_SECTOR I18 FAIL")
 	assert_str(run["text"]).contains("TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb")
+
+
+## Story 050's Castle half (Held at Blocked "To finish"): the same verdict on story 042's Castle package, with the import's
+## accepted legacy waivers for castle_circuit (ADR-0004 v3.6 I18 (a) row). The package is gitignored: without it the case
+## skips (build it with tools/track_build.sh castle_circuit).
+func test_castle_circuit_sectors_cover_the_road_and_course_distance_is_near_metric(do_skip := not FileAccess.file_exists(CASTLE_PACKAGE), skip_reason := "the Castle package is not on this machine (gitignored): build it with tools/track_build.sh castle_circuit (story 042)") -> void:
+	# Act
+	var run: Dictionary = _run("castle_circuit")
+	# Assert
+	assert_int(int(run["code"])).override_failure_message(run["text"]).is_equal(Check.EXIT_PASS)
+	assert_str(run["result"]).starts_with("TRACK_SECTOR RESULT PASS castle_circuit")
+	assert_str(run["text"]).not_contains("TRACK_SECTOR I18 FAIL")
+	assert_str(run["text"]).contains("TRACK_SECTOR authored lines from res://assets/tracks/core/castle_circuit/castle_circuit.glb")
 
 
 func test_track_sector_check_fails_a_band_the_track_cannot_meet() -> void:
