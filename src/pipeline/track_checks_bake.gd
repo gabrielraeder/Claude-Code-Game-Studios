@@ -660,16 +660,7 @@ static func slope_problems(r: Dictionary, root: Node, ctx: Dictionary, course: _
 	var settings: _BuildSettings = ctx[CTX_BUILD_SETTINGS]
 	var cos_limit: float = cos(deg_to_rad(limits.ground_max_slope_deg))
 	var cell: float = settings.lateral_scan_range_m
-	var buckets: Dictionary = {}
-	for ri: int in course.routes.size():
-		var route: _Route = course.routes[ri]
-		if route.kind == _Route.KIND_ITEM:
-			continue
-		for i: int in route.pos.size():
-			var k: Vector2i = Vector2i(floori(route.pos[i].x / cell), floori(route.pos[i].z / cell))
-			if not buckets.has(k):
-				buckets[k] = []
-			buckets[k].append(Vector2i(ri, i))
+	var buckets: Dictionary = slope_buckets(course, cell)
 	var steep: int = 0
 	for n: Node in _Checks.nodes_of(root):
 		var mi: MeshInstance3D = n as MeshInstance3D
@@ -682,14 +673,11 @@ static func slope_problems(r: Dictionary, root: Node, ctx: Dictionary, course: _
 				var a: Vector3 = tri[i]
 				var b: Vector3 = tri[i + 1]
 				var c: Vector3 = tri[i + 2]
-				var nrm: Vector3 = (c - a).cross(b - a)
-				if not (nrm.length() > NORMAL_EPSILON):
-					continue
-				var ny: float = absf(nrm.normalized().y)
-				var extent: float = maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y))
-				if ny >= cos_limit or extent <= step:
+				if not slope_steep(cos_limit, step, a, b, c):
 					continue
 				steep += 1
+				var ny: float = absf((c - a).cross(b - a).normalized().y)
+				var extent: float = maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y))
 				var hit: Vector2i = _in_corridor(course, buckets, cell, settings, [a, b, c, (a + b + c) / 3.0])
 				if hit.x >= 0:
 					@warning_ignore("integer_division")
@@ -697,6 +685,42 @@ static func slope_problems(r: Dictionary, root: Node, ctx: Dictionary, course: _
 							_Checks.node_name(root, n), s, i / 3, _Checks.blender((a + b + c) / 3.0), rad_to_deg(acos(clampf(ny, 0.0, 1.0))),
 							limits.ground_max_slope_deg, extent, step, course.routes[hit.x].id, hit.y])
 	return "; %d ground triangles over ground_max_slope_deg %s deg and taller than a step, none in a route corridor" % [steep, limits.ground_max_slope_deg]
+
+
+## The I16 slope clause's route-sample buckets of [param course] (every route but item routes, cells of
+## [param cell] m, lateral_scan_range_m in the check): Vector2i(cell x, cell z) -> [Vector2i(route, sample)].
+static func slope_buckets(course: _CourseData, cell: float) -> Dictionary:
+	var buckets: Dictionary = {}
+	for ri: int in course.routes.size():
+		var route: _Route = course.routes[ri]
+		if route.kind == _Route.KIND_ITEM:
+			continue
+		for i: int in route.pos.size():
+			var k: Vector2i = Vector2i(floori(route.pos[i].x / cell), floori(route.pos[i].z / cell))
+			if not buckets.has(k):
+				buckets[k] = []
+			buckets[k].append(Vector2i(ri, i))
+	return buckets
+
+
+## True when the ground triangle a, b, c is steeper than acos([param cos_limit]) and taller than [param step]
+## (the I16 slope clause's per-triangle test before the corridor test). Pure.
+static func slope_steep(cos_limit: float, step: float, a: Vector3, b: Vector3, c: Vector3) -> bool:
+	var nrm: Vector3 = (c - a).cross(b - a)
+	if not (nrm.length() > NORMAL_EPSILON):
+		return false
+	var extent: float = maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y))
+	return not (absf(nrm.normalized().y) >= cos_limit or extent <= step)
+
+
+## The importer's I16 slope verdict on one ground triangle (story 069 D9, used by tools/legacy_blend_source.gd):
+## the first (route, sample) whose corridor holds the steep, tall triangle a, b, c, or (-1, -1) when it passes.
+## [param buckets] from slope_buckets(course, settings.lateral_scan_range_m).
+static func slope_fail_at(course: _CourseData, buckets: Dictionary, settings: _BuildSettings, cos_limit: float, step: float,
+		a: Vector3, b: Vector3, c: Vector3) -> Vector2i:
+	if not slope_steep(cos_limit, step, a, b, c):
+		return Vector2i(-1, -1)
+	return _in_corridor(course, buckets, settings.lateral_scan_range_m, settings, [a, b, c, (a + b + c) / 3.0])
 
 
 ## The first (route, sample) whose corridor holds one of [param points], or (-1, -1).
