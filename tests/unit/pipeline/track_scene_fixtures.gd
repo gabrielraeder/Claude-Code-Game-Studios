@@ -55,7 +55,7 @@ const I18_RING_METRIC_MIN: float = 0.5
 const I18_RING_METRIC_MAX: float = 2.0
 const I18_RING_EDGE_WARN: float = 3.0
 ## The vertex the fixture's last respawn (kk_index 40) moves to: in the ring's last sector, behind the line
-## (CourseRuntime.create refuses a line-gate respawn elsewhere; BF puts it on vertex 24).
+## (the native course runtime refuses a line-gate respawn elsewhere; BF puts it on vertex 24).
 const LAST_RESPAWN_VERTEX: int = 30
 
 

@@ -31,6 +31,8 @@ const CASTLE_WALL_MEASURED: float = 70.511
 const WIDE_MESH: StringName = &"walls_standard_wide"
 const GLB: String = "glb bytes"
 const BF = preload("res://tests/unit/course/course_builder_fixtures.gd")
+## Story 066 hash guard: this suite builds a native CollisionQuery.
+const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 ## AC2 failing fixture: the ring scaled in x and z so its first corner (gate 1, 45 deg, 4 chords out) sits here (m).
 const SHORT_CORNER_M: float = 30.0
 ## A track id with no waiver entry (AC2 failing fixture).
@@ -39,6 +41,10 @@ const UNLISTED: StringName = &"fixture_track"
 const SHARED_CORNER: float = 60.0
 ## Story 034's oracle copy of the first-corner waivers (read by tools/legacy_test_bake.gd).
 const ORACLE_PATH: String = "res://tools/parity/course_equivalence.json"
+
+
+func before() -> void:
+	assert_str(_GUARD.problem()).is_empty()
 
 
 func _shipped() -> Waivers:
