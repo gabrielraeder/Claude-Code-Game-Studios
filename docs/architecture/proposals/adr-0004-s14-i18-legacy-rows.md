@@ -1,6 +1,6 @@
 # Proposal: I18 rows for the legacy waiver allow-list (Castle Circuit, Dungeon Depths)
 
-**Status:** Proposed
+**Status:** Accepted 2026-12-11 (Claude, under owner delegation; for owner review), coordinator decision D9 (below)
 **Date:** 2026-12-11
 **Amends:** ADR-0004 §14 (v3.5, the legacy waiver allow-list) and ADR-0005 §5 I18 (v3.4, "Legacy tracks"). Nothing is changed in either ADR by this file.
 **From:** core-rebuild story 069 AC9 / AC10 (tools-programmer, under the coordinator's instruction of 2026-12-11: "if an I18 waiver row would be needed, stop AC9 and write this proposal").
@@ -95,3 +95,10 @@ Notes, "Legacy I18 waivers").
 - `production/qa/evidence/core-rebuild-story-069/ac10_i18/i18_measure_corner30.txt`, `i18_measure_corner15.txt`
   (every I18 line of both tracks, uncapped, and the split tables), `i18_measure.gd.txt` (the diagnostic that made
   them).
+
+## Decision D9 (2026-12-11, coordinator, under owner delegation; for owner review)
+
+- **(b) metric:** option 1. `check_i18_sector_metric` locates a `main` centre sample in `main`'s own lane at a fork (ADR-0005 §5 I18, amended v3.5). No metric row.
+- **(a) coverage:** option 1. Allow-list row `sector_outside_max_m` (raise only, per track, `measured` rounded up to 0.1 m): Castle 10.5 m, Dungeon 5.1 m (ADR-0004 §14 v3.6). Option 3 (widen the frozen gates) was not taken now because it re-opens story 034's equivalence baseline and the Castle `.blend`; it is logged as tech debt (widen the gates in Castle's `.blend`; Dungeon in story 061; then remove the rows). Story 069 also measures how many Castle (a) samples lie more than `CourseTuning.lost_distance` (4.0 m) outside their sector, i.e. road positions where a kart would be judged off course, and retains it.
+- **I16 slope triangle 29231:** no waiver row. ADR-0005 I16 says such a triangle must be on the wall layer, so the blend source moves that one face to the wall layer (geometry unchanged, layer changed), and story 069 shows bots still complete Castle laps (`castle_laps_respawn_test`). If they do not, it stops and reports.
+
