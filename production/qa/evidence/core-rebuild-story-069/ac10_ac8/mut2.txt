@@ -1,0 +1,72 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/course/course_builder_lane_key_test.gd
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_matches_the_nested_fixture STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_matches_the_nested_fixture PASSED 4ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_merges_at_a_line_gate_every_path_reaches STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_merges_at_a_line_gate_every_path_reaches PASSED 5ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_gives_no_merge_and_no_lanes_when_the_roads_end_at_two_line_gates STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_gives_no_merge_and_no_lanes_when_the_roads_end_at_two_line_gates PASSED 4ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_of_the_built_shortcut_is_its_two_lanes STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_of_the_built_shortcut_is_its_two_lanes PASSED 4ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_shortcut_key_gates_pass_lane_key_separation STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_shortcut_key_gates_pass_lane_key_separation PASSED 97ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_inside_the_main_corridor_fails_lane_key_separation STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_inside_the_main_corridor_fails_lane_key_separation PASSED 104ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_clear_of_the_main_corridor_passes STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_clear_of_the_main_corridor_passes PASSED 94ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_clear_at_a_small_margin_fails_at_the_2_m_margin STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_clear_at_a_small_margin_fails_at_the_2_m_margin PASSED 181ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_3_m_further_on_passes_at_the_2_m_margin STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_3_m_further_on_passes_at_the_2_m_margin PASSED 93ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_line_passes_on_the_shortcut STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_line_passes_on_the_shortcut PASSED 93ms
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_ending_at_two_line_gates_warns_fork_lanes_in_a_built_course STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_ending_at_two_line_gates_warns_fork_lanes_in_a_built_course FAILED 93ms
+  Report:
+  fork_lanes: PASS fork_lanes fork at gate 7 has no merge before group 0: no lanes	at '_expect' in res://tests/unit/course/course_builder_lane_key_test.gd:80
+	at 'test_fork_ending_at_two_line_gates_warns_fork_lanes_in_a_built_course' in res://tests/unit/course/course_builder_lane_key_test.gd:179
+
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_lane_key_margin_defaults_to_2_m_and_must_be_positive STARTED
+  res://tests/unit/course/course_builder_lane_key_test.gd > test_lane_key_margin_defaults_to_2_m_and_must_be_positive PASSED 6ms
+
+Statistics: 12 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 874ms
+
+
+Overall Summary: 12 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (12/12)
+Total execution time: 874ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2030/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2030/index.html
+Exit code: 100
+Run dispose test resources

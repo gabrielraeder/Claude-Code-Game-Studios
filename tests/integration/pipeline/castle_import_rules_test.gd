@@ -10,8 +10,14 @@ extends GdUnitTestSuite
 ## changed .blend, .glb or importer input fails "stale evidence" until the run of record is re-run. The package load
 ## runs in process on the package the editor import wrote (TrackLoader refuses a package stale against the .glb).
 ## castle_bootstrap_test.gd (story 042) asserts the same RESULT line for its AC2; this suite adds the per-rule lines.
+## AC8 (real tracks): the GDScript fork_lanes() derivation on the Castle package's course and on Dungeon's generator-bake
+## course equals the shared tables of tests/unit/course/fork_lane_fixtures.gd (story 034's native derivation is checked
+## against the same tables).
 
 const Compare = preload("res://tools/legacy_blend_compare.gd")
+const FL = preload("res://tests/unit/course/fork_lane_fixtures.gd")
+## Dungeon's generator-bake course (story 034 oracle output, gitignored: absent on a fresh clone, then reported).
+const DUNGEON_COURSE: String = "res://build/legacy_tracks/dungeon_depths_course.res"
 const _Loaded = preload("res://src/pipeline/loaded_track.gd")
 
 const RUN_DIR: String = "res://production/qa/evidence/core-rebuild-story-042/run_of_record"
@@ -107,3 +113,45 @@ func test_ac9_castle_package_loads() -> void:
 	assert_object(loaded.course).is_not_null()
 	assert_object(loaded.query).is_not_null()
 	loaded.dispose()
+
+
+## [param course]'s next links per gate (gate positions) and groups: the CourseBuilder.fork_lanes() inputs.
+func _lane_inputs(course: CourseData) -> Array:
+	var next: Array = []
+	var group: Array = []
+	for g in course.gate_group.size():
+		var end: int = course.gate_next_start[g + 1] if g + 1 < course.gate_next_start.size() else course.gate_next.size()
+		next.append(Array(course.gate_next.slice(course.gate_next_start[g], end)))
+		group.append(course.gate_group[g])
+	return [next, group]
+
+
+func test_ac8_castle_package_lane_table_matches_the_shared_fixture() -> void:
+	# Arrange: the imported package's baked course (the run of record's .glb).
+	var loaded: _Loaded = _Loaded.new()
+	var err: Error = TrackLoader.new().load_track(TRACK_ID, false, loaded)
+	assert_int(err).override_failure_message(loaded.problem).is_equal(OK)
+	if err != OK:
+		return
+	var inputs: Array = _lane_inputs(loaded.course)
+	loaded.dispose()
+	# Act: the GDScript derivation the import's lane_key_separation uses.
+	var table: Array = CourseBuilder.fork_lanes(inputs[0], inputs[1])
+	# Assert: the table story 034's native derivation is checked against.
+	assert_array(FL.as_plain(table)).is_equal(FL.as_plain(FL.CASTLE_CIRCUIT))
+
+
+func test_ac8_dungeon_generator_course_lane_table_matches_the_shared_fixture() -> void:
+	# Arrange: Dungeon has no package yet (story 061); its generator-bake course is a local build output.
+	if not FileAccess.file_exists(DUNGEON_COURSE):
+		print("%s is not on this machine (gitignored build output); the Dungeon lane table is not compared" % DUNGEON_COURSE)
+		return
+	var course: CourseData = load(DUNGEON_COURSE) as CourseData
+	assert_object(course).is_not_null()
+	if course == null:
+		return
+	var inputs: Array = _lane_inputs(course)
+	# Act
+	var table: Array = CourseBuilder.fork_lanes(inputs[0], inputs[1])
+	# Assert
+	assert_array(FL.as_plain(table)).is_equal(FL.as_plain(FL.DUNGEON_DEPTHS))

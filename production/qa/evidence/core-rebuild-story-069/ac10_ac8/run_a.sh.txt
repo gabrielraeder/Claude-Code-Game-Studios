@@ -1,0 +1,28 @@
+#!/bin/bash
+# s11 run a: parse, 3 suites, 2 AC8 mutants on course_builder.gd (restored by git checkout after each).
+cd /c/writechoice/Claude-Code-Game-Studios || exit 9
+GODOT=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+OUT=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s11/a
+LOCK=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+CB=src/core/course/course_builder.gd
+until mkdir $LOCK 2>/dev/null; do sleep 5; done
+echo "lock $(date +%T)" > $OUT/progress.txt
+"$GODOT" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tests/integration/course/mesh_track_check_test.gd res://tests/unit/course/course_builder_lane_key_test.gd res://tests/integration/pipeline/castle_import_rules_test.gd > $OUT/parse.txt 2>&1; echo "parse $?" >> $OUT/progress.txt
+suite() { timeout 900 "$GODOT" --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a "$1" --ignoreHeadlessMode --continue > "$2" 2>&1; echo "$(basename $2) $?" >> $OUT/progress.txt; }
+suite res://tests/unit/course/course_builder_lane_key_test.gd $OUT/lane_key.txt
+suite res://tests/integration/course/mesh_track_check_test.gd $OUT/mesh_check.txt
+suite res://tests/integration/pipeline/castle_import_rules_test.gd $OUT/castle_rules.txt
+# M1: the margin is ignored (the key gate is tested where it stands).
+cp $CB $OUT/cb_backup.gd
+sed -i 's/var moved: Transform3D = Transform3D(xf.basis, xf.origin + xf.basis.z.normalized() \* margin)/var moved: Transform3D = xf/' $CB
+git diff --stat -- $CB >> $OUT/progress.txt
+suite res://tests/unit/course/course_builder_lane_key_test.gd $OUT/mut1.txt
+git checkout -- $CB
+# M2: fork_lanes never WARNs.
+sed -i 's/_PASS if problems.is_empty() else _WARN,/_PASS,/' $CB
+git diff --stat -- $CB >> $OUT/progress.txt
+suite res://tests/unit/course/course_builder_lane_key_test.gd $OUT/mut2.txt
+git checkout -- $CB
+cmp $CB $OUT/cb_backup.gd && echo "restored ok" >> $OUT/progress.txt
+rmdir $LOCK
+echo "done $(date +%T)" >> $OUT/progress.txt

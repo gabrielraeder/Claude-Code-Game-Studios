@@ -12,7 +12,10 @@ extends GdUnitTestSuite
 ##                 test_fork_lanes_of_the_built_shortcut_is_its_two_lanes
 ##     FAIL:       test_branch_key_gate_inside_the_main_corridor_fails_lane_key_separation
 ##     PASS:       test_shortcut_key_gates_pass_lane_key_separation, test_branch_key_gate_clear_of_the_main_corridor_passes
-##     WARN:       test_fork_lanes_line_passes_on_the_shortcut (the WARN branch: the NO_MERGE derivation case)
+##     margin:     test_branch_key_gate_clear_at_a_small_margin_fails_at_the_2_m_margin,
+##                 test_branch_key_gate_3_m_further_on_passes_at_the_2_m_margin
+##     WARN:       test_fork_lanes_line_passes_on_the_shortcut,
+##                 test_fork_ending_at_two_line_gates_warns_fork_lanes_in_a_built_course
 ##     settings:   test_lane_key_margin_defaults_to_2_m_and_must_be_positive
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
@@ -21,6 +24,7 @@ const FL = preload("res://tests/unit/course/fork_lane_fixtures.gd")
 
 const PASS: CourseCheckLine.Verdict = CourseCheckLine.Verdict.PASS
 const FAIL: CourseCheckLine.Verdict = CourseCheckLine.Verdict.FAIL
+const WARN: CourseCheckLine.Verdict = CourseCheckLine.Verdict.WARN
 ## ADR-0004 v3.5 section 14 default of lane_key_margin_m (m).
 const ADR_LANE_KEY_MARGIN_M: float = 2.0
 ## Radius (m) of the shortcut key gate (kk_index 9) put inside main's corridor: main gates span R_MAIN +/- 5 m
@@ -28,6 +32,14 @@ const ADR_LANE_KEY_MARGIN_M: float = 2.0
 const R_KEY_OVERLAP: float = 72.0
 ## Radius (m) of the same gate clear of main's corridor: 59-69 m, 6 m inside main's inner edge.
 const R_KEY_CLEAR: float = 64.0
+## The margin fixture: the branch key gate (kk_index 9) stands PAST_MERGE_M (m) past the merge gate 6 (vertex 24),
+## facing as gate 6 does, across main's road: past the plane of gate 6 it is outside the span of lane 0's last sector
+## (5 > 6), so it is clear at SMALL_MARGIN_M; moved back the 2.0 m margin it lies inside that sector. FURTHER_M is the
+## same gate 3 m further on, clear at 2.0 m.
+const PAST_MERGE_M: float = 1.0
+const FURTHER_M: float = PAST_MERGE_M + 3.0
+## A positive margin under PAST_MERGE_M (validate() refuses 0, so "margin 0" is read as this small one).
+const SMALL_MARGIN_M: float = 0.5
 ## The shortcut's fork / merge / lanes by gate position (kk_index 0-10, index step 1): fork main gate 2 (links 3 and
 ## branch gate 8), merge main gate 6.
 const SHORTCUT_TABLE: Array = [
@@ -73,6 +85,13 @@ func _expect(result: CourseBuildResult, id: StringName, v: CourseCheckLine.Verdi
 func _shortcut_key_at(radius: float) -> CourseAuthoring:
 	var a: CourseAuthoring = BF.shortcut()
 	BF.gate(a, BF.SHORT_KEY_INDEX).pose = BF.vertex_pose(radius, BF.SHORT_VERTICES[1])
+	return a
+
+
+## The shortcut with its key gate (kk_index 9) [param along] m past the merge gate 6 along gate 6's forward.
+func _shortcut_key_past_merge(along: float) -> CourseAuthoring:
+	var a: CourseAuthoring = BF.shortcut()
+	BF.gate(a, BF.SHORT_KEY_INDEX).pose = BF.vertex_pose(BF.R_MAIN, BF.SHORT_MERGE_VERTEX).translated_local(Vector3(0.0, 0.0, -along))
 	return a
 
 
@@ -126,10 +145,39 @@ func test_branch_key_gate_clear_of_the_main_corridor_passes() -> void:
 	_expect(_build(_shortcut_key_at(R_KEY_CLEAR)), CourseBuilder.CHECK_LANE_KEY_SEPARATION, PASS, "2 key gate(s)")
 
 
+func test_branch_key_gate_clear_at_a_small_margin_fails_at_the_2_m_margin() -> void:
+	# Arrange
+	var a: CourseAuthoring = _shortcut_key_past_merge(PAST_MERGE_M)
+	_settings.lane_key_margin_m = SMALL_MARGIN_M
+	# Act
+	var small: CourseBuildResult = _build(a)
+	_settings.lane_key_margin_m = ADR_LANE_KEY_MARGIN_M
+	var adr: CourseBuildResult = _build(a)
+	# Assert: the margin alone decides it.
+	_expect(small, CourseBuilder.CHECK_LANE_KEY_SEPARATION, PASS, "2 key gate(s) on fork lanes clear of the other lanes 0.500 m")
+	_expect(adr, CourseBuilder.CHECK_LANE_KEY_SEPARATION, FAIL,
+			"key gate 9 on lane 1 of fork 2, moved back 2.000 m, overlaps sector 5 > 6 of lane 0 at ")
+
+
+func test_branch_key_gate_3_m_further_on_passes_at_the_2_m_margin() -> void:
+	_expect(_build(_shortcut_key_past_merge(FURTHER_M)), CourseBuilder.CHECK_LANE_KEY_SEPARATION, PASS,
+			"2 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate")
+
+
 # --- fork_lanes ------------------------------------------------------------------------------------------------
 
 func test_fork_lanes_line_passes_on_the_shortcut() -> void:
 	_expect(_build(BF.shortcut()), CourseBuilder.CHECK_FORK_LANES, PASS, "1 fork(s), each with a merge")
+
+
+func test_fork_ending_at_two_line_gates_warns_fork_lanes_in_a_built_course() -> void:
+	# Arrange: gate 7 links to the line gate 0 and the second line gate (both group 0): no merge before group 0.
+	var a: CourseAuthoring = BF.two_line_gates()
+	# Act
+	var result: CourseBuildResult = _build(a)
+	# Assert: a WARN, not a FAIL (the course still builds).
+	_expect(result, CourseBuilder.CHECK_FORK_LANES, WARN, "fork at gate 7 has no merge before group 0: no lanes")
+	assert_bool(result.ok()).override_failure_message(result.line(CourseBuilder.CHECK_FORK_LANES).text()).is_true()
 
 
 # --- settings ----------------------------------------------------------------------------------------------------

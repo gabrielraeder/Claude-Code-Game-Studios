@@ -27,6 +27,20 @@ One chain, 2026-12-06 05:50-06:01: `tools/legacy_blend_source.gd` -> `tools/blen
 Exit codes: `exit_codes.txt`. The `.blend` was re-saved by this run (sha256 `4aefbb55...`, the committed one); the
 exported `.glb` is byte-identical to the earlier runs (`f9cf76ce...`).
 
+**Current run of record (2026-12-11 06:12, HEAD `ba18e19c`, re-run by story 069 after its decisions D9-D13; committed in
+`15135d05`).** The figures below the table are the 2026-12-06 run; the current `run_of_record/` files read: exit codes
+blend_source 0, legacy_to_blend 0, track_build 0, compare_waived 0, compare_shipped 1, audit 0, planted_save 0,
+audit_planted 1. `TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2503 warn` (`track_build.txt`,
+`castle_circuit.import.log`). Inventory (`audit.txt`): ground 60147 triangles in 7 `ground_<surface>` meshes (road
+58314); walls 27204: `walls_standard` 25014, `walls_standard_wide` 1503 (story 069 AC3 split plus the D11 drop face),
+`walls_standard_slope` 1 (story 069 D9, I16 triangle), `walls_rough` 686; Visual 82; empties checkpoint 253, respawn
+229, grid 12, mover 5, probe 1, track 1; 4 POLY route curves. Compare waived (`compare_waived.txt`): RESULT PASS 0 fail;
+gates origin 0.0000 m, s 0.0000 m; routes 0.0000 m; movers 0.000602 m; `compare.collision_vs_generator` the generator
+bake's 87433 triangles (ground 60231, walls 27202) == the package's 87351 ground + wall triangles + 82 Visual faces.
+Compare shipped (60 m first corner): RESULT FAIL 1 fail, the builder builds no course, as designed. Audit PASS; planted
+copy FAIL (2 lines). Story 042's AC2 close uses this run (its Open line); story 069's suite
+`tests/integration/pipeline/castle_import_rules_test.gd` reads the same files.
+
 | AC | Result | Where |
 |---|---|---|
 | AC1 Bootstrap | PASS: ground 60149 triangles in 7 `ground_<surface>` meshes with `surf_<surface>` materials; walls 27202 in `walls_standard` / `walls_rough` with `wall_<name>`; 82 Visual triangles; empties checkpoint 253, respawn 229, grid 12, mover 5, probe 1, track 1; 4 POLY route curves (main cyclic). No item box: the frozen Castle has none | `audit.txt`, `legacy_to_blend.txt` |

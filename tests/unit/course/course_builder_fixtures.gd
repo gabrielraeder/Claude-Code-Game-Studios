@@ -290,7 +290,8 @@ static func ground_with_hole(lo: Vector2, hi: Vector2) -> TrackCollisionData:
 
 
 ## The shortcut course plus a second group-0 gate, SECOND_LINE_INDEX, SECOND_LINE_OFFSET m outward of the line on a
-## parallel lane: gate 7 links to [0, SECOND_LINE_INDEX] and the second line gate links to gate 1. Every line passes.
+## parallel lane: gate 7 links to [0, SECOND_LINE_INDEX] and the second line gate links to gate 1. Every line passes
+## but fork_lanes, which WARNs: gate 7's two roads end at two group-0 gates, so the fork has no merge (story 069 AC8).
 static func two_line_gates() -> CourseAuthoring:
 	var a: CourseAuthoring = shortcut()
 	gate(a, MAIN_GATES - 1).next = PackedInt32Array([0, SECOND_LINE_INDEX])

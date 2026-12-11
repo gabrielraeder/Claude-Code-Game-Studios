@@ -1,0 +1,13 @@
+lock 06:29:11
+parse 0
+lane_key.txt 0
+mesh_check.txt 0
+castle_rules.txt 0
+ src/core/course/course_builder.gd | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+mut1.txt 0
+ src/core/course/course_builder.gd | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+mut2.txt 0
+restored ok
+done 06:31:08

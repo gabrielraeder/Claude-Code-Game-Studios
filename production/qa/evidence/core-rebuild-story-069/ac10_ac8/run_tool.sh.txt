@@ -1,0 +1,29 @@
+#!/bin/bash
+# Re-run story 035's tool/ outputs (story 069 AC10) into s11/tool, inside godot.lock.
+cd /c/writechoice/Claude-Code-Game-Studios || exit 9
+GODOT=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+OUT=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s11/tool
+LOCK=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+until mkdir $LOCK 2>/dev/null; do sleep 5; done
+echo "lock taken $(date +%T)" > $OUT/progress.txt
+: > $OUT/exit_codes.txt
+run() {
+  name=$1; shift
+  {
+    echo "# HEAD $(git rev-parse HEAD)"
+    echo "# git status --short src tests tools native:"
+    git status --short src tests tools native | sed 's/^/#   /'
+    echo "# cmd: godot --headless --path . -s res://tools/track_check_mesh.gd -- $*"
+  } > $OUT/$name.txt
+  timeout 900 "$GODOT" --headless --path . -s res://tools/track_check_mesh.gd -- "$@" >> $OUT/$name.txt 2>&1
+  code=$?
+  echo "$name $code" >> $OUT/exit_codes.txt
+  echo "$name $code $(date +%T)" >> $OUT/progress.txt
+}
+run castle_circuit --track=castle_circuit
+run dungeon_depths --track=dungeon_depths
+run castle_circuit_remove_gate --track=castle_circuit --remove-gate=2
+run castle_circuit_remove_gate_stripped --track=castle_circuit --remove-gate-stripped=2
+run castle_circuit_ledge --track=castle_circuit --ledge=main:10:0.6
+rmdir $LOCK
+echo "done $(date +%T)" >> $OUT/progress.txt

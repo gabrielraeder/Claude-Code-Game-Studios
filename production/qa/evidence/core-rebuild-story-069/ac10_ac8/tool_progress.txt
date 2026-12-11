@@ -1,0 +1,7 @@
+lock taken 06:18:22
+castle_circuit 1 06:20:01
+dungeon_depths 1 06:21:39
+castle_circuit_remove_gate 1 06:23:18
+castle_circuit_remove_gate_stripped 1 06:24:56
+castle_circuit_ledge 1 06:26:35
+done 06:26:35
