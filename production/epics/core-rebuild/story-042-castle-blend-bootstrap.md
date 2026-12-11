@@ -1,12 +1,12 @@
 # Story 042: Castle Circuit .blend bootstrap (legacy consumer 2)
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Blocked — owner decisions: three ADR amendment proposals (docs/architecture/proposals/adr-0004-per-track-first-corner.md, adr-0005-i9-wall-route-distance.md, adr-0005-i16-shared-edge-miss.md); AC1 and AC3 pass, AC4 passes except the package half, AC2 refused on I9, first corner and I16 only
+> **Status**: In Progress — unblocked 2026-12-11: the three proposals are Accepted (ADR-0004 v3.5, ADR-0005 v3.4) and story 069 is Complete; re-verifying AC2-AC4 at HEAD
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-06
+> **Last Updated**: 2026-12-11
 
 ## Context
 
