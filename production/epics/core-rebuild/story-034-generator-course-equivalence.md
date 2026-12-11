@@ -68,6 +68,7 @@
 - `tools/legacy_test_bake.gd`: the course half (build_course, course_authoring, print_course, `--course-out`).
 - `tools/course_equivalence.gd` (new): the equivalence oracle, plus the AC10 `--make-main-line` and `--three-laps` modes.
 - `tools/parity/course_equivalence.json` (new): the equivalence tolerance and its derivation.
+- D14 (owner decision 2026-12-11): `tools/legacy_test_bake.gd` `checkpoint_doc` and the `legacy_waivers.checkpoint_s_override` row in `tools/parity/course_equivalence.json`; `tests/unit/course/legacy_checkpoint_override_test.gd` (new); `tests/integration/course/mesh_track_check_test.gd` (Dungeon tripwire only; a story 069 file).
 - `tests/integration/course/generator_course_equivalence_test.gd` (new): the fixture course in process, plus checks on the retained real-track outputs.
 - `production/qa/evidence/core-rebuild-story-034/`: README.md (the equivalence report and branch diagnosis), `oracle/` (the run of record), `three_laps/` (AC10), `analysis/`, `gates/`, `mutation/`.
 
