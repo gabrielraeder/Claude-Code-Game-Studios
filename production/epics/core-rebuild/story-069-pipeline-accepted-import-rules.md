@@ -81,7 +81,7 @@
 
 - `src/pipeline/legacy_track_waivers.gd`, `src/pipeline/legacy_track_waiver.gd` (+ `.uid`, new)
 - `assets/data/core/legacy_track_waivers.tres` (new; I18 rows added by D9)
-- `src/pipeline/track_import_limits.gd`, `assets/data/core/track_import_limits.tres` (eight new fields)
+- `src/pipeline/track_import_limits.gd`, `assets/data/core/track_import_limits.tres` (nine new fields; the ninth, `sector_corner_turn_deg`, is the AC6 corner window, owner decision 2026-12-11, d621ef25)
 - `src/pipeline/track_checks_bake.gd`, `src/pipeline/track_post_import.gd`, `src/pipeline/track_baker.gd`, `src/pipeline/track_loader.gd` (waiver key texts)
 - `src/core/course/course_builder.gd`, `src/core/course/course_build_settings.gd`, `assets/data/core/course_build_settings.tres`
 - `tools/blender/export_track.py` (`_resample_corners`), `assets/tracks/core/test_track/test_track.glb` (re-export), `tests/integration/pipeline/fixtures/*.glb` (re-made)
@@ -94,6 +94,7 @@
 - `tests/integration/course/course_sector_coverage_test.gd` (rewritten, D13), `tests/integration/course/mesh_track_check_test.gd` (extended)
 - `tests/integration/race/race_autopilot.gd` (castle_circuit profile), `tests/integration/race/castle_circuit_laps_test.gd` (+ `.uid`, new)
 - `docs/architecture/proposals/adr-0005-i18-corner-metric.md`, `docs/architecture/proposals/adr-0004-s14-i18-legacy-rows.md` (new); three proposals set Accepted (dbbd9961)
+- `src/pipeline/track_checks_bake.gd`, `tests/unit/pipeline/import_check_i18_test.gd`, `tests/integration/pipeline/pipeline_pins_test.gd` (AC6 corner window and its tests, d621ef25)
 - `production/qa/evidence/core-rebuild-story-069/` (index: `README.md`); `production/qa/evidence/core-rebuild-story-042/run_of_record/`
 
 ## QA Test Cases
@@ -119,7 +120,7 @@
 **Required evidence**: `tests/integration/pipeline/castle_import_rules_test.gd` -- must exist and pass, with the unit suites above; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-069/`
 **Index**: `production/qa/evidence/core-rebuild-story-069/README.md` (per-AC table, decisions D6-D13, gates, mutation, open risks, own calls)
 **Tests**: `tests/integration/pipeline/castle_import_rules_test.gd`, `tests/integration/pipeline/castle_i9_wide_mesh_test.gd`, `tests/unit/pipeline/legacy_track_waivers_test.gd`, `tests/unit/pipeline/import_checks_i9_i16_test.gd`, `tests/unit/pipeline/import_check_i18_test.gd`, `tests/unit/pipeline/legacy_blend_source_test.gd`, `tests/unit/course/course_builder_lane_key_test.gd`, `tests/integration/pipeline/exporter_round_trip_test.gd`, `tests/integration/pipeline/castle_bootstrap_test.gd`, `tests/integration/course/course_sector_coverage_test.gd`, `tests/integration/course/mesh_track_check_test.gd`, `tests/integration/race/castle_circuit_laps_test.gd`
-**Status**: [x] Created (gates at 66766412: unit 1629/0, integration suites green, regression 8/11 attributed; item_net re-run PASS twice; 24 mutants, 24 killed; README `production/qa/evidence/core-rebuild-story-069/README.md`)
+**Status**: [x] Created (gates at 66766412: unit 1629/0, integration suites green, regression 8/11 attributed; item_net re-run PASS twice; 24 mutants, 24 killed; AC6 corner window (d621ef25): I18 suite 15/15, unit 1642/1642, integration pipeline 155/155, course 55/55, race 48 run 6 skipped 0 fail, 3 more mutants killed; README `production/qa/evidence/core-rebuild-story-069/README.md`)
 
 ---
 

@@ -13,7 +13,7 @@ Story: `production/epics/core-rebuild/story-069-pipeline-accepted-import-rules.m
 | AC3 I9 mesh-scoped waiver | `tests/unit/pipeline/import_checks_i9_i16_test.gd`; `tests/unit/pipeline/legacy_blend_source_test.gd` (split, compare accepts exactly the listed moved faces) | `castle_run/` (blend source wide_wall_tris=1502), `castle_run_d11/` (drop face added: 1503), `review_fixes/i9_wide_set.txt` (wide mesh = unwaived 30 m FAIL set, 1503); test `tests/integration/pipeline/castle_i9_wide_mesh_test.gd` | 5d8f5144, 58c458c4, 14a1dd1d, dbbd9961 |
 | AC4 I16 five casts | `import_checks_i9_i16_test.gd` (story 069 section) | `gates/unit.txt` | 5d8f5144 |
 | AC5 Slope limit | `import_checks_i9_i16_test.gd`; `tests/integration/course/mesh_track_check_test.gd` (mesh.slope on the shipped limit, height test) | `gates/unit.txt`, `gates/course.txt`, `d10_b3_mesh_slope_height/` | 5d8f5144, 65053417, 37d6d308, 41946154, 5a30d077 |
-| AC6 I18 | `tests/unit/pipeline/import_check_i18_test.gd` (stadium, stretched, edge, grid, hairpin, square corner, fork, road-edge, bound data test); `tests/integration/course/course_sector_coverage_test.gd` | `d9/`, `d12/`, `d13/`, `gates/unit.txt`, `gates/course.txt` | c26fb57c, 7e0da896, 0d420d35, 3f690442, 631a5005, ba18e19c |
+| AC6 I18 | `tests/unit/pipeline/import_check_i18_test.gd` (stadium, stretched, edge, grid, hairpin, square corner, corner window: square, nonagon, coverage, measurement; fork, road-edge, bound data test); `tests/integration/course/course_sector_coverage_test.gd` | `d9/`, `d12/`, `d13/`, `ac6_corner/`, `gates/unit.txt`, `gates/course.txt` | c26fb57c, 7e0da896, 0d420d35, 3f690442, 631a5005, ba18e19c, d621ef25 |
 | AC7 POLY corners | `tests/integration/pipeline/exporter_round_trip_test.gd` (per-segment rule); `pipeline_pins_test.gd`; test_track re-exported, track_build PASS | `gates/pipeline.txt` | 615da59d |
 | AC8 Lane key separation | `tests/unit/course/course_builder_lane_key_test.gd` (margin fixture, built fork_lanes WARN, fixture lane tables); real-track lane tables in `castle_import_rules_test.gd` | `ac10_ac8/`, `gates/unit.txt` | dc55cef3, 66766412 |
 | AC9 Castle through the pipeline | `tests/integration/pipeline/castle_import_rules_test.gd` (stamped run of record); `castle_bootstrap_test.gd` AC2 PASS form; `tests/integration/race/castle_circuit_laps_test.gd` 3/3 | `ac9_castle_rules/`, `castle_run_d11/`, `ac9_d12/`, `../core-rebuild-story-042/run_of_record/`, `d10_b1_castle_laps/` | 58c458c4, 14a1dd1d, 15e35c02, e196f9d7, dbbd9961, 631a5005, 15135d05 |
@@ -168,6 +168,52 @@ Proof:
 - unit 1639/1639 (`unit_all.txt`).
 - Integration: pipeline 155/155 (`integration_pipeline.txt`); course 55/55; race 54 (48 run, 6 skipped, 0 fail).
 
+## AC6 corner window (owner decision)
+
+Owner decision 2026-12-11 (option 1 of `docs/architecture/proposals/adr-0005-i18-corner-metric.md`; ADR-0005 s5 I18
+v3.6 "Sharp corners"). Code and tests d621ef25; story-042 run of record re-run e842fdd1. Evidence `ac6_corner/`.
+
+- **Rule**: a main metric step (b) whose either authored-line sample lies within one road half width (the larger of
+  half_left / half_right at the baked main sample nearest the vertex) of a main polyline vertex turning more than
+  `sector_corner_turn_deg` is skipped and counted in the I18 line ("N main steps skipped in M sharp-corner windows
+  (turn over X deg)"); coverage (a) and grid (c) still run there. 180 disables the window (`validate()` bound).
+- **Value**: `sector_corner_turn_deg = 45.0` (`assets/data/core/track_import_limits.tres`, pinned in
+  `pipeline_pins_test.gd`). Measured (`ac6_corner/measurement.txt`, from
+  `test_single_vertex_turn_measurement_brackets_the_shipped_corner_turn`): regular POLY polygons, 120 m sides, four
+  gate layouts, window off. Best layout (side mids + 10 m legs + bisector) metric FAILs: 15/30/36/40/45 deg 0
+  (45: 0.9274..1.0780); 51.4 deg 14 (0.9054..1.1039); 60 deg 72; 72 deg 100; 90 deg 112. Analytic bound
+  cos(turn/2)..1/cos(turn/2) leaves [0.9, 1.1] past 49.2 deg. 45 is the largest measured passing turn.
+- **Window on, best layout, turns over 45** (same file): 51.4 deg 14 FAILs (1.0000..1.1039), 60 deg 4
+  (1.0000..1.1458), 72 deg 0, 90 deg 0. Between 45 and about 60 deg the distortion lies beyond one half width of
+  the vertex, so the window does not clear it: see Open risks.
+- **Tests** (`tests/unit/pipeline/import_check_i18_test.gd`, suite 15/15 `ac6_corner/i18_suite.txt`; pins 43/43
+  `ac6_corner/pins_suite.txt`): `test_sharp_square_corner_passes_the_metric_with_the_corner_window_and_fails_without`,
+  `test_corner_just_under_the_threshold_is_still_measured` (nonagon, 40 deg: 0 windows at 45, FAILs equal to window
+  off; a 39 deg copy windows all 9 vertices, fewer FAILs), `test_coverage_still_fails_inside_a_corner_window`,
+  `test_single_vertex_turn_measurement_brackets_the_shipped_corner_turn`.
+- **Mutants** (`ac6_corner/mut_*.txt`, `run_b.sh.txt`; each exit 100, file restored, cmp ok):
+  M1 window never applied (`if false and dw > ...` in `_i18_metric`): killed by the square test and the nonagon test.
+  M2 window at every vertex (`> turn_deg` -> `>= 0.0`): killed by 7 tests, among them the square, nonagon, coverage,
+  measurement and dense-stadium tests. M3 window radius 0 (`i18_half_width_at(...)` -> `0.0`): killed by the
+  square test and the coverage test.
+- **Real tracks, before (window off = HEAD behaviour) / after (45)**:
+  - test_track: import `RESULT PASS 0 fail, 0 not assessed, 62 warn` before (`review_fixes/ab_test_track_new.import.log`)
+    and after (`ac6_corner/test_track_after.import.log`); every I18 log line identical. track_sector_check: 4 windows
+    (its four 90 deg corners), 322 main steps skipped; main metric 0.9251..1.0671 -> 0.9342..1.0618; 62 I18 WARN, 0 FAIL
+    both (`sector_check_test_track_window_off.txt` / `_after.txt`).
+  - Castle: story-042 run of record `RESULT PASS 0 fail, 0 not assessed, 2503 warn` before and after, every I18 log
+    line identical, exit codes unchanged. track_sector_check: 0 windows, PASS text identical apart from the turn
+    (metric 0.9847..1.0293, outside max 10.4785 m, 159 WARN, 0 FAIL).
+  - Dungeon: not an imported package (`sector_check_dungeon_not_imported.txt`), so measured with the AC10 diagnostic
+    copy `ac6_corner/i18_window.gd.txt` (`--turn=180` vs shipped): 0 main vertices over 45 deg, 0 windows, the 358
+    FAIL and WARN lines identical apart from the turn in the total (`i18_window_off.txt` / `i18_window_on.txt`).
+- **Gates** (tree = d621ef25 content before commit; `ac6_corner/gates/`): parse 4/4 ok; core_greps 0; unit
+  1642/1642; integration pipeline 155/155 (after the run of record), course 55/55, race 54 (48 run, 6 skipped, 0 fail).
+- **Re-import**: the .tres change re-keys every bake. Packages are not committed; the run of record re-imported Castle
+  (committed e842fdd1; `run_info.txt` names HEAD c0a32a60 plus the then-uncommitted files that d621ef25 committed) and
+  `track_build.sh test_track --skip-export` re-imported test_track. `castle_circuit.blend` re-saved by the run has the
+  HEAD blob hash (no content change, not committed); Blender's `castle_circuit.blend1` backup is left untracked.
+
 ## Open risks
 
 - Castle's 9.62 m drop face (main 767) points away from the road. It sits in `walls_standard_wide` under the I9 waiver.
@@ -177,6 +223,10 @@ Proof:
 - Stamp scope: the story-035 retained-output stamp does not hash `track_import_limits.tres`, so a limits change does not
   mark those outputs stale. This story's `stamp.txt` hashes the story's files, the test .glb fixtures and the review-fix
   tests; it is re-written last after any change to them.
+- AC6 corner window: a vertex turning 45-60 deg is not windowed-clear: with the best gate layout and the window on,
+  51.4 deg keeps 14 metric FAILs and 60 deg 4 (`ac6_corner/measurement.txt`). An authored corner in that band needs
+  a gentler turn (split it into two vertices) or the import FAILs. No shipped track has one (Castle, Dungeon: none
+  over 45 deg; test_track: 90 deg only).
 - track_check P4 (ADR-0005 s7 re-run on loaded data) is not implemented anywhere; not this story's scope.
 
 ## Own calls (for owner review)
@@ -201,6 +251,15 @@ Proof:
 - s9: test_track gate sweep showed no gate knob fixes its I18 edge FAILs; reported, led to D12 (progress.md s9).
 - s10: track_sector_check reads the authored lines from the committed .glb (`d13/README.md`).
 - s11: Castle mesh.slope and Dungeon story-061 FAILs kept as tripwires in `mesh_track_check_test.gd`; regression.sh not loosened (66766412).
+- s14: `sector_corner_turn_deg` = 45, the largest measured passing turn (not the analytic 49.2); window radius one
+  road half width (larger side) at the nearest baked sample; a step is skipped when either sample is in a window;
+  the bisector-only square still FAILs with the window (its distortion spans the whole side-mid-to-corner sector),
+  so that test asserts fewer FAILs, not PASS, for that layout; line text says "steps skipped" without "metric"
+  (the fork test counts "metric").
+- s15: the threshold test uses a nonagon (40 deg, just under) instead of a polygon at exactly 45 (float-fragile);
+  window-on figures for turns over 45 are printed, not asserted (51.4 and 60 deg still FAIL, see Open risks);
+  Dungeon before/after via the AC10 diagnostic copy since Dungeon has no package; before = window off (180) for the
+  tool runs.
 
 ## Not sourced
 

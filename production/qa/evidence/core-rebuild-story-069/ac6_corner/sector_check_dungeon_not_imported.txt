@@ -1,0 +1,3 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL dungeon_depths does not load: track dungeon_depths is not imported: no package res://assets/tracks/core/dungeon_depths/dungeon_depths.track.res; re-import res://assets/tracks/core/dungeon_depths/dungeon_depths.glb

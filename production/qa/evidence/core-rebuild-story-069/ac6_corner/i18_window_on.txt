@@ -1,0 +1,1431 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+I18M castle_circuit sector_corner_turn_deg 45.0
+I18M castle_circuit sharp main vertices (turn > 45.0 deg): 0
+I18M castle_circuit LINE PASS 9
+I18M castle_circuit LINE PASS 3
+I18M castle_circuit LINE PASS 8
+I18M castle_circuit LINE PASS 7
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS p
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS ;
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS c
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 9
+I18M castle_circuit LINE PASS 8
+I18M castle_circuit LINE PASS 4
+I18M castle_circuit LINE PASS 7
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 1
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS 2
+I18M castle_circuit LINE PASS 9
+I18M castle_circuit LINE PASS 3
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS (
+I18M castle_circuit LINE PASS b
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS u
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 9
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 1
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 1
+I18M castle_circuit LINE PASS ,
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS g
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS h
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS u
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS h
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS ;
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 9
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS p
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS c
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS '
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS f
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS k
+I18M castle_circuit LINE PASS )
+I18M castle_circuit LINE PASS ;
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS u
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS x
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 1
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 4
+I18M castle_circuit LINE PASS 7
+I18M castle_circuit LINE PASS 8
+I18M castle_circuit LINE PASS 5
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS (
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS x
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 1
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 5
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS ,
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS g
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS c
+I18M castle_circuit LINE PASS y
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS w
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS v
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS ;
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS g
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS f
+I18M castle_circuit LINE PASS f
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS (
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS C
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS Q
+I18M castle_circuit LINE PASS u
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS y
+I18M castle_circuit LINE PASS )
+I18M castle_circuit LINE PASS ,
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS v
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS y
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS g
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS p
+I18M castle_circuit LINE PASS l
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS f
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS (
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS )
+I18M castle_circuit LINE PASS ;
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS p
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS k
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS p
+I18M castle_circuit LINE PASS p
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS h
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS p
+I18M castle_circuit LINE PASS -
+I18M castle_circuit LINE PASS c
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS w
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS w
+I18M castle_circuit LINE PASS s
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS (
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS u
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS v
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 4
+I18M castle_circuit LINE PASS 5
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS g
+I18M castle_circuit LINE PASS )
+I18M castle_circuit LINE PASS )
+I18M castle_circuit LINE PASS ,
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS g
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS (
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS x
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 5
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS )
+I18M castle_circuit LINE PASS ;
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS d
+I18M castle_circuit LINE PASS g
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS t
+I18M castle_circuit LINE PASS i
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS m
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS x
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 4
+I18M castle_circuit LINE PASS 5
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 7
+I18M castle_circuit LINE PASS 1
+I18M castle_circuit LINE PASS 5
+I18M castle_circuit LINE PASS 0
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS (
+I18M castle_circuit LINE PASS w
+I18M castle_circuit LINE PASS a
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS n
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS o
+I18M castle_circuit LINE PASS v
+I18M castle_circuit LINE PASS e
+I18M castle_circuit LINE PASS r
+I18M castle_circuit LINE PASS  
+I18M castle_circuit LINE PASS 1
+I18M castle_circuit LINE PASS .
+I18M castle_circuit LINE PASS 7
+I18M castle_circuit LINE PASS )
+I18M castle_circuit LINE WARN route main line left at (28.566, -111.623, 0.500) (Blender): sector 224>225 edge ratio 22.2552 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (29.835, -113.777, 0.500) (Blender): sector 224>225 edge ratio 1.7296 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (30.089, -114.208, 0.500) (Blender): sector 224>225 edge ratio 1.7671 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (30.342, -114.639, 0.500) (Blender): sector 225>226 edge ratio 1.7975 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (30.596, -115.070, 0.500) (Blender): sector 225>226 edge ratio 1.7882 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (25.277, -136.448, 0.500) (Blender): sector 39>40 edge ratio 1.7072 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (28.183, -137.778, 0.500) (Blender): sector 40>41 edge ratio 1.9186 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (31.219, -138.600, 0.500) (Blender): sector 41>42 edge ratio 2.0438 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (31.550, -138.975, 0.500) (Blender): sector 41>42 edge ratio 2.1830 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (31.917, -139.273, 0.500) (Blender): sector 41>42 edge ratio 2.0553 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (33.375, -139.382, 0.500) (Blender): sector 42>43 edge ratio 1.9429 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (33.761, -139.700, 0.500) (Blender): sector 42>43 edge ratio 2.3529 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (34.151, -140.012, 0.500) (Blender): sector 42>43 edge ratio 2.3590 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (34.558, -140.302, 0.500) (Blender): sector 43>44 edge ratio 2.3588 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (34.969, -140.588, 0.500) (Blender): sector 43>44 edge ratio 2.3471 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (35.400, -140.841, 0.500) (Blender): sector 43>44 edge ratio 2.3451 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (35.833, -141.092, 0.500) (Blender): sector 43>44 edge ratio 2.3497 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (36.301, -140.983, 0.500) (Blender): sector 44>45 edge ratio 1.7418 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (36.775, -140.823, 0.500) (Blender): sector 44>45 edge ratio 1.7382 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (37.248, -140.678, 0.500) (Blender): sector 44>45 edge ratio 1.8605 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (37.715, -140.856, 0.500) (Blender): sector 44>45 edge ratio 2.5374 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (38.183, -141.033, 0.500) (Blender): sector 44>45 edge ratio 2.5433 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (38.661, -141.181, 0.500) (Blender): sector 45>46 edge ratio 2.5551 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (39.081, -141.369, 0.500) (Blender): sector 45>46 edge ratio 2.3148 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (39.587, -142.437, 0.500) (Blender): sector 45>46 edge ratio 2.3558 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (40.079, -142.525, 0.500) (Blender): sector 46>47 edge ratio 2.3623 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (40.574, -142.595, 0.500) (Blender): sector 46>47 edge ratio 2.3557 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (41.071, -142.648, 0.500) (Blender): sector 46>47 edge ratio 2.3463 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (41.570, -142.673, 0.500) (Blender): sector 46>47 edge ratio 2.3481 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (42.050, -142.742, 0.500) (Blender): sector 46>47 edge ratio 2.2601 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (43.672, -143.601, 0.500) (Blender): sector 47>48 edge ratio 2.1526 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (44.168, -143.540, 0.500) (Blender): sector 47>48 edge ratio 2.1575 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (44.613, -143.684, 0.500) (Blender): sector 48>49 edge ratio 1.7077 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (88.996, -141.146, 0.500) (Blender): sector 56>57 edge ratio 32.9079 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (114.391, -189.241, 1.094) (Blender): sector 66>67 edge ratio 1.7072 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (114.588, -189.700, 1.121) (Blender): sector 66>67 edge ratio 1.7082 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (114.840, -190.127, 1.178) (Blender): sector 66>67 edge ratio 1.7026 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (36.719, -230.324, 5.078) (Blender): sector 203>204 edge ratio 7.5507 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-49.914, -255.873, 5.171) (Blender): sector 115>116 edge ratio 8.0196 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-112.902, -205.101, 8.500) (Blender): sector 131>132 edge ratio 20.0010 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-43.795, -190.022, 6.871) (Blender): sector 154>155 edge ratio 1.7066 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-42.911, -190.456, 6.712) (Blender): sector 154>155 edge ratio 1.7161 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-42.434, -190.607, 6.710) (Blender): sector 154>155 edge ratio 1.7325 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-41.957, -190.755, 6.704) (Blender): sector 154>155 edge ratio 1.7472 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-41.470, -190.859, 6.665) (Blender): sector 154>155 edge ratio 1.7683 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-40.976, -190.938, 6.660) (Blender): sector 155>156 edge ratio 1.7519 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-40.480, -190.998, 6.655) (Blender): sector 155>156 edge ratio 1.7238 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-39.982, -191.032, 6.651) (Blender): sector 155>156 edge ratio 1.7049 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-39.482, -191.030, 6.649) (Blender): sector 155>156 edge ratio 1.7001 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-38.983, -191.012, 6.645) (Blender): sector 155>156 edge ratio 1.7007 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-38.491, -190.942, 6.673) (Blender): sector 155>156 edge ratio 1.7045 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-38.010, -190.840, 6.766) (Blender): sector 155>156 edge ratio 1.7100 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-34.833, -189.494, 7.090) (Blender): sector 156>157 edge ratio 1.7108 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-25.988, -45.055, 3.644) (Blender): sector 184>185 edge ratio 1.7175 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-27.530, -42.572, 3.122) (Blender): sector 185>186 edge ratio 1.7076 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-27.867, -42.204, 3.103) (Blender): sector 185>186 edge ratio 1.7141 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-28.231, -41.867, 3.137) (Blender): sector 185>186 edge ratio 1.7172 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-28.608, -41.544, 3.194) (Blender): sector 186>187 edge ratio 1.7275 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-28.992, -41.228, 3.235) (Blender): sector 186>187 edge ratio 1.7236 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-29.397, -40.938, 3.243) (Blender): sector 186>187 edge ratio 1.7172 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-29.810, -40.658, 3.217) (Blender): sector 186>187 edge ratio 1.7245 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-30.239, -40.404, 3.228) (Blender): sector 186>187 edge ratio 1.7297 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line left at (-30.681, -40.174, 3.262) (Blender): sector 187>188 edge ratio 1.7331 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (87.612, -155.972, 0.500) (Blender): sector 56>57 edge ratio 1.8004 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (89.317, -155.892, 0.500) (Blender): sector 56>57 edge ratio 1.7002 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (89.816, -155.910, 0.500) (Blender): sector 56>57 edge ratio 1.7659 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (90.312, -155.978, 0.500) (Blender): sector 56>57 edge ratio 1.7879 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (90.806, -156.049, 0.500) (Blender): sector 57>58 edge ratio 1.8171 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (91.288, -156.181, 0.500) (Blender): sector 57>58 edge ratio 1.8022 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (93.335, -156.996, 0.500) (Blender): sector 57>58 edge ratio 1.7879 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (95.242, -158.438, 0.500) (Blender): sector 58>59 edge ratio 1.7507 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (95.602, -158.785, 0.500) (Blender): sector 58>59 edge ratio 1.7503 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (36.030, -217.053, 5.071) (Blender): sector 97>98 edge ratio 6.4863 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-90.205, -196.837, 8.500) (Blender): sector 246>247 edge ratio 45.7150 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-91.608, -192.437, 8.500) (Blender): sector 246>247 edge ratio 1.8015 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-91.307, -192.038, 8.500) (Blender): sector 246>247 edge ratio 1.8031 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-91.007, -191.638, 8.500) (Blender): sector 246>247 edge ratio 1.8047 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-90.706, -191.238, 8.500) (Blender): sector 246>247 edge ratio 1.8063 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-90.406, -190.839, 8.500) (Blender): sector 246>247 edge ratio 1.8080 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-90.105, -190.439, 8.500) (Blender): sector 247>248 edge ratio 1.7942 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-105.623, -170.736, 6.999) (Blender): sector 135>136 edge ratio 1.7004 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-105.821, -170.278, 6.988) (Blender): sector 135>136 edge ratio 1.7941 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.003, -169.829, 6.865) (Blender): sector 135>136 edge ratio 1.7351 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.179, -169.372, 6.765) (Blender): sector 135>136 edge ratio 1.7487 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.572, -168.030, 6.479) (Blender): sector 136>137 edge ratio 3.1908 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.612, -167.686, 6.241) (Blender): sector 136>137 edge ratio 2.1517 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.671, -167.278, 5.959) (Blender): sector 136>137 edge ratio 2.4996 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.613, -166.799, 5.910) (Blender): sector 136>137 edge ratio 2.9836 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.524, -166.307, 5.910) (Blender): sector 137>138 edge ratio 3.0211 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.347, -165.842, 5.910) (Blender): sector 137>138 edge ratio 2.8177 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-106.159, -165.380, 5.910) (Blender): sector 137>138 edge ratio 2.7941 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-105.915, -164.944, 5.910) (Blender): sector 137>138 edge ratio 2.8143 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-105.645, -164.526, 5.910) (Blender): sector 138>139 edge ratio 2.8528 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-105.318, -164.149, 5.910) (Blender): sector 138>139 edge ratio 2.8121 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-104.965, -163.796, 5.909) (Blender): sector 138>139 edge ratio 2.7516 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-104.592, -163.464, 5.909) (Blender): sector 138>139 edge ratio 2.7476 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-104.173, -163.198, 5.910) (Blender): sector 138>139 edge ratio 2.7684 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-103.743, -162.943, 5.910) (Blender): sector 139>140 edge ratio 2.8384 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-103.281, -162.752, 5.910) (Blender): sector 139>140 edge ratio 2.7810 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-102.816, -162.573, 5.910) (Blender): sector 139>140 edge ratio 2.7363 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-102.324, -162.485, 5.910) (Blender): sector 139>140 edge ratio 2.7596 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-101.918, -162.241, 5.958) (Blender): sector 139>140 edge ratio 2.4305 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-101.586, -161.879, 6.049) (Blender): sector 140>141 edge ratio 1.9401 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-100.174, -162.495, 6.383) (Blender): sector 140>141 edge ratio 1.9847 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-99.741, -162.258, 6.459) (Blender): sector 140>141 edge ratio 1.9811 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-99.307, -162.021, 6.535) (Blender): sector 141>142 edge ratio 1.8632 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-98.910, -162.061, 6.699) (Blender): sector 141>142 edge ratio 2.0723 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-98.536, -162.045, 6.866) (Blender): sector 141>142 edge ratio 1.7048 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-97.409, -161.840, 7.200) (Blender): sector 141>142 edge ratio 2.1905 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-96.998, -162.125, 7.200) (Blender): sector 141>142 edge ratio 2.2523 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-90.682, -179.403, 8.500) (Blender): sector 248>249 edge ratio 2.0577 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-90.307, -179.072, 8.500) (Blender): sector 248>249 edge ratio 2.0765 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-89.933, -178.741, 8.500) (Blender): sector 248>249 edge ratio 2.0956 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-89.558, -178.410, 8.500) (Blender): sector 248>249 edge ratio 2.1149 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-89.183, -178.079, 8.500) (Blender): sector 248>249 edge ratio 2.1347 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-88.808, -177.748, 8.500) (Blender): sector 249>250 edge ratio 2.0608 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-88.058, -177.086, 8.500) (Blender): sector 249>250 edge ratio 1.7167 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-87.684, -176.756, 8.500) (Blender): sector 249>250 edge ratio 1.8056 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-87.309, -176.425, 8.500) (Blender): sector 249>250 edge ratio 1.9018 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-86.934, -176.094, 8.500) (Blender): sector 249>250 edge ratio 2.0056 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-86.559, -175.763, 8.500) (Blender): sector 249>250 edge ratio 2.1184 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-86.184, -175.432, 8.500) (Blender): sector 249>250 edge ratio 2.2408 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-85.809, -175.101, 8.500) (Blender): sector 249>250 edge ratio 2.3742 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-85.435, -174.770, 8.500) (Blender): sector 250>251 edge ratio 2.5254 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-85.060, -174.439, 8.500) (Blender): sector 145>146 edge ratio 40.4852 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-51.199, -18.903, 2.189) (Blender): sector 192>193 edge ratio 2.2374 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-51.661, -18.731, 2.137) (Blender): sector 192>193 edge ratio 2.1993 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-52.099, -18.560, 1.967) (Blender): sector 192>193 edge ratio 2.0898 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-52.483, -18.459, 1.679) (Blender): sector 192>193 edge ratio 1.7236 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-52.858, -18.211, 1.589) (Blender): sector 193>194 edge ratio 2.3920 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-53.245, -17.894, 1.576) (Blender): sector 193>194 edge ratio 2.8163 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-53.575, -17.631, 1.338) (Blender): sector 193>194 edge ratio 2.3371 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-53.912, -17.378, 1.079) (Blender): sector 193>194 edge ratio 2.2824 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.193, -16.974, 1.040) (Blender): sector 193>194 edge ratio 2.7491 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.444, -16.542, 1.018) (Blender): sector 194>195 edge ratio 2.7138 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.657, -16.101, 0.929) (Blender): sector 194>195 edge ratio 2.5821 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.873, -15.661, 0.845) (Blender): sector 194>195 edge ratio 2.5541 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.957, -15.169, 0.817) (Blender): sector 194>195 edge ratio 2.6392 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-55.037, -14.677, 0.793) (Blender): sector 195>196 edge ratio 2.6686 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-55.019, -14.191, 0.902) (Blender): sector 195>196 edge ratio 2.5577 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.979, -13.716, 0.980) (Blender): sector 195>196 edge ratio 2.5419 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.932, -13.219, 0.946) (Blender): sector 196>197 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.801, -12.745, 0.964) (Blender): sector 196>197 edge ratio 2.6724 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.631, -12.283, 1.042) (Blender): sector 196>197 edge ratio 2.6594 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.423, -11.834, 1.034) (Blender): sector 196>197 edge ratio 2.7031 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-54.205, -11.385, 0.997) (Blender): sector 197>198 edge ratio 2.7711 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-53.959, -11.129, 1.271) (Blender): sector 197>198 edge ratio 1.9258 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-53.557, -10.711, 2.064) (Blender): sector 197>198 edge ratio 1.9018 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-53.213, -10.370, 2.073) (Blender): sector 197>198 edge ratio 2.7194 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-52.852, -10.026, 2.032) (Blender): sector 198>199 edge ratio 2.9009 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-52.453, -9.786, 1.865) (Blender): sector 198>199 edge ratio 2.7026 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-52.039, -9.538, 1.752) (Blender): sector 198>199 edge ratio 2.8024 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-51.580, -9.341, 1.715) (Blender): sector 199>200 edge ratio 2.8754 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-50.711, -9.155, 1.475) (Blender): sector 199>200 edge ratio 1.7408 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-50.217, -9.090, 1.433) (Blender): sector 199>200 edge ratio 1.8711 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-49.722, -9.035, 1.397) (Blender): sector 199>200 edge ratio 1.8817 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-49.225, -8.987, 1.365) (Blender): sector 199>200 edge ratio 1.8970 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-48.728, -8.954, 1.322) (Blender): sector 199>200 edge ratio 1.9108 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit LINE WARN route main line right at (-48.232, -8.942, 1.266) (Blender): sector 200>201 edge ratio 1.7127 (over sector_edge_metric_warn 1.7)
+I18M castle_circuit SPLIT WARN warn_edge outside_corner line=left main count 63 value 1.7001..32.9079
+I18M castle_circuit SPLIT WARN warn_edge outside_corner line=right main count 96 value 1.7002..45.715
+I18M dungeon_depths BUILD PASS first_corner 1 first corner(s), each at least 21.200 m after the line
+I18M dungeon_depths BUILD PASS lane_key_separation 4 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
+I18M dungeon_depths BUILD PASS fork_lanes 3 fork(s), each with a merge
+I18M dungeon_depths course data from this build
+I18M dungeon_depths sector_corner_turn_deg 45.0
+I18M dungeon_depths sharp main vertices (turn > 45.0 deg): 0
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS 5
+I18M dungeon_depths LINE PASS 7
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS p
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS ;
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS c
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 9
+I18M dungeon_depths LINE PASS 8
+I18M dungeon_depths LINE PASS 3
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS 2
+I18M dungeon_depths LINE PASS 7
+I18M dungeon_depths LINE PASS 7
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS (
+I18M dungeon_depths LINE PASS b
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS u
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 9
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS ,
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS g
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS h
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS u
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS h
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS ;
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS 4
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS p
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS c
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS '
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS f
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS k
+I18M dungeon_depths LINE PASS )
+I18M dungeon_depths LINE PASS ;
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS u
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS x
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 5
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS 5
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS (
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS x
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 5
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS ;
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS g
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS f
+I18M dungeon_depths LINE PASS f
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS (
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS C
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS Q
+I18M dungeon_depths LINE PASS u
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS y
+I18M dungeon_depths LINE PASS )
+I18M dungeon_depths LINE PASS ,
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS v
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS y
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS g
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS p
+I18M dungeon_depths LINE PASS l
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS f
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS (
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS )
+I18M dungeon_depths LINE PASS ;
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS p
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS k
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS p
+I18M dungeon_depths LINE PASS p
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS h
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS p
+I18M dungeon_depths LINE PASS -
+I18M dungeon_depths LINE PASS c
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS w
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS w
+I18M dungeon_depths LINE PASS s
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS (
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS u
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS v
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 4
+I18M dungeon_depths LINE PASS 5
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS g
+I18M dungeon_depths LINE PASS )
+I18M dungeon_depths LINE PASS )
+I18M dungeon_depths LINE PASS ,
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS g
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS (
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS x
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 0
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 5
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS )
+I18M dungeon_depths LINE PASS ;
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS d
+I18M dungeon_depths LINE PASS g
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS t
+I18M dungeon_depths LINE PASS i
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS m
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS x
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 4
+I18M dungeon_depths LINE PASS 8
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS 5
+I18M dungeon_depths LINE PASS 8
+I18M dungeon_depths LINE PASS 7
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS (
+I18M dungeon_depths LINE PASS w
+I18M dungeon_depths LINE PASS a
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS n
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS o
+I18M dungeon_depths LINE PASS v
+I18M dungeon_depths LINE PASS e
+I18M dungeon_depths LINE PASS r
+I18M dungeon_depths LINE PASS  
+I18M dungeon_depths LINE PASS 1
+I18M dungeon_depths LINE PASS .
+I18M dungeon_depths LINE PASS 7
+I18M dungeon_depths LINE PASS )
+I18M dungeon_depths LINE FAIL route main line left at (-4.911, -288.395, 2.662) (Blender): 0.660 m outside sector 55>56 (over sector_outside_max_m 0.5 m) [I18 total: edge road test off (no CollisionQuery), every edge sample tested for (a); 0 main steps skipped in 0 sharp-corner windows (turn over 45.0 deg)]
+I18M dungeon_depths LINE FAIL route main line left at (-4.501, -288.679, 2.703) (Blender): 1.128 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.092, -288.963, 2.743) (Blender): 1.602 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.684, -289.250, 2.779) (Blender): 2.074 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.275, -289.537, 2.814) (Blender): 2.546 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.867, -289.823, 2.849) (Blender): 3.018 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.459, -290.110, 2.884) (Blender): 3.490 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.051, -290.397, 2.919) (Blender): 3.961 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.653, -290.686, 2.955) (Blender): 4.423 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.847, -291.141, 3.031) (Blender): 4.344 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.035, -291.600, 3.093) (Blender): 4.274 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.221, -292.060, 3.148) (Blender): 4.209 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.400, -292.523, 3.212) (Blender): 4.152 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.422, -292.965, 3.274) (Blender): 4.245 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.125, -293.364, 3.327) (Blender): 4.638 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.828, -293.762, 3.379) (Blender): 5.032 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.955, -294.230, 3.384) (Blender): 5.035 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.113, -294.704, 3.385) (Blender): 5.012 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.266, -295.180, 3.385) (Blender): 4.996 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.414, -295.658, 3.385) (Blender): 4.988 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.557, -296.137, 3.385) (Blender): 4.986 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.694, -296.618, 3.385) (Blender): 4.994 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.825, -297.100, 3.385) (Blender): 5.010 m outside sector 57>58 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.952, -297.584, 3.385) (Blender): 5.031 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.075, -298.068, 3.385) (Blender): 5.001 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.193, -298.554, 3.385) (Blender): 4.978 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.304, -299.042, 3.385) (Blender): 4.964 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.413, -299.530, 3.385) (Blender): 4.955 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.513, -300.019, 3.385) (Blender): 4.957 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.608, -300.510, 3.385) (Blender): 4.967 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.699, -301.002, 3.385) (Blender): 4.982 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.786, -301.494, 3.385) (Blender): 5.004 m outside sector 58>59 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.869, -301.987, 3.385) (Blender): 5.026 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.943, -302.482, 3.385) (Blender): 4.999 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.016, -302.977, 3.385) (Blender): 4.975 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.079, -303.473, 3.385) (Blender): 4.964 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.138, -303.969, 3.385) (Blender): 4.959 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.192, -304.466, 3.385) (Blender): 4.960 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.243, -304.964, 3.385) (Blender): 4.967 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.289, -305.461, 3.385) (Blender): 4.981 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.327, -305.960, 3.385) (Blender): 5.005 m outside sector 59>60 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.363, -306.459, 3.385) (Blender): 5.023 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.390, -306.958, 3.385) (Blender): 4.997 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.412, -307.457, 3.385) (Blender): 4.977 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.430, -307.957, 3.385) (Blender): 4.964 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.444, -308.457, 3.385) (Blender): 4.957 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.452, -308.957, 3.385) (Blender): 4.958 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.454, -309.457, 3.385) (Blender): 4.967 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.453, -309.957, 3.385) (Blender): 4.981 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.443, -310.457, 3.385) (Blender): 5.006 m outside sector 60>61 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.428, -310.956, 3.385) (Blender): 5.024 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.409, -311.456, 3.385) (Blender): 4.996 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.386, -311.956, 3.385) (Blender): 4.976 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.357, -312.455, 3.385) (Blender): 4.963 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.322, -312.953, 3.385) (Blender): 4.957 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.284, -313.452, 3.385) (Blender): 4.958 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.239, -313.950, 3.385) (Blender): 4.967 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.187, -314.447, 3.385) (Blender): 4.985 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.132, -314.944, 3.385) (Blender): 5.009 m outside sector 61>62 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.070, -315.440, 3.385) (Blender): 5.022 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-4.005, -315.936, 3.385) (Blender): 4.994 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.934, -316.431, 3.385) (Blender): 4.974 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.858, -316.925, 3.385) (Blender): 4.961 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.778, -317.419, 3.385) (Blender): 4.955 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.690, -317.911, 3.385) (Blender): 4.959 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.597, -318.402, 3.385) (Blender): 4.969 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.500, -318.893, 3.385) (Blender): 4.987 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.398, -319.382, 3.385) (Blender): 5.011 m outside sector 62>63 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.291, -319.871, 3.385) (Blender): 5.019 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.179, -320.358, 3.385) (Blender): 4.992 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-3.062, -320.844, 3.385) (Blender): 4.971 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.939, -321.328, 3.385) (Blender): 4.961 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.809, -321.811, 3.385) (Blender): 4.958 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.676, -322.293, 3.385) (Blender): 4.961 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.538, -322.774, 3.385) (Blender): 4.970 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.396, -323.254, 3.386) (Blender): 4.987 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.247, -323.731, 3.387) (Blender): 5.012 m outside sector 63>64 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-2.097, -324.207, 3.388) (Blender): 5.015 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.937, -324.681, 3.391) (Blender): 4.990 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.772, -325.153, 3.396) (Blender): 4.973 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.604, -325.624, 3.402) (Blender): 4.962 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.432, -326.093, 3.409) (Blender): 4.957 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.255, -326.561, 3.418) (Blender): 4.959 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-1.071, -327.026, 3.426) (Blender): 4.971 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-0.886, -327.490, 3.434) (Blender): 4.986 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-0.691, -327.951, 3.448) (Blender): 5.014 m outside sector 64>65 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-0.493, -328.409, 3.462) (Blender): 5.016 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-0.290, -328.866, 3.477) (Blender): 4.991 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-0.083, -329.321, 3.487) (Blender): 4.972 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (0.129, -329.774, 3.478) (Blender): 4.962 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (0.350, -330.221, 3.452) (Blender): 4.964 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (0.572, -330.669, 3.424) (Blender): 4.968 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (0.804, -331.108, 3.366) (Blender): 4.988 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (1.039, -331.545, 3.311) (Blender): 5.014 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (1.117, -331.980, 3.268) (Blender): 4.900 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (0.864, -332.411, 3.248) (Blender): 4.488 m outside sector 65>66 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (0.611, -332.842, 3.228) (Blender): 4.092 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (0.858, -333.273, 3.176) (Blender): 4.171 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (1.113, -333.701, 3.137) (Blender): 4.258 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (1.369, -334.129, 3.101) (Blender): 4.348 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (1.631, -334.554, 3.064) (Blender): 4.446 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (1.894, -334.977, 3.034) (Blender): 4.546 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (2.158, -335.402, 3.031) (Blender): 4.648 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (2.423, -335.826, 3.037) (Blender): 4.752 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (2.690, -336.249, 3.053) (Blender): 4.858 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (2.957, -336.669, 3.092) (Blender): 4.968 m outside sector 66>67 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (3.226, -337.088, 3.138) (Blender): 5.019 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (3.496, -337.505, 3.194) (Blender): 5.022 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (3.767, -337.921, 3.256) (Blender): 5.025 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (4.038, -338.335, 3.327) (Blender): 5.029 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (4.309, -338.750, 3.390) (Blender): 5.032 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (4.580, -339.166, 3.448) (Blender): 5.036 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (4.853, -339.583, 3.485) (Blender): 5.040 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (5.128, -340.001, 3.498) (Blender): 5.045 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (5.401, -340.418, 3.525) (Blender): 5.049 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (5.671, -340.836, 3.577) (Blender): 5.051 m outside sector 67>68 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (5.734, -341.231, 3.603) (Blender): 4.888 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (5.379, -341.582, 3.575) (Blender): 4.398 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (5.024, -341.933, 3.547) (Blender): 3.909 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (4.668, -342.284, 3.519) (Blender): 3.419 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (4.313, -342.634, 3.491) (Blender): 2.929 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (3.958, -342.985, 3.463) (Blender): 2.440 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (3.603, -343.336, 3.435) (Blender): 1.950 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (3.248, -343.687, 3.407) (Blender): 1.460 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (2.892, -344.037, 3.379) (Blender): 0.971 m outside sector 68>69 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-36.091, -387.261, 3.252) (Blender): 0.545 m outside sector 78>79 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-36.552, -387.280, 3.259) (Blender): 0.913 m outside sector 78>79 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-36.926, -386.952, 3.217) (Blender): 0.985 m outside sector 78>79 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-37.299, -386.621, 3.176) (Blender): 1.057 m outside sector 78>79 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-37.668, -386.286, 3.136) (Blender): 1.124 m outside sector 78>79 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-38.037, -385.951, 3.096) (Blender): 1.192 m outside sector 78>79 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-37.995, -385.518, 3.053) (Blender): 0.879 m outside sector 78>79 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-133.616, -270.956, 2.285) (Blender): 0.613 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-134.091, -270.798, 2.289) (Blender): 1.096 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-134.565, -270.639, 2.293) (Blender): 1.580 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-135.039, -270.481, 2.297) (Blender): 2.064 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-135.513, -270.323, 2.301) (Blender): 2.548 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-135.988, -270.165, 2.304) (Blender): 3.032 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.462, -270.007, 2.308) (Blender): 3.516 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.937, -269.849, 2.312) (Blender): 4.000 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-137.411, -269.691, 2.316) (Blender): 4.483 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-137.744, -269.500, 2.321) (Blender): 4.828 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-137.390, -269.146, 2.329) (Blender): 4.496 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-137.037, -268.793, 2.337) (Blender): 4.163 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -268.389, 2.346) (Blender): 3.955 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -267.890, 2.356) (Blender): 3.985 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -267.390, 2.366) (Blender): 4.015 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -266.890, 2.376) (Blender): 4.045 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -266.390, 2.385) (Blender): 4.075 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -265.890, 2.394) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -265.390, 2.403) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -264.890, 2.411) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -264.390, 2.419) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -263.890, 2.427) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -263.390, 2.434) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -262.890, 2.441) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -262.390, 2.447) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -261.890, 2.453) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -261.390, 2.459) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -260.890, 2.464) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -260.390, 2.469) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -259.890, 2.474) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -259.390, 2.478) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -258.890, 2.482) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -258.390, 2.485) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -257.890, 2.488) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -257.391, 2.491) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -256.891, 2.493) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -256.391, 2.495) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -255.891, 2.497) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -255.391, 2.498) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -254.891, 2.499) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -254.391, 2.499) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -253.891, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -253.391, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -252.891, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -252.391, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -251.891, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -251.391, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -250.891, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -250.391, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -249.891, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -249.391, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -248.891, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -248.391, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -247.891, 2.501) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -247.391, 2.503) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -246.891, 2.505) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -246.391, 2.508) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -245.891, 2.512) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -245.391, 2.516) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -244.891, 2.522) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -244.391, 2.527) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -243.891, 2.534) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -243.391, 2.541) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -242.891, 2.549) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -242.391, 2.557) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -241.891, 2.566) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -241.391, 2.576) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -240.891, 2.586) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -240.391, 2.597) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -239.891, 2.608) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -239.392, 2.620) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -238.892, 2.633) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -238.392, 2.647) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -237.892, 2.661) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -237.392, 2.676) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -236.893, 2.692) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -236.393, 2.708) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -235.893, 2.725) (Blender): 4.092 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -235.393, 2.743) (Blender): 4.043 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -234.894, 2.761) (Blender): 3.994 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -234.394, 2.779) (Blender): 3.945 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.804, -233.894, 2.798) (Blender): 3.897 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.648, -233.491, 2.814) (Blender): 3.702 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-136.201, -233.268, 2.823) (Blender): 3.233 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-135.754, -233.044, 2.832) (Blender): 2.764 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-135.306, -232.821, 2.841) (Blender): 2.295 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-134.859, -232.597, 2.850) (Blender): 1.826 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-134.388, -232.431, 2.857) (Blender): 1.338 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line left at (-133.914, -232.273, 2.864) (Blender): 0.849 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-29.324, -275.012, 0.843) (Blender): 0.916 m outside sector 54>55 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-29.685, -275.190, 0.814) (Blender): 1.076 m outside sector 55>56 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-29.896, -275.643, 0.791) (Blender): 0.954 m outside sector 55>56 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-30.123, -276.081, 0.768) (Blender): 0.855 m outside sector 55>56 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-30.562, -276.318, 0.730) (Blender): 1.056 m outside sector 55>56 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-31.000, -276.555, 0.692) (Blender): 1.258 m outside sector 55>56 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-31.439, -276.793, 0.654) (Blender): 1.524 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-31.264, -277.129, 0.672) (Blender): 1.199 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-30.921, -277.492, 0.706) (Blender): 0.709 m outside sector 56>57 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-13.120, -365.555, 1.045) (Blender): 0.588 m outside sector 70>71 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-13.035, -366.038, 0.972) (Blender): 0.686 m outside sector 70>71 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-12.962, -366.530, 0.923) (Blender): 0.761 m outside sector 70>71 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-12.952, -367.006, 0.787) (Blender): 0.906 m outside sector 71>72 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-12.983, -367.504, 0.787) (Blender): 0.907 m outside sector 71>72 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-13.064, -367.998, 0.787) (Blender): 0.908 m outside sector 71>72 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-13.164, -368.486, 0.787) (Blender): 0.910 m outside sector 71>72 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-13.334, -368.957, 0.787) (Blender): 0.911 m outside sector 72>73 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-13.529, -369.416, 0.787) (Blender): 0.911 m outside sector 72>73 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-13.750, -369.864, 0.787) (Blender): 0.911 m outside sector 72>73 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-14.017, -370.284, 0.787) (Blender): 0.911 m outside sector 72>73 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-14.313, -370.687, 0.787) (Blender): 0.911 m outside sector 72>73 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-14.651, -371.055, 0.787) (Blender): 0.911 m outside sector 73>74 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-14.992, -371.421, 0.787) (Blender): 0.911 m outside sector 73>74 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-15.392, -371.720, 0.787) (Blender): 0.911 m outside sector 73>74 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-15.801, -372.006, 0.787) (Blender): 0.911 m outside sector 73>74 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-16.234, -372.257, 0.787) (Blender): 0.911 m outside sector 74>75 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-16.678, -372.482, 0.787) (Blender): 0.911 m outside sector 75>76 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-17.150, -372.648, 0.787) (Blender): 0.911 m outside sector 75>76 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-17.624, -372.802, 0.787) (Blender): 0.910 m outside sector 75>76 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-18.117, -372.882, 0.787) (Blender): 0.911 m outside sector 75>76 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-18.612, -372.949, 0.786) (Blender): 0.901 m outside sector 76>77 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-18.934, -373.185, 0.829) (Blender): 0.844 m outside sector 76>77 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-19.060, -373.660, 0.925) (Blender): 0.742 m outside sector 76>77 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-19.325, -373.946, 1.032) (Blender): 0.626 m outside sector 76>77 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-19.816, -373.885, 1.090) (Blender): 0.551 m outside sector 76>77 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-117.735, -270.876, 2.287) (Blender): 0.877 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-117.260, -270.719, 2.291) (Blender): 1.360 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-116.786, -270.561, 2.295) (Blender): 1.844 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-116.311, -270.403, 2.299) (Blender): 2.328 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-115.837, -270.245, 2.303) (Blender): 2.812 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-115.363, -270.086, 2.307) (Blender): 3.296 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.888, -269.928, 2.310) (Blender): 3.779 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.414, -269.770, 2.314) (Blender): 4.263 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-113.940, -269.612, 2.318) (Blender): 4.747 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.057, -269.314, 2.325) (Blender): 4.648 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.410, -268.961, 2.333) (Blender): 4.316 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.764, -268.607, 2.341) (Blender): 3.983 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -268.124, 2.351) (Blender): 3.972 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -267.624, 2.362) (Blender): 4.002 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -267.124, 2.371) (Blender): 4.032 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -266.624, 2.381) (Blender): 4.061 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -266.124, 2.390) (Blender): 4.091 m outside sector 114>115 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -265.624, 2.399) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -265.124, 2.407) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -264.625, 2.416) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -264.125, 2.423) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -263.625, 2.431) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -263.125, 2.438) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -262.625, 2.444) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -262.125, 2.450) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -261.625, 2.456) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -261.125, 2.462) (Blender): 4.100 m outside sector 115>116 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -260.625, 2.467) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -260.125, 2.472) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -259.625, 2.476) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -259.125, 2.480) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -258.625, 2.484) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -258.125, 2.487) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -257.625, 2.490) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -257.125, 2.492) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -256.625, 2.494) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -256.125, 2.496) (Blender): 4.100 m outside sector 116>117 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -255.625, 2.497) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -255.125, 2.498) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -254.625, 2.499) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -254.125, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -253.625, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -253.125, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -252.625, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -252.125, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -251.625, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -251.125, 2.500) (Blender): 4.100 m outside sector 117>118 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -250.625, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -250.125, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -249.625, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -249.125, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -248.625, 2.500) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -248.125, 2.501) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -247.625, 2.502) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -247.125, 2.504) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -246.625, 2.507) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -246.125, 2.510) (Blender): 4.100 m outside sector 118>119 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -245.625, 2.514) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -245.125, 2.519) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -244.625, 2.524) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -244.125, 2.531) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -243.625, 2.537) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -243.125, 2.545) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -242.625, 2.553) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -242.125, 2.562) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -241.625, 2.571) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -241.126, 2.581) (Blender): 4.100 m outside sector 119>120 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -240.626, 2.591) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -240.126, 2.603) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -239.626, 2.614) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -239.126, 2.627) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -238.626, 2.640) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -238.126, 2.655) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -237.627, 2.669) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -237.127, 2.685) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -236.627, 2.701) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -236.127, 2.717) (Blender): 4.100 m outside sector 120>121 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -235.628, 2.734) (Blender): 4.066 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -235.128, 2.752) (Blender): 4.017 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -234.628, 2.770) (Blender): 3.968 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -234.129, 2.789) (Blender): 3.920 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-114.804, -233.629, 2.808) (Blender): 3.871 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-115.197, -233.372, 2.819) (Blender): 3.453 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-115.645, -233.149, 2.828) (Blender): 2.984 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-116.092, -232.926, 2.837) (Blender): 2.515 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-116.539, -232.702, 2.846) (Blender): 2.046 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-116.997, -232.505, 2.854) (Blender): 1.568 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-117.472, -232.347, 2.860) (Blender): 1.078 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-117.946, -232.189, 2.867) (Blender): 0.589 m outside sector 121>122 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-143.842, -13.134, 5.986) (Blender): 0.514 m outside sector 163>164 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-143.520, -12.751, 5.986) (Blender): 0.514 m outside sector 163>164 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-143.187, -12.378, 5.986) (Blender): 0.514 m outside sector 163>164 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-142.844, -12.014, 5.986) (Blender): 0.514 m outside sector 163>164 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-142.481, -11.670, 5.986) (Blender): 0.514 m outside sector 163>164 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-142.117, -11.328, 5.986) (Blender): 0.514 m outside sector 164>165 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-141.730, -11.012, 5.986) (Blender): 0.514 m outside sector 164>165 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-111.994, -11.786, 7.500) (Blender): 0.886 m outside sector 171>172 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-111.648, -12.000, 7.500) (Blender): 1.100 m outside sector 171>172 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-111.148, -12.000, 7.500) (Blender): 1.100 m outside sector 171>172 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-110.648, -12.000, 7.500) (Blender): 1.100 m outside sector 171>172 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-110.148, -12.000, 7.500) (Blender): 1.100 m outside sector 171>172 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE FAIL route main line right at (-109.800, -11.754, 7.500) (Blender): 0.854 m outside sector 171>172 (over sector_outside_max_m 0.5 m)
+I18M dungeon_depths LINE WARN route main line left at (20.628, -178.225, 1.574) (Blender): sector 36>186 edge ratio 2.8291 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (21.933, -180.224, 1.548) (Blender): sector 186>187 edge ratio 3.6646 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (10.119, -236.858, 1.500) (Blender): sector 46>47 edge ratio 2.4936 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (3.324, -252.862, 1.500) (Blender): sector 49>50 edge ratio 5.7537 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-72.553, -345.932, 1.530) (Blender): sector 219>220 edge ratio 42.7881 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.792, -315.570, 1.045) (Blender): sector 92>93 edge ratio 1.8978 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.581, -315.117, 1.021) (Blender): sector 92>93 edge ratio 2.0343 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.434, -314.648, 0.939) (Blender): sector 92>93 edge ratio 1.9684 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.333, -314.166, 0.894) (Blender): sector 92>93 edge ratio 1.9681 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.240, -313.684, 0.811) (Blender): sector 92>93 edge ratio 1.9724 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.210, -313.186, 0.779) (Blender): sector 92>93 edge ratio 2.0386 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.182, -312.688, 0.747) (Blender): sector 93>94 edge ratio 2.0258 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.231, -312.191, 0.717) (Blender): sector 93>94 edge ratio 1.9551 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.309, -311.697, 0.717) (Blender): sector 93>94 edge ratio 1.9441 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.406, -311.207, 0.717) (Blender): sector 93>94 edge ratio 1.9446 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.556, -310.730, 0.717) (Blender): sector 93>94 edge ratio 1.9636 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.710, -310.254, 0.717) (Blender): sector 94>95 edge ratio 1.9884 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-57.928, -309.805, 0.717) (Blender): sector 94>95 edge ratio 1.9577 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-58.172, -309.369, 0.717) (Blender): sector 94>95 edge ratio 1.9418 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-58.433, -308.942, 0.717) (Blender): sector 94>95 edge ratio 1.9409 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-58.737, -308.545, 0.717) (Blender): sector 94>95 edge ratio 1.9569 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-59.047, -308.153, 0.717) (Blender): sector 95>96 edge ratio 1.9886 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-59.402, -307.802, 0.717) (Blender): sector 95>96 edge ratio 1.9628 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-59.782, -307.477, 0.717) (Blender): sector 95>96 edge ratio 1.9443 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-60.174, -307.168, 0.717) (Blender): sector 95>96 edge ratio 1.9409 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-60.594, -306.897, 0.717) (Blender): sector 95>96 edge ratio 1.9536 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-61.022, -306.639, 0.717) (Blender): sector 96>97 edge ratio 1.9866 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-61.473, -306.426, 0.717) (Blender): sector 96>97 edge ratio 1.9654 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-61.942, -306.252, 0.717) (Blender): sector 96>97 edge ratio 1.9446 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-62.418, -306.097, 0.717) (Blender): sector 96>97 edge ratio 1.9398 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-62.904, -305.985, 0.717) (Blender): sector 96>97 edge ratio 1.9498 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-63.395, -305.892, 0.717) (Blender): sector 97>98 edge ratio 1.9839 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-63.892, -305.843, 0.717) (Blender): sector 97>98 edge ratio 1.9740 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-64.391, -305.846, 0.744) (Blender): sector 97>98 edge ratio 1.9466 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-64.887, -305.872, 0.771) (Blender): sector 97>98 edge ratio 1.9363 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-65.377, -305.944, 0.830) (Blender): sector 97>98 edge ratio 1.9415 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-65.867, -306.038, 0.868) (Blender): sector 97>98 edge ratio 1.9874 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-66.342, -306.171, 0.935) (Blender): sector 98>99 edge ratio 1.8458 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-66.797, -306.358, 1.014) (Blender): sector 98>99 edge ratio 1.8034 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-67.251, -306.564, 1.031) (Blender): sector 98>99 edge ratio 1.8177 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-67.687, -306.805, 1.072) (Blender): sector 98>99 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-68.115, -307.062, 1.096) (Blender): sector 98>99 edge ratio 1.8395 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-68.532, -307.334, 1.129) (Blender): sector 98>99 edge ratio 1.8644 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-68.933, -307.629, 1.175) (Blender): sector 99>100 edge ratio 1.7787 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line left at (-95.693, -324.811, 1.522) (Blender): sector 104>105 edge ratio 44.4286 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (12.100, -178.860, 1.562) (Blender): sector 37>38 edge ratio 4.0039 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (10.970, -179.847, 1.550) (Blender): sector 202>203 edge ratio 4.9089 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (0.255, -233.178, 1.500) (Blender): sector 46>47 edge ratio 3.0135 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-6.458, -249.423, 1.500) (Blender): sector 49>50 edge ratio 4.2106 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-13.264, -365.119, 1.204) (Blender): sector 70>71 edge ratio 2.9072 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-13.120, -365.555, 1.045) (Blender): sector 70>71 edge ratio 2.6524 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-13.035, -366.038, 0.972) (Blender): sector 70>71 edge ratio 2.8216 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-12.962, -366.530, 0.923) (Blender): sector 70>71 edge ratio 2.8907 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-12.952, -367.006, 0.787) (Blender): sector 71>72 edge ratio 2.7269 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-12.983, -367.504, 0.787) (Blender): sector 71>72 edge ratio 2.7675 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-13.064, -367.998, 0.787) (Blender): sector 71>72 edge ratio 2.7496 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-13.164, -368.486, 0.787) (Blender): sector 71>72 edge ratio 2.7520 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-13.334, -368.957, 0.787) (Blender): sector 72>73 edge ratio 2.8101 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-13.529, -369.416, 0.787) (Blender): sector 72>73 edge ratio 2.7934 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-13.750, -369.864, 0.787) (Blender): sector 72>73 edge ratio 2.7545 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-14.017, -370.284, 0.787) (Blender): sector 72>73 edge ratio 2.7367 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-14.313, -370.687, 0.787) (Blender): sector 72>73 edge ratio 2.7811 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-14.651, -371.055, 0.787) (Blender): sector 73>74 edge ratio 2.7967 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-14.992, -371.421, 0.787) (Blender): sector 73>74 edge ratio 2.7300 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-15.392, -371.720, 0.787) (Blender): sector 73>74 edge ratio 2.7043 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-15.801, -372.006, 0.787) (Blender): sector 73>74 edge ratio 2.7225 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-16.234, -372.257, 0.787) (Blender): sector 74>75 edge ratio 2.7662 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-16.678, -372.482, 0.787) (Blender): sector 75>76 edge ratio 2.6793 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-17.150, -372.648, 0.787) (Blender): sector 75>76 edge ratio 2.7643 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-17.624, -372.802, 0.787) (Blender): sector 75>76 edge ratio 2.7296 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-18.117, -372.882, 0.787) (Blender): sector 75>76 edge ratio 2.7477 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-18.612, -372.949, 0.786) (Blender): sector 76>77 edge ratio 2.8020 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-18.934, -373.185, 0.829) (Blender): sector 76>77 edge ratio 1.8350 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-19.816, -373.885, 1.090) (Blender): sector 76>77 edge ratio 2.3476 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-20.309, -373.811, 1.131) (Blender): sector 76>77 edge ratio 2.3875 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-21.233, -374.598, 1.351) (Blender): sector 77>78 edge ratio 1.7605 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-21.706, -374.450, 1.420) (Blender): sector 77>78 edge ratio 2.2435 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-22.174, -374.512, 1.476) (Blender): sector 77>78 edge ratio 1.8282 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-23.548, -374.673, 1.613) (Blender): sector 77>78 edge ratio 1.8540 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-23.970, -374.407, 1.601) (Blender): sector 77>78 edge ratio 1.9852 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-55.271, -348.231, 1.500) (Blender): sector 85>86 edge ratio 1.7339 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-55.624, -347.877, 1.500) (Blender): sector 85>86 edge ratio 1.8311 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-55.931, -347.483, 1.500) (Blender): sector 85>86 edge ratio 1.8112 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-56.216, -347.072, 1.500) (Blender): sector 85>86 edge ratio 1.8061 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-56.484, -346.650, 1.500) (Blender): sector 85>86 edge ratio 1.8123 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-56.714, -346.207, 1.501) (Blender): sector 85>86 edge ratio 1.8297 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-56.934, -345.758, 1.504) (Blender): sector 86>87 edge ratio 1.8630 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.119, -345.294, 1.509) (Blender): sector 86>87 edge ratio 1.8085 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.277, -344.819, 1.500) (Blender): sector 86>87 edge ratio 1.7826 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.413, -344.339, 1.513) (Blender): sector 86>87 edge ratio 1.7666 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.526, -343.852, 1.524) (Blender): sector 86>87 edge ratio 1.7603 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.598, -343.357, 1.532) (Blender): sector 86>87 edge ratio 1.7678 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.662, -342.862, 1.540) (Blender): sector 86>87 edge ratio 1.7837 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.679, -342.362, 1.555) (Blender): sector 87>88 edge ratio 1.8166 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.673, -341.863, 1.571) (Blender): sector 87>88 edge ratio 1.8638 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.646, -341.364, 1.590) (Blender): sector 87>88 edge ratio 1.8319 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.587, -340.868, 1.607) (Blender): sector 87>88 edge ratio 1.8125 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.504, -340.375, 1.620) (Blender): sector 87>88 edge ratio 1.8093 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.395, -339.888, 1.638) (Blender): sector 87>88 edge ratio 1.8122 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.245, -339.412, 1.663) (Blender): sector 87>88 edge ratio 1.8340 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-57.070, -338.944, 1.681) (Blender): sector 88>89 edge ratio 1.7496 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-92.285, -309.240, 1.601) (Blender): sector 103>104 edge ratio 1.7926 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-92.766, -309.376, 1.587) (Blender): sector 103>104 edge ratio 1.7678 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-93.249, -309.507, 1.575) (Blender): sector 103>104 edge ratio 1.7523 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-93.741, -309.588, 1.558) (Blender): sector 103>104 edge ratio 1.7472 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-94.239, -309.639, 1.542) (Blender): sector 103>104 edge ratio 1.7573 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-94.737, -309.671, 1.532) (Blender): sector 103>104 edge ratio 1.7773 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-95.237, -309.678, 1.521) (Blender): sector 104>105 edge ratio 1.8041 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-95.736, -309.655, 1.512) (Blender): sector 104>105 edge ratio 1.7920 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-96.234, -309.618, 1.504) (Blender): sector 104>105 edge ratio 1.7625 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-96.726, -309.527, 1.504) (Blender): sector 104>105 edge ratio 1.7504 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-97.213, -309.415, 1.507) (Blender): sector 104>105 edge ratio 1.7492 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-97.695, -309.285, 1.502) (Blender): sector 104>105 edge ratio 1.7573 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-98.173, -309.136, 1.500) (Blender): sector 104>105 edge ratio 1.7740 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-98.634, -308.945, 1.500) (Blender): sector 105>106 edge ratio 1.7732 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-145.628, -93.341, 7.500) (Blender): sector 235>236 edge ratio 15.8614 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths LINE WARN route main line right at (-89.803, -10.880, 7.500) (Blender): sector 175>176 edge ratio 48.1587 (over sector_edge_metric_warn 1.7)
+I18M dungeon_depths SPLIT FAIL a_outside outside_corner line=left main count 221 value 0.545..5.051
+I18M dungeon_depths SPLIT FAIL a_outside outside_corner line=right main count 137 value 0.514..4.747
+I18M dungeon_depths SPLIT WARN warn_edge outside_corner line=left main count 45 value 1.7787..44.4286
+I18M dungeon_depths SPLIT WARN warn_edge outside_corner line=right main count 72 value 1.7339..48.1587

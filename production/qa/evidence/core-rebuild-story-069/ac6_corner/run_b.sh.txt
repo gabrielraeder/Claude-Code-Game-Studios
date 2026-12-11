@@ -1,0 +1,59 @@
+#!/bin/bash
+# s15 run B (story 069 AC6 corner window): 3 mutants, real tracks before/after, gates. Lock per step.
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+export LOCK=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+L=$LOCK
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s15
+O=production/qa/evidence/core-rebuild-story-069/ac6_corner
+mkdir -p $O/gates
+SRC=src/pipeline/track_checks_bake.gd
+E=$S/b_exits.txt; : > $E
+suite() { timeout 3600 "$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd "$@" --ignoreHeadlessMode --continue; }
+lock() { until mkdir $L 2>/dev/null; do sleep 5; done; }
+unlock() { rmdir $L; }
+strip() { sed -i 's/\x1b\[[0-9;]*[A-Za-z]//g; s/\x1b//g' "$1"; }
+mut() { # name old new  (suites after)
+	local name=$1 old=$2 new=$3; shift 3
+	lock
+	{ echo "# HEAD $(git rev-parse HEAD) $(date '+%Y-%m-%d %H:%M:%S')"; echo "# mutant $name: '$old' -> '$new' in $SRC"; python $S/mut.py $SRC "$old" "$new"; } > $O/mut_$name.txt 2>&1
+	suite "$@" >> $O/mut_$name.txt 2>&1; echo "EXIT $?" >> $O/mut_$name.txt
+	cp $S/bake_new.gd $SRC
+	cmp -s $S/bake_new.gd $SRC && echo "restored (cmp ok)" >> $O/mut_$name.txt
+	unlock
+	strip $O/mut_$name.txt
+	echo "mut_$name $(grep '^EXIT' $O/mut_$name.txt)" >> $E
+}
+I18=res://tests/unit/pipeline/import_check_i18_test.gd
+# 1. mutants
+mut m1_window_never_applied '		if dw > I18_MIN_PIECE_M and walk["line"] == "centre" and (i18_in_corner_window' '		if false and dw > I18_MIN_PIECE_M and walk["line"] == "centre" and (i18_in_corner_window' -a $I18
+mut m2_window_at_every_vertex '		if i18_vertex_turn_deg(main_line, i) > turn_deg:' '		if i18_vertex_turn_deg(main_line, i) >= 0.0:' -a $I18
+mut m3_window_radius_0 '			out.append(Vector3(c.x, c.z, i18_half_width_at(baked, c)))' '			out.append(Vector3(c.x, c.z, 0.0))' -a $I18
+git diff --quiet HEAD -- $SRC; cmp -s $S/bake_new.gd $SRC && echo "bake restored ok" >> $E
+# 2. real tracks
+lock
+bash tools/track_build.sh test_track --skip-export > $O/test_track_after.txt 2>&1; echo "tt_after $?" >> $E
+cp .godot/track_build/test_track.import.log $O/test_track_after.import.log
+"$G" --headless --path . -s res://build/diag069/i18_window.gd -- --turn=180 --corner-deg=45 > $O/i18_window_off.txt 2>&1; echo "diag_off $?" >> $E
+"$G" --headless --path . -s res://build/diag069/i18_window.gd -- --corner-deg=45 > $O/i18_window_on.txt 2>&1; echo "diag_on $?" >> $E
+"$G" --headless --path . -s res://tools/track_sector_check.gd -- --track=dungeon_depths > $O/sector_check_dungeon.txt 2>&1; echo "sector_dungeon $?" >> $E
+"$G" --headless --path . -s res://tools/track_sector_check.gd -- --track=castle_circuit > $O/sector_check_castle.txt 2>&1; echo "sector_castle $?" >> $E
+unlock
+cp build/diag069/i18_window.gd $O/i18_window.gd.txt
+bash production/qa/evidence/core-rebuild-story-042/run_of_record/run_of_record.sh > $S/run_of_record.txt 2>&1; echo "run_of_record $?" >> $E
+# 3. gates
+lock
+for f in src/pipeline/track_checks_bake.gd src/pipeline/track_import_limits.gd tests/unit/pipeline/import_check_i18_test.gd tests/integration/pipeline/pipeline_pins_test.gd; do
+	"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://$f >> $O/gates/parse.txt 2>&1; echo "parse $f $?" >> $E
+done
+unlock
+bash tools/core_greps.sh > $O/gates/core_greps.txt 2>&1; echo "core_greps $?" >> $E
+for g in unit integration/pipeline integration/course integration/race; do
+	n=$(echo $g | tr / _)
+	lock
+	{ echo "# HEAD $(git rev-parse HEAD) $(date '+%Y-%m-%d %H:%M:%S')"; git status --short src tests tools assets; echo "# ---"; } > $O/gates/$n.txt
+	suite -a res://tests/$g >> $O/gates/$n.txt 2>&1; echo "$n $?" >> $E
+	unlock
+	strip $O/gates/$n.txt
+done
+echo done >> $E

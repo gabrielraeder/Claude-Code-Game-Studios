@@ -1,0 +1,12 @@
+#!/bin/bash
+# s14 run A: parse + I18 unit suite + pins (takes and releases godot.lock itself)
+cd /c/writechoice/Claude-Code-Game-Studios
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s15
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+until mkdir $L 2>/dev/null; do sleep 5; done
+"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://src/pipeline/track_checks_bake.gd res://src/pipeline/track_import_limits.gd res://tests/unit/pipeline/import_check_i18_test.gd res://tests/integration/pipeline/pipeline_pins_test.gd > $O/a_parse.txt 2>&1; echo "parse $?" > $O/a_exits.txt
+"$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/pipeline/import_check_i18_test.gd --ignoreHeadlessMode --continue > $O/a_i18.txt 2>&1; echo "i18 $?" >> $O/a_exits.txt
+"$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/pipeline/pipeline_pins_test.gd --ignoreHeadlessMode --continue > $O/a_pins.txt 2>&1; echo "pins $?" >> $O/a_exits.txt
+rmdir $L
+echo done >> $O/a_exits.txt
