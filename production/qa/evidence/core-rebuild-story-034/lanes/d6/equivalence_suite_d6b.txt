@@ -1,0 +1,71 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/course/generator_course_equivalence_test.gd
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_builds_with_no_fail_or_not_assessed STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_builds_with_no_fail_or_not_assessed PASSED 10s 498ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_key_gate_shares_the_main_key_group STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_key_gate_shares_the_main_key_group PASSED 10s 883ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_gate_s_matches_the_frozen_linear_mapping STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_gate_s_matches_the_frozen_linear_mapping PASSED 10s 935ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_main_line_drive_follows_frozen_s STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_main_line_drive_follows_frozen_s PASSED 11s 199ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s STARTED
+D5 merge sector: 29 ticks, metric [0.900, 1.100], linear branch r 0.8941 /m, worst excess -0.0139 m at tick 233 (46.67, 64.72): s 246.995, expected s 246.926, distance -201.467, gate 81 link 0, off course false, error 0.068 m, entry error 0.000 m, travelled 0.400 m, allowed 0.082 m; past the merge 32 ticks, worst 0.0000 m
+D3 branch drive: switch at tick 67 (101.34, 66.06): s 193.681, expected s 193.681, distance -255.094, gate 69 link 0, off course false, main outside 0.0615 m; overlap ticks 67
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s PASSED 10s 666ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_native_fork_lanes_match_the_shared_fixture STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_native_fork_lanes_match_the_shared_fixture PASSED 10s 983ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_build_with_no_fail_or_not_assessed STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_build_with_no_fail_or_not_assessed PASSED 5ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_solo_traces_within_the_recorded_tolerance STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_solo_traces_within_the_recorded_tolerance PASSED 5ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_native_fork_lanes_match_the_shared_fixture STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_native_fork_lanes_match_the_shared_fixture PASSED 5ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_lap_counts_match_exactly STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_lap_counts_match_exactly PASSED 7ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged PASSED 7ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_three_main_line_laps_give_laps_one_to_four STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_three_main_line_laps_give_laps_one_to_four PASSED 4ms
+
+Statistics: 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1min 5s 285ms
+
+
+Overall Summary: 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (12/12)
+Total execution time: 1min 5s 285ms
+ Open XML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_6/results.xml
+Open HTML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_6/index.html
+Exit code: 0
+Run dispose test resources

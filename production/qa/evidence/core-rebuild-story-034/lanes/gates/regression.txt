@@ -1,0 +1,16 @@
+regression: out=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/production/qa/evidence/core-rebuild-story-034/lanes/gates/regression port=24690 golden=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/production/qa/evidence/core-rebuild-story-001/golden checks=native_check native_exit native_negative core_greps track_check track_check_mesh bot_race item_net bump net_stress traces
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+FAIL native_negative (the guards fail on what they guard) (exit 1, 3 FAIL/NOT RUN case(s), see native_negative.txt)
+FAIL core_greps (boundary greps) (exit 1, 1 FAIL rule(s), see core_greps.txt)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+FAIL track_check_mesh castle_circuit (exit 1, script errors 0, 1 FAIL lines, 2 WARN lines, 0 'RESULT PASS' lines, builder lines 27 PASS / 0 not PASS, see track_check_mesh_castle_circuit.log)
+FAIL track_check_mesh dungeon_depths (exit 1, script errors 0, 1 FAIL lines, 0 WARN lines, 0 'RESULT PASS' lines, builder lines 26 PASS / 1 not PASS, see track_check_mesh_dungeon_depths.log)
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT FAIL: 4 check(s) failed (11/11: native_check native_exit native_negative core_greps track_check track_check_mesh bot_race item_net bump net_stress traces) warnings=0 (out=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/production/qa/evidence/core-rebuild-story-034/lanes/gates/regression)

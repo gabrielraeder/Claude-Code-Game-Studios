@@ -141,3 +141,80 @@ Suite 12/12 PASS on 61d5ab9d + D5 (`lanes/equivalence_suite_d5.txt`, run in a cl
 So at HEAD the oracle stops after Castle and writes no course files, AC10 cannot run, AC1 fails for Dungeon, and the
 equivalence suite's fixture tests error in before-build (`lanes/three_laps/head_e6a3a937/`). Castle at HEAD: unchanged
 numbers (bots 4.078 m, solo 2.308 / 2.713 m, laps exact).
+
+## Fork lanes: D6, AC10, mutation, gates (2026-12-11, agent 5)
+
+All runs below are in a clean worktree of HEAD aed2742d plus this commit's edits (story 069's uncommitted pipeline
+edits in the main checkout are not in it), except the native mutants, which ran in the main checkout (native sources
+there are HEAD's; the mutants only touch `native/src/course/course_tables.cpp`). Every Godot run and build was inside
+the Godot lock; every gdUnit run used `--continue`.
+
+**D6 (coordinator decision, lane_key_separation at HEAD).** Story 069's check (dc55cef3, lane_key_margin_m 2.0) is
+unchanged.
+- Fixture (b): the stadium's second checkpoint moved from 0.45 to 0.49 of the lap (main x 92 -> 74.5 m, the branch
+  apex; the fork mouth is x 110). `lane_key_separation` PASSes on the fixture. Same key group (the key-group test
+  passes), same branch geometry. The branch key gate no longer replaces a plain branch gate, so the branch has gates
+  69-81 (was 69-80): `FIXTURE_STADIUM` in `tests/unit/course/fork_lane_fixtures.gd` gains (81, 0), and nothing else
+  changed. D3 / D5 re-measured, identical: switch at tick 67, main outside 0.0615 m, 67 overlap ticks; merge sector
+  29 ticks, r 0.8941 /m, worst excess -0.0139 m (tick 233, now gate 81). Equivalence suite **12/12 PASS**
+  (`lanes/d6/equivalence_suite_d6b.txt`; the first pass, `equivalence_suite_d6.txt`, failed only the stadium lane table
+  before it was updated).
+- Oracle (c): `tools/course_equivalence.gd` RELAXABLE gains `lane_key_separation`; the measuring rebuild starts from
+  the track's own settings (`Bake.legacy_settings(id)`, so the legacy first_corner waiver stays) and sets
+  `lane_key_margin_m` to `MEASURE_LANE_KEY_MARGIN_M` 0.001 m, recorded in `measured_with`. Run with
+  `--measure-despite=lane_key_separation` (`lanes/three_laps/oracle/`, exit 1): Castle builds and is unchanged (bots
+  4.078 m, solo 2.308 / 2.713 m, laps exact); **Dungeon still FAILs at 0.001 m**
+  (`lanes/d6/oracle_dungeon_lines.txt`), so the gates overlap the other lane's corridor outright and, per D6, nothing
+  further was tried. Dungeon's equivalence of record stays the 61d5ab9d + D5 measurement
+  (`lanes/equivalence_suite_d5.txt`, `oracle/`): `git diff 61d5ab9d HEAD -- native/` is empty and `src/core/` changed
+  only in dc55cef3's CourseBuilder check and its setting (`lanes/d6/native_runtime_diff_61d5ab9d_head.txt`).
+- Dungeon gates for story 061 (d), lane_key_separation FAIL at 2.0 m and at 0.001 m:
+
+| Key gate | Lane / fork | Overlaps (2.0 m) | Point (2.0 m) |
+|---|---|---|---|
+| 38 | lane 0 of fork 36 | sector 36 > 188 (lane 1) | (21.946, 1.551, 178.086) |
+| 188 | lane 1 of fork 36 | sector 36 > 37 (lane 0) | (21.848, 0.619, 176.388) |
+| 204 | lane 2 of fork 36 | sector 36 > 37 (lane 0) | (15.255, 0.619, 177.458) |
+| 175 | lane 0 of fork 144 | sector 255 > 256 (lane 1) | (-102.561, 6.500, 10.900) |
+| 260 | lane 1 of fork 144 | sector 178 > 179 (lane 0) | (-85.366, 6.500, -0.876) |
+
+- TD-029 (e): the suite is green at HEAD + this commit (12/12), so TD-029 stays Resolved.
+
+**AC10 at HEAD (`lanes/three_laps/`).** Castle Circuit: laps **1, 2, 3, 4** at ticks 240 / 3007 / 5760 / 8513 (the
+frozen counter's ticks), rejected_crossings 0, distance never decreases, final distance 3489.583 m: **PASS**, identical
+to the 2026-12-05 run (`three_laps/three_laps_castle_circuit.json`). Dungeon Depths: **not runnable at HEAD** (no
+course: D6 above); its last AC10 is the 2026-12-05 run. The run traces `three_laps/run_<track>.csv` are gitignored
+(`*.csv`), so they exist only in the main checkout; the worktree's first pass read 0 rows until they were copied in
+(`lanes/d6/exits.txt`).
+
+**Mutation (`lanes/mutation/`).** Each mutant is one edit of `native/src/course/course_tables.cpp`
+(`<mutant>.diff`), built with `tools/build_native.sh` (exit 0 each) and run on `tests/unit/course/course_progress_test.gd`
+(`<mutant>_unit.txt`, exit 100). Afterwards: source restored from the pre-run copy, rebuilt (exit 0), `--check` exit 0,
+`git diff --quiet -- native/` exit 0, the suite 35/35 PASS (`restored_unit.txt`, `exits.txt`).
+
+| Mutant | Edit | Killed by | Result |
+|---|---|---|---|
+| M1 no re-assignment | the step 2b trigger always returns false | `test_a_kart_driving_the_branch_is_reassigned_to_the_branch_lane_and_never_goes_off_course` (off course; main outside 4.07 m > 4.0 m at the switch) | KILLED |
+| M2 cross_forward on re-assignment | `cross_forward(X.gate)` before the cursor moves to X | `test_lane_reassignment_credits_no_key`, `test_an_off_course_kart_inside_the_other_lane_is_recovered_by_reassignment_without_a_search` | KILLED |
+| M3 no span condition | the trigger keeps only `outside > 0` | `test_a_kart_past_the_end_plane_is_a_crossing_not_a_lane_change` | KILLED |
+| M4 lane table, merge off by one | derive_lanes uses `merge_of(...) + 1` | `test_ring_fork_lanes_match_the_shared_fixture` | KILLED |
+
+Under M1 the key-credit and off-course-recovery tests still pass (the cursor reaches (2, 1) some other way; not
+investigated), so M1's kill rests on the branch-drive test.
+
+**Gates (`lanes/gates/`, `exits.txt`).**
+
+| Gate | Result | File |
+|---|---|---|
+| parse check (5 story 034 scripts) | exit 0 | `parse.txt`, `parse_after.txt` |
+| `tools/build_native.sh --check` | CHECK PASS, exit 0 | `build_native_check.txt` |
+| `tools/core_greps.sh` | exit 1: native-suite rule lists `tests/unit/course/fork_lane_fixtures.gd` (034: the class named in two doc comments; reworded in this commit, no longer listed in `core_greps_after.txt`) and `tests/unit/pipeline/legacy_track_waivers_test.gd` (story 069, 65053417; not fixed here) | `core_greps.txt`, `core_greps_after.txt` |
+| `tools/native_exit_safety.sh` | exit 0 | `native_exit_safety.txt` |
+| unit (`res://tests/unit`) | 1600/1600 PASS, exit 0; golden-hash test PASSED | `unit_full.txt` |
+| integration kart / networking / drive_test | 9/9, 27/27, 9/9 PASS | `integration_*.txt` |
+| integration course | 48 cases, 35 failures in `course_sector_coverage_test` (stale test_track package), `mesh_track_check_cli_test` and `mesh_track_check_test` (real tracks: Castle mesh.slope, Dungeon lane_key_separation); generator equivalence 12/12 and the course bench PASS | `integration_course.txt` |
+| integration race | 51 cases, 6 skipped; every failure is `castle_laps_respawn_test` (no `assets/tracks/core/castle_circuit/castle_circuit.track.res`: the Castle import FAILs at HEAD, absent in the main checkout too) | `integration_race.txt` |
+| `tools/regression.sh` | RESULT FAIL 4 of 11: core_greps (above), track_check_mesh Castle (mesh.slope, sample 767) and Dungeon (lane_key_separation, D6), native_negative `build_refused_while_dll_held` (exit 0, wanted 2: in the worktree, which has no godot-cpp or venv, the build ran its cold setup and built instead of refusing; a worktree effect, not a story 034 change: `git diff 61d5ab9d HEAD -- native/ tools/build_native.sh` touches no native file). PASS: native_check, native_exit, track_check x2, bot_race, item_net, bump, net_stress, trace capture, **trace compare IDENTICAL** (golden 49451054...6226 unchanged, never re-captured) | `regression.txt`, `regression/` |
+
+None of the failing suites or checks reads a file this story changed since 61d5ab9d (`tools/course_equivalence.gd`,
+the equivalence test, `fork_lane_fixtures.gd`); they are HEAD conditions owned by stories 069 / 061 / 041.

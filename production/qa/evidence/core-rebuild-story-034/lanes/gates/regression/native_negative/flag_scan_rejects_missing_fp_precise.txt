@@ -1,0 +1,2 @@
+FAIL flag scan: a compile line in /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/native/obj/negative_tmp/flags_noprecise.txt lacks /fp:precise or /MT:
+cl /Fox.obj /c x.cpp /MT /O2

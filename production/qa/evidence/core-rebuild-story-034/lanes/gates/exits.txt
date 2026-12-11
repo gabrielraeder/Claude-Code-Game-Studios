@@ -1,0 +1,12 @@
+parse 0
+build_native_check 0
+core_greps 1
+native_exit_safety 0
+unit 0
+integration_race 100
+integration_kart 0
+integration_course 100
+integration_networking 0
+integration_drive_test 0
+regression 1
+done 2026-12-11T07:00:20Z

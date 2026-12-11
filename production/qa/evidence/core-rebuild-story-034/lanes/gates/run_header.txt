@@ -1,0 +1,6 @@
+worktree HEAD aed2742d0f74ea2ace83f2f1c8ab88b2ae2ffe31; 2026-12-11T06:19:44Z
+git status --short src tests tools native (D6 edits; surface_params.cpp = main's CRLF bytes, git sees no content change):
+ M native/src/drive/surface_params.cpp
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tests/unit/course/fork_lane_fixtures.gd
+ M tools/course_equivalence.gd

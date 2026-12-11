@@ -13,10 +13,11 @@ extends SceneTree
 ##
 ## Run (inside the Godot lock; about 2 minutes per track, the collision bake):
 ##   godot --headless --path . -s res://tools/course_equivalence.gd -- --out=DIR [--tracks=a,b] [--in=DIR]
-##        [--golden=DIR] [--measure-despite=first_corner]
+##        [--golden=DIR] [--measure-despite=first_corner,lane_key_separation]
 ## The run of record needs no --measure-despite: the legacy tracks' first_corner waiver (tolerance file legacy_waivers,
 ## coordinator decision 2026-12-05) is read by the bake.
-## --measure-despite=first_corner rebuilds with that check relaxed so equivalence can be measured while it FAILs (the run
+## --measure-despite=first_corner,lane_key_separation rebuilds with the listed checks relaxed (first_corner_min_m,
+## lane_key_margin_m set to 0.001 m, recorded as measured_with) so equivalence can be measured while they FAIL (the run
 ## still fails).
 ## Writes DIR/<track>_build.txt (the builder lines), DIR/<trace>.json (per kart: error statistics overall and per
 ## frozen road and cursor road, laps), DIR/<trace>_ticks.csv (every tick of the solo traces; for the bots traces the
@@ -50,8 +51,11 @@ const THREE_LAPS_FINAL: int = 4
 const TAIL_TICKS: int = 120
 ## --measure-despite=first_corner: the first-corner distance (m) of the measuring rebuild (> 0, CourseBuildSettings.validate).
 const MEASURE_FIRST_CORNER_M: float = 0.001
+## --measure-despite=lane_key_separation: the lane key margin (m) of the measuring rebuild, the smallest valid value
+## (> 0, CourseBuildSettings.validate; story 034 coordinator decision D6).
+const MEASURE_LANE_KEY_MARGIN_M: float = 0.001
 ## Check ids --measure-despite may relax.
-const RELAXABLE: PackedStringArray = ["first_corner"]
+const RELAXABLE: PackedStringArray = ["first_corner", "lane_key_separation"]
 ## Percentiles reported.
 const P95: float = 0.95
 const P99: float = 0.99
@@ -154,16 +158,28 @@ func _run() -> int:
 			# --measure-despite: every bad line is listed there and relaxable, so the course is rebuilt with that
 			# setting relaxed (the builder assembles only on ok()) to measure equivalence; build_ok stays false and the
 			# run fails.
-			var relaxed: CourseBuildSettings = (load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings).duplicate()
-			relaxed.first_corner_min_m = MEASURE_FIRST_CORNER_M
+			# The relaxed copy starts from the track's own settings (its legacy first_corner waiver, if listed) and relaxes
+			# only the waived checks' settings.
+			var relaxed: CourseBuildSettings = Bake.legacy_settings(id).duplicate() as CourseBuildSettings
+			var measured_with: Dictionary = {}
+			if waived.has("first_corner"):
+				relaxed.first_corner_min_m = MEASURE_FIRST_CORNER_M
+				measured_with["first_corner_min_m"] = MEASURE_FIRST_CORNER_M
+			if waived.has("lane_key_separation"):
+				relaxed.lane_key_margin_m = MEASURE_LANE_KEY_MARGIN_M
+				measured_with["lane_key_margin_m"] = MEASURE_LANE_KEY_MARGIN_M
 			cb = Bake.build_course(doc, baked, checked.query, surfaces, relaxed)
 			track_sum["measured_despite"] = waived
-			track_sum["measured_with"] = {"first_corner_min_m": MEASURE_FIRST_CORNER_M}
+			track_sum["measured_with"] = measured_with
 			if cb.result == null or not cb.result.ok():
 				print("FAIL %s: the relaxed build is not ok either" % id)
+				if cb.result != null:
+					for line in cb.result.lines:
+						if line.verdict == CourseCheckLine.Verdict.FAIL or line.verdict == CourseCheckLine.Verdict.NOT_ASSESSED:
+							print("COURSE %s relaxed %s" % [id, line.text()])
 				checked.query.dispose()
 				continue
-			print("WARN %s: measuring on a course built with first_corner_min_m %.3f m (--measure-despite)" % [id, MEASURE_FIRST_CORNER_M])
+			print("WARN %s: measuring on a course built with %s (--measure-despite)" % [id, JSON.stringify(measured_with)])
 		else:
 			print("PASS %s course: %d CourseBuilder lines, none FAIL or NOT_ASSESSED; %s" % [id, cb.result.lines.size(), JSON.stringify(cb.stats)])
 		checked.query.dispose()

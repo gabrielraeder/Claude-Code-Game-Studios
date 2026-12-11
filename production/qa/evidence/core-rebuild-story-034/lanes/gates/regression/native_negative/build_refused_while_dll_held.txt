@@ -1,0 +1,19 @@
+fetching godot-cpp 7fd5c4bc3efda6487fd6e6486c50016faa622f92
+creating native/.venv
+installing SCons 4.11.1 into native/.venv (found 'none')
+building debug (timeout 900s)
+debug rc=0 seconds=99
+PASS flag scan: 1128 compile line(s) scanned in /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/native/obj/logs/compile_lines-debug.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+building release (timeout 900s)
+release rc=0 seconds=95
+PASS flag scan: 1141 compile line(s) scanned in /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/native/obj/logs/compile_lines-release.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+building bench (timeout 900s)
+bench rc=0 seconds=95
+PASS flag scan: 1141 compile line(s) scanned in /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/native/obj/logs/compile_lines-bench.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+total seconds=291
+SH d158b38a180e9ba0d46e3949028f0b100200238adc0cbcfabd46ec57cab3b217
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS

@@ -1,0 +1,6 @@
+worktree HEAD aed2742d0f74ea2ace83f2f1c8ab88b2ae2ffe31 + D6 edits + fork_lane_fixtures.gd comment rewording; 2026-12-11T07:01:57Z
+core_greps 1
+parse 0
+unit_course 0
+equivalence_suite 0
+done 2026-12-11T07:04:14Z

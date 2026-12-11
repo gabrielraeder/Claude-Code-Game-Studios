@@ -1,0 +1,5 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/unit/course/fork_lane_fixtures.gd
+ok: res://tests/integration/course/generator_course_equivalence_test.gd
+ok: res://tools/course_equivalence.gd

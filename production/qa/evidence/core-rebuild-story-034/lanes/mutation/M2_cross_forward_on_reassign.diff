@@ -1,0 +1,13 @@
+diff --git a/native/src/course/course_tables.cpp b/native/src/course/course_tables.cpp
+index 5d06413d..14eaf531 100644
+--- a/native/src/course/course_tables.cpp
++++ b/native/src/course/course_tables.cpp
+@@ -1047,7 +1047,7 @@ bool lane_reassign(const CourseTables &p_c, ProgressState &r_st, const double p_
+ 	if (best < 0) {
+ 		return false;
+ 	}
+-	r_st.gate = p_c.sector_gate[(size_t)best];
++	bool m2_snap = false; cross_forward(p_c, r_st, p_c.sector_gate[(size_t)best], m2_snap); r_st.gate = p_c.sector_gate[(size_t)best];
+ 	r_st.link = best - (int64_t)p_c.next_start[(size_t)r_st.gate];
+ 	r_e = best_e;
+ 	return true;

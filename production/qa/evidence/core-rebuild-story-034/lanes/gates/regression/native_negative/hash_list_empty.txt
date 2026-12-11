@@ -1,0 +1,1 @@
+hash_files: /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/native/obj/negative_tmp/list_empty.txt lists nothing

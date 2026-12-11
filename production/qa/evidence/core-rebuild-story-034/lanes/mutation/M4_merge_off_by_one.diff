@@ -1,0 +1,13 @@
+diff --git a/native/src/course/course_tables.cpp b/native/src/course/course_tables.cpp
+index 5d06413d..d1de86b2 100644
+--- a/native/src/course/course_tables.cpp
++++ b/native/src/course/course_tables.cpp
+@@ -546,7 +546,7 @@ void derive_lanes(CourseTables &r_c) {
+ 		if (links < 2) {
+ 			continue;
+ 		}
+-		const int64_t merge = merge_of(r_c, f);
++		const int64_t merge = merge_of(r_c, f) + 1;
+ 		const int32_t fork_index = (int32_t)r_c.fork_gate.size();
+ 		r_c.fork_gate.push_back((int32_t)f);
+ 		r_c.fork_merge.push_back((int32_t)merge);

@@ -1,0 +1,8 @@
+$ git diff --stat 61d5ab9d HEAD -- native/   (HEAD aed2742d0f74ea2ace83f2f1c8ab88b2ae2ffe31)
+(empty: native/ byte-identical)
+$ git diff --stat 61d5ab9d HEAD -- src/core/
+ src/core/course/course_build_settings.gd |   8 +-
+ src/core/course/course_builder.gd        | 196 ++++++++++++++++++++++++++++++-
+ 2 files changed, 202 insertions(+), 2 deletions(-)
+$ git log --format='%h %s' 61d5ab9d..HEAD -- src/core/
+dc55cef3 feat: CourseBuilder lane_key_separation FAIL and fork_lanes WARN, lane_key_margin_m 2.0

@@ -1,0 +1,9 @@
+parse exit 0
+suite exit 100
+oracle exit 1
+three_laps castle_circuit exit 1
+three_laps dungeon_depths exit 1
+--- second pass 2026-12-11T06:18:36Z: tests/unit/course/fork_lane_fixtures.gd FIXTURE_STADIUM gains (81, 0); run CSVs copied from the main checkout
+parse2 exit 0
+suite2 exit 0
+three_laps castle_circuit (second pass) exit 0

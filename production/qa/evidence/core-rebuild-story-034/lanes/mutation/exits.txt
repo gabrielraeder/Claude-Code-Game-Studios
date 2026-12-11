@@ -1,0 +1,18 @@
+HEAD aed2742d0f74ea2ace83f2f1c8ab88b2ae2ffe31; start 2026-12-11T06:08:29Z
+M1_no_reassign edit_count 1
+M1_no_reassign build exit 0
+M1_no_reassign unit exit 100
+M2_cross_forward_on_reassign edit_count 1
+M2_cross_forward_on_reassign build exit 0
+M2_cross_forward_on_reassign unit exit 100
+M3_drop_span_trigger edit_count 1
+M3_drop_span_trigger build exit 0
+M3_drop_span_trigger unit exit 100
+M4_merge_off_by_one edit_count 1
+M4_merge_off_by_one build exit 0
+M4_merge_off_by_one unit exit 100
+restore_build exit 0
+restore_check exit 0
+git_diff_quiet_native exit 0
+restored_unit exit 0
+end 2026-12-11T06:12:16Z

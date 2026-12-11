@@ -1,8 +1,9 @@
 extends RefCounted
 ## Shared fork-lane fixtures (core-rebuild story 034, read and extended by story 069): the expected fork, merge and
 ## lane tables of ADR-0004 v3.5 section 4 "Lanes" (derived at load from the next links; nothing stored in CourseData).
-## Story 034 checks the native derivation (CourseRuntime.fork_lanes()) against them; story 069's GDScript CourseBuilder
-## checks (`fork_lanes`, `lane_key_separation`) can use the same tables. Data only: no file I/O, no native class.
+## Story 034 checks the native derivation (the dogworks_core fork_lanes() binding) against them; story 069's
+## GDScript CourseBuilder checks (`fork_lanes`, `lane_key_separation`) can use the same tables. Data only: no file
+## I/O, no native class (and none named, so tools/core_greps.sh does not take this file for a native suite).
 ##
 ## Rules the tables encode (native/src/course/course_tables.cpp derive_lanes; the choices the ADR leaves open are marked):
 ## - A fork is a gate with two or more next links. Its merge is the first gate, in breadth-first order of the next links
@@ -124,19 +125,21 @@ const DUNGEON_DEPTHS: Array = [
 ]
 
 ## The stadium fixture of tests/integration/course/generator_course_equivalence_test.gd (fork at back-straight gate 31,
-## branch gates 69-80, merge 43), checked in process there.
+## branch gates 69-81, merge 43), checked in process there. Story 034 D6 moved the fixture's second checkpoint to the
+## branch apex (0.45 -> 0.49 of the lap); its branch key gate no longer replaces a plain branch gate, so the branch has
+## one gate more than before (69-80 then).
 const FIXTURE_STADIUM: Array = [
 	{"fork": 31, "merge": 43, "lanes": [
 			[Vector2i(31, 0), Vector2i(32, 0), Vector2i(33, 0), Vector2i(34, 0), Vector2i(35, 0), Vector2i(36, 0),
 				Vector2i(37, 0), Vector2i(38, 0), Vector2i(39, 0), Vector2i(40, 0), Vector2i(41, 0), Vector2i(42, 0)],
 			[Vector2i(31, 1), Vector2i(69, 0), Vector2i(70, 0), Vector2i(71, 0), Vector2i(72, 0), Vector2i(73, 0),
 				Vector2i(74, 0), Vector2i(75, 0), Vector2i(76, 0), Vector2i(77, 0), Vector2i(78, 0), Vector2i(79, 0),
-				Vector2i(80, 0)],
+				Vector2i(80, 0), Vector2i(81, 0)],
 	]},
 ]
 
 
-## [param table] (CourseRuntime.fork_lanes() or a const above) with every lane as an Array of [gate, link] pairs, so two
+## [param table] (the native fork_lanes() result or a const above) with every lane as an Array of [gate, link] pairs, so two
 ## tables compare with is_equal whatever their element types.
 static func as_plain(table: Array) -> Array:
 	var out: Array = []

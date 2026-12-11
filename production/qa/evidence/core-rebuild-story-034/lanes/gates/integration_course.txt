@@ -1,0 +1,1209 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/integration/course
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/course/course_progress_bench_test.gd
+  res://tests/integration/course/course_progress_bench_test.gd > test_two_runs_give_identical_progress_traces STARTED
+  res://tests/integration/course/course_progress_bench_test.gd > test_two_runs_give_identical_progress_traces PASSED 81ms
+
+  res://tests/integration/course/course_progress_bench_test.gd > test_bench_in_a_running_tree_staggers_full_searches_under_a_gross_ceiling STARTED
+  res://tests/integration/course/course_progress_bench_test.gd > test_bench_in_a_running_tree_staggers_full_searches_under_a_gross_ceiling PASSED 9s 903ms
+
+  res://tests/integration/course/course_progress_bench_test.gd > test_fork_case_lane_reassignment_stays_under_the_gross_ceiling STARTED
+story 034 fork case: p95 22 us per tick (12 karts, 76-sector other lane)
+  res://tests/integration/course/course_progress_bench_test.gd > test_fork_case_lane_reassignment_stays_under_the_gross_ceiling PASSED 14ms
+
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 10s 36ms
+
+
+Run Test Suite: res://tests/integration/course/course_sector_coverage_test.gd
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric STARTED
+track_sector_check --track=test_track --restore-corners=1 --metric-lo=0.9 --metric-hi=1.1 --outside-max=0.1 -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL test_track does not load: track test_track: stale package res://assets/tracks/core/test_track/test_track.track.res: the bake inputs changed since the import (package bake_key 28909e381e4695d655ef40460c35d12cece5405290f1ff973e61e9bf987cf412, current 6a49923d2adae28ae5160f8910188ff64a7eea9b9306f692597fd45ed6e0e44a: the schema, a registry, the limits, the build settings, a vehicle, the track's legacy waivers or a format version); re-import res://assets/tracks/core/test_track/test_track.glb
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric FAILED 541ms
+  Report:
+  Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL test_track does not load: track test_track: stale package res://assets/tracks/core/test_track/test_track.track.res: the bake inputs changed since the import (package bake_key 28909e381e4695d655ef40460c35d12cece5405290f1ff973e61e9bf987cf412, current 6a49923d2adae28ae5160f8910188ff64a7eea9b9306f692597fd45ed6e0e44a: the schema, a registry, the limits, the build settings, a vehicle, the track's legacy waivers or a format version); re-import res://assets/tracks/core/test_track/test_track.glb
+	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:45  Expecting:
+ 'PASS'
+ but was
+ 'PFASSIL'	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:48  Expecting to be greater than or equal:
+ 0.900000 but was 0.000000	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:49
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet STARTED
+track_sector_check --track=test_track --restore-corners=1 --metric-lo=1.0 --metric-hi=1.0 --outside-max=0.1 -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL test_track does not load: track test_track: stale package res://assets/tracks/core/test_track/test_track.track.res: the bake inputs changed since the import (package bake_key 28909e381e4695d655ef40460c35d12cece5405290f1ff973e61e9bf987cf412, current 6a49923d2adae28ae5160f8910188ff64a7eea9b9306f692597fd45ed6e0e44a: the schema, a registry, the limits, the build settings, a vehicle, the track's legacy waivers or a format version); re-import res://assets/tracks/core/test_track/test_track.glb
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet FAILED 536ms
+  Report:
+  Expecting:
+ 'TRACK_SECTOR RESULT FAIL test_track does not load: track test_track: stale package res://assets/tracks/core/test_track/test_track.track.res: the bake inputs changed since the import (package bake_key 28909e381e4695d655ef40460c35d12cece5405290f1ff973e61e9bf987cf412, current 6a49923d2adae28ae5160f8910188ff64a7eea9b9306f692597fd45ed6e0e44a: the schema, a registry, the limits, the build settings, a vehicle, the track's legacy waivers or a format version); re-import res://assets/tracks/core/test_track/test_track.glb'
+ to start with
+ 'TRACK_SECTOR RESULT FAIL test_track metric'	at 'test_track_sector_check_fails_a_band_the_track_cannot_meet' in res://tests/integration/course/course_sector_coverage_test.gd:59
+
+Statistics: 2 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 101ms
+
+
+Run Test Suite: res://tests/integration/course/generator_course_equivalence_test.gd
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_builds_with_no_fail_or_not_assessed STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_builds_with_no_fail_or_not_assessed PASSED 10s 253ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_key_gate_shares_the_main_key_group STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_key_gate_shares_the_main_key_group PASSED 10s 340ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_gate_s_matches_the_frozen_linear_mapping STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_gate_s_matches_the_frozen_linear_mapping PASSED 10s 296ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_main_line_drive_follows_frozen_s STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_main_line_drive_follows_frozen_s PASSED 10s 340ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s STARTED
+D5 merge sector: 29 ticks, metric [0.900, 1.100], linear branch r 0.8941 /m, worst excess -0.0139 m at tick 233 (46.67, 64.72): s 246.995, expected s 246.926, distance -201.467, gate 81 link 0, off course false, error 0.068 m, entry error 0.000 m, travelled 0.400 m, allowed 0.082 m; past the merge 32 ticks, worst 0.0000 m
+D3 branch drive: switch at tick 67 (101.34, 66.06): s 193.681, expected s 193.681, distance -255.094, gate 69 link 0, off course false, main outside 0.0615 m; overlap ticks 67
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s PASSED 10s 316ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_native_fork_lanes_match_the_shared_fixture STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_native_fork_lanes_match_the_shared_fixture PASSED 10s 290ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_build_with_no_fail_or_not_assessed STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_build_with_no_fail_or_not_assessed PASSED 5ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_solo_traces_within_the_recorded_tolerance STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_solo_traces_within_the_recorded_tolerance PASSED 5ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_native_fork_lanes_match_the_shared_fixture STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_native_fork_lanes_match_the_shared_fixture PASSED 5ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_lap_counts_match_exactly STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_lap_counts_match_exactly PASSED 7ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged PASSED 7ms
+
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_three_main_line_laps_give_laps_one_to_four STARTED
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_three_main_line_laps_give_laps_one_to_four PASSED 4ms
+
+Statistics: 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1min 1s 953ms
+
+
+Run Test Suite: res://tests/integration/course/mesh_track_check_cli_test.gd
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass STARTED
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)
+RESULT FAIL: track_check_mesh cli_fixture, 26 PASS, 0 WARN, 10 NOT_ASSESSED, 1 FAIL
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass FAILED 10s 761ms
+  Report:
+  Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)
+RESULT FAIL: track_check_mesh cli_fixture, 26 PASS, 0 WARN, 10 NOT_ASSESSED, 1 FAIL
+	at 'test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass' in res://tests/integration/course/mesh_track_check_cli_test.gd:49  Expecting:
+ 'Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)
+RESULT FAIL: track_check_mesh cli_fixture, 26 PASS, 0 WARN, 10 NOT_ASSESSED, 1 FAIL
+'
+ do contains
+ 'RESULT PASS: track_check_mesh cli_fixture,'	at 'test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass' in res://tests/integration/course/mesh_track_check_cli_test.gd:51
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_broken_copies_exit_1_with_result_fail STARTED
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --remove-gate=2 -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+PASS builder.input_authoring 80 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 80 gate(s)
+FAIL builder.next_links gate 1: next 2 is not a gate
+PASS builder.respawn_links 80 gate(s) name a respawn, 81 respawn(s)
+NOT_ASSESSED builder.group_order the next links are not usable (gate_fields / next_links)
+PASS builder.key_agreement 78 group(s) agree
+NOT_ASSESSED builder.key_coverage the next links are not usable (gate_fields / next_links)
+NOT_ASSESSED builder.gate_sectors the gates or links are not usable (gate_fields / next_links)
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+NOT_ASSESSED builder.structure the next links are not usable (gate_fields / next_links), so reachability is unknown
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 80 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 80 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+NOT_ASSESSED builder.first_corner the gates or links are not usable (gate_fields / next_links)
+NOT_ASSESSED builder.lane_key_separation the gates or links are not usable (gate_fields / next_links)
+NOT_ASSESSED builder.fork_lanes the gates or links are not usable (gate_fields / next_links)
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)
+RESULT FAIL: track_check_mesh cli_fixture (copy: gate 2 removed), 19 PASS, 0 WARN, 17 NOT_ASSESSED, 1 FAIL
+
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --ledge=main:10:0.6 -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input --ledge: no route main (or no course)
+RESULT FAIL: track_check_mesh cli_fixture (copy: ledge main:10:0.6), 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_broken_copies_exit_1_with_result_fail FAILED 21s 696ms
+  Report:
+  Expecting:
+ 'Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input --ledge: no route main (or no course)
+RESULT FAIL: track_check_mesh cli_fixture (copy: ledge main:10:0.6), 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+'
+ do contains
+ '
+FAIL mesh.step_up route main sample'	at 'test_broken_copies_exit_1_with_result_fail' in res://tests/integration/course/mesh_track_check_cli_test.gd:61
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_a_gate_the_track_lacks_exits_1 STARTED
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --remove-gate=999 -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input --remove-gate=999 names no gate
+RESULT FAIL: track_check_mesh cli_fixture (copy: gate 999 removed), 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_a_gate_the_track_lacks_exits_1 PASSED 10s 667ms
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_bad_command_lines_exit_2_without_baking STARTED
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=missing
+FAIL input --track=ID is required (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
+RESULT FAIL: track_check_mesh , 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --remove-gate=abc -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input --remove-gate=abc is not an integer gate index (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
+RESULT FAIL: track_check_mesh cli_fixture, 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --legde=x -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input unknown argument '--legde=x' (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
+RESULT FAIL: track_check_mesh cli_fixture, 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --ledge=main:ten:0.6 -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+# stamp tool=78bd11615a14dad98ee2b0c3d3f7f66a935f878d0a547ea636b9a16378d96452 config=578229172e0bdbb529ddfed18ee58d906bba91adf275ea46a1f7f7dc2cf2bfc8 bake=a7df4e15ca1c9456cc14be7a8f3f7988b9a67dbd3332ee87220b96c86a042a59 builder=c63ef71254b96e6bf2360794e226e6f94a2dfc565628077677778203b6508d4a input=ea9a7641c81d6c7b5d05fd14c8e79c341c8feb2a60bb7d2d5bb05fe1279a003a
+FAIL input --ledge=main:ten:0.6: 'ten' is not a number (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
+RESULT FAIL: track_check_mesh cli_fixture, 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
+
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_bad_command_lines_exit_2_without_baking PASSED 1s 762ms
+
+Statistics: 4 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 44s 923ms
+
+
+Run Test Suite: res://tests/integration/course/mesh_track_check_test.gd
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_track_passes_with_builder_and_mesh_lines STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_track_passes_with_builder_and_mesh_lines FAILED 10s 234ms
+  Report:
+  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:219  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:220  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:222  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:225  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:225  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:225  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:225  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:225  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:225  PASS builder.input_authoring 81 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 81 gate(s)
+PASS builder.next_links 82 link(s)
+PASS builder.respawn_links 81 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 79 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 82 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 81 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 81 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:228  Expecting:
+ 'RESULT FAIL: fixture, 26 PASS, 0 WARN, 10 NOT_ASSESSED, 1 FAIL'
+ to start with
+ 'RESULT PASS: fixture'	at 'test_fixture_track_passes_with_builder_and_mesh_lines' in res://tests/integration/course/mesh_track_check_test.gd:230
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_rise_over_probe_lift_fails_and_names_the_sample STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_rise_over_probe_lift_fails_and_names_the_sample PASSED 7ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_of_exactly_probe_lift_passes STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_of_exactly_probe_lift_passes PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_road_verdict_is_the_config_key STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_road_verdict_is_the_config_key PASSED 8ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_limit_is_the_smallest_vehicle_probe_lift STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_limit_is_the_smallest_vehicle_probe_lift PASSED 9ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_not_assessed_without_a_slope_field STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_not_assessed_without_a_slope_field PASSED 8ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_shipped_slope_field_is_picked_up_from_the_core_limits STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_shipped_slope_field_is_picked_up_from_the_core_limits PASSED 8ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_field_in_data_is_picked_up_and_checked STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_field_in_data_is_picked_up_and_checked PASSED 7ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_measured_against_the_route_up STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_measured_against_the_route_up PASSED 6ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_parse_args_refuses_bad_values_and_unknown_flags STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_parse_args_refuses_bad_values_and_unknown_flags PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_mover_hits_and_off_road_lanes_are_not_ground_samples STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_mover_hits_and_off_road_lanes_are_not_ground_samples PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_load_check_fails_on_gate_0_out_of_group_0 STARTED
+SCRIPT ERROR: Cannot call method 'duplicate' on a null value.
+   at: _fixture_course (res://tests/integration/course/mesh_track_check_test.gd:411)
+   GDScript backtrace (most recent call first):
+       [0] _fixture_course (res://tests/integration/course/mesh_track_check_test.gd:411)
+       [1] test_load_check_fails_on_gate_0_out_of_group_0 (res://tests/integration/course/mesh_track_check_test.gd:366)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'format_version' on a base object of type 'Nil'.
+   at: check_load (res://tools/track_check_mesh.gd:469)
+   GDScript backtrace (most recent call first):
+       [0] check_load (res://tools/track_check_mesh.gd:469)
+       [1] test_load_check_fails_on_gate_0_out_of_group_0 (res://tests/integration/course/mesh_track_check_test.gd:367)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'check_id' on a base object of type 'Nil'.
+   at: _line (res://tests/integration/course/mesh_track_check_test.gd:133)
+   GDScript backtrace (most recent call first):
+       [0] _line (res://tests/integration/course/mesh_track_check_test.gd:133)
+       [1] _verdict (res://tests/integration/course/mesh_track_check_test.gd:139)
+       [2] test_load_check_fails_on_gate_0_out_of_group_0 (res://tests/integration/course/mesh_track_check_test.gd:367)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'gate_group' on a base object of type 'Nil'.
+   at: test_load_check_fails_on_gate_0_out_of_group_0 (res://tests/integration/course/mesh_track_check_test.gd:368)
+   GDScript backtrace (most recent call first):
+       [0] test_load_check_fails_on_gate_0_out_of_group_0 (res://tests/integration/course/mesh_track_check_test.gd:368)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/integration/course/mesh_track_check_test.gd > test_load_check_fails_on_gate_0_out_of_group_0 FAILED 10s 398ms
+  Report:
+  Godot Runtime Error !
+  'Cannot call method 'duplicate' on a null value.'	at '_fixture_course' in res://tests/integration/course/mesh_track_check_test.gd:411
+	at 'test_load_check_fails_on_gate_0_out_of_group_0' in res://tests/integration/course/mesh_track_check_test.gd:366  Godot Runtime Error !
+  'Invalid access to property or key 'format_version' on a base object of type 'Nil'.'	at 'check_load' in res://tools/track_check_mesh.gd:469
+	at 'test_load_check_fails_on_gate_0_out_of_group_0' in res://tests/integration/course/mesh_track_check_test.gd:367  Godot Runtime Error !
+  'Invalid access to property or key 'check_id' on a base object of type 'Nil'.'	at '_line' in res://tests/integration/course/mesh_track_check_test.gd:133
+	at '_verdict' in res://tests/integration/course/mesh_track_check_test.gd:139
+	at 'test_load_check_fails_on_gate_0_out_of_group_0' in res://tests/integration/course/mesh_track_check_test.gd:367  Godot Runtime Error !
+  'Invalid access to property or key 'gate_group' on a base object of type 'Nil'.'	at 'test_load_check_fails_on_gate_0_out_of_group_0' in res://tests/integration/course/mesh_track_check_test.gd:368  Expecting: 'true' but is 'false'	at '_fixture_course' in res://tests/integration/course/mesh_track_check_test.gd:410
+	at 'test_load_check_fails_on_gate_0_out_of_group_0' in res://tests/integration/course/mesh_track_check_test.gd:366  Expecting:
+ 'PASS'
+ but was
+ 'PASSmissing'	at 'test_load_check_fails_on_gate_0_out_of_group_0' in res://tests/integration/course/mesh_track_check_test.gd:367
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_span_next_and_hint_arrays_fail_on_inconsistent_tables STARTED
+SCRIPT ERROR: Cannot call method 'duplicate' on a null value.
+   at: _fixture_course (res://tests/integration/course/mesh_track_check_test.gd:411)
+   GDScript backtrace (most recent call first):
+       [0] _fixture_course (res://tests/integration/course/mesh_track_check_test.gd:411)
+       [1] test_span_next_and_hint_arrays_fail_on_inconsistent_tables (res://tests/integration/course/mesh_track_check_test.gd:387)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'routes' on a base object of type 'Nil'.
+   at: check_hint_arrays (res://tools/track_check_mesh.gd:539)
+   GDScript backtrace (most recent call first):
+       [0] check_hint_arrays (res://tools/track_check_mesh.gd:539)
+       [1] test_span_next_and_hint_arrays_fail_on_inconsistent_tables (res://tests/integration/course/mesh_track_check_test.gd:388)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'check_id' on a base object of type 'Nil'.
+   at: _line (res://tests/integration/course/mesh_track_check_test.gd:133)
+   GDScript backtrace (most recent call first):
+       [0] _line (res://tests/integration/course/mesh_track_check_test.gd:133)
+       [1] _verdict (res://tests/integration/course/mesh_track_check_test.gd:139)
+       [2] test_span_next_and_hint_arrays_fail_on_inconsistent_tables (res://tests/integration/course/mesh_track_check_test.gd:388)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid call. Nonexistent function 'main_route' in base 'Nil'.
+   at: test_span_next_and_hint_arrays_fail_on_inconsistent_tables (res://tests/integration/course/mesh_track_check_test.gd:389)
+   GDScript backtrace (most recent call first):
+       [0] test_span_next_and_hint_arrays_fail_on_inconsistent_tables (res://tests/integration/course/mesh_track_check_test.gd:389)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/integration/course/mesh_track_check_test.gd > test_span_next_and_hint_arrays_fail_on_inconsistent_tables FAILED 10s 361ms
+  Report:
+  Godot Runtime Error !
+  'Cannot call method 'duplicate' on a null value.'	at '_fixture_course' in res://tests/integration/course/mesh_track_check_test.gd:411
+	at 'test_span_next_and_hint_arrays_fail_on_inconsistent_tables' in res://tests/integration/course/mesh_track_check_test.gd:387  Godot Runtime Error !
+  'Invalid access to property or key 'routes' on a base object of type 'Nil'.'	at 'check_hint_arrays' in res://tools/track_check_mesh.gd:539
+	at 'test_span_next_and_hint_arrays_fail_on_inconsistent_tables' in res://tests/integration/course/mesh_track_check_test.gd:388  Godot Runtime Error !
+  'Invalid access to property or key 'check_id' on a base object of type 'Nil'.'	at '_line' in res://tests/integration/course/mesh_track_check_test.gd:133
+	at '_verdict' in res://tests/integration/course/mesh_track_check_test.gd:139
+	at 'test_span_next_and_hint_arrays_fail_on_inconsistent_tables' in res://tests/integration/course/mesh_track_check_test.gd:388  Godot Runtime Error !
+  'Invalid call. Nonexistent function 'main_route' in base 'Nil'.'	at 'test_span_next_and_hint_arrays_fail_on_inconsistent_tables' in res://tests/integration/course/mesh_track_check_test.gd:389  Expecting: 'true' but is 'false'	at '_fixture_course' in res://tests/integration/course/mesh_track_check_test.gd:410
+	at 'test_span_next_and_hint_arrays_fail_on_inconsistent_tables' in res://tests/integration/course/mesh_track_check_test.gd:387  Expecting:
+ 'PASS'
+ but was
+ 'PASSmissing'	at 'test_span_next_and_hint_arrays_fail_on_inconsistent_tables' in res://tests/integration/course/mesh_track_check_test.gd:388
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_route_tables_fail_on_a_short_table STARTED
+SCRIPT ERROR: Cannot call method 'duplicate' on a null value.
+   at: _fixture_course (res://tests/integration/course/mesh_track_check_test.gd:411)
+   GDScript backtrace (most recent call first):
+       [0] _fixture_course (res://tests/integration/course/mesh_track_check_test.gd:411)
+       [1] test_route_tables_fail_on_a_short_table (res://tests/integration/course/mesh_track_check_test.gd:394)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'routes' on a base object of type 'Nil'.
+   at: check_route_tables (res://tools/track_check_mesh.gd:482)
+   GDScript backtrace (most recent call first):
+       [0] check_route_tables (res://tools/track_check_mesh.gd:482)
+       [1] test_route_tables_fail_on_a_short_table (res://tests/integration/course/mesh_track_check_test.gd:395)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid access to property or key 'check_id' on a base object of type 'Nil'.
+   at: _line (res://tests/integration/course/mesh_track_check_test.gd:133)
+   GDScript backtrace (most recent call first):
+       [0] _line (res://tests/integration/course/mesh_track_check_test.gd:133)
+       [1] _verdict (res://tests/integration/course/mesh_track_check_test.gd:139)
+       [2] test_route_tables_fail_on_a_short_table (res://tests/integration/course/mesh_track_check_test.gd:395)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid call. Nonexistent function 'main_route' in base 'Nil'.
+   at: test_route_tables_fail_on_a_short_table (res://tests/integration/course/mesh_track_check_test.gd:396)
+   GDScript backtrace (most recent call first):
+       [0] test_route_tables_fail_on_a_short_table (res://tests/integration/course/mesh_track_check_test.gd:396)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/integration/course/mesh_track_check_test.gd > test_route_tables_fail_on_a_short_table FAILED 10s 392ms
+  Report:
+  Godot Runtime Error !
+  'Cannot call method 'duplicate' on a null value.'	at '_fixture_course' in res://tests/integration/course/mesh_track_check_test.gd:411
+	at 'test_route_tables_fail_on_a_short_table' in res://tests/integration/course/mesh_track_check_test.gd:394  Godot Runtime Error !
+  'Invalid access to property or key 'routes' on a base object of type 'Nil'.'	at 'check_route_tables' in res://tools/track_check_mesh.gd:482
+	at 'test_route_tables_fail_on_a_short_table' in res://tests/integration/course/mesh_track_check_test.gd:395  Godot Runtime Error !
+  'Invalid access to property or key 'check_id' on a base object of type 'Nil'.'	at '_line' in res://tests/integration/course/mesh_track_check_test.gd:133
+	at '_verdict' in res://tests/integration/course/mesh_track_check_test.gd:139
+	at 'test_route_tables_fail_on_a_short_table' in res://tests/integration/course/mesh_track_check_test.gd:395  Godot Runtime Error !
+  'Invalid call. Nonexistent function 'main_route' in base 'Nil'.'	at 'test_route_tables_fail_on_a_short_table' in res://tests/integration/course/mesh_track_check_test.gd:396  Expecting: 'true' but is 'false'	at '_fixture_course' in res://tests/integration/course/mesh_track_check_test.gd:410
+	at 'test_route_tables_fail_on_a_short_table' in res://tests/integration/course/mesh_track_check_test.gd:394  Expecting:
+ 'PASS'
+ but was
+ 'PASSmissing'	at 'test_route_tables_fail_on_a_short_table' in res://tests/integration/course/mesh_track_check_test.gd:395
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_key_groups_warns_below_three_and_passes_at_three STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_key_groups_warns_below_three_and_passes_at_three PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_warns_over_25_m STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_warns_over_25_m PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_of_exactly_25_m_passes STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_of_exactly_25_m_passes PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_at_the_limit_passes_and_just_over_warns STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_at_the_limit_passes_and_just_over_warns PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_warns_over_45_deg STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_warns_over_45_deg PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_follows_main_at_a_fork STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_follows_main_at_a_fork PASSED 4ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_moves_forward_and_warns_when_short STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_moves_forward_and_warns_when_short PASSED 5ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_removed_gate_copy_fails STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_removed_gate_copy_fails PASSED 10s 385ms
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_stripped_gate_copy_passes_the_builder STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_stripped_gate_copy_passes_the_builder FAILED 10s 440ms
+  Report:
+  PASS builder.input_authoring 80 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 80 gate(s)
+PASS builder.next_links 81 link(s)
+PASS builder.respawn_links 80 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 78 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 81 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 80 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 80 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_stripped_gate_copy_passes_the_builder' in res://tests/integration/course/mesh_track_check_test.gd:543  PASS builder.input_authoring 80 gate(s), 2 route(s), 81 respawn(s)
+PASS builder.input_query a CollisionQuery was passed
+PASS builder.input_settings valid
+PASS builder.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+PASS builder.gate_fields 80 gate(s)
+PASS builder.next_links 81 link(s)
+PASS builder.respawn_links 80 gate(s) name a respawn, 81 respawn(s)
+PASS builder.group_order groups never decrease along a link
+PASS builder.key_agreement 78 group(s) agree
+PASS builder.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [30, 68, 122] once each
+PASS builder.gate_sectors 81 sector(s) within 0.010 m
+PASS builder.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS builder.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS builder.areas 0 area(s)
+PASS builder.routes 2 route(s), 530 sample(s) every 1.000 m, 0 span(s)
+PASS builder.respawn_progress 80 gate(s): no respawn is ahead of its gate
+PASS builder.respawn_line 80 gate(s): no respawn lies across the line from its gate
+PASS builder.respawn_ground 81 respawn(s) on road ground, none on a pad or ramp
+PASS builder.respawn_clear 81 respawn(s) clear of 0 area(s) and 0 mover(s)
+PASS builder.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS builder.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS builder.grid_behind 12 grid pose(s) behind gate 0
+PASS builder.grid_ground 12 grid pose(s) on road ground
+PASS builder.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS builder.first_corner 1 first corner(s), each at least 60.000 m after the line
+FAIL builder.lane_key_separation key gate 34 on lane 0 of fork 31, moved back 2.000 m, overlaps sector 70 > 71 of lane 1 at (94.423, -0.500, 66.000); key gate 71 on lane 1 of fork 31, moved back 2.000 m, overlaps sector 33 > 34 of lane 0 at (92.986, -0.500, 65.400)
+PASS builder.fork_lanes 1 fork(s), each with a merge
+NOT_ASSESSED mesh.load no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.route_tables no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.span_next no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.hint_arrays no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.step_up_road no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.slope no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.key_groups no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_gap no course: CourseBuilder refused the track (see the builder lines)
+NOT_ASSESSED mesh.main_gate_turn no course: CourseBuilder refused the track (see the builder lines)	at 'test_fixture_stripped_gate_copy_passes_the_builder' in res://tests/integration/course/mesh_track_check_test.gd:546
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes FAILED 20s 912ms
+  Report:
+  FAIL input --ledge: no route main (or no course)	at 'test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes' in res://tests/integration/course/mesh_track_check_test.gd:552  FAIL input --ledge: no route main (or no course)	at 'test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes' in res://tests/integration/course/mesh_track_check_test.gd:554
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs FAILED 36ms
+  Report:
+  stale evidence: castle_circuit: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:594  Expecting:
+ 27
+ but was
+ 25	at 'test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:598  stale evidence: dungeon_depths: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:594  Expecting:
+ 27
+ but was
+ 25	at 'test_real_tracks_pass_with_every_builder_line_pass_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:598
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs FAILED 45ms
+  Report:
+  stale evidence: castle_circuit_remove_gate: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:613  stale evidence: castle_circuit_ledge: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:613  stale evidence: castle_circuit_remove_gate_stripped: builder changed since the run of record; re-run tool/ (see the story-035 evidence README)	at '_assert_fresh' in res://tests/integration/course/mesh_track_check_test.gd:578
+	at 'test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs' in res://tests/integration/course/mesh_track_check_test.gd:619
+
+  res://tests/integration/course/mesh_track_check_test.gd > test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines STARTED
+  res://tests/integration/course/mesh_track_check_test.gd > test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines PASSED 10ms
+
+Statistics: 27 test cases | 12 errors | 28 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1min 23s 530ms
+
+
+Overall Summary: 48 test cases | 12 errors | 35 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (5/5)
+Executed test cases : (48/48)
+Total execution time: 3min 21s 543ms
+ Open XML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_10/results.xml
+Open HTML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_10/index.html
+Exit code: 100
+Run dispose test resources

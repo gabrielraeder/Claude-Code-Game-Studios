@@ -1,0 +1,49 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/native/native_toolchain_test.gd
+  res://tests/unit/native/native_toolchain_test.gd > test_sim_hz_is_60 STARTED
+  res://tests/unit/native/native_toolchain_test.gd > test_sim_hz_is_60 PASSED 7ms
+
+  res://tests/unit/native/native_toolchain_test.gd > test_sim_hz_times_boot_check_sim_dt_is_one STARTED
+  res://tests/unit/native/native_toolchain_test.gd > test_sim_hz_times_boot_check_sim_dt_is_one PASSED 7ms
+
+  res://tests/unit/native/native_toolchain_test.gd > test_boot_check_refuses_when_ticks_per_second_differs_from_sim_hz STARTED
+  res://tests/unit/native/native_toolchain_test.gd > test_boot_check_refuses_when_ticks_per_second_differs_from_sim_hz FAILED 23ms
+  Report:
+  Expecting:
+ must be empty but was
+ 'stale native DLL: sources hash 8091f6a6f143434e0b3d593aa8a6d7605f8a2fc2a915f6a42c9159927b536ec6 but the loaded DLL says d158b38a180e9ba0d46e3949028f0b100200238adc0cbcfabd46ec57cab3b217; run tools/build_native.sh'	at 'test_boot_check_refuses_when_ticks_per_second_differs_from_sim_hz' in res://tests/unit/native/native_toolchain_test.gd:66
+
+  native_toolchain_test > finalize()  Report:
+  Expecting:
+ must be empty but was
+ 'stale native DLL: sources hash 8091f6a6f143434e0b3d593aa8a6d7605f8a2fc2a915f6a42c9159927b536ec6 but the loaded DLL says d158b38a180e9ba0d46e3949028f0b100200238adc0cbcfabd46ec57cab3b217; run tools/build_native.sh'	at 'before' in res://tests/unit/native/native_toolchain_test.gd:34
+Statistics: 3 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 106ms
+
+
+Overall Summary: 3 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (3/3)
+Total execution time: 106ms
+ Open XML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_13/results.xml
+Open HTML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_13/index.html
+Exit code: 100
+Run dispose test resources

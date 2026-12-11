@@ -1,0 +1,4 @@
+AC10 at HEAD aed2742d + D6 edits, clean worktree (lanes/d6/run_header.txt). Full exit log: lanes/d6/exits.txt.
+oracle (--measure-despite=lane_key_separation) exit 1: Castle PASS (course saved), Dungeon build FAIL lane_key_separation at 2.0 m and at 0.001 m (no course)
+three_laps castle_circuit exit 0 (second pass; the first pass read 0 rows: run CSVs are gitignored and were absent in the worktree)
+three_laps dungeon_depths exit 1 (no course at HEAD: D6)

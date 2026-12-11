@@ -1,0 +1,66 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/integration/kart
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/kart/kart_determinism_test.gd
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_runs_are_bit_identical STARTED
+OFFLINE_STREAM_SHA256 4bc780125d2b43f49f3b0806a3729242f0d1ef5c05caa3d4ccb4ad99c14f5af6 bytes=518400
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_runs_are_bit_identical PASSED 172ms
+
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_exercises_every_feature STARTED
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_exercises_every_feature PASSED 81ms
+
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_rides_the_platform_and_drifts STARTED
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_rides_the_platform_and_drifts PASSED 80ms
+
+  res://tests/integration/kart/kart_determinism_test.gd > test_a_run_in_between_does_not_change_a_rerun STARTED
+  res://tests/integration/kart/kart_determinism_test.gd > test_a_run_in_between_does_not_change_a_rerun PASSED 318ms
+
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_bots_runs_are_bit_identical STARTED
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_bots_runs_are_bit_identical PASSED 160ms
+
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_a_remote_kart_runs_are_bit_identical STARTED
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_a_remote_kart_runs_are_bit_identical PASSED 164ms
+
+  res://tests/integration/kart/kart_determinism_test.gd > test_client_replaying_recorded_remote_events_is_bit_identical STARTED
+  res://tests/integration/kart/kart_determinism_test.gd > test_client_replaying_recorded_remote_events_is_bit_identical PASSED 233ms
+
+  res://tests/integration/kart/kart_determinism_test.gd > test_replayed_events_change_the_client_stream STARTED
+  res://tests/integration/kart/kart_determinism_test.gd > test_replayed_events_change_the_client_stream PASSED 227ms
+
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 560ms
+
+
+Run Test Suite: res://tests/integration/kart/race_sim_air_surface_carry_test.gd
+  res://tests/integration/kart/race_sim_air_surface_carry_test.gd > test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing STARTED
+  res://tests/integration/kart/race_sim_air_surface_carry_test.gd > test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing PASSED 13ms
+
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 48ms
+
+
+Overall Summary: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (2/2)
+Executed test cases : (9/9)
+Total execution time: 1s 608ms
+ Open XML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_9/results.xml
+Open HTML Report at: file:///C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/wt/reports/report_9/index.html
+Exit code: 0
+Run dispose test resources

@@ -1,0 +1,7 @@
+worktree HEAD aed2742d0f74ea2ace83f2f1c8ab88b2ae2ffe31; 2026-12-11T06:13:00Z
+git status --short src tests tools native:
+ M native/src/drive/surface_params.cpp
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tools/course_equivalence.gd
+lock taken 2026-12-11T06:13:00Z
+done 2026-12-11T06:17:44Z

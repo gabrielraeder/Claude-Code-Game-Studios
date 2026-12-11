@@ -1,0 +1,28 @@
+stats {"areas":1,"branch_gates":75,"branch_gates_left_out":2,"gates":263,"gates_on_main_respawn":31,"key_gates":14,"main_gates":188,"min_half_width":4.65,"native_repairs":[],"respawn_rejections":[],"respawns":232,"respawns_moved_back":7,"shrunk_sectors":0}
+PASS input_authoring 263 gate(s), 5 route(s), 232 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 4 mover(s)
+PASS gate_fields 263 gate(s)
+PASS next_links 267 link(s)
+PASS respawn_links 263 gate(s) name a respawn, 232 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 241 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [38, 76, 114, 152, 190, 228, 272, 308, 350] once each
+PASS gate_sectors 267 sector(s) within 0.010 m
+PASS respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 1 area(s)
+PASS routes 5 route(s), 1522 sample(s) every 1.000 m, 8 span(s)
+PASS respawn_progress 263 gate(s): no respawn is ahead of its gate
+PASS respawn_line 263 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 232 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 232 respawn(s) clear of 1 area(s) and 4 mover(s)
+PASS respawn_main 31 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+PASS grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS first_corner 1 first corner(s), each at least 21.200 m after the line
+FAIL lane_key_separation key gate 38 on lane 0 of fork 36, moved back 2.000 m, overlaps sector 36 > 188 of lane 1 at (21.946, 1.551, 178.086); key gate 188 on lane 1 of fork 36, moved back 2.000 m, overlaps sector 36 > 37 of lane 0 at (21.848, 0.619, 176.388); key gate 204 on lane 2 of fork 36, moved back 2.000 m, overlaps sector 36 > 37 of lane 0 at (15.255, 0.619, 177.458); key gate 175 on lane 0 of fork 144, moved back 2.000 m, overlaps sector 255 > 256 of lane 1 at (-102.561, 6.500, 10.900); key gate 260 on lane 1 of fork 144, moved back 2.000 m, overlaps sector 178 > 179 of lane 0 at (-85.366, 6.500, -0.876)
+PASS fork_lanes 3 fork(s), each with a merge
