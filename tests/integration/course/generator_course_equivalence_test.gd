@@ -325,9 +325,12 @@ func test_fixture_main_line_drive_follows_frozen_s() -> void:
 ## linear branch s within FIXTURE_S_TOL (0.05 m, not loosened) up to the merge sector. Coordinator decision D4
 ## (2026-12-11): in the merge sector (branch-end gate to main gate, two non-parallel gates) the accepted ADR-0004
 ## interpolation of t gives up to 0.409 m against the linear branch s, which ADR-0005 v3.4 I18 accepts (s per metre in
-## [sector_metric_min, sector_metric_max] in every sector). So there distance is non-decreasing and the error grows by at
-## most (sector_metric_max - 1) x the distance travelled in the sector, sector_metric_max read from the shipped
-## track_import_limits.tres; past the merge gate s is main's s within FIXTURE_S_TOL again, for DRIVE_LEAD.
+## [sector_metric_min, sector_metric_max] in every sector). So there distance is non-decreasing; past the merge gate s
+## is main's s within FIXTURE_S_TOL again, for DRIVE_LEAD. Coordinator decision D5 (2026-12-11) corrects D4's growth
+## bound: the reference does not advance 1 per metre (the linear branch s advances r = span / branch arc, about 0.894,
+## because main's span is spread over the longer branch arc), so on each step the error may grow by at most
+## max(sector_metric_max - r, r - sector_metric_min) x the step, r measured from the reference itself on that step (the
+## linear branch rate on the branch, 1 on main), both metric bounds read from the shipped track_import_limits.tres.
 func test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s() -> void:
 	# Arrange
 	var cb: Bake.CourseBuild = _build()
@@ -384,7 +387,10 @@ func test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_lin
 	assert_float(out_sw).override_failure_message("switch at %s, main outside %.3f m" % [_tick_text(ticks[sw]), out_sw]) \
 			.is_less_equal(SWITCH_OUTSIDE_MAX)
 	# (3) From the switch on (coordinator decision D4): the branch, the merge sector, then main.
-	var metric_max: float = (load(TrackImportLimits.CORE_PATH) as TrackImportLimits).sector_metric_max
+	var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
+	var metric_min: float = limits.sector_metric_min
+	var metric_max: float = limits.sector_metric_max
+	var r_branch: float = span / float(cum[cum.size() - 1])
 	var course: CourseData = cb.result.course
 	var worst: float = 0.0
 	var merge_ticks: int = 0
@@ -396,6 +402,7 @@ func test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_lin
 	var where_after: String = ""
 	var entry_err: float = 0.0
 	var travelled: float = 0.0
+	var allowed: float = 0.0
 	var phase: int = 0
 	for i in range(sw, ticks.size()):
 		var t: Dictionary = ticks[i]
@@ -412,16 +419,22 @@ func test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_lin
 				worst = e
 				where = _tick_text(t)
 		elif phase == 1:
-			# The merge sector: distance non-decreasing, and the error grows by at most (sector_metric_max - 1) x the
-			# distance travelled since the last branch-sector tick (ADR-0005 v3.4 I18).
+			# The merge sector (D5): distance non-decreasing, and on each step the error grows by at most
+			# max(sector_metric_max - r, r - sector_metric_min) x the step, r the reference's s per metre on that step
+			# (ADR-0005 v3.4 I18 bounds our rate to [sector_metric_min, sector_metric_max]).
 			merge_ticks += 1
-			travelled += (t["q"] as Vector2).distance_to(ticks[i - 1]["q"] as Vector2)
+			var step: float = (t["q"] as Vector2).distance_to(ticks[i - 1]["q"] as Vector2)
+			travelled += step
+			if step > 0.0:
+				var r: float = absf(Oracle.wrap_m(float(t["frozen"]) - float(ticks[i - 1]["frozen"]), lap)) / step
+				allowed += maxf(metric_max - r, r - metric_min) * step
 			if float(t["distance"]) < float(ticks[i - 1]["distance"]):
 				merge_drops += 1
-			var excess: float = e - entry_err - (metric_max - 1.0) * travelled
+			var excess: float = e - entry_err - allowed
 			if excess > worst_excess:
 				worst_excess = excess
-				where_merge = "%s, error %.3f m, entry error %.3f m, travelled %.3f m" % [_tick_text(t), e, entry_err, travelled]
+				where_merge = "%s, error %.3f m, entry error %.3f m, travelled %.3f m, allowed %.3f m" % [_tick_text(t), e,
+						entry_err, travelled, allowed]
 		else:
 			# Past the merge gate: main s within FIXTURE_S_TOL again.
 			# A cursor that is not on a main gate here counts as an infinite error.
@@ -438,8 +451,8 @@ func test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_lin
 	assert_int(main_ticks).override_failure_message("no tick past the merge gate").is_greater(0)
 	assert_float(worst_after).override_failure_message("past the merge: worst %.3f m at %s" % [worst_after, where_after]) \
 			.is_less_equal(FIXTURE_S_TOL)
-	print("D4 merge sector: %d ticks, metric max %.3f, worst excess %.4f m at %s; past the merge %d ticks, worst %.4f m" % [merge_ticks,
-			metric_max, worst_excess, where_merge, main_ticks, worst_after])
+	print("D5 merge sector: %d ticks, metric [%.3f, %.3f], linear branch r %.4f /m, worst excess %.4f m at %s; past the merge %d ticks, worst %.4f m"
+			% [merge_ticks, metric_min, metric_max, r_branch, worst_excess, where_merge, main_ticks, worst_after])
 	print("D3 branch drive: switch at %s, main outside %.4f m; overlap ticks %d" % [_tick_text(ticks[sw]), out_sw, sw])
 
 
