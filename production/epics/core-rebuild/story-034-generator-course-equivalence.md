@@ -1,7 +1,7 @@
 # Story 034: Generator-course equivalence oracle
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress -- fork-lane amendment accepted 2026-12-10 (ADR-0004 v3.5 s4 step 2b, under owner delegation); AC2 run-time lane work resumes
+> **Status**: In Review -- implementation, reviews (LP APPROVE, QL ADEQUATE, round 2) and evidence done 2026-12-11; close waits on the owner: own calls, AC2 solo-only tolerance, Dungeon AC1/AC10 deferred to story 061
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
