@@ -1,10 +1,282 @@
 extends GdUnitTestSuite
-## I18 sector coverage and metric (core-rebuild story 069 AC6; ADR-0005 section 5 I18 v3.4, ADR-0003 section 7 v5).
-## So far: the data test of the I18 bound. The fixture cases of check_i18_sector_metric join this file with the check.
+## I18 sector coverage and metric (core-rebuild story 069 AC6; ADR-0005 section 5 I18 v3.4, ADR-0003 section 7 v5):
+## check_i18_sector_metric on courses CourseBuilder builds from code-made authorings (the story 030 fixtures), and
+## the data test of the I18 bound.
 
 const Limits = preload("res://src/pipeline/track_import_limits.gd")
 const PostImport = preload("res://src/pipeline/track_post_import.gd")
+const Checks = preload("res://src/pipeline/track_checks.gd")
+const Bake = preload("res://src/pipeline/track_checks_bake.gd")
+const BF = preload("res://tests/unit/course/course_builder_fixtures.gd")
+const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const KART_PHYSICS_PATH: String = "res://assets/data/core/kart_physics.tres"
+
+## Stadium fixture: straights along +-Z at x = +-STADIUM_R, from z = -STADIUM_HALF to +STADIUM_HALF, joined by two
+## half circles of radius STADIUM_R cut into ARC_POINTS pieces. The line is at (STADIUM_R, 0) heading +Z; the grid
+## sits on the straight behind it, inside the last sector (CourseRuntime.create needs that).
+const STADIUM_R: float = 40.0
+const STADIUM_HALF: float = 60.0
+const ARC_POINTS: int = 16
+## Arc gates on every arc point: sectors of 11.25 deg, whose road edges bulge under sector_outside_max_m.
+const DENSE_ARC_STEP: int = 1
+## Arc gates on every fourth arc point: sectors of 45 deg, whose fraction runs far from metric.
+const STRETCHED_ARC_STEP: int = 4
+## Road half width of the fixture ground strip (m): the gate half width, so the road edges run on the gate ends.
+const ROAD_HALF: float = 5.0
+## Square POLY course: half side (m); corner gates on the bisector, wide enough to span the corner of the road.
+const SQUARE_HALF: float = 60.0
+## first_corner_min_m of the fixture builds: every fixture turns within the shipped 60 m (not what I18 tests).
+const FIRST_CORNER_M: float = 1.0
+## Respawn distance (m) behind or after the line on its straight.
+const RESPAWN_BACK: float = 20.0
+## The (a) fixture: factor on the main route's baked half_left, pushing the left edge out of every gate box.
+const EDGE_STRETCH: float = 3.0
+## The (c) fixture: grid slot 0 (2.5 m right of the line's centre) moves this far (m) further right, past the 5 m gate end.
+const GRID_SHIFT: float = 4.0
+## A hairpin stadium: inner road edge at TIGHT_R - ROAD_HALF, so the inner edge ratio is about TIGHT_R / 5 = 2 > 1.7.
+const TIGHT_R: float = 10.0
+## Square corner layouts measured (story 069 AC6, coordinator 2026-12-11): leg gate distances (m) from each corner
+## (0: none). Legs of 3 m are refused by CourseBuilder gate_sectors (10 m gates cross at the corner), so not here.
+const CORNER_LEGS: Array[float] = [0.0, 10.0]
+const MAIN_ID: StringName = &"main"
+## How far (m) the grass plane lies under the road strip (under max_step_up, so it is one ground).
+const GRASS_DROP: float = 0.05
+
+var _queries: Array = []
+
+
+func before() -> void:
+	assert_str(_GUARD.problem()).is_empty()
+
+
+func after_test() -> void:
+	for q in _queries:
+		if q != null:
+			q.dispose()
+	_queries.clear()
+
+
+## The ctx I18 reads: the shipped limits.
+func _ctx() -> Dictionary:
+	return {Checks.CTX_LIMITS: load(Limits.CORE_PATH)}
+
+
+## Road ground along the closed polyline [param pts]: a ROAD_HALF strip per segment and a square patch on every
+## vertex (fills the outside of a corner), over a grass plane GRASS_DROP lower, so the baked half widths stop at
+## the road edge (grass is off-road, not a drop).
+func _road_ground(pts: PackedVector3Array) -> TrackCollisionData:
+	var data: TrackCollisionData = TrackCollisionData.new()
+	data.ground_faces = PackedVector3Array()
+	data.surface_of_face = PackedInt32Array()
+	BF.add_patch(data, Vector3(0.0, BF.ROAD_Y - GRASS_DROP, 0.0), Vector3.BACK, BF.GROUND_HALF, BF.GROUND_HALF, 0.0, 0.0, BF.GRASS_ID)
+	for i in pts.size():
+		var a: Vector3 = pts[i]
+		var b: Vector3 = pts[(i + 1) % pts.size()]
+		BF.add_patch(data, (a + b) / 2.0, b - a, a.distance_to(b) / 2.0, ROAD_HALF, 0.0, 0.0, BF.ROAD_ID)
+		BF.add_patch(data, a, b - a, ROAD_HALF, ROAD_HALF, 0.0, 0.0, BF.ROAD_ID)
+	return data
+
+
+func _build(a: CourseAuthoring) -> CourseData:
+	var q: CollisionQuery = CollisionQuery.create(_road_ground(a.routes[0].points).pack_native())
+	_queries.append(q)
+	var settings: CourseBuildSettings = CourseBuildSettings.new()
+	settings.first_corner_min_m = FIRST_CORNER_M
+	var result: CourseBuildResult = CourseBuilder.new().build(a, q, settings, BF.context())
+	for line: CourseCheckLine in result.lines:
+		if line.verdict != CourseCheckLine.Verdict.PASS:
+			print("I18 fixture builder line: %s %s" % [line.check_id, line.message])
+	return result.course
+
+
+## A pose at [param p] facing [param dir] (XZ), Y up.
+func _pose(p: Vector3, dir: Vector3) -> Transform3D:
+	return Transform3D(Basis.looking_at(Vector3(dir.x, 0.0, dir.z).normalized(), Vector3.UP), p)
+
+
+## A closed course on [param pts] (the line at pts[0]): a gate on every point whose index is in [param gate_at]
+## (facing the central difference, width [param widths][k] or GATE_WIDTH), group k, kk_index 10 k, key on even k;
+## respawns after the line, half way and behind the line; the grid on the straight behind the line (+Z travel).
+func _course(pts: PackedVector3Array, gate_at: Array[int], widths: Dictionary = {}) -> CourseAuthoring:
+	var a: CourseAuthoring = CourseAuthoring.new()
+	var n: int = pts.size()
+	for k in gate_at.size():
+		var i: int = gate_at[k]
+		var dir: Vector3 = pts[(i + 1) % n] - pts[posmod(i - 1, n)]
+		a.add_gate(_pose(pts[i], dir), k * BF.RING_INDEX_STEP, k, float(widths.get(i, BF.GATE_WIDTH)), BF.GATE_HEIGHT,
+				PackedInt32Array(), k % 2 == 0)
+	a.add_route(MAIN_ID, CourseRoute.KIND_MAIN, pts).closed = true
+	var line: Vector3 = pts[0]
+	a.add_respawn(_pose(line + Vector3.BACK * RESPAWN_BACK, Vector3.BACK), BF.RING_INDEX_STEP)
+	@warning_ignore("integer_division")
+	var half: Vector3 = pts[n / 2]
+	a.add_respawn(_pose(half, pts[n / 2 + 1] - half), 2 * BF.RING_INDEX_STEP)
+	a.add_respawn(_pose(line - Vector3.BACK * RESPAWN_BACK, Vector3.BACK), 3 * BF.RING_INDEX_STEP)
+	for slot in CourseData.GRID_SLOTS:
+		var gp: CourseAuthoring.GridPose = CourseAuthoring.GridPose.new()
+		gp.slot = slot
+		@warning_ignore("integer_division")
+		var back: float = BF.GRID_FRONT + (slot / 2) * BF.GRID_ROW
+		var lateral: float = BF.GRID_LATERAL if slot % 2 == 0 else -BF.GRID_LATERAL
+		gp.pose = _pose(line + Vector3(lateral, 0.0, -back), Vector3.BACK)
+		a.grid.append(gp)
+	return a
+
+
+## The stadium polyline from the line (STADIUM_R, 0); its arc points are indices [arc_first, arc_first + ARC_POINTS).
+func _stadium_points(r: float = STADIUM_R) -> PackedVector3Array:
+	var y: float = BF.ROAD_Y
+	var pts: PackedVector3Array = PackedVector3Array([Vector3(r, y, 0.0)])
+	for k in ARC_POINTS + 1:
+		var ang: float = PI * k / ARC_POINTS
+		pts.append(Vector3(r * cos(ang), y, STADIUM_HALF + r * sin(ang)))
+	pts.append(Vector3(-r, y, 0.0))
+	for k in ARC_POINTS + 1:
+		var ang: float = PI + PI * k / ARC_POINTS
+		pts.append(Vector3(r * cos(ang), y, -STADIUM_HALF + r * sin(ang)))
+	return pts
+
+
+## The stadium with a gate on the line, the straights' ends and mid, and every [param arc_step]-th arc point.
+func _stadium(arc_step: int, r: float = STADIUM_R) -> CourseAuthoring:
+	var pts: PackedVector3Array = _stadium_points(r)
+	var gates: Array[int] = []
+	for i in pts.size():
+		var arc: int = (i - 1) % (ARC_POINTS + 2)
+		if i == 0 or i == ARC_POINTS + 2 or arc == 0 or arc == ARC_POINTS or arc % arc_step == 0:
+			gates.append(i)
+	return _course(pts, gates)
+
+
+## The square POLY course (corners at +-SQUARE_HALF; travel counter-clockwise from the line at (SQUARE_HALF, 0)):
+## a gate at every side mid; with [param leg] > 0 a gate [param leg] m before and after every corner; with
+## [param bisector] a gate on every corner, on its bisector and GATE_WIDTH x sqrt 2 wide (spans the road's corner).
+## Gate positions are polyline vertices (collinear ones change nothing).
+func _square(leg: float, bisector: bool) -> CourseAuthoring:
+	var h: float = SQUARE_HALF
+	var y: float = BF.ROAD_Y
+	var corners: Array[Vector3] = [Vector3(h, y, h), Vector3(-h, y, h), Vector3(-h, y, -h), Vector3(h, y, -h)]
+	var pts: PackedVector3Array = PackedVector3Array([Vector3(h, y, 0.0)])
+	var gates: Array[int] = [0]
+	var widths: Dictionary = {}
+	for k in corners.size():
+		var c: Vector3 = corners[k]
+		var prev: Vector3 = pts[pts.size() - 1]
+		var nxt: Vector3 = corners[(k + 1) % corners.size()]
+		var into: Vector3 = (c - prev).normalized()
+		var out: Vector3 = (nxt - c).normalized()
+		if leg > 0.0:
+			pts.append(c - into * leg)
+			gates.append(pts.size() - 1)
+		pts.append(c)
+		if bisector:
+			gates.append(pts.size() - 1)
+			widths[pts.size() - 1] = BF.GATE_WIDTH * sqrt(2.0)
+		if leg > 0.0:
+			pts.append(c + out * leg)
+			gates.append(pts.size() - 1)
+		if k < corners.size() - 1:
+			pts.append((c + nxt) / 2.0)
+			gates.append(pts.size() - 1)
+	return _course(pts, gates, widths)
+
+
+func _check(a: CourseAuthoring, course: CourseData, blocked: String = "") -> Dictionary:
+	return Bake.check_i18_sector_metric(_ctx(), a, course, blocked)
+
+
+func _show(name: String, r: Dictionary) -> void:
+	print("I18 %s verdict %s PASS %s" % [name, Checks.verdict(r), r[Checks.PASS]])
+	for v in [Checks.FAIL, Checks.WARN, Checks.NOT_ASSESSED]:
+		print("I18 %s %s count %d first %s" % [name, v, r[v].size(), r[v][0] if not r[v].is_empty() else ""])
+		for m in r[v]:
+			if m.contains("metric"):
+				print("I18 %s %s first metric line %s" % [name, v, m])
+				break
+
+
+func _count(r: Dictionary, verdict: String, needle: String) -> int:
+	var n: int = 0
+	for m: String in r[verdict]:
+		n += 1 if m.contains(needle) else 0
+	return n
+
+
+func _has(r: Dictionary, verdict: String, needles: Array) -> bool:
+	for m: String in r[verdict]:
+		var all: bool = true
+		for n: String in needles:
+			all = all and m.contains(n)
+		if all:
+			return true
+	return false
+
+
+func test_dense_stadium_passes() -> void:
+	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP)
+	var r: Dictionary = _check(a, _build(a))
+	assert_str(Checks.verdict(r)).is_equal(Checks.PASS)
+	assert_str(String(r[Checks.PASS])).contains("main metric")
+
+
+func test_stretched_sectors_fail_the_metric() -> void:
+	var a: CourseAuthoring = _stadium(STRETCHED_ARC_STEP)
+	var r: Dictionary = _check(a, _build(a))
+	assert_bool(_has(r, Checks.FAIL, ["route main line centre", "metric", "outside [0.9, 1.1]"])).is_true()
+
+
+func test_road_edge_outside_its_sector_fails() -> void:
+	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP)
+	var course: CourseData = _build(a)
+	var main: CourseRoute = course.routes[0]
+	for i in main.half_left.size():
+		main.half_left[i] *= EDGE_STRETCH
+	var r: Dictionary = _check(a, course)
+	assert_bool(_has(r, Checks.FAIL, ["route main line left", "outside sector", "over sector_outside_max_m 0.5"])).is_true()
+	assert_bool(_has(r, Checks.FAIL, ["line centre"])).is_false()
+
+
+func test_grid_pose_outside_its_sector_fails() -> void:
+	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP)
+	var course: CourseData = _build(a)
+	# CourseRuntime refuses a grid sector that does not end on the line, so the pose moves, not its sector.
+	course.grid_pose[0].origin.x += GRID_SHIFT
+	var r: Dictionary = _check(a, course)
+	assert_bool(_has(r, Checks.FAIL, ["grid slot 0", "outside its baked sector"])).is_true()
+	assert_bool(_has(r, Checks.FAIL, ["grid slot 1"])).is_false()
+
+
+func test_hairpin_inner_edge_warns() -> void:
+	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP, TIGHT_R)
+	var r: Dictionary = _check(a, _build(a))
+	assert_bool(_has(r, Checks.WARN, ["route main line", "edge ratio", "over sector_edge_metric_warn 1.7"])).is_true()
+	assert_bool(_has(r, Checks.WARN, ["line centre"])).is_false()
+
+
+## The QA case "a sharp 90 deg POLY corner PASSes along the authored line" as measured (story 069 AC6): no gate
+## layout tried keeps the main metric in [0.9, 1.1] across a sharp corner (sector fractions between non-parallel
+## gate planes are not proportional to distance). Finding: docs/architecture/proposals/adr-0005-i18-corner-metric.md.
+## Measured 2026-12-11: bisector gates only 0.7088..1.4093; 10 m legs 0.5128..1.9048; 10 m legs + bisector
+## 0.7176..1.3855.
+func test_sharp_square_corner_fails_the_metric_in_every_measured_gate_layout() -> void:
+	for leg: float in CORNER_LEGS:
+		for bisector: bool in [false, true]:
+			if leg == 0.0 and not bisector:
+				continue
+			var a: CourseAuthoring = _square(leg, bisector)
+			var r: Dictionary = _check(a, _build(a))
+			print("I18 square leg %s bisector %s verdict %s: %s; metric FAILs %d" % [leg, bisector, Checks.verdict(r), r[Checks.PASS],
+					_count(r, Checks.FAIL, "metric")])
+			assert_str(Checks.verdict(r)).is_equal(Checks.FAIL)
+			assert_int(_count(r, Checks.FAIL, "line centre")).is_greater(0)
+			assert_bool(_has(r, Checks.FAIL, ["metric", "outside [0.9, 1.1]"])).is_true()
+
+
+func test_not_assessed_when_i15_did_not_pass() -> void:
+	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP)
+	var r: Dictionary = _check(a, _build(a), "I15 did not pass")
+	assert_str(Checks.verdict(r)).is_equal(Checks.NOT_ASSESSED)
+	assert_str(Checks.verdict(_check(a, null))).is_equal(Checks.NOT_ASSESSED)
 
 
 ## Max reach of the shipped core vehicles: the largest bump_half_length + bump_radius (ADR-0003 section 7 step 3).

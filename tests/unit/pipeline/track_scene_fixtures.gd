@@ -48,10 +48,30 @@ static func baker() -> Baker:
 
 ## The shipped inputs (schema, limits, registries, settings, physics settings, bake_key texts) with one
 ## fixture vehicle and the stand-in .glb bytes.
+## I18 bounds of ctx() for the fixture ring (measured 2026-12-11: outside <= 30.96 m, metric 0.9423..1.1025,
+## edge ratio <= 1.77); fixture values, not tuning.
+const I18_RING_OUTSIDE_M: float = 40.0
+const I18_RING_METRIC_MIN: float = 0.5
+const I18_RING_METRIC_MAX: float = 2.0
+const I18_RING_EDGE_WARN: float = 3.0
+## The vertex the fixture's last respawn (kk_index 40) moves to: in the ring's last sector, behind the line
+## (CourseRuntime.create refuses a line-gate respawn elsewhere; BF puts it on vertex 24).
+const LAST_RESPAWN_VERTEX: int = 30
+
+
 static func ctx() -> Dictionary:
 	var c: Dictionary = PostImport.load_context(SOURCE)
 	c[Bake.CTX_VEHICLES] = [BF.vehicle(BF.KART_RADIUS)]
 	c[Baker.CTX_SOURCE_BYTES] = GLB_TEXT.to_utf8_buffer()
+	# Story 069 AC6: the fixture ring (8 gates on an 80 m circle over an unbounded road plane, so 30 m baked half
+	# widths) is not an I18-clean course; I18 has its own fixtures (import_check_i18_test.gd). A copy of the limits
+	# with I18 bounds wide enough for the ring keeps every other check's fixture a full PASS.
+	var limits: Resource = (c[Checks.CTX_LIMITS] as Resource).duplicate()
+	limits.set("sector_outside_max_m", I18_RING_OUTSIDE_M)
+	limits.set("sector_metric_min", I18_RING_METRIC_MIN)
+	limits.set("sector_metric_max", I18_RING_METRIC_MAX)
+	limits.set("sector_edge_metric_warn", I18_RING_EDGE_WARN)
+	c[Checks.CTX_LIMITS] = limits
 	return c
 
 
@@ -134,6 +154,9 @@ static func good_scene() -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = TRACK_ID
 	var a: CourseAuthoring = BF._base(1)
+	for r: CourseAuthoring.Respawn in a.respawns:
+		if r.index == BF.RESPAWN_INDICES.max():
+			r.pose = BF.vertex_pose(BF.R_MAIN, LAST_RESPAWN_VERTEX)
 	empty(root, "track", {"kk_type": "track", "kk_schema": float(Schema.load_file()["schema"]), "kk_track_id": TRACK_ID})
 	empty(root, "probe", {"kk_type": "probe", "kk_surface": "road"},
 			Transform3D(Basis.IDENTITY, BF.vertex_point(BF.R_MAIN, PROBE_VERTEX) + Vector3.UP * PROBE_LIFT))
