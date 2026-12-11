@@ -1,0 +1,8 @@
+worktree HEAD e6a3a9371142b297dcfcca3fb56e37b80e44ef76; 2026-12-11T06:04:39Z
+git status --short src tests tools native:
+ M native/src/drive/surface_params.cpp
+ M tests/integration/pipeline/fixtures/asymmetric_track.glb.import
+ M tests/integration/pipeline/fixtures/failing_unknown_surface.glb.import
+ M tests/integration/pipeline/fixtures/far_vertex.glb.import
+ M tests/integration/pipeline/fixtures/mover_track.glb.import
+lock taken 2026-12-11T06:04:39Z

@@ -1,0 +1,28 @@
+stats {"areas":0,"branch_gates":50,"branch_gates_left_out":1,"gates":253,"gates_on_main_respawn":24,"key_gates":11,"main_gates":203,"min_half_width":1.41408478485,"native_repairs":["gate 251: packed key 'gate_respawn'[251]: respawn 227 (s 782.914620720781) is ahead of the gate (s 774.321411132813); now respawn 143","gate 252: packed key 'gate_respawn'[252]: respawn 228 (s 784.212020706291) is ahead of the gate (s 783.607482910156); now respawn 144"],"respawn_rejections":["gate 61 (main s 320.0): inside a water polygon","gate 227 (drawbridge s 197.3): inside a water polygon","gate 228 (drawbridge s 204.2): inside a water polygon","gate 229 (drawbridge s 211.1): inside a water polygon","gate 230 (drawbridge s 218.0): inside a water polygon","gate 231 (drawbridge s 224.9): inside a water polygon","gate 232 (drawbridge s 229.1): inside a water polygon","gate 233 (drawbridge s 231.8): inside a water polygon","gate 234 (drawbridge s 238.7): inside a water polygon","gate 235 (drawbridge s 245.6): inside a water polygon","gate 236 (drawbridge s 252.5): inside a water polygon","gate 237 (drawbridge s 259.4): inside a water polygon"],"respawns":229,"respawns_moved_back":29,"shrunk_sectors":9}
+PASS input_authoring 253 gate(s), 4 route(s), 229 respawn(s)
+PASS input_query a CollisionQuery was passed
+PASS input_settings valid
+PASS input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 5 mover(s)
+PASS gate_fields 253 gate(s)
+PASS next_links 256 link(s)
+PASS respawn_links 253 gate(s) name a respawn, 229 respawn(s)
+PASS group_order groups never decrease along a link
+PASS key_agreement 250 group(s) agree
+PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [46, 88, 132, 172, 214, 256, 298, 338, 378] once each
+PASS gate_sectors 256 sector(s) within 0.010 m
+PASS respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+PASS areas 0 area(s)
+PASS routes 4 route(s), 1423 sample(s) every 1.000 m, 9 span(s)
+PASS respawn_progress 253 gate(s): no respawn is ahead of its gate
+PASS respawn_line 253 gate(s): no respawn lies across the line from its gate
+PASS respawn_ground 229 respawn(s) on road ground, none on a pad or ramp
+PASS respawn_clear 229 respawn(s) clear of 0 area(s) and 5 mover(s)
+PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+PASS respawn_drop 203 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+PASS grid_behind 12 grid pose(s) behind gate 0
+PASS grid_ground 12 grid pose(s) on road ground
+PASS grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+PASS first_corner 1 first corner(s), each at least 35.000 m after the line
+PASS lane_key_separation 4 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
+PASS fork_lanes 3 fork(s), each with a merge
