@@ -90,7 +90,7 @@
 - `tools/track_check_mesh.gd` (mesh.slope height test, slope_fail_runs)
 - `tests/unit/pipeline/legacy_track_waivers_test.gd`, `tests/unit/pipeline/import_check_i18_test.gd`, `tests/unit/course/course_builder_lane_key_test.gd` (+ `.uid`, new); `tests/unit/pipeline/import_checks_i9_i16_test.gd`, `tests/unit/pipeline/legacy_blend_source_test.gd`, `tests/unit/pipeline/track_scene_fixtures.gd`, `tests/unit/course/course_builder_fixtures.gd`, `tests/integration/pipeline/exporter_round_trip_test.gd`, `tests/integration/pipeline/pipeline_pins_test.gd` (extended)
 - `tests/unit/course/fork_lane_fixtures.gd` (read; created by story 034 in 7b78be2f)
-- `tests/integration/pipeline/castle_import_rules_test.gd` (+ `.uid`, new); `tests/integration/pipeline/castle_bootstrap_test.gd` (AC2 PASS form)
+- `tests/integration/pipeline/castle_import_rules_test.gd`, `tests/integration/pipeline/castle_i9_wide_mesh_test.gd` (+ `.uid`, new); `tests/integration/pipeline/castle_bootstrap_test.gd` (AC2 PASS form)
 - `tests/integration/course/course_sector_coverage_test.gd` (rewritten, D13), `tests/integration/course/mesh_track_check_test.gd` (extended)
 - `tests/integration/race/race_autopilot.gd` (castle_circuit profile), `tests/integration/race/castle_circuit_laps_test.gd` (+ `.uid`, new)
 - `docs/architecture/proposals/adr-0005-i18-corner-metric.md`, `docs/architecture/proposals/adr-0004-s14-i18-legacy-rows.md` (new); three proposals set Accepted (dbbd9961)
@@ -118,7 +118,7 @@
 **Story Type**: Integration
 **Required evidence**: `tests/integration/pipeline/castle_import_rules_test.gd` -- must exist and pass, with the unit suites above; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-069/`
 **Index**: `production/qa/evidence/core-rebuild-story-069/README.md` (per-AC table, decisions D6-D13, gates, mutation, open risks, own calls)
-**Tests**: `tests/integration/pipeline/castle_import_rules_test.gd`, `tests/unit/pipeline/legacy_track_waivers_test.gd`, `tests/unit/pipeline/import_checks_i9_i16_test.gd`, `tests/unit/pipeline/import_check_i18_test.gd`, `tests/unit/pipeline/legacy_blend_source_test.gd`, `tests/unit/course/course_builder_lane_key_test.gd`, `tests/integration/pipeline/exporter_round_trip_test.gd`, `tests/integration/pipeline/castle_bootstrap_test.gd`, `tests/integration/course/course_sector_coverage_test.gd`, `tests/integration/course/mesh_track_check_test.gd`, `tests/integration/race/castle_circuit_laps_test.gd`
+**Tests**: `tests/integration/pipeline/castle_import_rules_test.gd`, `tests/integration/pipeline/castle_i9_wide_mesh_test.gd`, `tests/unit/pipeline/legacy_track_waivers_test.gd`, `tests/unit/pipeline/import_checks_i9_i16_test.gd`, `tests/unit/pipeline/import_check_i18_test.gd`, `tests/unit/pipeline/legacy_blend_source_test.gd`, `tests/unit/course/course_builder_lane_key_test.gd`, `tests/integration/pipeline/exporter_round_trip_test.gd`, `tests/integration/pipeline/castle_bootstrap_test.gd`, `tests/integration/course/course_sector_coverage_test.gd`, `tests/integration/course/mesh_track_check_test.gd`, `tests/integration/race/castle_circuit_laps_test.gd`
 **Status**: [x] Created (gates at 66766412: unit 1629/0, integration suites green, regression 8/11 attributed; item_net re-run PASS twice; 24 mutants, 24 killed; README `production/qa/evidence/core-rebuild-story-069/README.md`)
 
 ---

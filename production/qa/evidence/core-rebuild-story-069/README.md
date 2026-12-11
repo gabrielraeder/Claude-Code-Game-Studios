@@ -10,7 +10,7 @@ Story: `production/epics/core-rebuild/story-069-pipeline-accepted-import-rules.m
 |---|---|---|---|
 | AC1 Waiver file and schema | `tests/unit/pipeline/legacy_track_waivers_test.gd` (refusals per entry, bake_key text, CRLF/LF, oracle data test) | `gates/unit.txt` (1629/1629) | 5d8f5144, 46ce4b19, 3fe9100a, 3f690442 (I18 rows) |
 | AC2 First-corner waiver | `legacy_track_waivers_test.gd` `test_unlisted_track_with_a_30_m_first_corner_fails_first_corner_at_60_m`, `test_oracle_legacy_waivers_equal_the_shipped_first_corner_rows`; Castle first-corner PASS line in `castle_import_rules_test.gd` | `gates/unit.txt`, `ac9_castle_rules/` | 5d8f5144, 65053417, 15135d05 |
-| AC3 I9 mesh-scoped waiver | `tests/unit/pipeline/import_checks_i9_i16_test.gd`; `tests/unit/pipeline/legacy_blend_source_test.gd` (split, compare accepts exactly the listed moved faces) | `castle_run/` (blend source wide_wall_tris=1502), `castle_run_d11/` (drop face added: 1503) | 5d8f5144, 58c458c4, 14a1dd1d, dbbd9961 |
+| AC3 I9 mesh-scoped waiver | `tests/unit/pipeline/import_checks_i9_i16_test.gd`; `tests/unit/pipeline/legacy_blend_source_test.gd` (split, compare accepts exactly the listed moved faces) | `castle_run/` (blend source wide_wall_tris=1502), `castle_run_d11/` (drop face added: 1503), `review_fixes/i9_wide_set.txt` (wide mesh = unwaived 30 m FAIL set, 1503); test `tests/integration/pipeline/castle_i9_wide_mesh_test.gd` | 5d8f5144, 58c458c4, 14a1dd1d, dbbd9961 |
 | AC4 I16 five casts | `import_checks_i9_i16_test.gd` (story 069 section) | `gates/unit.txt` | 5d8f5144 |
 | AC5 Slope limit | `import_checks_i9_i16_test.gd`; `tests/integration/course/mesh_track_check_test.gd` (mesh.slope on the shipped limit, height test) | `gates/unit.txt`, `gates/course.txt`, `d10_b3_mesh_slope_height/` | 5d8f5144, 65053417, 37d6d308, 41946154, 5a30d077 |
 | AC6 I18 | `tests/unit/pipeline/import_check_i18_test.gd` (stadium, stretched, edge, grid, hairpin, square corner, fork, road-edge, bound data test); `tests/integration/course/course_sector_coverage_test.gd` | `d9/`, `d12/`, `d13/`, `gates/unit.txt`, `gates/course.txt` | c26fb57c, 7e0da896, 0d420d35, 3f690442, 631a5005, ba18e19c |
@@ -91,6 +91,83 @@ Every mutant was applied, the named suite run (gdunit exit 100), and the file re
 
 Total: 24 mutants, 24 killed, every source file restored (`git diff --quiet` and `cmp`).
 
+## Review fixes (successor 13, owner choice 2026-12-11)
+
+Evidence: `review_fixes/`. Scripts: `run_b.sh.txt`, `run_c.sh.txt`, `run_d.sh.txt`; step exit codes: `exits.txt`.
+
+### AC3: 1 503, not 1 511
+
+`review_fixes/i9_wide_set.txt` (script `i9_wide_set.gd.txt`): the importer's own `check_i9_wall_normals` on the
+committed `castle_circuit.glb` (sha256 6dcc8892...), legacy waiver off (every wall mesh at the shared 30 m):
+- 1 503 FAIL. Each one is a triangle of `walls_standard_wide` (1 503 triangles). walls_standard (25 014), walls_rough
+  (686) and walls_standard_slope (1) have 0 FAILs at 30 m. `I9_SET EQUAL`: the wide mesh is exactly the 30 m FAIL set.
+  No wall passes at 30 m and is hidden by the waiver, and no 30 m FAIL is left outside the wide mesh. Nearest in-front
+  route sample over the wide mesh: 30.017 m to 70.510 m.
+- Waiver on (the import's own ctx): 0 FAIL, "legacy waiver wall_route_max_dist_m: walls_standard_wide 70.6 m".
+- 1 503 = 1 502 (the blend source's selection with the importer's predicate on the generator bake: BLEND_SOURCE
+  `wide_wall_tris=1502`) + 1 (the D11 mesh.slope drop face, main sample 767, which also FAILs at 30 m).
+- Story 042's 1 511 (`../core-rebuild-story-042/revise/diagnosis/i9_importer.txt`) counted 9 more walls. That run
+  ran on the .glb of that time. Its exporter re-sampled the routes, so the importer densified 1 639 samples, against
+  the blend source's 2 569. Story 069 AC7's POLY exporter writes the authored route points: the importer now densifies
+  2 569 samples from 1 661 .glb route points, the same counts as the blend source. The 9 walls (story 042: nearest
+  front sample 30.009-30.242 m) now have one at 29.770-29.945 m. They pass at 30 m and stay in walls_standard
+  (`I9_OLD_NINE` lines). The 9 came from route re-sampling, not from float32 against float64.
+- Pinned by `tests/integration/pipeline/castle_i9_wide_mesh_test.gd`: unwaived FAIL count 1 503, every FAIL in
+  `walls_standard_wide`, wide mesh 1 503 triangles. The waived check gives 0 FAIL and names the waiver. Mutant: I9
+  reach +0.5 m, killed.
+
+### New tests and their mutants (`mutants_new_tests/`; each exit 100, file restored)
+
+| Mutant | Killed by |
+|---|---|
+| AC5 wall clause removed from `slope_limit_problem` | `test_slope_limit_above_acos_wall_flat_normal_y_is_not_assessed_under_i2`, `test_slope_limit_exactly_at_acos_wall_flat_normal_y_is_not_assessed_and_just_under_it_is_judged` |
+| AC5 `>=` -> `>` on the wall bound | `test_slope_limit_exactly_at_acos_wall_flat_normal_y_is_not_assessed_and_just_under_it_is_judged` |
+| AC8 builder WARN lines dropped | `test_fork_lanes_warn_arrives_as_an_i15_import_line_and_is_counted` |
+| AC8 builder FAIL lines dropped | `test_lane_key_separation_fail_arrives_as_an_i15_import_line` (+ 2 older I15 tests) |
+| AC3 I9 reach +0.5 m | `test_unwaived_i9_fail_set_is_exactly_the_wide_mesh` |
+
+The AC8 tests use `track_scene_fixtures.gd` `scene_of()`, the good scene's nodes around any CourseAuthoring. The
+fork_lanes WARN scene (`two_line_gates()`) also FAILs I10 (gate kk_index 50 breaks 0 ... n-1), and CourseRuntime
+refuses it for I18. Neither of those is an I15 line, so the test asserts I15's verdict WARN and the counted WARN,
+not a bake. The first unit run (`mutants_new_tests/mut_ac5_no_wall_clause.txt`) still shows the first AC8 test
+versions. Their needle and bake claim were wrong, and they were fixed before both AC8 mutants ran.
+
+### Refactor, behaviour identical
+
+`track_checks_bake.gd`:
+- `check_i16_climbable` split into `_i16_problem`, `_i16_heights`, `_i16_route_steps`.
+- `check_i18_sector_metric` split into `_i18_main_line`, `_i18_problem`, `_i18_routes`, `_i18_grid`, `_i18_pass`.
+- `_i18_line` split into `_i18_cover`, `_i18_metric`, `_i18_ratio`.
+- Every function is now at most 30 lines, and each new helper has a doc comment.
+
+`tools/legacy_blend_source.gd`: the wide_buckets doc comment now sits above wide_buckets.
+
+Proof:
+- A/B import of test_track, with HEAD's `track_checks_bake.gd` and then with the refactor, on the same .glb:
+  - the 64 TRACK_IMPORT lines are identical (`ab_test_track_import_lines.diff` is empty);
+  - RESULT PASS 0 fail, 0 not assessed, 62 warn.
+- Castle run of record re-run (`../core-rebuild-story-042/run_of_record/`; HEAD 11241468, after story 034 D14
+  7adae546; `run_of_record_head.txt`):
+  - the 84 TRACK_IMPORT lines are identical to the committed run (`ab_castle_import_lines.diff` is empty);
+  - RESULT PASS 0 fail, 0 not assessed, 2503 warn;
+  - the .glb sha is unchanged, and the exit codes are unchanged (compare_shipped 1 and audit_planted 1, as before);
+  - the .blend bytes changed only by Blender's re-save (5dacc704...); the .blend1 backup was deleted.
+- unit/pipeline: 199/199.
+- Mutants on the moved code:
+  - `mut_d12_2_never_road`, `mut_d12_3_always_road`, `mut_d12_cover_centre_only`, `mut_d9_1_no_relocation` and
+    `mut_i16_step_off_by_one` are all killed.
+  - `mut_d9_3_outside_limit_shared` (the I18 (a) limit at its call site, not inside `i18_outside_limit()`)
+    SURVIVED. This gap existed before the refactor: the call site did not move, and the earlier D9-3 mutated the
+    function body. New test `import_check_i18_test.gd`
+    `test_road_edge_outside_limit_is_the_waiver_row_of_the_baked_track` kills it
+    (`mut_d9_3_outside_limit_shared_rerun.txt`).
+
+### Gates (after D14, tree = HEAD 11241468 + these changes)
+
+- parse ok (`parse.txt`, `parse_i18_test.txt`); core_greps 0.
+- unit 1639/1639 (`unit_all.txt`).
+- Integration: pipeline 155/155 (`integration_pipeline.txt`); course 55/55; race 54 (48 run, 6 skipped, 0 fail).
+
 ## Open risks
 
 - Castle's 9.62 m drop face (main 767) points away from the road. It sits in `walls_standard_wide` under the I9 waiver.
@@ -98,7 +175,8 @@ Total: 24 mutants, 24 killed, every source file restored (`git diff --quiet` and
 - Castle has 225 and Dungeon 249 I18 samples more than 4.0 m outside their sector. A kart there may read as lost at run time.
 - Castle's gates should be widened in the .blend, and then the 10.5 m `sector_outside_max_m` row removed.
 - Stamp scope: the story-035 retained-output stamp does not hash `track_import_limits.tres`, so a limits change does not
-  mark those outputs stale. This story's `stamp.txt` is not written yet (last step).
+  mark those outputs stale. This story's `stamp.txt` hashes the story's files, the test .glb fixtures and the review-fix
+  tests; it is re-written last after any change to them.
 - track_check P4 (ADR-0005 s7 re-run on loaded data) is not implemented anywhere; not this story's scope.
 
 ## Own calls (for owner review)
@@ -126,5 +204,4 @@ Total: 24 mutants, 24 killed, every source file restored (`git diff --quiet` and
 
 ## Not sourced
 
-- The AC3 text names 1 511 importer I9-FAIL triangles; the blend source selected 1 502 on the generator bake
-  (`castle_run/blend_source.txt`) and the import then had no I9 FAIL. progress.md records no reason for the 9 difference.
+- (Resolved by review fix 1, see "AC3: 1 503, not 1 511" above.) The AC3 text named 1 511 importer I9-FAIL triangles.
