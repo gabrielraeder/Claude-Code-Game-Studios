@@ -33,7 +33,8 @@ extends SceneTree
 ##   godot --headless --path . -s res://tools/legacy_blend_compare.gd -- [--track=castle_circuit] [--settings=accepted|shipped|waived] [--glb=PATH]
 ## --glb reads another .glb (the mutation pass exports mutated producers to build/legacy_tracks/mutants/).
 ## Prints a "# stamp" line (LF-normalised sha256 of this script, the .glb, the blend source, the generator course and
-## collision, and "inputs": one sha256 over every importer / builder / producer input, see INPUT_GLOBS),
+## collision, the package <track>.track.res the import wrote ("missing" when absent: gitignored, like the blend source),
+## and "inputs": one sha256 over every importer / builder / producer / checker input, see INPUT_GLOBS),
 ## then "<PASS|WARN|NOT_ASSESSED|FAIL|OBSERVE> <check> <message>" lines, then "RESULT PASS|FAIL: ...". Exit 0 when no
 ## line FAILs or is NOT_ASSESSED, 1 otherwise, 2 on bad usage. (Story 042 D9 tolerated a mesh.slope NOT_ASSESSED line
 ## until ground_max_slope_deg existed; story 069 added it, so mesh.slope is judged like every other line.)
@@ -72,10 +73,12 @@ const TIME_EPS: float = 1e-4
 ## The generator's collision (tools/legacy_blend_source.gd saves it beside the blend source).
 const COLLISION_SUFFIX: String = "_blend_source_collision.res"
 ## The files whose LF-normalised sha256 make up the "inputs" stamp (story 042 revise, QL G2 / G6): everything the
-## import, the course build, the export and the two producer tools read besides the .blend / .glb. A path ending in
+## import, the course build, the export and the two producer tools read besides the .blend / .glb, plus the accepted
+## legacy waivers and the mesh checks the accepted compare applies (story 042 review 2026-12-11). A path ending in
 ## "/*.EXT" means every such file directly in that folder. Sorted by path before hashing.
 const INPUT_GLOBS: Array[String] = ["src/pipeline/*.gd", "src/pipeline/track_schema.json", "src/core/course/*.gd",
 		"assets/data/core/track_import_limits.tres", "assets/data/core/course_build_settings.tres",
+		"assets/data/core/legacy_track_waivers.tres", "tools/track_check_mesh.gd",
 		"tools/blender/common.py", "tools/blender/export_track.py", "tools/blender/track_schema.py",
 		"tools/blender/legacy_to_blend.py", "tools/legacy_blend_source.gd", "tools/legacy_test_bake.gd",
 		"tools/parity/course_equivalence.json", "tools/track_build.sh"]
@@ -113,9 +116,9 @@ static func run(track: String, settings: String, glb_override: String = "") -> D
 	var source_path: String = SOURCE_DIR.path_join("%s_blend_source.json" % track)
 	var course_path: String = SOURCE_DIR.path_join("%s_blend_source_course.res" % track)
 	var collision_path: String = SOURCE_DIR.path_join(track + COLLISION_SUFFIX)
-	lines.append("# stamp tool=%s glb=%s source=%s generator_course=%s generator_collision=%s inputs=%s settings=%s" % [lf_sha256(SELF_PATH),
-			raw_sha256(glb), lf_sha256(source_path), raw_sha256(course_path), raw_sha256(collision_path), inputs_sha256(),
-			settings])
+	lines.append("# stamp tool=%s glb=%s source=%s generator_course=%s generator_collision=%s package=%s inputs=%s settings=%s" % [
+			lf_sha256(SELF_PATH), raw_sha256(glb), lf_sha256(source_path), raw_sha256(course_path), raw_sha256(collision_path),
+			raw_sha256(_Loader.new().package_path(StringName(track))), inputs_sha256(), settings])
 	var source: Dictionary = Bake.load_doc(source_path)
 	var gen: CourseData = load(course_path) as CourseData if ResourceLoader.exists(course_path) else null
 	var tol: float = float(Bake.load_doc(TOLERANCE_PATH).get(TOLERANCE_KEY, -1.0))

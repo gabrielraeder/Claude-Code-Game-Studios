@@ -5,7 +5,10 @@ reference). DEBUG TOOL, retired at A3 with the bootstrap (story 065).
 Run (headless Blender, the .blend opened as the scene; no Godot, so no Godot lock):
     "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" --background --factory-startup \
         art_src/tracks/castle_circuit.blend --python-exit-code 1 --python tools/blender/legacy_blend_audit.py \
-        -- [--track castle_circuit]
+        -- [--track castle_circuit] [--package=PATH]
+--package scans another package file instead of assets/tracks/core/<track>/<track>.track.res (the run of record's
+negative controls: a copy with a planted src/legacy string, and a copy whose header is not RSRC; both under
+build/legacy_tracks/, never in the repository tree).
 
 Prints, in this order:
 - "# stamp tool=<sha256 of this script, LF> blend=<sha256 of the .blend bytes> glb=<sha256 of the .glb bytes>
@@ -49,6 +52,14 @@ def lf_sha256(path):
     """sha256 of a text file with every carriage return removed (core.autocrlf=true on this repo)."""
     with open(path, "rb") as f:
         return sha256_bytes(f.read().replace(b"\r", b""))
+
+
+def rel(path):
+    """[path] relative to the repository root with forward slashes (the absolute path when on another drive)."""
+    try:
+        return os.path.relpath(path, ROOT).replace(os.sep, "/")
+    except ValueError:
+        return path.replace(os.sep, "/")
 
 
 def read_bytes(path):
@@ -140,6 +151,7 @@ def inventory(lines):
 def main(argv):
     parser = argparse.ArgumentParser(prog="legacy_blend_audit.py")
     parser.add_argument("--track", default=DEFAULT_TRACK)
+    parser.add_argument("--package", default="", help="scan this package file instead of the track's own")
     try:
         args = parser.parse_args(argv)
     except SystemExit:
@@ -147,7 +159,7 @@ def main(argv):
     blend = bpy.data.filepath
     glb = os.path.join(ROOT, "assets", "tracks", "core", args.track, args.track + ".glb")
     imp = glb + ".import"
-    package = os.path.join(ROOT, "assets", "tracks", "core", args.track, args.track + ".track.res")
+    package = os.path.abspath(args.package) if args.package else os.path.join(ROOT, "assets", "tracks", "core", args.track, args.track + ".track.res")
     package_raw = read_bytes(package) if os.path.isfile(package) else None
     if not blend or not os.path.isfile(glb) or not os.path.isfile(imp):
         print("AUDIT RESULT FAIL: input missing: open .blend %r, glb %s, glb.import %s" % (blend, os.path.isfile(glb), os.path.isfile(imp)), flush=True)
@@ -156,7 +168,7 @@ def main(argv):
     glb_raw = read_bytes(glb)
     lines = ["# stamp tool=%s blend=%s glb=%s package=%s" % (lf_sha256(os.path.abspath(__file__)), sha256_bytes(raw), sha256_bytes(glb_raw),
                                                            "missing" if package_raw is None else sha256_bytes(package_raw))]
-    lines.append("OBSERVE input blend %s, glb %s" % (os.path.relpath(blend, ROOT).replace("\\", "/"), os.path.relpath(glb, ROOT).replace("\\", "/")))
+    lines.append("OBSERVE input blend %s, glb %s, package %s" % (rel(blend), rel(glb), rel(package)))
     inventory(lines)
     data, how = blend_bytes(raw)
     fails = 0
@@ -169,7 +181,7 @@ def main(argv):
     fails += scan("glb_import", read_bytes(imp).replace(b"\r", b""), lines)
     if package_raw is None or not package_raw.startswith(RSRC_MAGIC):
         lines.append("FAIL boundary.package %s: %s (run tools/track_build.sh %s)" % (
-            os.path.relpath(package, ROOT).replace("\\", "/"), "no package" if package_raw is None else "not an uncompressed RSRC resource, cannot scan", args.track))
+            rel(package), "no package" if package_raw is None else "not an uncompressed RSRC resource, cannot scan", args.track))
         fails += 1
     else:
         fails += scan("package", package_raw, lines)
