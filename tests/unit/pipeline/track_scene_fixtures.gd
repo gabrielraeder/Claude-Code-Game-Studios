@@ -192,6 +192,46 @@ static func good_scene() -> Node3D:
 	return root
 
 
+## The nodes of good_scene() (track, probe, road plane, outer wall, item box, mover) carrying the course of
+## [param a] instead of the ring: every gate with its kk_next (comma-separated) and kk_respawn, every respawn
+## (the one of the largest fixture index on LAST_RESPAWN_VERTEX, as good_scene() puts it), the grid, and every
+## route as route points (kk_closed on a main route's first point, kk_branch_type on a branch's). [param a] is
+## not changed. Story 069 review fix 3: the lane fixtures of course_builder_fixtures.gd through the whole bake.
+static func scene_of(a: CourseAuthoring) -> Node3D:
+	var root: Node3D = Node3D.new()
+	root.name = TRACK_ID
+	empty(root, "track", {"kk_type": "track", "kk_schema": float(Schema.load_file()["schema"]), "kk_track_id": TRACK_ID})
+	empty(root, "probe", {"kk_type": "probe", "kk_surface": "road"},
+			Transform3D(Basis.IDENTITY, BF.vertex_point(BF.R_MAIN, PROBE_VERTEX) + Vector3.UP * PROBE_LIFT))
+	mesh_node(root, "ground", "ground", mesh(BF.ground().ground_faces, "surf_road"))
+	mesh_node(root, "wall_outer", "walls", mesh(wall_faces(true), "wall_standard"))
+	for g: CourseAuthoring.Gate in a.gates:
+		var e: Dictionary = {"kk_type": "checkpoint", "kk_index": float(g.index), "kk_group": float(g.group),
+				"kk_width": g.width, "kk_height": g.height, "kk_key": g.key}
+		if not g.next.is_empty():
+			e["kk_next"] = ",".join(Array(g.next).map(func(i: int) -> String: return str(i)))
+		if g.respawn != CourseAuthoring.NONE:
+			e["kk_respawn"] = float(g.respawn)
+		empty(root, "cp_%d" % g.index, e, g.pose)
+	for r: CourseAuthoring.Respawn in a.respawns:
+		var pose: Transform3D = BF.vertex_pose(BF.R_MAIN, LAST_RESPAWN_VERTEX) if r.index == BF.RESPAWN_INDICES.max() else r.pose
+		empty(root, "respawn_%d" % r.index, {"kk_type": "respawn", "kk_index": float(r.index)}, pose)
+	for gp: CourseAuthoring.GridPose in a.grid:
+		empty(root, "grid_%d" % gp.slot, {"kk_type": "grid", "kk_slot": float(gp.slot)}, gp.pose)
+	empty(root, "box_0", {"kk_type": "item_box", "kk_index": 0.0}, BF.vertex_pose(BF.R_MAIN, BOX_VERTEX))
+	for route: CourseAuthoring.Route in a.routes:
+		for i: int in route.points.size():
+			var e: Dictionary = {"kk_type": "route_point", "kk_route": String(route.id), "kk_route_kind": String(route.kind),
+					"kk_index": float(i)}
+			if i == 0 and (route.closed or route.kind == CourseRoute.KIND_MAIN):
+				e["kk_closed"] = true
+			if i == 0 and not String(route.branch_type).is_empty():
+				e["kk_branch_type"] = String(route.branch_type)
+			empty(root, "%s_%02d" % [route.id, i], e, Transform3D(Basis.IDENTITY, route.points[i]))
+	add_mover(root, "mover_1", MOVER_ID)
+	return root
+
+
 ## Adds a box mover empty with id [param id] at MOVER_POS (keys from mover_keys()).
 static func add_mover(root: Node, name: String, id: int) -> Node3D:
 	return empty(root, name, {"kk_type": "mover", "kk_mover_id": float(id), "kk_shape": "box",

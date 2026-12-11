@@ -608,3 +608,73 @@ func test_slope_limit_at_or_over_the_ray_reach_bound_is_not_assessed_under_i2() 
 	var report: Dictionary = _bake(_good(), ctx)
 	_expect(report, "I2", Checks.NOT_ASSESSED, "ray-reach bound")
 	assert_bool(report["refused"]).is_true()
+
+
+# --- story 069 review fixes: AC5 wall bound of the slope limit, AC8 lane lines through the bake ---------------
+
+## A wall_flat_normal_y whose acos (about 18.19 deg) lies under the shipped ground_max_slope_deg and the ray-reach
+## bound, so only the wall clause of slope_limit_problem() can speak. Fixture value, not tuning.
+const STEEP_WALL_NORMAL_Y: float = 0.95
+## A slope limit under acos(STEEP_WALL_NORMAL_Y) (the ctx stays judgeable).
+const SLOPE_UNDER_WALL_DEG: float = 18.0
+## The radius (m) that puts the shortcut's key gate 9 inside main's corridor (course_builder_lane_key_test.gd
+## R_KEY_OVERLAP: main spans 75-85 m, a 10 m gate at 72 m spans 67-77 m).
+const KEY_OVERLAP_R: float = 72.0
+
+
+## TF.ctx() with wall_flat_normal_y and ground_max_slope_deg replaced (the shipped limits are copied).
+func _slope_ctx(wall_normal_y: float, slope_deg: float) -> Dictionary:
+	var ctx: Dictionary = TF.ctx()
+	var limits: Limits = (ctx[Checks.CTX_LIMITS] as Limits).duplicate()
+	limits.wall_flat_normal_y = wall_normal_y
+	limits.ground_max_slope_deg = slope_deg
+	ctx[Checks.CTX_LIMITS] = limits
+	return ctx
+
+
+func test_slope_limit_above_acos_wall_flat_normal_y_is_not_assessed_under_i2() -> void:
+	# Arrange: acos(0.95) = 18.19 deg; the shipped 26.5 deg limit is above it (and below the ray-reach bound).
+	var ctx: Dictionary = _slope_ctx(STEEP_WALL_NORMAL_Y, (TF.ctx()[Checks.CTX_LIMITS] as Limits).ground_max_slope_deg)
+	# Act
+	var why: String = Bake.slope_limit_problem(ctx)
+	var report: Dictionary = _bake(_good(), ctx)
+	# Assert
+	assert_str(why).contains("at or above acos(wall_flat_normal_y) 18.19 deg")
+	_expect(report, "I2", Checks.NOT_ASSESSED, "acos(wall_flat_normal_y)")
+	assert_bool(report["refused"]).is_true()
+
+
+func test_slope_limit_exactly_at_acos_wall_flat_normal_y_is_not_assessed_and_just_under_it_is_judged() -> void:
+	# Arrange: the bound computed as the check computes it (an exact float equality is the boundary itself).
+	var bound: float = rad_to_deg(acos(STEEP_WALL_NORMAL_Y))
+	# Act
+	var at: String = Bake.slope_limit_problem(_slope_ctx(STEEP_WALL_NORMAL_Y, bound))
+	var under: String = Bake.slope_limit_problem(_slope_ctx(STEEP_WALL_NORMAL_Y, SLOPE_UNDER_WALL_DEG))
+	# Assert
+	assert_str(at).contains("at or above acos(wall_flat_normal_y)")
+	assert_str(under).is_empty()
+
+
+func test_lane_key_separation_fail_arrives_as_an_i15_import_line() -> void:
+	# Arrange: the shortcut with its key gate 9 inside main's corridor, as a scene through the whole bake.
+	var a: CourseAuthoring = BF.shortcut()
+	BF.gate(a, BF.SHORT_KEY_INDEX).pose = BF.vertex_pose(KEY_OVERLAP_R, BF.SHORT_VERTICES[1])
+	# Act
+	var report: Dictionary = _bake(auto_free(TF.scene_of(a)))
+	# Assert
+	_refused_by(report, "I15", "key gate 9 on lane 1 of fork 2, moved back 2.000 m, overlaps sector ")
+	var lines: Array = Array(report["lines"]).filter(func(l: String) -> bool: return l.begins_with("TRACK_IMPORT FAIL I15.lane_key_separation "))
+	assert_array(lines).override_failure_message("\n".join(report["lines"])).has_size(1)
+
+
+func test_fork_lanes_warn_arrives_as_an_i15_import_line_and_is_counted() -> void:
+	# Arrange: gate 7 links to two group-0 gates, so its fork has no merge (fork_lanes WARN, not a FAIL). The scene
+	# also FAILs I10 (the second line gate's kk_index 50 breaks 0 ... n-1) and CourseRuntime refuses it for I18 (the
+	# second line gate's respawn); neither is an I15 line, so I15's own verdict stays WARN.
+	var root: Node3D = auto_free(TF.scene_of(BF.two_line_gates()))
+	# Act
+	var report: Dictionary = _bake(root)
+	# Assert
+	_expect(report, "I15", Checks.WARN, "I15.fork_lanes fork at gate 7 has no merge before group 0: no lanes")
+	var result: String = report["lines"][report["lines"].size() - 1]
+	assert_str(result).ends_with(" 1 warn")

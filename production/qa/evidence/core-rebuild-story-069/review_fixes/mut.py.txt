@@ -1,0 +1,8 @@
+import sys
+path, old, new = sys.argv[1], sys.argv[2], sys.argv[3]
+t = open(path, encoding='utf-8', newline='').read()
+n = t.count(old)
+if n != 1:
+    print("MUTANT NOT APPLIED: count", n); sys.exit(3)
+open(path, 'w', encoding='utf-8', newline='').write(t.replace(old, new))
+print("MUTANT APPLIED")

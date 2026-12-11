@@ -1,0 +1,285 @@
+# mutant ac8_drop_warn_lines: '		var v: String = verdicts[line.verdict]' -> '		var v: String = verdicts[line.verdict]
+		if v == _Checks.WARN:
+			continue' in src/pipeline/track_checks_bake.gd
+MUTANT APPLIED
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/pipeline/import_checks_i9_i16_test.gd
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_good_scene_passes_every_check_and_bakes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_good_scene_passes_every_check_and_bakes PASSED 128ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_fails PASSED 118ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_wall_out_of_reach_fails_and_route_within_reach_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_wall_out_of_reach_fails_and_route_within_reach_passes PASSED 28ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flat_wall_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flat_wall_warns PASSED 18ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_nearest_route_sample_behind_the_wall_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_nearest_route_sample_behind_the_wall_warns PASSED 25ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_without_authoring_or_routes_is_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_without_authoring_or_routes_is_not_assessed PASSED 35ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_missing_grid_slot_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_missing_grid_slot_fails PASSED 133ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_repeated_grid_slot_and_checkpoint_gap_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_repeated_grid_slot_and_checkpoint_gap_fail PASSED 34ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_duplicate_mover_id_fails_and_no_item_box_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_duplicate_mover_id_fails_and_no_item_box_warns PASSED 51ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_short_main_route_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_short_main_route_fails PASSED 26ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_probe_over_grass_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_probe_over_grass_fails PASSED 39ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_face_index_setting_off_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_face_index_setting_off_fails PASSED 37ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_and_i15_not_assessed_when_i5_failed STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_and_i15_not_assessed_when_i5_failed PASSED 36ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i12_budget_boundaries STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i12_budget_boundaries PASSED 109ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_duplicate_mover_id_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_duplicate_mover_id_fails PASSED 40ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_bad_keys_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_bad_keys_fail PASSED 58ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_times_not_increasing_and_t0_key_off_node_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_times_not_increasing_and_t0_key_off_node_fail PASSED 48ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_key_conversion_matches_adr_axes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_key_conversion_matches_adr_axes PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i14_collision_shape_node_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i14_collision_shape_node_fails PASSED 37ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_course_builder_fail_refuses_with_an_i15_line STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_course_builder_fail_refuses_with_an_i15_line PASSED 131ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_prints_one_line_per_builder_check STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_prints_one_line_per_builder_check PASSED 138ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails PASSED 28ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_made_of_wall_faces_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_made_of_wall_faces_passes PASSED 129ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes PASSED 268ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_max_step_up_is_the_smallest_probe_lift STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_max_step_up_is_the_smallest_probe_lift PASSED 6ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_vertex_at_2000_5_refuses_with_i4 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_vertex_at_2000_5_refuses_with_i4 PASSED 123ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_unknown_surf_lava2_refuses_with_i5 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_unknown_surf_lava2_refuses_with_i5 PASSED 37ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_wall_facing_away_refuses_with_i9 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_wall_facing_away_refuses_with_i9 PASSED 126ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_ground_ledge_of_0_6_m_refuses_with_i16 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_ground_ledge_of_0_6_m_refuses_with_i16 PASSED 127ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_160001_triangles_refuse_with_i12 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_160001_triangles_refuse_with_i12 PASSED 644ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_waived_mesh_passes_at_70_5_and_fails_at_70_7 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_waived_mesh_passes_at_70_5_and_fails_at_70_7 PASSED 29ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_waiver_does_not_reach_another_mesh_or_track STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_waiver_does_not_reach_another_mesh_or_track PASSED 47ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_in_another_mesh_of_the_waived_track_still_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_in_another_mesh_of_the_waived_track_still_fails PASSED 25ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_five_casts_pass_a_single_point_miss_that_one_cast_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_five_casts_pass_a_single_point_miss_that_one_cast_fails PASSED 42ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_30_deg_ramp_1_m_tall_in_the_corridor_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_30_deg_ramp_1_m_tall_in_the_corridor_fails PASSED 31ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_passes_gentle_ramp_kerb_wall_layer_and_outside_corridor STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_passes_gentle_ramp_kerb_wall_layer_and_outside_corridor PASSED 233ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_without_a_baked_course_is_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_without_a_baked_course_is_not_assessed PASSED 61ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_slope_limit_at_or_over_the_ray_reach_bound_is_not_assessed_under_i2 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_slope_limit_at_or_over_the_ray_reach_bound_is_not_assessed_under_i2 PASSED 206ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_slope_limit_above_acos_wall_flat_normal_y_is_not_assessed_under_i2 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_slope_limit_above_acos_wall_flat_normal_y_is_not_assessed_under_i2 PASSED 254ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_slope_limit_exactly_at_acos_wall_flat_normal_y_is_not_assessed_and_just_under_it_is_judged STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_slope_limit_exactly_at_acos_wall_flat_normal_y_is_not_assessed_and_just_under_it_is_judged PASSED 43ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_lane_key_separation_fail_arrives_as_an_i15_import_line STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_lane_key_separation_fail_arrives_as_an_i15_import_line PASSED 471ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_fork_lanes_warn_arrives_as_an_i15_import_line_and_is_counted STARTED
+ERROR: CourseRuntime.create: packed key 'gate_respawn'[11]: respawn 0 of a line gate is not behind the line (its sector does not end on group 0)
+   at: godot::CourseRuntime::create (src\course\course_runtime.cpp:50)
+   GDScript backtrace (most recent call first):
+       [0] check_i18_sector_metric (res://src/pipeline/track_checks_bake.gd:819)
+       [1] bake (res://src/pipeline/track_baker.gd:123)
+       [2] _bake (res://tests/unit/pipeline/import_checks_i9_i16_test.gd:66)
+       [3] test_fork_lanes_warn_arrives_as_an_i15_import_line_and_is_counted (res://tests/unit/pipeline/import_checks_i9_i16_test.gd:676)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_fork_lanes_warn_arrives_as_an_i15_import_line_and_is_counted FAILED 363ms
+  Report:
+  I15: expected WARN
+TRACK_IMPORT PASS I1 Origin: 71 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'test_track' equals the folder
+TRACK_IMPORT PASS I3 Fields: 69 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 71 nodes and their vertices within +-2000 m; collision extent 600.0 m
+TRACK_IMPORT PASS I5 Ids known: 41 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 2 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 69 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 2 ground triangles face up
+TRACK_IMPORT PASS I9 Wall normals: 2 wall triangles face a route sample (685 samples)
+TRACK_IMPORT FAIL I10 Required empties: checkpoint kk_index values are [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 50] (must be 0 ... 11, each once)
+TRACK_IMPORT PASS I11 Probe: probe at (73.910, -30.615, 2.000) (Blender) hits surface id 0 within 2.0 m
+TRACK_IMPORT PASS I12 Triangle budget: 4 collision triangles (ground 2, walls 2); visual 0 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 1 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 72 nodes, none a collision or navigation node
+TRACK_IMPORT PASS I15.input_authoring 12 gate(s), 2 route(s), 4 respawn(s)
+TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+TRACK_IMPORT PASS I15.input_settings valid
+TRACK_IMPORT PASS I15.input_context 9 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 1 mover(s)
+TRACK_IMPORT PASS I15.gate_fields 12 gate(s)
+TRACK_IMPORT PASS I15.next_links 14 link(s)
+TRACK_IMPORT PASS I15.respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+TRACK_IMPORT PASS I15.key_agreement 8 group(s) agree
+TRACK_IMPORT PASS I15.key_coverage every lap path (2 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+TRACK_IMPORT PASS I15.gate_sectors 14 sector(s) within 0.010 m
+TRACK_IMPORT PASS I15.respawn_default 9 gate(s) take the nearest respawn behind them (gate 0 wraps)
+TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+TRACK_IMPORT PASS I15.areas 0 area(s)
+TRACK_IMPORT PASS I15.routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+TRACK_IMPORT PASS I15.respawn_progress 12 gate(s): no respawn is ahead of its gate
+TRACK_IMPORT PASS I15.respawn_line 12 gate(s): no respawn lies across the line from its gate
+TRACK_IMPORT PASS I15.respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+TRACK_IMPORT PASS I15.respawn_clear 4 respawn(s) clear of 0 area(s) and 1 mover(s)
+TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+TRACK_IMPORT PASS I15.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
+TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 60.000 m after the line
+TRACK_IMPORT PASS I15.lane_key_separation 2 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
+TRACK_IMPORT PASS I16 Climbable: 684 sample steps on drivable routes rise at most 0.000 m (max_step_up 0.5 m, five casts 0.001 m apart); 0 ground triangles over ground_max_slope_deg 26.5 deg and taller than a step, none in a route corridor
+TRACK_IMPORT NOT_ASSESSED I18 Sector coverage and metric: CourseRuntime.create refused the baked course (see the error above)
+TRACK_IMPORT RESULT FAIL 1 fail, 1 not assessed, 0 warn	at '_expect' in res://tests/unit/pipeline/import_checks_i9_i16_test.gd:76
+	at 'test_fork_lanes_warn_arrives_as_an_i15_import_line_and_is_counted' in res://tests/unit/pipeline/import_checks_i9_i16_test.gd:678  no WARN I15 line with 'I15.fork_lanes fork at gate 7 has no merge before group 0: no lanes' in
+TRACK_IMPORT PASS I1 Origin: 71 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'test_track' equals the folder
+TRACK_IMPORT PASS I3 Fields: 69 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 71 nodes and their vertices within +-2000 m; collision extent 600.0 m
+TRACK_IMPORT PASS I5 Ids known: 41 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 2 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 69 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 2 ground triangles face up
+TRACK_IMPORT PASS I9 Wall normals: 2 wall triangles face a route sample (685 samples)
+TRACK_IMPORT FAIL I10 Required empties: checkpoint kk_index values are [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 50] (must be 0 ... 11, each once)
+TRACK_IMPORT PASS I11 Probe: probe at (73.910, -30.615, 2.000) (Blender) hits surface id 0 within 2.0 m
+TRACK_IMPORT PASS I12 Triangle budget: 4 collision triangles (ground 2, walls 2); visual 0 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 1 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 72 nodes, none a collision or navigation node
+TRACK_IMPORT PASS I15.input_authoring 12 gate(s), 2 route(s), 4 respawn(s)
+TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+TRACK_IMPORT PASS I15.input_settings valid
+TRACK_IMPORT PASS I15.input_context 9 surface type(s), 1 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.500 m), 1 mover(s)
+TRACK_IMPORT PASS I15.gate_fields 12 gate(s)
+TRACK_IMPORT PASS I15.next_links 14 link(s)
+TRACK_IMPORT PASS I15.respawn_links 3 gate(s) name a respawn, 4 respawn(s)
+TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+TRACK_IMPORT PASS I15.key_agreement 8 group(s) agree
+TRACK_IMPORT PASS I15.key_coverage every lap path (2 distinct key sequence(s)) crosses key groups [2, 4, 6] once each
+TRACK_IMPORT PASS I15.gate_sectors 14 sector(s) within 0.010 m
+TRACK_IMPORT PASS I15.respawn_default 9 gate(s) take the nearest respawn behind them (gate 0 wraps)
+TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+TRACK_IMPORT PASS I15.areas 0 area(s)
+TRACK_IMPORT PASS I15.routes 2 route(s), 675 sample(s) every 1.000 m, 0 span(s)
+TRACK_IMPORT PASS I15.respawn_progress 12 gate(s): no respawn is ahead of its gate
+TRACK_IMPORT PASS I15.respawn_line 12 gate(s): no respawn lies across the line from its gate
+TRACK_IMPORT PASS I15.respawn_ground 4 respawn(s) on road ground, none on a pad or ramp
+TRACK_IMPORT PASS I15.respawn_clear 4 respawn(s) clear of 0 area(s) and 1 mover(s)
+TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+TRACK_IMPORT PASS I15.respawn_drop 0 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.200 m apart along or 2.200 m across (bump capsule 0.850 / 0.500 m, margin 0.500 m)
+TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 60.000 m after the line
+TRACK_IMPORT PASS I15.lane_key_separation 2 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
+TRACK_IMPORT PASS I16 Climbable: 684 sample steps on drivable routes rise at most 0.000 m (max_step_up 0.5 m, five casts 0.001 m apart); 0 ground triangles over ground_max_slope_deg 26.5 deg and taller than a step, none in a route corridor
+TRACK_IMPORT NOT_ASSESSED I18 Sector coverage and metric: CourseRuntime.create refused the baked course (see the error above)
+TRACK_IMPORT RESULT FAIL 1 fail, 1 not assessed, 0 warn	at '_expect' in res://tests/unit/pipeline/import_checks_i9_i16_test.gd:82
+	at 'test_fork_lanes_warn_arrives_as_an_i15_import_line_and_is_counted' in res://tests/unit/pipeline/import_checks_i9_i16_test.gd:678  Expecting:
+ 'TRACK_IMPORT RESULT FAIL 1 fail, 1 not assessed, 0 warn'
+ to end with
+ ' 1 warn'	at 'test_fork_lanes_warn_arrives_as_an_i15_import_line_and_is_counted' in res://tests/unit/pipeline/import_checks_i9_i16_test.gd:680
+
+Statistics: 43 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 862ms
+
+
+Overall Summary: 43 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (43/43)
+Total execution time: 4s 862ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2051/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2051/index.html
+Exit code: 100
+Run dispose test resources
+EXIT 100
+restored clean
