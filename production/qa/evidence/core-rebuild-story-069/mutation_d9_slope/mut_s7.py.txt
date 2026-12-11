@@ -1,0 +1,22 @@
+# s7 mutants for story 069 D9 slope split; usage: python mut_s7.py apply N | restore
+import sys, shutil, os
+R = "C:/writechoice/Claude-Code-Game-Studios/"
+K = "C:/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/mut_s7_keep/"
+FILES = ["tools/legacy_blend_source.gd", "tools/legacy_blend_compare.gd"]
+M = {
+ "1": ("tools/legacy_blend_compare.gd", "\tvar moved: int = accept_moved_faces(pool, source, unmatched)\n", "\tvar moved: int = 0\n"),
+ "2": ("tools/legacy_blend_compare.gd", "\t\tif _pool_put_or_take(pool, \"g:\" + String(m.get(\"surface\", \"\")), f, true, []) == 0:\n", "\t\tif false:\n"),
+ "3": ("tools/legacy_blend_source.gd", "\t\t\t\t\t\t\"sample\": at.y, \"blender\": \"(%.3f, %.3f, %.3f)\" % [mid.x, -mid.z, mid.y]})\n\t\t\t\tcontinue\n", "\t\t\t\t\t\t\"sample\": at.y, \"blender\": \"(%.3f, %.3f, %.3f)\" % [mid.x, -mid.z, mid.y]})\n"),
+ "4": ("tools/legacy_blend_source.gd", "\t\t\tif at.x >= 0:\n", "\t\t\tif at.x >= 0 or true:\n"),
+}
+if sys.argv[1] == "apply":
+    os.makedirs(K, exist_ok=True)
+    for f in FILES:
+        shutil.copyfile(R + f, K + os.path.basename(f))
+    f, a, b = M[sys.argv[2]]
+    s = open(R + f, encoding="utf-8", newline="").read()
+    assert s.count(a) == 1, "mutant %s anchor" % sys.argv[2]
+    open(R + f, "w", encoding="utf-8", newline="").write(s.replace(a, b))
+else:
+    for f in FILES:
+        shutil.copyfile(K + os.path.basename(f), R + f)

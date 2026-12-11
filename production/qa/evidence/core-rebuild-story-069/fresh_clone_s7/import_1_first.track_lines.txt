@@ -1,0 +1,268 @@
+[   0% ] reimport | Started (Re)Importando Recursos (47 steps)
+[   0% ] reimport | Preparando arquivos para reimportação...
+[   2% ] reimport | Preparando arquivos para reimportação...
+[   4% ] reimport | Preparando arquivos para reimportação...
+[   6% ] reimport | Preparando arquivos para reimportação...
+[   8% ] reimport | Preparando arquivos para reimportação...
+[  10% ] reimport | Preparando arquivos para reimportação...
+[  12% ] reimport | Preparando arquivos para reimportação...
+[  14% ] reimport | Preparando arquivos para reimportação...
+[  16% ] reimport | Preparando arquivos para reimportação...
+[  18% ] reimport | Preparando arquivos para reimportação...
+[  20% ] reimport | Preparando arquivos para reimportação...
+[  22% ] reimport | Preparando arquivos para reimportação...
+[  25% ] reimport | Preparando arquivos para reimportação...
+[  27% ] reimport | Preparando arquivos para reimportação...
+[  29% ] reimport | Preparando arquivos para reimportação...
+[  31% ] reimport | Preparando arquivos para reimportação...
+[  33% ] reimport | Preparando arquivos para reimportação...
+[  35% ] reimport | Preparando arquivos para reimportação...
+[  37% ] reimport | Preparando arquivos para reimportação...
+[  39% ] reimport | Preparando arquivos para reimportação...
+[  41% ] reimport | Preparando arquivos para reimportação...
+[  43% ] reimport | Preparando arquivos para reimportação...
+[  45% ] reimport | Preparando arquivos para reimportação...
+[  47% ] reimport | Preparando arquivos para reimportação...
+[  50% ] reimport | Preparando arquivos para reimportação...
+[  52% ] reimport | Preparando arquivos para reimportação...
+[  54% ] reimport | Preparando arquivos para reimportação...
+[  56% ] reimport | Preparando arquivos para reimportação...
+[  58% ] reimport | Preparando arquivos para reimportação...
+[  60% ] reimport | Preparando arquivos para reimportação...
+[  62% ] reimport | Preparando arquivos para reimportação...
+[  64% ] reimport | Preparando arquivos para reimportação...
+[  66% ] reimport | Preparando arquivos para reimportação...
+[  68% ] reimport | Preparando arquivos para reimportação...
+[  70% ] reimport | Preparando arquivos para reimportação...
+[  72% ] reimport | Preparando arquivos para reimportação...
+[  75% ] reimport | Preparando arquivos para reimportação...
+[  77% ] reimport | Preparando arquivos para reimportação...
+[  79% ] reimport | Preparando arquivos para reimportação...
+[  81% ] reimport | Preparando arquivos para reimportação...
+[  83% ] reimport | Preparando arquivos para reimportação...
+[  85% ] reimport | Preparando arquivos para reimportação...
+[  87% ] reimport | Preparando arquivos para reimportação...
+[  89% ] reimport | Preparando arquivos para reimportação...
+[  91% ] reimport | Preparando arquivos para reimportação...
+[  93% ] reimport | Preparando arquivos para reimportação...
+[  95% ] reimport | Preparando arquivos para reimportação...
+[   0% ] reimport | Executando operações pré-reimportação...
+[   0% ] reimport | touch-button.png
+[   2% ] reimport | logo.png
+[   4% ] reimport | border_bottom.png
+[   6% ] reimport | border_top.png
+[   8% ] reimport | dot1.png
+[  10% ] reimport | dot2.png
+[  12% ] reimport | embedded.png
+[  14% ] reimport | horizontal-line2.png
+[  16% ] reimport | touch-button.png
+[  18% ] reimport | logo.png
+[  20% ] reimport | border_bottom.png
+[  22% ] reimport | border_top.png
+[  25% ] reimport | dot1.png
+[  27% ] reimport | dot2.png
+[  29% ] reimport | embedded.png
+[  31% ] reimport | horizontal-line2.png
+[  33% ] reimport | music_loop.wav
+[  35% ] reimport | shield_break.wav
+[  37% ] reimport | shield_up.wav
+[  39% ] reimport | spill_splash.wav
+[  41% ] reimport | spin.wav
+[  43% ] reimport | splash.wav
+[  45% ] reimport | stone_launch.wav
+[  47% ] reimport | ui_accept.wav
+[  50% ] reimport | ui_back.wav
+[  52% ] reimport | ui_move.wav
+[  54% ] reimport | wall.wav
+[  56% ] reimport | boost.wav
+[  58% ] reimport | bump.wav
+[  60% ] reimport | drift_loop.wav
+[  62% ] reimport | engine_loop.wav
+[  64% ] reimport | mover_track.glb
+[  66% ] reimport | far_vertex.glb
+[  68% ] reimport | failing_unknown_surface.glb
+[  70% ] reimport | asymmetric_track.glb
+[  72% ] reimport | veh_cart_armored.glb
+[  75% ] reimport | veh_bike_war.glb
+[  77% ] reimport | test_track.glb
+TRACK_IMPORT PASS I1 Origin: 777 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'test_track' equals the folder
+TRACK_IMPORT PASS I3 Fields: 772 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 777 nodes and their vertices within +-2000 m; collision extent 228.0 m
+TRACK_IMPORT PASS I5 Ids known: 688 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 3 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 772 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 1442 ground triangles face up
+TRACK_IMPORT PASS I9 Wall normals: 10 wall triangles face a route sample (1015 samples)
+TRACK_IMPORT PASS I10 Required empties: every required empty is present, with contiguous indices
+TRACK_IMPORT PASS I11 Probe: probe at (0.000, 10.000, 0.500) (Blender) hits surface id 0 within 2.0 m
+TRACK_IMPORT PASS I12 Triangle budget: 1452 collision triangles (ground 1442, walls 10); visual 4 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 0 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 778 nodes, none a collision or navigation node
+TRACK_IMPORT PASS I15.input_authoring 37 gate(s), 1 route(s), 37 respawn(s)
+TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+TRACK_IMPORT PASS I15.input_settings valid
+TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+TRACK_IMPORT PASS I15.gate_fields 37 gate(s)
+TRACK_IMPORT PASS I15.next_links 37 link(s)
+TRACK_IMPORT PASS I15.respawn_links 37 gate(s) name a respawn, 37 respawn(s)
+TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+TRACK_IMPORT PASS I15.key_agreement 37 group(s) agree
+TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [] once each
+TRACK_IMPORT PASS I15.gate_sectors 37 sector(s) within 0.010 m
+TRACK_IMPORT PASS I15.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+TRACK_IMPORT PASS I15.areas 1 area(s)
+TRACK_IMPORT PASS I15.routes 1 route(s), 684 sample(s) every 1.000 m, 38 span(s)
+TRACK_IMPORT PASS I15.respawn_progress 37 gate(s): no respawn is ahead of its gate
+TRACK_IMPORT PASS I15.respawn_line 37 gate(s): no respawn lies across the line from its gate
+TRACK_IMPORT PASS I15.respawn_ground 37 respawn(s) on road ground, none on a pad or ramp
+TRACK_IMPORT PASS I15.respawn_clear 37 respawn(s) clear of 1 area(s) and 0 mover(s)
+TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+TRACK_IMPORT PASS I15.respawn_drop 37 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 60.000 m after the line
+TRACK_IMPORT PASS I15.lane_key_separation 0 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
+TRACK_IMPORT PASS I15.fork_lanes 0 fork(s), each with a merge
+TRACK_IMPORT PASS I16 Climbable: 1015 sample steps on drivable routes rise at most 0.000 m (max_step_up 0.5 m, five casts 0.001 m apart); 0 ground triangles over ground_max_slope_deg 26.5 deg and taller than a step, none in a route corridor
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (11.707, 98.221, 0.500) (Blender): 0.549 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (11.413, 97.817, 0.500) (Blender): 0.744 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (11.119, 97.412, 0.500) (Blender): 0.940 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (10.825, 97.008, 0.500) (Blender): 1.006 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (10.531, 96.603, 0.500) (Blender): 1.288 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (10.237, 96.199, 0.500) (Blender): 1.554 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (9.943, 95.794, 0.500) (Blender): 1.795 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (9.649, 95.390, 0.500) (Blender): 2.046 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (9.355, 94.986, 0.500) (Blender): 2.307 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (9.061, 94.581, 0.500) (Blender): 2.247 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (8.767, 94.177, 0.500) (Blender): 1.878 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (8.473, 93.772, 0.500) (Blender): 1.521 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (8.179, 93.368, 0.500) (Blender): 1.178 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (7.885, 92.963, 0.500) (Blender): 0.848 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (169.333, 93.250, 0.500) (Blender): 0.758 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (169.019, 93.639, 0.500) (Blender): 1.027 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (168.705, 94.029, 0.500) (Blender): 1.296 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (168.392, 94.418, 0.500) (Blender): 1.565 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (168.078, 94.807, 0.500) (Blender): 1.833 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: route main line right at (167.764, 95.197, 0.500) (Blender): 2.102 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_IMPORT FAIL I18 Sector coverage and metric: ... and 90 more
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: ... and 42 more
+TRACK_IMPORT RESULT FAIL 110 fail, 0 not assessed, 62 warn
+[  79% ] reimport | castle_circuit.glb
+TRACK_IMPORT PASS I1 Origin: 2174 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'castle_circuit' equals the folder
+TRACK_IMPORT PASS I3 Fields: 2162 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 2174 nodes and their vertices within +-2000 m; collision extent 438.8 m
+TRACK_IMPORT PASS I5 Ids known: 1678 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 11 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 2162 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 60148 ground triangles face up
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 296 at (-86.797, -187.369, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 297 at (-86.808, -187.349, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 298 at (-91.479, -184.126, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 299 at (-91.496, -184.138, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 310 at (-91.483, -175.520, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 311 at (-91.472, -175.542, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 312 at (-86.807, -178.748, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 313 at (-86.790, -178.739, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 352 at (-91.656, -185.273, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 353 at (-91.634, -185.256, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 354 at (-87.534, -188.902, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 355 at (-87.529, -188.925, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 382 at (-86.802, -178.941, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 383 at (-86.819, -178.965, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 416 at (-92.051, -179.525, 8.333) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_rough surface 0 triangle 417 at (-92.068, -179.515, 9.167) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1229 at (26.098, -68.744, 0.360) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1230 at (26.027, -68.734, 1.269) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1231 at (25.885, -68.713, 0.359) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: walls_standard surface 0 triangle 1232 at (25.671, -68.681, 0.358) (Blender): the nearest route sample is behind it (a possibly flipped median face)
+TRACK_IMPORT WARN I9 Wall normals: ... and 2322 more
+TRACK_IMPORT WARN I10 Required empties: no item_box empty
+TRACK_IMPORT PASS I11 Probe: probe at (9.000, -0.000, 2.224) (Blender) hits surface id 0 within 2.0 m
+TRACK_IMPORT PASS I12 Triangle budget: 87351 collision triangles (ground 60148, walls 27203); visual 82 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 5 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 2175 nodes, none a collision or navigation node
+TRACK_IMPORT PASS I15.input_authoring 253 gate(s), 4 route(s), 229 respawn(s)
+TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+TRACK_IMPORT PASS I15.input_settings valid
+TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 5 mover(s)
+TRACK_IMPORT PASS I15.gate_fields 253 gate(s)
+TRACK_IMPORT PASS I15.next_links 256 link(s)
+TRACK_IMPORT PASS I15.respawn_links 253 gate(s) name a respawn, 229 respawn(s)
+TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+TRACK_IMPORT PASS I15.key_agreement 250 group(s) agree
+TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [46, 88, 132, 172, 214, 256, 298, 338, 378] once each
+TRACK_IMPORT PASS I15.gate_sectors 256 sector(s) within 0.010 m
+TRACK_IMPORT PASS I15.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+TRACK_IMPORT PASS I15.areas 0 area(s)
+TRACK_IMPORT PASS I15.routes 4 route(s), 1423 sample(s) every 1.000 m, 9 span(s)
+TRACK_IMPORT PASS I15.respawn_progress 253 gate(s): no respawn is ahead of its gate
+TRACK_IMPORT PASS I15.respawn_line 253 gate(s): no respawn lies across the line from its gate
+TRACK_IMPORT PASS I15.respawn_ground 229 respawn(s) on road ground, none on a pad or ramp
+TRACK_IMPORT PASS I15.respawn_clear 229 respawn(s) clear of 0 area(s) and 5 mover(s)
+TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+TRACK_IMPORT PASS I15.respawn_drop 203 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 35.000 m after the line
+TRACK_IMPORT PASS I15.lane_key_separation 4 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
+TRACK_IMPORT PASS I15.fork_lanes 3 fork(s), each with a merge
+TRACK_IMPORT PASS I16 Climbable: 2564 sample steps on drivable routes rise at most 0.130 m (max_step_up 0.5 m, five casts 0.001 m apart); 3 ground triangles over ground_max_slope_deg 26.5 deg and taller than a step, none in a route corridor
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (28.566, -111.623, 0.500) (Blender): sector 224>225 edge ratio 22.2552 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (29.835, -113.777, 0.500) (Blender): sector 224>225 edge ratio 1.7296 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (30.089, -114.208, 0.500) (Blender): sector 224>225 edge ratio 1.7671 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (30.342, -114.639, 0.500) (Blender): sector 225>226 edge ratio 1.7975 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (30.596, -115.070, 0.500) (Blender): sector 225>226 edge ratio 1.7882 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (25.277, -136.448, 0.500) (Blender): sector 39>40 edge ratio 1.7072 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (28.183, -137.778, 0.500) (Blender): sector 40>41 edge ratio 1.9186 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (31.219, -138.600, 0.500) (Blender): sector 41>42 edge ratio 2.0438 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (31.550, -138.975, 0.500) (Blender): sector 41>42 edge ratio 2.1830 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (31.917, -139.273, 0.500) (Blender): sector 41>42 edge ratio 2.0553 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (33.375, -139.382, 0.500) (Blender): sector 42>43 edge ratio 1.9429 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (33.761, -139.700, 0.500) (Blender): sector 42>43 edge ratio 2.3529 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (34.151, -140.012, 0.500) (Blender): sector 42>43 edge ratio 2.3590 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (34.558, -140.302, 0.500) (Blender): sector 43>44 edge ratio 2.3588 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (34.969, -140.588, 0.500) (Blender): sector 43>44 edge ratio 2.3471 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (35.400, -140.841, 0.500) (Blender): sector 43>44 edge ratio 2.3451 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (35.833, -141.092, 0.500) (Blender): sector 43>44 edge ratio 2.3497 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (36.301, -140.983, 0.500) (Blender): sector 44>45 edge ratio 1.7418 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (36.775, -140.823, 0.500) (Blender): sector 44>45 edge ratio 1.7382 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (37.248, -140.678, 0.500) (Blender): sector 44>45 edge ratio 1.8605 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: ... and 139 more
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2502 warn
+[  81% ] reimport | char_dog_violet.glb
+[  83% ] reimport | char_dog_sunny.glb
+[  85% ] reimport | char_dog_skye.glb
+[  87% ] reimport | char_dog_mascot.glb
+[  89% ] reimport | char_dog_frost.glb
+[  91% ] reimport | char_dog_fern.glb
+[  93% ] reimport | char_dog_cinder.glb
+[  95% ] reimport | char_dog_bolt.glb
+[  97% ] reimport | Finalizando Importação de Recursos...
+[   0% ] reimport | Started (Re)Importando Recursos (47 steps)
+[   0% ] reimport | Executando operações pós-reimportação...

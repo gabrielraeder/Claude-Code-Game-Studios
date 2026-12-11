@@ -1,0 +1,113 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/pipeline/legacy_blend_source_test.gd
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_up_facing_ground_keeps_its_float_corners_under_its_surface_name STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_up_facing_ground_keeps_its_float_corners_under_its_surface_name PASSED 5ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_exactly_vertical_ground_goes_to_visual_not_ground STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_exactly_vertical_ground_goes_to_visual_not_ground PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_down_facing_ground_at_min_area_refuses_as_a_winding_fault STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_down_facing_ground_at_min_area_refuses_as_a_winding_fault PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_down_facing_sliver_under_min_area_stays_ground STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_down_facing_sliver_under_min_area_stays_ground PASSED 5ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_unknown_surface_id_refuses STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_unknown_surface_id_refuses PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_unknown_wall_attribute_refuses STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_unknown_wall_attribute_refuses PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_unknown_probe_surface_refuses STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_unknown_probe_surface_refuses PASSED 3ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_mover_with_surface_or_wall_ids_refuses STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_mover_with_surface_or_wall_ids_refuses PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_route_with_hints_refuses STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_route_with_hints_refuses PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_route_with_speed_caps_refuses STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_route_with_speed_caps_refuses PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_areas_refuse STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_areas_refuse PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_route_attributes_are_written STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_build_source_route_attributes_are_written PASSED 3ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_pose12_is_basis_columns_x_y_z_then_origin STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_pose12_is_basis_columns_x_y_z_then_origin PASSED 4ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_wall_facing_away_from_every_route_goes_to_the_wide_mesh STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_wall_facing_away_from_every_route_goes_to_the_wide_mesh PASSED 5ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_wall_facing_the_route_stays_in_its_mesh STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_wall_facing_the_route_stays_in_its_mesh PASSED 5ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_steep_tall_ground_face_in_a_route_corridor_moves_to_the_slope_wall_mesh STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_steep_tall_ground_face_in_a_route_corridor_moves_to_the_slope_wall_mesh PASSED 5ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_without_the_slope_inputs_no_ground_face_moves STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_without_the_slope_inputs_no_ground_face_moves PASSED 5ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_accepts_exactly_the_listed_moved_face STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_accepts_exactly_the_listed_moved_face FAILED 8ms
+  Report:
+  Expecting:
+ 'FAIL compare.collision_vs_generator the generator bake's 3 triangles (ground 2, walls 1) == the package's 3 ground + wall triangles + 0 Visual vertical faces, triangle for triangle (float32 corners, winding, surface / wall name); 0 unmatched, 1 generator triangles left over; 1 generator ground faces expected on the wall layer (the blend source's slope_walls, I16 slope, story 069 D9)'
+ to start with
+ 'PASS compare.collision_vs_generator the generator bake's 3 triangles (ground 2, walls 1) == the package's 3 ground + wall triangles + 0 Visual vertical faces'	at 'test_compare_accepts_exactly_the_listed_moved_face' in res://tests/unit/pipeline/legacy_blend_source_test.gd:358  Expecting:
+ 'FAIL compare.collision_vs_generator the generator bake's 3 triangles (ground 2, walls 1) == the package's 3 ground + wall triangles + 0 Visual vertical faces, triangle for triangle (float32 corners, winding, surface / wall name); 0 unmatched, 1 generator triangles left over; 1 generator ground faces expected on the wall layer (the blend source's slope_walls, I16 slope, story 069 D9)'
+ do contains
+ '; 0 unmatched, 0 generator triangles left over; 1 generator ground faces expected on the wall layer'	at 'test_compare_accepts_exactly_the_listed_moved_face' in res://tests/unit/pipeline/legacy_blend_source_test.gd:359
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_fails_a_moved_face_the_blend_source_does_not_list STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_fails_a_moved_face_the_blend_source_does_not_list PASSED 7ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_fails_a_planted_extra_moved_face_beside_the_listed_one STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_fails_a_planted_extra_moved_face_beside_the_listed_one PASSED 8ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_fails_a_listed_face_the_package_left_on_the_ground STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_fails_a_listed_face_the_package_left_on_the_ground PASSED 7ms
+
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_fails_a_listed_face_that_is_not_a_generator_ground_face STARTED
+  res://tests/unit/pipeline/legacy_blend_source_test.gd > test_compare_fails_a_listed_face_that_is_not_a_generator_ground_face FAILED 7ms
+  Report:
+  Expecting:
+ 'FAIL compare.collision_vs_generator the generator bake's 3 triangles (ground 2, walls 1) == the package's 3 ground + wall triangles + 0 Visual vertical faces, triangle for triangle (float32 corners, winding, surface / wall name); 0 unmatched, 1 generator triangles left over; 1 generator ground faces expected on the wall layer (the blend source's slope_walls, I16 slope, story 069 D9)'
+ do contains
+ 'is not a generator ground face'	at 'test_compare_fails_a_listed_face_that_is_not_a_generator_ground_face' in res://tests/unit/pipeline/legacy_blend_source_test.gd:387
+
+Statistics: 22 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 241ms
+
+
+Overall Summary: 22 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (22/22)
+Total execution time: 241ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1993/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1993/index.html
+Exit code: 100
+Run dispose test resources
+gdunit exit 100

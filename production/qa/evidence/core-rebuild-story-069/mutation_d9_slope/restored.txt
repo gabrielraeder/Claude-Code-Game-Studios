@@ -1,0 +1,1 @@
+# empty = both files restored byte for byte after the mutants (git diff --stat)

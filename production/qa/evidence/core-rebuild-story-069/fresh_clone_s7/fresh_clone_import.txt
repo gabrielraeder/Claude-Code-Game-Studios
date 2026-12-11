@@ -1,0 +1,11 @@
+clone /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/fc069_052127 at 244e9c1ecab3c85a33c267ab61d36ea7c9d637d3 + working-tree castle .blend/.glb + native dlls
+ M art_src/tracks/castle_circuit.blend
+ M assets/tracks/core/castle_circuit/castle_circuit.glb
+FRESH_CLONE STATE .godot holds: global_script_class_cache.cfg 
+FRESH_CLONE IMPORT import_1_first exit 0
+FRESH_CLONE TRACK castle_circuit PASS TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2502 warn
+FRESH_CLONE TRACK test_track FAIL 1 attributed RESULT lines (TRACK_IMPORT RESULT FAIL 110 fail, 0 not assessed, 62 warn; 99 progress lines in the log), package missing, --import exit 0
+FRESH_CLONE STATE class cache present after the import
+FRESH_CLONE LOAD castle_circuit OK visual=yes
+FRESH_CLONE RESULT FAIL track test_track not baked by one --import (logs /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/fc069_052127.fresh_clone_logs)
+fresh_clone_import exit 1
