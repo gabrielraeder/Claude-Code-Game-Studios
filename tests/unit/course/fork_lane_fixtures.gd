@@ -84,43 +84,44 @@ const CASTLE_CIRCUIT: Array = [
 	]},
 ]
 
-## Dungeon Depths as built by tools/legacy_test_bake.gd: fork 36 has three lanes (links 0, 1, 2), forks 84 and 144 two.
+## Dungeon Depths as built by tools/legacy_test_bake.gd with its D14 checkpoint override (owner decision 2026-12-11:
+## checkpoint index 1 on fork 36's gate, index 8 on the lava_gap merge gate; story 034 lanes/d14): fork 36 has three
+## lanes (links 0, 1, 2), forks 83 and 143 two.
 const DUNGEON_DEPTHS: Array = [
-	{"fork": 36, "merge": 51, "lanes": [
+	{"fork": 36, "merge": 50, "lanes": [
 			[Vector2i(36, 0), Vector2i(37, 0), Vector2i(38, 0), Vector2i(39, 0), Vector2i(40, 0), Vector2i(41, 0),
 				Vector2i(42, 0), Vector2i(43, 0), Vector2i(44, 0), Vector2i(45, 0), Vector2i(46, 0), Vector2i(47, 0),
-				Vector2i(48, 0), Vector2i(49, 0), Vector2i(50, 0)],
-			[Vector2i(36, 1), Vector2i(188, 0), Vector2i(189, 0), Vector2i(190, 0), Vector2i(191, 0), Vector2i(192, 0),
-				Vector2i(193, 0), Vector2i(194, 0), Vector2i(195, 0), Vector2i(196, 0), Vector2i(197, 0), Vector2i(198, 0),
-				Vector2i(199, 0), Vector2i(200, 0), Vector2i(201, 0), Vector2i(202, 0), Vector2i(203, 0)],
-			[Vector2i(36, 2), Vector2i(204, 0), Vector2i(205, 0), Vector2i(206, 0), Vector2i(207, 0), Vector2i(208, 0),
-				Vector2i(209, 0), Vector2i(210, 0), Vector2i(211, 0), Vector2i(212, 0), Vector2i(213, 0), Vector2i(214, 0),
-				Vector2i(215, 0), Vector2i(216, 0), Vector2i(217, 0)],
+				Vector2i(48, 0), Vector2i(49, 0)],
+			[Vector2i(36, 1), Vector2i(186, 0), Vector2i(187, 0), Vector2i(188, 0), Vector2i(189, 0), Vector2i(190, 0),
+				Vector2i(191, 0), Vector2i(192, 0), Vector2i(193, 0), Vector2i(194, 0), Vector2i(195, 0), Vector2i(196, 0),
+				Vector2i(197, 0), Vector2i(198, 0), Vector2i(199, 0), Vector2i(200, 0), Vector2i(201, 0)],
+			[Vector2i(36, 2), Vector2i(202, 0), Vector2i(203, 0), Vector2i(204, 0), Vector2i(205, 0), Vector2i(206, 0),
+				Vector2i(207, 0), Vector2i(208, 0), Vector2i(209, 0), Vector2i(210, 0), Vector2i(211, 0), Vector2i(212, 0),
+				Vector2i(213, 0), Vector2i(214, 0), Vector2i(215, 0)],
 	]},
-	{"fork": 84, "merge": 109, "lanes": [
-			[Vector2i(84, 0), Vector2i(85, 0), Vector2i(86, 0), Vector2i(87, 0), Vector2i(88, 0), Vector2i(89, 0),
-				Vector2i(90, 0), Vector2i(91, 0), Vector2i(92, 0), Vector2i(93, 0), Vector2i(94, 0), Vector2i(95, 0),
-				Vector2i(96, 0), Vector2i(97, 0), Vector2i(98, 0), Vector2i(99, 0), Vector2i(100, 0), Vector2i(101, 0),
-				Vector2i(102, 0), Vector2i(103, 0), Vector2i(104, 0), Vector2i(105, 0), Vector2i(106, 0), Vector2i(107, 0),
-				Vector2i(108, 0)],
-			[Vector2i(84, 1), Vector2i(218, 0), Vector2i(219, 0), Vector2i(220, 0), Vector2i(221, 0), Vector2i(222, 0),
-				Vector2i(223, 0), Vector2i(224, 0), Vector2i(225, 0), Vector2i(226, 0), Vector2i(227, 0), Vector2i(228, 0),
-				Vector2i(229, 0), Vector2i(230, 0), Vector2i(231, 0)],
+	{"fork": 83, "merge": 108, "lanes": [
+			[Vector2i(83, 0), Vector2i(84, 0), Vector2i(85, 0), Vector2i(86, 0), Vector2i(87, 0), Vector2i(88, 0),
+				Vector2i(89, 0), Vector2i(90, 0), Vector2i(91, 0), Vector2i(92, 0), Vector2i(93, 0), Vector2i(94, 0),
+				Vector2i(95, 0), Vector2i(96, 0), Vector2i(97, 0), Vector2i(98, 0), Vector2i(99, 0), Vector2i(100, 0),
+				Vector2i(101, 0), Vector2i(102, 0), Vector2i(103, 0), Vector2i(104, 0), Vector2i(105, 0), Vector2i(106, 0),
+				Vector2i(107, 0)],
+			[Vector2i(83, 1), Vector2i(216, 0), Vector2i(217, 0), Vector2i(218, 0), Vector2i(219, 0), Vector2i(220, 0),
+				Vector2i(221, 0), Vector2i(222, 0), Vector2i(223, 0), Vector2i(224, 0), Vector2i(225, 0), Vector2i(226, 0),
+				Vector2i(227, 0), Vector2i(228, 0), Vector2i(229, 0)],
 	]},
-	{"fork": 144, "merge": 181, "lanes": [
-			[Vector2i(144, 0), Vector2i(145, 0), Vector2i(146, 0), Vector2i(147, 0), Vector2i(148, 0), Vector2i(149, 0),
-				Vector2i(150, 0), Vector2i(151, 0), Vector2i(152, 0), Vector2i(153, 0), Vector2i(154, 0), Vector2i(155, 0),
-				Vector2i(156, 0), Vector2i(157, 0), Vector2i(158, 0), Vector2i(159, 0), Vector2i(160, 0), Vector2i(161, 0),
-				Vector2i(162, 0), Vector2i(163, 0), Vector2i(164, 0), Vector2i(165, 0), Vector2i(166, 0), Vector2i(167, 0),
-				Vector2i(168, 0), Vector2i(169, 0), Vector2i(170, 0), Vector2i(171, 0), Vector2i(172, 0), Vector2i(173, 0),
-				Vector2i(174, 0), Vector2i(175, 0), Vector2i(176, 0), Vector2i(177, 0), Vector2i(178, 0), Vector2i(179, 0),
-				Vector2i(180, 0)],
-			[Vector2i(144, 1), Vector2i(232, 0), Vector2i(233, 0), Vector2i(234, 0), Vector2i(235, 0), Vector2i(236, 0),
-				Vector2i(237, 0), Vector2i(238, 0), Vector2i(239, 0), Vector2i(240, 0), Vector2i(241, 0), Vector2i(242, 0),
-				Vector2i(243, 0), Vector2i(244, 0), Vector2i(245, 0), Vector2i(246, 0), Vector2i(247, 0), Vector2i(248, 0),
-				Vector2i(249, 0), Vector2i(250, 0), Vector2i(251, 0), Vector2i(252, 0), Vector2i(253, 0), Vector2i(254, 0),
-				Vector2i(255, 0), Vector2i(256, 0), Vector2i(257, 0), Vector2i(258, 0), Vector2i(259, 0), Vector2i(260, 0),
-				Vector2i(261, 0), Vector2i(262, 0)],
+	{"fork": 143, "merge": 179, "lanes": [
+			[Vector2i(143, 0), Vector2i(144, 0), Vector2i(145, 0), Vector2i(146, 0), Vector2i(147, 0), Vector2i(148, 0),
+				Vector2i(149, 0), Vector2i(150, 0), Vector2i(151, 0), Vector2i(152, 0), Vector2i(153, 0), Vector2i(154, 0),
+				Vector2i(155, 0), Vector2i(156, 0), Vector2i(157, 0), Vector2i(158, 0), Vector2i(159, 0), Vector2i(160, 0),
+				Vector2i(161, 0), Vector2i(162, 0), Vector2i(163, 0), Vector2i(164, 0), Vector2i(165, 0), Vector2i(166, 0),
+				Vector2i(167, 0), Vector2i(168, 0), Vector2i(169, 0), Vector2i(170, 0), Vector2i(171, 0), Vector2i(172, 0),
+				Vector2i(173, 0), Vector2i(174, 0), Vector2i(175, 0), Vector2i(176, 0), Vector2i(177, 0), Vector2i(178, 0)],
+			[Vector2i(143, 1), Vector2i(230, 0), Vector2i(231, 0), Vector2i(232, 0), Vector2i(233, 0), Vector2i(234, 0),
+				Vector2i(235, 0), Vector2i(236, 0), Vector2i(237, 0), Vector2i(238, 0), Vector2i(239, 0), Vector2i(240, 0),
+				Vector2i(241, 0), Vector2i(242, 0), Vector2i(243, 0), Vector2i(244, 0), Vector2i(245, 0), Vector2i(246, 0),
+				Vector2i(247, 0), Vector2i(248, 0), Vector2i(249, 0), Vector2i(250, 0), Vector2i(251, 0), Vector2i(252, 0),
+				Vector2i(253, 0), Vector2i(254, 0), Vector2i(255, 0), Vector2i(256, 0), Vector2i(257, 0), Vector2i(258, 0),
+				Vector2i(259, 0)],
 	]},
 ]
 

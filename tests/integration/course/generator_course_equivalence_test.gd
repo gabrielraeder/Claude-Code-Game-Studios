@@ -18,26 +18,16 @@ const Docs = preload("res://tests/integration/course/course_fixture_docs.gd")
 ## Story 066 guard: refuses a stale dogworks_core DLL.
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 
-## Retained oracle runs (coordinator decision D8 Q1/Q2), each stamped with its inputs (Oracle.stamp()). HEAD_DIR: the
-## oracle at HEAD (oracle/: normal; oracle_measure/: --measure-despite=lane_key_separation; three_laps/: Castle AC10).
-## D6_DIR: Dungeon on HEAD with only the pre-dc55cef3 builder files (D6_BUILDER_FILES), where Dungeon builds.
-const HEAD_DIR: String = "res://production/qa/evidence/core-rebuild-story-034/lanes/fresh_head"
-const D6_DIR: String = "res://production/qa/evidence/core-rebuild-story-034/lanes/fresh_dungeon_d6"
+## Retained oracle runs (coordinator decision D8 Q1/Q2), each stamped with its inputs (Oracle.stamp()). Owner decision
+## D14 (2026-12-11): both tracks build at HEAD with Dungeon's checkpoint override, so the run of record for both is the
+## D14 run (oracle/: normal; three_laps/: AC10), checked fresh with no accepted differences.
+const D14_DIR: String = "res://production/qa/evidence/core-rebuild-story-034/lanes/d14"
 ## The newest run per track: its oracle directory and its three-laps directory.
-const RUN_DIR: Dictionary = {"castle_circuit": HEAD_DIR + "/oracle", "dungeon_depths": D6_DIR + "/oracle"}
-const THREE_LAPS_RUN_DIR: Dictionary = {"castle_circuit": HEAD_DIR + "/three_laps", "dungeon_depths": D6_DIR + "/three_laps"}
-## Coordinator decision D6: Dungeon's run takes these files from 61d5ab9d (before dc55cef3 added lane_key_separation),
-## path -> their Oracle.stamp() hash there; the freshness guard accepts exactly these differences for that run.
-const D6_BUILDER_FILES: Dictionary = {
-	"res://src/core/course/course_builder.gd": "e9ecc0caeb40fbf8e5df74fe220bc8a56228676cc8aa80659809f4ccce75bb42",
-	"res://src/core/course/course_build_settings.gd": "c526048b4018bfe0dafd89654492dabbb9f317f40a7f9ed43eb0673f0173dc1a",
-	"res://assets/data/core/course_build_settings.tres": "1080999437b9f26ccfe27407d6699ef0a1c056fbc335b961b6c814f28f62c3d2",
-}
-## Per track, the stamp differences its newest run may have.
-const ACCEPTED: Dictionary = {"castle_circuit": {}, "dungeon_depths": D6_BUILDER_FILES}
-## Story-061 tripwire: Dungeon's only FAIL at HEAD is lane_key_separation at these [fork, key gate] pairs (D6). When
-## story 061 changes the course or the check, this list goes red; re-run the oracle and the D6 run, then update it.
-const DUNGEON_LANE_KEY_FAILS: Array = [[36, 38], [36, 188], [36, 204], [144, 175], [144, 260]]
+const RUN_DIR: Dictionary = {"castle_circuit": D14_DIR + "/oracle", "dungeon_depths": D14_DIR + "/oracle"}
+const THREE_LAPS_RUN_DIR: Dictionary = {"castle_circuit": D14_DIR + "/three_laps", "dungeon_depths": D14_DIR + "/three_laps"}
+## Owner decision D14: the checkpoint indices Dungeon's override row moves (index 1 to its hall fork gate, index 8 to its
+## lava_gap merge gate), as recorded in the build's stats line.
+const D14_DUNGEON_INDICES: Array = [1, 8]
 const TRACKS: PackedStringArray = ["castle_circuit", "dungeon_depths"]
 const SOLO_TRACES: PackedStringArray = ["solo_castle_circuit_bike", "solo_castle_circuit_cart", "solo_dungeon_depths_bike",
 		"solo_dungeon_depths_cart"]
@@ -403,9 +393,9 @@ func _json(path: String) -> Dictionary:
 
 
 ## Fails "stale evidence" when the input stamp [param recorded] of retained run [param name] no longer matches the
-## files now (Oracle.stamp()): a changed, added or removed input. [param accepted] (path -> hash) lists the only
-## differences the run may have, each at exactly that hash (D6: the Dungeon run's pre-dc55cef3 builder files).
-func _assert_fresh(name: String, recorded: Dictionary, accepted: Dictionary) -> void:
+## files now (Oracle.stamp()): a changed, added or removed input. No difference is accepted (owner decision D14 retired the
+## D6 run on the pre-dc55cef3 builder files).
+func _assert_fresh(name: String, recorded: Dictionary) -> void:
 	var now: Dictionary = Oracle.stamp()
 	var hint: String = "; re-run tools/course_equivalence.gd (story 034 evidence README, D8 Q1)"
 	assert_bool(recorded.is_empty()).override_failure_message("stale evidence: %s carries no input stamp%s" % [name, hint]).is_false()
@@ -415,16 +405,14 @@ func _assert_fresh(name: String, recorded: Dictionary, accepted: Dictionary) -> 
 	now_keys.sort()
 	assert_array(keys).override_failure_message("stale evidence: %s: the input file set changed%s" % [name, hint]).is_equal(now_keys)
 	for path: String in now.keys():
-		var want: String = str(accepted.get(path, now[path]))
-		var why: String = "the D6 pre-dc55cef3 file" if accepted.has(path) else "the file now"
 		assert_str(str(recorded.get(path, "none"))).override_failure_message(
-				"stale evidence: %s: %s differs from %s%s" % [name, path, why, hint]).is_equal(want)
+				"stale evidence: %s: %s differs from the file now%s" % [name, path, hint]).is_equal(str(now[path]))
 
 
 ## The summary of track [param id]'s newest run, checked fresh.
 func _fresh_summary(id: String) -> Dictionary:
 	var summary: Dictionary = _json(str(RUN_DIR[id]).path_join("summary.json"))
-	_assert_fresh("%s summary.json" % RUN_DIR[id], summary.get("stamp", {}), ACCEPTED[id])
+	_assert_fresh("%s summary.json" % RUN_DIR[id], summary.get("stamp", {}))
 	return summary
 
 
@@ -449,28 +437,85 @@ func test_real_tracks_build_with_no_fail_or_not_assessed() -> void:
 		assert_str(text).not_contains("\nNOT_ASSESSED ")
 
 
-func test_real_tracks_at_head_dungeon_fails_only_lane_key_separation_at_the_story_061_gates() -> void:
-	# Arrange: the HEAD run (no accepted differences).
-	var dir: String = HEAD_DIR.path_join("oracle")
-	var summary: Dictionary = _json(dir.path_join("summary.json"))
-	_assert_fresh("%s summary.json" % dir, summary.get("stamp", {}), {})
-	var text: String = FileAccess.get_file_as_string(ProjectSettings.globalize_path(dir.path_join("dungeon_depths_build.txt")))
-	# Act: every FAIL / NOT_ASSESSED line, and the [fork, key gate] pairs of the lane_key_separation line.
-	var bad: PackedStringArray = PackedStringArray()
-	for line in text.split("\n"):
-		if line.begins_with("FAIL ") or line.begins_with("NOT_ASSESSED "):
-			bad.append(line)
-	var pairs: Array = []
-	var re: RegEx = RegEx.create_from_string("key gate (\\d+) on lane \\d+ of fork (\\d+)")
-	for m: RegExMatch in re.search_all(text):
-		pairs.append([int(m.get_string(2)), int(m.get_string(1))])
+func test_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override() -> void:
+	# Arrange: the D14 run at HEAD (no accepted differences; it replaced the story-061 tripwire).
+	var summary: Dictionary = _fresh_summary("dungeon_depths")
+	var text: String = FileAccess.get_file_as_string(ProjectSettings.globalize_path(
+			str(RUN_DIR["dungeon_depths"]).path_join("dungeon_depths_build.txt")))
+	var stats: Dictionary = summary["tracks"]["dungeon_depths"]["stats"]
+	# Act / Assert: the override was applied (indices 1 and 8) and every CourseBuilder line passes, lane_key_separation
+	# included (Course Data AC1 on Dungeon).
+	var applied: Array = (stats.get("checkpoint_override", []) as Array).map(func(v: Variant) -> int: return int(v))
+	assert_array(applied).is_equal(D14_DUNGEON_INDICES)
+	assert_bool(bool(summary["tracks"]["dungeon_depths"]["build_ok"])).is_true()
+	assert_str(text).contains("\nPASS lane_key_separation ")
+	assert_str(text).not_contains("\nFAIL ")
+	assert_str(text).not_contains("\nNOT_ASSESSED ")
+	# Castle carries no override (its stats have no checkpoint_override key).
+	assert_bool((summary["tracks"]["castle_circuit"]["stats"] as Dictionary).has("checkpoint_override")).is_false()
+
+
+func test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason() -> void:
+	# Arrange
+	var table: Dictionary = _json(Bake.WAIVER_PATH)["legacy_waivers"][Bake.CHECKPOINT_OVERRIDE_KEY]
+	var rows: Array = table.keys().filter(func(k: String) -> bool: return not k.begins_with("_"))
+	# Act / Assert
+	assert_array(rows).is_equal(["dungeon_depths"])
+	var row: Dictionary = table["dungeon_depths"]
+	var keys: Array = (row["set"] as Dictionary).keys().map(func(k: String) -> int: return int(k))
+	keys.sort()
+	assert_array(keys).is_equal(D14_DUNGEON_INDICES)
+	assert_str(str(row["reason"]).strip_edges()).is_not_empty()
+	assert_str(str(row["decision"])).contains("D14")
+	# The table as shipped is well formed: building any track id with it raises no problem.
+	for id in ["castle_circuit", "", "dungeon_depths_fixture"]:
+		assert_str(Bake.checkpoint_doc(Docs.fixture_doc(), id, _json(Bake.WAIVER_PATH)["legacy_waivers"]).problem).is_empty()
+
+
+func test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track() -> void:
+	# Arrange: the shipped table, applied as for Castle (an unlisted track), against the fixture built without the
+	# feature; then a table that does list the track, to show the comparison sees a moved checkpoint.
+	var doc: Dictionary = Docs.fixture_doc()
+	var waivers: Dictionary = _json(Bake.WAIVER_PATH)["legacy_waivers"]
+	var baked: Bake.BakeResult = Bake.bake_doc(doc, _surfaces, _walls)
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, _surfaces, _walls, Bake.PROBE_MAX_DROP)
+	_query = checked.query
+	var cps: Array = doc["checkpoint_s"]
+	var listed: Dictionary = {Bake.CHECKPOINT_OVERRIDE_KEY: {"castle_circuit": {"set": {"0": float(cps[0]) + 3.0},
+			"frozen": {"0": cps[0]}, "reason": "test", "decision": "test"}}}
+	# Act
+	var off: PackedByteArray = _course_bytes(doc, baked)
+	var castle: Bake.CheckpointDoc = Bake.checkpoint_doc(doc, "castle_circuit", waivers)
+	var on: PackedByteArray = _course_bytes(castle.doc, baked)
+	var moved: Bake.CheckpointDoc = Bake.checkpoint_doc(doc, "castle_circuit", listed)
 	# Assert
-	var tripwire: String = "story-061 tripwire: Dungeon's FAIL lines at HEAD changed (%s); re-run the oracle and the D6 run" % [bad]
-	assert_bool(bool(summary["tracks"]["castle_circuit"]["build_ok"])).is_true()
-	assert_bool(bool(summary["tracks"]["dungeon_depths"]["build_ok"])).override_failure_message(tripwire).is_false()
-	assert_int(bad.size()).override_failure_message(tripwire).is_equal(1)
-	assert_str(bad[0] if bad.size() > 0 else "").override_failure_message(tripwire).starts_with("FAIL lane_key_separation ")
-	assert_array(pairs).override_failure_message(tripwire).is_equal(DUNGEON_LANE_KEY_FAILS)
+	assert_str(castle.problem).is_empty()
+	assert_bool(var_to_bytes(castle.doc) == var_to_bytes(doc)).is_true()
+	assert_int(off.size()).is_greater(0)
+	assert_bool(on == off).override_failure_message("the unlisted track's course changed with the override").is_true()
+	assert_str(moved.problem).is_empty()
+	assert_bool(_course_bytes(moved.doc, baked) == off).override_failure_message("a listed row did not move a gate").is_false()
+
+
+## The packed native course (CourseData.pack_native) the oracle authors from [param doc], as bytes; empty when the
+## builder refuses it.
+func _course_bytes(doc: Dictionary, baked: Bake.BakeResult) -> PackedByteArray:
+	var cb: Bake.CourseBuild = Bake.CourseBuild.new()
+	var config: KartPhysicsConfig = KartDataLoader.load_config()
+	var vehicles: Array[VehicleStats] = []
+	for path in [KartDataLoader.CART_PATH, KartDataLoader.BIKE_PATH]:
+		vehicles.append(KartDataLoader.load_vehicle(path, config))
+	var movers: Array[MoverDef] = []
+	movers.assign(baked.data.movers)
+	var ctx: CourseBuildContext = CourseBuildContext.make(_surfaces, vehicles, movers)
+	var settings: CourseBuildSettings = Bake.legacy_settings("")
+	var a: CourseAuthoring = Bake.course_authoring(doc, baked, _query, ctx, settings, cb)
+	if a == null:
+		return PackedByteArray()
+	var result: CourseBuildResult = CourseBuilder.new().build(a, _query, settings, ctx)
+	if not result.ok():
+		return PackedByteArray()
+	return var_to_bytes(result.course.pack_native())
 
 
 func test_real_tracks_solo_traces_within_the_recorded_tolerance() -> void:
@@ -528,11 +573,11 @@ func test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_b
 
 
 func test_real_tracks_three_main_line_laps_give_laps_one_to_four() -> void:
-	# Arrange / Act / Assert: the newest run per track (Castle at HEAD, Dungeon on the D6 builder files), checked fresh.
+	# Arrange / Act / Assert: the D14 run of both tracks at HEAD, checked fresh.
 	for id in TRACKS:
 		var path: String = str(THREE_LAPS_RUN_DIR[id]).path_join("three_laps_%s.json" % id)
 		var res: Dictionary = _json(path)
-		_assert_fresh(path, res.get("stamp", {}), ACCEPTED[id])
+		_assert_fresh(path, res.get("stamp", {}))
 		var laps: Array = (res["crossings"] as Array).map(func(c: Dictionary) -> int: return int(c["lap"]))
 		assert_array(laps).is_equal([1, 2, 3, 4])
 		assert_int(int(res["rejected_crossings"])).is_equal(0)

@@ -19,8 +19,9 @@ extends GdUnitTestSuite
 ##   AC3 Both tracks and broken copies: test_fixture_removed_gate_copy_fails, test_fixture_stripped_gate_copy_passes_the_builder,
 ##       test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes,
 ##       test_castle_passes_every_builder_line_and_fails_only_the_drop_face_slope_in_fresh_retained_output,
-##       test_dungeon_fails_only_lane_key_separation_at_the_story_061_gates_in_fresh_retained_output
-##       (story 069 AC10 re-run: Castle's mesh.slope FAIL and Dungeon's lane_key_separation FAIL are pinned tripwires),
+##       test_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output
+##       (story 069 AC10 re-run: Castle's mesh.slope FAIL is a pinned tripwire; story 034 owner decision D14: Dungeon
+##       builds, and its mesh lines are assessed),
 ##       test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs
 ##   AC4 Regression: test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines
 ## Real-track runs: the collision bake takes about 100 s per track, past the per-test timeout, so (story 026 and 034
@@ -41,17 +42,17 @@ const TOOL_DIR: String = "res://production/qa/evidence/core-rebuild-story-035/to
 const REGRESSION_SH: String = "res://tools/regression.sh"
 const TRACKS: PackedStringArray = ["castle_circuit", "dungeon_depths"]
 ## PASS builder lines of each real track's run of record (story 069 AC10 re-run): Castle every CourseBuilder.CHECK_ORDER
-## line; Dungeon every line but lane_key_separation (story 034 D6, Dungeon's key gates go to story 061).
-const BUILDER_PASS_LINES: Dictionary = {"castle_circuit": 27, "dungeon_depths": 26}
+## line; Dungeon every line too since story 034 owner decision D14 (its checkpoint override, 2026-12-11).
+const BUILDER_PASS_LINES: Dictionary = {"castle_circuit": 27, "dungeon_depths": 27}
 ## Story 069 AC10 measurement on the frozen Castle generator bake: its one FAIL, the 9.620 m drop face at main sample
 ## 767 (story 069 D10/D11: the import puts this face in walls_standard_wide, so the package passes; the generator bake
 ## of the legacy JSON keeps it as ground). A changed FAIL list turns this red: re-run tool/ and AC10.
 const CASTLE_SLOPE_FAIL: String = "FAIL mesh.slope route main sample 767 lateral -9.0 m: ground 85.0 deg steep, the steep run 9.620 m tall"
-## Story-061 tripwire (as generator_course_equivalence_test.gd, story 034 D6): Dungeon's only FAIL is
-## lane_key_separation at these [fork, key gate] pairs. When story 061 changes the course or the check this goes red.
-const DUNGEON_LANE_KEY_FAILS: Array = [[36, 38], [36, 188], [36, 204], [144, 175], [144, 260]]
+## Story 034 owner decision D14 (2026-12-11): Dungeon's WARN lines in the run of record (no FAIL, no NOT_ASSESSED). A
+## changed WARN list turns this red: re-run tool/ and read the new lines before updating them.
+const DUNGEON_WARNS: PackedStringArray = ["mesh.step_up_road", "mesh.main_gate_gap"]
 ## The standing proposal WARN of each real track (the grid stretch between the last main gate and gate 0).
-const STANDING_GAP: Dictionary = {"castle_circuit": "gates 202 -> 0 47.5 m apart", "dungeon_depths": "gates 187 -> 0 51.5 m apart"}
+const STANDING_GAP: Dictionary = {"castle_circuit": "gates 202 -> 0 47.5 m apart", "dungeon_depths": "gates 185 -> 0 51.5 m apart"}
 ## The real-track broken copies: retained file, the exact FAIL line start and RESULT line start of the run of record.
 const BROKEN_COPIES: Array = [
 	["castle_circuit_remove_gate", "\nFAIL builder.next_links gate 1: next 2 is not a gate\n", "RESULT FAIL: track_check_mesh castle_circuit (copy: gate 2 removed),"],
@@ -697,33 +698,30 @@ func test_castle_passes_every_builder_line_and_fails_only_the_drop_face_slope_in
 	assert_bool(codes.contains("%s 1\n" % t)).override_failure_message(codes).is_true()
 
 
-func test_dungeon_fails_only_lane_key_separation_at_the_story_061_gates_in_fresh_retained_output() -> void:
-	# Arrange
+func test_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output() -> void:
+	# Arrange: the generator bake of the frozen Dungeon with its D14 checkpoint override (story 034 owner decision; this
+	# replaced the story-061 lane_key_separation tripwire).
 	var t: String = "dungeon_depths"
 	var codes: String = _read(TOOL_DIR.path_join("exit_codes.txt"))
 	var out: String = _read(TOOL_DIR.path_join("%s.txt" % t))
 	_assert_fresh(t, out, t)
-	# Act: the FAIL lines, and the [fork, key gate] pairs of the lane_key_separation line.
-	var fails: PackedStringArray = PackedStringArray()
-	for line in _bad_lines(out):
-		if line.begins_with("FAIL "):
-			fails.append(line)
-	var pairs: Array = []
-	var re: RegEx = RegEx.create_from_string("key gate (\\d+) on lane \\d+ of fork (\\d+)")
-	for m: RegExMatch in re.search_all(out):
-		pairs.append([int(m.get_string(2)), int(m.get_string(1))])
-	# Assert: every other builder line PASS; the course is refused, so every mesh line is NOT_ASSESSED.
-	var tripwire: String = "story-061 tripwire: Dungeon's FAIL lines changed (%s); re-run tool/ and the story 034 D6 run" % [fails]
-	assert_int(fails.size()).override_failure_message(tripwire).is_equal(1)
-	assert_str(fails[0] if fails.size() > 0 else "").override_failure_message(tripwire).starts_with(
-			"FAIL %s%s " % [Check.BUILDER_PREFIX, CourseBuilder.CHECK_LANE_KEY_SEPARATION])
-	assert_array(pairs).override_failure_message(tripwire).is_equal(DUNGEON_LANE_KEY_FAILS)
+	# Act
+	var bad: PackedStringArray = _bad_lines(out)
+	var warns: PackedStringArray = PackedStringArray()
+	for line in out.split("\n"):
+		if line.begins_with("WARN "):
+			warns.append(line.get_slice(" ", 1))
+	# Assert: every builder line PASS (lane_key_separation included), the mesh lines assessed, no FAIL.
+	assert_int(bad.size()).override_failure_message("Dungeon FAIL / NOT_ASSESSED lines: %s" % [bad]).is_equal(0)
 	assert_int(_count_lines(out, "PASS " + Check.BUILDER_PREFIX)).override_failure_message(t).is_equal(int(BUILDER_PASS_LINES[t]))
-	assert_int(int(BUILDER_PASS_LINES[t])).is_equal(CourseBuilder.CHECK_ORDER.size() - 1)
+	assert_int(int(BUILDER_PASS_LINES[t])).is_equal(CourseBuilder.CHECK_ORDER.size())
+	assert_str(out).contains("\nPASS %s%s " % [Check.BUILDER_PREFIX, CourseBuilder.CHECK_LANE_KEY_SEPARATION])
 	for id: StringName in [Check.CHECK_LOAD, Check.CHECK_STEP_UP, Check.CHECK_SLOPE]:
-		assert_bool(out.contains("\nNOT_ASSESSED %s no course: " % id)).override_failure_message("%s: %s" % [t, id]).is_true()
-	assert_str(out).contains("RESULT FAIL: track_check_mesh %s," % t)
-	assert_bool(codes.contains("%s 1\n" % t)).override_failure_message(codes).is_true()
+		assert_bool(out.contains("\nPASS %s " % id)).override_failure_message("%s: %s not PASS" % [t, id]).is_true()
+	assert_array(Array(warns)).is_equal(Array(DUNGEON_WARNS))
+	assert_str(out).contains("\nWARN %s %s" % [Check.CHECK_MAIN_GATE_GAP, STANDING_GAP[t]])
+	assert_str(out).contains("RESULT PASS: track_check_mesh %s," % t)
+	assert_bool(codes.contains("%s 0\n" % t)).override_failure_message(codes).is_true()
 
 
 func test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs() -> void:
