@@ -1,0 +1,20 @@
+#!/bin/bash
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s10
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+T=res://tests/integration/course/course_sector_coverage_test.gd
+until mkdir $L 2>/dev/null; do sleep 5; done
+cd /c/writechoice/Claude-Code-Game-Studios
+echo start > $O/c_status.txt
+$G --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tools/track_sector_check.gd $T > $O/c_parse.txt 2>&1; echo "parse exit $?" >> $O/c_status.txt
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a $T --ignoreHeadlessMode --continue > $O/c_coverage.txt 2>&1; echo "coverage exit $?" >> $O/c_status.txt
+$G --headless --path . -s res://tools/track_sector_check.gd -- --track=castle_circuit > $O/c_tool_castle.txt 2>&1; echo "tool castle exit $?" >> $O/c_status.txt
+cp tools/track_sector_check.gd $O/track_sector_check.gd.keep
+for m in 1 2 3; do
+  python $O/mut_d13.py $m
+  $G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a $T --ignoreHeadlessMode --continue > $O/c_mut_$m.txt 2>&1; echo "mut $m exit $?" >> $O/c_status.txt
+  cp $O/track_sector_check.gd.keep tools/track_sector_check.gd
+done
+cmp $O/track_sector_check.gd.keep tools/track_sector_check.gd && echo "restored ok" >> $O/c_status.txt
+rmdir $L
+echo done >> $O/c_status.txt

@@ -1,0 +1,792 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/course/course_sector_coverage_test.gd
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric STARTED
+track_sector_check --track=test_track -> exit 0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric PASSED 717ms
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet STARTED
+track_sector_check --track=test_track --limits=user://course_sector_coverage_control_limits.tres -> exit 0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet FAILED 722ms
+  Report:
+  Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+	at 'test_track_sector_check_fails_a_band_the_track_cannot_meet' in res://tests/integration/course/course_sector_coverage_test.gd:63  Expecting:
+ 'TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)'
+ to start with
+ 'TRACK_SECTOR RESULT FAIL test_track'	at 'test_track_sector_check_fails_a_band_the_track_cannot_meet' in res://tests/integration/course/course_sector_coverage_test.gd:64  Expecting:
+ 'Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+'
+ do contains
+ 'TRACK_SECTOR I18 FAIL'	at 'test_track_sector_check_fails_a_band_the_track_cannot_meet' in res://tests/integration/course/course_sector_coverage_test.gd:65  Expecting:
+ 'Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+'
+ do contains
+ 'outside [0.9999, 1.0001]'	at 'test_track_sector_check_fails_a_band_the_track_cannot_meet' in res://tests/integration/course/course_sector_coverage_test.gd:67
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_refuses_limits_that_do_not_validate STARTED
+track_sector_check --track=test_track --limits=user://course_sector_coverage_control_limits.tres -> exit 0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_refuses_limits_that_do_not_validate FAILED 814ms
+  Report:
+  Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+	at 'test_track_sector_check_refuses_limits_that_do_not_validate' in res://tests/integration/course/course_sector_coverage_test.gd:78  Expecting:
+ 'TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)'
+ do contains
+ 'does not validate'	at 'test_track_sector_check_refuses_limits_that_do_not_validate' in res://tests/integration/course/course_sector_coverage_test.gd:79
+
+Statistics: 3 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 2s 287ms
+
+
+Overall Summary: 3 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (3/3)
+Total execution time: 2s 287ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2019/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2019/index.html
+Exit code: 100
+Run dispose test resources

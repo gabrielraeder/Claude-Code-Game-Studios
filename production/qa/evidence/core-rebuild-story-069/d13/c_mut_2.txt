@@ -1,0 +1,1164 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/course/course_sector_coverage_test.gd
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric STARTED
+track_sector_check --track=test_track -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 FAIL route main line right at (11.707, 98.221, 0.500) (Blender): 0.549 m outside sector 5>6 (over sector_outside_max_m 0.5 m) [I18 total: edge road test off (no CollisionQuery), every edge sample tested for (a)]
+TRACK_SECTOR I18 FAIL route main line right at (11.413, 97.817, 0.500) (Blender): 0.744 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.119, 97.412, 0.500) (Blender): 0.940 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.825, 97.008, 0.500) (Blender): 1.006 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.531, 96.603, 0.500) (Blender): 1.288 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.237, 96.199, 0.500) (Blender): 1.554 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.943, 95.794, 0.500) (Blender): 1.795 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.649, 95.390, 0.500) (Blender): 2.046 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.355, 94.986, 0.500) (Blender): 2.307 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.061, 94.581, 0.500) (Blender): 2.247 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.767, 94.177, 0.500) (Blender): 1.878 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.473, 93.772, 0.500) (Blender): 1.521 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.179, 93.368, 0.500) (Blender): 1.178 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.885, 92.963, 0.500) (Blender): 0.848 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (169.333, 93.250, 0.500) (Blender): 0.758 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (169.019, 93.639, 0.500) (Blender): 1.027 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.705, 94.029, 0.500) (Blender): 1.296 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.392, 94.418, 0.500) (Blender): 1.565 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.078, 94.807, 0.500) (Blender): 1.833 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.764, 95.197, 0.500) (Blender): 2.102 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.451, 95.586, 0.500) (Blender): 2.371 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.137, 95.975, 0.500) (Blender): 2.640 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.823, 96.365, 0.500) (Blender): 2.908 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.510, 96.754, 0.500) (Blender): 3.177 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.196, 97.144, 0.500) (Blender): 3.446 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.882, 97.533, 0.500) (Blender): 3.715 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.569, 97.922, 0.500) (Blender): 3.983 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.255, 98.312, 0.500) (Blender): 4.252 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.942, 98.701, 0.500) (Blender): 4.521 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.628, 99.091, 0.500) (Blender): 4.790 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.314, 99.480, 0.500) (Blender): 5.298 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.001, 99.869, 0.500) (Blender): 5.913 m outside sector 13>14 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.687, 100.259, 0.500) (Blender): 6.360 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.373, 100.648, 0.500) (Blender): 6.809 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.060, 101.037, 0.500) (Blender): 7.274 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.746, 101.427, 0.500) (Blender): 7.752 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.432, 101.816, 0.500) (Blender): 7.335 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.119, 102.206, 0.500) (Blender): 6.818 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.805, 102.595, 0.500) (Blender): 6.319 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.491, 102.984, 0.500) (Blender): 5.830 m outside sector 10>11 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.178, 103.374, 0.500) (Blender): 5.355 m outside sector 10>11 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.864, 103.763, 0.500) (Blender): 4.691 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.550, 104.153, 0.500) (Blender): 4.283 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.237, 104.542, 0.500) (Blender): 3.971 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.923, 104.931, 0.500) (Blender): 3.659 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.609, 105.321, 0.500) (Blender): 3.347 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.296, 105.710, 0.500) (Blender): 3.035 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.982, 106.099, 0.500) (Blender): 2.723 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.668, 106.489, 0.500) (Blender): 2.411 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.355, 106.878, 0.500) (Blender): 2.099 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.041, 107.268, 0.500) (Blender): 1.787 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.727, 107.657, 0.500) (Blender): 1.475 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.414, 108.046, 0.500) (Blender): 1.162 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.100, 108.436, 0.500) (Blender): 0.850 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (156.786, 108.825, 0.500) (Blender): 0.538 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.294, 0.028, 0.500) (Blender): 0.553 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.531, 0.468, 0.500) (Blender): 0.800 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.769, 0.908, 0.500) (Blender): 1.047 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.007, 1.348, 0.500) (Blender): 1.294 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.245, 1.787, 0.500) (Blender): 1.541 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.483, 2.227, 0.500) (Blender): 1.788 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.721, 2.667, 0.500) (Blender): 2.035 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.959, 3.107, 0.500) (Blender): 2.281 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.197, 3.547, 0.500) (Blender): 2.528 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.435, 3.986, 0.500) (Blender): 2.775 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.673, 4.426, 0.500) (Blender): 3.258 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.910, 4.866, 0.500) (Blender): 3.624 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.148, 5.306, 0.500) (Blender): 4.014 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.386, 5.745, 0.500) (Blender): 3.858 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.624, 6.185, 0.500) (Blender): 3.433 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.862, 6.625, 0.500) (Blender): 3.037 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.100, 7.065, 0.500) (Blender): 2.556 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.338, 7.505, 0.500) (Blender): 2.271 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.576, 7.944, 0.500) (Blender): 1.986 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.814, 8.384, 0.500) (Blender): 1.701 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.051, 8.824, 0.500) (Blender): 1.416 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.289, 9.264, 0.500) (Blender): 1.131 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.527, 9.703, 0.500) (Blender): 0.846 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.765, 10.143, 0.500) (Blender): 0.561 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.403, -66.230, 0.500) (Blender): 0.521 m outside sector 30>31 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.761, -55.168, 0.500) (Blender): 0.798 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.137, -55.497, 0.500) (Blender): 1.262 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.513, -55.827, 0.500) (Blender): 1.735 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.889, -56.156, 0.500) (Blender): 2.218 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.266, -56.485, 0.500) (Blender): 2.721 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.642, -56.815, 0.500) (Blender): 3.255 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.018, -57.144, 0.500) (Blender): 3.800 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.394, -57.473, 0.500) (Blender): 4.353 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.771, -57.803, 0.500) (Blender): 4.915 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.147, -58.132, 0.500) (Blender): 5.478 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.523, -58.461, 0.500) (Blender): 6.041 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.899, -58.791, 0.500) (Blender): 6.604 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (12.275, -59.120, 0.500) (Blender): 7.167 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (12.652, -59.449, 0.500) (Blender): 7.730 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.028, -59.779, 0.500) (Blender): 8.293 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.404, -60.108, 0.500) (Blender): 8.023 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.780, -60.437, 0.500) (Blender): 7.456 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.156, -60.767, 0.500) (Blender): 6.889 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.533, -61.096, 0.500) (Blender): 6.322 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.909, -61.425, 0.500) (Blender): 5.755 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (15.285, -61.755, 0.500) (Blender): 5.188 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (15.661, -62.084, 0.500) (Blender): 4.621 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.037, -62.413, 0.500) (Blender): 4.059 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.414, -62.743, 0.500) (Blender): 3.507 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.790, -63.072, 0.500) (Blender): 2.964 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.166, -63.401, 0.500) (Blender): 2.435 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.542, -63.731, 0.500) (Blender): 1.945 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.918, -64.060, 0.500) (Blender): 1.463 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (18.295, -64.390, 0.500) (Blender): 0.992 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (18.671, -64.719, 0.500) (Blender): 0.530 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT FAIL test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 8.2935 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric FAILED 719ms
+  Report:
+  Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 FAIL route main line right at (11.707, 98.221, 0.500) (Blender): 0.549 m outside sector 5>6 (over sector_outside_max_m 0.5 m) [I18 total: edge road test off (no CollisionQuery), every edge sample tested for (a)]
+TRACK_SECTOR I18 FAIL route main line right at (11.413, 97.817, 0.500) (Blender): 0.744 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.119, 97.412, 0.500) (Blender): 0.940 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.825, 97.008, 0.500) (Blender): 1.006 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.531, 96.603, 0.500) (Blender): 1.288 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.237, 96.199, 0.500) (Blender): 1.554 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.943, 95.794, 0.500) (Blender): 1.795 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.649, 95.390, 0.500) (Blender): 2.046 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.355, 94.986, 0.500) (Blender): 2.307 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.061, 94.581, 0.500) (Blender): 2.247 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.767, 94.177, 0.500) (Blender): 1.878 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.473, 93.772, 0.500) (Blender): 1.521 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.179, 93.368, 0.500) (Blender): 1.178 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.885, 92.963, 0.500) (Blender): 0.848 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (169.333, 93.250, 0.500) (Blender): 0.758 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (169.019, 93.639, 0.500) (Blender): 1.027 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.705, 94.029, 0.500) (Blender): 1.296 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.392, 94.418, 0.500) (Blender): 1.565 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.078, 94.807, 0.500) (Blender): 1.833 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.764, 95.197, 0.500) (Blender): 2.102 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.451, 95.586, 0.500) (Blender): 2.371 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.137, 95.975, 0.500) (Blender): 2.640 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.823, 96.365, 0.500) (Blender): 2.908 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.510, 96.754, 0.500) (Blender): 3.177 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.196, 97.144, 0.500) (Blender): 3.446 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.882, 97.533, 0.500) (Blender): 3.715 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.569, 97.922, 0.500) (Blender): 3.983 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.255, 98.312, 0.500) (Blender): 4.252 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.942, 98.701, 0.500) (Blender): 4.521 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.628, 99.091, 0.500) (Blender): 4.790 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.314, 99.480, 0.500) (Blender): 5.298 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.001, 99.869, 0.500) (Blender): 5.913 m outside sector 13>14 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.687, 100.259, 0.500) (Blender): 6.360 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.373, 100.648, 0.500) (Blender): 6.809 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.060, 101.037, 0.500) (Blender): 7.274 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.746, 101.427, 0.500) (Blender): 7.752 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.432, 101.816, 0.500) (Blender): 7.335 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.119, 102.206, 0.500) (Blender): 6.818 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.805, 102.595, 0.500) (Blender): 6.319 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.491, 102.984, 0.500) (Blender): 5.830 m outside sector 10>11 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.178, 103.374, 0.500) (Blender): 5.355 m outside sector 10>11 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.864, 103.763, 0.500) (Blender): 4.691 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.550, 104.153, 0.500) (Blender): 4.283 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.237, 104.542, 0.500) (Blender): 3.971 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.923, 104.931, 0.500) (Blender): 3.659 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.609, 105.321, 0.500) (Blender): 3.347 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.296, 105.710, 0.500) (Blender): 3.035 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.982, 106.099, 0.500) (Blender): 2.723 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.668, 106.489, 0.500) (Blender): 2.411 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.355, 106.878, 0.500) (Blender): 2.099 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.041, 107.268, 0.500) (Blender): 1.787 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.727, 107.657, 0.500) (Blender): 1.475 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.414, 108.046, 0.500) (Blender): 1.162 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.100, 108.436, 0.500) (Blender): 0.850 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (156.786, 108.825, 0.500) (Blender): 0.538 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.294, 0.028, 0.500) (Blender): 0.553 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.531, 0.468, 0.500) (Blender): 0.800 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.769, 0.908, 0.500) (Blender): 1.047 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.007, 1.348, 0.500) (Blender): 1.294 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.245, 1.787, 0.500) (Blender): 1.541 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.483, 2.227, 0.500) (Blender): 1.788 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.721, 2.667, 0.500) (Blender): 2.035 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.959, 3.107, 0.500) (Blender): 2.281 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.197, 3.547, 0.500) (Blender): 2.528 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.435, 3.986, 0.500) (Blender): 2.775 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.673, 4.426, 0.500) (Blender): 3.258 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.910, 4.866, 0.500) (Blender): 3.624 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.148, 5.306, 0.500) (Blender): 4.014 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.386, 5.745, 0.500) (Blender): 3.858 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.624, 6.185, 0.500) (Blender): 3.433 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.862, 6.625, 0.500) (Blender): 3.037 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.100, 7.065, 0.500) (Blender): 2.556 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.338, 7.505, 0.500) (Blender): 2.271 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.576, 7.944, 0.500) (Blender): 1.986 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.814, 8.384, 0.500) (Blender): 1.701 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.051, 8.824, 0.500) (Blender): 1.416 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.289, 9.264, 0.500) (Blender): 1.131 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.527, 9.703, 0.500) (Blender): 0.846 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.765, 10.143, 0.500) (Blender): 0.561 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.403, -66.230, 0.500) (Blender): 0.521 m outside sector 30>31 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.761, -55.168, 0.500) (Blender): 0.798 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.137, -55.497, 0.500) (Blender): 1.262 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.513, -55.827, 0.500) (Blender): 1.735 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.889, -56.156, 0.500) (Blender): 2.218 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.266, -56.485, 0.500) (Blender): 2.721 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.642, -56.815, 0.500) (Blender): 3.255 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.018, -57.144, 0.500) (Blender): 3.800 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.394, -57.473, 0.500) (Blender): 4.353 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.771, -57.803, 0.500) (Blender): 4.915 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.147, -58.132, 0.500) (Blender): 5.478 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.523, -58.461, 0.500) (Blender): 6.041 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.899, -58.791, 0.500) (Blender): 6.604 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (12.275, -59.120, 0.500) (Blender): 7.167 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (12.652, -59.449, 0.500) (Blender): 7.730 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.028, -59.779, 0.500) (Blender): 8.293 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.404, -60.108, 0.500) (Blender): 8.023 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.780, -60.437, 0.500) (Blender): 7.456 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.156, -60.767, 0.500) (Blender): 6.889 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.533, -61.096, 0.500) (Blender): 6.322 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.909, -61.425, 0.500) (Blender): 5.755 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (15.285, -61.755, 0.500) (Blender): 5.188 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (15.661, -62.084, 0.500) (Blender): 4.621 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.037, -62.413, 0.500) (Blender): 4.059 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.414, -62.743, 0.500) (Blender): 3.507 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.790, -63.072, 0.500) (Blender): 2.964 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.166, -63.401, 0.500) (Blender): 2.435 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.542, -63.731, 0.500) (Blender): 1.945 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.918, -64.060, 0.500) (Blender): 1.463 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (18.295, -64.390, 0.500) (Blender): 0.992 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (18.671, -64.719, 0.500) (Blender): 0.530 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT FAIL test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 8.2935 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:47  Expecting:
+ 'TRACK_SECTOR RESULT FAIL test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 8.2935 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)'
+ to start with
+ 'TRACK_SECTOR RESULT PASS test_track'	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:48  Expecting:
+ 'TRACK_SECTOR RESULT FAIL test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 8.2935 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)'
+ do contains
+ 'edge samples off the road not tested for (a)'	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:49  Expecting:
+ 'Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 FAIL route main line right at (11.707, 98.221, 0.500) (Blender): 0.549 m outside sector 5>6 (over sector_outside_max_m 0.5 m) [I18 total: edge road test off (no CollisionQuery), every edge sample tested for (a)]
+TRACK_SECTOR I18 FAIL route main line right at (11.413, 97.817, 0.500) (Blender): 0.744 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.119, 97.412, 0.500) (Blender): 0.940 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.825, 97.008, 0.500) (Blender): 1.006 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.531, 96.603, 0.500) (Blender): 1.288 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.237, 96.199, 0.500) (Blender): 1.554 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.943, 95.794, 0.500) (Blender): 1.795 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.649, 95.390, 0.500) (Blender): 2.046 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.355, 94.986, 0.500) (Blender): 2.307 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.061, 94.581, 0.500) (Blender): 2.247 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.767, 94.177, 0.500) (Blender): 1.878 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.473, 93.772, 0.500) (Blender): 1.521 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.179, 93.368, 0.500) (Blender): 1.178 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.885, 92.963, 0.500) (Blender): 0.848 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (169.333, 93.250, 0.500) (Blender): 0.758 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (169.019, 93.639, 0.500) (Blender): 1.027 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.705, 94.029, 0.500) (Blender): 1.296 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.392, 94.418, 0.500) (Blender): 1.565 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.078, 94.807, 0.500) (Blender): 1.833 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.764, 95.197, 0.500) (Blender): 2.102 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.451, 95.586, 0.500) (Blender): 2.371 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.137, 95.975, 0.500) (Blender): 2.640 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.823, 96.365, 0.500) (Blender): 2.908 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.510, 96.754, 0.500) (Blender): 3.177 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.196, 97.144, 0.500) (Blender): 3.446 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.882, 97.533, 0.500) (Blender): 3.715 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.569, 97.922, 0.500) (Blender): 3.983 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.255, 98.312, 0.500) (Blender): 4.252 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.942, 98.701, 0.500) (Blender): 4.521 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.628, 99.091, 0.500) (Blender): 4.790 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.314, 99.480, 0.500) (Blender): 5.298 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.001, 99.869, 0.500) (Blender): 5.913 m outside sector 13>14 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.687, 100.259, 0.500) (Blender): 6.360 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.373, 100.648, 0.500) (Blender): 6.809 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.060, 101.037, 0.500) (Blender): 7.274 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.746, 101.427, 0.500) (Blender): 7.752 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.432, 101.816, 0.500) (Blender): 7.335 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.119, 102.206, 0.500) (Blender): 6.818 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.805, 102.595, 0.500) (Blender): 6.319 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.491, 102.984, 0.500) (Blender): 5.830 m outside sector 10>11 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.178, 103.374, 0.500) (Blender): 5.355 m outside sector 10>11 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.864, 103.763, 0.500) (Blender): 4.691 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.550, 104.153, 0.500) (Blender): 4.283 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.237, 104.542, 0.500) (Blender): 3.971 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.923, 104.931, 0.500) (Blender): 3.659 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.609, 105.321, 0.500) (Blender): 3.347 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.296, 105.710, 0.500) (Blender): 3.035 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.982, 106.099, 0.500) (Blender): 2.723 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.668, 106.489, 0.500) (Blender): 2.411 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.355, 106.878, 0.500) (Blender): 2.099 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.041, 107.268, 0.500) (Blender): 1.787 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.727, 107.657, 0.500) (Blender): 1.475 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.414, 108.046, 0.500) (Blender): 1.162 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.100, 108.436, 0.500) (Blender): 0.850 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (156.786, 108.825, 0.500) (Blender): 0.538 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.294, 0.028, 0.500) (Blender): 0.553 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.531, 0.468, 0.500) (Blender): 0.800 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.769, 0.908, 0.500) (Blender): 1.047 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.007, 1.348, 0.500) (Blender): 1.294 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.245, 1.787, 0.500) (Blender): 1.541 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.483, 2.227, 0.500) (Blender): 1.788 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.721, 2.667, 0.500) (Blender): 2.035 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.959, 3.107, 0.500) (Blender): 2.281 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.197, 3.547, 0.500) (Blender): 2.528 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.435, 3.986, 0.500) (Blender): 2.775 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.673, 4.426, 0.500) (Blender): 3.258 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.910, 4.866, 0.500) (Blender): 3.624 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.148, 5.306, 0.500) (Blender): 4.014 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.386, 5.745, 0.500) (Blender): 3.858 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.624, 6.185, 0.500) (Blender): 3.433 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.862, 6.625, 0.500) (Blender): 3.037 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.100, 7.065, 0.500) (Blender): 2.556 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.338, 7.505, 0.500) (Blender): 2.271 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.576, 7.944, 0.500) (Blender): 1.986 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.814, 8.384, 0.500) (Blender): 1.701 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.051, 8.824, 0.500) (Blender): 1.416 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.289, 9.264, 0.500) (Blender): 1.131 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.527, 9.703, 0.500) (Blender): 0.846 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.765, 10.143, 0.500) (Blender): 0.561 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.403, -66.230, 0.500) (Blender): 0.521 m outside sector 30>31 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.761, -55.168, 0.500) (Blender): 0.798 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.137, -55.497, 0.500) (Blender): 1.262 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.513, -55.827, 0.500) (Blender): 1.735 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.889, -56.156, 0.500) (Blender): 2.218 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.266, -56.485, 0.500) (Blender): 2.721 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.642, -56.815, 0.500) (Blender): 3.255 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.018, -57.144, 0.500) (Blender): 3.800 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.394, -57.473, 0.500) (Blender): 4.353 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.771, -57.803, 0.500) (Blender): 4.915 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.147, -58.132, 0.500) (Blender): 5.478 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.523, -58.461, 0.500) (Blender): 6.041 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.899, -58.791, 0.500) (Blender): 6.604 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (12.275, -59.120, 0.500) (Blender): 7.167 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (12.652, -59.449, 0.500) (Blender): 7.730 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.028, -59.779, 0.500) (Blender): 8.293 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.404, -60.108, 0.500) (Blender): 8.023 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.780, -60.437, 0.500) (Blender): 7.456 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.156, -60.767, 0.500) (Blender): 6.889 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.533, -61.096, 0.500) (Blender): 6.322 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.909, -61.425, 0.500) (Blender): 5.755 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (15.285, -61.755, 0.500) (Blender): 5.188 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (15.661, -62.084, 0.500) (Blender): 4.621 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.037, -62.413, 0.500) (Blender): 4.059 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.414, -62.743, 0.500) (Blender): 3.507 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.790, -63.072, 0.500) (Blender): 2.964 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.166, -63.401, 0.500) (Blender): 2.435 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.542, -63.731, 0.500) (Blender): 1.945 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.918, -64.060, 0.500) (Blender): 1.463 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (18.295, -64.390, 0.500) (Blender): 0.992 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (18.671, -64.719, 0.500) (Blender): 0.530 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT FAIL test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 8.2935 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+'
+ not do contain
+ 'TRACK_SECTOR I18 FAIL'	at 'test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric' in res://tests/integration/course/course_sector_coverage_test.gd:50
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet STARTED
+track_sector_check --track=test_track --limits=user://course_sector_coverage_control_limits.tres -> exit 1
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR limits user://course_sector_coverage_control_limits.tres (not the shipped file)
+TRACK_SECTOR track test_track lap_length 682.637 gates 37
+TRACK_SECTOR gate 0 origin (0.00, 2.00, 0.00) fwd (-0.000, -1.000) width 14.000 group 0 s 0.000 respawn 0
+TRACK_SECTOR gate 1 origin (0.00, 2.00, -92.00) fwd (-0.000, -1.000) width 14.000 group 1 s 92.000 respawn 1
+TRACK_SECTOR gate 2 origin (0.00, 2.00, -96.00) fwd (0.360, -0.933) width 15.208 group 2 s 96.000 respawn 2
+TRACK_SECTOR gate 3 origin (0.00, 2.00, -100.00) fwd (0.493, -0.870) width 16.288 group 3 s 100.000 respawn 3
+TRACK_SECTOR gate 4 origin (3.43, 2.00, -102.06) fwd (0.615, -0.789) width 15.208 group 4 s 104.000 respawn 4
+TRACK_SECTOR gate 5 origin (6.86, 2.00, -104.12) fwd (0.857, -0.514) width 14.000 group 5 s 108.000 respawn 5
+TRACK_SECTOR gate 6 origin (59.07, 2.00, -135.44) fwd (0.857, -0.514) width 14.000 group 6 s 168.887 respawn 6
+TRACK_SECTOR gate 7 origin (62.50, 2.00, -137.50) fwd (0.987, -0.160) width 15.273 group 7 s 172.887 respawn 7
+TRACK_SECTOR gate 8 origin (66.40, 2.00, -136.63) fwd (0.976, 0.217) width 14.000 group 8 s 176.887 respawn 8
+TRACK_SECTOR gate 9 origin (163.29, 2.00, -115.10) fwd (0.976, 0.217) width 14.000 group 9 s 276.131 respawn 9
+TRACK_SECTOR gate 10 origin (167.19, 2.00, -114.24) fwd (0.833, 0.553) width 15.197 group 10 s 280.131 respawn 10
+TRACK_SECTOR gate 11 origin (171.10, 2.00, -113.37) fwd (0.744, 0.668) width 16.266 group 11 s 284.131 respawn 11
+TRACK_SECTOR gate 12 origin (175.00, 2.00, -112.50) fwd (0.668, 0.744) width 17.411 group 12 s 288.131 respawn 12
+TRACK_SECTOR gate 13 origin (175.44, 2.00, -108.52) fwd (0.584, 0.812) width 16.266 group 13 s 292.131 respawn 13
+TRACK_SECTOR gate 14 origin (175.88, 2.00, -104.55) fwd (0.459, 0.888) width 15.197 group 14 s 296.131 respawn 14
+TRACK_SECTOR gate 15 origin (176.33, 2.00, -100.57) fwd (0.110, 0.994) width 14.000 group 15 s 300.131 respawn 15
+TRACK_SECTOR gate 16 origin (186.62, 2.00, -7.95) fwd (0.110, 0.994) width 14.000 group 16 s 393.324 respawn 16
+TRACK_SECTOR gate 17 origin (187.06, 2.00, -3.98) fwd (-0.288, 0.958) width 15.417 group 17 s 397.324 respawn 17
+TRACK_SECTOR gate 18 origin (187.50, 2.00, 0.00) fwd (-0.436, 0.900) width 16.739 group 18 s 401.324 respawn 18
+TRACK_SECTOR gate 19 origin (184.11, 2.00, 2.12) fwd (-0.573, 0.820) width 15.417 group 19 s 405.324 respawn 19
+TRACK_SECTOR gate 20 origin (180.72, 2.00, 4.24) fwd (-0.848, 0.530) width 14.000 group 20 s 409.324 respawn 20
+TRACK_SECTOR gate 21 origin (90.89, 2.00, 60.38) fwd (-0.848, 0.530) width 14.000 group 21 s 515.248 respawn 21
+TRACK_SECTOR gate 22 origin (87.50, 2.00, 62.50) fwd (-0.939, 0.343) width 14.509 group 22 s 519.248 respawn 22
+TRACK_SECTOR gate 23 origin (83.54, 2.00, 63.07) fwd (-0.990, 0.141) width 14.000 group 23 s 523.248 respawn 23
+TRACK_SECTOR gate 24 origin (23.76, 2.00, 71.61) fwd (-0.990, 0.141) width 14.000 group 24 s 583.637 respawn 24
+TRACK_SECTOR gate 25 origin (19.80, 2.00, 72.17) fwd (-0.974, -0.227) width 15.222 group 25 s 587.637 respawn 25
+TRACK_SECTOR gate 26 origin (15.84, 2.00, 72.74) fwd (-0.930, -0.368) width 16.319 group 26 s 591.637 respawn 26
+TRACK_SECTOR gate 27 origin (11.88, 2.00, 73.30) fwd (-0.884, -0.467) width 17.496 group 27 s 595.637 respawn 27
+TRACK_SECTOR gate 28 origin (7.92, 2.00, 73.87) fwd (-0.840, -0.543) width 18.759 group 28 s 599.637 respawn 28
+TRACK_SECTOR gate 29 origin (3.96, 2.00, 74.43) fwd (-0.797, -0.605) width 20.114 group 29 s 603.637 respawn 29
+TRACK_SECTOR gate 30 origin (0.00, 2.00, 75.00) fwd (-0.755, -0.655) width 21.567 group 30 s 607.637 respawn 30
+TRACK_SECTOR gate 31 origin (0.00, 2.00, 71.00) fwd (-0.711, -0.703) width 20.114 group 31 s 611.637 respawn 31
+TRACK_SECTOR gate 32 origin (0.00, 2.00, 67.00) fwd (-0.656, -0.754) width 18.759 group 32 s 615.637 respawn 32
+TRACK_SECTOR gate 33 origin (0.00, 2.00, 63.00) fwd (-0.587, -0.809) width 17.496 group 33 s 619.637 respawn 33
+TRACK_SECTOR gate 34 origin (0.00, 2.00, 59.00) fwd (-0.496, -0.869) width 16.319 group 34 s 623.637 respawn 34
+TRACK_SECTOR gate 35 origin (0.00, 2.00, 55.00) fwd (-0.363, -0.932) width 15.222 group 35 s 627.637 respawn 35
+TRACK_SECTOR gate 36 origin (0.00, 2.00, 51.00) fwd (-0.000, -1.000) width 14.000 group 36 s 631.637 respawn 36
+TRACK_SECTOR authored lines from res://assets/tracks/core/test_track/test_track.glb (as at import)
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -74.500, 0.500) (Blender): sector 30>31 metric 0.9400 outside [0.9999, 1.0001] [I18 total: edge road test off (no CollisionQuery), every edge sample tested for (a)]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -74.000, 0.500) (Blender): sector 30>31 metric 0.9562 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -73.500, 0.500) (Blender): sector 30>31 metric 0.9729 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -73.000, 0.500) (Blender): sector 30>31 metric 0.9900 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -72.500, 0.500) (Blender): sector 30>31 metric 1.0076 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -72.000, 0.500) (Blender): sector 30>31 metric 1.0257 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -71.500, 0.500) (Blender): sector 30>31 metric 1.0442 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -71.000, 0.500) (Blender): sector 30>31 metric 1.0633 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -70.500, 0.500) (Blender): sector 31>32 metric 0.9400 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -70.000, 0.500) (Blender): sector 31>32 metric 0.9562 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -69.500, 0.500) (Blender): sector 31>32 metric 0.9729 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -69.000, 0.500) (Blender): sector 31>32 metric 0.9900 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -68.500, 0.500) (Blender): sector 31>32 metric 1.0076 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -68.000, 0.500) (Blender): sector 31>32 metric 1.0257 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -67.500, 0.500) (Blender): sector 31>32 metric 1.0442 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -67.000, 0.500) (Blender): sector 31>32 metric 1.0633 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -66.500, 0.500) (Blender): sector 32>33 metric 0.9400 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -66.000, 0.500) (Blender): sector 32>33 metric 0.9562 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -65.500, 0.500) (Blender): sector 32>33 metric 0.9729 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -65.000, 0.500) (Blender): sector 32>33 metric 0.9900 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -64.500, 0.500) (Blender): sector 32>33 metric 1.0076 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -64.000, 0.500) (Blender): sector 32>33 metric 1.0257 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -63.500, 0.500) (Blender): sector 32>33 metric 1.0442 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -63.000, 0.500) (Blender): sector 32>33 metric 1.0633 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -62.500, 0.500) (Blender): sector 33>34 metric 0.9400 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -62.000, 0.500) (Blender): sector 33>34 metric 0.9562 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -61.500, 0.500) (Blender): sector 33>34 metric 0.9729 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -61.000, 0.500) (Blender): sector 33>34 metric 0.9900 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -60.500, 0.500) (Blender): sector 33>34 metric 1.0076 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -60.000, 0.500) (Blender): sector 33>34 metric 1.0257 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -59.500, 0.500) (Blender): sector 33>34 metric 1.0442 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -59.000, 0.500) (Blender): sector 33>34 metric 1.0633 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -58.500, 0.500) (Blender): sector 34>35 metric 0.9400 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -58.000, 0.500) (Blender): sector 34>35 metric 0.9562 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -57.500, 0.500) (Blender): sector 34>35 metric 0.9729 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -57.000, 0.500) (Blender): sector 34>35 metric 0.9900 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -56.500, 0.500) (Blender): sector 34>35 metric 1.0076 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -56.000, 0.500) (Blender): sector 34>35 metric 1.0257 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -55.500, 0.500) (Blender): sector 34>35 metric 1.0442 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -55.000, 0.500) (Blender): sector 34>35 metric 1.0633 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -54.500, 0.500) (Blender): sector 35>36 metric 0.9400 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -54.000, 0.500) (Blender): sector 35>36 metric 0.9562 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -53.500, 0.500) (Blender): sector 35>36 metric 0.9729 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -53.000, 0.500) (Blender): sector 35>36 metric 0.9900 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -52.500, 0.500) (Blender): sector 35>36 metric 1.0076 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -52.000, 0.500) (Blender): sector 35>36 metric 1.0257 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -51.500, 0.500) (Blender): sector 35>36 metric 1.0442 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -51.000, 0.500) (Blender): sector 35>36 metric 1.0633 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 92.500, 0.500) (Blender): sector 1>2 metric 1.0624 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 93.000, 0.500) (Blender): sector 1>2 metric 1.0436 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 93.500, 0.500) (Blender): sector 1>2 metric 1.0254 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 94.000, 0.500) (Blender): sector 1>2 metric 1.0075 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 94.500, 0.500) (Blender): sector 1>2 metric 0.9902 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 95.000, 0.500) (Blender): sector 1>2 metric 0.9733 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 95.500, 0.500) (Blender): sector 1>2 metric 0.9568 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 96.000, 0.500) (Blender): sector 1>2 metric 0.9407 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 96.500, 0.500) (Blender): sector 2>3 metric 1.0624 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 97.000, 0.500) (Blender): sector 2>3 metric 1.0436 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 97.500, 0.500) (Blender): sector 2>3 metric 1.0254 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 98.000, 0.500) (Blender): sector 2>3 metric 1.0075 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 98.500, 0.500) (Blender): sector 2>3 metric 0.9902 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 99.000, 0.500) (Blender): sector 2>3 metric 0.9733 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 99.500, 0.500) (Blender): sector 2>3 metric 0.9568 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, 100.000, 0.500) (Blender): sector 2>3 metric 0.9407 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.429, 100.257, 0.500) (Blender): sector 3>4 metric 0.9407 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.857, 100.514, 0.500) (Blender): sector 3>4 metric 0.9568 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (1.286, 100.772, 0.500) (Blender): sector 3>4 metric 0.9733 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (1.715, 101.029, 0.500) (Blender): sector 3>4 metric 0.9902 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (2.144, 101.286, 0.500) (Blender): sector 3>4 metric 1.0075 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (2.572, 101.543, 0.500) (Blender): sector 3>4 metric 1.0254 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (3.001, 101.801, 0.500) (Blender): sector 3>4 metric 1.0436 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (3.430, 102.058, 0.500) (Blender): sector 4>5 metric 1.0624 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (3.859, 102.315, 0.500) (Blender): sector 4>5 metric 0.9407 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (4.287, 102.572, 0.500) (Blender): sector 4>5 metric 0.9568 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (4.716, 102.830, 0.500) (Blender): sector 4>5 metric 0.9733 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (5.145, 103.087, 0.500) (Blender): sector 4>5 metric 0.9902 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (5.574, 103.344, 0.500) (Blender): sector 4>5 metric 1.0075 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (6.002, 103.601, 0.500) (Blender): sector 4>5 metric 1.0254 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (6.431, 103.859, 0.500) (Blender): sector 4>5 metric 1.0436 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (6.860, 104.116, 0.500) (Blender): sector 5>6 metric 1.0624 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (59.167, 135.500, 0.500) (Blender): sector 6>7 metric 1.0168 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (59.596, 135.757, 0.500) (Blender): sector 6>7 metric 1.0618 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (60.025, 136.015, 0.500) (Blender): sector 6>7 metric 1.0419 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (60.453, 136.272, 0.500) (Blender): sector 6>7 metric 1.0225 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (60.882, 136.529, 0.500) (Blender): sector 6>7 metric 1.0037 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (61.311, 136.786, 0.500) (Blender): sector 6>7 metric 0.9854 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (61.739, 137.044, 0.500) (Blender): sector 6>7 metric 0.9676 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (62.168, 137.301, 0.500) (Blender): sector 6>7 metric 0.9503 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (62.610, 137.475, 0.500) (Blender): sector 7>8 metric 0.9342 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (63.099, 137.367, 0.500) (Blender): sector 7>8 metric 0.9410 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (63.587, 137.259, 0.500) (Blender): sector 7>8 metric 0.9580 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (64.075, 137.150, 0.500) (Blender): sector 7>8 metric 0.9756 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (64.563, 137.042, 0.500) (Blender): sector 7>8 metric 0.9936 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (65.051, 136.933, 0.500) (Blender): sector 7>8 metric 1.0122 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (65.539, 136.825, 0.500) (Blender): sector 7>8 metric 1.0312 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (66.027, 136.716, 0.500) (Blender): sector 7>8 metric 1.0508 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (66.515, 136.608, 0.500) (Blender): sector 8>9 metric 1.0532 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (163.646, 115.023, 0.500) (Blender): sector 9>10 metric 1.0474 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (164.134, 114.915, 0.500) (Blender): sector 9>10 metric 1.0480 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (164.622, 114.806, 0.500) (Blender): sector 9>10 metric 1.0298 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (165.110, 114.698, 0.500) (Blender): sector 9>10 metric 1.0121 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (165.598, 114.589, 0.500) (Blender): sector 9>10 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (166.086, 114.481, 0.500) (Blender): sector 9>10 metric 0.9779 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (166.574, 114.372, 0.500) (Blender): sector 9>10 metric 0.9615 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (167.062, 114.264, 0.500) (Blender): sector 9>10 metric 0.9455 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (167.551, 114.155, 0.500) (Blender): sector 10>11 metric 1.0305 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (168.039, 114.047, 0.500) (Blender): sector 10>11 metric 1.0480 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (168.527, 113.939, 0.500) (Blender): sector 10>11 metric 1.0298 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (169.015, 113.830, 0.500) (Blender): sector 10>11 metric 1.0121 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (169.503, 113.722, 0.500) (Blender): sector 10>11 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (169.991, 113.613, 0.500) (Blender): sector 10>11 metric 0.9779 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (170.479, 113.505, 0.500) (Blender): sector 10>11 metric 0.9615 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (170.967, 113.396, 0.500) (Blender): sector 10>11 metric 0.9454 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (171.455, 113.288, 0.500) (Blender): sector 11>12 metric 1.0305 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (171.943, 113.179, 0.500) (Blender): sector 11>12 metric 1.0480 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (172.431, 113.071, 0.500) (Blender): sector 11>12 metric 1.0298 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (172.920, 112.962, 0.500) (Blender): sector 11>12 metric 1.0120 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (173.408, 112.854, 0.500) (Blender): sector 11>12 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (173.896, 112.745, 0.500) (Blender): sector 11>12 metric 0.9779 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (174.384, 112.637, 0.500) (Blender): sector 11>12 metric 0.9615 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (174.872, 112.528, 0.500) (Blender): sector 11>12 metric 0.9455 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.041, 112.133, 0.500) (Blender): sector 12>13 metric 0.9383 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.096, 111.637, 0.500) (Blender): sector 12>13 metric 0.9530 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.151, 111.140, 0.500) (Blender): sector 12>13 metric 0.9692 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.206, 110.643, 0.500) (Blender): sector 12>13 metric 0.9858 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.262, 110.146, 0.500) (Blender): sector 12>13 metric 1.0029 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.317, 109.649, 0.500) (Blender): sector 12>13 metric 1.0204 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.372, 109.152, 0.500) (Blender): sector 12>13 metric 1.0384 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.427, 108.655, 0.500) (Blender): sector 12>13 metric 1.0569 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.482, 108.158, 0.500) (Blender): sector 13>14 metric 0.9732 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.538, 107.661, 0.500) (Blender): sector 13>14 metric 0.9530 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.593, 107.164, 0.500) (Blender): sector 13>14 metric 0.9692 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.648, 106.667, 0.500) (Blender): sector 13>14 metric 0.9859 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.703, 106.170, 0.500) (Blender): sector 13>14 metric 1.0029 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.759, 105.673, 0.500) (Blender): sector 13>14 metric 1.0204 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.814, 105.176, 0.500) (Blender): sector 13>14 metric 1.0384 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.869, 104.679, 0.500) (Blender): sector 13>14 metric 1.0569 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.924, 104.182, 0.500) (Blender): sector 14>15 metric 0.9732 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (175.979, 103.685, 0.500) (Blender): sector 14>15 metric 0.9530 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (176.035, 103.189, 0.500) (Blender): sector 14>15 metric 0.9692 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (176.090, 102.692, 0.500) (Blender): sector 14>15 metric 0.9859 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (176.145, 102.195, 0.500) (Blender): sector 14>15 metric 1.0029 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (176.200, 101.698, 0.500) (Blender): sector 14>15 metric 1.0204 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (176.255, 101.201, 0.500) (Blender): sector 14>15 metric 1.0384 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (176.311, 100.704, 0.500) (Blender): sector 14>15 metric 1.0569 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (176.366, 100.207, 0.500) (Blender): sector 15>16 metric 1.0181 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.636, 7.776, 0.500) (Blender): sector 16>17 metric 1.0292 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.691, 7.279, 0.500) (Blender): sector 16>17 metric 1.0671 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.746, 6.782, 0.500) (Blender): sector 16>17 metric 1.0445 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.802, 6.285, 0.500) (Blender): sector 16>17 metric 1.0226 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.857, 5.788, 0.500) (Blender): sector 16>17 metric 1.0014 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.912, 5.291, 0.500) (Blender): sector 16>17 metric 0.9808 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.967, 4.794, 0.500) (Blender): sector 16>17 metric 0.9609 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.023, 4.297, 0.500) (Blender): sector 16>17 metric 0.9415 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.078, 3.800, 0.500) (Blender): sector 17>18 metric 0.9814 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.133, 3.303, 0.500) (Blender): sector 17>18 metric 1.0671 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.188, 2.806, 0.500) (Blender): sector 17>18 metric 1.0445 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.243, 2.309, 0.500) (Blender): sector 17>18 metric 1.0226 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.299, 1.812, 0.500) (Blender): sector 17>18 metric 1.0014 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.354, 1.315, 0.500) (Blender): sector 17>18 metric 0.9808 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.409, 0.818, 0.500) (Blender): sector 17>18 metric 0.9609 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.464, 0.322, 0.500) (Blender): sector 17>18 metric 0.9415 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (187.350, -0.094, 0.500) (Blender): sector 18>19 metric 0.9251 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.926, -0.359, 0.500) (Blender): sector 18>19 metric 0.9360 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.502, -0.624, 0.500) (Blender): sector 18>19 metric 0.9551 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (186.078, -0.889, 0.500) (Blender): sector 18>19 metric 0.9749 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (185.654, -1.154, 0.500) (Blender): sector 18>19 metric 0.9953 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (185.230, -1.419, 0.500) (Blender): sector 18>19 metric 1.0163 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (184.806, -1.684, 0.500) (Blender): sector 18>19 metric 1.0379 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (184.382, -1.949, 0.500) (Blender): sector 18>19 metric 1.0603 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (183.958, -2.214, 0.500) (Blender): sector 19>20 metric 1.0242 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (183.534, -2.479, 0.500) (Blender): sector 19>20 metric 0.9360 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (183.110, -2.744, 0.500) (Blender): sector 19>20 metric 0.9551 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (182.686, -3.009, 0.500) (Blender): sector 19>20 metric 0.9749 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (182.262, -3.274, 0.500) (Blender): sector 19>20 metric 0.9952 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (181.838, -3.539, 0.500) (Blender): sector 19>20 metric 1.0163 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (181.414, -3.804, 0.500) (Blender): sector 19>20 metric 1.0380 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (180.990, -4.069, 0.500) (Blender): sector 19>20 metric 1.0603 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (180.566, -4.334, 0.500) (Blender): sector 20>21 metric 1.0513 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (90.679, -60.513, 0.500) (Blender): sector 21>22 metric 1.0104 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (90.255, -60.778, 0.500) (Blender): sector 21>22 metric 1.0165 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (89.831, -61.043, 0.500) (Blender): sector 21>22 metric 1.0109 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (89.407, -61.308, 0.500) (Blender): sector 21>22 metric 1.0053 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (88.983, -61.573, 0.500) (Blender): sector 21>22 metric 0.9999 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (88.559, -61.838, 0.500) (Blender): sector 21>22 metric 0.9944 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (88.135, -62.103, 0.500) (Blender): sector 21>22 metric 0.9890 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (87.711, -62.368, 0.500) (Blender): sector 21>22 metric 0.9837 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (87.251, -62.536, 0.500) (Blender): sector 22>23 metric 0.9797 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (86.756, -62.606, 0.500) (Blender): sector 22>23 metric 0.9837 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (86.261, -62.677, 0.500) (Blender): sector 22>23 metric 0.9891 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (85.766, -62.748, 0.500) (Blender): sector 22>23 metric 0.9945 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (85.271, -62.818, 0.500) (Blender): sector 22>23 metric 0.9999 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (84.776, -62.889, 0.500) (Blender): sector 22>23 metric 1.0054 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (84.281, -62.960, 0.500) (Blender): sector 22>23 metric 1.0109 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (83.786, -63.031, 0.500) (Blender): sector 22>23 metric 1.0165 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (83.291, -63.101, 0.500) (Blender): sector 23>24 metric 1.0103 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (23.399, -71.657, 0.500) (Blender): sector 24>25 metric 1.0479 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (22.904, -71.728, 0.500) (Blender): sector 24>25 metric 1.0494 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (22.409, -71.799, 0.500) (Blender): sector 24>25 metric 1.0307 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (21.914, -71.869, 0.500) (Blender): sector 24>25 metric 1.0125 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (21.419, -71.940, 0.500) (Blender): sector 24>25 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (20.924, -72.011, 0.500) (Blender): sector 24>25 metric 0.9775 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (20.429, -72.082, 0.500) (Blender): sector 24>25 metric 0.9607 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (19.934, -72.152, 0.500) (Blender): sector 24>25 metric 0.9444 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (19.439, -72.223, 0.500) (Blender): sector 25>26 metric 1.0299 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (18.944, -72.294, 0.500) (Blender): sector 25>26 metric 1.0494 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (18.449, -72.364, 0.500) (Blender): sector 25>26 metric 1.0307 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (17.954, -72.435, 0.500) (Blender): sector 25>26 metric 1.0125 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (17.459, -72.506, 0.500) (Blender): sector 25>26 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (16.964, -72.577, 0.500) (Blender): sector 25>26 metric 0.9776 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (16.469, -72.647, 0.500) (Blender): sector 25>26 metric 0.9607 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (15.974, -72.718, 0.500) (Blender): sector 25>26 metric 0.9444 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (15.479, -72.789, 0.500) (Blender): sector 26>27 metric 1.0299 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (14.985, -72.859, 0.500) (Blender): sector 26>27 metric 1.0494 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (14.490, -72.930, 0.500) (Blender): sector 26>27 metric 1.0307 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (13.995, -73.001, 0.500) (Blender): sector 26>27 metric 1.0125 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (13.500, -73.071, 0.500) (Blender): sector 26>27 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (13.005, -73.142, 0.500) (Blender): sector 26>27 metric 0.9775 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (12.510, -73.213, 0.500) (Blender): sector 26>27 metric 0.9607 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (12.015, -73.284, 0.500) (Blender): sector 26>27 metric 0.9444 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (11.520, -73.354, 0.500) (Blender): sector 27>28 metric 1.0299 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (11.025, -73.425, 0.500) (Blender): sector 27>28 metric 1.0494 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (10.530, -73.496, 0.500) (Blender): sector 27>28 metric 1.0307 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (10.035, -73.566, 0.500) (Blender): sector 27>28 metric 1.0125 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (9.540, -73.637, 0.500) (Blender): sector 27>28 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (9.045, -73.708, 0.500) (Blender): sector 27>28 metric 0.9775 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (8.550, -73.779, 0.500) (Blender): sector 27>28 metric 0.9607 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (8.055, -73.849, 0.500) (Blender): sector 27>28 metric 0.9443 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (7.560, -73.920, 0.500) (Blender): sector 28>29 metric 1.0299 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (7.065, -73.991, 0.500) (Blender): sector 28>29 metric 1.0494 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (6.570, -74.061, 0.500) (Blender): sector 28>29 metric 1.0307 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (6.075, -74.132, 0.500) (Blender): sector 28>29 metric 1.0125 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (5.580, -74.203, 0.500) (Blender): sector 28>29 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (5.085, -74.274, 0.500) (Blender): sector 28>29 metric 0.9775 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (4.590, -74.344, 0.500) (Blender): sector 28>29 metric 0.9607 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (4.095, -74.415, 0.500) (Blender): sector 28>29 metric 0.9444 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (3.600, -74.486, 0.500) (Blender): sector 29>30 metric 1.0299 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (3.105, -74.556, 0.500) (Blender): sector 29>30 metric 1.0494 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (2.610, -74.627, 0.500) (Blender): sector 29>30 metric 1.0307 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (2.115, -74.698, 0.500) (Blender): sector 29>30 metric 1.0125 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (1.620, -74.769, 0.500) (Blender): sector 29>30 metric 0.9948 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (1.125, -74.839, 0.500) (Blender): sector 29>30 metric 0.9776 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.630, -74.910, 0.500) (Blender): sector 29>30 metric 0.9607 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.135, -74.981, 0.500) (Blender): sector 29>30 metric 0.9444 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line centre at (0.000, -75.000, 0.500) (Blender): sector 29>30 metric 0.9341 outside [0.9999, 1.0001]
+TRACK_SECTOR I18 FAIL route main line right at (11.707, 98.221, 0.500) (Blender): 0.549 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.413, 97.817, 0.500) (Blender): 0.744 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.119, 97.412, 0.500) (Blender): 0.940 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.825, 97.008, 0.500) (Blender): 1.006 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.531, 96.603, 0.500) (Blender): 1.288 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.237, 96.199, 0.500) (Blender): 1.554 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.943, 95.794, 0.500) (Blender): 1.795 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.649, 95.390, 0.500) (Blender): 2.046 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.355, 94.986, 0.500) (Blender): 2.307 m outside sector 3>4 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.061, 94.581, 0.500) (Blender): 2.247 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.767, 94.177, 0.500) (Blender): 1.878 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.473, 93.772, 0.500) (Blender): 1.521 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.179, 93.368, 0.500) (Blender): 1.178 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.885, 92.963, 0.500) (Blender): 0.848 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (169.333, 93.250, 0.500) (Blender): 0.758 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (169.019, 93.639, 0.500) (Blender): 1.027 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.705, 94.029, 0.500) (Blender): 1.296 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.392, 94.418, 0.500) (Blender): 1.565 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (168.078, 94.807, 0.500) (Blender): 1.833 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.764, 95.197, 0.500) (Blender): 2.102 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.451, 95.586, 0.500) (Blender): 2.371 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (167.137, 95.975, 0.500) (Blender): 2.640 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.823, 96.365, 0.500) (Blender): 2.908 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.510, 96.754, 0.500) (Blender): 3.177 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (166.196, 97.144, 0.500) (Blender): 3.446 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.882, 97.533, 0.500) (Blender): 3.715 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.569, 97.922, 0.500) (Blender): 3.983 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (165.255, 98.312, 0.500) (Blender): 4.252 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.942, 98.701, 0.500) (Blender): 4.521 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.628, 99.091, 0.500) (Blender): 4.790 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.314, 99.480, 0.500) (Blender): 5.298 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (164.001, 99.869, 0.500) (Blender): 5.913 m outside sector 13>14 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.687, 100.259, 0.500) (Blender): 6.360 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.373, 100.648, 0.500) (Blender): 6.809 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (163.060, 101.037, 0.500) (Blender): 7.274 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.746, 101.427, 0.500) (Blender): 7.752 m outside sector 12>13 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.432, 101.816, 0.500) (Blender): 7.335 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (162.119, 102.206, 0.500) (Blender): 6.818 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.805, 102.595, 0.500) (Blender): 6.319 m outside sector 11>12 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.491, 102.984, 0.500) (Blender): 5.830 m outside sector 10>11 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (161.178, 103.374, 0.500) (Blender): 5.355 m outside sector 10>11 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.864, 103.763, 0.500) (Blender): 4.691 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.550, 104.153, 0.500) (Blender): 4.283 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (160.237, 104.542, 0.500) (Blender): 3.971 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.923, 104.931, 0.500) (Blender): 3.659 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.609, 105.321, 0.500) (Blender): 3.347 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (159.296, 105.710, 0.500) (Blender): 3.035 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.982, 106.099, 0.500) (Blender): 2.723 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.668, 106.489, 0.500) (Blender): 2.411 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.355, 106.878, 0.500) (Blender): 2.099 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (158.041, 107.268, 0.500) (Blender): 1.787 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.727, 107.657, 0.500) (Blender): 1.475 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.414, 108.046, 0.500) (Blender): 1.162 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (157.100, 108.436, 0.500) (Blender): 0.850 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (156.786, 108.825, 0.500) (Blender): 0.538 m outside sector 8>9 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.294, 0.028, 0.500) (Blender): 0.553 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.531, 0.468, 0.500) (Blender): 0.800 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (173.769, 0.908, 0.500) (Blender): 1.047 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.007, 1.348, 0.500) (Blender): 1.294 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.245, 1.787, 0.500) (Blender): 1.541 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.483, 2.227, 0.500) (Blender): 1.788 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.721, 2.667, 0.500) (Blender): 2.035 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (174.959, 3.107, 0.500) (Blender): 2.281 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.197, 3.547, 0.500) (Blender): 2.528 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.435, 3.986, 0.500) (Blender): 2.775 m outside sector 20>21 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.673, 4.426, 0.500) (Blender): 3.258 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (175.910, 4.866, 0.500) (Blender): 3.624 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.148, 5.306, 0.500) (Blender): 4.014 m outside sector 18>19 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.386, 5.745, 0.500) (Blender): 3.858 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.624, 6.185, 0.500) (Blender): 3.433 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (176.862, 6.625, 0.500) (Blender): 3.037 m outside sector 17>18 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.100, 7.065, 0.500) (Blender): 2.556 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.338, 7.505, 0.500) (Blender): 2.271 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.576, 7.944, 0.500) (Blender): 1.986 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (177.814, 8.384, 0.500) (Blender): 1.701 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.051, 8.824, 0.500) (Blender): 1.416 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.289, 9.264, 0.500) (Blender): 1.131 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.527, 9.703, 0.500) (Blender): 0.846 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (178.765, 10.143, 0.500) (Blender): 0.561 m outside sector 15>16 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.403, -66.230, 0.500) (Blender): 0.521 m outside sector 30>31 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (7.761, -55.168, 0.500) (Blender): 0.798 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.137, -55.497, 0.500) (Blender): 1.262 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.513, -55.827, 0.500) (Blender): 1.735 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (8.889, -56.156, 0.500) (Blender): 2.218 m outside sector 33>34 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.266, -56.485, 0.500) (Blender): 2.721 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (9.642, -56.815, 0.500) (Blender): 3.255 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.018, -57.144, 0.500) (Blender): 3.800 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.394, -57.473, 0.500) (Blender): 4.353 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (10.771, -57.803, 0.500) (Blender): 4.915 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.147, -58.132, 0.500) (Blender): 5.478 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.523, -58.461, 0.500) (Blender): 6.041 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (11.899, -58.791, 0.500) (Blender): 6.604 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (12.275, -59.120, 0.500) (Blender): 7.167 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (12.652, -59.449, 0.500) (Blender): 7.730 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.028, -59.779, 0.500) (Blender): 8.293 m outside sector 32>33 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.404, -60.108, 0.500) (Blender): 8.023 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (13.780, -60.437, 0.500) (Blender): 7.456 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.156, -60.767, 0.500) (Blender): 6.889 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.533, -61.096, 0.500) (Blender): 6.322 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (14.909, -61.425, 0.500) (Blender): 5.755 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (15.285, -61.755, 0.500) (Blender): 5.188 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (15.661, -62.084, 0.500) (Blender): 4.621 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.037, -62.413, 0.500) (Blender): 4.059 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.414, -62.743, 0.500) (Blender): 3.507 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (16.790, -63.072, 0.500) (Blender): 2.964 m outside sector 27>28 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.166, -63.401, 0.500) (Blender): 2.435 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.542, -63.731, 0.500) (Blender): 1.945 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (17.918, -64.060, 0.500) (Blender): 1.463 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (18.295, -64.390, 0.500) (Blender): 0.992 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 FAIL route main line right at (18.671, -64.719, 0.500) (Blender): 0.530 m outside sector 26>27 (over sector_outside_max_m 0.5 m)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.281, 129.933, 0.500) (Blender): sector 7>8 edge ratio 3.2031 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (64.769, 129.825, 0.500) (Blender): sector 7>8 edge ratio 3.4048 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.215, 109.195, 0.500) (Blender): sector 9>10 edge ratio 1.7105 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.703, 109.086, 0.500) (Blender): sector 9>10 edge ratio 2.4279 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.030, 108.747, 0.500) (Blender): sector 9>10 edge ratio 2.1615 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.298, 108.326, 0.500) (Blender): sector 10>11 edge ratio 2.2967 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.397, 100.913, 0.500) (Blender): sector 14>15 edge ratio 2.1853 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.449, 100.416, 0.500) (Blender): sector 14>15 edge ratio 2.8656 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.500, 99.918, 0.500) (Blender): sector 14>15 edge ratio 3.0204 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.162, 108.263, 0.500) (Blender): sector 9>10 edge ratio 2.6460 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (162.650, 108.159, 0.500) (Blender): sector 9>10 edge ratio 2.9838 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (163.139, 108.054, 0.500) (Blender): sector 10>11 edge ratio 2.7276 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (169.997, 101.227, 0.500) (Blender): sector 14>15 edge ratio 1.9151 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.258, 100.844, 0.500) (Blender): sector 14>15 edge ratio 2.2025 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.313, 100.347, 0.500) (Blender): sector 14>15 edge ratio 2.3879 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (170.369, 99.850, 0.500) (Blender): sector 15>16 edge ratio 2.2997 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.714, 6.682, 0.500) (Blender): sector 16>17 edge ratio 4.0874 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.986, 6.304, 0.500) (Blender): sector 16>17 edge ratio 2.4974 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.551, 1.897, 0.500) (Blender): sector 19>20 edge ratio 3.5871 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.132, 1.626, 0.500) (Blender): sector 19>20 edge ratio 3.8650 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (179.975, 6.594, 0.500) (Blender): sector 16>17 edge ratio 3.6579 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (180.022, 6.096, 0.500) (Blender): sector 16>17 edge ratio 3.4172 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.660, 1.551, 0.500) (Blender): sector 19>20 edge ratio 1.7880 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (178.236, 1.286, 0.500) (Blender): sector 19>20 edge ratio 2.6549 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.812, 1.021, 0.500) (Blender): sector 19>20 edge ratio 2.8114 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (177.388, 0.756, 0.500) (Blender): sector 20>21 edge ratio 2.2705 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.529, -64.711, 0.500) (Blender): sector 24>25 edge ratio 2.1228 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.034, -64.781, 0.500) (Blender): sector 24>25 edge ratio 3.1808 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.539, -64.852, 0.500) (Blender): sector 24>25 edge ratio 3.0109 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (12.460, -66.149, 0.500) (Blender): sector 28>29 edge ratio 1.7676 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.848, -52.465, 0.500) (Blender): sector 35>36 edge ratio 1.8986 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.756, -51.974, 0.500) (Blender): sector 35>36 edge ratio 1.8993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.665, -51.482, 0.500) (Blender): sector 35>36 edge ratio 1.9000 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (4.574, -50.990, 0.500) (Blender): sector 36>0 edge ratio 1.8826 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.564, -67.313, 0.500) (Blender): sector 24>25 edge ratio 1.8159 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (22.064, -67.292, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.565, -67.270, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (21.065, -67.248, 0.500) (Blender): sector 24>25 edge ratio 1.8158 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -52.215, 0.500) (Blender): sector 35>36 edge ratio 1.7235 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.715, 0.500) (Blender): sector 35>36 edge ratio 3.0198 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender): sector 35>36 edge ratio 3.1904 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
+TRACK_SECTOR RESULT FAIL test_track 4636 samples; main metric 0.9251..1.0671 (bounds 0.9999..1.0001, along the authored line; 0 main samples located in main's lane at a fork); outside max 8.2935 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet PASSED 728ms
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_refuses_limits_that_do_not_validate STARTED
+track_sector_check --track=test_track --limits=user://course_sector_coverage_control_limits.tres -> exit 2
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_SECTOR RESULT FAIL usage: --limits user://course_sector_coverage_control_limits.tres does not validate: TrackImportLimits.sector_metric_min 1.0001 and sector_metric_max 1.1 must bracket 1
+
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_refuses_limits_that_do_not_validate PASSED 737ms
+
+Statistics: 3 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 2s 214ms
+
+
+Overall Summary: 3 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (3/3)
+Total execution time: 2s 214ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2020/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2020/index.html
+Exit code: 100
+Run dispose test resources

@@ -1,0 +1,14 @@
+import sys
+p='tools/track_sector_check.gd'
+s=open(p,encoding='utf-8',newline='').read()
+m=sys.argv[1]
+if m=='1':  # tool ignores --limits (always the shipped file)
+    a='			limits_path = a.substr(9)'
+    assert s.count(a)==1; s=s.replace(a,'			limits_path = TrackImportLimits.CORE_PATH')
+if m=='2':  # tool without the package query (no D12 road test)
+    a='c, "", loaded.query)'
+    assert s.count(a)==1; s=s.replace(a,'c, "", null)')
+if m=='3':  # tool walks the baked routes (no authored lines from the .glb)
+    a='	var authoring: CourseAuthoring = authored_lines(track)'
+    assert s.count(a)==1; s=s.replace(a,'	var authoring: CourseAuthoring = null')
+open(p,'w',encoding='utf-8',newline='').write(s)

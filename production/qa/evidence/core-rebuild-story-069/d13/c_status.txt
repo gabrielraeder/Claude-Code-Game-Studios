@@ -1,0 +1,9 @@
+start
+parse exit 0
+coverage exit 0
+tool castle exit 0
+mut 1 exit 100
+mut 2 exit 100
+mut 3 exit 100
+restored ok
+done
