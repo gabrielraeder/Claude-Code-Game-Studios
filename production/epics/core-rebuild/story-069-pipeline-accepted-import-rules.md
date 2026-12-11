@@ -119,7 +119,7 @@
 **Required evidence**: `tests/integration/pipeline/castle_import_rules_test.gd` -- must exist and pass, with the unit suites above; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-069/`
 **Index**: `production/qa/evidence/core-rebuild-story-069/README.md` (per-AC table, decisions D6-D13, gates, mutation, open risks, own calls)
 **Tests**: `tests/integration/pipeline/castle_import_rules_test.gd`, `tests/unit/pipeline/legacy_track_waivers_test.gd`, `tests/unit/pipeline/import_checks_i9_i16_test.gd`, `tests/unit/pipeline/import_check_i18_test.gd`, `tests/unit/pipeline/legacy_blend_source_test.gd`, `tests/unit/course/course_builder_lane_key_test.gd`, `tests/integration/pipeline/exporter_round_trip_test.gd`, `tests/integration/pipeline/castle_bootstrap_test.gd`, `tests/integration/course/course_sector_coverage_test.gd`, `tests/integration/course/mesh_track_check_test.gd`, `tests/integration/race/castle_circuit_laps_test.gd`
-**Status**: [x] Created (gates at 66766412: unit 1629/0, integration suites green, regression 8/11 attributed; remaining mutants and the item_net re-run pending)
+**Status**: [x] Created (gates at 66766412: unit 1629/0, integration suites green, regression 8/11 attributed; item_net re-run PASS twice; 24 mutants, 24 killed; README `production/qa/evidence/core-rebuild-story-069/README.md`)
 
 ---
 

@@ -65,8 +65,10 @@ Regression (`gates/regression.txt`): 8/11 PASS, RESULT FAIL, attributed:
 - track_check_mesh castle_circuit: FAIL mesh.slope main 767 on the frozen generator bake (the face moved by D11 is still
   ground there). Expected.
 - track_check_mesh dungeon_depths: FAIL lane_key_separation (story 034 D6, goes to story 061). Expected.
-- item_net_test: 1/2 clients agreed on hits. Re-run 1 PASS (`gates/item_net_rerun/run1.txt`, exit 0).
-  pending: gates/item_net_rerun/ (run 2).
+- item_net_test: 1/2 clients agreed on hits. Re-run at c4c97260: run 1 PASS (`gates/item_net_rerun/run1.txt`, exit 0); run 2 killed by a session restart
+  (partial `run2.txt`); run 3 PASS (`run3.txt`, exit 0). Story 069 changed no item or network code
+  (`diff_stat_069.txt`: only story 034's d2b66f0e in `native/src/course/`, which the legacy game does not load), so the
+  gates failure is an intermittent result of the check, not a 069 regression.
 - trace compare vs golden PASS: golden 49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged.
 
 regression.sh was not loosened.
@@ -85,9 +87,9 @@ Every mutant was applied, the named suite run (gdunit exit 100), and the file re
 | `d13/` | 3 | 3 | 1 tool ignores --limits -> `test_track_sector_check_fails_a_band_the_track_cannot_meet`, `test_track_sector_check_refuses_limits_that_do_not_validate`; 2 no query and 3 baked routes not authored lines -> `test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric` |
 | `ac9_castle_rules/` | 2 | 2 | 1 planted I18 FAIL line -> `test_ac9_run_of_record_result_is_pass_with_no_fail_or_not_assessed`; 2 first-corner PASS reads 30.000 m -> `test_ac9_each_accepted_rule_has_its_pass_line` |
 | `ac10_ac8/` | 2 | 2 | M1 margin ignored -> `test_branch_key_gate_clear_at_a_small_margin_fails_at_the_2_m_margin`; M2 fork_lanes never WARNs -> `test_fork_ending_at_two_line_gates_warns_fork_lanes_in_a_built_course` |
-| `mutation_remaining/` (AC1, AC2, AC4, AC5, AC7) | 5 | pending | pending: mutation_remaining/, gates/item_net_rerun/ |
+| `mutation_remaining/` (AC1, AC2, AC4, AC5, AC7) | 5 | 5 | AC1 empty reason accepted -> `test_bad_entries_each_refuse_with_a_line_naming_the_entry`; AC2 waivers not applied -> `test_first_corner_waiver_applies_only_that_field_to_its_track`; AC4 cast offset 0 -> `test_i16_five_casts_pass_a_single_point_miss_that_one_cast_fails`; AC5 slope limit +10 deg -> `test_i16_slope_30_deg_ramp_1_m_tall_in_the_corridor_fails`; AC7 POLY corners off -> `test_make_fixtures_reproduces_the_committed_fixtures`, `test_exporter_cli_exports_the_saved_blend_identically` (`mutants.txt`) |
 
-Existing total: 19 mutants, 19 killed.
+Total: 24 mutants, 24 killed, every source file restored (`git diff --quiet` and `cmp`).
 
 ## Open risks
 
