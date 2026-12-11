@@ -181,6 +181,8 @@ func _run() -> int:
 			continue
 		track_sum["lap_length_built"] = runtime.lap_length()
 		track_sum["lap_length_golden"] = float(doc["main_length"])
+		# ADR-0004 v3.5 section 4 Lanes: the native lane table, [gate, link] pairs (tests/unit/course/fork_lane_fixtures.gd).
+		track_sum["fork_lanes"] = plain_lanes(runtime.fork_lanes())
 		var dir: DirAccess = DirAccess.open(golden_dir)
 		var files: PackedStringArray = dir.get_files() if dir != null else PackedStringArray()
 		for f in files:
@@ -205,6 +207,21 @@ func _run() -> int:
 
 
 ## True when every id of [param ids] is in RELAXABLE.
+## CourseRuntime.fork_lanes() with every sector as a [gate, link] pair (JSON-friendly; the as_plain shape of
+## tests/unit/course/fork_lane_fixtures.gd).
+static func plain_lanes(table: Array) -> Array:
+	var out: Array = []
+	for f: Dictionary in table:
+		var lanes: Array = []
+		for lane: Array in f["lanes"]:
+			var l: Array = []
+			for v: Vector2i in lane:
+				l.append([v.x, v.y])
+			lanes.append(l)
+		out.append({"fork": int(f["fork"]), "merge": int(f["merge"]), "lanes": lanes})
+	return out
+
+
 static func _relaxable(ids: PackedStringArray) -> bool:
 	for i in ids:
 		if not RELAXABLE.has(i):

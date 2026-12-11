@@ -11,6 +11,8 @@ extends GdUnitTestSuite
 
 const Bake = preload("res://tools/legacy_test_bake.gd")
 const Oracle = preload("res://tools/course_equivalence.gd")
+## Shared fork-lane tables (ADR-0004 v3.5 section 4 Lanes).
+const FL = preload("res://tests/unit/course/fork_lane_fixtures.gd")
 ## Story 066 guard: refuses a stale dogworks_core DLL.
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 
@@ -53,6 +55,13 @@ const DRIVE_STEP: float = 0.4
 ## The branch drive starts this far (m) up main before the fork and ends this far past the merge.
 const DRIVE_LEAD: float = 15.0
 const FIXTURE_S_TOL: float = 0.05
+## Branch drive, fork mouth (coordinator decision D3, story 034): the largest outside (m) of main's corridor at the tick
+## the cursor leaves main. Derived, not tuned: main's corridor on the back straight is the band |z - 2R| <= the main gate
+## half width, whose outside is 1-Lipschitz in position; ADR-0004 step 2b moves the cursor on the first tick that outside
+## is > 0 (a tie with C keeps C), and the tick before it was 0, so at the switch it is at most one tick's travel.
+const SWITCH_OUTSIDE_MAX: float = DRIVE_STEP
+## Float compare for "main's outside is 0" (m); not tuning.
+const OUTSIDE_EPS: float = 1e-4
 ## gate_s of a gate against the oracle's frozen s (m) on the flat fixture.
 const GATE_S_TOL: float = 0.01
 
@@ -183,6 +192,28 @@ func _build() -> Bake.CourseBuild:
 ## and returns the largest |s - frozen s|, the frozen s lerped per segment from [param s_pts] (one per point, unwrapped).
 ## _worst_at says where.
 func _drive_error(cb: Bake.CourseBuild, pts: PackedVector2Array, s_pts: PackedFloat64Array) -> float:
+	var worst: float = 0.0
+	var ticks: Array[Dictionary] = _drive_ticks(cb, pts, s_pts)
+	var lap: float = _runtime.lap_length()
+	for t: Dictionary in ticks:
+		var e: float = absf(Oracle.wrap_m(float(t["s"]) - float(t["frozen"]), lap))
+		if e > worst:
+			worst = e
+			_worst_at = _tick_text(t)
+	return worst
+
+
+## One line for a failure message about tick [param t] of _drive_ticks.
+static func _tick_text(t: Dictionary) -> String:
+	var q: Vector2 = t["q"]
+	return "tick %d (%.2f, %.2f): s %.3f, expected s %.3f, distance %.3f, gate %d link %d, off course %s" % [int(t["tick"]), q.x,
+			q.y, float(t["s"]), float(t["frozen"]), float(t["distance"]), int(t["gate"]), int(t["link"]), t["off"]]
+
+
+## The drive of _drive_error, one Dictionary per progress call: tick, q (Vector2), frozen (the expected s lerped from
+## [param s_pts]), s, distance, gate, link, off (off course). Leaves the runtime in _runtime.
+func _drive_ticks(cb: Bake.CourseBuild, pts: PackedVector2Array, s_pts: PackedFloat64Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	var course: CourseData = cb.result.course
 	assert_str(str(CourseRuntime.validate_packed(course.pack_native()))).is_empty()
 	_runtime = CourseRuntime.create(course.pack_native())
@@ -191,8 +222,6 @@ func _drive_error(cb: Bake.CourseBuild, pts: PackedVector2Array, s_pts: PackedFl
 	assert_str(_runtime.reload_config(tuning.pack_native())).is_empty()
 	var p: CourseProgress = CourseProgress.new()
 	assert_bool(_runtime.init_grid_progress(p, 0)).is_true()
-	var lap: float = _runtime.lap_length()
-	var worst: float = 0.0
 	var last: Vector3 = Vector3(pts[0].x, 0.0, pts[0].y)
 	assert_bool(_runtime.relocate_search(p, last)).is_true()
 	var tick: int = 0
@@ -206,14 +235,22 @@ func _drive_error(cb: Bake.CourseBuild, pts: PackedVector2Array, s_pts: PackedFl
 			_runtime.progress(p, pos, pos.distance_to(last), true, tick, 0)
 			last = pos
 			tick += 1
-			var fs: float = lerpf(s_pts[i], s_pts[i + 1], f)
-			var e: float = absf(Oracle.wrap_m(p.get_s() - fs, lap))
-			if e > worst:
-				worst = e
-				_worst_at = "point %d + %.2f m (%.2f, %.2f): s %.3f, frozen s %.3f, gate %d link %d, off course %s" % [i, k, q.x, q.y,
-						p.get_s(), fs, p.get_gate(), p.get_link(), p.is_off_course()]
+			out.append({"tick": tick - 1, "q": q, "frozen": lerpf(s_pts[i], s_pts[i + 1], f), "s": p.get_s(),
+					"distance": p.get_distance(), "gate": p.get_gate(), "link": p.get_link(), "off": p.is_off_course()})
 			k += DRIVE_STEP
-	return worst
+	return out
+
+
+## Half width (m) of the main gates on the back straight between the branch mouths: main's corridor there is the band
+## |z - 2R| <= this.
+static func _back_straight_main_half(cb: Bake.CourseBuild) -> float:
+	var course: CourseData = cb.result.course
+	var half: float = INF
+	for g in course.gate_count():
+		var o: Vector3 = course.gate_xform[g].origin
+		if cb.gate_route[g] == "main" and absf(o.z - 2.0 * RADIUS) < HALF_WIDTH and o.x > BRANCH_TO and o.x < BRANCH_FROM:
+			half = minf(half, course.gate_half[g].x)
+	return half
 
 
 # --- in-process: the fixture -----------------------------------------------------------------------------------------
@@ -279,7 +316,14 @@ func test_fixture_main_line_drive_follows_frozen_s() -> void:
 	assert_float(worst).override_failure_message("worst %.3f m at %s" % [worst, _worst_at]).is_less_equal(FIXTURE_S_TOL)
 
 
-func test_fixture_branch_drive_from_main_follows_the_linear_branch_s() -> void:
+## Coordinator decision D3 (2026-12-11, story 034; TD-029): the expectation follows the accepted ADR-0004 v3.5 step 2b.
+## Past the fork mouth the branch and main overlap for about 10 m: both corridors contain the kart, main's outside is 0,
+## and a tie keeps C, so the cursor stays on main there and s is main's s (the frozen code switched at the mouth; the old
+## expectation, linear branch s from the mouth, failed at 0.766 m in that overlap). So: (1) while the cursor is on main,
+## main's corridor contains the kart, s follows main's s and distance follows s, continuous and non-decreasing; (2) the
+## switch happens at the edge of the overlap, main's outside in (0, SWITCH_OUTSIDE_MAX]; (3) from the switch on, s is the
+## linear branch s within FIXTURE_S_TOL (0.05 m, not loosened), through the merge and DRIVE_LEAD past it.
+func test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s() -> void:
 	# Arrange
 	var cb: Bake.CourseBuild = _build()
 	var branch: PackedVector2Array = _branch_points()
@@ -293,10 +337,71 @@ func test_fixture_branch_drive_from_main_follows_the_linear_branch_s() -> void:
 		s_pts.append(s_in + float(cum[i]) / float(cum[cum.size() - 1]) * span)
 	pts.append(Vector2(BRANCH_TO - DRIVE_LEAD, 2.0 * RADIUS))
 	s_pts.append(_back_s(BRANCH_TO) + DRIVE_LEAD)
+	var main_half: float = _back_straight_main_half(cb)
 	# Act
-	var worst: float = _drive_error(cb, pts, s_pts)
+	var ticks: Array[Dictionary] = _drive_ticks(cb, pts, s_pts)
+	var lap: float = _runtime.lap_length()
 	# Assert
-	assert_float(worst).override_failure_message("worst %.3f m at %s" % [worst, _worst_at]).is_less_equal(FIXTURE_S_TOL)
+	assert_float(main_half).is_less(INF)
+	var sw: int = -1
+	for i in ticks.size():
+		if cb.gate_route[int(ticks[i]["gate"])] == "bulge":
+			sw = i
+			break
+	assert_int(sw).override_failure_message("the cursor never left main").is_greater(0)
+	if sw <= 0:
+		return
+	# (1) The overlap: every tick before the switch.
+	var offset: float = float(ticks[0]["distance"]) - float(ticks[0]["s"])
+	var worst_out: float = 0.0
+	var worst_main: float = 0.0
+	var worst_drift: float = 0.0
+	var drops: int = 0
+	var where: String = ""
+	for i in sw:
+		var t: Dictionary = ticks[i]
+		var q: Vector2 = t["q"]
+		worst_out = maxf(worst_out, _main_outside(q, main_half))
+		var e: float = absf(Oracle.wrap_m(float(t["s"]) - _back_s(q.x), lap))
+		if e > worst_main:
+			worst_main = e
+			where = _tick_text(t)
+		worst_drift = maxf(worst_drift, absf(float(t["distance"]) - float(t["s"]) - offset))
+		if i > 0 and float(t["distance"]) < float(ticks[i - 1]["distance"]):
+			drops += 1
+	assert_float(worst_out).override_failure_message("cursor on main with main's outside %.3f m" % worst_out).is_less_equal(OUTSIDE_EPS)
+	assert_float(worst_main).override_failure_message("main s off by %.3f m at %s" % [worst_main, where]).is_less_equal(FIXTURE_S_TOL)
+	assert_float(worst_drift).override_failure_message("distance left s by %.3f m" % worst_drift).is_less_equal(FIXTURE_S_TOL)
+	assert_int(drops).override_failure_message("distance decreased on %d ticks" % drops).is_equal(0)
+	# (2) The switch, at the edge of the overlap.
+	var out_sw: float = _main_outside(ticks[sw]["q"], main_half)
+	assert_float(out_sw).override_failure_message("switch at %s, main outside %.3f m" % [_tick_text(ticks[sw]), out_sw]).is_greater(0.0)
+	assert_float(out_sw).override_failure_message("switch at %s, main outside %.3f m" % [_tick_text(ticks[sw]), out_sw]) \
+			.is_less_equal(SWITCH_OUTSIDE_MAX)
+	# (3) From the switch on: the linear branch s, then main s past the merge.
+	var worst: float = 0.0
+	for i in range(sw, ticks.size()):
+		var e: float = absf(Oracle.wrap_m(float(ticks[i]["s"]) - float(ticks[i]["frozen"]), lap))
+		if e > worst:
+			worst = e
+			where = _tick_text(ticks[i])
+	assert_float(worst).override_failure_message("worst %.3f m at %s" % [worst, where]).is_less_equal(FIXTURE_S_TOL)
+	print("D3 branch drive: switch at %s, main outside %.4f m; overlap ticks %d" % [_tick_text(ticks[sw]), out_sw, sw])
+
+
+## Outside (m) of main's corridor on the back straight at [param q].
+static func _main_outside(q: Vector2, main_half: float) -> float:
+	return maxf(0.0, absf(q.y - 2.0 * RADIUS) - main_half)
+
+
+func test_fixture_native_fork_lanes_match_the_shared_fixture() -> void:
+	# Arrange
+	var cb: Bake.CourseBuild = _build()
+	# Act
+	_runtime = CourseRuntime.create(cb.result.course.pack_native())
+	# Assert
+	assert_object(_runtime).is_not_null()
+	assert_array(FL.as_plain(_runtime.fork_lanes())).is_equal(FL.as_plain(FL.FIXTURE_STADIUM))
 
 
 # --- retained real-track outputs ---------------------------------------------------------------------------------------
@@ -325,6 +430,16 @@ func test_real_tracks_solo_traces_within_the_recorded_tolerance() -> void:
 	for trace in SOLO_TRACES:
 		var res: Dictionary = _json(ORACLE_DIR.path_join("%s.json" % trace))
 		assert_float(float(res["max_norm_m"])).is_less_equal(tol)
+
+
+func test_real_tracks_native_fork_lanes_match_the_shared_fixture() -> void:
+	# Arrange
+	var summary: Dictionary = _json(ORACLE_DIR.path_join("summary.json"))
+	var expected: Dictionary = {"castle_circuit": FL.CASTLE_CIRCUIT, "dungeon_depths": FL.DUNGEON_DEPTHS}
+	# Act / Assert: the oracle writes CourseRuntime.fork_lanes() of each built track.
+	for id in TRACKS:
+		assert_bool(summary["tracks"][id].has("fork_lanes")).is_true()
+		assert_array(FL.plain_from_json(summary["tracks"][id].get("fork_lanes", []))).is_equal(FL.as_plain(expected[id]))
 
 
 func test_real_tracks_lap_counts_match_exactly() -> void:
