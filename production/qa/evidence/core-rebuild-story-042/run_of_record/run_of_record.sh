@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Story 042 run of record: blend source -> .blend -> export + import -> compare (waived, shipped) -> audit (+ planted
+# Story 042 run of record: blend source -> .blend -> export + import -> compare (accepted, shipped, waived) -> audit (+ planted
 # copy). Writes every output beside this script; tests/integration/pipeline/castle_bootstrap_test.gd reads them.
 # Godot steps run inside the shared Godot lock (LOCK, the story agents' lock directory; unset = no lock).
 # Usage: bash production/qa/evidence/core-rebuild-story-042/run_of_record/run_of_record.sh
@@ -32,7 +32,7 @@ lock
 bash tools/track_build.sh castle_circuit > "$SCRATCH/track_build.body" 2>&1; rc=$?; rc_of track_build $rc
 { stamp; cat "$SCRATCH/track_build.body"; } > "$OUT/track_build.txt"
 cp .godot/track_build/castle_circuit.import.log "$OUT/castle_circuit.import.log"
-for s in waived shipped; do
+for s in accepted shipped waived; do
 	"$G" --headless --path . -s res://tools/legacy_blend_compare.gd -- --settings=$s > "$OUT/compare_$s.txt" 2>&1; rc_of compare_$s $?
 done
 unlock

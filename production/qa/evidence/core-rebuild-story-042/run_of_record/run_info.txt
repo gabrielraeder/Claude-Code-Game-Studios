@@ -1,5 +1,6 @@
-# run_of_record 2026-12-11 14:10:49 HEAD 0099dd135fe614adc86d6583849b294d9370cac5
- M art_src/tracks/castle_circuit.blend
- M src/pipeline/track_checks_bake.gd
+# run_of_record 2026-12-11 15:56:11 HEAD 564f15c916d4c8f898635c22aeb087117f823a87 (downstream re-run: track_build, compare, audit after git restore of the re-saved .blend; blend_source and legacy_to_blend from the full run before)
+ M tests/integration/pipeline/castle_bootstrap_test.gd
+ M tools/blender/legacy_blend_audit.py
+ M tools/legacy_blend_compare.gd
  M tools/parity/parity_config.json
 ?? art_src/tracks/castle_circuit.blend1

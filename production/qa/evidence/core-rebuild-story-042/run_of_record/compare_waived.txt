@@ -1,7 +1,6 @@
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
-# stamp tool=25b46fd6e08bc0ccc1a548a64a33981fb886320c032d6f1e08a7ef47f6802964 glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4 source=7dc1c0057f6b7f92cd7501a24aa292d07a54843552aa68652fd778ca816c35b3 generator_course=522be4000cbab3da23e977b29fd2a5aab42b02d86ddbb99549d0469c7503fa49 generator_collision=ff16e799276abc403c7ad6ace8f68097350208f27017d2d110ec4a67319074bf inputs=ae322c9e7b686a5bf8ce2bed6d0a79cfd431d00058b012a37d39d774c0a25f88 settings=waived
-PASS measure settings waived: first_corner_min_m 35.000 (MEASUREMENT, no package is written)
+# stamp tool=c7d00f75d54c136b3c5cf30589fa0ea6b68d652d3847b8e94de6a43e7feed207 glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4 source=7dc1c0057f6b7f92cd7501a24aa292d07a54843552aa68652fd778ca816c35b3 generator_course=522be4000cbab3da23e977b29fd2a5aab42b02d86ddbb99549d0469c7503fa49 generator_collision=ff16e799276abc403c7ad6ace8f68097350208f27017d2d110ec4a67319074bf inputs=ae322c9e7b686a5bf8ce2bed6d0a79cfd431d00058b012a37d39d774c0a25f88 settings=waived
 OBSERVE bake.TRACK_IMPORT PASS I1 Origin: 2174 nodes carry a kk_layer that matches their contents
 OBSERVE bake.TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'castle_circuit' equals the folder
 OBSERVE bake.TRACK_IMPORT PASS I3 Fields: 2162 course nodes match the schema
@@ -86,6 +85,7 @@ OBSERVE bake.TRACK_IMPORT WARN I18 Sector coverage and metric: route main line l
 OBSERVE bake.TRACK_IMPORT WARN I18 Sector coverage and metric: route main line left at (37.248, -140.678, 0.500) (Blender): sector 44>45 edge ratio 1.8605 (over sector_edge_metric_warn 1.7)
 OBSERVE bake.TRACK_IMPORT WARN I18 Sector coverage and metric: ... and 139 more
 OBSERVE bake.TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2503 warn
+PASS measure settings waived: first_corner_min_m 35.000 (MEASUREMENT, no package is written)
 PASS compare.gates 253 gates: largest difference origin 0.0000 m, axis 0.0000, half-size 0.0000 m, s 0.0000 m (tolerance 3.22 m), basis 0.0280 deg (limit 0.10 deg); groups, keys, respawns and links identical; lap_length +0.0000 m
 PASS compare.routes 4 routes matched by id: largest sample position / span end difference 0.0000 m, s_main difference 0.0000 m (tolerance 3.22 m); kind, closed, branch_type, min_speed, min_boost, lane_count and lane offsets identical; main 1147 samples: position 0.0000 m (sample -1), s_main 0.0000 m; village_lane 104 samples: position 0.0000 m (sample -1), s_main 0.0000 m; drawbridge 119 samples: position 0.0000 m (sample -1), s_main 0.0000 m; secret_passage 53 samples: position 0.0000 m (sample -1), s_main 0.0000 m
 PASS compare.surface_spans 9 spans: kinds and surface ids (span_ref) identical
@@ -114,4 +114,4 @@ PASS mirrored.mesh.slope 23394 ground hits are at most 22.1 deg steep against th
 PASS mirrored.mesh.key_groups 9 key groups besides group 0 [46, 88, 132, 172, 214, 256, 298, 338, 378] (at least 3)
 WARN mirrored.mesh.main_gate_gap gates 202 -> 0 47.5 m apart; the main gate chain has 203 gates but 206 gates stand on the main line; 3 are not checked; the proposal asks for at most 25.0 m (Course Data AC5, proposal 3.5.1)
 PASS mirrored.mesh.main_gate_turn 203 main gates, consecutive gates turn at most 26.3 deg (limit 45.0 deg)
-RESULT PASS: 0 fail, 0 not assessed (0 tolerated mesh.slope line(s), story 035 design)
+RESULT PASS: 0 fail, 0 not assessed
