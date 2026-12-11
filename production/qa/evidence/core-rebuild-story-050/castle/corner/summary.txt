@@ -1,0 +1,66 @@
+Core-rebuild story 050, Castle corner contact (owner decision 2026-12-11): RESULT MISS. Per the brief, stopped here: nothing fixed.
+The failing test is left uncommitted in tests/integration/race/castle_race_tick_order_test.gd (two new cases at the end).
+
+Run: 2026-12-11, Godot 4.8-beta3 console, debug dogworks_core DLL, HEAD 86f86824 + the uncommitted test.
+  gdUnit: -s, --remote-debug tcp://127.0.0.1:24690, -a res://tests/integration/race/castle_race_tick_order_test.gd --continue
+  run.txt (ANSI stripped, miss lines moved to misses.txt), parse.txt (parse check exit 0).
+  Result: 7 cases, 5 earlier Castle cases PASSED, the 2 new cases FAILED (exit 100).
+
+Window and reach (armored_cart, the RaceMain default):
+  window W = RaceSim.debug_contact_window() = 2 * max(bump_half_length + bump_radius) + broadphase_margin = 2*1.35 + 2.0 = 4.700 m
+  reach    = W - broadphase_margin = 2.700 m (largest centre distance at which two karts can touch)
+  height   = |dy| <= bump_max_height_diff 1.200 m
+  lap      = 1145.875 m
+
+1) Analytic sweep (test_castle_corner_sweep_finds_no_pair_within_contact_reach_outside_the_broadphase_window)
+  Poses: every main, branch and cut route, 0.5 m along, 0.5 m across, from -min(clear_left, half_left + lost_distance)
+  to +min(clear_right, half_right + lost_distance), lifted 0.5 m along the route up. Unmirrored only.
+  Key: native CourseRuntime: sector_of, relocate_search, progress(p, pos, 0, safe=true), skip if off course,
+  key = fposmod(get_distance(), lap): the instant key RaceSim.place gives.
+  Pairs: xz distance <= reach and |dy| <= 1.2; dkey = wrapped |key_a - key_b|; miss = dkey > W.
+    points            104412 on course (2921 swept poses off course, skipped)
+    pairs checked     6359837
+    misses            78286 pairs, 5383 points with a miss, 12 sites (miss points grouped >= 15 m apart)
+    worst dkey        28.248 m against W 4.700 m (6.0x)
+  Miss sites (worst pair per site; gate = CourseProgress gate of a / of b; miss points within 15 m):
+    0 gate 234/52   a (62.514, 0.560, 140.873) key 242.096  b (64.359, 0.556, 142.618) key 270.344  dist 2.540  dkey 28.248   515
+    1 gate 131/247  a (-92.749, 8.500, 188.372) key 704.501 b (-91.740, 8.500, 185.919) key 732.130 dist 2.653  dkey 27.630  1319
+    2 gate 145/249  a (-85.006, 8.500, 174.549) key 784.881 b (-86.412, 8.500, 176.613) key 759.308 dist 2.497  dkey 25.573   616
+    3 gate 54/236   a (78.094, 0.500, 142.513) key 283.503  b (75.626, 0.539, 141.439) key 259.323  dist 2.692  dkey 24.179  1088
+    4 gate 31/224   a (28.144, 0.500, 111.395) key 166.707  b (29.074, 0.500, 113.885) key 181.389  dist 2.658  dkey 14.682   739
+    5 gate 136/138  a (-106.047, 5.891, 167.455) key 734.311 b (-105.193, 5.763, 164.908) key 743.336 dist 2.686 dkey 9.024   644
+    6 gate 197/198  a (-53.947, 1.081, 11.188) key 1073.436 b (-51.593, 1.733, 9.891) key 1081.527 dist 2.689  dkey 8.091    574
+    7 gate 221/116  a (-47.913, 5.116, 256.202) key 613.122 b (-50.571, 5.196, 256.379) key 619.664 dist 2.664  dkey 6.542    340
+    8 gate 97/204   a (37.060, 5.082, 230.030) key 523.150  b (34.845, 5.058, 231.552) key 529.251  dist 2.688  dkey 6.101    459
+    9 gate 129/130  a (-111.104, 8.500, 205.346) key 697.500 b (-113.114, 8.500, 203.555) key 703.295 dist 2.693 dkey 5.795   63
+   10 gate 184/185  a (-25.956, 3.920, 46.899) key 1004.522 b (-26.979, 3.287, 44.403) key 1009.472 dist 2.697 dkey 4.950    18
+   11 gate 58/57    a (95.216, 0.503, 158.231) key 304.328  b (92.940, 0.500, 156.805) key 299.554  dist 2.686  dkey 4.774     5
+  Where the two gate numbers are far apart (234/52, 131/247, 145/249, 54/236, 31/224, 221/116, 97/204) the keys are
+  still only 6-28 m apart, so those gate ids are not in key order there (likely branch or cut gates beside the main road;
+  not investigated). Adjacent gate pairs (136/138, 197/198, 129/130, 184/185, 58/57) are plain tight corners.
+  The coverage WARN sectors from the Castle run (246>247, 145>146, 56>57, 224>225, 131>132) match sites 1, 2, 3/11 and 4
+  by gate id.
+  misses.txt: per miss point its worst pair (site, both poses, distance, dkey, window), largest first, 3000 of 5383 lines.
+
+2) Runtime cross-check (test_castle_corner_sites_broadphase_matches_all_pairs)
+  Two identical all-local 12-kart races run to go_tick (180) inclusive with zero inputs, one with debug_set_broadphase(false).
+  Per top-5 site: the largest-dkey pair at least 0.3 m inside reach within 7.5 m of the site; RaceSim.place slots 0 and 1
+  in both races (facing along b - a, y up), then 2 ticks, comparing debug_contact_hits and snapshots each tick.
+    site gate  a                         b                         dist   sweep dkey  runtime dkey  hits fast/brute per tick
+    0    234   (63.141, 0.559, 141.104)  (65.156, 0.555, 142.378)  2.384  28.158      28.158        181: 0/1, 182: 0/1
+    1    131   (-92.749, 8.500, 188.372) (-91.904, 8.500, 186.205) 2.326  26.774      26.300        183: 0/1, 184: 0/1
+    2    249   (-86.249, 8.500, 176.289) (-85.006, 8.500, 174.549) 2.138  24.672      24.271        185: 0/1, 186: 0/1
+    3    53    (71.478, 0.545, 142.575)  (69.116, 0.549, 142.239)  2.386  25.896      25.896        187: 0/1, 188: 0/0
+    4    31    (28.144, 0.500, 111.395)  (28.451, 0.500, 113.760)  2.385  14.136      13.481        189: 0/1, 190: 0/1
+  Every site: the all-pairs race hits, the broadphase race does not (0 hits), and the snapshots then differ
+  (sites 0, 1, 3, 4 on the second tick). The miss is real at run time, not only in the sweep.
+
+Limits
+  - The sweep and the runtime places measure the instant (relocated) key. In a race the key is smoothed
+    (course_tables smooth_distance: per-tick change capped at 1.95 * moved + 0.03 m), so a driving kart's key can lag the
+    instant key; the in-race gap at these sites can be smaller or larger than measured here. Not measured.
+  - Unmirrored only. Lateral sampling stops at min(clear, half + lost_distance); route sample frames are lerped between
+    samples. Pair distance is xz with a world-y height limit (the narrow phase uses kart a's up plane).
+  - The earlier Castle cross-checks (ram from the grid, 612 hits both sides, 0 misses) only exercised the grid stretch.
+
+Not done (brief: only if everything passes): watch-fail mutant, review items, suites, README section, story edits, stamp.
