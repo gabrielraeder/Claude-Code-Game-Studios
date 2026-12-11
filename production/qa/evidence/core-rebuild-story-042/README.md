@@ -109,7 +109,8 @@ the audit and the planted copy) were re-run so their stamps name the committed `
 `legacy_to_blend.txt` keeps the full run's SAVED line, whose hash is the re-saved file's. Owner decision 2026-12-11:
 the AC1 test no longer compares that hash; it checks the SAVED counts and that the run's exported `.glb`
 (`track_build.txt` stamp `glb`) is byte-identical to the committed one. `art_src/tracks/castle_circuit.blend1`
-(untracked, Blender's backup) is left on disk for the owner.
+(untracked, Blender's backup) was not deleted by this work, but it was no longer on disk at the end of it
+(`art_src/tracks/` modified 2026-12-11 15:59); reported to the coordinator.
 
 **AC3** is met on the imported package (owner decision 2026-12-11): the mesh checks pass on the package. The frozen
 generator bake's own `tools/track_check_mesh.gd` mesh.slope FAIL at main sample 767 stays as regression.sh's tripwire
