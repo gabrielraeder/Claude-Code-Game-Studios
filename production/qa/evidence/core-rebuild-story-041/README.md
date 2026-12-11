@@ -97,3 +97,14 @@ narrowed to `assets/tracks/core/test_track`: the first run picked up another sto
 and `import_checks_greps_test` on `tools/legacy_blend_source.gd`); the clean run of the pipeline folder before that
 work appeared is `gates_final/integration_pipeline.txt` (134/134). Note: `*.log` files are git-ignored, so the raw
 `--import` and Blender logs named above stay on this disk only; the `.txt` summaries are committed.
+
+## CI on GitHub (2026-12-11)
+
+| Run | Commit | Result | Cause / fix |
+|---|---|---|---|
+| first push | before 5ae71004 | 0 jobs | BEL byte in the workflow file; fixed 5ae71004 |
+| 48718923133 | 5ae71004 | failure | clean check refused the `extension_list.cfg` seed of `tools/build_native.sh`; fixed 89575032 (`ci/fresh_clone_import_test-before-fix.txt`, `-after-fix.txt`) |
+| 48722003209 | 89575032 | failure | Castle `TRACK_IMPORT RESULT FAIL 1512` under story 069's rules (`ci/github_run_48722003209.log.txt`); fixed by story 069 D9-D11 |
+| 48744559210 | 41946154 | failure | test_track I18 coverage; fixed by story 069 D12 (631a5005) |
+| **48751352343** | **e5621d9e** | **success** | `FRESH_CLONE RESULT PASS 2 track(s) baked by one --import and loaded; 5 guard checks pass` (`ci/github_run_48751352343.log.txt`) |
+

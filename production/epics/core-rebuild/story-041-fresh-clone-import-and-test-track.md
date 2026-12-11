@@ -73,7 +73,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/pipeline/fresh_clone_import_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-041/`
-**Status**: [ ] Not yet created
+**Status**: [x] Created and run locally (`fresh_clone_import_test.gd` 15/15, `ci/fresh_clone_import_test-after-fix.txt`) and in CI on GitHub (run 48751352343, success, `ci/github_run_48751352343.log.txt`)
 
 ---
 
@@ -105,3 +105,5 @@ Three reviews (lead-programmer LP1-LP14, QA lead G1-G8, engine 1-12). Each decis
 ### Held at In Review (2026-12-06, coordinator)
 
 Every criterion is met except the "in CI" part of AC1 (G2 above). Status is In Review, not Complete, until the owner either pushes and runs `.github/workflows/fresh-clone-import.yml` once (then retain its log under `production/qa/evidence/core-rebuild-story-041/ci/`), or accepts a rewording of AC1 (a scope change). Then `/story-done` closes it.
+
+**G2 met on GitHub (2026-12-11, coordinator).** The owner authorized the push on 2026-12-11. The first GitHub runs exposed three faults, fixed in order: a BEL byte made the workflow file unparseable (5ae71004); the clean-clone check refused the `extension_list.cfg` seed that `tools/build_native.sh` writes (89575032, regression test watched failing first); the committed Castle `.glb` and then `test_track` failed the new story 069 import rules (story 069 D9-D12). Run 48751352343 on e5621d9e (windows-latest, push) concluded **success**: `FRESH_CLONE RESULT PASS 2 track(s) baked by one --import and loaded; 5 guard checks pass` (Castle `TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2503 warn`; test_track `PASS 0 fail, 0 not assessed, 62 warn`). Logs: `production/qa/evidence/core-rebuild-story-041/ci/github_run_48751352343.log.txt` (pass), `github_run_48722003209.log.txt` (the earlier Castle failure). AC1 is met as written; the story waits only for the owner's `/story-done` close.

@@ -1,0 +1,355 @@
+﻿2026-12-11T05:37:05.4004069Z Current runner version: '2.338.2'
+2026-12-11T05:37:05.4058056Z ##[group]Runner Image Provisioner
+2026-12-11T05:37:05.4059349Z Hosted Compute Agent
+2026-12-11T05:37:05.4059997Z Version: 20261111.635
+2026-12-11T05:37:05.4060591Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T05:37:05.4061275Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T05:37:05.4061916Z Worker ID: {b4062e8b-9096-4555-9fb1-da2c49edc4e5}
+2026-12-11T05:37:05.4062571Z Region: centralus
+2026-12-11T05:37:05.4063048Z Cloud: Azure
+2026-12-11T05:37:05.4063560Z ##[endgroup]
+2026-12-11T05:37:05.4065079Z ##[group]Operating System
+2026-12-11T05:37:05.4065724Z Microsoft Windows Server 2025
+2026-12-11T05:37:05.4066284Z 10.0.26100
+2026-12-11T05:37:05.4066736Z Datacenter
+2026-12-11T05:37:05.4067233Z ##[endgroup]
+2026-12-11T05:37:05.4067732Z ##[group]Runner Image
+2026-12-11T05:37:05.4068265Z Image: windows-2025-vs2026
+2026-12-11T05:37:05.4068829Z Version: 20261129.326.1
+2026-12-11T05:37:05.4070244Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-11T05:37:05.4072424Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-11T05:37:05.4073322Z ##[endgroup]
+2026-12-11T05:37:05.4074402Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T05:37:05.4076941Z Contents: read
+2026-12-11T05:37:05.4077564Z Metadata: read
+2026-12-11T05:37:05.4078106Z ##[endgroup]
+2026-12-11T05:37:05.4080278Z Secret source: Actions
+2026-12-11T05:37:05.4081080Z Cache mode: write
+2026-12-11T05:37:05.4081797Z Prepare workflow directory
+2026-12-11T05:37:05.4540419Z Prepare all required actions
+2026-12-11T05:37:05.4630439Z Getting action download info
+2026-12-11T05:37:05.8325188Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T05:37:05.9630820Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-11T05:37:06.1036870Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T05:37:06.4346556Z Complete job name: fresh-clone-import
+﻿2026-12-11T05:37:06.6172952Z ##[group]Run actions/checkout@v4
+2026-12-11T05:37:06.6175193Z with:
+2026-12-11T05:37:06.6176143Z   repository: gabrielraeder/Claude-Code-Game-Studios
+2026-12-11T05:37:06.6182734Z   token: ***
+2026-12-11T05:37:06.6183676Z   ssh-strict: true
+2026-12-11T05:37:06.6184916Z   ssh-user: git
+2026-12-11T05:37:06.6185886Z   persist-credentials: true
+2026-12-11T05:37:06.6186867Z   clean: true
+2026-12-11T05:37:06.6187744Z   sparse-checkout-cone-mode: true
+2026-12-11T05:37:06.6188827Z   fetch-depth: 1
+2026-12-11T05:37:06.6189643Z   fetch-tags: false
+2026-12-11T05:37:06.6190518Z   show-progress: true
+2026-12-11T05:37:06.6191411Z   lfs: false
+2026-12-11T05:37:06.6192216Z   submodules: false
+2026-12-11T05:37:06.6193138Z   set-safe-directory: true
+2026-12-11T05:37:06.6194088Z   allow-unsafe-pr-checkout: false
+2026-12-11T05:37:06.6195503Z env:
+2026-12-11T05:37:06.6196264Z   GODOT_TAG: 4.8-beta3
+2026-12-11T05:37:06.6197107Z ##[endgroup]
+2026-12-11T05:37:06.7773688Z Syncing repository: gabrielraeder/Claude-Code-Game-Studios
+2026-12-11T05:37:06.7777726Z ##[group]Getting Git version info
+2026-12-11T05:37:06.7779182Z Working directory is 'D:\a\Claude-Code-Game-Studios\Claude-Code-Game-Studios'
+2026-12-11T05:37:06.8484052Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-11T05:37:07.2009071Z git version 2.56.1.windows.1
+2026-12-11T05:37:07.2062475Z ##[endgroup]
+2026-12-11T05:37:07.2083259Z Temporarily overriding HOME='D:\a\_temp\9a69de39-b22e-4a2b-b4d2-8bc40d59e12e' before making global git config changes
+2026-12-11T05:37:07.2085576Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T05:37:07.2094213Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Claude-Code-Game-Studios\Claude-Code-Game-Studios
+2026-12-11T05:37:07.2826908Z Deleting the contents of 'D:\a\Claude-Code-Game-Studios\Claude-Code-Game-Studios'
+2026-12-11T05:37:07.2833340Z ##[group]Initializing the repository
+2026-12-11T05:37:07.2843765Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Claude-Code-Game-Studios\Claude-Code-Game-Studios
+2026-12-11T05:37:07.3734281Z Initialized empty Git repository in D:/a/Claude-Code-Game-Studios/Claude-Code-Game-Studios/.git/
+2026-12-11T05:37:07.3791066Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/gabrielraeder/Claude-Code-Game-Studios
+2026-12-11T05:37:07.4492579Z ##[endgroup]
+2026-12-11T05:37:07.4494438Z ##[group]Disabling automatic garbage collection
+2026-12-11T05:37:07.4506446Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-11T05:37:07.4959692Z ##[endgroup]
+2026-12-11T05:37:07.4961156Z ##[group]Setting up auth
+2026-12-11T05:37:07.4973425Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T05:37:07.5403845Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T05:37:09.0462115Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T05:37:09.0868121Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T05:37:09.6390697Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T05:37:09.6791985Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-11T05:37:10.2658330Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-11T05:37:10.3079753Z ##[endgroup]
+2026-12-11T05:37:10.3080935Z ##[group]Fetching the repository
+2026-12-11T05:37:10.3093424Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +895750326b0b44dbafa3d58cff587b4da3b5b535:refs/remotes/origin/main
+2026-12-11T05:37:17.4109154Z From https://github.com/gabrielraeder/Claude-Code-Game-Studios
+2026-12-11T05:37:17.4110566Z  * [new ref]         895750326b0b44dbafa3d58cff587b4da3b5b535 -> origin/main
+2026-12-11T05:37:17.4157026Z ##[endgroup]
+2026-12-11T05:37:17.4157930Z ##[group]Determining the checkout info
+2026-12-11T05:37:17.4159000Z ##[endgroup]
+2026-12-11T05:37:17.4170422Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-11T05:37:17.4705594Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-11T05:37:17.5175735Z ##[group]Checking out the ref
+2026-12-11T05:37:17.5190402Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-11T05:37:18.6441479Z Updating files:  10% (2797/25841)
+2026-12-11T05:37:18.7057548Z Updating files:  11% (2843/25841)
+2026-12-11T05:37:18.7400385Z Updating files:  12% (3101/25841)
+2026-12-11T05:37:18.8271635Z Updating files:  13% (3360/25841)
+2026-12-11T05:37:18.8602847Z Updating files:  14% (3618/25841)
+2026-12-11T05:37:18.9120959Z Updating files:  15% (3877/25841)
+2026-12-11T05:37:18.9543894Z Updating files:  16% (4135/25841)
+2026-12-11T05:37:19.0145004Z Updating files:  17% (4393/25841)
+2026-12-11T05:37:19.0575782Z Updating files:  18% (4652/25841)
+2026-12-11T05:37:19.1134520Z Updating files:  19% (4910/25841)
+2026-12-11T05:37:19.1532894Z Updating files:  20% (5169/25841)
+2026-12-11T05:37:19.1989515Z Updating files:  21% (5427/25841)
+2026-12-11T05:37:19.2501270Z Updating files:  22% (5686/25841)
+2026-12-11T05:37:19.2945204Z Updating files:  23% (5944/25841)
+2026-12-11T05:37:19.3617610Z Updating files:  24% (6202/25841)
+2026-12-11T05:37:19.4245649Z Updating files:  25% (6461/25841)
+2026-12-11T05:37:19.4620157Z Updating files:  26% (6719/25841)
+2026-12-11T05:37:19.4968865Z Updating files:  27% (6978/25841)
+2026-12-11T05:37:20.0467846Z Updating files:  28% (7236/25841)
+2026-12-11T05:37:20.0766267Z Updating files:  28% (7416/25841)
+2026-12-11T05:37:20.1131485Z Updating files:  29% (7494/25841)
+2026-12-11T05:37:20.1563284Z Updating files:  30% (7753/25841)
+2026-12-11T05:37:20.2054541Z Updating files:  31% (8011/25841)
+2026-12-11T05:37:20.2551302Z Updating files:  32% (8270/25841)
+2026-12-11T05:37:20.3111713Z Updating files:  33% (8528/25841)
+2026-12-11T05:37:20.3650910Z Updating files:  34% (8786/25841)
+2026-12-11T05:37:20.3990074Z Updating files:  35% (9045/25841)
+2026-12-11T05:37:20.4810659Z Updating files:  36% (9303/25841)
+2026-12-11T05:37:20.5176914Z Updating files:  37% (9562/25841)
+2026-12-11T05:37:20.5515964Z Updating files:  38% (9820/25841)
+2026-12-11T05:37:20.5945733Z Updating files:  39% (10078/25841)
+2026-12-11T05:37:20.6293952Z Updating files:  40% (10337/25841)
+2026-12-11T05:37:20.6414951Z Updating files:  40% (10522/25841)
+2026-12-11T05:37:20.6838982Z Updating files:  41% (10595/25841)
+2026-12-11T05:37:20.7353181Z Updating files:  42% (10854/25841)
+2026-12-11T05:37:20.7775160Z Updating files:  43% (11112/25841)
+2026-12-11T05:37:20.8243421Z Updating files:  44% (11371/25841)
+2026-12-11T05:37:20.8767349Z Updating files:  45% (11629/25841)
+2026-12-11T05:37:20.9253145Z Updating files:  46% (11887/25841)
+2026-12-11T05:37:21.3555115Z Updating files:  47% (12146/25841)
+2026-12-11T05:37:21.4053185Z Updating files:  48% (12404/25841)
+2026-12-11T05:37:21.4520983Z Updating files:  49% (12663/25841)
+2026-12-11T05:37:21.4868311Z Updating files:  50% (12921/25841)
+2026-12-11T05:37:21.5386156Z Updating files:  51% (13179/25841)
+2026-12-11T05:37:21.5811335Z Updating files:  52% (13438/25841)
+2026-12-11T05:37:21.6298655Z Updating files:  53% (13696/25841)
+2026-12-11T05:37:21.6329902Z Updating files:  53% (13940/25841)
+2026-12-11T05:37:21.6691523Z Updating files:  54% (13955/25841)
+2026-12-11T05:37:21.7068264Z Updating files:  55% (14213/25841)
+2026-12-11T05:37:21.7646941Z Updating files:  56% (14471/25841)
+2026-12-11T05:37:21.8170795Z Updating files:  57% (14730/25841)
+2026-12-11T05:37:21.8524243Z Updating files:  58% (14988/25841)
+2026-12-11T05:37:21.9098146Z Updating files:  59% (15247/25841)
+2026-12-11T05:37:21.9521736Z Updating files:  60% (15505/25841)
+2026-12-11T05:37:21.9865338Z Updating files:  61% (15764/25841)
+2026-12-11T05:37:22.0286289Z Updating files:  62% (16022/25841)
+2026-12-11T05:37:22.0729845Z Updating files:  63% (16280/25841)
+2026-12-11T05:37:22.2269932Z Updating files:  64% (16539/25841)
+2026-12-11T05:37:22.2662195Z Updating files:  65% (16797/25841)
+2026-12-11T05:37:22.3120571Z Updating files:  66% (17056/25841)
+2026-12-11T05:37:22.6530678Z Updating files:  67% (17314/25841)
+2026-12-11T05:37:22.6699591Z Updating files:  67% (17509/25841)
+2026-12-11T05:37:22.7491757Z Updating files:  68% (17572/25841)
+2026-12-11T05:37:22.7873832Z Updating files:  69% (17831/25841)
+2026-12-11T05:37:22.8331143Z Updating files:  70% (18089/25841)
+2026-12-11T05:37:22.8769338Z Updating files:  71% (18348/25841)
+2026-12-11T05:37:22.9250359Z Updating files:  72% (18606/25841)
+2026-12-11T05:37:22.9819297Z Updating files:  73% (18864/25841)
+2026-12-11T05:37:23.0168349Z Updating files:  74% (19123/25841)
+2026-12-11T05:37:23.0616085Z Updating files:  75% (19381/25841)
+2026-12-11T05:37:23.2639458Z Updating files:  76% (19640/25841)
+2026-12-11T05:37:23.3063299Z Updating files:  77% (19898/25841)
+2026-12-11T05:37:23.3502335Z Updating files:  78% (20156/25841)
+2026-12-11T05:37:23.3847648Z Updating files:  79% (20415/25841)
+2026-12-11T05:37:23.4333493Z Updating files:  80% (20673/25841)
+2026-12-11T05:37:23.5325662Z Updating files:  81% (20932/25841)
+2026-12-11T05:37:23.5698443Z Updating files:  82% (21190/25841)
+2026-12-11T05:37:23.6030793Z Updating files:  83% (21449/25841)
+2026-12-11T05:37:23.6608038Z Updating files:  84% (21707/25841)
+2026-12-11T05:37:24.2589484Z Updating files:  84% (21843/25841)
+2026-12-11T05:37:24.5197460Z Updating files:  85% (21965/25841)
+2026-12-11T05:37:24.6455463Z Updating files:  86% (22224/25841)
+2026-12-11T05:37:24.7261242Z Updating files:  86% (22340/25841)
+2026-12-11T05:37:24.9493377Z Updating files:  87% (22482/25841)
+2026-12-11T05:37:25.6483661Z Updating files:  88% (22741/25841)
+2026-12-11T05:37:25.6613800Z Updating files:  88% (22946/25841)
+2026-12-11T05:37:25.9280680Z Updating files:  89% (22999/25841)
+2026-12-11T05:37:26.2122149Z Updating files:  90% (23257/25841)
+2026-12-11T05:37:26.9554282Z Updating files:  91% (23516/25841)
+2026-12-11T05:37:27.1500782Z Updating files:  91% (23643/25841)
+2026-12-11T05:37:27.4000068Z Updating files:  92% (23774/25841)
+2026-12-11T05:37:27.6115278Z Updating files:  93% (24033/25841)
+2026-12-11T05:37:27.6518654Z Updating files:  94% (24291/25841)
+2026-12-11T05:37:27.8767969Z Updating files:  94% (24332/25841)
+2026-12-11T05:37:28.4462035Z Updating files:  95% (24549/25841)
+2026-12-11T05:37:28.6034469Z Updating files:  96% (24808/25841)
+2026-12-11T05:37:28.6432709Z Updating files:  97% (25066/25841)
+2026-12-11T05:37:28.6633405Z Updating files:  98% (25325/25841)
+2026-12-11T05:37:28.7001791Z Updating files:  98% (25421/25841)
+2026-12-11T05:37:28.7485254Z Updating files:  99% (25583/25841)
+2026-12-11T05:37:28.7485972Z Updating files: 100% (25841/25841)
+2026-12-11T05:37:28.7486473Z Updating files: 100% (25841/25841), done.
+2026-12-11T05:37:28.7928645Z Switched to a new branch 'main'
+2026-12-11T05:37:28.7939907Z branch 'main' set up to track 'origin/main'.
+2026-12-11T05:37:28.8482207Z ##[endgroup]
+2026-12-11T05:37:28.8907879Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-11T05:37:28.9262473Z 895750326b0b44dbafa3d58cff587b4da3b5b535
+﻿2026-12-11T05:37:28.9759060Z ##[group]Run actions/setup-python@v5
+2026-12-11T05:37:28.9759560Z with:
+2026-12-11T05:37:28.9759909Z   python-version: 3.12
+2026-12-11T05:37:28.9760235Z   check-latest: false
+2026-12-11T05:37:28.9763248Z   token: ***
+2026-12-11T05:37:28.9763557Z   update-environment: true
+2026-12-11T05:37:28.9763888Z   allow-prereleases: false
+2026-12-11T05:37:28.9764226Z   freethreaded: false
+2026-12-11T05:37:28.9764521Z env:
+2026-12-11T05:37:28.9764800Z   GODOT_TAG: 4.8-beta3
+2026-12-11T05:37:28.9765135Z ##[endgroup]
+2026-12-11T05:37:29.1395119Z ##[group]Installed versions
+2026-12-11T05:37:29.1584765Z (node:8648) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T05:37:29.1585689Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T05:37:29.1586628Z Successfully set up CPython (3.12.10)
+2026-12-11T05:37:29.1587847Z ##[endgroup]
+﻿2026-12-11T05:37:29.1890906Z ##[group]Run $zip = Join-Path $env:RUNNER_TEMP "godot.zip"
+2026-12-11T05:37:29.1891683Z ^[[36;1m$zip = Join-Path $env:RUNNER_TEMP "godot.zip"^[[0m
+2026-12-11T05:37:29.1892545Z ^[[36;1mInvoke-WebRequest -Uri "https://github.com/godotengine/godot-builds/releases/download/$($env:GODOT_TAG)/Godot_v$($env:GODOT_TAG)_win64.exe.zip" -OutFile $zip^[[0m
+2026-12-11T05:37:29.1893454Z ^[[36;1mExpand-Archive -Path $zip -DestinationPath (Join-Path $env:RUNNER_TEMP "godot") -Force^[[0m
+2026-12-11T05:37:29.2484042Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T05:37:29.2484547Z env:
+2026-12-11T05:37:29.2484835Z   GODOT_TAG: 4.8-beta3
+2026-12-11T05:37:29.2485237Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:29.2485790Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T05:37:29.2486335Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:29.2486821Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:29.2487630Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:29.2488044Z ##[endgroup]
+﻿2026-12-11T05:37:32.1542709Z ##[group]Run vswhere="/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
+2026-12-11T05:37:32.1543587Z ^[[36;1mvswhere="/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"^[[0m
+2026-12-11T05:37:32.1544395Z ^[[36;1mvs=$("$vswhere" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath | tr -d '\r')^[[0m
+2026-12-11T05:37:32.1545257Z ^[[36;1m[ -n "$vs" ] || { echo "no Visual Studio with the MSVC x64 tools on this runner"; exit 1; }^[[0m
+2026-12-11T05:37:32.1545803Z ^[[36;1mecho "VSROOT=$(cygpath -m "$vs")" >> "$GITHUB_ENV"^[[0m
+2026-12-11T05:37:32.1546311Z ^[[36;1mecho "PYTHON=$(cygpath -m "$pythonLocation/python.exe")" >> "$GITHUB_ENV"^[[0m
+2026-12-11T05:37:32.1546943Z ^[[36;1mecho "GODOT=$(cygpath -m "$RUNNER_TEMP/godot/Godot_v${GODOT_TAG}_win64_console.exe")" >> "$GITHUB_ENV"^[[0m
+2026-12-11T05:37:32.1561339Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-11T05:37:32.1561816Z env:
+2026-12-11T05:37:32.1562240Z   GODOT_TAG: 4.8-beta3
+2026-12-11T05:37:32.1562585Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:32.1563085Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T05:37:32.1563591Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:32.1564105Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:32.1564573Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:32.1564922Z ##[endgroup]
+﻿2026-12-11T05:37:32.7992955Z ##[group]Run bash tools/build_native.sh
+2026-12-11T05:37:32.7993591Z ^[[36;1mbash tools/build_native.sh^[[0m
+2026-12-11T05:37:32.8006414Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-11T05:37:32.8006890Z env:
+2026-12-11T05:37:32.8007234Z   GODOT_TAG: 4.8-beta3
+2026-12-11T05:37:32.8007664Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:32.8008192Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T05:37:32.8008737Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:32.8009221Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:32.8009693Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T05:37:32.8010296Z   VSROOT: C:/Program Files/Microsoft Visual Studio/18/Enterprise
+2026-12-11T05:37:32.8010892Z   PYTHON: C:/hostedtoolcache/windows/Python/3.12.10/x64/python.exe
+2026-12-11T05:37:32.8011565Z   GODOT: D:/a/_temp/godot/Godot_v4.8-beta3_win64_console.exe
+2026-12-11T05:37:32.8012294Z ##[endgroup]
+2026-12-11T05:37:33.1640943Z fetching godot-cpp 7fd5c4bc3efda6487fd6e6486c50016faa622f92
+2026-12-11T05:37:36.9174368Z creating native/.venv
+2026-12-11T05:37:43.3645963Z installing SCons 4.11.1 into native/.venv (found 'none')
+2026-12-11T05:37:47.9454661Z dumping the extension API from 4.8.beta3.official.c51ff06e8
+2026-12-11T05:37:54.4993612Z building debug (timeout 900s)
+2026-12-11T05:46:05.2240042Z debug rc=0 seconds=491
+2026-12-11T05:46:05.3928825Z PASS flag scan: 1139 compile line(s) scanned in /d/a/Claude-Code-Game-Studios/Claude-Code-Game-Studios/native/obj/logs/compile_lines-debug.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+2026-12-11T05:46:05.6061441Z building release (timeout 900s)
+2026-12-11T05:53:22.1461728Z release rc=0 seconds=437
+2026-12-11T05:53:22.3191753Z PASS flag scan: 1141 compile line(s) scanned in /d/a/Claude-Code-Game-Studios/Claude-Code-Game-Studios/native/obj/logs/compile_lines-release.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+2026-12-11T05:53:22.5143325Z building bench (timeout 900s)
+2026-12-11T06:00:36.5473358Z bench rc=0 seconds=434
+2026-12-11T06:00:36.7350574Z PASS flag scan: 1141 compile line(s) scanned in /d/a/Claude-Code-Game-Studios/Claude-Code-Game-Studios/native/obj/logs/compile_lines-bench.txt, none has /fp:fast, /arch: or /MD, all have /fp:precise and /MT
+2026-12-11T06:00:37.7848250Z total seconds=1363
+2026-12-11T06:00:40.1305294Z SH 63b112684091f3ea7893a2604841511fd705e173c51a4263ed276142ed00d425
+2026-12-11T06:00:40.1306129Z PASS no bench.lock
+2026-12-11T06:00:40.5128889Z PASS debug (1 marker, sh and fh match)
+2026-12-11T06:00:40.9032188Z PASS release (1 marker, sh and fh match)
+2026-12-11T06:00:41.2769560Z PASS bench (1 marker, sh and fh match)
+2026-12-11T06:00:41.2770542Z CHECK PASS
+﻿2026-12-11T06:00:41.3039004Z ##[group]Run bash tools/ci/fresh_clone_import.sh --guards "$GITHUB_WORKSPACE"
+2026-12-11T06:00:41.3040469Z ^[[36;1mbash tools/ci/fresh_clone_import.sh --guards "$GITHUB_WORKSPACE"^[[0m
+2026-12-11T06:00:41.3058160Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-11T06:00:41.3058670Z env:
+2026-12-11T06:00:41.3058981Z   GODOT_TAG: 4.8-beta3
+2026-12-11T06:00:41.3059394Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T06:00:41.3059950Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T06:00:41.3060507Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T06:00:41.3061615Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T06:00:41.3062109Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T06:00:41.3062591Z   VSROOT: C:/Program Files/Microsoft Visual Studio/18/Enterprise
+2026-12-11T06:00:41.3063067Z   PYTHON: C:/hostedtoolcache/windows/Python/3.12.10/x64/python.exe
+2026-12-11T06:00:41.3063690Z   GODOT: D:/a/_temp/godot/Godot_v4.8-beta3_win64_console.exe
+2026-12-11T06:00:41.3064121Z   FRESH_CLONE_LOGS: D:\a\_temp/fresh_clone_logs
+2026-12-11T06:00:41.3064469Z ##[endgroup]
+2026-12-11T06:00:41.6057115Z FRESH_CLONE STATE .godot holds: extension_list.cfg global_script_class_cache.cfg 
+2026-12-11T06:00:58.3722920Z FRESH_CLONE IMPORT import_1_first exit 0
+2026-12-11T06:00:58.5355605Z FRESH_CLONE TRACK castle_circuit FAIL 1 attributed RESULT lines (TRACK_IMPORT RESULT FAIL 1512 fail, 0 not assessed, 1445 warn; 99 progress lines in the log), package missing, --import exit 0
+2026-12-11T06:00:58.6470076Z FRESH_CLONE TRACK test_track PASS TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+2026-12-11T06:00:58.6471068Z FRESH_CLONE STATE class cache present after the import
+2026-12-11T06:00:59.5387981Z FRESH_CLONE LOAD test_track OK visual=yes
+2026-12-11T06:01:09.7258195Z FRESH_CLONE IMPORT import_2_plain exit 0
+2026-12-11T06:01:09.7915772Z FRESH_CLONE GUARD no_import_cycle PASS test_track: not reimported, package kept
+2026-12-11T06:01:11.0649185Z FRESH_CLONE GUARD stale_package_refused PASS FRESH_CLONE LOAD test_track REFUSED Invalid data: track test_track: stale package res://assets/tracks/core/test_track/test_track.track.res: the .glb changed since the import (package source_sha256 56b7b5789e46bc58366ce8cddeb9cc10f0dc13110798aa01d15be2157e1d9b80, current 5185525ca93919f2ba3f294e3c8bec51f6278bf325952b5cdd13c51a2ca8c1ba); re-import res://assets/tracks/core/test_track/test_track.glb
+2026-12-11T06:01:21.5981166Z FRESH_CLONE IMPORT import_3_failing exit 0
+2026-12-11T06:01:21.7038928Z FRESH_CLONE GUARD failing_fixture_writes_no_package PASS TRACK_IMPORT RESULT FAIL 1 fail, 3 not assessed, 0 warn
+2026-12-11T06:01:21.8253125Z FRESH_CLONE GUARD refused_reimport_removes_package PASS test_track: TRACK_IMPORT RESULT FAIL 2 fail, 3 not assessed, 0 warn
+2026-12-11T06:01:21.8896837Z FRESH_CLONE RESULT FAIL track castle_circuit not baked by one --import (logs D:\a\_temp/fresh_clone_logs)
+2026-12-11T06:01:21.8963436Z ##[error]Process completed with exit code 1.
+﻿2026-12-11T06:01:21.9181143Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T06:01:21.9181600Z with:
+2026-12-11T06:01:21.9181967Z   name: fresh-clone-import-logs
+2026-12-11T06:01:21.9182308Z   path: D:\a\_temp/fresh_clone_logs
+2026-12-11T06:01:21.9182827Z   if-no-files-found: warn
+2026-12-11T06:01:21.9183166Z   compression-level: 6
+2026-12-11T06:01:21.9183467Z   overwrite: false
+2026-12-11T06:01:21.9183763Z   include-hidden-files: false
+2026-12-11T06:01:21.9184119Z env:
+2026-12-11T06:01:21.9184374Z   GODOT_TAG: 4.8-beta3
+2026-12-11T06:01:21.9184776Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T06:01:21.9185349Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T06:01:21.9185873Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T06:01:21.9186351Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T06:01:21.9186808Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T06:01:21.9187424Z   VSROOT: C:/Program Files/Microsoft Visual Studio/18/Enterprise
+2026-12-11T06:01:21.9187885Z   PYTHON: C:/hostedtoolcache/windows/Python/3.12.10/x64/python.exe
+2026-12-11T06:01:21.9188383Z   GODOT: D:/a/_temp/godot/Godot_v4.8-beta3_win64_console.exe
+2026-12-11T06:01:21.9188772Z ##[endgroup]
+2026-12-11T06:01:22.1130404Z (node:1196) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T06:01:22.1132080Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T06:01:22.1237966Z With the provided path, there will be 9 files uploaded
+2026-12-11T06:01:22.1244819Z Artifact name is valid!
+2026-12-11T06:01:22.1246954Z Root directory input is valid!
+2026-12-11T06:01:22.4228954Z Beginning upload of artifact content to blob storage
+2026-12-11T06:01:22.4652988Z (node:1196) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T06:01:22.6998349Z Uploaded bytes 53694
+2026-12-11T06:01:22.7475136Z Finished uploading artifact content to blob storage!
+2026-12-11T06:01:22.7476322Z SHA256 digest of uploaded artifact zip is e2abc05ecf217121571c03f47a3952e3652567d0ae42b91b228509cc7281feb7
+2026-12-11T06:01:22.7478651Z Finalizing artifact upload
+2026-12-11T06:01:23.1174195Z Artifact fresh-clone-import-logs.zip successfully finalized. Artifact ID 16491777157
+2026-12-11T06:01:23.1175346Z Artifact fresh-clone-import-logs has been successfully uploaded! Final size is 53694 bytes. Artifact ID is 16491777157
+2026-12-11T06:01:23.1185621Z Artifact download URL: https://github.com/gabrielraeder/Claude-Code-Game-Studios/actions/runs/48722003209/artifacts/16491777157
+﻿2026-12-11T06:01:23.1588349Z Post job cleanup.
+2026-12-11T06:01:23.3313673Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-11T06:01:23.3709620Z git version 2.56.1.windows.1
+2026-12-11T06:01:23.3788770Z Temporarily overriding HOME='D:\a\_temp\d05002ac-25d4-45a0-8cd6-3f51d120aa5c' before making global git config changes
+2026-12-11T06:01:23.3790188Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:01:23.3803071Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Claude-Code-Game-Studios\Claude-Code-Game-Studios
+2026-12-11T06:01:23.4268740Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:01:23.4658587Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T06:01:24.0409685Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:01:24.0754715Z http.https://github.com/.extraheader
+2026-12-11T06:01:24.0805297Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T06:01:24.1198401Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T06:01:24.6741178Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:01:24.7132539Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+﻿2026-12-11T06:01:25.2808404Z Cleaning up orphan processes
+2026-12-11T06:01:25.3391932Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
