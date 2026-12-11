@@ -1,6 +1,6 @@
 # Proposal: I18 metric across a sharp POLY corner
 
-**Status:** Proposed
+**Status:** Accepted 2026-12-11 (owner decision: option 1), folded into ADR-0005 v3.6
 **Date:** 2026-12-11
 **Amends:** ADR-0005 §5 I18 (v3.4), the "Metric" sentence. Nothing is changed in the ADR by this file.
 **From:** core-rebuild story 069 AC6 (tools-programmer, under the coordinator's instruction of 2026-12-11).
@@ -32,3 +32,7 @@ Recommendation: option 1. It keeps [0.9, 1.1] and the authored line, and adds th
 ## Effect on story 069
 
 The QA case is replaced by the measured result: the square-corner test asserts the FAIL in every measured layout, and cites this file. The bounds and the metric are unchanged in code. Castle Circuit and Dungeon Depths are measured under AC10; if either has a sharp POLY corner that FAILs (b), that measurement joins this proposal before any waiver row is considered.
+
+## Decision (2026-12-11)
+
+The owner chose option 1, exempt a corner window from the metric. ADR-0005 §5 I18 states the rule (v3.6). Story 069 implements it: the new `TrackImportLimits.sector_corner_turn_deg` field, its value set from measurement (the smallest single-vertex turn whose window the metric cannot pass with the best gate layout, checked against the stadium cases above), its pin in `pipeline_pins_test.gd`, and the square-corner test turned into a PASS with the window and a FAIL without it. Castle, Dungeon and `test_track` imports must give the same results as before.
