@@ -95,13 +95,19 @@ const CHECK_GRID_SPACING: StringName = &"grid_spacing"
 ## Check: the first gate turning more than first_corner_angle_deg from gate 0, on every path, is at least
 ## first_corner_min_m after the line (GDD AC9).
 const CHECK_FIRST_CORNER: StringName = &"first_corner"
+## Check (ADR-0004 v3.5 section 13, story 069): every key gate on a fork lane, its quad moved back along its
+## forward normal by lane_key_margin_m, has outside > 0 against every in-span sector of the fork's other lanes.
+const CHECK_LANE_KEY_SEPARATION: StringName = &"lane_key_separation"
+## Check (WARN; ADR-0004 v3.5 sections 4 and 13): a fork with no merge before group 0 has no lanes.
+const CHECK_FORK_LANES: StringName = &"fork_lanes"
 ## Every line build() emits, in order: one line per id, always.
 const CHECK_ORDER: Array[StringName] = [
 	CHECK_INPUT_AUTHORING, CHECK_INPUT_QUERY, CHECK_INPUT_SETTINGS, CHECK_INPUT_CONTEXT, CHECK_GATE_FIELDS,
 	CHECK_NEXT_LINKS, CHECK_RESPAWN_LINKS, CHECK_GROUP_ORDER, CHECK_KEY_AGREEMENT, CHECK_KEY_COVERAGE,
 	CHECK_GATE_SECTORS, CHECK_RESPAWN_DEFAULT, CHECK_STRUCTURE, CHECK_AREAS, CHECK_ROUTES, CHECK_RESPAWN_PROGRESS,
 	CHECK_RESPAWN_LINE, CHECK_RESPAWN_GROUND, CHECK_RESPAWN_CLEAR, CHECK_RESPAWN_MAIN, CHECK_RESPAWN_DROP,
-	CHECK_GRID_BEHIND, CHECK_GRID_GROUND, CHECK_GRID_SPACING, CHECK_FIRST_CORNER,
+	CHECK_GRID_BEHIND, CHECK_GRID_GROUND, CHECK_GRID_SPACING, CHECK_FIRST_CORNER, CHECK_LANE_KEY_SEPARATION,
+	CHECK_FORK_LANES,
 ]
 ## How many offenders a message names before "and N more"; the key walk also keeps at most MAX_LISTED + 1
 ## distinct key sequences per gate (enough to tell PASS from FAIL). A report format value, not tuning.
@@ -509,6 +515,8 @@ func build(authoring: CourseAuthoring, query: CollisionQuery, settings: CourseBu
 	result.lines.append(_check_grid_ground(st))
 	result.lines.append(_check_grid_spacing(st))
 	result.lines.append(_check_first_corner(st))
+	result.lines.append(_check_lane_key_separation(st))
+	result.lines.append(_check_fork_lanes(st))
 	if result.ok():
 		result.course = _assemble(st)
 	return result
@@ -1397,6 +1405,192 @@ func _check_first_corner(st: BuildState) -> CourseCheckLine:
 			stack.append(nx)
 	return CourseCheckLine.make(CHECK_FIRST_CORNER, _PASS if problems.is_empty() else _FAIL,
 			"%d first corner(s), each at least %.3f m after the line" % [corners, min_s] if problems.is_empty() else _listed(problems))
+
+
+## Fails a key gate on a fork lane (ADR-0004 v3.5 sections 4 "Lanes" and 13) whose quad, moved back along its
+## forward normal by lane_key_margin_m, still overlaps (outside 0) an in-span sector of another lane of the same
+## fork: the kart could cross it while its cursor is on the other lane and lose the key. A gate is on lane k of a
+## fork when it starts a sector of lane k and of no other lane of that fork (the fork gate itself starts a sector
+## of every lane and is crossed before any lane choice). The moved quad is sampled every sample_spacing_m across
+## its width and height, edges included.
+func _check_lane_key_separation(st: BuildState) -> CourseCheckLine:
+	if not st.links_ok or not st.fields_ok:
+		return CourseCheckLine.make(CHECK_LANE_KEY_SEPARATION, _NA, "the gates or links are not usable (gate_fields / next_links)")
+	if not st.settings_ok:
+		return CourseCheckLine.make(CHECK_LANE_KEY_SEPARATION, _NA, "no valid CourseBuildSettings (lane_key_margin_m)")
+	var margin: float = st.settings.lane_key_margin_m
+	var problems: PackedStringArray = PackedStringArray()
+	var checked: int = 0
+	for f: Dictionary in fork_lanes(st.links, _groups(st)):
+		var lanes: Array = f["lanes"]
+		var gate_lanes: Dictionary = {}  # gate position -> lane indices of the sectors it starts
+		for li in lanes.size():
+			for sec: Vector2i in lanes[li]:
+				var on: Array = gate_lanes.get(sec.x, [])
+				if not on.has(li):
+					on.append(li)
+				gate_lanes[sec.x] = on
+		var keys: Array = gate_lanes.keys()
+		keys.sort()
+		for g: int in keys:
+			if g == int(f["fork"]) or (gate_lanes[g] as Array).size() != 1 or not st.gates[g].key:
+				continue
+			checked += 1
+			var own: int = gate_lanes[g][0]
+			var xf: Transform3D = st.xform[g]
+			var moved: Transform3D = Transform3D(xf.basis, xf.origin + xf.basis.z.normalized() * margin)
+			var hit: String = _lane_overlap(st, moved, st.half[g], lanes, own)
+			if hit != "":
+				problems.append("key gate %d on lane %d of fork %d, moved back %.3f m, overlaps %s"
+						% [st.gates[g].index, own, st.gates[int(f["fork"])].index, margin, hit])
+	return CourseCheckLine.make(CHECK_LANE_KEY_SEPARATION, _PASS if problems.is_empty() else _FAIL,
+			"%d key gate(s) on fork lanes clear of the other lanes %.3f m before the gate" % [checked, margin]
+			if problems.is_empty() else _listed(problems))
+
+
+## WARNs every fork with no merge before group 0 (ADR-0004 v3.5 section 4 "Lanes"): it has no lanes, so lane
+## re-assignment never runs there.
+func _check_fork_lanes(st: BuildState) -> CourseCheckLine:
+	if not st.links_ok or not st.fields_ok:
+		return CourseCheckLine.make(CHECK_FORK_LANES, _NA, "the gates or links are not usable (gate_fields / next_links)")
+	var table: Array = fork_lanes(st.links, _groups(st))
+	var problems: PackedStringArray = PackedStringArray()
+	for f: Dictionary in table:
+		if int(f["merge"]) < 0:
+			problems.append("fork at gate %d has no merge before group 0: no lanes" % st.gates[int(f["fork"])].index)
+	return CourseCheckLine.make(CHECK_FORK_LANES, _PASS if problems.is_empty() else _WARN,
+			"%d fork(s), each with a merge" % table.size() if problems.is_empty() else _listed(problems))
+
+
+## The fork / merge / lane table of a next-link graph (ADR-0004 v3.5 section 4 "Lanes"), the derivation of the
+## native CourseRuntime.fork_lanes() (native/src/course/course_tables.cpp derive_lanes). [param next] holds each
+## gate's next links (gate positions; an Array or PackedInt32Array per gate), [param group] each gate's group. A
+## fork is a gate with two or more links. Its merge is the first gate, in breadth-first order of the links from
+## the fork (paths stopped at group-0 gates), that every path reaches; a group-0 gate is the merge when every path
+## reaches it, and -1 means no merge and no lanes. Lane k is every sector (gate, link) reachable from (fork, k)
+## without starting at the merge or at a group-0 gate. Forks ascending, lanes in link order, sectors ascending.
+## [codeblock]
+## CourseBuilder.fork_lanes([[1], [2, 3], [0], [0]], [0, 1, 2, 2])
+## # [{"fork": 1, "merge": 0, "lanes": [[Vector2i(1, 0), Vector2i(2, 0)], [Vector2i(1, 1), Vector2i(3, 0)]]}]
+## [/codeblock]
+static func fork_lanes(next: Array, group: Array) -> Array:
+	var out: Array = []
+	for f in next.size():
+		var links: PackedInt32Array = PackedInt32Array(next[f])
+		if links.size() < 2:
+			continue
+		var merge: int = _merge_of(next, group, f)
+		var lanes: Array = []
+		for k in (links.size() if merge >= 0 else 0):
+			var in_lane: Dictionary = {Vector2i(f, k): true}
+			var stack: Array[Vector2i] = [Vector2i(f, k)]
+			while not stack.is_empty():
+				var sec: Vector2i = stack.pop_back()
+				var b: int = PackedInt32Array(next[sec.x])[sec.y]
+				if b == merge or int(group[b]) == CourseData.LAP_GROUP:
+					continue
+				for i in PackedInt32Array(next[b]).size():
+					if not in_lane.has(Vector2i(b, i)):
+						in_lane[Vector2i(b, i)] = true
+						stack.append(Vector2i(b, i))
+			var lane: Array = in_lane.keys()
+			lane.sort()
+			lanes.append(lane)
+		out.append({"fork": f, "merge": merge, "lanes": lanes})
+	return out
+
+
+## The merge of fork [param fork] (fork_lanes()): the first gate in breadth-first order of the links from the fork,
+## paths stopped at group-0 gates, that no path from the fork avoids; -1 when none.
+static func _merge_of(next: Array, group: Array, fork: int) -> int:
+	var seen: PackedByteArray = PackedByteArray()
+	seen.resize(next.size())
+	seen[fork] = 1
+	var order: PackedInt32Array = PackedInt32Array([fork])
+	var q: int = 0
+	while q < order.size():
+		var g: int = order[q]
+		q += 1
+		if g != fork:
+			if not _path_escapes(next, group, fork, g):
+				return g
+			if int(group[g]) == CourseData.LAP_GROUP:
+				continue
+		for n in PackedInt32Array(next[g]):
+			if seen[n] == 0:
+				seen[n] = 1
+				order.append(n)
+	return -1
+
+
+## True when some path from [param fork], never entering [param avoid], reaches a path end: a group-0 gate other
+## than the fork, or a gate with no next link.
+static func _path_escapes(next: Array, group: Array, fork: int, avoid: int) -> bool:
+	var seen: PackedByteArray = PackedByteArray()
+	seen.resize(next.size())
+	seen[fork] = 1
+	var stack: PackedInt32Array = PackedInt32Array([fork])
+	while not stack.is_empty():
+		var g: int = stack[stack.size() - 1]
+		stack.resize(stack.size() - 1)
+		var links: PackedInt32Array = PackedInt32Array(next[g])
+		if g != fork and (int(group[g]) == CourseData.LAP_GROUP or links.is_empty()):
+			return true
+		for n in links:
+			if n != avoid and seen[n] == 0:
+				seen[n] = 1
+				stack.append(n)
+	return false
+
+
+## Each sorted gate's group, by position (the fork_lanes() group input).
+static func _groups(st: BuildState) -> Array:
+	var out: Array = []
+	for g in st.gates:
+		out.append(g.group)
+	return out
+
+
+## The first overlap of the quad [param xf] / [param h] (sampled every sample_spacing_m, edges included) with an
+## in-span sector of a lane of [param lanes] other than [param own] (a sector also on lane own is skipped):
+## "sector A > B of lane L at (x, y, z)" by kk_index, or "" when every sample is outside every such sector.
+func _lane_overlap(st: BuildState, xf: Transform3D, h: Vector2, lanes: Array, own: int) -> String:
+	var step: float = st.settings.sample_spacing_m
+	var nx: int = maxi(1, ceili(2.0 * h.x / step))
+	var ny: int = maxi(1, ceili(2.0 * h.y / step))
+	var r: Vector3 = xf.basis.x.normalized()
+	var u: Vector3 = xf.basis.y.normalized()
+	for li in lanes.size():
+		if li == own:
+			continue
+		for sec: Vector2i in lanes[li]:
+			if (lanes[own] as Array).has(sec):
+				continue
+			for i in nx + 1:
+				for j in ny + 1:
+					var p: Vector3 = xf.origin + r * h.x * (2.0 * i / nx - 1.0) + u * h.y * (2.0 * j / ny - 1.0)
+					if _in_span_outside(st, sec.x, sec.y, p) == 0.0:
+						return "sector %d > %d of lane %d at (%.3f, %.3f, %.3f)" % [st.gates[sec.x].index,
+								st.gates[st.links[sec.x][sec.y]].index, li, p.x, p.y, p.z]
+	return ""
+
+
+## The lateral plus vertical outside distance (m) of [param p] from sector ([param a], link [param k]), the
+## _sector_of() measure without its along terms, when p lies between the sector's two planes (0 <= t <= 1);
+## -1.0 when p is outside the span or the sector is degenerate at p.
+func _in_span_outside(st: BuildState, a: int, k: int, p: Vector3) -> float:
+	var xa: Transform3D = st.xform[a]
+	var xb: Transform3D = st.xform[st.links[a][k]]
+	var da: float = (p - xa.origin).dot(-xa.basis.z.normalized())
+	var db: float = (p - xb.origin).dot(-xb.basis.z.normalized())
+	if da < 0.0 or db > 0.0 or is_zero_approx(da - db):
+		return -1.0
+	var tc: float = da / (da - db)
+	var o: Vector3 = xa.origin.lerp(xb.origin, tc)
+	var right: Vector3 = xa.basis.x.normalized().lerp(xb.basis.x.normalized(), tc).normalized()
+	var up: Vector3 = xa.basis.y.normalized().lerp(xb.basis.y.normalized(), tc).normalized()
+	var hh: Vector2 = st.half[a].lerp(st.half[st.links[a][k]], tc)
+	return maxf(0.0, absf((p - o).dot(right)) - hh.x) + maxf(0.0, absf((p - o).dot(up)) - hh.y)
 
 
 # --- bake helpers: geometry, casts, sampling --------------------------------------------------------------

@@ -48,6 +48,12 @@ const CORE_PATH: String = "res://assets/data/core/course_build_settings.tres"
 ## Margin (m) added to 2 x the largest kart radius for the smallest allowed distance between two grid poses
 ## (GDD AC9; ADR-0004 section 10). Owner decision 2026-12-04 (core-rebuild story 030).
 @export var grid_spacing_margin_m: float = 0.5
+## Distance (m) a key gate on a fork lane is moved back along its forward normal before CourseBuilder's
+## lane_key_separation check (ADR-0004 v3.5 section 13): the moved quad must lie outside every in-span sector of
+## the fork's other lanes, so lane re-assignment (section 4 step 2b) has moved the kart onto the gate's lane
+## before it crosses the gate. Default 2.0 m, more than 3 ticks at the boosted kart's 35.1 m/s (ADR-0004 v3.5
+## section 14; docs/architecture/proposals/adr-0004-s4-fork-lane.md). Core-rebuild story 069.
+@export var lane_key_margin_m: float = 2.0
 
 
 ## The problems of these settings, one line each naming the field; empty when every value is usable:
@@ -57,7 +63,7 @@ const CORE_PATH: String = "res://assets/data/core/course_build_settings.tres"
 func validate() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	for field in [&"sample_spacing_m", &"fork_merge_tolerance_m", &"lateral_scan_range_m", &"ground_cast_up_m",
-			&"ground_cast_down_m", &"respawn_drop_max_m", &"first_corner_min_m"]:
+			&"ground_cast_down_m", &"respawn_drop_max_m", &"first_corner_min_m", &"lane_key_margin_m"]:
 		if not (field in self):
 			out.append("CourseBuildSettings.%s is not a field (a typo in validate())" % field)
 			continue
