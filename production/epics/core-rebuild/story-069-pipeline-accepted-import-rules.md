@@ -1,12 +1,12 @@
 # Story 069: Pipeline: accepted import rules (legacy waivers, I16 five casts, slope limit, I18 sector coverage, lane separation)
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: L
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-10
+> **Last Updated**: 2026-12-11
 
 ## Context
 
