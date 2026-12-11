@@ -242,7 +242,7 @@ Lap & Position reads these after the call. There are no signals on the per-tick 
    - Each crossing applies the lap rule (§5).
 
    **Lanes (amended v3.5; Accepted 2026-12-10, Claude, under owner delegation; for owner review; story 034, `proposals/adr-0004-s4-fork-lane.md`).** Lanes are **derived at load** from `gate_next`. There is no stored field, and `FORMAT_VERSION` is unchanged:
-   - A **fork** is a gate F with two or more next links. Its **merge** M is the nearest gate that every path from F reaches (the immediate post-dominator of F in the next-link graph), with paths stopped at group-0 gates. If no such gate exists before group 0, F has no lanes and CourseBuilder prints a WARN line `fork_lanes`.
+   - A **fork** is a gate F with two or more next links. Its **merge** M is the nearest gate that every path from F reaches (the immediate post-dominator of F in the next-link graph), with paths stopped at group-0 gates. A group-0 gate that every path reaches is the merge. If no gate is reached by every path (the paths stop at different group-0 gates), F has no lanes and CourseBuilder prints a WARN line `fork_lanes`. (Wording clarified 2026-12-11 after the story 034 code review, to match `derive_lanes` and `CourseBuilder.fork_lanes`; no rule changed.)
    - **Lane k of F** is the set of sectors reachable from sector (F, k) without starting at M. A sector inside a nested fork belongs to the lanes of every fork that encloses it.
    - The lane table is computed once per load (O(gates × forks)) and is the same on every PC.
 
@@ -422,7 +422,7 @@ Because the mirrored gate basis stays a proper rotation (M·B·M), the right axi
   - areas: positive extents, a known kind, `ref` in range, and every `FALL_BOUNDARY` and `CANNON_TRIGGER` reachable;
   - hint arrays empty or sized to the route's samples;
   - **`lane_key_separation`** (FAIL; amended v3.5, Accepted 2026-12-10, Claude, under owner delegation; for owner review; story 034): for every key gate on a lane (§4 Lanes), the gate's quad moved back along its forward normal by `CourseBuildSettings.lane_key_margin_m` (default 2.0 m, more than 3 ticks at the boosted cart's 35.1 m/s) must have outside > 0 against every in-span sector of the fork's other lanes. A key gate that still overlaps another lane's corridor could be crossed while the cursor is on the other lane, and the key would be lost;
-  - **`fork_lanes`** (WARN; v3.5): a fork with no merge before group 0 has no lanes (§4 Lanes).
+  - **`fork_lanes`** (WARN; v3.5): a fork with no merge (no gate, a group-0 gate included, that every path reaches) has no lanes (§4 Lanes).
 
 These bake checks are `CourseBuilder`'s output lines (§14). ADR-0005 runs them at **every import** as its check I15, and a FAIL refuses the file.
 
