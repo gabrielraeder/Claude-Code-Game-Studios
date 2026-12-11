@@ -1,12 +1,6 @@
-# run_of_record 2026-12-11 12:21:13 HEAD 1124146820d82f34b40d6e1fdf32cdf43982b16b
- M art_src/tracks/castle_circuit.blend
+# run_of_record 2026-12-11 13:03:57 HEAD c0a32a6099186b62fe62a25e06613560f3a94dea
  M src/pipeline/track_checks_bake.gd
+ M src/pipeline/track_import_limits.gd
+ M tests/integration/pipeline/pipeline_pins_test.gd
  M tests/unit/pipeline/import_check_i18_test.gd
- M tests/unit/pipeline/import_checks_i9_i16_test.gd
- M tests/unit/pipeline/track_scene_fixtures.gd
- M tools/legacy_blend_source.gd
  M tools/parity/parity_config.json
-?? art_src/tracks/castle_circuit.blend1
-?? tests/integration/pipeline/castle_i9_wide_mesh_test.gd
-?? tests/integration/pipeline/castle_i9_wide_mesh_test.gd.uid
-?? tests/unit/course/legacy_checkpoint_override_test.gd.uid
