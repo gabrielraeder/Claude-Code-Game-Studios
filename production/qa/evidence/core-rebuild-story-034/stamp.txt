@@ -2,4 +2,4 @@ Reviewed-Content-Hash: tools/course_equivalence.gd eed6d1f147a4a54e9b013fe9f8bdc
 Reviewed-Content-Hash: tests/integration/course/generator_course_equivalence_test.gd f6e32a8e91e8495939736e479acefa787168103d
 Reviewed-Content-Hash: tests/unit/course/fork_lane_fixtures.gd f1e7f0a241d0d5ee2ff55c9da364582a8f332954
 Reviewed-Content-Hash: production/epics/core-rebuild/story-034-generator-course-equivalence.md 4299a37ce48263b62be49455dd73aa6ad62b72c8
-Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-034/README.md e30f5285d87afc19576a4684ad5e606186a5f266
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-034/README.md f8acfe30ec6c70a1f425039fa555618520acf61e

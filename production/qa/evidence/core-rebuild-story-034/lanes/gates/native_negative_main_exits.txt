@@ -1,0 +1,4 @@
+native diff quiet before 0
+regression native_negative (main checkout) 1
+build_native --check (main) 0
+native diff quiet after 0
