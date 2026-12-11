@@ -322,7 +322,12 @@ func test_fixture_main_line_drive_follows_frozen_s() -> void:
 ## expectation, linear branch s from the mouth, failed at 0.766 m in that overlap). So: (1) while the cursor is on main,
 ## main's corridor contains the kart, s follows main's s and distance follows s, continuous and non-decreasing; (2) the
 ## switch happens at the edge of the overlap, main's outside in (0, SWITCH_OUTSIDE_MAX]; (3) from the switch on, s is the
-## linear branch s within FIXTURE_S_TOL (0.05 m, not loosened), through the merge and DRIVE_LEAD past it.
+## linear branch s within FIXTURE_S_TOL (0.05 m, not loosened) up to the merge sector. Coordinator decision D4
+## (2026-12-11): in the merge sector (branch-end gate to main gate, two non-parallel gates) the accepted ADR-0004
+## interpolation of t gives up to 0.409 m against the linear branch s, which ADR-0005 v3.4 I18 accepts (s per metre in
+## [sector_metric_min, sector_metric_max] in every sector). So there distance is non-decreasing and the error grows by at
+## most (sector_metric_max - 1) x the distance travelled in the sector, sector_metric_max read from the shipped
+## track_import_limits.tres; past the merge gate s is main's s within FIXTURE_S_TOL again, for DRIVE_LEAD.
 func test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s() -> void:
 	# Arrange
 	var cb: Bake.CourseBuild = _build()
@@ -378,15 +383,80 @@ func test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_lin
 	assert_float(out_sw).override_failure_message("switch at %s, main outside %.3f m" % [_tick_text(ticks[sw]), out_sw]).is_greater(0.0)
 	assert_float(out_sw).override_failure_message("switch at %s, main outside %.3f m" % [_tick_text(ticks[sw]), out_sw]) \
 			.is_less_equal(SWITCH_OUTSIDE_MAX)
-	# (3) From the switch on: the linear branch s, then main s past the merge.
+	# (3) From the switch on (coordinator decision D4): the branch, the merge sector, then main.
+	var metric_max: float = (load(TrackImportLimits.CORE_PATH) as TrackImportLimits).sector_metric_max
+	var course: CourseData = cb.result.course
 	var worst: float = 0.0
+	var merge_ticks: int = 0
+	var main_ticks: int = 0
+	var merge_drops: int = 0
+	var worst_excess: float = -INF
+	var worst_after: float = 0.0
+	var where_merge: String = ""
+	var where_after: String = ""
+	var entry_err: float = 0.0
+	var travelled: float = 0.0
+	var phase: int = 0
 	for i in range(sw, ticks.size()):
-		var e: float = absf(Oracle.wrap_m(float(ticks[i]["s"]) - float(ticks[i]["frozen"]), lap))
-		if e > worst:
-			worst = e
-			where = _tick_text(ticks[i])
-	assert_float(worst).override_failure_message("worst %.3f m at %s" % [worst, where]).is_less_equal(FIXTURE_S_TOL)
+		var t: Dictionary = ticks[i]
+		var e: float = absf(Oracle.wrap_m(float(t["s"]) - float(t["frozen"]), lap))
+		var in_merge: bool = _is_merge_sector(cb, course, int(t["gate"]), int(t["link"]))
+		if phase == 0 and in_merge:
+			phase = 1
+			entry_err = absf(Oracle.wrap_m(float(ticks[i - 1]["s"]) - float(ticks[i - 1]["frozen"]), lap))
+		elif phase == 1 and not in_merge:
+			phase = 2
+		if phase == 0:
+			# The branch: the linear branch s within FIXTURE_S_TOL (0.05 m, not loosened).
+			if e > worst:
+				worst = e
+				where = _tick_text(t)
+		elif phase == 1:
+			# The merge sector: distance non-decreasing, and the error grows by at most (sector_metric_max - 1) x the
+			# distance travelled since the last branch-sector tick (ADR-0005 v3.4 I18).
+			merge_ticks += 1
+			travelled += (t["q"] as Vector2).distance_to(ticks[i - 1]["q"] as Vector2)
+			if float(t["distance"]) < float(ticks[i - 1]["distance"]):
+				merge_drops += 1
+			var excess: float = e - entry_err - (metric_max - 1.0) * travelled
+			if excess > worst_excess:
+				worst_excess = excess
+				where_merge = "%s, error %.3f m, entry error %.3f m, travelled %.3f m" % [_tick_text(t), e, entry_err, travelled]
+		else:
+			# Past the merge gate: main s within FIXTURE_S_TOL again.
+			# A cursor that is not on a main gate here counts as an infinite error.
+			main_ticks += 1
+			var e_main: float = e if _route_of(cb, int(t["gate"])) == "main" else INF
+			if e_main > worst_after:
+				worst_after = e_main
+				where_after = _tick_text(t)
+	assert_float(worst).override_failure_message("branch: worst %.3f m at %s" % [worst, where]).is_less_equal(FIXTURE_S_TOL)
+	assert_int(merge_ticks).override_failure_message("the cursor never entered the merge sector").is_greater(0)
+	assert_int(merge_drops).override_failure_message("distance decreased on %d merge-sector ticks" % merge_drops).is_equal(0)
+	assert_float(worst_excess).override_failure_message("merge sector: error grew past the I18 bound by %.3f m at %s" % [worst_excess,
+			where_merge]).is_less_equal(0.0)
+	assert_int(main_ticks).override_failure_message("no tick past the merge gate").is_greater(0)
+	assert_float(worst_after).override_failure_message("past the merge: worst %.3f m at %s" % [worst_after, where_after]) \
+			.is_less_equal(FIXTURE_S_TOL)
+	print("D4 merge sector: %d ticks, metric max %.3f, worst excess %.4f m at %s; past the merge %d ticks, worst %.4f m" % [merge_ticks,
+			metric_max, worst_excess, where_merge, main_ticks, worst_after])
 	print("D3 branch drive: switch at %s, main outside %.4f m; overlap ticks %d" % [_tick_text(ticks[sw]), out_sw, sw])
+
+
+## The route id of gate [param g].
+static func _route_of(cb: Bake.CourseBuild, g: int) -> String:
+	return str(cb.gate_route[g])
+
+
+## True when the sector (gate [param g], link [param link]) is the merge sector: a branch gate whose link leads to a main
+## gate (the fixture's single branch-end gate to main).
+static func _is_merge_sector(cb: Bake.CourseBuild, course: CourseData, g: int, link: int) -> bool:
+	if _route_of(cb, g) == "main":
+		return false
+	var k: int = course.gate_next_start[g] + link
+	if link < 0 or k >= course.gate_next_start[g + 1]:
+		return false
+	return _route_of(cb, course.gate_next[k]) == "main"
 
 
 ## Outside (m) of main's corridor on the back straight at [param q].

@@ -1,0 +1,54 @@
+Story 034, decision D4 diagnosis (2026-12-11). Fixture branch drive, merge sector gate 80 (bulge, (47.00, 64.94), s 246.569) -> gate 43 (main, (38.00, 60.00), s 256.231).
+Source: a temporary DIAG print in test_fixture_branch_drive_... (removed again, not committed); one progress call per 0.4 m of kart path.
+
+DIAG tick 232 (47.00, 64.94): s 246.569, expected s 246.569, distance -201.893, gate 79 link 0, off course false err 0.0000
+DIAG tick 233 (46.67, 64.72): s 246.995, expected s 246.926, distance -201.467, gate 80 link 0, off course false err 0.0684
+DIAG tick 234 (46.34, 64.49): s 247.414, expected s 247.284, distance -201.048, gate 80 link 0, off course false err 0.1303
+DIAG tick 235 (46.01, 64.26): s 247.827, expected s 247.642, distance -200.635, gate 80 link 0, off course false err 0.1857
+DIAG tick 236 (45.68, 64.03): s 248.234, expected s 247.999, distance -200.228, gate 80 link 0, off course false err 0.2347
+DIAG tick 237 (45.35, 63.81): s 248.634, expected s 248.357, distance -199.827, gate 80 link 0, off course false err 0.2777
+DIAG tick 238 (45.25, 63.74): s 248.760, expected s 248.470, distance -199.702, gate 80 link 0, off course false err 0.2900
+DIAG tick 239 (44.92, 63.50): s 249.152, expected s 248.828, distance -199.309, gate 80 link 0, off course false err 0.3244
+DIAG tick 240 (44.60, 63.27): s 249.538, expected s 249.186, distance -198.923, gate 80 link 0, off course false err 0.3528
+DIAG tick 241 (44.27, 63.04): s 249.919, expected s 249.543, distance -198.543, gate 80 link 0, off course false err 0.3754
+DIAG tick 242 (43.94, 62.81): s 250.293, expected s 249.901, distance -198.169, gate 80 link 0, off course false err 0.3922
+DIAG tick 243 (43.61, 62.58): s 250.662, expected s 250.259, distance -197.800, gate 80 link 0, off course false err 0.4034
+DIAG tick 244 (43.50, 62.50): s 250.790, expected s 250.384, distance -197.672, gate 80 link 0, off course false err 0.4060
+DIAG tick 245 (43.17, 62.27): s 251.151, expected s 250.742, distance -197.311, gate 80 link 0, off course false err 0.4092
+DIAG tick 246 (42.85, 62.04): s 251.506, expected s 251.099, distance -196.956, gate 80 link 0, off course false err 0.4070
+DIAG tick 247 (42.52, 61.81): s 251.856, expected s 251.457, distance -196.606, gate 80 link 0, off course false err 0.3995
+DIAG tick 248 (42.20, 61.57): s 252.201, expected s 251.814, distance -196.261, gate 80 link 0, off course false err 0.3869
+DIAG tick 249 (41.87, 61.34): s 252.541, expected s 252.172, distance -195.921, gate 80 link 0, off course false err 0.3691
+DIAG tick 250 (41.75, 61.26): s 252.667, expected s 252.305, distance -195.795, gate 80 link 0, off course false err 0.3613
+DIAG tick 251 (41.42, 61.02): s 252.999, expected s 252.663, distance -195.462, gate 80 link 0, off course false err 0.3364
+DIAG tick 252 (41.10, 60.79): s 253.327, expected s 253.021, distance -195.135, gate 80 link 0, off course false err 0.3066
+DIAG tick 253 (40.77, 60.56): s 253.650, expected s 253.378, distance -194.811, gate 80 link 0, off course false err 0.2722
+DIAG tick 254 (40.45, 60.32): s 253.969, expected s 253.736, distance -194.493, gate 80 link 0, off course false err 0.2331
+DIAG tick 255 (40.12, 60.09): s 254.283, expected s 254.094, distance -194.179, gate 80 link 0, off course false err 0.1895
+DIAG tick 256 (40.00, 60.00): s 254.403, expected s 254.231, distance -194.059, gate 80 link 0, off course false err 0.1716
+DIAG tick 257 (39.60, 60.00): s 254.759, expected s 254.631, distance -193.703, gate 80 link 0, off course false err 0.1276
+DIAG tick 258 (39.20, 60.00): s 255.119, expected s 255.031, distance -193.343, gate 80 link 0, off course false err 0.0883
+DIAG tick 259 (38.80, 60.00): s 255.485, expected s 255.431, distance -192.977, gate 80 link 0, off course false err 0.0539
+DIAG tick 260 (38.40, 60.00): s 255.855, expected s 255.831, distance -192.607, gate 80 link 0, off course false err 0.0244
+DIAG tick 261 (38.00, 60.00): s 256.231, expected s 256.231, distance -192.231, gate 80 link 0, off course false err 0.0000
+DIAG tick 262 (37.60, 60.00): s 256.631, expected s 256.631, distance -191.831, gate 43 link 0, off course false err 0.0000
+DIAGGATE 40 route main origin (56.00, 60.00) s 238.231 half (6.0, 1.5) basis_x (0.0, 0.0, -1.0)
+DIAGGATE 41 route main origin (50.00, 60.00) s 244.231 half (6.0, 1.5) basis_x (0.0, 0.0, -1.0)
+DIAGGATE 42 route main origin (44.00, 60.00) s 250.231 half (6.0, 1.5) basis_x (0.0, 0.0, -1.0)
+DIAGGATE 43 route main origin (38.00, 60.00) s 256.231 half (6.0, 1.5) basis_x (0.0, 0.0, -1.0)
+DIAGGATE 44 route main origin (32.00, 60.00) s 262.231 half (6.0, 1.5) basis_x (0.0, 0.0, -1.0)
+DIAGGATE 78 route bulge origin (57.50, 71.31) s 235.581 half (5.0, 1.5) basis_x (0.452256, 0.0, -0.891888)
+DIAGGATE 79 route bulge origin (52.25, 68.36) s 240.968 half (5.0, 1.5) basis_x (0.521714, 0.0, -0.85312)
+DIAGGATE 80 route bulge origin (47.00, 64.94) s 246.569 half (5.0, 1.5) basis_x (0.563549, 0.0, -0.826082)
+
+Rates per metre of kart path (ds / 0.4 m):
+  linear branch s (the reference): 0.357 / 0.4 = 0.894 (branch span 70 m on main over the branch arc length), then 1.000 on main from (40, 60).
+  ours at merge entry (tick 232->233): 0.426 / 0.4 = 1.065, falling to 0.890 at tick 256->257 (254.759 - 254.403), 1.000 from tick 261.
+  error growth at entry: 0.0684 / 0.4 = 0.171 per metre; worst error 0.409 m at tick 245 after about 5.1 m.
+
+Finding: the D4 bound (sector_metric_max - 1) x travelled = 0.1 x travelled assumes the reference s advances 1 per metre.
+On the branch the linear branch s advances 0.894 per metre, so a sector advancing 1.065 per metre (inside I18's [0.9, 1.1])
+already drifts 0.171 per metre from it. The D4 assertion FAILS: excess 0.078 m at tick 237 (error 0.278 m after 2.0 m).
+Also: ADR-0005 v3.4 I18 measures the metric along main only; branch routes are exempt, and this sector runs mostly on the branch.
+Per-tick ours-rate in [sector_metric_min, sector_metric_max] would also fail, at 0.890 (tick 257), by 0.010.
+Not loosened (coordinator rule). Distance is non-decreasing in the merge sector (0 drops); past the merge gate: 32 ticks, worst 0.0000 m.
