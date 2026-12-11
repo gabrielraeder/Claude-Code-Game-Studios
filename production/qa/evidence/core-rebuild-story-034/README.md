@@ -333,4 +333,100 @@ passes 13/13 in the main checkout, with story 069's uncommitted files present (n
 - **Stamp scope (QL A1, LP B).** The freshness stamp covers `native/src/course/`, `src/core/course/`, `tools/course_equivalence.gd`, `tools/legacy_test_bake.gd`, `tools/parity/course_equivalence.json` and `assets/data/core/course_build_settings.tres`. It does not cover `src/core/collision/` and `native/src/collision/` (the builder and the oracle's `CollisionBootCheck.checked_query` use them), the extracted track JSONs in `build/legacy_tracks/` (gitignored), the frozen golden CSVs, or the built DLL (guarded separately by `native_test_guard`). A change there leaves the retained runs green while out of date. Follow-up: add the two collision folders and the input JSONs to `STAMP_DIRS` / `STAMP_FILES` the next time the oracle runs are re-made (adding them now would itself stale every retained run).
 - **Doc comments in `tools/course_equivalence.gd` (LP A, low).** `## True when every id ... is in RELAXABLE.` sits above `stamp()` and `## Percentiles reported.` above the `STAMP_DIRS` comment. Not moved now: the file is a stamp input, so any edit stales every retained run. Fix with the same follow-up.
 - **Castle `mesh.slope` in regression.sh (QL A3).** `track_check_mesh` on Castle FAILs `mesh.slope` at route main sample 767, lateral -/+9 m, 85 deg. Owner: story 069 AC10 (the story 035 mesh track_check re-run now that `ground_max_slope_deg` exists). Not a story 034 criterion; trace compare IDENTICAL on every golden.
-- **Owner decisions at close:** (1) AC2's tolerance gates the solo traces only; bot traces are classified by diagnosis. (2) Dungeon AC1 (and AC10 on the HEAD builder) deferred to story 061; the tripwire test turns red when 061 changes the five gates.
+- **Owner decisions at close:** (1) AC2's tolerance gates the solo traces only; bot traces are classified by diagnosis. (2) Dungeon AC1 (and AC10 on the HEAD builder) deferred to story 061; the tripwire test turns red when 061 changes the five gates. *Superseded by owner decision D14 (2026-12-11): fixed in this story by Dungeon's checkpoint override; Dungeon AC1 and AC10 PASS at HEAD and the tripwire is replaced (section "D14" below).*
+
+## D14 (owner decision 2026-12-11)
+
+The owner's own decision: story 034 fixes Dungeon Depths itself (not story 061), by an explicit per-track data override
+that moves checkpoint 2's key to its fork gate and checkpoint 8's key to its merge gate. All runs below are in the main
+checkout (`lanes/d14/run_header.txt`), each Godot run inside the Godot lock, every gdUnit run with `--continue`.
+
+**The row** (`tools/parity/course_equivalence.json` `legacy_waivers.checkpoint_s_override.dungeon_depths`, with reason
+and decision strings): `set` {1: 210.71128845214844, 8: 1014.0576171875}, `frozen` {1: 219.1204376220703, 8:
+986.0419311523438}. Index 1 is the owner's checkpoint 2. Index 8 is the checkpoint behind key gate 175 / 260, the one
+that failed at fork 144. The values are the exact main-vertex s from the extracted JSON's main `cumulative`: vertex 169
+is fork 36's own gate at HEAD (s 210.711, the last main gate before the halls' s_in 214.461, not s_in itself). Vertex
+812 is the lava_gap merge gate (gate 181 at HEAD, s 1014.058, the first main gate after s_out 1013.807). The gate numbers at HEAD are in
+`lanes/d14/before/dungeon_gates_head.txt` and the after-state in `lanes/d14/dungeon_gates_d14.txt` (both printed by
+`lanes/d14/d14_gates.gd.txt`, run from `build/d14/`): gate 36 is now
+FORK + KEY (group 72), gate 179 KEY (group 358) is the lava_gap merge, and no hall branch key gate is left. The lava_gap
+branch keeps one key gate (239, index 7, s 876.48), which passes the check.
+
+**Code** (7adae546). `tools/legacy_test_bake.gd` `checkpoint_doc(doc, track_id, waivers)` returns the doc the course
+half authors from. A track with no row (Castle, a fixture's empty id) gets the doc back unchanged. The listed track
+gets a shallow copy with `checkpoint_s` replaced. The JSON on disk, the frozen track and golden s are not changed.
+The whole table is checked on every call, and a bad row sets `CourseBuild.problem` (plus `push_error`), so nothing is
+built. Refused rows: a key that is not a frozen legacy track, an empty reason, empty / non-integer / non-numeric
+`set`, `frozen` indices that differ from `set`. For the built track's row it also refuses an index out of range,
+a `frozen` s that is not the extracted checkpoint (0.001 m), and checkpoints that are not strictly ascending inside
+(0, main_length). `build_course` applies it and records `checkpoint_override` in the stats (Dungeon only).
+`tools/course_equivalence.gd`'s `--measure-despite` rebuild now passes the track id, so the override also holds there.
+
+**AC1, Dungeon at HEAD** (`lanes/d14/oracle/`, exit 0, `PASS course_equivalence: 0 failure(s)`): 27 CourseBuilder lines,
+none FAIL or NOT_ASSESSED. **`lane_key_separation` PASS.** Stats: gates 260 (was 263), key_gates 11 (was 14), main
+186, branch 74. The 4 native respawn repairs are the same mine_rail gates as in the D6 run, renumbered 226-229.
+
+**AC2, Dungeon** (solo gated at 3.22 m): solo bike 2.255 m, solo cart 0.709 m, bots 18.528 m (not gated). Laps
+exact on every trace. **Every number is identical to the D6 run of record** (`lanes/fresh_dungeon_d6/oracle/summary.json`,
+same max raw / normalised / p99 to the last digit; lap_length_built 1095.9225 both): moving two key gates changes no s.
+
+**AC10** (`lanes/d14/three_laps/`). Dungeon: laps **1, 2, 3, 4** at ticks 240 / 2860 / 5468 / 8074, rejected_crossings
+0, distance never decreases: **PASS** (the same ticks as the D6 run). Castle: PASS, laps 1-4.
+
+**Castle identical.** `cmp` of every Castle oracle file, D14 against `lanes/fresh_head/oracle/`:
+`castle_circuit_build.txt`, `bots_castle_circuit.json`, `bots_castle_circuit_ticks.csv`, `solo_castle_circuit_bike.json`,
+`solo_castle_circuit_bike_ticks.csv`, `solo_castle_circuit_cart.json` and `solo_castle_circuit_cart_ticks.csv` are byte
+IDENTICAL. In `summary.json` the Castle track entry is equal. The stamp differs only in the three files of 7adae546.
+`three_laps_castle_circuit.json` differs only in its stamp lines. Story 035's four Castle tool outputs are identical
+except for their header and stamp lines (`lanes/d14/before/tool_*.txt` against `core-rebuild-story-035/tool/`).
+
+**Tests.** `tests/unit/course/legacy_checkpoint_override_test.gd` (new, 5 tests on built tables: listed indices only,
+unlisted tracks byte-identical, absent table, ascending refusal, bad rows refuse). In
+`tests/integration/course/generator_course_equivalence_test.gd`, both tracks now read `lanes/d14/` with no accepted
+stamp difference: the D6 exception (`D6_BUILDER_FILES` / `ACCEPTED`) is removed. The story-061 tripwire became
+`test_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override`. There are two new
+tests: `test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason` and
+`test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track`. The second
+compares the packed native course bytes with and without the shipped table, plus a listed row that must change them.
+`tests/unit/course/fork_lane_fixtures.gd` `DUNGEON_DEPTHS` was re-measured from the D14 run: forks 36 / 83 / 143,
+merges 50 / 108 / 179 (was 36 / 84 / 144 and 51 / ...). In `tests/integration/course/mesh_track_check_test.gd`, only
+the Dungeon tripwire changed. It became `test_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output`;
+the Dungeon builder PASS count went 26 -> 27 and its standing gap became gates 185 -> 0. Watched failing first:
+the before runs (`lanes/d14/before/`) of the new unit suite and the equivalence suite fail (exit 105, the API did not
+exist yet). The first gate run of the equivalence suite also failed the new Dungeon test on a real defect of the test
+(JSON indices read as floats; fixed, `gates/integration_course_after_fix.txt`).
+
+**Mesh track_check on Dungeon** (story 035 `tool/dungeon_depths.txt`, re-run): now that a course is built, every mesh line
+is assessed. `RESULT PASS`: 35 PASS, 2 WARN, **0 FAIL**, 0 NOT_ASSESSED. The new WARN is `mesh.step_up_road`: 6 of 24452
+off-line road sample steps rise over 0.5 m (main samples 17, 411, 700 x2, 927, +1; up to 8.3 m within one sample, "on an
+authored track put them on the wall layer"). The other WARN is the standing `mesh.main_gate_gap`, gates 185 -> 0, 51.5 m.
+The four Castle tool outputs were re-run because their stamp hashes `legacy_test_bake.gd`. Their bodies are unchanged.
+
+**Mutation (`lanes/d14/mutation/`).** Each mutant was applied to `tools/legacy_test_bake.gd`, tested and restored in
+one lock hold. Afterwards `cmp` showed the file equal to the installed copy, and the restored suite passed 5/5.
+
+| Mutant | Edit | Killed by | Result |
+|---|---|---|---|
+| MC1 override ignored | `if not rows.has(track_id)` -> `if true` | `test_checkpoint_override_replaces_only_the_listed_indices_of_the_listed_track` (and the ascending / bad-row tests) | KILLED (15 failures) |
+| MC2 applied to Castle too | an unlisted track takes the first row | `test_checkpoint_override_leaves_every_unlisted_track_byte_identical`; in the suite `test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason`, `test_fixture_course_is_byte_identical_...` | KILLED |
+| MC3 ascending check removed | the `s <= cps[k - 1]` clause dropped | `test_checkpoint_override_that_breaks_strict_ascending_order_is_refused` | KILLED (only that test) |
+
+**Gates (`lanes/d14/gates/`, `exits.txt`).**
+
+| Gate | Result |
+|---|---|
+| parse (6 changed scripts) | exit 0 |
+| unit `res://tests/unit` | 1639 / 0 failures, exit 0 |
+| integration course | first run 55 cases, 1 failure (the float/int defect above); after the fix **55 / 0, exit 0** (equivalence suite 15/15 in it; `integration_course_after_fix.txt`, parse exit 0 `parse_after_fix.txt`) |
+| mesh_track_check suite | 30 / 0, exit 0 |
+| integration race | 54 cases, 0 failures, 6 skipped |
+| integration pipeline | 155 cases, 17 failures, all in story 042/069 `castle_bootstrap_test` / `castle_import_rules_test`: "stale evidence" of the story-042 run of record. Its input stamp hashes `tools/legacy_test_bake.gd` and `tools/parity/course_equivalence.json` (this change), and story 069's uncommitted edits (`tools/legacy_blend_source.gd`, the blend) were changing it in the same tree. The run of record is story 042/069's to re-make after 7adae546. It was not re-run here. |
+| `tools/build_native.sh --check`, `tools/core_greps.sh` | exit 0, exit 0 |
+| `tools/regression.sh` | RESULT FAIL, 1 of 11: `track_check_mesh castle_circuit` (the known Castle `mesh.slope` FAIL at sample 767, story 069 AC10). **`track_check_mesh dungeon_depths` now PASSES.** Trace compare vs golden PASS (golden 49451054...6226 unchanged, never re-captured). Every other check PASS. |
+
+**Not done here.** The stamp-scope follow-up from the close-out notes (collision folders and input JSONs in
+`STAMP_DIRS` / `STAMP_FILES`) and the two misplaced doc comments in `tools/course_equivalence.gd` were left as they are,
+to keep D14 to the override. They are still open.
+The review receipts in `stamp.txt` (round 2) name `tools/course_equivalence.gd`, the equivalence test and
+`fork_lane_fixtures.gd`, and D14 changed all three. The D14 changes (7adae546, a7003a42) have not been reviewed, so
+`stamp.txt` was not re-stamped.
