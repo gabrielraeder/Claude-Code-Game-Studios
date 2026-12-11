@@ -4,7 +4,7 @@ ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
    at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
-[2J[H
+
 --------------------------------------------------------------------------------------------------
 GdUnit4 Comandline Tool
 --------------------------------------------------------------------------------------------------
