@@ -1,10 +1,20 @@
-HEAD 7de68282f860090c626d50eb929532ed50cf7e7b
-git status --short src tests tools native:
+HEAD f5001bc00325514f56802e3d5247b5e15ffe3574 (plus the uncommitted native step 2b in native/src/course/, built: build_native --check PASS)
+date 2026-12-11T05:20:44Z
+command: godot --headless --path . -s res://tools/course_equivalence.gd -- --out=res://production/qa/evidence/core-rebuild-story-034/oracle
+ M .godot/global_script_class_cache.cfg
+ M assets/data/core/track_import_limits.tres
+ M native/src/course/course_runtime.cpp
+ M native/src/course/course_runtime.h
+ M native/src/course/course_tables.cpp
+ M native/src/course/course_tables.h
+ M production/qa/evidence/core-rebuild-story-034/oracle/run_header.txt
+ M src/pipeline/track_baker.gd
+ M src/pipeline/track_checks_bake.gd
+ M src/pipeline/track_import_limits.gd
+ M src/pipeline/track_loader.gd
+ M src/pipeline/track_post_import.gd
  M tools/parity/parity_config.json
-?? src/pipeline/loaded_track.gd
-?? src/pipeline/track_loader.gd
-?? tests/integration/course/generator_course_equivalence_test.gd
-?? tests/integration/course/generator_course_equivalence_test.gd.uid
-?? tests/integration/pipeline/import_checks_greps_test.gd.uid
-?? tests/integration/pipeline/track_loader_test.gd
-?? tools/track_build.sh
+?? assets/data/core/legacy_track_waivers.tres
+?? src/pipeline/legacy_track_waiver.gd
+?? src/pipeline/legacy_track_waivers.gd
+exit=0

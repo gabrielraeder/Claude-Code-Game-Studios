@@ -32,6 +32,7 @@ void CourseRuntime::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("sector_of", "position"), &CourseRuntime::sector_of);
 	ClassDB::bind_method(D_METHOD("sector_fraction", "gate", "link", "position"), &CourseRuntime::sector_fraction);
 	ClassDB::bind_method(D_METHOD("sector_outside", "gate", "link", "position"), &CourseRuntime::sector_outside);
+	ClassDB::bind_method(D_METHOD("fork_lanes"), &CourseRuntime::fork_lanes);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "COURSE_SCHEMA_VERSION", dc::COURSE_SCHEMA_VERSION);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "TUNING_SCHEMA_VERSION", dc::TUNING_SCHEMA_VERSION);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "MAX_SECTOR_STEPS", dc::MAX_SECTOR_STEPS);
@@ -227,4 +228,27 @@ double CourseRuntime::sector_outside(int64_t p_gate, int64_t p_link, const Vecto
 	dc::SectorEval e;
 	dc::eval_sector(tables, p_gate, p_link, point, e);
 	return e.outside;
+}
+
+Array CourseRuntime::fork_lanes() const {
+	Array out;
+	ERR_FAIL_COND_V_MSG(!built, out, "CourseRuntime.fork_lanes: the runtime is not built (use CourseRuntime.create)");
+	for (size_t f = 0; f < tables.fork_gate.size(); ++f) {
+		Array lanes;
+		for (int32_t lane = tables.fork_lane_start[f]; lane < tables.fork_lane_start[f + 1]; ++lane) {
+			Array sectors;
+			for (int32_t j = tables.lane_sector_start[(size_t)lane]; j < tables.lane_sector_start[(size_t)lane + 1]; ++j) {
+				const int32_t sec = tables.lane_sector[(size_t)j];
+				const int32_t gate = tables.sector_gate[(size_t)sec];
+				sectors.push_back(Vector2i(gate, sec - tables.next_start[(size_t)gate]));
+			}
+			lanes.push_back(sectors);
+		}
+		Dictionary d;
+		d["fork"] = tables.fork_gate[f];
+		d["merge"] = tables.fork_merge[f];
+		d["lanes"] = lanes;
+		out.push_back(d);
+	}
+	return out;
 }

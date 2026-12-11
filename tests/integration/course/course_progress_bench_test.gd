@@ -119,3 +119,108 @@ func test_bench_in_a_running_tree_staggers_full_searches_under_a_gross_ceiling()
 	assert_int(per_tick_full_max).is_less_equal(int(ceil(float(BenchCourse.KARTS) / float(interval))))
 	for k in BenchCourse.KARTS:
 		assert_int(searched[k]).is_greater_equal(BENCH_TICKS / interval - 1)
+
+
+# --- story 034: the fork case (ADR-0004 v3.5 section 4 step 2b) ------------------------------------------------------------
+
+## Fork-case course: the bench ring (BenchCourse.GATES gates) plus a parallel branch lane of FORK_BRANCH_GATES gates on
+## FORK_BRANCH_RADIUS, forking at gate FORK_GATE and merging FORK_BRANCH_GATES + 1 gates later. Every main-lane kart runs
+## FORK_KART_EXCESS_M outside its corridor, so step 2b triggers on every tick and evaluates the whole other lane (the
+## worst case: the proposal's 75 Dungeon branch gates).
+const FORK_GATE: int = 100
+const FORK_BRANCH_GATES: int = 75
+const FORK_BRANCH_RADIUS: float = 200.0
+const FORK_KART_EXCESS_M: float = 0.5
+## Karts start this many gates past the fork, one LANE_SPACING_M apart along the lane.
+const FORK_START_GATES: int = 5
+const FORK_SPACING_M: float = 3.0
+
+
+static func fork_course() -> CourseData:
+	var c: CourseData = BenchCourse.build_course()
+	var n: int = BenchCourse.GATES
+	var merge: int = FORK_GATE + FORK_BRANCH_GATES + 1
+	var xf: Array[Transform3D] = c.gate_xform.duplicate()
+	var nxt: Array = []
+	var prv: Array = []
+	for i in n:
+		nxt.append([(i + 1) % n])
+		prv.append([(i + n - 1) % n])
+	for b in FORK_BRANCH_GATES:
+		var i: int = FORK_GATE + 1 + b
+		var th: float = TAU * float(i) / float(n)
+		xf.append(Transform3D(c.gate_xform[i].basis, Vector3(FORK_BRANCH_RADIUS * cos(th), BenchCourse.GATE_Y,
+				FORK_BRANCH_RADIUS * sin(th))))
+		c.gate_half.append(BenchCourse.GATE_HALF)
+		c.gate_group.append(i)
+		c.gate_s.append(c.gate_s[i])
+		c.gate_key.append(c.gate_key[i])
+		var g: int = n + b
+		nxt.append([merge if b == FORK_BRANCH_GATES - 1 else g + 1])
+		prv.append([FORK_GATE if b == 0 else g - 1])
+		var x: Transform3D = xf[g]
+		c.respawn_pose.append(Transform3D(x.basis, x.origin + x.basis.z * BenchCourse.RESPAWN_BACK_M
+				- Vector3.UP * (BenchCourse.GATE_Y - BenchCourse.DRIVE_Y)))
+		c.respawn_sector_gate.append(FORK_GATE if b == 0 else g - 1)
+		c.respawn_sector_link.append(1 if b == 0 else 0)
+		c.respawn_fallback.append(i)
+		c.gate_respawn.append(c.respawn_pose.size() - 1)
+	nxt[FORK_GATE].append(n)
+	prv[merge].append(n + FORK_BRANCH_GATES - 1)
+	c.gate_xform = xf
+	var a: Array[PackedInt32Array] = _csr(nxt)
+	var p: Array[PackedInt32Array] = _csr(prv)
+	c.gate_next_start = a[0]
+	c.gate_next = a[1]
+	c.gate_prev_start = p[0]
+	c.gate_prev = p[1]
+	return c
+
+
+static func _csr(lists: Array) -> Array[PackedInt32Array]:
+	var start: PackedInt32Array = PackedInt32Array([0])
+	var flat: PackedInt32Array = PackedInt32Array()
+	for links: Array in lists:
+		for g: int in links:
+			flat.append(g)
+		start.append(flat.size())
+	return [start, flat]
+
+
+func test_fork_case_lane_reassignment_stays_under_the_gross_ceiling() -> void:
+	# Arrange: 12 karts on the main lane of a 75-gate fork, each FORK_KART_EXCESS_M outside the corridor.
+	var rt: CourseRuntime = CourseRuntime.create(fork_course().pack_native())
+	assert_object(rt).is_not_null()
+	assert_str(rt.reload_config(CourseTuning.new().pack_native())).is_empty()
+	assert_int(rt.fork_lanes().size()).is_equal(1)
+	assert_int((rt.fork_lanes()[0]["lanes"][1] as Array).size()).is_equal(FORK_BRANCH_GATES + 1)
+	var r: float = BenchCourse.RADIUS + BenchCourse.GATE_HALF.x + FORK_KART_EXCESS_M
+	var th0: float = TAU * float(FORK_GATE + FORK_START_GATES) / float(BenchCourse.GATES)
+	var karts: Array[CourseProgress] = []
+	for k in BenchCourse.KARTS:
+		var p: CourseProgress = CourseProgress.new()
+		var th: float = th0 + FORK_SPACING_M * float(k) / r
+		var g: int = int(floor(th / TAU * float(BenchCourse.GATES)))
+		assert_bool(rt.relocate(p, g, 0, Vector3(r * cos(th), BenchCourse.DRIVE_Y, r * sin(th)))).is_true()
+		karts.append(p)
+	var step_th: float = BenchCourse.KART_SPEED * BenchCourse.SIM_DT / r
+	var totals: PackedInt64Array = PackedInt64Array()
+	# Act
+	for t in BENCH_TICKS:
+		var t0: int = Time.get_ticks_usec()
+		for k in BenchCourse.KARTS:
+			var th: float = th0 + FORK_SPACING_M * float(k) / r + step_th * float(t + 1)
+			rt.progress(karts[k], Vector3(r * cos(th), BenchCourse.DRIVE_Y, r * sin(th)), BenchCourse.KART_SPEED * BenchCourse.SIM_DT,
+					true, t, k)
+		totals.append(Time.get_ticks_usec() - t0)
+	# Assert: every kart stayed on the main lane (re-assignment considered, never taken), and the p95 tick is under the
+	# gross-regression ceiling.
+	for p in karts:
+		assert_bool(p.is_off_course()).is_false()
+		assert_int(p.get_link()).is_equal(0)
+		assert_int(p.get_gate()).is_less(FORK_GATE + FORK_BRANCH_GATES + 1)
+	var p95_us: int = p95(totals)
+	print("story 034 fork case: p95 %d us per tick (12 karts, %d-sector other lane)" % [p95_us, FORK_BRANCH_GATES + 1])
+	assert_int(p95_us).is_less_equal(CEILING_US)
+	rt.dispose()
+

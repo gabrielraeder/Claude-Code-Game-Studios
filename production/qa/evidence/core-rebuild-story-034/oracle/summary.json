@@ -36,9 +36,9 @@
       },
       "traces": {
         "bots_castle_circuit": {
-          "max_raw_m": 7.11252020286383,
-          "max_norm_m": 7.39412790617405,
-          "p99_norm_m": 1.01226199723897,
+          "max_raw_m": 4.47666052856891,
+          "max_norm_m": 4.07776791539789,
+          "p99_norm_m": 0.359146680865933,
           "laps_exact": true,
           "gate": "PASS"
         },
@@ -84,11 +84,11 @@
       },
       "traces": {
         "bots_dungeon_depths": {
-          "max_raw_m": 22.1210896200994,
-          "max_norm_m": 22.2706674305548,
-          "p99_norm_m": 10.9268086982817,
-          "laps_exact": false,
-          "gate": "FAIL"
+          "max_raw_m": 18.6842542604105,
+          "max_norm_m": 18.5278708638256,
+          "p99_norm_m": 11.7007147859529,
+          "laps_exact": true,
+          "gate": "PASS"
         },
         "solo_dungeon_depths_bike": {
           "max_raw_m": 2.37880157849531,

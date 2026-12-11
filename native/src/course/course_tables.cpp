@@ -463,6 +463,132 @@ void load_course(const Dictionary &p_packed, CourseTables &r_tables) {
 	}
 	copy_int(p_packed["grid_sector_gate"], r_tables.grid_sector_gate);
 	copy_int(p_packed["grid_sector_link"], r_tables.grid_sector_link);
+	derive_lanes(r_tables);
+}
+
+namespace {
+
+/// True when some path from p_fork, never entering p_avoid, reaches a path end: a group-0 gate other than the start, or a
+/// gate with no next link. Load time (allocates).
+bool path_escapes(const CourseTables &p_c, int64_t p_fork, int64_t p_avoid) {
+	std::vector<char> seen((size_t)p_c.gate_count, 0);
+	std::vector<int64_t> stack;
+	stack.push_back(p_fork);
+	seen[(size_t)p_fork] = 1;
+	while (!stack.empty()) {
+		const int64_t g = stack.back();
+		stack.pop_back();
+		const int64_t first = p_c.next_start[(size_t)g];
+		const int64_t last = p_c.next_start[(size_t)g + 1];
+		if (g != p_fork && (p_c.group[(size_t)g] == LAP_GROUP || first == last)) {
+			return true;
+		}
+		for (int64_t i = first; i < last; ++i) {
+			const int64_t n = p_c.next[(size_t)i];
+			if (n != p_avoid && !seen[(size_t)n]) {
+				seen[(size_t)n] = 1;
+				stack.push_back(n);
+			}
+		}
+	}
+	return false;
+}
+
+/// The merge of fork p_fork (ADR-0004 v3.5 section 4 "Lanes"): the first gate, in breadth-first order of the next links from
+/// p_fork (paths stopped at group-0 gates), that every such path reaches; -1 when none. The immediate post-dominator is the
+/// first post-dominator any path meets, so it has the fewest links from the fork. Load time (allocates).
+int64_t merge_of(const CourseTables &p_c, int64_t p_fork) {
+	std::vector<char> seen((size_t)p_c.gate_count, 0);
+	std::vector<int64_t> order;
+	order.push_back(p_fork);
+	seen[(size_t)p_fork] = 1;
+	for (size_t q = 0; q < order.size(); ++q) {
+		const int64_t g = order[q];
+		if (g != p_fork) {
+			if (!path_escapes(p_c, p_fork, g)) {
+				return g;
+			}
+			if (p_c.group[(size_t)g] == LAP_GROUP) {
+				continue;
+			}
+		}
+		for (int64_t i = p_c.next_start[(size_t)g]; i < p_c.next_start[(size_t)g + 1]; ++i) {
+			const int64_t n = p_c.next[(size_t)i];
+			if (!seen[(size_t)n]) {
+				seen[(size_t)n] = 1;
+				order.push_back(n);
+			}
+		}
+	}
+	return -1;
+}
+
+} // namespace
+
+void derive_lanes(CourseTables &r_c) {
+	const int64_t sectors = (int64_t)r_c.next.size();
+	r_c.sector_gate.assign((size_t)sectors, 0);
+	for (int64_t g = 0; g < r_c.gate_count; ++g) {
+		for (int64_t i = r_c.next_start[(size_t)g]; i < r_c.next_start[(size_t)g + 1]; ++i) {
+			r_c.sector_gate[(size_t)i] = (int32_t)g;
+		}
+	}
+	r_c.fork_gate.clear();
+	r_c.fork_merge.clear();
+	r_c.fork_lane_start.assign(1, 0);
+	r_c.lane_fork.clear();
+	r_c.lane_sector_start.assign(1, 0);
+	r_c.lane_sector.clear();
+	std::vector<std::vector<int32_t>> per_sector((size_t)sectors);
+	for (int64_t f = 0; f < r_c.gate_count; ++f) {
+		const int64_t first = r_c.next_start[(size_t)f];
+		const int64_t links = r_c.next_start[(size_t)f + 1] - first;
+		if (links < 2) {
+			continue;
+		}
+		const int64_t merge = merge_of(r_c, f);
+		const int32_t fork_index = (int32_t)r_c.fork_gate.size();
+		r_c.fork_gate.push_back((int32_t)f);
+		r_c.fork_merge.push_back((int32_t)merge);
+		for (int64_t k = 0; merge >= 0 && k < links; ++k) {
+			const int32_t lane = (int32_t)r_c.lane_fork.size();
+			std::vector<char> in_lane((size_t)sectors, 0);
+			std::vector<int64_t> stack;
+			stack.push_back(first + k);
+			in_lane[(size_t)(first + k)] = 1;
+			while (!stack.empty()) {
+				const int64_t sec = stack.back();
+				stack.pop_back();
+				const int64_t b = r_c.next[(size_t)sec];
+				if (b == merge || r_c.group[(size_t)b] == LAP_GROUP) {
+					continue;
+				}
+				for (int64_t i = r_c.next_start[(size_t)b]; i < r_c.next_start[(size_t)b + 1]; ++i) {
+					if (!in_lane[(size_t)i]) {
+						in_lane[(size_t)i] = 1;
+						stack.push_back(i);
+					}
+				}
+			}
+			r_c.lane_fork.push_back(fork_index);
+			for (int64_t sec = 0; sec < sectors; ++sec) {
+				if (in_lane[(size_t)sec]) {
+					r_c.lane_sector.push_back((int32_t)sec);
+					per_sector[(size_t)sec].push_back(lane);
+				}
+			}
+			r_c.lane_sector_start.push_back((int32_t)r_c.lane_sector.size());
+		}
+		r_c.fork_lane_start.push_back((int32_t)r_c.lane_fork.size());
+	}
+	r_c.sector_lane_start.assign(1, 0);
+	r_c.sector_lane.clear();
+	for (int64_t sec = 0; sec < sectors; ++sec) {
+		for (int32_t lane : per_sector[(size_t)sec]) {
+			r_c.sector_lane.push_back(lane);
+		}
+		r_c.sector_lane_start.push_back((int32_t)r_c.sector_lane.size());
+	}
 }
 
 String validate_tuning(const Dictionary &p_packed) {
@@ -877,6 +1003,56 @@ void full_search(const CourseTables &p_tables, const Vector3 &p_position, int64_
 	}
 }
 
+bool lane_reassign(const CourseTables &p_c, ProgressState &r_st, const double p_point[3], SectorEval &r_e) {
+	// Trigger: inside C's span (a kart past an end plane is a crossing, step 2) with a lateral or vertical excess.
+	if (r_e.past_b || r_e.behind_a || !(r_e.outside > 0.0)) {
+		return false;
+	}
+	const int64_t current = (int64_t)p_c.next_start[(size_t)r_st.gate] + r_st.link;
+	const int64_t m0 = p_c.sector_lane_start[(size_t)current];
+	const int64_t m1 = p_c.sector_lane_start[(size_t)current + 1];
+	double best_outside = r_e.outside;
+	int64_t best = -1;
+	SectorEval best_e;
+	int64_t last_fork = -1;
+	// C's lanes are ascending, and a fork's lanes are contiguous, so each enclosing fork comes up once, in ascending gate
+	// order; its lanes and their sectors are ascending too, so the first strictly smaller outside wins every tie.
+	for (int64_t m = m0; m < m1; ++m) {
+		const int64_t fork = p_c.lane_fork[(size_t)p_c.sector_lane[(size_t)m]];
+		if (fork == last_fork) {
+			continue;
+		}
+		last_fork = fork;
+		for (int64_t lane = p_c.fork_lane_start[(size_t)fork]; lane < p_c.fork_lane_start[(size_t)fork + 1]; ++lane) {
+			bool holds_current = false;
+			for (int64_t j = m0; j < m1; ++j) {
+				holds_current = holds_current || p_c.sector_lane[(size_t)j] == lane;
+			}
+			if (holds_current) {
+				continue;
+			}
+			for (int64_t j = p_c.lane_sector_start[(size_t)lane]; j < p_c.lane_sector_start[(size_t)lane + 1]; ++j) {
+				const int64_t sec = p_c.lane_sector[(size_t)j];
+				const int64_t gate = p_c.sector_gate[(size_t)sec];
+				SectorEval e;
+				eval_sector(p_c, gate, sec - (int64_t)p_c.next_start[(size_t)gate], p_point, e);
+				if (!e.past_b && !e.behind_a && e.outside < best_outside) {
+					best_outside = e.outside;
+					best = sec;
+					best_e = e;
+				}
+			}
+		}
+	}
+	if (best < 0) {
+		return false;
+	}
+	r_st.gate = p_c.sector_gate[(size_t)best];
+	r_st.link = best - (int64_t)p_c.next_start[(size_t)r_st.gate];
+	r_e = best_e;
+	return true;
+}
+
 void step_progress(const CourseTables &p_c, const ProgressTuning &p_tuning, ProgressState &r_st, const Vector3 &p_position, double p_moved, bool p_safe, int64_t p_tick, int64_t p_slot) {
 	r_st.line_crossed = 0;
 	r_st.crossing_rejected = false;
@@ -893,12 +1069,23 @@ void step_progress(const CourseTables &p_c, const ProgressTuning &p_tuning, Prog
 	bool snap = false;
 	SectorEval e;
 	if (r_st.off_course) {
-		held = !off_course_search(p_c, p_tuning, r_st, point, p_tick, p_slot, e);
-		if (!held) {
-			recovery_line_rule(p_c, r_st, e, prev, snap);
+		// Step 2b runs whether or not the kart is off course: a kart held off course on one lane but inside another lane's
+		// corridor is recovered here, with no search and nothing credited. Otherwise step 3's searches run as before.
+		eval_sector(p_c, r_st.gate, r_st.link, point, e);
+		if (lane_reassign(p_c, r_st, point, e) && e.outside <= p_tuning.lost_distance) {
+			r_st.off_course = false;
+		} else {
+			held = !off_course_search(p_c, p_tuning, r_st, point, p_tick, p_slot, e);
+			if (!held) {
+				recovery_line_rule(p_c, r_st, e, prev, snap);
+			}
 		}
 	} else {
 		held = walk_sectors(p_c, p_tuning.lost_distance, r_st, point, e, snap);
+		// Step 2b after the walk; off course (step 3) is then judged on the re-assigned sector's outside.
+		if (lane_reassign(p_c, r_st, point, e)) {
+			held = !(e.outside <= p_tuning.lost_distance);
+		}
 		r_st.off_course = held;
 	}
 	// An off-course tick holds s and distance, even when the walk snapped on a crossing before it got lost (story 031 revise).

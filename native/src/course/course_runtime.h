@@ -12,6 +12,7 @@
 
 #include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/transform3d.hpp>
@@ -99,6 +100,11 @@ public:
 	/// GDScript: `sector_outside(gate: int, link: int, position: Vector3) -> float`. Tools and tests: the outside distance (m),
 	/// measured per plane (GDD 4.1). -1.0 (refused) when unbuilt, on an invalid sector or a non-finite position.
 	double sector_outside(int64_t p_gate, int64_t p_link, const Vector3 &p_position) const;
+	/// GDScript: `fork_lanes() -> Array`. Tools and tests (story 034): the fork-lane table derived at load (ADR-0004 v3.5
+	/// section 4 "Lanes"), one Dictionary per fork in ascending gate order: `fork` (gate), `merge` (gate, -1 when no merge is
+	/// reached before group 0) and `lanes` (one Array per next link, each the lane's sectors as Vector2i(gate, link) ascending;
+	/// empty when merge is -1). An empty Array (refused) when unbuilt. Allocates: not for per-tick callers.
+	Array fork_lanes() const;
 
 protected:
 	static void _bind_methods();

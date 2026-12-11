@@ -88,6 +88,23 @@ struct CourseTables {
 	std::vector<godot::Vector3> grid_origin;
 	std::vector<int32_t> grid_sector_gate;
 	std::vector<int32_t> grid_sector_link;
+	/// Fork lanes (ADR-0004 v3.5 section 4 "Lanes", story 034), derived by load_course from the next links; nothing stored in
+	/// CourseData. A sector id is its CSR index into `next` (next_start[gate] + link), so ascending ids are ascending
+	/// (gate, link). Per sector id: its start gate.
+	std::vector<int32_t> sector_gate;
+	/// Per fork (a gate with two or more next links), ascending gate: the gate, its merge (-1 when no merge is reached before
+	/// group 0: no lanes) and its first lane index (fork_count + 1 starts; a fork with no merge has none).
+	std::vector<int32_t> fork_gate;
+	std::vector<int32_t> fork_merge;
+	std::vector<int32_t> fork_lane_start;
+	/// Per lane: its fork index (into fork_gate) and its sector ids, ascending (CSR, lane_count + 1 starts). Lane k of a fork
+	/// is lane fork_lane_start[f] + k.
+	std::vector<int32_t> lane_fork;
+	std::vector<int32_t> lane_sector_start;
+	std::vector<int32_t> lane_sector;
+	/// Per sector id: every lane that contains it, ascending (CSR, sector_count + 1 starts). Empty for a sector on no lane.
+	std::vector<int32_t> sector_lane_start;
+	std::vector<int32_t> sector_lane;
 };
 
 /// The CourseTuning values (GDD section 7), copied at load or reload_config.
@@ -167,8 +184,13 @@ double s_tolerance(double p_s);
 /// "" when every gate's respawn, and that respawn's fallback, gains no progress (see course_tables.cpp); else the problem.
 /// Load time; validate_course runs it on loaded tables.
 godot::String respawn_order_problem(const CourseTables &p_tables);
-/// Copies a validated packed course into `r_tables`. Load time only (allocates).
+/// Copies a validated packed course into `r_tables`, then derives its fork lanes (derive_lanes). Load time only (allocates).
 void load_course(const godot::Dictionary &p_packed, CourseTables &r_tables);
+/// The fork-lane tables of `r_tables` from its next links and groups (ADR-0004 v3.5 section 4 "Lanes"): per fork F, its merge
+/// M (the immediate post-dominator of F in the next-link graph, paths stopped at group-0 gates; the nearest gate in
+/// breadth-first order from F that every such path reaches), and per link k the lane: every sector reachable from (F, k)
+/// without starting at M (or at a group-0 gate). Deterministic; load time only (allocates).
+void derive_lanes(CourseTables &r_tables);
 /// "" when `p_packed` (CourseTuning.pack_native()) is usable; else the first problem, naming the key. Load time.
 godot::String validate_tuning(const godot::Dictionary &p_packed);
 /// Copies a validated packed tuning into `r_tuning`. Load time.
@@ -182,7 +204,12 @@ void eval_sector(const CourseTables &p_tables, int64_t p_gate, int64_t p_link, c
 /// `_sector_of`). Every search here (walk candidates, the off-course local and full searches) breaks ties by (gate, link)
 /// explicitly, whatever order it evaluates in. Writes (-1, -1) and +inf when every sector is degenerate at the point.
 void full_search(const CourseTables &p_tables, const godot::Vector3 &p_position, int64_t &r_gate, int64_t &r_link, double &r_outside);
-/// One progress update (ADR-0004 section 4 steps 1-7) after the kart's body step. `p_moved` is the distance travelled this tick
+/// Step 2b, lane re-assignment (ADR-0004 v3.5 section 4, story 034), on a cursor evaluated as `r_eval`: when the cursor's
+/// sector C is on a lane, the point is inside C's span and C's outside is > 0, the in-span sector of the other lanes of every
+/// fork whose lane holds C with the smallest outside, if strictly smaller than C's (ties: lowest fork gate, then lane, then
+/// (gate, link)), becomes the cursor and `r_eval` its evaluation. No gate is crossed, nothing is credited. True when moved.
+bool lane_reassign(const CourseTables &p_tables, ProgressState &r_state, const double p_point[3], SectorEval &r_eval);
+/// One progress update (ADR-0004 section 4 steps 1-7, with step 2b) after the kart's body step. `p_moved` is the distance travelled this tick
 /// (negative reads as 0), `p_safe` the caller's safe flag, `p_tick` and `p_slot` drive the staggered full search. A non-finite
 /// position or moved holds the state (no change but the cleared per-tick outputs).
 void step_progress(const CourseTables &p_tables, const ProgressTuning &p_tuning, ProgressState &r_state, const godot::Vector3 &p_position, double p_moved, bool p_safe, int64_t p_tick, int64_t p_slot);

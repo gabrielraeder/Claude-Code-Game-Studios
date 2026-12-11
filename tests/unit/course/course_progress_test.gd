@@ -5,6 +5,7 @@ extends GdUnitTestSuite
 ## gate 2 and merges at gate 4, and a straight of parallel gates 20 m apart where s is exact.
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
+const FL = preload("res://tests/unit/course/fork_lane_fixtures.gd")
 
 # Ring fixture: gate i at angle i x TAU / 8 on radius RING_R; group i; keys on groups 2, 4 and 6; branch gate 8 (group 3) on
 # the chord from gate 2 to gate 4.
@@ -1114,3 +1115,98 @@ static func trace_paths() -> Array[PackedVector3Array]:
 	while c.size() < a.size():
 		c.append(ring_point(deg_to_rad(100.0)))
 	return [a, b, c]
+
+
+# --- story 034: fork lanes and step 2b (ADR-0004 v3.5 section 4) ----------------------------------------------------------
+
+## A point on the chord branch, fraction [param f] of the way from gate 2 to gate 4 (gate 8 sits at f = 0.5).
+static func chord_point(f: float) -> Vector3:
+	return ring_point(ring_angle(2)).lerp(ring_point(ring_angle(4)), f)
+
+
+func test_ring_fork_lanes_match_the_shared_fixture() -> void:
+	# Arrange
+	var rt: CourseRuntime = runtime(ring_course())
+	# Act
+	var table: Array = rt.fork_lanes()
+	# Assert: fork 2, merge 4, lane 0 the main arc, lane 1 the chord (tests/unit/course/fork_lane_fixtures.gd RING).
+	assert_array(FL.as_plain(table)).is_equal(FL.as_plain(FL.RING))
+	assert_array(CourseRuntime.new().fork_lanes()).is_empty()
+
+
+func test_a_kart_driving_the_branch_is_reassigned_to_the_branch_lane_and_never_goes_off_course() -> void:
+	# Arrange: up to the fork on the main arc; the tie at the fork mouth puts the cursor on link 0 (main).
+	var rt: CourseRuntime = runtime(ring_course())
+	var p: CourseProgress = CourseProgress.new()
+	drive_ring(rt, p, 0.0, ring_angle(2), RING_R, 0, FINE_STEP_M)
+	# Act: the chord branch to the merge, in fine steps.
+	var recs: Array[Dictionary] = drive_line(rt, p, ring_point(ring_angle(2)), chord_point(0.9), FINE_STEP_M)
+	# Assert: never off course (before step 2b the fork cost a held tick), the cursor reached the branch lane (2, 1) while
+	# the main sector was still within lost_distance, and nothing was snapped.
+	var switched: bool = false
+	for i in recs.size():
+		var r: Dictionary = recs[i]
+		assert_bool(r["off"]).is_false()
+		assert_bool(r["snap"]).is_false()
+		if not switched and int(r["gate"]) == 2 and int(r["link"]) == 1:
+			switched = true
+			var pos: Vector3 = chord_point(0.0).lerp(chord_point(0.9), float(i + 1) / float(recs.size()))
+			assert_float(rt.sector_outside(2, 0, pos)).is_less_equal(T_LOST)
+	assert_bool(switched).is_true()
+	assert_int(p.get_gate()).is_equal(BRANCH_GATE)
+
+
+func test_lane_reassignment_credits_no_key() -> void:
+	# Arrange: a kart placed in main sector (2, 0) by relocate, so key group 2 (gate 2) was never crossed (key_next 0).
+	var rt: CourseRuntime = runtime(ring_course())
+	var p: CourseProgress = CourseProgress.new()
+	assert_bool(rt.relocate(p, 2, 0, chord_point(0.02))).is_true()
+	assert_int(p.get_key_next()).is_equal(0)
+	# Act: drive the chord until the cursor is on the branch lane (before gate 8).
+	var recs: Array[Dictionary] = drive_line(rt, p, chord_point(0.02), chord_point(0.4), FINE_STEP_M)
+	# Assert: the switch to (2, 1) happened, and no key was credited by it (gate 2 is a key gate of group 2).
+	var switched: bool = false
+	for r in recs:
+		switched = switched or (int(r["gate"]) == 2 and int(r["link"]) == 1)
+		assert_int(r["key"]).is_equal(0)
+		assert_int(r["line"]).is_equal(0)
+	assert_bool(switched).is_true()
+
+
+func test_a_kart_past_the_end_plane_is_a_crossing_not_a_lane_change() -> void:
+	# Arrange: cursor on main sector (2, 0), then a point past gate 3's plane (on the chord past gate 8), far outside gate 3's
+	# next sector but inside branch sector (8, 0)'s span and corridor.
+	var rt: CourseRuntime = runtime(ring_course())
+	var p: CourseProgress = CourseProgress.new()
+	assert_bool(rt.relocate(p, 2, 0, ring_point(ring_angle(3) - 0.05))).is_true()
+	var q: Vector3 = chord_point(0.55)
+	assert_float(rt.sector_outside(BRANCH_GATE, 0, q)).is_equal(0.0)
+	assert_float(rt.sector_outside(3, 0, q)).is_greater(T_LOST)
+	# Act
+	var r: Dictionary = step(rt, p, q, ring_point(ring_angle(3) - 0.05).distance_to(q))
+	# Assert: step 2's crossing of gate 3 fails (off course, cursor held on (2, 0)); step 2b never moves a kart that is past
+	# its sector's end plane.
+	assert_bool(r["off"]).is_true()
+	assert_int(r["gate"]).is_equal(2)
+	assert_int(r["link"]).is_equal(0)
+
+
+func test_an_off_course_kart_inside_the_other_lane_is_recovered_by_reassignment_without_a_search() -> void:
+	# Arrange: cursor on main (2, 0) at the fork, marked off course by a point far outside every sector.
+	var rt: CourseRuntime = runtime(ring_course())
+	var p: CourseProgress = CourseProgress.new()
+	assert_bool(rt.relocate(p, 2, 0, ring_point(ring_angle(2) + 0.02))).is_true()
+	var far: Vector3 = Vector3(0.0, DRIVE_Y, 0.0)
+	var r0: Dictionary = step(rt, p, far, 0.0, 1)
+	assert_bool(r0["off"]).is_true()
+	# Act: a point on the chord inside (2, 1)'s span, more than lost_distance outside main (2, 0); the tick is not this
+	# slot's full-search tick.
+	var q: Vector3 = chord_point(0.35)
+	assert_float(rt.sector_outside(2, 0, q)).is_greater(T_LOST)
+	var r: Dictionary = step(rt, p, q, 1.0, 1)
+	# Assert: recovered onto the branch lane with no full search and no key or lap change.
+	assert_bool(r["off"]).is_false()
+	assert_bool(r["full"]).is_false()
+	assert_int(r["gate"]).is_equal(2)
+	assert_int(r["link"]).is_equal(1)
+	assert_int(r["key"]).is_equal(r0["key"])
