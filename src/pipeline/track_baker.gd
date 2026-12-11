@@ -56,6 +56,7 @@ const ORDER: Dictionary = {
 	"I6": "Collision transforms", "I7": "Pose empties", "I8": "Ground winding",
 	"I9": "Wall normals", "I10": "Required empties", "I11": "Probe", "I12": "Triangle budget",
 	"I13": "Movers", "I14": "No collision nodes", "I15": "Course", "I16": "Climbable",
+	"I18": "Sector coverage and metric",
 }
 
 ## The parse keys of the Course empties (defined in the schema).
@@ -119,6 +120,7 @@ func bake(root: Node, ctx: Dictionary) -> Dictionary:
 	var course: Dictionary = _Bake.check_i15_course(ctx, authoring, query, movers, course_blocked)
 	res["I15"] = course["result"]
 	res["I16"] = _Bake.check_i16_climbable(ctx, authoring, query, course_blocked, root, course["course"])
+	res["I18"] = _Bake.check_i18_sector_metric(ctx, authoring, course["course"], course_blocked + _passed(res, ["I15"]))
 	if query != null:
 		query.dispose()
 	var report: Dictionary = _Checks.summarize(res, ORDER)

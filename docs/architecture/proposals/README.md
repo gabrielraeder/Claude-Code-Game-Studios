@@ -15,6 +15,7 @@ Owner decision 2026-12-05: ADR amendments are written here as proposal files; th
 | [adr-0003-s7-off-course-contact-key.md](adr-0003-s7-off-course-contact-key.md) | ADR-0003 §7 | An off-course kart (held `distance`, ADR-0004 §4) gets no broadphase key (NaN) and is tested against every kart; test track missed 2-6 contacts per tick from tick 270; story 050 D5. | Accepted 2026-12-10 (Claude, under owner delegation; for owner review), folded into ADR-0003 v5 §7 |
 | [adr-0007-s3-set-remote-teleported-mask.md](adr-0007-s3-set-remote-teleported-mask.md) | ADR-0007 §3 | `set_remote` gains `teleported_mask: int = 0` so a remote's local CourseProgress is relocated on a teleport; story 050 D4. | Accepted 2026-12-10 (Claude, under owner delegation; for owner review), folded into ADR-0007 v2.2 |
 | [adr-0005-sector-coverage-and-metric.md](adr-0005-sector-coverage-and-metric.md) | ADR-0005 §5 (new I18), §3 Curves | Import FAIL when road or grid lies outside the sectors (> 0.5 m) or `main`'s course distance per metre leaves [0.9, 1.1] (window 4.7 m allows ≤ 1.74; old 4-gate test track ran 2.4); six `TrackImportLimits` fields; story 050 D6. | Accepted 2026-12-10 (Claude, under owner delegation; for owner review), folded into ADR-0005 v3.4 |
+| [adr-0005-i18-corner-metric.md](adr-0005-i18-corner-metric.md) | ADR-0005 §5 I18 | A sharp 90° POLY corner cannot keep `main`'s metric in [0.9, 1.1] with any gate layout (measured 0.51-1.90); recommend exempting a corner window of one road half width; story 069 AC6. | Proposed |
 
 ## Note: I3 gap (no separate proposal)
 

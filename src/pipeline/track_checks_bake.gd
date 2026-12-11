@@ -53,12 +53,16 @@ const SIM_DT: float = 1.0 / 60.0
 const CHECKS: Dictionary = {
 	"I9": "Wall normals", "I10": "Required empties", "I11": "Probe", "I12": "Triangle budget",
 	"I13": "Movers", "I14": "No collision nodes", "I15": "Course", "I16": "Climbable",
+	"I18": "Sector coverage and metric",
 }
 ## I10: fewest points of the main route (ADR-0005 I10). A format rule, not tuning.
 const MIN_MAIN_POINTS: int = 3
 ## Smallest wall triangle normal length treated as a triangle (cross product, m^2); below it the triangle
 ## has no direction and I9 skips it (Jolt drops it, ADR-0002 Verified 1). An epsilon, not tuning.
 const NORMAL_EPSILON: float = 1e-12
+## I18: two points closer than this (m) are one point, and a piece of line shorter than this gives no metric
+## ratio (float noise, not tuning).
+const I18_MIN_PIECE_M: float = 1e-4
 ## The node classes I14 refuses (ADR-0002: no collision nodes; NV-3).
 const FORBIDDEN_CLASSES: Array[String] = ["CollisionShape3D", "CollisionObject3D", "NavigationRegion3D"]
 
@@ -744,6 +748,190 @@ static func max_step_up(ctx: Dictionary) -> float:
 		var stats: _VehicleStats = v as _VehicleStats
 		if stats != null and (out < 0.0 or stats.probe_lift < out):
 			out = stats.probe_lift
+	return out
+
+
+# --- I18 Sector coverage and metric ---------------------------------------------------------------------------
+
+## I18 (ADR-0005 section 5 I18 v3.4): sector coverage and course-distance metric of the course I15 built.
+## Samples every sector_sample_step_m along the main route and every branch route: the route line (the
+## CourseAuthoring polyline, corners kept) and both road edges (the baked CourseRoute line offset by its baked
+## half_left / half_right along up x tangent), each lifted sector_sample_lift_m (world up). Each sample takes
+## the full-search sector (CourseRuntime.sector_of) and that sector's outside distance. FAIL (a) a sample outside
+## every sector or more than sector_outside_max_m outside its sector; (b) a main-line ratio of s change
+## (lap-wrapped; gate_s lerped by sector_fraction, the lap-line end gate at lap_length) to the world distance along
+## the authored line outside [sector_metric_min, sector_metric_max]; (c) a grid pose more than
+## sector_outside_max_m outside its baked sector (grid_sector_gate / grid_sector_link). WARN a ratio along either
+## main road edge over sector_edge_metric_warn. Branch routes are exempt from the metric. NOT_ASSESSED when
+## [param blocked] names a failed check (I15 did not pass), without a course or authoring main route, without
+## limits, or when CourseRuntime refuses the course. Import only (not track_check P4).
+static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, course: _CourseData, blocked: String) -> Dictionary:
+	var r: Dictionary = _Checks.new_result()
+	var why: String = blocked + _Checks.limits_problem(ctx)
+	if why.is_empty() and (course == null or authoring == null):
+		why = "no baked course (I15 did not pass)"
+	var main_line: PackedVector3Array = PackedVector3Array()
+	if why.is_empty():
+		for route: _Authoring.Route in authoring.routes:
+			if route.kind == _Route.KIND_MAIN:
+				main_line = i18_distinct(route.points, true)
+		if main_line.size() < MIN_MAIN_POINTS:
+			why = "no authored main route"
+	if not why.is_empty():
+		return _na(r, why)
+	var rt: CourseRuntime = CourseRuntime.create(course.pack_native())
+	if rt == null:
+		return _na(r, "CourseRuntime.create refused the baked course (see the error above)")
+	var limits: _Limits = ctx[_Checks.CTX_LIMITS]
+	var stats: Dictionary = {"lo": INF, "hi": -INF, "edge_hi": -INF, "out": 0.0, "grid": 0.0, "samples": 0}
+	for route: _Authoring.Route in authoring.routes:
+		if route.kind != _Route.KIND_MAIN and route.kind != _Route.KIND_BRANCH:
+			continue
+		var is_main: bool = route.kind == _Route.KIND_MAIN
+		var line: PackedVector3Array = i18_distinct(route.points, is_main)
+		_i18_line(r, rt, course, limits, stats, route.id, "centre", line, is_main, is_main)
+		var baked: _Route = _baked_route(course, route.id)
+		if baked == null:
+			r[_Checks.FAIL].append("route %s: no baked route of that id, so its road edges are unknown" % route.id)
+			continue
+		var edges: Array = i18_edges(baked)
+		_i18_line(r, rt, course, limits, stats, route.id, "left", i18_distinct(edges[0], is_main), is_main, is_main)
+		_i18_line(r, rt, course, limits, stats, route.id, "right", i18_distinct(edges[1], is_main), is_main, is_main)
+	for slot: int in course.grid_pose.size():
+		var gp: Vector3 = course.grid_pose[slot].origin
+		var g: int = course.grid_sector_gate[slot]
+		var link: int = course.grid_sector_link[slot]
+		var go: float = rt.sector_outside(g, link, gp)
+		stats["grid"] = maxf(stats["grid"], go)
+		if not (go <= limits.sector_outside_max_m):
+			r[_Checks.FAIL].append("grid slot %d at %s (Blender): %.3f m outside its baked sector %s (over sector_outside_max_m %s m)" % [
+					slot, _Checks.blender(gp), go, _sector_name(course, g, link), limits.sector_outside_max_m])
+	rt.dispose()
+	r[_Checks.PASS] = "%d samples; main metric %.4f..%.4f (bounds %s..%s, along the authored line); outside max %.4f m, grid %.4f m (max %s m); main edge ratio max %.4f (warn over %s)" % [
+			stats["samples"], stats["lo"], stats["hi"], limits.sector_metric_min, limits.sector_metric_max, stats["out"],
+			stats["grid"], limits.sector_outside_max_m, stats["edge_hi"], limits.sector_edge_metric_warn]
+	return r
+
+
+## One I18 line: samples [param pts] every sector_sample_step_m (closed when [param closed]), checks coverage and,
+## when [param metric], the s-to-world ratio (FAIL bounds on the centre line, the WARN bound on an edge).
+static func _i18_line(r: Dictionary, rt: CourseRuntime, course: _CourseData, limits: _Limits, stats: Dictionary, route: StringName,
+		line: String, pts: PackedVector3Array, closed: bool, metric: bool) -> void:
+	var step: float = limits.sector_sample_step_m
+	var samples: PackedVector3Array = i18_resample(pts, step, closed)
+	var lift: Vector3 = Vector3.UP * limits.sector_sample_lift_m
+	var lap: float = course.lap_length
+	var total: float = i18_length(pts, closed)
+	var prev_s: float = NAN
+	var count: int = samples.size() + (1 if closed and metric else 0)
+	for i: int in count:
+		var p: Vector3 = samples[i % samples.size()] + lift
+		var sec: Vector2i = rt.sector_of(p)
+		stats["samples"] += 1 if i < samples.size() else 0
+		if sec.x < 0:
+			r[_Checks.FAIL].append("route %s line %s at %s (Blender): outside every sector" % [route, line, _Checks.blender(p)])
+			prev_s = NAN
+			continue
+		var out: float = rt.sector_outside(sec.x, sec.y, p)
+		stats["out"] = maxf(stats["out"], out)
+		if out > limits.sector_outside_max_m:
+			r[_Checks.FAIL].append("route %s line %s at %s (Blender): %.3f m outside sector %s (over sector_outside_max_m %s m)" % [
+					route, line, _Checks.blender(p), out, _sector_name(course, sec.x, sec.y), limits.sector_outside_max_m])
+		if not metric:
+			continue
+		var b: int = course.gate_next[course.gate_next_start[sec.x] + sec.y]
+		var sb: float = lap if course.gate_group[b] == _CourseData.LAP_GROUP else course.gate_s[b]
+		var s: float = course.gate_s[sec.x] + (sb - course.gate_s[sec.x]) * rt.sector_fraction(sec.x, sec.y, p)
+		if i > 0 and not is_nan(prev_s):
+			var ds: float = fposmod(s - prev_s + lap / 2.0, lap) - lap / 2.0
+			# Along the line, not the chord: two samples astride a corner are closer than step.
+			var dw: float = step if i < samples.size() else total - step * (samples.size() - 1)
+			if dw > I18_MIN_PIECE_M:
+				var m: float = ds / dw
+				if line == "centre":
+					stats["lo"] = minf(stats["lo"], m)
+					stats["hi"] = maxf(stats["hi"], m)
+					if m < limits.sector_metric_min or m > limits.sector_metric_max:
+						r[_Checks.FAIL].append("route %s line %s at %s (Blender): sector %s metric %.4f outside [%s, %s]" % [
+								route, line, _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_metric_min,
+								limits.sector_metric_max])
+				else:
+					stats["edge_hi"] = maxf(stats["edge_hi"], m)
+					if m > limits.sector_edge_metric_warn:
+						r[_Checks.WARN].append("route %s line %s at %s (Blender): sector %s edge ratio %.4f (over sector_edge_metric_warn %s)" % [
+								route, line, _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_edge_metric_warn])
+		prev_s = s
+
+
+## "gate>next gate" of sector ([param gate], [param link]) of [param course].
+static func _sector_name(course: _CourseData, gate: int, link: int) -> String:
+	if gate < 0 or link < 0 or course.gate_next_start[gate] + link >= course.gate_next.size():
+		return "%d/%d" % [gate, link]
+	return "%d>%d" % [gate, course.gate_next[course.gate_next_start[gate] + link]]
+
+
+## The baked route of id [param id] in [param course], or null.
+static func _baked_route(course: _CourseData, id: StringName) -> _Route:
+	for route: _Route in course.routes:
+		if route.id == id:
+			return route
+	return null
+
+
+## [left edge, right edge] of [param route]: each baked sample offset by its half_left / half_right along
+## up x tangent (left of travel). Pure geometry.
+static func i18_edges(route: _Route) -> Array:
+	var left: PackedVector3Array = PackedVector3Array()
+	var right: PackedVector3Array = PackedVector3Array()
+	for i: int in route.pos.size():
+		var side: Vector3 = route.up[i].cross(route.tangent[i]).normalized()
+		left.append(route.pos[i] + side * route.half_left[i])
+		right.append(route.pos[i] - side * route.half_right[i])
+	return [left, right]
+
+
+## [param pts] without a point that repeats the one before (and, when [param closed], without an end point that
+## repeats the first). Pure.
+static func i18_distinct(pts: PackedVector3Array, closed: bool) -> PackedVector3Array:
+	var out: PackedVector3Array = PackedVector3Array()
+	for p: Vector3 in pts:
+		if out.is_empty() or p.distance_to(out[out.size() - 1]) > I18_MIN_PIECE_M:
+			out.append(p)
+	if closed and out.size() > 1 and out[0].distance_to(out[out.size() - 1]) <= I18_MIN_PIECE_M:
+		out.resize(out.size() - 1)
+	return out
+
+
+## The length (m) of the polyline [param pts] (closing back to its first point when [param closed]). Pure.
+static func i18_length(pts: PackedVector3Array, closed: bool) -> float:
+	var total: float = 0.0
+	var segs: int = pts.size() if closed else pts.size() - 1
+	for i: int in segs:
+		total += pts[i].distance_to(pts[(i + 1) % pts.size()])
+	return total
+
+
+## Points every [param step] m along the polyline [param pts] from its first point, along its length (corners
+## kept in the distance, so two points astride a corner are closer than step as a chord); an open line also
+## gets its last point. Pure.
+static func i18_resample(pts: PackedVector3Array, step: float, closed: bool) -> PackedVector3Array:
+	var out: PackedVector3Array = PackedVector3Array()
+	var n: int = pts.size()
+	if n == 0 or not (step > 0.0):
+		return out
+	var carry: float = 0.0
+	var segs: int = n if closed else n - 1
+	for i: int in segs:
+		var a: Vector3 = pts[i]
+		var b: Vector3 = pts[(i + 1) % n]
+		var seg: float = a.distance_to(b)
+		var at: float = carry
+		while at < seg:
+			out.append(a.lerp(b, at / seg))
+			at += step
+		carry = at - seg
+	if not closed and (out.is_empty() or out[out.size() - 1].distance_to(pts[n - 1]) > I18_MIN_PIECE_M):
+		out.append(pts[n - 1])
 	return out
 
 
