@@ -326,3 +326,11 @@ changed since the run of record" (story 035's retained outputs predate dc55cef3;
 49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged, `golden_hash_test.txt`). The suite also
 passes 13/13 in the main checkout, with story 069's uncommitted files present (none is a stamp input):
 `equivalence_suite_main_checkout.txt`.
+
+## Review round 2 and close-out notes (2026-12-11, coordinator)
+
+- LP-CODE-REVIEW round 2: **APPROVE**. QL-TEST-COVERAGE round 2: **ADEQUATE**. Both reviewed d2b66f0e, f6f9716c, 244e9c1e and 67e3637c.
+- **Stamp scope (QL A1, LP B).** The freshness stamp covers `native/src/course/`, `src/core/course/`, `tools/course_equivalence.gd`, `tools/legacy_test_bake.gd`, `tools/parity/course_equivalence.json` and `assets/data/core/course_build_settings.tres`. It does not cover `src/core/collision/` and `native/src/collision/` (the builder and the oracle's `CollisionBootCheck.checked_query` use them), the extracted track JSONs in `build/legacy_tracks/` (gitignored), the frozen golden CSVs, or the built DLL (guarded separately by `native_test_guard`). A change there leaves the retained runs green while out of date. Follow-up: add the two collision folders and the input JSONs to `STAMP_DIRS` / `STAMP_FILES` the next time the oracle runs are re-made (adding them now would itself stale every retained run).
+- **Doc comments in `tools/course_equivalence.gd` (LP A, low).** `## True when every id ... is in RELAXABLE.` sits above `stamp()` and `## Percentiles reported.` above the `STAMP_DIRS` comment. Not moved now: the file is a stamp input, so any edit stales every retained run. Fix with the same follow-up.
+- **Castle `mesh.slope` in regression.sh (QL A3).** `track_check_mesh` on Castle FAILs `mesh.slope` at route main sample 767, lateral -/+9 m, 85 deg. Owner: story 069 AC10 (the story 035 mesh track_check re-run now that `ground_max_slope_deg` exists). Not a story 034 criterion; trace compare IDENTICAL on every golden.
+- **Owner decisions at close:** (1) AC2's tolerance gates the solo traces only; bot traces are classified by diagnosis. (2) Dungeon AC1 (and AC10 on the HEAD builder) deferred to story 061; the tripwire test turns red when 061 changes the five gates.

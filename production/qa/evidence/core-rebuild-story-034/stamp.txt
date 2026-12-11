@@ -1,6 +1,12 @@
+Reviewed-Content-Hash: native/src/course/course_tables.h fa801d6b88ce41dbe667ac7520e545f5187c2f4f
+Reviewed-Content-Hash: native/src/course/course_tables.cpp 8b46fa15a7aab8e96991665ad69bd819034a9b18
+Reviewed-Content-Hash: native/src/course/course_runtime.h cd7efcf155ffb4817edef57ca3257336cbd7fc00
+Reviewed-Content-Hash: native/src/course/course_runtime.cpp f9234459c6aa85972d788212aab4291d4cc5b500
 Reviewed-Content-Hash: tools/course_equivalence.gd 36c807b87f0551b610ca5412d129b16ae7922b66
 Reviewed-Content-Hash: tests/integration/course/generator_course_equivalence_test.gd 03118f1b0f43f5c1751ea91cd590f3f656fd9b4f
 Reviewed-Content-Hash: tests/unit/course/fork_lane_fixtures.gd f1e7f0a241d0d5ee2ff55c9da364582a8f332954
+Reviewed-Content-Hash: tests/unit/course/course_progress_test.gd 8715b96fc35cb3d6c13ff6a0c8e6f948e89bfb28
+Reviewed-Content-Hash: tests/integration/course/course_progress_bench_test.gd cce25b065c45f744c5ee50545fb3d4bcea712337
 Reviewed-Content-Hash: tests/integration/course/course_fixture_docs.gd 95a6e1a85b3d8bb76c25bdfc7810970018f7c9b3
-Reviewed-Content-Hash: production/epics/core-rebuild/story-034-generator-course-equivalence.md 82d3ef5e44a34382d49903fcd461f338850ed610
-Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-034/README.md 176a28ea4172458d4645169cb1009d405c363a9e
+Reviewed-Content-Hash: production/epics/core-rebuild/story-034-generator-course-equivalence.md 27346ddd3a23af225b185760a36e00436e40c0fb
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-034/README.md 8837464ffbe793e42cf0803583b19bf54784bb20
