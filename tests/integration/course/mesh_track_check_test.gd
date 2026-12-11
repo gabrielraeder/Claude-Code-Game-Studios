@@ -223,7 +223,9 @@ func test_fixture_track_passes_with_builder_and_mesh_lines() -> void:
 	for id: StringName in [Check.CHECK_LOAD, Check.CHECK_ROUTE_TABLES, Check.CHECK_SPAN_NEXT, Check.CHECK_HINT_ARRAYS, Check.CHECK_STEP_UP,
 			Check.CHECK_KEY_GROUPS]:
 		assert_str(str(report.verdicts.get(String(id), "missing"))).override_failure_message(text).is_equal("PASS")
-	assert_str(str(report.verdicts.get(String(Check.CHECK_SLOPE)))).is_equal("NOT_ASSESSED")
+	# ADR-0003 v5 section 5 (story 069): TrackImportLimits.ground_max_slope_deg exists, so mesh.slope is checked; the
+	# fixture road is flat.
+	assert_str(str(report.verdicts.get(String(Check.CHECK_SLOPE)))).override_failure_message(text).is_equal("PASS")
 	report.finish("fixture")
 	assert_str(report.lines[report.lines.size() - 1]).starts_with("RESULT PASS: fixture")
 
@@ -287,11 +289,24 @@ func test_step_up_limit_is_the_smallest_vehicle_probe_lift() -> void:
 
 
 func test_slope_is_not_assessed_without_a_slope_field() -> void:
-	var limits: Check.Limits = Check.Limits.from_data(Check.load_vehicles(), CONFIG, load(TrackImportLimits.CORE_PATH))
+	# Arrange: limits read from an object with no SLOPE_FIELD (the shipped TrackImportLimits has the field since
+	# ADR-0003 v5 section 5, story 069, so it is checked by test_shipped_slope_field_is_picked_up_from_the_core_limits).
+	var limits: Check.Limits = Check.Limits.from_data(Check.load_vehicles(), CONFIG, RefCounted.new())
 	assert_bool(is_nan(limits.slope_limit_deg)).is_true()
 	var lines: Array[CourseCheckLine] = Check.check_ground(_straight_course(), StepGround.new(STEP_X, 0.0, 0.0), limits, _settings())
 	assert_str(_verdict(lines, Check.CHECK_SLOPE)).is_equal("NOT_ASSESSED")
 	assert_str(_line(lines, Check.CHECK_SLOPE).message).contains("no slope limit in data/ADR")
+
+
+func test_shipped_slope_field_is_picked_up_from_the_core_limits() -> void:
+	# Arrange
+	var shipped: TrackImportLimits = load(TrackImportLimits.CORE_PATH)
+	# Act
+	var limits: Check.Limits = Check.Limits.from_data(Check.load_vehicles(), CONFIG, shipped)
+	# Assert: ADR-0003 v5 section 5 gives the value; mesh.slope runs on it (story 069).
+	assert_float(limits.slope_limit_deg).is_equal(shipped.ground_max_slope_deg)
+	var lines: Array[CourseCheckLine] = Check.check_ground(_straight_course(), StepGround.new(STEP_X, 0.0, 0.0), limits, _settings())
+	assert_str(_verdict(lines, Check.CHECK_SLOPE)).is_equal("PASS")
 
 
 func test_slope_field_in_data_is_picked_up_and_checked() -> void:

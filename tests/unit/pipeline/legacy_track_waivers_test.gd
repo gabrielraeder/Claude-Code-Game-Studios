@@ -30,6 +30,15 @@ const CASTLE_WALL: float = 70.6
 const CASTLE_WALL_MEASURED: float = 70.511
 const WIDE_MESH: StringName = &"walls_standard_wide"
 const GLB: String = "glb bytes"
+const BF = preload("res://tests/unit/course/course_builder_fixtures.gd")
+## AC2 failing fixture: the ring scaled in x and z so its first corner (gate 1, 45 deg, 4 chords out) sits here (m).
+const SHORT_CORNER_M: float = 30.0
+## A track id with no waiver entry (AC2 failing fixture).
+const UNLISTED: StringName = &"fixture_track"
+## The shared first_corner_min_m the unlisted track keeps (ADR-0004 section 14, GDD 3.5.5 rule 2).
+const SHARED_CORNER: float = 60.0
+## Story 034's oracle copy of the first-corner waivers (read by tools/legacy_test_bake.gd).
+const ORACLE_PATH: String = "res://tools/parity/course_equivalence.json"
 
 
 func _shipped() -> Waivers:
@@ -154,3 +163,59 @@ func test_first_corner_waiver_applies_only_that_field_to_its_track() -> void:
 			if (prop["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE) and prop["name"] != "first_corner_min_m":
 				assert_that(got.get(prop["name"])).is_equal(shared.get(prop["name"]))
 	assert_float(shared.first_corner_min_m).is_equal(_settings().first_corner_min_m)
+
+
+## AC2 failing fixture: a track with no waiver entry keeps 60 m, so a first corner at 30 m FAILs I15.first_corner.
+func test_unlisted_track_with_a_30_m_first_corner_fails_first_corner_at_60_m() -> void:
+	# Arrange
+	var ctx: Dictionary = TF.ctx()
+	ctx[Bake.CTX_WAIVERS] = _shipped()
+	var i2: Dictionary = Checks.new_result()
+	var settings: BuildSettings = Baker.with_waivers(ctx, UNLISTED, i2)[Bake.CTX_BUILD_SETTINGS]
+	var chord: float = BF.vertex_point(BF.R_MAIN, 0).distance_to(BF.vertex_point(BF.R_MAIN, 1))
+	var a: CourseAuthoring = _flat_scaled(BF._base(1), SHORT_CORNER_M / (chord * 4.0))
+	var q: CollisionQuery = CollisionQuery.create(BF.ground().pack_native())
+	# Act
+	var line: CourseCheckLine = CourseBuilder.new().build(a, q, settings, BF.context()).line(CourseBuilder.CHECK_FIRST_CORNER)
+	q.dispose()
+	# Assert
+	assert_array(Array(i2[Checks.FAIL])).is_empty()
+	assert_float(settings.first_corner_min_m).is_equal(SHARED_CORNER)
+	assert_object(line).is_not_null()
+	assert_int(line.verdict).override_failure_message(line.message).is_equal(CourseCheckLine.Verdict.FAIL)
+	assert_str(line.message).contains("gate 1 turns 45.0 deg from gate 0 at s 30.000 m, under 60.000 m after the line")
+
+
+## Story 034's oracle keeps its own first-corner waivers; they must equal the shipped .tres rows (story 069).
+func test_oracle_legacy_waivers_equal_the_shipped_first_corner_rows() -> void:
+	# Arrange
+	var f: FileAccess = FileAccess.open(ORACLE_PATH, FileAccess.READ)
+	assert_object(f).is_not_null()
+	var oracle: Dictionary = (JSON.parse_string(f.get_as_text()) as Dictionary)["legacy_waivers"]["first_corner_min_m"]
+	var shipped: Dictionary = {}
+	for w: Waiver in _shipped().entries:
+		if w.field == &"first_corner_min_m":
+			shipped[String(w.track_id)] = w.value
+	# Assert
+	assert_array(oracle.keys()).contains_exactly_in_any_order(shipped.keys())
+	for id: String in shipped:
+		assert_float(float(oracle[id])).is_equal_approx(float(shipped[id]), 1e-9)
+
+
+## [param a] with every position moved toward the centre by [param k] in x and z (heights kept, so the ground stays put).
+func _flat_scaled(a: CourseAuthoring, k: float) -> CourseAuthoring:
+	var scale: Callable = func(o: Vector3) -> Vector3: return Vector3(o.x * k, o.y, o.z * k)
+	for g: CourseAuthoring.Gate in a.gates:
+		g.pose.origin = scale.call(g.pose.origin)
+	for r: CourseAuthoring.Route in a.routes:
+		var pts: PackedVector3Array = r.points
+		for i: int in pts.size():
+			pts[i] = scale.call(pts[i])
+		r.points = pts
+	for r: CourseAuthoring.Respawn in a.respawns:
+		r.pose.origin = scale.call(r.pose.origin)
+	for gp: CourseAuthoring.GridPose in a.grid:
+		gp.pose.origin = scale.call(gp.pose.origin)
+	for b: CourseAuthoring.ItemBox in a.item_boxes:
+		b.pose.origin = scale.call(b.pose.origin)
+	return a
