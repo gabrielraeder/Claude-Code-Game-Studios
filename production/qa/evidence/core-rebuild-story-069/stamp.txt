@@ -8,7 +8,7 @@ Reviewed-Content-Hash: src/core/course/course_builder.gd 07d1a9ab4317946c11a8952
 Reviewed-Content-Hash: src/pipeline/legacy_track_waiver.gd 72b8cf7a74acd9dcadba3d69e3a8238a056d75a0
 Reviewed-Content-Hash: src/pipeline/legacy_track_waivers.gd 7b98f205c25580a1f722dd00a068eb118b19ba07
 Reviewed-Content-Hash: src/pipeline/track_baker.gd 975d2c02961db78813bbc728389922d03de7d8f3
-Reviewed-Content-Hash: src/pipeline/track_checks_bake.gd ac24c62f6498382d2caa87739841df72460ea22c
+Reviewed-Content-Hash: src/pipeline/track_checks_bake.gd 2e2667fe1aa0fb7a1c84da8758599dcbf2037193
 Reviewed-Content-Hash: src/pipeline/track_import_limits.gd d1b701dd42b6af0bbc82dd1a94f57dd0c852698a
 Reviewed-Content-Hash: src/pipeline/track_loader.gd 9d53d26307c8a941f8be64c8f2d4ed816dbec151
 Reviewed-Content-Hash: src/pipeline/track_post_import.gd e6135d39276dce83ea764364e318ed7b9563b09d
