@@ -1,0 +1,83 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_import_on_a_clean_copy_bakes_the_test_track_and_the_loader_loads_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_import_on_a_clean_copy_bakes_the_test_track_and_the_loader_loads_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_project_imported_before_is_refused_as_not_clean[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_project_imported_before_is_refused_as_not_clean[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_stray_package_under_assets_is_refused_as_not_clean[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_stray_package_under_assets_is_refused_as_not_clean[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 659ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_package_under_prototypes_does_not_make_the_project_unclean[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_package_under_prototypes_does_not_make_the_project_unclean[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 661ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_extension_list_seeded_by_the_native_build_does_not_make_the_project_unclean[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_extension_list_seeded_by_the_native_build_does_not_make_the_project_unclean[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 684ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mscript output:
+FRESH_CLONE RESULT FAIL not a clean clone: /c/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/fresh_clone_test_49324/ext_list_seed/.godot holds extension_list.cfg (a clone has only global_script_class_cache.cfg) (logs C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/fresh_clone_test_49324/logs_ext_seed)
+[0m[38;2;173;216;230m	at 'test_extension_list_seeded_by_the_native_build_does_not_make_the_project_unclean' in res://tests/integration/pipeline/fresh_clone_import_test.gd:190[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_extension_list_with_other_content_is_refused_as_not_clean[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_extension_list_with_other_content_is_refused_as_not_clean[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 682ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ci_workflow_runs_the_fresh_clone_script_on_a_fresh_checkout[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ci_workflow_runs_the_fresh_clone_script_on_a_fresh_checkout[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_test_track_is_committed_with_its_blend_and_preset[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_test_track_is_committed_with_its_blend_and_preset[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_baked_packages_stay_out_of_git[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_baked_packages_stay_out_of_git[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_plain_second_import_does_not_reimport_the_baked_track[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_plain_second_import_does_not_reimport_the_baked_track[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_changed_glb_leaves_a_stale_package_the_loader_refuses[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_changed_glb_leaves_a_stale_package_the_loader_refuses[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_failing_track_writes_no_package_and_prints_result_fail[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_failing_track_writes_no_package_and_prints_result_fail[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_refused_reimport_removes_the_old_package[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_refused_reimport_removes_the_old_package[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_guards_put_the_track_back_and_remove_the_failing_track[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_guards_put_the_track_back_and_remove_the_failing_track[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_whole_run_passes_with_every_guard[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/pipeline/fresh_clone_import_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_whole_run_passes_with_every_guard[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 15 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 19s 891ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 15 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (15/15)[0m
+[38;2;233;150;122mTotal execution time: 19s 891ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1940/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1940/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources
+exit 100

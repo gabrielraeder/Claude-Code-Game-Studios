@@ -30,6 +30,8 @@ const Tools = preload("res://tests/integration/pipeline/pipeline_test_tools.gd")
 const SCRIPT: String = "res://tools/ci/fresh_clone_import.sh"
 const WORKFLOW: String = "res://.github/workflows/fresh-clone-import.yml"
 const TRACK_ID: String = "test_track"
+## The one line tools/build_native.sh ensure_extension_list() seeds into .godot/extension_list.cfg.
+const EXTENSION_LIST_SEED: String = "res://addons/dogworks_core/dogworks_core.gdextension"
 const GLB: String = "res://assets/tracks/core/test_track/test_track.glb"
 const BLEND: String = "res://art_src/tracks/test_track.blend"
 const ART_GDIGNORE: String = "res://art_src/.gdignore"
@@ -167,6 +169,33 @@ func test_a_package_under_prototypes_does_not_make_the_project_unclean() -> void
 	var r: Dictionary = _script(PackedStringArray([dir]), _scratch.path_join("logs_prototype"))
 	assert_str(_line(r, "FRESH_CLONE STATE ")).override_failure_message(_why(r)).is_equal("FRESH_CLONE STATE no .godot")
 	assert_str(_line(r, "FRESH_CLONE RESULT ")).override_failure_message(_why(r)).starts_with("FRESH_CLONE RESULT FAIL no committed track")
+	assert_int(_count(r, "FRESH_CLONE IMPORT ")).override_failure_message(_why(r)).is_equal(0)
+
+
+## A project as GitHub's runner leaves it: tools/build_native.sh ran in the checkout and seeded
+## .godot/extension_list.cfg (its 4.8-beta3 first-import workaround). Holding exactly that seed line is still clean
+## (the first GitHub run, 2026-12-11, was refused here); [param content] is what the file holds.
+func _extension_list_project(name: String, content: String) -> String:
+	var dir: String = _clean_check_project(name, PROTOTYPE_PACKAGE)
+	DirAccess.make_dir_recursive_absolute(dir.path_join(".godot"))
+	var f: FileAccess = FileAccess.open(dir.path_join(".godot/extension_list.cfg"), FileAccess.WRITE)
+	f.store_string(content)
+	f.close()
+	return dir
+
+
+func test_extension_list_seeded_by_the_native_build_does_not_make_the_project_unclean() -> void:
+	var dir: String = _extension_list_project("ext_list_seed", EXTENSION_LIST_SEED + "\n")
+	var r: Dictionary = _script(PackedStringArray([dir]), _scratch.path_join("logs_ext_seed"))
+	assert_str(_line(r, "FRESH_CLONE RESULT ")).override_failure_message(_why(r)).starts_with("FRESH_CLONE RESULT FAIL no committed track")
+	assert_int(_count(r, "FRESH_CLONE IMPORT ")).override_failure_message(_why(r)).is_equal(0)
+
+
+func test_extension_list_with_other_content_is_refused_as_not_clean() -> void:
+	var dir: String = _extension_list_project("ext_list_other", EXTENSION_LIST_SEED + "\nres://addons/other/other.gdextension\n")
+	var r: Dictionary = _script(PackedStringArray([dir]), _scratch.path_join("logs_ext_other"))
+	assert_str(_line(r, "FRESH_CLONE RESULT ")).override_failure_message(_why(r)).starts_with("FRESH_CLONE RESULT FAIL not a clean clone: ")
+	assert_str(_line(r, "FRESH_CLONE RESULT ")).override_failure_message(_why(r)).contains("extension_list.cfg")
 	assert_int(_count(r, "FRESH_CLONE IMPORT ")).override_failure_message(_why(r)).is_equal(0)
 
 

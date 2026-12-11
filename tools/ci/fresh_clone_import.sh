@@ -3,7 +3,8 @@
 #
 # Usage: tools/ci/fresh_clone_import.sh [<project dir>]            (default: this repository)
 #        tools/ci/fresh_clone_import.sh --guards <project dir>      (the dir is required: the guards change it)
-#   Run it on a clean clone: .godot/ absent or holding only the tracked global_script_class_cache.cfg (that is what
+#   Run it on a clean clone: .godot/ absent or holding only the tracked global_script_class_cache.cfg (and the
+#   extension_list.cfg seed tools/build_native.sh writes when it runs in the checkout) (that is what
 #   a clone has), and no *.track.res under assets/. The native core must already be built (tools/build_native.sh):
 #   the import bakes with it. Needs GNU timeout (Git Bash's /usr/bin/timeout, not Windows' timeout.exe).
 #   1. clean: refuses a project that has been imported or opened (anything in .godot/ but the class cache, or a
@@ -44,6 +45,8 @@ FAILING_ID=failing_unknown_surface
 FAILING_FIXTURE=tests/integration/pipeline/fixtures/$FAILING_ID.glb
 TRACKS=assets/tracks/core   # ADR-0005 section 1; equals TrackLoader.TRACKS_ROOT
 CLASS_CACHE=global_script_class_cache.cfg   # the one tracked file under .godot/ (a clone has it)
+EXT_LIST=extension_list.cfg                 # seeded by tools/build_native.sh ensure_extension_list()
+EXT_LIST_SEED='res://addons/dogworks_core/dogworks_core.gdextension'   # the one line it seeds
 
 GUARDS=0; P=""
 for a in "$@"; do
@@ -119,8 +122,13 @@ load_check() {  # load_check <tag> <id...>: TrackLoader lines into <LOGS>/<tag>.
 
 # 1. clean
 if [ -d "$P/.godot" ]; then
-	extra=$(ls -A "$P/.godot" | grep -vx "$CLASS_CACHE" | tr '\n' ' ')
+	# tools/build_native.sh seeds extension_list.cfg (its 4.8-beta3 first-import workaround) when it runs in the
+	# checkout, as the GitHub workflow does; holding exactly that seed line is still clean, anything else is not.
+	extra=$(ls -A "$P/.godot" | grep -vx "$CLASS_CACHE" | grep -vx "$EXT_LIST" | tr '\n' ' ')
 	[ -z "$extra" ] || { problem "not a clean clone: $P/.godot holds ${extra% } (a clone has only $CLASS_CACHE)"; finish ""; }
+	if [ -f "$P/.godot/$EXT_LIST" ] && [ "$(tr -d '\r' < "$P/.godot/$EXT_LIST")" != "$EXT_LIST_SEED" ]; then
+		problem "not a clean clone: $P/.godot/$EXT_LIST holds more than the tools/build_native.sh seed line"; finish ""
+	fi
 fi
 left=$(find "$P/assets" -name '*.track.res' 2>/dev/null | head -n 1)  # packages live under assets/ (ADR-0005 section 1); prototypes/ are nested projects Godot does not scan
 [ -z "$left" ] || { problem "not a clean clone: $left exists"; finish ""; }
