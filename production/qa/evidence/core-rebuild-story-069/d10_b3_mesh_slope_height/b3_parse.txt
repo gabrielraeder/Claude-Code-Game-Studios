@@ -1,0 +1,5 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/track_check_mesh.gd
+ok: res://tests/integration/course/mesh_track_check_test.gd
+parse 0

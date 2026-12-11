@@ -7,6 +7,8 @@ extends GdUnitTestSuite
 ##       test_step_up_of_exactly_probe_lift_passes, test_step_up_limit_is_the_smallest_vehicle_probe_lift,
 ##       test_step_up_road_verdict_is_the_config_key, test_slope_is_not_assessed_without_a_slope_field,
 ##       test_slope_field_in_data_is_picked_up_and_checked, test_slope_is_measured_against_the_route_up,
+##       test_steep_kerb_no_taller_than_probe_lift_passes_slope, test_steep_face_taller_than_probe_lift_fails_slope
+##       (story 069 D10: ADR-0003 section 5's height test),
 ##       test_load_check_fails_on_gate_0_out_of_group_0, test_span_next_and_hint_arrays_fail_on_inconsistent_tables,
 ##       test_route_tables_fail_on_a_short_table, test_mover_hits_and_off_road_lanes_are_not_ground_samples,
 ##       test_parse_args_refuses_bad_values_and_unknown_flags (the process exit codes: mesh_track_check_cli_test.gd)
@@ -57,6 +59,12 @@ const REMOVED_GATE: int = 2
 const STRAIGHT_SAMPLES: int = 21
 const STRAIGHT_HALF: float = 2.0
 const STEP_X: float = 10.5
+## Story 069 D10 risers (RiserGround): face angle (deg, over the 26.5 deg limit), a kerb under probe_lift and a face
+## over it (m), and how far before sample STEP_X + 0.5 the face starts (m), so that sample's cast lands on the face.
+const RISER_DEG: float = 60.0
+const KERB_HEIGHT: float = 0.3
+const FACE_HEIGHT: float = 1.0
+const RISER_LEAD: float = 0.05
 ## A span on the straight route (along m).
 const SPAN_FROM: float = 5.0
 const SPAN_TO: float = 10.0
@@ -74,7 +82,8 @@ var _walls: WallAttrSet
 
 
 ## Flat ground at [member low] before x = [member step_x] and [member high] from it; normal tilted [member tilt_deg]
-## about z; [member mover_from_x]: hits at or past it report collider 1 (a mover).
+## about z (the ground is then the plane of that normal through (0, low or high, 0), hit where the cast meets it);
+## [member mover_from_x]: hits at or past it report collider 1 (a mover).
 class StepGround extends RefCounted:
 	var step_x: float = 0.0
 	var low: float = 0.0
@@ -88,11 +97,42 @@ class StepGround extends RefCounted:
 		low = low_y
 		high = high_y
 
-	func cast_ground(_cursor: Object, from: Vector3, _dir: Vector3, _max_dist: float, _t: float, hit: Object) -> bool:
+	func cast_ground(_cursor: Object, from: Vector3, dir: Vector3, _max_dist: float, _t: float, hit: Object) -> bool:
 		casts += 1
-		hit.set_point(Vector3(from.x, low if from.x < step_x else high, from.z))
-		hit.set_normal(Vector3.UP.rotated(Vector3.BACK, deg_to_rad(tilt_deg)))
-		hit.set_collider_id(1 if from.x >= mover_from_x else 0)
+		var n: Vector3 = Vector3.UP.rotated(Vector3.BACK, deg_to_rad(tilt_deg))
+		var base: float = low if from.x < step_x else high
+		var along: float = (Vector3(0.0, base, 0.0) - from).dot(n) / dir.dot(n)
+		var p: Vector3 = from + dir * along
+		hit.set_point(p)
+		hit.set_normal(n)
+		hit.set_collider_id(1 if p.x >= mover_from_x else 0)
+		return true
+
+
+## Story 069 D10: flat ground at y 0 before x = [member x0], a face rising [member angle_deg] deg in +x to
+## [member height] at x1 = x0 + height / tan(angle), flat at [member height] past x1. Casts are straight down.
+class RiserGround extends RefCounted:
+	var x0: float = 0.0
+	var height: float = 0.0
+	var angle_deg: float = 0.0
+
+	func _init(at_x: float, h: float, deg: float) -> void:
+		x0 = at_x
+		height = h
+		angle_deg = deg
+
+	func cast_ground(_cursor: Object, from: Vector3, _dir: Vector3, _max_dist: float, _t: float, hit: Object) -> bool:
+		var x1: float = x0 + height / tan(deg_to_rad(angle_deg))
+		var y: float = 0.0
+		var n: Vector3 = Vector3.UP
+		if from.x >= x1:
+			y = height
+		elif from.x >= x0:
+			y = (from.x - x0) * tan(deg_to_rad(angle_deg))
+			n = Vector3.UP.rotated(Vector3.BACK, deg_to_rad(angle_deg))
+		hit.set_point(Vector3(from.x, y, from.z))
+		hit.set_normal(n)
+		hit.set_collider_id(0)
 		return true
 
 
@@ -332,6 +372,32 @@ func test_slope_is_measured_against_the_route_up() -> void:
 	# Act / assert
 	assert_str(_verdict(Check.check_ground(c, banked, limits, _settings()), Check.CHECK_SLOPE)).is_equal("PASS")
 	assert_str(_verdict(Check.check_ground(c, StepGround.new(STEP_X, 0.0, 0.0), limits, _settings()), Check.CHECK_SLOPE)).is_equal("FAIL")
+
+
+func test_steep_kerb_no_taller_than_probe_lift_passes_slope() -> void:
+	# Arrange: a 60 deg riser KERB_HEIGHT tall (under probe_lift) across the road; sample STEP_X + 0.5 lands on it.
+	var limits: Check.Limits = Check.Limits.from_data([FakeVehicle.new()], CONFIG, FakeImportLimits.new())
+	var kerb: RiserGround = RiserGround.new(STEP_X + 0.5 - RISER_LEAD, KERB_HEIGHT, RISER_DEG)
+	# Act
+	var lines: Array[CourseCheckLine] = Check.check_ground(_straight_course(), kerb, limits, _settings())
+	# Assert: ADR-0003 section 5 (D10): a steep riser no taller than probe_lift is a kerb and stays ground.
+	assert_float(RISER_DEG).is_greater(FakeImportLimits.new().ground_max_slope_deg)
+	assert_float(KERB_HEIGHT).is_less(FakeVehicle.new().probe_lift)
+	assert_str(_verdict(lines, Check.CHECK_SLOPE)).override_failure_message(_line(lines, Check.CHECK_SLOPE).message).is_equal("PASS")
+	assert_str(_line(lines, Check.CHECK_SLOPE).message).contains("60.0 deg steep")
+	assert_str(_line(lines, Check.CHECK_SLOPE).message).contains("kerbs, tallest %.3f m" % KERB_HEIGHT)
+
+
+func test_steep_face_taller_than_probe_lift_fails_slope() -> void:
+	# Arrange: the same 60 deg riser FACE_HEIGHT tall (over probe_lift).
+	var limits: Check.Limits = Check.Limits.from_data([FakeVehicle.new()], CONFIG, FakeImportLimits.new())
+	var face: RiserGround = RiserGround.new(STEP_X + 0.5 - RISER_LEAD, FACE_HEIGHT, RISER_DEG)
+	# Act
+	var lines: Array[CourseCheckLine] = Check.check_ground(_straight_course(), face, limits, _settings())
+	# Assert: FAIL names the sample, the angle and the measured run height.
+	assert_float(FACE_HEIGHT).is_greater(FakeVehicle.new().probe_lift)
+	assert_str(_verdict(lines, Check.CHECK_SLOPE)).is_equal("FAIL")
+	assert_str(_line(lines, Check.CHECK_SLOPE).message).contains("route main sample 11 lateral +0.0 m: ground 60.0 deg steep, the steep run %.3f m tall" % FACE_HEIGHT)
 
 
 func test_parse_args_refuses_bad_values_and_unknown_flags() -> void:

@@ -1,0 +1,22 @@
+#!/bin/bash
+cd /c/writechoice/Claude-Code-Game-Studios
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s8
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+until mkdir $L 2>/dev/null; do sleep 5; done
+"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tools/track_check_mesh.gd res://tests/integration/course/mesh_track_check_test.gd > $O/b3_parse.txt 2>&1; echo "parse $?" >> $O/b3_parse.txt
+"$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/course/mesh_track_check_test.gd --ignoreHeadlessMode --continue > $O/b3_suite.txt 2>&1; echo "gdunit $?" >> $O/b3_suite.txt
+"$G" --headless --path . -s res://tools/legacy_blend_compare.gd -- --settings=waived > $O/b3_compare_waived.txt 2>&1; echo "compare $?" >> $O/b3_compare_waived.txt
+# mutant: no height test (every steep hit FAILs, the pre-D10 rule)
+cp tools/track_check_mesh.gd $O/track_check_mesh.gd.keep
+python - <<'PY'
+p='tools/track_check_mesh.gd'
+s=open(p,encoding='utf-8',newline='').read()
+a='			if height > scan.limits.max_step_up:\n'
+assert s.count(a)==1
+open(p,'w',encoding='utf-8',newline='').write(s.replace(a,'			if true:\n'))
+PY
+"$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/course/mesh_track_check_test.gd --ignoreHeadlessMode --continue > $O/b3_mutant.txt 2>&1; echo "gdunit $?" >> $O/b3_mutant.txt
+cp $O/track_check_mesh.gd.keep tools/track_check_mesh.gd
+cmp tools/track_check_mesh.gd $O/track_check_mesh.gd.keep && echo restored >> $O/b3_mutant.txt
+rmdir $L

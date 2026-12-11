@@ -24,7 +24,10 @@ extends SceneTree
 ##   - mesh.slope: the slope half of the same rule, measured against the route's up at the sample. It reads the
 ##     optional field SLOPE_FIELD of TrackImportLimits (the field docs/architecture/proposals/adr-0003-slope-limit.md
 ##     proposes, not approved); while the field does not exist or holds no value, the line is NOT_ASSESSED and names
-##     the missing value (story 039 decision D5).
+##     the missing value (story 039 decision D5). A hit steeper than the limit FAILs only when the steep run through
+##     it is taller than max_step_up (ADR-0003 section 5 as worded 2026-12-11, the height test of ADR-0005 I16 v3.4,
+##     story 069 decision D10): a steep riser no taller than probe_lift is a kerb the step-up climbs and stays ground.
+##     The run's height is measured by steep_run_height (casts walking down and up the slope).
 ##   - mesh.key_groups, mesh.main_gate_gap, mesh.main_gate_turn: the GDD proposal lines (AC4, AC5), WARN only;
 ##     thresholds from CONFIG_PATH.
 ##
@@ -58,6 +61,12 @@ const ROAD_VERDICT_KEY: String = "step_up_road_verdict"
 ## docs/architecture/proposals/adr-0003-slope-limit.md). It does not exist yet (story 039 D5); once it holds a
 ## value, mesh.slope checks it with no code change.
 const SLOPE_FIELD: StringName = &"ground_max_slope_deg"
+## Step (m) of mesh.slope's walk along a steep hit's slope (steep_run_height). A sampling resolution, not tuning: a
+## face steeper than atan((ground_cast_up_m + max_step_up) / SLOPE_WALK_STEP_M) (88.6 deg with the shipped 2 m and
+## 0.5 m) can be climbed past in one step and under-measured.
+const SLOPE_WALK_STEP_M: float = 0.05
+## Shortest normal (its part across the route up) that still gives a slope direction. A float guard, not tuning.
+const SLOPE_ACROSS_EPSILON: float = 1e-6
 ## The vehicle field holding ADR-0003's max step-up (probe_lift).
 const STEP_FIELD: StringName = &"probe_lift"
 ## GroundHit.collider_id of the static world (ADR-0002; course_builder.gd reads it the same way). A mover hit carries
@@ -209,7 +218,13 @@ class GroundScan:
 	var settings: CourseBuildSettings = null
 	var cursor: Object = null
 	var hit: Object = null
+	## mesh.slope's walk: its own cursor and hit, so the lane scan's cursor and hit are untouched.
+	var walk_cursor: Object = null
+	var walk_hit: Object = null
 	var slope_on: bool = false
+	## Steep hits whose steep run is no taller than max_step_up (kerbs), and the tallest of those runs (m).
+	var kerbs: int = 0
+	var tallest_kerb: float = 0.0
 	var steps: Array[String] = []
 	var road_steps: Array[String] = []
 	var slopes: Array[String] = []
@@ -566,6 +581,8 @@ static func check_ground(course: CourseData, query: Object, limits: Limits, sett
 	scan.settings = settings
 	scan.cursor = QueryCursor.new()
 	scan.hit = GroundHit.new()
+	scan.walk_cursor = QueryCursor.new()
+	scan.walk_hit = GroundHit.new()
 	scan.slope_on = is_finite(limits.slope_limit_deg)
 	for r in course.routes:
 		if r.kind != CourseRoute.KIND_ITEM and r.sample_count() >= 2 and r.spacing > 0.0:
@@ -600,7 +617,8 @@ static func _scan_route(scan: GroundScan, r: CourseRoute) -> void:
 
 
 ## Casts lane [param lat] (m right of the line) of sample [param i] of [param r] into scan.hit; true when it is a
-## static ground point on the road. Records its slope against [param up_i] when a slope limit is set.
+## static ground point on the road. Records its slope against [param up_i] when a slope limit is set: a hit over the
+## limit FAILs when steep_run_height of it is over max_step_up, else counts as a kerb.
 static func _lane_hit(scan: GroundScan, r: CourseRoute, i: int, lat: float, up_i: Vector3, right: Vector3) -> bool:
 	if lat < -r.half_left[i] - CourseBuilder.S_EPSILON or lat > r.half_right[i] + CourseBuilder.S_EPSILON:
 		return false
@@ -613,8 +631,55 @@ static func _lane_hit(scan: GroundScan, r: CourseRoute, i: int, lat: float, up_i
 		var angle: float = rad_to_deg(acos(clampf(scan.hit.normal.normalized().dot(up_i), -1.0, 1.0)))
 		scan.worst_slope = maxf(scan.worst_slope, angle)
 		if angle > scan.limits.slope_limit_deg:
-			scan.slopes.append("route %s sample %d lateral %+.1f m: ground %.1f deg steep" % [r.id, i, lat, angle])
+			var p0: Vector3 = scan.hit.point
+			var height: float = steep_run_height(scan, p0, scan.hit.normal.normalized(), up_i)
+			if height > scan.limits.max_step_up:
+				scan.slopes.append("route %s sample %d lateral %+.1f m: ground %.1f deg steep, the steep run %.3f m tall" % [r.id, i, lat, angle, height])
+			else:
+				scan.kerbs += 1
+				scan.tallest_kerb = maxf(scan.tallest_kerb, height)
 	return true
+
+
+## mesh.slope's height test (ADR-0003 section 5, the height test of ADR-0005 I16 v3.4; story 069 D10): the height
+## along [param up_i] of the steep ground run through the steep hit [param p0] (normal [param n0]). Casts walk from p0
+## down the slope and up it (the direction of n0's part across up_i), SLOPE_WALK_STEP_M apart, each along -up_i from
+## ground_cast_up_m + max_step_up above the last hit, ground_cast_up_m + max_step_up + ground_cast_down_m long. A side
+## ends at its first hit that is not steeper than the limit (the run's foot or top, counted), at a miss or a mover hit
+## (not counted), or past walk_reach_m(limits) (a run steep that far is taller than max_step_up). Returns the spread
+## of the counted hits' heights along up_i, p0 included; 0 when n0 gives no slope direction.
+static func steep_run_height(scan: GroundScan, p0: Vector3, n0: Vector3, up_i: Vector3) -> float:
+	var across: Vector3 = n0 - up_i * n0.dot(up_i)
+	if across.length() <= SLOPE_ACROSS_EPSILON:
+		return 0.0
+	var downhill: Vector3 = across.normalized()
+	var lift: float = scan.settings.ground_cast_up_m + scan.limits.max_step_up
+	var reach: float = lift + scan.settings.ground_cast_down_m
+	var walk_max: float = walk_reach_m(scan.limits)
+	var cos_limit: float = cos(deg_to_rad(scan.limits.slope_limit_deg))
+	var lo: float = 0.0
+	var hi: float = 0.0
+	for sgn: float in [1.0, -1.0]:
+		var last: float = 0.0
+		var d: float = SLOPE_WALK_STEP_M
+		while d <= walk_max:
+			var from: Vector3 = p0 + downhill * (sgn * d) + up_i * (last + lift)
+			if not scan.query.cast_ground(scan.walk_cursor, from, -up_i, reach, CourseBuilder.BAKE_T, scan.walk_hit) \
+					or scan.walk_hit.collider_id != STATIC_COLLIDER_ID:
+				break
+			last = (scan.walk_hit.point - p0).dot(up_i)
+			lo = minf(lo, last)
+			hi = maxf(hi, last)
+			if scan.walk_hit.normal.normalized().dot(up_i) >= cos_limit:
+				break
+			d += SLOPE_WALK_STEP_M
+	return hi - lo
+
+
+## How far (m) steep_run_height walks each way: max_step_up / tan(slope limit) plus one step. Ground steeper than the
+## limit all that way rises more than max_step_up along it, so a longer walk cannot change the verdict.
+static func walk_reach_m(limits: Limits) -> float:
+	return limits.max_step_up / tan(deg_to_rad(limits.slope_limit_deg)) + SLOPE_WALK_STEP_M
 
 
 ## Counts the rise [param rise] (m) into sample [param i] at lateral [param lat] of [param r]; [param line_lane]: on the
@@ -659,8 +724,8 @@ static func _slope_line(scan: GroundScan) -> CourseCheckLine:
 	if not scan.slope_on:
 		return CourseCheckLine.make(CHECK_SLOPE, _NA, "no slope limit in data/ADR: TrackImportLimits has no %s and ADR-0003 section 5 gives no drivable slope value (story 039 decision D5); the step-height half is checked by %s" % [SLOPE_FIELD, CHECK_STEP_UP])
 	if not scan.slopes.is_empty():
-		return CourseCheckLine.make(CHECK_SLOPE, _FAIL, "%s (over the slope limit %.1f deg, TrackImportLimits.%s); put it on the wall layer" % [_listed(PackedStringArray(scan.slopes)), scan.limits.slope_limit_deg, SLOPE_FIELD])
-	return CourseCheckLine.make(CHECK_SLOPE, _PASS, "%d ground hits are at most %.1f deg steep against the route up (limit %.1f deg)" % [scan.hits, scan.worst_slope, scan.limits.slope_limit_deg])
+		return CourseCheckLine.make(CHECK_SLOPE, _FAIL, "%s (over the slope limit %.1f deg, TrackImportLimits.%s, and taller than max_step_up %.3f m, ADR-0003 section 5); put it on the wall layer" % [_listed(PackedStringArray(scan.slopes)), scan.limits.slope_limit_deg, SLOPE_FIELD, scan.limits.max_step_up])
+	return CourseCheckLine.make(CHECK_SLOPE, _PASS, "%d ground hits are at most %.1f deg steep against the route up (limit %.1f deg); %d steeper hits are on risers no taller than max_step_up %.3f m (kerbs, tallest %.3f m)" % [scan.hits, scan.worst_slope, scan.limits.slope_limit_deg, scan.kerbs, scan.limits.max_step_up, scan.tallest_kerb])
 
 
 ## Course Data AC4 (proposal 3.5.2): WARN when the course has fewer than limits.min_key_groups key groups besides
