@@ -1,0 +1,52 @@
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+export LOCK=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+L=$LOCK
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s13
+O=production/qa/evidence/core-rebuild-story-069/review_fixes
+SRC=src/pipeline/track_checks_bake.gd
+E=$S/b_exits.txt; : > $E
+suite() { timeout 2400 "$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd "$@" --ignoreHeadlessMode --continue; }
+lock() { until mkdir $L 2>/dev/null; do sleep 5; done; }
+unlock() { rmdir $L; }
+# 1. A/B: test_track import with HEAD's track_checks_bake.gd, then with the refactor
+lock
+cp $S/bake_head.gd $SRC
+bash tools/track_build.sh test_track --skip-export > $O/ab_test_track_head.txt 2>&1; echo "tt_head $?" >> $E
+cp .godot/track_build/test_track.import.log $O/ab_test_track_head.import.log
+cp $S/bake_new.gd $SRC
+bash tools/track_build.sh test_track --skip-export > $O/ab_test_track_new.txt 2>&1; echo "tt_new $?" >> $E
+cp .godot/track_build/test_track.import.log $O/ab_test_track_new.import.log
+cmp -s $S/bake_new.gd $SRC && echo "src is the refactor" >> $E
+"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://src/pipeline/track_checks_bake.gd res://tools/legacy_blend_source.gd res://tests/unit/pipeline/track_scene_fixtures.gd res://tests/unit/pipeline/import_checks_i9_i16_test.gd res://tests/integration/pipeline/castle_i9_wide_mesh_test.gd > $O/parse.txt 2>&1; echo "parse $?" >> $E
+suite -a res://tests/unit/pipeline > $O/unit_pipeline.txt 2>&1; echo "unit_pipeline $?" >> $E
+unlock
+# 2. mutants on the moved code (each restores bake_new.gd)
+mut() { # name old new  (suites after)
+	local name=$1 old=$2 new=$3; shift 3
+	lock
+	{ echo "# mutant $name: '$old' -> '$new' in $SRC"; python $S/mut.py $SRC "$old" "$new"; } > $O/mut_$name.txt 2>&1
+	suite "$@" >> $O/mut_$name.txt 2>&1; echo "EXIT $?" >> $O/mut_$name.txt
+	cp $S/bake_new.gd $SRC
+	cmp -s $S/bake_new.gd $SRC && echo "restored (cmp ok)" >> $O/mut_$name.txt
+	unlock
+}
+I18=res://tests/unit/pipeline/import_check_i18_test.gd
+W=res://tests/unit/pipeline/legacy_track_waivers_test.gd
+FIN='	return hit.collider_id != 0 or (probe["road"] as Dictionary).has(int(hit.surface_id))'
+mut d12_2_never_road "$FIN" '	return false' -a $I18
+mut d12_3_always_road "$FIN" '	return true' -a $I18
+mut d12_cover_centre_only '	var tested: bool = walk["line"] == "centre" or i18_on_road(stats["road"], ground)' '	var tested: bool = true' -a $I18
+mut d9_1_no_relocation '	if walk["line"] == "centre" and (stats["off_main"] as Dictionary).has(sec):' '	if false and walk["line"] == "centre" and (stats["off_main"] as Dictionary).has(sec):' -a $I18 -a $W
+mut d9_3_outside_limit_shared '"out_max": i18_outside_limit(ctx),' '"out_max": (ctx[_Checks.CTX_LIMITS] as _Limits).sector_outside_max_m,' -a $I18 -a $W
+mut i16_step_off_by_one '		if rise > step:' '		if rise > step + 0.2:' -a res://tests/unit/pipeline/import_checks_i9_i16_test.gd
+# 3. integration pipeline (castle_import_rules is stale until the run of record)
+lock
+suite -a res://tests/integration/pipeline > $O/integration_pipeline_pre_ror.txt 2>&1; echo "integration_pipeline_pre_ror $?" >> $E
+unlock
+# 4. story-042 run of record (takes the lock itself per step)
+bash production/qa/evidence/core-rebuild-story-042/run_of_record/run_of_record.sh > $O/run_of_record.txt 2>&1; echo "run_of_record $?" >> $E
+lock
+suite -a res://tests/integration/pipeline > $O/integration_pipeline.txt 2>&1; echo "integration_pipeline $?" >> $E
+unlock
+echo DONE >> $E

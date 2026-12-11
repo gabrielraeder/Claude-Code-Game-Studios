@@ -291,6 +291,28 @@ func test_road_edge_outside_its_sector_fails() -> void:
 	assert_bool(_has(r, Checks.FAIL, ["line centre"])).is_false()
 
 
+## Story 069 review fix 4: check_i18_sector_metric itself reads (a)'s limit through the legacy waiver of the baked
+## track (i18_outside_limit(), ADR-0004 s14 v3.6): the stretched edges of the test above, judged for castle_circuit
+## under the shipped waivers, are measured against the Castle row, and the PASS line names the waiver.
+func test_road_edge_outside_limit_is_the_waiver_row_of_the_baked_track() -> void:
+	# Arrange
+	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP)
+	var course: CourseData = _build(a)
+	var main: CourseRoute = course.routes[0]
+	for i in main.half_left.size():
+		main.half_left[i] *= EDGE_STRETCH
+	var ctx: Dictionary = _ctx()
+	ctx[Bake.CTX_WAIVERS] = load("res://assets/data/core/legacy_track_waivers.tres")
+	ctx[Bake.CTX_TRACK_ID] = "castle_circuit"
+	var row: float = Bake.i18_outside_limit(ctx)
+	# Act
+	var r: Dictionary = Bake.check_i18_sector_metric(ctx, a, course, "")
+	# Assert: the row, not the shared value, is the (a) limit of the check.
+	assert_float(row).is_not_equal((ctx[Checks.CTX_LIMITS] as Limits).sector_outside_max_m)
+	assert_str(String(r[Checks.PASS])).contains("(max %s m, legacy waiver;" % row)
+	assert_bool(_has(r, Checks.FAIL, ["over sector_outside_max_m %s m)" % (ctx[Checks.CTX_LIMITS] as Limits).sector_outside_max_m])).is_false()
+
+
 func test_grid_pose_outside_its_sector_fails() -> void:
 	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP)
 	var course: CourseData = _build(a)

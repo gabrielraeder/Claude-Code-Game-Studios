@@ -1,5 +1,5 @@
-00:01.031  blend            | Read blend: "C:\writechoice\Claude-Code-Game-Studios\art_src\tracks\castle_circuit.blend"
-# stamp tool=e1d94eaf681c98318fe8b5ff0d117c60ac9659c52a4a27ef8ba6145b3e574420 blend=a9aaff9d4a37d482029ff8b0fa76eaaf5b91f2908a5ec41a51a974982236c686 glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4
+00:01.094  blend            | Read blend: "C:\writechoice\Claude-Code-Game-Studios\art_src\tracks\castle_circuit.blend"
+# stamp tool=e1d94eaf681c98318fe8b5ff0d117c60ac9659c52a4a27ef8ba6145b3e574420 blend=5dacc7049818bd47228f9eaddd8bc872939cdd980281a1a560be71c185524125 glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4
 OBSERVE input blend art_src/tracks/castle_circuit.blend, glb assets/tracks/core/castle_circuit/castle_circuit.glb
 OBSERVE inventory.mesh.ground 60147 triangles: ground_boost_pad[surf_boost_pad]=454 ground_grass[surf_grass]=313 ground_mud[surf_mud]=108 ground_road[surf_road]=58314 ground_shallows[surf_shallows]=467 ground_slick[surf_slick]=171 ground_trick_ramp[surf_trick_ramp]=320
 OBSERVE inventory.mesh.visual 82 triangles: visual_trick_ramp_vertical_faces[visual_trick_ramp_vertical_faces]=82

@@ -597,19 +597,14 @@ static func builder_lines(r: Dictionary, check_lines: Array) -> PackedStringArra
 static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: Object, blocked: String, root: Node = null,
 		course: _CourseData = null) -> Dictionary:
 	var r: Dictionary = _Checks.new_result()
-	var why: String = blocked + settings_problem(ctx) + _Checks.limits_problem(ctx)
-	if why.is_empty() and (authoring == null or query == null):
-		why = "no CourseAuthoring or CollisionQuery"
 	var step: float = max_step_up(ctx)
-	if why.is_empty() and not (step >= 0.0):
-		why = "no vehicle, so ADR-0003 probe_lift (max_step_up) is unknown"
+	var why: String = _i16_problem(ctx, authoring, query, blocked, step)
 	if not why.is_empty():
 		return _na(r, why)
 	var settings: _BuildSettings = ctx[CTX_BUILD_SETTINGS]
 	var off: float = (ctx[_Checks.CTX_LIMITS] as _Limits).i16_cast_offset_m
-	var offsets: Array[Vector3] = [Vector3.ZERO, Vector3(off, 0.0, 0.0), Vector3(-off, 0.0, 0.0), Vector3(0.0, 0.0, off), Vector3(0.0, 0.0, -off)]
-	var cursor: Object = QueryCursor.new()
-	var hit: Object = GroundHit.new()
+	var cast: Dictionary = {"query": query, "cursor": QueryCursor.new(), "hit": GroundHit.new(), "settings": settings,
+			"offsets": [Vector3.ZERO, Vector3(off, 0.0, 0.0), Vector3(-off, 0.0, 0.0), Vector3(0.0, 0.0, off), Vector3(0.0, 0.0, -off)]}
 	var tested: int = 0
 	var worst: float = 0.0
 	for route: _Authoring.Route in authoring.routes:
@@ -617,26 +612,9 @@ static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: O
 			continue
 		var closed: bool = route.closed or route.kind == _Route.KIND_MAIN
 		var samples: PackedVector3Array = densify(route.points, closed, settings.sample_spacing_m)
-		var heights: PackedFloat64Array = PackedFloat64Array()
-		for p: Vector3 in samples:
-			var best: float = NAN
-			for o: Vector3 in offsets:
-				var from: Vector3 = p + o + Vector3.UP * settings.ground_cast_up_m
-				var got: bool = query.cast_ground(cursor, from, Vector3.DOWN, settings.ground_cast_up_m + settings.ground_cast_down_m, _Builder.BAKE_T, hit)
-				if got and hit.collider_id == 0 and (is_nan(best) or hit.point.y > best):
-					best = hit.point.y
-			heights.append(best)
-		var pairs: int = samples.size() if closed else samples.size() - 1
-		for i: int in pairs:
-			var j: int = (i + 1) % samples.size()
-			if is_nan(heights[i]) or is_nan(heights[j]):
-				continue
-			tested += 1
-			var rise: float = heights[j] - heights[i]
-			worst = maxf(worst, rise)
-			if rise > step:
-				r[_Checks.FAIL].append("route %s sample %d at %s (Blender): the ground rises %.3f m within one sample (over max_step_up %s m, ADR-0003 probe_lift); put the step on the wall layer" % [
-						route.id, j, _Checks.blender(samples[j]), rise, step])
+		var got: Array = _i16_route_steps(r, route.id, samples, _i16_heights(cast, samples), closed, step)
+		tested += int(got[0])
+		worst = maxf(worst, float(got[1]))
 	var slope_text: String = ""
 	if root != null:
 		if course == null:
@@ -647,6 +625,53 @@ static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: O
 			tested, worst, step, off, slope_text]
 	return r
 
+
+## Why I16 cannot run, or "": [param blocked], the settings and limits problems, no authoring or query, and no
+## vehicle (a negative [param step], max_step_up()), in that order.
+static func _i16_problem(ctx: Dictionary, authoring: _Authoring, query: Object, blocked: String, step: float) -> String:
+	var why: String = blocked + settings_problem(ctx) + _Checks.limits_problem(ctx)
+	if why.is_empty() and (authoring == null or query == null):
+		why = "no CourseAuthoring or CollisionQuery"
+	if why.is_empty() and not (step >= 0.0):
+		why = "no vehicle, so ADR-0003 probe_lift (max_step_up) is unknown"
+	return why
+
+
+## The ground height under each of [param samples]: the highest static hit of the five straight-down casts of
+## [param cast] ({query, cursor, hit, settings, offsets}), or NAN where none of the five hits static ground.
+static func _i16_heights(cast: Dictionary, samples: PackedVector3Array) -> PackedFloat64Array:
+	var settings: _BuildSettings = cast["settings"]
+	var hit: Object = cast["hit"]
+	var heights: PackedFloat64Array = PackedFloat64Array()
+	for p: Vector3 in samples:
+		var best: float = NAN
+		for o: Vector3 in cast["offsets"]:
+			var from: Vector3 = p + o + Vector3.UP * settings.ground_cast_up_m
+			var got: bool = cast["query"].cast_ground(cast["cursor"], from, Vector3.DOWN, settings.ground_cast_up_m + settings.ground_cast_down_m, _Builder.BAKE_T, hit)
+			if got and hit.collider_id == 0 and (is_nan(best) or hit.point.y > best):
+				best = hit.point.y
+		heights.append(best)
+	return heights
+
+
+## I16's step test along one route: each pair of consecutive samples (wrapping when [param closed]) whose ground
+## rises more than [param step] is a FAIL line in [param r]. Returns [pairs tested, largest rise].
+static func _i16_route_steps(r: Dictionary, route: StringName, samples: PackedVector3Array, heights: PackedFloat64Array,
+		closed: bool, step: float) -> Array:
+	var tested: int = 0
+	var worst: float = 0.0
+	var pairs: int = samples.size() if closed else samples.size() - 1
+	for i: int in pairs:
+		var j: int = (i + 1) % samples.size()
+		if is_nan(heights[i]) or is_nan(heights[j]):
+			continue
+		tested += 1
+		var rise: float = heights[j] - heights[i]
+		worst = maxf(worst, rise)
+		if rise > step:
+			r[_Checks.FAIL].append("route %s sample %d at %s (Blender): the ground rises %.3f m within one sample (over max_step_up %s m, ADR-0003 probe_lift); put the step on the wall layer" % [
+					route, j, _Checks.blender(samples[j]), rise, step])
+	return [tested, worst]
 
 ## The I16 slope clause (ADR-0003 section 5 v5; ADR-0005 I16 v3.4): a ground-layer triangle with
 ## |normal . up| < cos(ground_max_slope_deg) and a vertical extent (its own) above [param step] FAILs when a
@@ -802,16 +827,8 @@ static func max_step_up(ctx: Dictionary) -> float:
 static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, course: _CourseData, blocked: String,
 		query: Object = null) -> Dictionary:
 	var r: Dictionary = _Checks.new_result()
-	var why: String = blocked + _Checks.limits_problem(ctx)
-	if why.is_empty() and (course == null or authoring == null):
-		why = "no baked course (I15 did not pass)"
-	var main_line: PackedVector3Array = PackedVector3Array()
-	if why.is_empty():
-		for route: _Authoring.Route in authoring.routes:
-			if route.kind == _Route.KIND_MAIN:
-				main_line = i18_distinct(route.points, true)
-		if main_line.size() < MIN_MAIN_POINTS:
-			why = "no authored main route"
+	var main_line: PackedVector3Array = _i18_main_line(authoring)
+	var why: String = _i18_problem(ctx, authoring, course, blocked, main_line)
 	if not why.is_empty():
 		return _na(r, why)
 	var rt: CourseRuntime = CourseRuntime.create(course.pack_native())
@@ -821,6 +838,41 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 	var stats: Dictionary = {"lo": INF, "hi": -INF, "edge_hi": -INF, "out": 0.0, "grid": 0.0, "samples": 0,
 			"out_max": i18_outside_limit(ctx), "off_main": i18_off_main_sectors(course, main_line), "relocated": 0,
 			"off_road": 0, "road": i18_road_probe(ctx, query)}
+	_i18_routes(r, rt, course, limits, stats, authoring)
+	_i18_grid(r, rt, course, limits, stats)
+	rt.dispose()
+	_i18_pass(r, limits, stats)
+	return r
+
+
+## The distinct points of [param authoring]'s main route (closed; the last main route when there are several),
+## or an empty array without an authoring or a main route.
+static func _i18_main_line(authoring: _Authoring) -> PackedVector3Array:
+	var main_line: PackedVector3Array = PackedVector3Array()
+	if authoring == null:
+		return main_line
+	for route: _Authoring.Route in authoring.routes:
+		if route.kind == _Route.KIND_MAIN:
+			main_line = i18_distinct(route.points, true)
+	return main_line
+
+
+## Why I18 cannot run, or "": [param blocked] and the limits problem, no course or authoring, then fewer than
+## MIN_MAIN_POINTS distinct points in [param main_line] (_i18_main_line()), in that order.
+static func _i18_problem(ctx: Dictionary, authoring: _Authoring, course: _CourseData, blocked: String,
+		main_line: PackedVector3Array) -> String:
+	var why: String = blocked + _Checks.limits_problem(ctx)
+	if why.is_empty() and (course == null or authoring == null):
+		why = "no baked course (I15 did not pass)"
+	if why.is_empty() and main_line.size() < MIN_MAIN_POINTS:
+		why = "no authored main route"
+	return why
+
+
+## I18's three lines (centre, left and right road edge) of every main and branch route of [param authoring], each
+## through _i18_line(); a route with no baked twin in [param course] is a FAIL (its edges are unknown).
+static func _i18_routes(r: Dictionary, rt: CourseRuntime, course: _CourseData, limits: _Limits, stats: Dictionary,
+		authoring: _Authoring) -> void:
 	for route: _Authoring.Route in authoring.routes:
 		if route.kind != _Route.KIND_MAIN and route.kind != _Route.KIND_BRANCH:
 			continue
@@ -834,6 +886,11 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 		var edges: Array = i18_edges(baked)
 		_i18_line(r, rt, course, limits, stats, route.id, "left", i18_distinct(edges[0], is_main), is_main, is_main)
 		_i18_line(r, rt, course, limits, stats, route.id, "right", i18_distinct(edges[1], is_main), is_main, is_main)
+
+
+## I18 (c): each grid pose of [param course] more than the shared sector_outside_max_m outside its baked sector is a
+## FAIL; the largest distance goes to stats["grid"].
+static func _i18_grid(r: Dictionary, rt: CourseRuntime, course: _CourseData, limits: _Limits, stats: Dictionary) -> void:
 	for slot: int in course.grid_pose.size():
 		var gp: Vector3 = course.grid_pose[slot].origin
 		var g: int = course.grid_sector_gate[slot]
@@ -843,7 +900,10 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 		if not (go <= limits.sector_outside_max_m):
 			r[_Checks.FAIL].append("grid slot %d at %s (Blender): %.3f m outside its baked sector %s (over sector_outside_max_m %s m)" % [
 					slot, _Checks.blender(gp), go, _sector_name(course, g, link), limits.sector_outside_max_m])
-	rt.dispose()
+
+
+## I18's PASS text from [param stats], and the same road-test total appended to the first FAIL line.
+static func _i18_pass(r: Dictionary, limits: _Limits, stats: Dictionary) -> void:
 	var probe: Dictionary = stats["road"]
 	var road_text: String = ("%d edge samples off the road not tested for (a)" % stats["off_road"]) if probe.has("query") \
 			else "edge road test off (%s), every edge sample tested for (a)" % probe["why"]
@@ -853,8 +913,6 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 			stats["grid"], limits.sector_outside_max_m, stats["edge_hi"], limits.sector_edge_metric_warn]
 	if not r[_Checks.FAIL].is_empty():
 		r[_Checks.FAIL][0] = "%s [I18 total: %s]" % [r[_Checks.FAIL][0], road_text]
-	return r
-
 
 ## I18's edge road test inputs: {"query", "cursor", "hit", "road" (neutral surface id -> true), "up", "len"}, or
 ## {"why": reason} when [param query], the context's SurfaceSet or CourseBuildSettings is missing.
@@ -889,61 +947,89 @@ static func _i18_line(r: Dictionary, rt: CourseRuntime, course: _CourseData, lim
 	var step: float = limits.sector_sample_step_m
 	var samples: PackedVector3Array = i18_resample(pts, step, closed)
 	var lift: Vector3 = Vector3.UP * limits.sector_sample_lift_m
-	var lap: float = course.lap_length
-	var total: float = i18_length(pts, closed)
-	var prev_s: float = NAN
+	var walk: Dictionary = {"route": route, "line": line, "step": step, "n": samples.size(), "total": i18_length(pts, closed),
+			"prev_s": NAN}
 	var count: int = samples.size() + (1 if closed and metric else 0)
 	for i: int in count:
 		var p: Vector3 = samples[i % samples.size()] + lift
-		var sec: Vector2i = rt.sector_of(p)
-		stats["samples"] += 1 if i < samples.size() else 0
-		# D12: an edge sample counts for (a) only on road ground; the wrap-around repeat is not counted twice.
-		var tested: bool = line == "centre" or i18_on_road(stats["road"], samples[i % samples.size()])
-		if not tested and i < samples.size():
-			stats["off_road"] += 1
+		var sec: Vector2i = _i18_cover(r, rt, course, stats, walk, i, p, samples[i % samples.size()])
 		if sec.x < 0:
-			if tested:
-				r[_Checks.FAIL].append("route %s line %s at %s (Blender): outside every sector" % [route, line, _Checks.blender(p)])
-			prev_s = NAN
+			walk["prev_s"] = NAN
 			continue
-		var out: float = rt.sector_outside(sec.x, sec.y, p)
-		if tested:
-			stats["out"] = maxf(stats["out"], out)
-		if tested and out > stats["out_max"]:
-			r[_Checks.FAIL].append("route %s line %s at %s (Blender): %.3f m outside sector %s (over sector_outside_max_m %s m)" % [
-					route, line, _Checks.blender(p), out, _sector_name(course, sec.x, sec.y), stats["out_max"]])
-		if not metric:
-			continue
-		if line == "centre" and (stats["off_main"] as Dictionary).has(sec):
-			sec = i18_main_lane_sector(rt, course, stats["off_main"], p)
-			stats["relocated"] += 1
-			if sec.x < 0:
-				r[_Checks.FAIL].append("route %s line %s at %s (Blender): outside every sector of main's lanes" % [route, line, _Checks.blender(p)])
-				prev_s = NAN
-				continue
-		var b: int = course.gate_next[course.gate_next_start[sec.x] + sec.y]
-		var sb: float = lap if course.gate_group[b] == _CourseData.LAP_GROUP else course.gate_s[b]
-		var s: float = course.gate_s[sec.x] + (sb - course.gate_s[sec.x]) * rt.sector_fraction(sec.x, sec.y, p)
-		if i > 0 and not is_nan(prev_s):
-			var ds: float = fposmod(s - prev_s + lap / 2.0, lap) - lap / 2.0
-			# Along the line, not the chord: two samples astride a corner are closer than step.
-			var dw: float = step if i < samples.size() else total - step * (samples.size() - 1)
-			if dw > I18_MIN_PIECE_M:
-				var m: float = ds / dw
-				if line == "centre":
-					stats["lo"] = minf(stats["lo"], m)
-					stats["hi"] = maxf(stats["hi"], m)
-					if m < limits.sector_metric_min or m > limits.sector_metric_max:
-						r[_Checks.FAIL].append("route %s line %s at %s (Blender): sector %s metric %.4f outside [%s, %s]" % [
-								route, line, _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_metric_min,
-								limits.sector_metric_max])
-				else:
-					stats["edge_hi"] = maxf(stats["edge_hi"], m)
-					if m > limits.sector_edge_metric_warn:
-						r[_Checks.WARN].append("route %s line %s at %s (Blender): sector %s edge ratio %.4f (over sector_edge_metric_warn %s)" % [
-								route, line, _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_edge_metric_warn])
-		prev_s = s
+		if metric:
+			_i18_metric(r, rt, course, limits, stats, walk, i, p, sec)
 
+
+## I18 coverage of the lifted sample [param p] (index [param i] of the line [param walk] describes; [param ground] is
+## the sample before the lift): its full-search sector, and FAILs (a) for a tested sample outside every sector or
+## more than stats["out_max"] outside its sector. An edge sample is tested only on road ground (D12); the wrap-around
+## repeat (i == walk["n"]) is not counted twice. Returns the sector (x < 0: none).
+static func _i18_cover(r: Dictionary, rt: CourseRuntime, course: _CourseData, stats: Dictionary, walk: Dictionary, i: int,
+		p: Vector3, ground: Vector3) -> Vector2i:
+	var sec: Vector2i = rt.sector_of(p)
+	var n: int = walk["n"]
+	stats["samples"] += 1 if i < n else 0
+	var tested: bool = walk["line"] == "centre" or i18_on_road(stats["road"], ground)
+	if not tested and i < n:
+		stats["off_road"] += 1
+	if sec.x < 0:
+		if tested:
+			r[_Checks.FAIL].append("route %s line %s at %s (Blender): outside every sector" % [walk["route"], walk["line"], _Checks.blender(p)])
+		return sec
+	var out: float = rt.sector_outside(sec.x, sec.y, p)
+	if tested:
+		stats["out"] = maxf(stats["out"], out)
+	if tested and out > stats["out_max"]:
+		r[_Checks.FAIL].append("route %s line %s at %s (Blender): %.3f m outside sector %s (over sector_outside_max_m %s m)" % [
+				walk["route"], walk["line"], _Checks.blender(p), out, _sector_name(course, sec.x, sec.y), stats["out_max"]])
+	return sec
+
+
+## I18 metric at sample [param i] of [param walk] in sector [param sec]: a centre sample in a lane main does not run
+## through is located in main's own lane first (FAIL when none); then the s of [param p] (lap-wrapped) against the
+## previous sample's, over the distance along the line, goes to _i18_ratio(). Updates walk["prev_s"].
+static func _i18_metric(r: Dictionary, rt: CourseRuntime, course: _CourseData, limits: _Limits, stats: Dictionary,
+		walk: Dictionary, i: int, p: Vector3, sec: Vector2i) -> void:
+	if walk["line"] == "centre" and (stats["off_main"] as Dictionary).has(sec):
+		sec = i18_main_lane_sector(rt, course, stats["off_main"], p)
+		stats["relocated"] += 1
+		if sec.x < 0:
+			r[_Checks.FAIL].append("route %s line %s at %s (Blender): outside every sector of main's lanes" % [walk["route"], walk["line"], _Checks.blender(p)])
+			walk["prev_s"] = NAN
+			return
+	var lap: float = course.lap_length
+	var b: int = course.gate_next[course.gate_next_start[sec.x] + sec.y]
+	var sb: float = lap if course.gate_group[b] == _CourseData.LAP_GROUP else course.gate_s[b]
+	var s: float = course.gate_s[sec.x] + (sb - course.gate_s[sec.x]) * rt.sector_fraction(sec.x, sec.y, p)
+	var prev_s: float = walk["prev_s"]
+	if i > 0 and not is_nan(prev_s):
+		var ds: float = fposmod(s - prev_s + lap / 2.0, lap) - lap / 2.0
+		# Along the line, not the chord: two samples astride a corner are closer than step.
+		var step: float = walk["step"]
+		var n: int = walk["n"]
+		var dw: float = step if i < n else float(walk["total"]) - step * (n - 1)
+		if dw > I18_MIN_PIECE_M:
+			_i18_ratio(r, course, limits, stats, walk, p, sec, ds / dw)
+	walk["prev_s"] = s
+
+
+## One I18 metric ratio [param m] at [param p] in sector [param sec]: on the centre line it widens the main metric
+## range and FAILs outside [sector_metric_min, sector_metric_max] (b); on an edge it widens the edge maximum and
+## WARNs over sector_edge_metric_warn.
+static func _i18_ratio(r: Dictionary, course: _CourseData, limits: _Limits, stats: Dictionary, walk: Dictionary, p: Vector3,
+		sec: Vector2i, m: float) -> void:
+	if walk["line"] == "centre":
+		stats["lo"] = minf(stats["lo"], m)
+		stats["hi"] = maxf(stats["hi"], m)
+		if m < limits.sector_metric_min or m > limits.sector_metric_max:
+			r[_Checks.FAIL].append("route %s line %s at %s (Blender): sector %s metric %.4f outside [%s, %s]" % [
+					walk["route"], walk["line"], _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_metric_min,
+					limits.sector_metric_max])
+	else:
+		stats["edge_hi"] = maxf(stats["edge_hi"], m)
+		if m > limits.sector_edge_metric_warn:
+			r[_Checks.WARN].append("route %s line %s at %s (Blender): sector %s edge ratio %.4f (over sector_edge_metric_warn %s)" % [
+					walk["route"], walk["line"], _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_edge_metric_warn])
 
 ## I18 (a)'s sector_outside_max_m: the whole-track legacy waiver of the baked track (ADR-0004 s14 v3.6,
 ## LegacyTrackWaivers.track_limit()), else the shared TrackImportLimits value.

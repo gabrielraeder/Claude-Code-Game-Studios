@@ -9,7 +9,7 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  83% ] first_scan_filesystem | Iniciando escaneamento de arquivos...
 [ DONE ] first_scan_filesystem
 
-[   0% ] update_scripts_classes | Started Registrando classes globais... (524 steps)
+[   0% ] update_scripts_classes | Started Registrando classes globais... (529 steps)
 [   0% ] update_scripts_classes | 
 [   0% ] update_scripts_classes | 
 [   0% ] update_scripts_classes | 
@@ -31,7 +31,7 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [   3% ] update_scripts_classes | 
 [   3% ] update_scripts_classes | 
 [   3% ] update_scripts_classes | 
-[   4% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
 [   4% ] update_scripts_classes | 
 [   4% ] update_scripts_classes | 
 [   4% ] update_scripts_classes | ValueProvider
@@ -47,12 +47,12 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [   6% ] update_scripts_classes | GdUnitCommandFileSystemRunTests
 [   6% ] update_scripts_classes | GdUnitCommandHandler
 [   6% ] update_scripts_classes | GdUnitCommandInspectorDebugTests
-[   7% ] update_scripts_classes | GdUnitCommandInspectorRerunTestsUntilFailure
+[   6% ] update_scripts_classes | GdUnitCommandInspectorRerunTestsUntilFailure
 [   7% ] update_scripts_classes | GdUnitCommandInspectorRunTests
 [   7% ] update_scripts_classes | GdUnitCommandInspectorTreeCollapse
 [   7% ] update_scripts_classes | GdUnitCommandInspectorTreeExpand
 [   7% ] update_scripts_classes | GdUnitCommandRunTestsOverall
-[   8% ] update_scripts_classes | GdUnitCommandScriptEditor
+[   7% ] update_scripts_classes | GdUnitCommandScriptEditor
 [   8% ] update_scripts_classes | GdUnitCommandScriptEditorCreateTest
 [   8% ] update_scripts_classes | GdUnitCommandScriptEditorDebugTests
 [   8% ] update_scripts_classes | GdUnitCommandScriptEditorRunTests
@@ -68,12 +68,12 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  10% ] update_scripts_classes | GdUnitInit
 [  10% ] update_scripts_classes | GdUnitStop
 [  10% ] update_scripts_classes | GdUnitEventTestDiscoverEnd
-[  11% ] update_scripts_classes | GdUnitEventTestDiscoverStart
+[  10% ] update_scripts_classes | GdUnitEventTestDiscoverStart
 [  11% ] update_scripts_classes | GdUnitSessionClose
 [  11% ] update_scripts_classes | GdUnitSessionStart
 [  11% ] update_scripts_classes | GdUnitTestCaseFuzzedExecutionStage
 [  11% ] update_scripts_classes | GdUnitTestCaseFuzzedTestStage
-[  12% ] update_scripts_classes | GdUnitTestCaseSingleExecutionStage
+[  11% ] update_scripts_classes | GdUnitTestCaseSingleExecutionStage
 [  12% ] update_scripts_classes | GdUnitTestCaseSingleTestStage
 [  12% ] update_scripts_classes | GdUnitTestCaseAfterStage
 [  12% ] update_scripts_classes | GdUnitTestCaseBeforeStage
@@ -84,169 +84,171 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  13% ] update_scripts_classes | IGdUnitExecutionStage
 [  13% ] update_scripts_classes | GdUnitExecutionContext
 [  13% ] update_scripts_classes | GdUnitMemoryObserver
-[  14% ] update_scripts_classes | GdUnitProjectSettingsSnapshot
+[  13% ] update_scripts_classes | GdUnitProjectSettingsSnapshot
 [  14% ] update_scripts_classes | GdUnitTestReportCollector
 [  14% ] update_scripts_classes | GdUnitTestSuiteExecutor
 [  14% ] update_scripts_classes | GdUnitBaseReporterTestSessionHook
 [  14% ] update_scripts_classes | GdUnitHtmlReporterTestSessionHook
-[  15% ] update_scripts_classes | GdUnitTestSessionHook
+[  14% ] update_scripts_classes | GdUnitTestSessionHook
 [  15% ] update_scripts_classes | GdUnitTestSessionHookService
 [  15% ] update_scripts_classes | GdUnitXMLReporterTestSessionHook
 [  15% ] update_scripts_classes | GdBuiltinConstants
 [  15% ] update_scripts_classes | GdCallableParameterSetResolver
-[  16% ] update_scripts_classes | GdInlineParameterSetResolver
+[  15% ] update_scripts_classes | GdInlineParameterSetResolver
 [  16% ] update_scripts_classes | GdParameterSetResolver
 [  16% ] update_scripts_classes | GdParameterSetResolverFactory
 [  16% ] update_scripts_classes | GdPropertyParameterSetResolver
 [  16% ] update_scripts_classes | GdClassDescriptor
 [  16% ] update_scripts_classes | GdDefaultValueDecoder
-[  17% ] update_scripts_classes | GdFunctionArgument
+[  16% ] update_scripts_classes | GdFunctionArgument
 [  17% ] update_scripts_classes | GdFunctionDescriptor
 [  17% ] update_scripts_classes | GdScriptParser
 [  17% ] update_scripts_classes | GdUnitExpressionRunner
 [  17% ] update_scripts_classes | GdUnitError
-[  18% ] update_scripts_classes | GdUnitReport
+[  17% ] update_scripts_classes | GdUnitReport
 [  18% ] update_scripts_classes | GdUnitScriptErrorCollector
 [  18% ] update_scripts_classes | GdUnitTestCIRunner
 [  18% ] update_scripts_classes | 
 [  18% ] update_scripts_classes | GdUnitTestSession
-[  19% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
 [  19% ] update_scripts_classes | GdUnitTestSuiteDefaultTemplate
 [  19% ] update_scripts_classes | GdUnitTestSuiteTemplate
 [  19% ] update_scripts_classes | GdUnitThreadContext
 [  19% ] update_scripts_classes | GdUnitThreadManager
-[  20% ] update_scripts_classes | GdUnitCSIMessageWriter
+[  19% ] update_scripts_classes | GdUnitCSIMessageWriter
 [  20% ] update_scripts_classes | GdUnitMessageWriter
 [  20% ] update_scripts_classes | GdUnitRichTextMessageWriter
 [  20% ] update_scripts_classes | _TestCase
 [  20% ] update_scripts_classes | GdArrayTools
 [  20% ] update_scripts_classes | GdDiffTool
-[  21% ] update_scripts_classes | GdObjects
+[  20% ] update_scripts_classes | GdObjects
 [  21% ] update_scripts_classes | GdUnit4Version
 [  21% ] update_scripts_classes | GdUnitFileAccess
 [  21% ] update_scripts_classes | GdUnitProperty
 [  21% ] update_scripts_classes | GdUnitResult
-[  22% ] update_scripts_classes | GdUnitRunnerConfig
+[  21% ] update_scripts_classes | GdUnitRunnerConfig
 [  22% ] update_scripts_classes | GdUnitSceneRunnerImpl
 [  22% ] update_scripts_classes | GdUnitSettings
 [  22% ] update_scripts_classes | GdUnitSignalAwaiter
 [  22% ] update_scripts_classes | GdUnitSignalCollector
-[  23% ] update_scripts_classes | GdUnitSignals
+[  22% ] update_scripts_classes | GdUnitSignals
 [  23% ] update_scripts_classes | GdUnitSingleton
 [  23% ] update_scripts_classes | GdUnitStackTrace
 [  23% ] update_scripts_classes | GdUnitStackTraceElement
 [  23% ] update_scripts_classes | GdUnitTestResourceLoader
-[  24% ] update_scripts_classes | GdUnitTestSuiteBuilder
-[  24% ] update_scripts_classes | GdUnitTestSuiteScanner
+[  23% ] update_scripts_classes | GdUnitTestSuiteBuilder
+[  23% ] update_scripts_classes | GdUnitTestSuiteScanner
 [  24% ] update_scripts_classes | 
 [  24% ] update_scripts_classes | GodotVersionFixures
 [  24% ] update_scripts_classes | LocalTime
 [  24% ] update_scripts_classes | GdUnit4CSharpApiLoader
-[  25% ] update_scripts_classes | CallableDoubler
+[  24% ] update_scripts_classes | CallableDoubler
 [  25% ] update_scripts_classes | GdFunctionDoubler
 [  25% ] update_scripts_classes | GdUnitClassDoubler
 [  25% ] update_scripts_classes | GdUnitFunctionDoublerBuilder
 [  25% ] update_scripts_classes | GdUnitMockFunctionDoubler
-[  26% ] update_scripts_classes | GdUnitObjectInteractions
+[  25% ] update_scripts_classes | GdUnitObjectInteractions
 [  26% ] update_scripts_classes | GdUnitObjectInteractionsVerifier
 [  26% ] update_scripts_classes | GdUnitSpyFunctionDoubler
 [  26% ] update_scripts_classes | GdUnitFuncValueExtractor
 [  26% ] update_scripts_classes | BoolFuzzer
-[  27% ] update_scripts_classes | FloatFuzzer
-[  27% ] update_scripts_classes | Fuzzer
+[  26% ] update_scripts_classes | FloatFuzzer
+[  26% ] update_scripts_classes | Fuzzer
 [  27% ] update_scripts_classes | IntFuzzer
 [  27% ] update_scripts_classes | StringFuzzer
 [  27% ] update_scripts_classes | Vector2Fuzzer
-[  28% ] update_scripts_classes | Vector3Fuzzer
-[  28% ] update_scripts_classes | AnyArgumentMatcher
+[  27% ] update_scripts_classes | Vector3Fuzzer
+[  27% ] update_scripts_classes | AnyArgumentMatcher
 [  28% ] update_scripts_classes | AnyBuildInTypeArgumentMatcher
 [  28% ] update_scripts_classes | AnyClazzArgumentMatcher
 [  28% ] update_scripts_classes | ChainedArgumentMatcher
 [  28% ] update_scripts_classes | EqualsArgumentMatcher
-[  29% ] update_scripts_classes | GdUnitArgumentMatcher
+[  28% ] update_scripts_classes | GdUnitArgumentMatcher
 [  29% ] update_scripts_classes | GdUnitArgumentMatchers
 [  29% ] update_scripts_classes | GdUnitMock
 [  29% ] update_scripts_classes | GdUnitMockBuilder
 [  29% ] update_scripts_classes | DoubledMockClassSourceClassName
-[  30% ] update_scripts_classes | ErrorLogEntry
+[  29% ] update_scripts_classes | ErrorLogEntry
 [  30% ] update_scripts_classes | GdUnitMonitor
 [  30% ] update_scripts_classes | GdUnitOrphanNodeInfo
 [  30% ] update_scripts_classes | GdUnitOrphanNodesMonitor
 [  30% ] update_scripts_classes | GodotGdErrorMonitor
-[  31% ] update_scripts_classes | RPC
-[  31% ] update_scripts_classes | RPCClientConnect
+[  30% ] update_scripts_classes | RPC
+[  30% ] update_scripts_classes | RPCClientConnect
 [  31% ] update_scripts_classes | RPCClientDisconnect
 [  31% ] update_scripts_classes | RPCGdUnitEvent
 [  31% ] update_scripts_classes | RPCMessage
-[  32% ] update_scripts_classes | 
-[  32% ] update_scripts_classes | GdUnitServerConstants
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | GdUnitServerConstants
 [  32% ] update_scripts_classes | GdUnitTask
 [  32% ] update_scripts_classes | GdUnitTcpClient
 [  32% ] update_scripts_classes | GdUnitTcpNode
 [  32% ] update_scripts_classes | GdUnitTcpServer
-[  33% ] update_scripts_classes | GdUnitConsoleTestReporter
+[  32% ] update_scripts_classes | GdUnitConsoleTestReporter
 [  33% ] update_scripts_classes | GdUnitByPathReport
 [  33% ] update_scripts_classes | GdUnitHtmlEncoder
 [  33% ] update_scripts_classes | GdUnitHtmlPatterns
 [  33% ] update_scripts_classes | GdUnitHtmlReportWriter
-[  34% ] update_scripts_classes | JUnitXmlReportWriter
-[  34% ] update_scripts_classes | XmlElement
+[  33% ] update_scripts_classes | JUnitXmlReportWriter
+[  33% ] update_scripts_classes | XmlElement
 [  34% ] update_scripts_classes | GdUnitReportSummary
 [  34% ] update_scripts_classes | GdUnitReportWriter
 [  34% ] update_scripts_classes | GdUnitTestCaseReport
-[  35% ] update_scripts_classes | GdUnitTestReporter
-[  35% ] update_scripts_classes | GdUnitTestSuiteReport
+[  34% ] update_scripts_classes | GdUnitTestReporter
+[  34% ] update_scripts_classes | GdUnitTestSuiteReport
 [  35% ] update_scripts_classes | GdUnitSpyBuilder
 [  35% ] update_scripts_classes | DoubledSpyClassSourceClassName
 [  35% ] update_scripts_classes | GdUnitContextMenuItem
-[  36% ] update_scripts_classes | 
-[  36% ] update_scripts_classes | GdUnitInspectorContextMenu
-[  36% ] update_scripts_classes | 
-[  36% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | GdUnitInspectorContextMenu
 [  36% ] update_scripts_classes | 
 [  36% ] update_scripts_classes | 
-[  37% ] update_scripts_classes | 
-[  37% ] update_scripts_classes | GdUnitReportPanel
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | GdUnitReportPanel
 [  37% ] update_scripts_classes | GdUnitInputCapture
 [  37% ] update_scripts_classes | 
 [  37% ] update_scripts_classes | 
-[  38% ] update_scripts_classes | 
-[  38% ] update_scripts_classes | GdUnitEditorColorTheme
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | GdUnitEditorColorTheme
 [  38% ] update_scripts_classes | 
 [  38% ] update_scripts_classes | GdUnitFonts
 [  38% ] update_scripts_classes | GdUnitInspecor
-[  39% ] update_scripts_classes | GdUnitInspectorTreeConstants
-[  39% ] update_scripts_classes | GdUnitScriptEditorControls
+[  38% ] update_scripts_classes | GdUnitInspectorTreeConstants
+[  38% ] update_scripts_classes | GdUnitScriptEditorControls
 [  39% ] update_scripts_classes | GdUnitUiTools
 [  39% ] update_scripts_classes | 
 [  39% ] update_scripts_classes | GdUnitPatch
-[  40% ] update_scripts_classes | GdUnitPatcher
-[  40% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | GdUnitPatcher
+[  39% ] update_scripts_classes | 
 [  40% ] update_scripts_classes | 
 [  40% ] update_scripts_classes | 
 [  40% ] update_scripts_classes | Comparator
 [  40% ] update_scripts_classes | Fuzzers
-[  41% ] update_scripts_classes | GdUnitArrayAssert
-[  41% ] update_scripts_classes | GdUnitAssert
+[  40% ] update_scripts_classes | GdUnitArrayAssert
+[  40% ] update_scripts_classes | GdUnitAssert
 [  41% ] update_scripts_classes | GdUnitAwaiter
 [  41% ] update_scripts_classes | GdUnitBoolAssert
 [  41% ] update_scripts_classes | GdUnitConstants
-[  42% ] update_scripts_classes | GdUnitDictionaryAssert
-[  42% ] update_scripts_classes | GdUnitFailureAssert
+[  41% ] update_scripts_classes | GdUnitDictionaryAssert
+[  41% ] update_scripts_classes | GdUnitFailureAssert
 [  42% ] update_scripts_classes | GdUnitFileAssert
 [  42% ] update_scripts_classes | GdUnitFloatAssert
 [  42% ] update_scripts_classes | GdUnitFuncAssert
-[  43% ] update_scripts_classes | GdUnitGodotErrorAssert
-[  43% ] update_scripts_classes | GdUnitIntAssert
+[  42% ] update_scripts_classes | GdUnitGodotErrorAssert
+[  42% ] update_scripts_classes | GdUnitIntAssert
 [  43% ] update_scripts_classes | GdUnitObjectAssert
 [  43% ] update_scripts_classes | GdUnitResultAssert
 [  43% ] update_scripts_classes | GdUnitSceneRunner
-[  44% ] update_scripts_classes | GdUnitSignalAssert
-[  44% ] update_scripts_classes | GdUnitStringAssert
-[  44% ] update_scripts_classes | GdUnitTestSuite
+[  43% ] update_scripts_classes | GdUnitSignalAssert
+[  43% ] update_scripts_classes | GdUnitStringAssert
+[  43% ] update_scripts_classes | GdUnitTestSuite
 [  44% ] update_scripts_classes | GdUnitTuple
 [  44% ] update_scripts_classes | GdUnitValueExtractor
 [  44% ] update_scripts_classes | GdUnitVectorAssert
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
 [  45% ] update_scripts_classes | 
 [  45% ] update_scripts_classes | 
 [  45% ] update_scripts_classes | 
@@ -257,12 +259,12 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  46% ] update_scripts_classes | 
 [  46% ] update_scripts_classes | 
 [  46% ] update_scripts_classes | 
-[  47% ] update_scripts_classes | CollisionBootCheck
+[  46% ] update_scripts_classes | CollisionBootCheck
 [  47% ] update_scripts_classes | MoverDef
 [  47% ] update_scripts_classes | TrackCollisionData
 [  47% ] update_scripts_classes | WallAttr
 [  47% ] update_scripts_classes | WallAttrSet
-[  48% ] update_scripts_classes | CourseAuthoring
+[  47% ] update_scripts_classes | CourseAuthoring
 [  48% ] update_scripts_classes | CourseBuilder
 [  48% ] update_scripts_classes | CourseBuildContext
 [  48% ] update_scripts_classes | CourseBuildResult
@@ -278,12 +280,12 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  50% ] update_scripts_classes | KartPhysicsConfig
 [  50% ] update_scripts_classes | KartRegistry
 [  50% ] update_scripts_classes | RaceClock
-[  51% ] update_scripts_classes | RaceRules
+[  50% ] update_scripts_classes | RaceRules
 [  51% ] update_scripts_classes | RespawnTuning
 [  51% ] update_scripts_classes | 
 [  51% ] update_scripts_classes | RaceLayout
 [  51% ] update_scripts_classes | AudioEventDef
-[  52% ] update_scripts_classes | AudioSet
+[  51% ] update_scripts_classes | AudioSet
 [  52% ] update_scripts_classes | BotPersonality
 [  52% ] update_scripts_classes | HitSlowdownProfile
 [  52% ] update_scripts_classes | ItemDef
@@ -294,106 +296,108 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  53% ] update_scripts_classes | RacerSet
 [  53% ] update_scripts_classes | SurfaceSet
 [  53% ] update_scripts_classes | SurfaceType
-[  54% ] update_scripts_classes | UiTheme
+[  53% ] update_scripts_classes | UiTheme
 [  54% ] update_scripts_classes | VehicleStats
 [  54% ] update_scripts_classes | VehicleVisualStats
 [  54% ] update_scripts_classes | BotContext
 [  54% ] update_scripts_classes | BotDebug
-[  55% ] update_scripts_classes | BotDriver
+[  54% ] update_scripts_classes | BotDriver
 [  55% ] update_scripts_classes | BotSet
 [  55% ] update_scripts_classes | AudioDirector
 [  55% ] update_scripts_classes | RaceSound
 [  55% ] update_scripts_classes | AutopilotDriver
-[  56% ] update_scripts_classes | AutoUiDriver
+[  55% ] update_scripts_classes | AutoUiDriver
 [  56% ] update_scripts_classes | DebugHarness
 [  56% ] update_scripts_classes | DebugOptions
 [  56% ] update_scripts_classes | LineupShowcase
 [  56% ] update_scripts_classes | RamDriver
 [  56% ] update_scripts_classes | UiShotRunner
-[  57% ] update_scripts_classes | InputActions
+[  56% ] update_scripts_classes | InputActions
 [  57% ] update_scripts_classes | InputBindings
 [  57% ] update_scripts_classes | PlayerInputDriver
 [  57% ] update_scripts_classes | ItemManager
 [  57% ] update_scripts_classes | KartWire
-[  58% ] update_scripts_classes | NetHandshake
+[  57% ] update_scripts_classes | NetHandshake
 [  58% ] update_scripts_classes | NetOptions
 [  58% ] update_scripts_classes | NetSession
 [  58% ] update_scripts_classes | NetStats
 [  58% ] update_scripts_classes | RemoteKart
-[  59% ] update_scripts_classes | Racer
+[  58% ] update_scripts_classes | Racer
 [  59% ] update_scripts_classes | RaceRanking
 [  59% ] update_scripts_classes | ChaseCamera
 [  59% ] update_scripts_classes | LapCounter
 [  59% ] update_scripts_classes | MaterialPrewarm
-[  60% ] update_scripts_classes | TrackData
+[  59% ] update_scripts_classes | TrackData
 [  60% ] update_scripts_classes | TrackMesh
 [  60% ] update_scripts_classes | TrackModel
 [  60% ] update_scripts_classes | HazardManager
 [  60% ] update_scripts_classes | MoverView
 [  60% ] update_scripts_classes | TrackBranch
-[  61% ] update_scripts_classes | TrackHazard
+[  60% ] update_scripts_classes | TrackHazard
 [  61% ] update_scripts_classes | TrackLibrary
 [  61% ] update_scripts_classes | TrackMover
 [  61% ] update_scripts_classes | TrackPad
 [  61% ] update_scripts_classes | TrackRamp
-[  62% ] update_scripts_classes | TrackScenery
+[  61% ] update_scripts_classes | TrackScenery
 [  62% ] update_scripts_classes | TrackSurface
 [  62% ] update_scripts_classes | TrackTheme
 [  62% ] update_scripts_classes | TrackWallOpening
 [  62% ] update_scripts_classes | BindingText
-[  63% ] update_scripts_classes | ControlsMenu
+[  62% ] update_scripts_classes | ControlsMenu
 [  63% ] update_scripts_classes | CycleRow
 [  63% ] update_scripts_classes | KartPreview
 [  63% ] update_scripts_classes | LobbyScreen
 [  63% ] update_scripts_classes | LobbyState
-[  64% ] update_scripts_classes | MainMenu
-[  64% ] update_scripts_classes | PauseMenu
+[  63% ] update_scripts_classes | MainMenu
+[  63% ] update_scripts_classes | PauseMenu
 [  64% ] update_scripts_classes | RaceFlowUi
 [  64% ] update_scripts_classes | RaceHud
 [  64% ] update_scripts_classes | RecentHosts
 [  64% ] update_scripts_classes | ResultsScreen
-[  65% ] update_scripts_classes | UiScreen
+[  64% ] update_scripts_classes | UiScreen
 [  65% ] update_scripts_classes | KartDriver
 [  65% ] update_scripts_classes | KartInput
 [  65% ] update_scripts_classes | KartSim
 [  65% ] update_scripts_classes | KartVisual
-[  66% ] update_scripts_classes | ModelBatcher
+[  65% ] update_scripts_classes | ModelBatcher
 [  66% ] update_scripts_classes | Pennant
 [  66% ] update_scripts_classes | StartSequence
 [  66% ] update_scripts_classes | VehicleSet
 [  66% ] update_scripts_classes | 
-[  67% ] update_scripts_classes | ClockSync
-[  67% ] update_scripts_classes | FakeNetQueue
+[  66% ] update_scripts_classes | ClockSync
+[  66% ] update_scripts_classes | FakeNetQueue
 [  67% ] update_scripts_classes | HandshakeCodec
 [  67% ] update_scripts_classes | HostAggregator
 [  67% ] update_scripts_classes | NetEvent
-[  68% ] update_scripts_classes | NetEventCodec
-[  68% ] update_scripts_classes | NetKartRecord
+[  67% ] update_scripts_classes | NetEventCodec
+[  67% ] update_scripts_classes | NetKartRecord
 [  68% ] update_scripts_classes | NetLink
 [  68% ] update_scripts_classes | NetMetrics
 [  68% ] update_scripts_classes | RaceConfig
 [  68% ] update_scripts_classes | RaceSlot
-[  69% ] update_scripts_classes | RemoteKartSet
+[  68% ] update_scripts_classes | RemoteKartSet
 [  69% ] update_scripts_classes | RemoteKartView
 [  69% ] update_scripts_classes | SnapshotCodec
 [  69% ] update_scripts_classes | LegacyTrackWaiver
 [  69% ] update_scripts_classes | LegacyTrackWaivers
-[  70% ] update_scripts_classes | LoadedTrack
+[  69% ] update_scripts_classes | LoadedTrack
 [  70% ] update_scripts_classes | 
 [  70% ] update_scripts_classes | 
 [  70% ] update_scripts_classes | 
 [  70% ] update_scripts_classes | TrackImportLimits
-[  71% ] update_scripts_classes | TrackLoader
-[  71% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | TrackLoader
+[  70% ] update_scripts_classes | 
 [  71% ] update_scripts_classes | 
 [  71% ] update_scripts_classes | TrackSchema
 [  71% ] update_scripts_classes | RaceMain
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
 [  72% ] update_scripts_classes | 
 [  72% ] update_scripts_classes | 
 [  72% ] update_scripts_classes | 
 [  72% ] update_scripts_classes | 
 [  72% ] update_scripts_classes | 
-[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
 [  73% ] update_scripts_classes | 
 [  73% ] update_scripts_classes | 
 [  73% ] update_scripts_classes | 
@@ -451,7 +455,7 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  83% ] update_scripts_classes | 
 [  83% ] update_scripts_classes | 
 [  83% ] update_scripts_classes | 
-[  84% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
 [  84% ] update_scripts_classes | 
 [  84% ] update_scripts_classes | 
 [  84% ] update_scripts_classes | 
@@ -467,12 +471,12 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  86% ] update_scripts_classes | 
 [  86% ] update_scripts_classes | 
 [  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
 [  87% ] update_scripts_classes | 
 [  87% ] update_scripts_classes | 
 [  87% ] update_scripts_classes | 
 [  87% ] update_scripts_classes | 
 [  87% ] update_scripts_classes | 
-[  88% ] update_scripts_classes | 
 [  88% ] update_scripts_classes | 
 [  88% ] update_scripts_classes | 
 [  88% ] update_scripts_classes | 
@@ -488,6 +492,7 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  90% ] update_scripts_classes | 
 [  90% ] update_scripts_classes | 
 [  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
 [  91% ] update_scripts_classes | 
 [  91% ] update_scripts_classes | 
 [  91% ] update_scripts_classes | 
@@ -498,7 +503,7 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  92% ] update_scripts_classes | 
 [  92% ] update_scripts_classes | 
 [  92% ] update_scripts_classes | 
-[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
 [  93% ] update_scripts_classes | 
 [  93% ] update_scripts_classes | 
 [  93% ] update_scripts_classes | 
@@ -606,17 +611,10 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [  97% ] _update_scan_actions | mover_track.glb
 [ DONE ] _update_scan_actions
 
-[   0% ] reimport | Started (Re)Importando Recursos (10 steps)
+[   0% ] reimport | Started (Re)Importando Recursos (3 steps)
 [   0% ] reimport | Preparando arquivos para reimportação...
-[   9% ] reimport | Preparando arquivos para reimportação...
-[  18% ] reimport | Preparando arquivos para reimportação...
-[  27% ] reimport | Preparando arquivos para reimportação...
-[  36% ] reimport | Preparando arquivos para reimportação...
-[  45% ] reimport | Preparando arquivos para reimportação...
-[  54% ] reimport | Preparando arquivos para reimportação...
-[  63% ] reimport | Preparando arquivos para reimportação...
-[  72% ] reimport | Preparando arquivos para reimportação...
-[  81% ] reimport | Preparando arquivos para reimportação...
+[  25% ] reimport | Preparando arquivos para reimportação...
+[  50% ] reimport | Preparando arquivos para reimportação...
 [   0% ] reimport | Executando operações pré-reimportação...
 [   0% ] preload_reimporting_scene | Started Preparando cenas para recarregamento (1 steps)
 [   0% ] preload_reimporting_scene | Analisando cena [vazio]
@@ -624,15 +622,8 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 [ DONE ] preload_reimporting_scene
 
 [   0% ] reimport | logo.png
-[   9% ] reimport | logo.png
-[  18% ] reimport | logo.png
-[  27% ] reimport | logo.png
-[  36% ] reimport | logo.png
-[  45% ] reimport | logo.png
-[  54% ] reimport | logo.png
-[  63% ] reimport | logo.png
-[  72% ] reimport | logo.png
-[  81% ] reimport | castle_circuit.glb
+[  25% ] reimport | logo.png
+[  50% ] reimport | castle_circuit.glb
 [   0% ] import | Started Importar Cena (104 steps)
 [   0% ] import | Importando Cena...
 [   1% ] import | Executando Script Personalizado...
@@ -723,10 +714,10 @@ TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2503 warn
 [  99% ] import | Salvando...
 [ DONE ] import
 
-[  90% ] reimport | Finalizando Importação de Recursos...
+[  75% ] reimport | Finalizando Importação de Recursos...
 [ DONE ] reimport
 
-[   0% ] reimport | Started (Re)Importando Recursos (10 steps)
+[   0% ] reimport | Started (Re)Importando Recursos (3 steps)
 [   0% ] reimport | Executando operações pós-reimportação...
 [ DONE ] reimport
 

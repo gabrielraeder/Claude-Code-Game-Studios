@@ -1,0 +1,16 @@
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+export LOCK=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+L=$LOCK
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s13
+O=production/qa/evidence/core-rebuild-story-069/review_fixes
+E=$S/d_exits.txt; : > $E
+until grep -q DONE $S/b_exits.txt; do sleep 10; done
+git log --oneline -1 > $O/run_of_record_head.txt; git merge-base --is-ancestor 7adae546 HEAD && echo "7adae546 is in HEAD" >> $O/run_of_record_head.txt
+bash production/qa/evidence/core-rebuild-story-042/run_of_record/run_of_record.sh > $O/run_of_record.txt 2>&1; echo "run_of_record $?" >> $E
+until mkdir $L 2>/dev/null; do sleep 5; done
+timeout 3000 "$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/pipeline --ignoreHeadlessMode --continue > $O/integration_pipeline.txt 2>&1; echo "integration_pipeline $?" >> $E
+rmdir $L
+echo DONE >> $E
+bash $S/run_c.sh
+echo "run_c finished" >> $E

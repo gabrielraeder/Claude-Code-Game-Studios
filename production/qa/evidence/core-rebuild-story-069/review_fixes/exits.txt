@@ -1,0 +1,21 @@
+tt_head 0
+tt_new 0
+src is the refactor
+parse 0
+unit_pipeline 0
+integration_pipeline_pre_ror 100
+run_of_record 0
+integration_pipeline 0
+DONE
+# run_b above: its run_of_record (11:28, HEAD 99cc4d07, before story 034 D14 7adae546) and integration_pipeline_pre_ror are superseded by run_d below
+run_of_record 0
+integration_pipeline 0
+DONE
+run_c finished
+parse_i18 0
+i18_suite 0
+core_greps 0
+unit_all 0
+integration_course 0
+integration_race 0
+DONE

@@ -1,0 +1,2 @@
+11241468 docs: story 034 D14 (owner decision 2026-12-11): evidence README section; Dungeon AC1/AC10 no longer deferred to story 061
+7adae546 is in HEAD

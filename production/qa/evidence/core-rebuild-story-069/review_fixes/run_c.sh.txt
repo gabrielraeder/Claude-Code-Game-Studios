@@ -1,0 +1,29 @@
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s13
+O=production/qa/evidence/core-rebuild-story-069/review_fixes
+SRC=src/pipeline/track_checks_bake.gd
+E=$S/c_exits.txt; : > $E
+suite() { timeout 3000 "$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd "$@" --ignoreHeadlessMode --continue; }
+lock() { until mkdir $L 2>/dev/null; do sleep 5; done; }
+unlock() { rmdir $L; }
+I18=res://tests/unit/pipeline/import_check_i18_test.gd
+lock
+"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tests/unit/pipeline/import_check_i18_test.gd > $O/parse_i18_test.txt 2>&1; echo "parse_i18 $?" >> $E
+suite -a $I18 > $O/i18_suite.txt 2>&1; echo "i18_suite $?" >> $E
+cmp -s $S/bake_new.gd $SRC || echo "SRC CHANGED" >> $E
+{ echo "# mutant d9_3_outside_limit_shared re-run with the new call-site test"; python $S/mut.py $SRC '"out_max": i18_outside_limit(ctx),' '"out_max": (ctx[_Checks.CTX_LIMITS] as _Limits).sector_outside_max_m,'; } > $O/mut_d9_3_outside_limit_shared_rerun.txt 2>&1
+suite -a $I18 -a res://tests/unit/pipeline/legacy_track_waivers_test.gd >> $O/mut_d9_3_outside_limit_shared_rerun.txt 2>&1; echo "EXIT $?" >> $O/mut_d9_3_outside_limit_shared_rerun.txt
+cp $S/bake_new.gd $SRC; cmp -s $S/bake_new.gd $SRC && echo "restored (cmp ok)" >> $O/mut_d9_3_outside_limit_shared_rerun.txt
+unlock
+bash tools/core_greps.sh > $O/core_greps.txt 2>&1; echo "core_greps $?" >> $E
+lock
+suite -a res://tests/unit > $O/unit_all.txt 2>&1; echo "unit_all $?" >> $E
+unlock
+for d in course race; do
+	lock
+	suite -a res://tests/integration/$d > $O/integration_$d.txt 2>&1; echo "integration_$d $?" >> $E
+	unlock
+done
+echo DONE >> $E

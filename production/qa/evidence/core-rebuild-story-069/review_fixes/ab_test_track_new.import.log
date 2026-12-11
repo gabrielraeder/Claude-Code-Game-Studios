@@ -1,0 +1,705 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Inicialização do Projeto (5 steps)
+[   0% ] first_scan_filesystem | Escaneando estrutura de arquivos...
+[  16% ] first_scan_filesystem | Carregando nomes de classe globais...
+[  33% ] first_scan_filesystem | Verificando GDExtensions...
+[  50% ] first_scan_filesystem | Criando scripts autoload...
+[  66% ] first_scan_filesystem | Inicializando plugins...
+[  83% ] first_scan_filesystem | Iniciando escaneamento de arquivos...
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started Registrando classes globais... (529 steps)
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | CallBackValueProvider
+[   0% ] update_scripts_classes | DefaultValueProvider
+[   1% ] update_scripts_classes | GdAssertMessages
+[   1% ] update_scripts_classes | GdAssertReports
+[   1% ] update_scripts_classes | GdUnitArrayAssertImpl
+[   1% ] update_scripts_classes | GdUnitAssertImpl
+[   1% ] update_scripts_classes | GdUnitAssertions
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | ValueProvider
+[   4% ] update_scripts_classes | CmdArgumentParser
+[   4% ] update_scripts_classes | CmdCommand
+[   5% ] update_scripts_classes | CmdCommandHandler
+[   5% ] update_scripts_classes | CmdOption
+[   5% ] update_scripts_classes | CmdOptions
+[   5% ] update_scripts_classes | TestCaseAttribute
+[   5% ] update_scripts_classes | GdUnitBaseCommand
+[   6% ] update_scripts_classes | GdUnitCommandFileSystem
+[   6% ] update_scripts_classes | GdUnitCommandFileSystemDebugTests
+[   6% ] update_scripts_classes | GdUnitCommandFileSystemRunTests
+[   6% ] update_scripts_classes | GdUnitCommandHandler
+[   6% ] update_scripts_classes | GdUnitCommandInspectorDebugTests
+[   6% ] update_scripts_classes | GdUnitCommandInspectorRerunTestsUntilFailure
+[   7% ] update_scripts_classes | GdUnitCommandInspectorRunTests
+[   7% ] update_scripts_classes | GdUnitCommandInspectorTreeCollapse
+[   7% ] update_scripts_classes | GdUnitCommandInspectorTreeExpand
+[   7% ] update_scripts_classes | GdUnitCommandRunTestsOverall
+[   7% ] update_scripts_classes | GdUnitCommandScriptEditor
+[   8% ] update_scripts_classes | GdUnitCommandScriptEditorCreateTest
+[   8% ] update_scripts_classes | GdUnitCommandScriptEditorDebugTests
+[   8% ] update_scripts_classes | GdUnitCommandScriptEditorRunTests
+[   8% ] update_scripts_classes | GdUnitCommandStopTestSession
+[   8% ] update_scripts_classes | GdUnitCommandTestSession
+[   9% ] update_scripts_classes | GdUnitShortcut
+[   9% ] update_scripts_classes | GdUnitGUID
+[   9% ] update_scripts_classes | GdUnitTestCase
+[   9% ] update_scripts_classes | GdUnitTestDiscoverer
+[   9% ] update_scripts_classes | GdUnitTestDiscoverGuard
+[  10% ] update_scripts_classes | GdUnitTestDiscoverSink
+[  10% ] update_scripts_classes | GdUnitEvent
+[  10% ] update_scripts_classes | GdUnitInit
+[  10% ] update_scripts_classes | GdUnitStop
+[  10% ] update_scripts_classes | GdUnitEventTestDiscoverEnd
+[  10% ] update_scripts_classes | GdUnitEventTestDiscoverStart
+[  11% ] update_scripts_classes | GdUnitSessionClose
+[  11% ] update_scripts_classes | GdUnitSessionStart
+[  11% ] update_scripts_classes | GdUnitTestCaseFuzzedExecutionStage
+[  11% ] update_scripts_classes | GdUnitTestCaseFuzzedTestStage
+[  11% ] update_scripts_classes | GdUnitTestCaseSingleExecutionStage
+[  12% ] update_scripts_classes | GdUnitTestCaseSingleTestStage
+[  12% ] update_scripts_classes | GdUnitTestCaseAfterStage
+[  12% ] update_scripts_classes | GdUnitTestCaseBeforeStage
+[  12% ] update_scripts_classes | GdUnitTestCaseExecutionStage
+[  12% ] update_scripts_classes | GdUnitTestSuiteAfterStage
+[  13% ] update_scripts_classes | GdUnitTestSuiteBeforeStage
+[  13% ] update_scripts_classes | GdUnitTestSuiteExecutionStage
+[  13% ] update_scripts_classes | IGdUnitExecutionStage
+[  13% ] update_scripts_classes | GdUnitExecutionContext
+[  13% ] update_scripts_classes | GdUnitMemoryObserver
+[  13% ] update_scripts_classes | GdUnitProjectSettingsSnapshot
+[  14% ] update_scripts_classes | GdUnitTestReportCollector
+[  14% ] update_scripts_classes | GdUnitTestSuiteExecutor
+[  14% ] update_scripts_classes | GdUnitBaseReporterTestSessionHook
+[  14% ] update_scripts_classes | GdUnitHtmlReporterTestSessionHook
+[  14% ] update_scripts_classes | GdUnitTestSessionHook
+[  15% ] update_scripts_classes | GdUnitTestSessionHookService
+[  15% ] update_scripts_classes | GdUnitXMLReporterTestSessionHook
+[  15% ] update_scripts_classes | GdBuiltinConstants
+[  15% ] update_scripts_classes | GdCallableParameterSetResolver
+[  15% ] update_scripts_classes | GdInlineParameterSetResolver
+[  16% ] update_scripts_classes | GdParameterSetResolver
+[  16% ] update_scripts_classes | GdParameterSetResolverFactory
+[  16% ] update_scripts_classes | GdPropertyParameterSetResolver
+[  16% ] update_scripts_classes | GdClassDescriptor
+[  16% ] update_scripts_classes | GdDefaultValueDecoder
+[  16% ] update_scripts_classes | GdFunctionArgument
+[  17% ] update_scripts_classes | GdFunctionDescriptor
+[  17% ] update_scripts_classes | GdScriptParser
+[  17% ] update_scripts_classes | GdUnitExpressionRunner
+[  17% ] update_scripts_classes | GdUnitError
+[  17% ] update_scripts_classes | GdUnitReport
+[  18% ] update_scripts_classes | GdUnitScriptErrorCollector
+[  18% ] update_scripts_classes | GdUnitTestCIRunner
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | GdUnitTestSession
+[  18% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | GdUnitTestSuiteDefaultTemplate
+[  19% ] update_scripts_classes | GdUnitTestSuiteTemplate
+[  19% ] update_scripts_classes | GdUnitThreadContext
+[  19% ] update_scripts_classes | GdUnitThreadManager
+[  19% ] update_scripts_classes | GdUnitCSIMessageWriter
+[  20% ] update_scripts_classes | GdUnitMessageWriter
+[  20% ] update_scripts_classes | GdUnitRichTextMessageWriter
+[  20% ] update_scripts_classes | _TestCase
+[  20% ] update_scripts_classes | GdArrayTools
+[  20% ] update_scripts_classes | GdDiffTool
+[  20% ] update_scripts_classes | GdObjects
+[  21% ] update_scripts_classes | GdUnit4Version
+[  21% ] update_scripts_classes | GdUnitFileAccess
+[  21% ] update_scripts_classes | GdUnitProperty
+[  21% ] update_scripts_classes | GdUnitResult
+[  21% ] update_scripts_classes | GdUnitRunnerConfig
+[  22% ] update_scripts_classes | GdUnitSceneRunnerImpl
+[  22% ] update_scripts_classes | GdUnitSettings
+[  22% ] update_scripts_classes | GdUnitSignalAwaiter
+[  22% ] update_scripts_classes | GdUnitSignalCollector
+[  22% ] update_scripts_classes | GdUnitSignals
+[  23% ] update_scripts_classes | GdUnitSingleton
+[  23% ] update_scripts_classes | GdUnitStackTrace
+[  23% ] update_scripts_classes | GdUnitStackTraceElement
+[  23% ] update_scripts_classes | GdUnitTestResourceLoader
+[  23% ] update_scripts_classes | GdUnitTestSuiteBuilder
+[  23% ] update_scripts_classes | GdUnitTestSuiteScanner
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | GodotVersionFixures
+[  24% ] update_scripts_classes | LocalTime
+[  24% ] update_scripts_classes | GdUnit4CSharpApiLoader
+[  24% ] update_scripts_classes | CallableDoubler
+[  25% ] update_scripts_classes | GdFunctionDoubler
+[  25% ] update_scripts_classes | GdUnitClassDoubler
+[  25% ] update_scripts_classes | GdUnitFunctionDoublerBuilder
+[  25% ] update_scripts_classes | GdUnitMockFunctionDoubler
+[  25% ] update_scripts_classes | GdUnitObjectInteractions
+[  26% ] update_scripts_classes | GdUnitObjectInteractionsVerifier
+[  26% ] update_scripts_classes | GdUnitSpyFunctionDoubler
+[  26% ] update_scripts_classes | GdUnitFuncValueExtractor
+[  26% ] update_scripts_classes | BoolFuzzer
+[  26% ] update_scripts_classes | FloatFuzzer
+[  26% ] update_scripts_classes | Fuzzer
+[  27% ] update_scripts_classes | IntFuzzer
+[  27% ] update_scripts_classes | StringFuzzer
+[  27% ] update_scripts_classes | Vector2Fuzzer
+[  27% ] update_scripts_classes | Vector3Fuzzer
+[  27% ] update_scripts_classes | AnyArgumentMatcher
+[  28% ] update_scripts_classes | AnyBuildInTypeArgumentMatcher
+[  28% ] update_scripts_classes | AnyClazzArgumentMatcher
+[  28% ] update_scripts_classes | ChainedArgumentMatcher
+[  28% ] update_scripts_classes | EqualsArgumentMatcher
+[  28% ] update_scripts_classes | GdUnitArgumentMatcher
+[  29% ] update_scripts_classes | GdUnitArgumentMatchers
+[  29% ] update_scripts_classes | GdUnitMock
+[  29% ] update_scripts_classes | GdUnitMockBuilder
+[  29% ] update_scripts_classes | DoubledMockClassSourceClassName
+[  29% ] update_scripts_classes | ErrorLogEntry
+[  30% ] update_scripts_classes | GdUnitMonitor
+[  30% ] update_scripts_classes | GdUnitOrphanNodeInfo
+[  30% ] update_scripts_classes | GdUnitOrphanNodesMonitor
+[  30% ] update_scripts_classes | GodotGdErrorMonitor
+[  30% ] update_scripts_classes | RPC
+[  30% ] update_scripts_classes | RPCClientConnect
+[  31% ] update_scripts_classes | RPCClientDisconnect
+[  31% ] update_scripts_classes | RPCGdUnitEvent
+[  31% ] update_scripts_classes | RPCMessage
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | GdUnitServerConstants
+[  32% ] update_scripts_classes | GdUnitTask
+[  32% ] update_scripts_classes | GdUnitTcpClient
+[  32% ] update_scripts_classes | GdUnitTcpNode
+[  32% ] update_scripts_classes | GdUnitTcpServer
+[  32% ] update_scripts_classes | GdUnitConsoleTestReporter
+[  33% ] update_scripts_classes | GdUnitByPathReport
+[  33% ] update_scripts_classes | GdUnitHtmlEncoder
+[  33% ] update_scripts_classes | GdUnitHtmlPatterns
+[  33% ] update_scripts_classes | GdUnitHtmlReportWriter
+[  33% ] update_scripts_classes | JUnitXmlReportWriter
+[  33% ] update_scripts_classes | XmlElement
+[  34% ] update_scripts_classes | GdUnitReportSummary
+[  34% ] update_scripts_classes | GdUnitReportWriter
+[  34% ] update_scripts_classes | GdUnitTestCaseReport
+[  34% ] update_scripts_classes | GdUnitTestReporter
+[  34% ] update_scripts_classes | GdUnitTestSuiteReport
+[  35% ] update_scripts_classes | GdUnitSpyBuilder
+[  35% ] update_scripts_classes | DoubledSpyClassSourceClassName
+[  35% ] update_scripts_classes | GdUnitContextMenuItem
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | GdUnitInspectorContextMenu
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | GdUnitReportPanel
+[  37% ] update_scripts_classes | GdUnitInputCapture
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | GdUnitEditorColorTheme
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | GdUnitFonts
+[  38% ] update_scripts_classes | GdUnitInspecor
+[  38% ] update_scripts_classes | GdUnitInspectorTreeConstants
+[  38% ] update_scripts_classes | GdUnitScriptEditorControls
+[  39% ] update_scripts_classes | GdUnitUiTools
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | GdUnitPatch
+[  39% ] update_scripts_classes | GdUnitPatcher
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | Comparator
+[  40% ] update_scripts_classes | Fuzzers
+[  40% ] update_scripts_classes | GdUnitArrayAssert
+[  40% ] update_scripts_classes | GdUnitAssert
+[  41% ] update_scripts_classes | GdUnitAwaiter
+[  41% ] update_scripts_classes | GdUnitBoolAssert
+[  41% ] update_scripts_classes | GdUnitConstants
+[  41% ] update_scripts_classes | GdUnitDictionaryAssert
+[  41% ] update_scripts_classes | GdUnitFailureAssert
+[  42% ] update_scripts_classes | GdUnitFileAssert
+[  42% ] update_scripts_classes | GdUnitFloatAssert
+[  42% ] update_scripts_classes | GdUnitFuncAssert
+[  42% ] update_scripts_classes | GdUnitGodotErrorAssert
+[  42% ] update_scripts_classes | GdUnitIntAssert
+[  43% ] update_scripts_classes | GdUnitObjectAssert
+[  43% ] update_scripts_classes | GdUnitResultAssert
+[  43% ] update_scripts_classes | GdUnitSceneRunner
+[  43% ] update_scripts_classes | GdUnitSignalAssert
+[  43% ] update_scripts_classes | GdUnitStringAssert
+[  43% ] update_scripts_classes | GdUnitTestSuite
+[  44% ] update_scripts_classes | GdUnitTuple
+[  44% ] update_scripts_classes | GdUnitValueExtractor
+[  44% ] update_scripts_classes | GdUnitVectorAssert
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | CollisionBootCheck
+[  47% ] update_scripts_classes | MoverDef
+[  47% ] update_scripts_classes | TrackCollisionData
+[  47% ] update_scripts_classes | WallAttr
+[  47% ] update_scripts_classes | WallAttrSet
+[  47% ] update_scripts_classes | CourseAuthoring
+[  48% ] update_scripts_classes | CourseBuilder
+[  48% ] update_scripts_classes | CourseBuildContext
+[  48% ] update_scripts_classes | CourseBuildResult
+[  48% ] update_scripts_classes | CourseBuildSettings
+[  48% ] update_scripts_classes | CourseCheckLine
+[  49% ] update_scripts_classes | CourseData
+[  49% ] update_scripts_classes | CourseGate
+[  49% ] update_scripts_classes | CourseRoute
+[  49% ] update_scripts_classes | CourseTuning
+[  49% ] update_scripts_classes | RouteLocation
+[  50% ] update_scripts_classes | RouteSample
+[  50% ] update_scripts_classes | KartDataLoader
+[  50% ] update_scripts_classes | KartPhysicsConfig
+[  50% ] update_scripts_classes | KartRegistry
+[  50% ] update_scripts_classes | RaceClock
+[  50% ] update_scripts_classes | RaceRules
+[  51% ] update_scripts_classes | RespawnTuning
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | RaceLayout
+[  51% ] update_scripts_classes | AudioEventDef
+[  51% ] update_scripts_classes | AudioSet
+[  52% ] update_scripts_classes | BotPersonality
+[  52% ] update_scripts_classes | HitSlowdownProfile
+[  52% ] update_scripts_classes | ItemDef
+[  52% ] update_scripts_classes | ItemSet
+[  52% ] update_scripts_classes | NetConfig
+[  53% ] update_scripts_classes | PennantStyle
+[  53% ] update_scripts_classes | RacerDef
+[  53% ] update_scripts_classes | RacerSet
+[  53% ] update_scripts_classes | SurfaceSet
+[  53% ] update_scripts_classes | SurfaceType
+[  53% ] update_scripts_classes | UiTheme
+[  54% ] update_scripts_classes | VehicleStats
+[  54% ] update_scripts_classes | VehicleVisualStats
+[  54% ] update_scripts_classes | BotContext
+[  54% ] update_scripts_classes | BotDebug
+[  54% ] update_scripts_classes | BotDriver
+[  55% ] update_scripts_classes | BotSet
+[  55% ] update_scripts_classes | AudioDirector
+[  55% ] update_scripts_classes | RaceSound
+[  55% ] update_scripts_classes | AutopilotDriver
+[  55% ] update_scripts_classes | AutoUiDriver
+[  56% ] update_scripts_classes | DebugHarness
+[  56% ] update_scripts_classes | DebugOptions
+[  56% ] update_scripts_classes | LineupShowcase
+[  56% ] update_scripts_classes | RamDriver
+[  56% ] update_scripts_classes | UiShotRunner
+[  56% ] update_scripts_classes | InputActions
+[  57% ] update_scripts_classes | InputBindings
+[  57% ] update_scripts_classes | PlayerInputDriver
+[  57% ] update_scripts_classes | ItemManager
+[  57% ] update_scripts_classes | KartWire
+[  57% ] update_scripts_classes | NetHandshake
+[  58% ] update_scripts_classes | NetOptions
+[  58% ] update_scripts_classes | NetSession
+[  58% ] update_scripts_classes | NetStats
+[  58% ] update_scripts_classes | RemoteKart
+[  58% ] update_scripts_classes | Racer
+[  59% ] update_scripts_classes | RaceRanking
+[  59% ] update_scripts_classes | ChaseCamera
+[  59% ] update_scripts_classes | LapCounter
+[  59% ] update_scripts_classes | MaterialPrewarm
+[  59% ] update_scripts_classes | TrackData
+[  60% ] update_scripts_classes | TrackMesh
+[  60% ] update_scripts_classes | TrackModel
+[  60% ] update_scripts_classes | HazardManager
+[  60% ] update_scripts_classes | MoverView
+[  60% ] update_scripts_classes | TrackBranch
+[  60% ] update_scripts_classes | TrackHazard
+[  61% ] update_scripts_classes | TrackLibrary
+[  61% ] update_scripts_classes | TrackMover
+[  61% ] update_scripts_classes | TrackPad
+[  61% ] update_scripts_classes | TrackRamp
+[  61% ] update_scripts_classes | TrackScenery
+[  62% ] update_scripts_classes | TrackSurface
+[  62% ] update_scripts_classes | TrackTheme
+[  62% ] update_scripts_classes | TrackWallOpening
+[  62% ] update_scripts_classes | BindingText
+[  62% ] update_scripts_classes | ControlsMenu
+[  63% ] update_scripts_classes | CycleRow
+[  63% ] update_scripts_classes | KartPreview
+[  63% ] update_scripts_classes | LobbyScreen
+[  63% ] update_scripts_classes | LobbyState
+[  63% ] update_scripts_classes | MainMenu
+[  63% ] update_scripts_classes | PauseMenu
+[  64% ] update_scripts_classes | RaceFlowUi
+[  64% ] update_scripts_classes | RaceHud
+[  64% ] update_scripts_classes | RecentHosts
+[  64% ] update_scripts_classes | ResultsScreen
+[  64% ] update_scripts_classes | UiScreen
+[  65% ] update_scripts_classes | KartDriver
+[  65% ] update_scripts_classes | KartInput
+[  65% ] update_scripts_classes | KartSim
+[  65% ] update_scripts_classes | KartVisual
+[  65% ] update_scripts_classes | ModelBatcher
+[  66% ] update_scripts_classes | Pennant
+[  66% ] update_scripts_classes | StartSequence
+[  66% ] update_scripts_classes | VehicleSet
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | ClockSync
+[  66% ] update_scripts_classes | FakeNetQueue
+[  67% ] update_scripts_classes | HandshakeCodec
+[  67% ] update_scripts_classes | HostAggregator
+[  67% ] update_scripts_classes | NetEvent
+[  67% ] update_scripts_classes | NetEventCodec
+[  67% ] update_scripts_classes | NetKartRecord
+[  68% ] update_scripts_classes | NetLink
+[  68% ] update_scripts_classes | NetMetrics
+[  68% ] update_scripts_classes | RaceConfig
+[  68% ] update_scripts_classes | RaceSlot
+[  68% ] update_scripts_classes | RemoteKartSet
+[  69% ] update_scripts_classes | RemoteKartView
+[  69% ] update_scripts_classes | SnapshotCodec
+[  69% ] update_scripts_classes | LegacyTrackWaiver
+[  69% ] update_scripts_classes | LegacyTrackWaivers
+[  69% ] update_scripts_classes | LoadedTrack
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | TrackImportLimits
+[  70% ] update_scripts_classes | TrackLoader
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | TrackSchema
+[  71% ] update_scripts_classes | RaceMain
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | OracleCollisionQuery
+[  78% ] update_scripts_classes | OracleGroundHit
+[  78% ] update_scripts_classes | OracleQueryCursor
+[  78% ] update_scripts_classes | OracleWallHit
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Escaneando ações... (67 steps)
+[   0% ] _update_scan_actions | touch-button.png
+[   1% ] _update_scan_actions | logo.png
+[   2% ] _update_scan_actions | border_bottom.png
+[   4% ] _update_scan_actions | border_top.png
+[   5% ] _update_scan_actions | dot1.png
+[   7% ] _update_scan_actions | dot2.png
+[   8% ] _update_scan_actions | embedded.png
+[  10% ] _update_scan_actions | horizontal-line2.png
+[  11% ] _update_scan_actions | boost.wav
+[  13% ] _update_scan_actions | bump.wav
+[  14% ] _update_scan_actions | drift_loop.wav
+[  16% ] _update_scan_actions | engine_loop.wav
+[  17% ] _update_scan_actions | falcon_screech.wav
+[  19% ] _update_scan_actions | finish.wav
+[  20% ] _update_scan_actions | horn_go.wav
+[  22% ] _update_scan_actions | item_hit.wav
+[  23% ] _update_scan_actions | item_horn.wav
+[  25% ] _update_scan_actions | item_pickup.wav
+[  26% ] _update_scan_actions | lap.wav
+[  27% ] _update_scan_actions | lava_sizzle.wav
+[  29% ] _update_scan_actions | music_loop.wav
+[  30% ] _update_scan_actions | shield_break.wav
+[  32% ] _update_scan_actions | shield_up.wav
+[  33% ] _update_scan_actions | spill_splash.wav
+[  35% ] _update_scan_actions | spin.wav
+[  36% ] _update_scan_actions | splash.wav
+[  38% ] _update_scan_actions | stone_launch.wav
+[  39% ] _update_scan_actions | ui_accept.wav
+[  41% ] _update_scan_actions | ui_back.wav
+[  42% ] _update_scan_actions | ui_move.wav
+[  44% ] _update_scan_actions | wall.wav
+[  45% ] _update_scan_actions | char_dog_bolt.glb
+[  47% ] _update_scan_actions | char_dog_cinder.glb
+[  48% ] _update_scan_actions | char_dog_fern.glb
+[  50% ] _update_scan_actions | char_dog_frost.glb
+[  51% ] _update_scan_actions | char_dog_mascot.glb
+[  52% ] _update_scan_actions | char_dog_skye.glb
+[  54% ] _update_scan_actions | char_dog_sunny.glb
+[  55% ] _update_scan_actions | char_dog_violet.glb
+[  57% ] _update_scan_actions | castle_circuit.glb
+[  58% ] _update_scan_actions | test_track.glb
+[  60% ] _update_scan_actions | veh_bike_war.glb
+[  61% ] _update_scan_actions | veh_cart_armored.glb
+[  63% ] _update_scan_actions | logo.png
+[  64% ] _update_scan_actions | logo.png
+[  66% ] _update_scan_actions | logo.png
+[  67% ] _update_scan_actions | logo.png
+[  69% ] _update_scan_actions | logo.png
+[  70% ] _update_scan_actions | logo.png
+[  72% ] _update_scan_actions | logo.png
+[  73% ] _update_scan_actions | logo.png
+[  75% ] _update_scan_actions | logo.png
+[  76% ] _update_scan_actions | logo.png
+[  77% ] _update_scan_actions | logo.png
+[  79% ] _update_scan_actions | logo.png
+[  80% ] _update_scan_actions | logo.png
+[  82% ] _update_scan_actions | logo.png
+[  83% ] _update_scan_actions | logo.png
+[  85% ] _update_scan_actions | logo.png
+[  86% ] _update_scan_actions | logo.png
+[  88% ] _update_scan_actions | logo.png
+[  89% ] _update_scan_actions | logo.png
+[  91% ] _update_scan_actions | logo.png
+[  92% ] _update_scan_actions | asymmetric_track.glb
+[  94% ] _update_scan_actions | failing_unknown_surface.glb
+[  95% ] _update_scan_actions | far_vertex.glb
+[  97% ] _update_scan_actions | mover_track.glb
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started (Re)Importando Recursos (1 steps)
+[   0% ] reimport | Preparando arquivos para reimportação...
+[   0% ] reimport | Executando operações pré-reimportação...
+[   0% ] preload_reimporting_scene | Started Preparando cenas para recarregamento (1 steps)
+[   0% ] preload_reimporting_scene | Analisando cena [vazio]
+[  50% ] preload_reimporting_scene | Preparação concluída.
+[ DONE ] preload_reimporting_scene
+
+[   0% ] reimport | test_track.glb
+[   0% ] import | Started Importar Cena (104 steps)
+[   0% ] import | Importando Cena...
+[   1% ] import | Executando Script Personalizado...
+TRACK_IMPORT PASS I1 Origin: 777 nodes carry a kk_layer that matches their contents
+TRACK_IMPORT PASS I2 Schema: kk_schema 1, kk_track_id 'test_track' equals the folder
+TRACK_IMPORT PASS I3 Fields: 772 course nodes match the schema
+TRACK_IMPORT PASS I4 Bounds: 777 nodes and their vertices within +-2000 m; collision extent 228.0 m
+TRACK_IMPORT PASS I5 Ids known: 688 ids known
+TRACK_IMPORT PASS I6 Collision transforms: 3 collision nodes at identity
+TRACK_IMPORT PASS I7 Pose empties: 772 pose empties are rotations with scale 1
+TRACK_IMPORT PASS I8 Ground winding: 1442 ground triangles face up
+TRACK_IMPORT PASS I9 Wall normals: 10 wall triangles face a route sample (1015 samples)
+TRACK_IMPORT PASS I10 Required empties: every required empty is present, with contiguous indices
+TRACK_IMPORT PASS I11 Probe: probe at (0.000, 10.000, 0.500) (Blender) hits surface id 0 within 2.0 m
+TRACK_IMPORT PASS I12 Triangle budget: 1452 collision triangles (ground 1442, walls 10); visual 4 (observation; its budget is Track Art's)
+TRACK_IMPORT PASS I13 Movers: 0 movers have valid shapes and keys
+TRACK_IMPORT PASS I14 No collision nodes: 778 nodes, none a collision or navigation node
+TRACK_IMPORT PASS I15.input_authoring 37 gate(s), 1 route(s), 37 respawn(s)
+TRACK_IMPORT PASS I15.input_query a CollisionQuery was passed
+TRACK_IMPORT PASS I15.input_settings valid
+TRACK_IMPORT PASS I15.input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 0 mover(s)
+TRACK_IMPORT PASS I15.gate_fields 37 gate(s)
+TRACK_IMPORT PASS I15.next_links 37 link(s)
+TRACK_IMPORT PASS I15.respawn_links 37 gate(s) name a respawn, 37 respawn(s)
+TRACK_IMPORT PASS I15.group_order groups never decrease along a link
+TRACK_IMPORT PASS I15.key_agreement 37 group(s) agree
+TRACK_IMPORT PASS I15.key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [] once each
+TRACK_IMPORT PASS I15.gate_sectors 37 sector(s) within 0.010 m
+TRACK_IMPORT PASS I15.respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+TRACK_IMPORT PASS I15.structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+TRACK_IMPORT PASS I15.areas 1 area(s)
+TRACK_IMPORT PASS I15.routes 1 route(s), 684 sample(s) every 1.000 m, 38 span(s)
+TRACK_IMPORT PASS I15.respawn_progress 37 gate(s): no respawn is ahead of its gate
+TRACK_IMPORT PASS I15.respawn_line 37 gate(s): no respawn lies across the line from its gate
+TRACK_IMPORT PASS I15.respawn_ground 37 respawn(s) on road ground, none on a pad or ramp
+TRACK_IMPORT PASS I15.respawn_clear 37 respawn(s) clear of 1 area(s) and 0 mover(s)
+TRACK_IMPORT PASS I15.respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+TRACK_IMPORT PASS I15.respawn_drop 37 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+TRACK_IMPORT PASS I15.grid_behind 12 grid pose(s) behind gate 0
+TRACK_IMPORT PASS I15.grid_ground 12 grid pose(s) on road ground
+TRACK_IMPORT PASS I15.grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 60.000 m after the line
+TRACK_IMPORT PASS I15.lane_key_separation 0 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
+TRACK_IMPORT PASS I15.fork_lanes 0 fork(s), each with a merge
+TRACK_IMPORT PASS I16 Climbable: 1015 sample steps on drivable routes rise at most 0.000 m (max_step_up 0.5 m, five casts 0.001 m apart); 0 ground triangles over ground_max_slope_deg 26.5 deg and taller than a step, none in a route corridor
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (7.000, 92.500, 0.500) (Blender): sector 1>2 edge ratio 3.2180 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (7.000, 93.000, 0.500) (Blender): sector 1>2 edge ratio 3.0487 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (7.000, 93.500, 0.500) (Blender): sector 2>3 edge ratio 2.3668 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (9.418, 97.709, 0.500) (Blender): sector 4>5 edge ratio 2.1394 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (9.866, 97.933, 0.500) (Blender): sector 4>5 edge ratio 2.8206 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (10.247, 98.247, 0.500) (Blender): sector 4>5 edge ratio 2.9958 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (6.802, 92.221, 0.500) (Blender): sector 1>2 edge ratio 1.8926 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (6.840, 92.713, 0.500) (Blender): sector 1>2 edge ratio 2.9737 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (6.802, 93.212, 0.500) (Blender): sector 1>2 edge ratio 2.7771 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (6.763, 93.710, 0.500) (Blender): sector 2>3 edge ratio 1.8696 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (9.924, 97.791, 0.500) (Blender): sector 4>5 edge ratio 2.6237 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (10.353, 98.048, 0.500) (Blender): sector 4>5 edge ratio 3.1738 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.127, 129.713, 0.500) (Blender): sector 6>7 edge ratio 3.2790 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.555, 129.970, 0.500) (Blender): sector 6>7 edge ratio 3.2377 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.984, 130.227, 0.500) (Blender): sector 7>8 edge ratio 2.9851 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (64.413, 130.484, 0.500) (Blender): sector 7>8 edge ratio 2.5624 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (64.889, 130.425, 0.500) (Blender): sector 7>8 edge ratio 2.7666 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (62.848, 130.083, 0.500) (Blender): sector 6>7 edge ratio 2.9427 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.305, 130.150, 0.500) (Blender): sector 6>7 edge ratio 2.7222 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: route main line right at (63.793, 130.042, 0.500) (Blender): sector 7>8 edge ratio 2.9145 (over sector_edge_metric_warn 1.7)
+TRACK_IMPORT WARN I18 Sector coverage and metric: ... and 42 more
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 62 warn
+[  99% ] import | Salvando...
+[ DONE ] import
+
+[  50% ] reimport | Finalizando Importação de Recursos...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importando Recursos (1 steps)
+[   0% ] reimport | Executando operações pós-reimportação...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Carregando editor (5 steps)
+[   0% ] loading_editor_layout | Carregando layout do editor...
+[  16% ] loading_editor_layout | Carregando abas...
+[ DONE ] loading_editor_layout
+
+TRACK_BUILD --import exit code 0

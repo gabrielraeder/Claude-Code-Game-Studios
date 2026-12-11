@@ -350,8 +350,6 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 	return ""
 
 
-## I9's route-sample buckets for [param a] (track_checks_bake.gd check_i9_wall_normals: every route densified at
-## [param spacing], cells of wall_route_max_dist_m).
 ## The first run of [param runs] (track_check_mesh.gd slope_fail_runs) that has a steep hit on the ground triangle
 ## a, b, c, when the triangle is steeper than acos([param cos_limit]) against that run's route up at its sample; {}
 ## otherwise (story 069 D10). Pure.
@@ -396,6 +394,8 @@ static func point_on_triangle(q: Vector3, a: Vector3, b: Vector3, c: Vector3, ep
 	return true
 
 
+## I9's route-sample buckets for [param a] (track_checks_bake.gd check_i9_wall_normals: every route densified at
+## [param spacing], cells of wall_route_max_dist_m).
 static func wide_buckets(a: CourseAuthoring, limits: TrackImportLimits, spacing: float) -> Dictionary:
 	var cell: float = limits.wall_route_max_dist_m
 	var buckets: Dictionary = {}
