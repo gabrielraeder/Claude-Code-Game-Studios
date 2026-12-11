@@ -1,0 +1,8 @@
+# HEAD 0099dd135fe614adc86d6583849b294d9370cac5 2026-12-11 14:08:35
+ M src/pipeline/track_checks_bake.gd
+ M tools/parity/parity_config.json
+# ---
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/pipeline/track_checks_bake.gd
+EXIT 0

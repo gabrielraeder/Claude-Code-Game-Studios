@@ -1,0 +1,2 @@
+# I18 + RESULT lines, before (HEAD evidence) vs after (this change)
+DIFF_EXIT 0

@@ -1,6 +1,5 @@
-# run_of_record 2026-12-11 13:03:57 HEAD c0a32a6099186b62fe62a25e06613560f3a94dea
+# run_of_record 2026-12-11 14:10:49 HEAD 0099dd135fe614adc86d6583849b294d9370cac5
+ M art_src/tracks/castle_circuit.blend
  M src/pipeline/track_checks_bake.gd
- M src/pipeline/track_import_limits.gd
- M tests/integration/pipeline/pipeline_pins_test.gd
- M tests/unit/pipeline/import_check_i18_test.gd
  M tools/parity/parity_config.json
+?? art_src/tracks/castle_circuit.blend1

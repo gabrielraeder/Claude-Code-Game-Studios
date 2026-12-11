@@ -151,7 +151,8 @@ Proof:
   - the 84 TRACK_IMPORT lines are identical to the committed run (`ab_castle_import_lines.diff` is empty);
   - RESULT PASS 0 fail, 0 not assessed, 2503 warn;
   - the .glb sha is unchanged, and the exit codes are unchanged (compare_shipped 1 and audit_planted 1, as before);
-  - the .blend bytes changed only by Blender's re-save (5dacc704...); the .blend1 backup was deleted.
+  - the .blend bytes changed only by Blender's re-save (5dacc704...), with no content change; 9e5fb821 committed that
+    re-save of `art_src/tracks/castle_circuit.blend`. The .blend1 backup was deleted.
 - unit/pipeline: 199/199.
 - Mutants on the moved code:
   - `mut_d12_2_never_road`, `mut_d12_3_always_road`, `mut_d12_cover_centre_only`, `mut_d9_1_no_relocation` and
@@ -211,8 +212,39 @@ v3.6 "Sharp corners"). Code and tests d621ef25; story-042 run of record re-run e
   1642/1642; integration pipeline 155/155 (after the run of record), course 55/55, race 54 (48 run, 6 skipped, 0 fail).
 - **Re-import**: the .tres change re-keys every bake. Packages are not committed; the run of record re-imported Castle
   (committed e842fdd1; `run_info.txt` names HEAD c0a32a60 plus the then-uncommitted files that d621ef25 committed) and
-  `track_build.sh test_track --skip-export` re-imported test_track. `castle_circuit.blend` re-saved by the run has the
-  HEAD blob hash (no content change, not committed); Blender's `castle_circuit.blend1` backup is left untracked.
+  `track_build.sh test_track --skip-export` re-imported test_track. `castle_circuit.blend` re-saved by this run has the
+  HEAD blob hash, so this round had nothing to commit for it. That HEAD blob is itself a Blender re-save with no content
+  change, committed in 9e5fb821 (review fix 4). Blender's `castle_circuit.blend1` backup is left untracked.
+
+## LP round 2 fixes (owner request 2026-12-11; `lp_round2/`)
+
+Two lead-programmer findings, fixed with behaviour identical:
+- `track_checks_bake.gd` `_i18_metric`: the corner-window test moved into a new helper, `_i18_in_corner_step(stats,
+  walk, p)`, which has a doc comment. `_i18_metric` now tests `dw > I18_MIN_PIECE_M` once and then branches on the
+  helper. Every function in the file is at most 40 lines (the longest is 38).
+- The same file: the doc comments of `slope_problems`, `i18_road_probe` and `i18_corner_windows` now follow the
+  previous function after two blank lines, the file's usual spacing.
+
+Proof (`run_a.sh.txt`, `exits.txt`; HEAD 0099dd13 plus this change):
+- **I18 suite**: 15/15 (`i18_suite.txt`).
+- **Mutants on the new layout**, each run on the I18 suite, each killed (exit 100), and the file restored (cmp ok):
+  - AC6 M1, the window is never applied (the helper returns false): `mut_ac6_m1_window_never_applied.txt`;
+  - AC6 M2, a window at every vertex: `mut_ac6_m2_window_at_every_vertex.txt`;
+  - AC6 M3, window radius 0: `mut_ac6_m3_window_radius_0.txt`;
+  - D12 1-3, the `d12/mut.py.txt` edge road test mutants: `mut_d12_1.txt`, `mut_d12_2.txt` and `mut_d12_3.txt`.
+- **test_track** (`track_build.sh test_track --skip-export`): the 64 TRACK_IMPORT lines are identical to the AC6
+  run (`ac6_corner/test_track_after.import.log`, copied here as `before_test_track.import.log`).
+  `test_track_import_lines.diff` is empty. RESULT is PASS 0 fail, 0 not assessed, 62 warn.
+- **Castle run of record** re-run (`../core-rebuild-story-042/run_of_record/`; `run_of_record_stdout.txt`):
+  - the 84 TRACK_IMPORT lines are identical to the committed run (`castle_import_lines.diff` is empty), and so is
+    the committed `castle_circuit.import.log` byte for byte;
+  - RESULT is PASS 0 fail, 0 not assessed, 2503 warn;
+  - the exit codes and the .glb stamp are unchanged; only the inputs hash and HEAD changed.
+  - Blender re-saved `castle_circuit.blend` again with no content change (the .glb is unchanged), so it is not
+    committed. The re-save overwrote the untracked `castle_circuit.blend1` backup, which now holds the earlier
+    tree copy.
+- **Gates** (`gates/`): parse ok; core_greps 0; unit 1642/1642; integration pipeline 155/155, course 55/55, race 54
+  (48 run, 6 skipped, 0 fail).
 
 ## Open risks
 
