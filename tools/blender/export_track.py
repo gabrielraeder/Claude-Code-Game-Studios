@@ -31,7 +31,10 @@ scale 1 and no mirror at every sampled frame, loop closure, one shared start fra
 
 Route curves: the polyline is the curve's EVALUATED centre line, so a Bezier or NURBS route follows the
 curve only as closely as its resolution_u; a curve with bevel, extrude or a bevel object (anything that
-makes the evaluated mesh more than a line) FAILs.
+makes the evaluated mesh more than a line) FAILs. A POLY spline (sharp corners) gets a route point on every
+vertex, with curve_expand_spacing_m applied between vertices (each segment split into round(length /
+spacing) >= 1 equal steps); a Bezier or NURBS route is resampled along its whole length as before (ADR-0005
+section 3 Curves, v3.4; core-rebuild story 069 AC7).
 
 Library use (tools/blender/make_fixtures.py): run(out, check_only, schema_path, limits_path) on the
 current scene returns (exit code, written path or "", the EXPORT_TRACK lines). run() can be called again
@@ -453,9 +456,25 @@ def _polyline(o):
     return pts, closed, problem
 
 
-def _resample(pts, closed, spacing):
-    """[(position, unit tangent)] every L/n metres along the polyline, n = round(L / spacing) (>= 1); a
-    closed route repeats no point. None when the polyline has no length."""
+def _resample_corners(clean, closed, spacing):
+    """[(position, unit tangent)] with a point on every vertex of clean and each segment split into
+    n = round(length / spacing) (>= 1) equal steps; a point faces along the segment it starts (the last
+    point of an open route along the last segment). clean already ends on its first point when closed."""
+    out = []
+    for a, b in zip(clean, clean[1:]):
+        n = max(1, int(round((b - a).length / spacing)))
+        tangent = (b - a).normalized()
+        for i in range(n):
+            out.append((a + (b - a) * (i / n), tangent))
+    if not closed:
+        out.append((clean[-1], (clean[-1] - clean[-2]).normalized()))
+    return out
+
+
+def _resample(pts, closed, spacing, corners=False):
+    """[(position, unit tangent)] every L/n metres along the polyline, n = round(L / spacing) (>= 1); with
+    corners (a POLY spline) a point on every vertex and the spacing applied between vertices
+    (_resample_corners). A closed route repeats no point. None when the polyline has no length."""
     chain = list(pts) + ([pts[0]] if closed else [])
     clean = [chain[0]]
     for p in chain[1:]:
@@ -463,6 +482,8 @@ def _resample(pts, closed, spacing):
             clean.append(p)
     if len(clean) < 2:
         return None
+    if corners:
+        return _resample_corners(clean, closed, spacing)
     cum = [0.0]
     for a, b in zip(clean, clean[1:]):
         cum.append(cum[-1] + (b - a).length)
@@ -545,7 +566,8 @@ def _expand_curve(report, name, o, schema, taken):
     head = _route_header(report, name, o, schema, closed)
     if head is None:
         return None
-    samples = _resample(pts, closed, float(schema["curve_expand_spacing_m"])) if pts else None
+    corners = o.data.splines[0].type == "POLY"  # sharp corners: a point on every vertex (ADR-0005 s3 v3.4)
+    samples = _resample(pts, closed, float(schema["curve_expand_spacing_m"]), corners) if pts else None
     if samples is None:
         report.add("FAIL", name, "%s has no length" % o.name)
         return None

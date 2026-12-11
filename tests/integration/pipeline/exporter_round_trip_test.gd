@@ -194,6 +194,16 @@ func _route() -> Array:
 	return [poly, length]
 
 
+
+## The number of route points the exporter makes of the asymmetric_track POLY route: round(length / spacing) >= 1
+## per segment, a point on every vertex (ADR-0005 s3 Curves v3.4, story 069 AC7).
+func _route_point_count(spacing: float) -> int:
+	var poly: Array[Vector3] = _route()[0]
+	var count: int = 0
+	for k: int in poly.size():
+		count += maxi(1, roundi(poly[k].distance_to(poly[(k + 1) % poly.size()]) / spacing))
+	return count
+
 ## The MoverDef of a mover node's extras, converted to Godot axes by this suite.
 static func _mover_def(e: Dictionary) -> MoverDef:
 	var def: MoverDef = MoverDef.new()
@@ -255,7 +265,7 @@ func test_fixture_imports_use_the_preset_without_post_import_script() -> void:
 
 func test_every_exported_node_carries_the_kk_layer_of_its_collection() -> void:
 	var layers: Array = Schema.load_file()["layers"]
-	var route_points: int = roundi(_route()[1] / float(Schema.load_file()["curve_expand_spacing_m"]))
+	var route_points: int = _route_point_count(float(Schema.load_file()["curve_expand_spacing_m"]))
 	for fixture: String in NAMES:
 		var nodes: Dictionary[String, Node] = _extra_nodes(_scene(fixture))
 		var recorded: Dictionary = _entry(fixture)["nodes"]
@@ -332,32 +342,42 @@ func test_route_curve_is_expanded_at_curve_expand_spacing() -> void:
 		if _extras(n).get("kk_type") == "route_point" and _extras(n).get("kk_route") == "main":
 			points.append(n)
 	points.sort_custom(func(a: Node, b: Node) -> bool: return _extras(a)["kk_index"] < _extras(b)["kk_index"])
-	var count: int = roundi(route[1] / spacing)
+	# A POLY route (ADR-0005 s3 Curves v3.4, story 069 AC7): a point on every vertex, each segment split into
+	# round(length / spacing) >= 1 equal steps. first[k] is the index of vertex k's point, steps[k] its segment's step.
+	var first: Array[int] = []
+	var steps: Array[float] = []
+	var count: int = 0
+	for k: int in poly.size():
+		var seg: float = poly[k].distance_to(poly[(k + 1) % poly.size()])
+		var n: int = maxi(1, roundi(seg / spacing))
+		first.append(count)
+		steps.append(seg / n)
+		count += n
 	assert_int(points.size()).is_equal(count)
-	var step: float = route[1] / count
+	assert_int(count).is_equal(_route_point_count(spacing))
+	for k: int in poly.size():
+		assert_float(_global(points[first[k]]).origin.distance_to(poly[k])) \
+			.override_failure_message("POLY vertex %d is not route point %d" % [k, first[k]]).is_less_equal(ROUND_TRIP_TOL_M)
+	var seg_of: int = 0
 	for i: int in points.size():
+		if seg_of + 1 < first.size() and i >= first[seg_of + 1]:
+			seg_of += 1
 		var e: Dictionary = _extras(points[i])
 		assert_int(int(e["kk_index"])).is_equal(i)
 		assert_str(str(e["kk_route_kind"])).is_equal("main")
 		assert_str(str(e["kk_layer"])).is_equal("course")
 		var t: Transform3D = _global(points[i])
-		# On a segment of the authored route, facing along that segment's travel direction (at a corner,
-		# either of its two segments).
-		var on_line: float = INF
-		var faces_segment: bool = false
-		for j: int in poly.size():
-			var a: Vector3 = poly[j]
-			var b: Vector3 = poly[(j + 1) % poly.size()]
-			var d: float = t.origin.distance_to(Geometry3D.get_closest_point_to_segment(t.origin, a, b))
-			on_line = minf(on_line, d)
-			if d <= ROUND_TRIP_TOL_M and (-t.basis.z).distance_to((b - a).normalized()) <= POSE_TOL:
-				faces_segment = true
-		assert_float(on_line).override_failure_message("point %d off the route" % i).is_less_equal(ROUND_TRIP_TOL_M)
-		assert_bool(faces_segment).override_failure_message("point %d does not face along its segment" % i).is_true()
+		# On its own segment of the authored route, facing along that segment's travel direction.
+		var a: Vector3 = poly[seg_of]
+		var b: Vector3 = poly[(seg_of + 1) % poly.size()]
+		var on_line: float = t.origin.distance_to(Geometry3D.get_closest_point_to_segment(t.origin, a, b))
+		assert_float(on_line).override_failure_message("point %d off its segment %d" % [i, seg_of]).is_less_equal(ROUND_TRIP_TOL_M)
+		assert_float((-t.basis.z).distance_to((b - a).normalized())) \
+			.override_failure_message("point %d does not face along its segment" % i).is_less_equal(POSE_TOL)
+		# One step of its own segment to the next point (the last step of a segment ends on the next vertex).
 		var gap: float = t.origin.distance_to(_global(points[(i + 1) % points.size()]).origin)
-		# At most one arc step apart, and never bunched up (a corner shortens the chord, by far less than half).
-		assert_float(gap).is_less_equal(step + ROUND_TRIP_TOL_M)
-		assert_float(gap).override_failure_message("points %d and %d nearly coincide" % [i, i + 1]).is_greater(step * 0.5)
+		assert_float(absf(gap - steps[seg_of])).override_failure_message(
+			"points %d and %d are %.4f m apart, segment %d step %.4f m" % [i, i + 1, gap, seg_of, steps[seg_of]]).is_less_equal(ROUND_TRIP_TOL_M)
 		assert_float(t.basis.y.distance_to(Vector3.UP)).is_less_equal(POSE_TOL)
 	var head: Dictionary = _extras(points[0])
 	assert_bool(head.get("kk_closed", false)).is_true()

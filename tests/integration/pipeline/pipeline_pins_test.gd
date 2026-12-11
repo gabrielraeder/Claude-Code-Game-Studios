@@ -34,6 +34,11 @@ const DOCUMENTED_LIMITS: Dictionary = {
 	"wall_flat_normal_y": 0.5, "probe_max_drop_m": 2.0, "visual_gap_max_m": 0.1, "identity_tol": 0.00001,
 	"pose_scale_tol": 0.0001, "int_integral_tol": 0.000001, "mover_key_pos_tol_m": 0.001,
 	"mover_key_rot_tol_deg": 0.1,
+	# ADR-0005 v3.4 s5 I16 and ADR-0003 v5 s5 (story 069 AC4, AC5).
+	"i16_cast_offset_m": 0.001, "ground_max_slope_deg": 26.5,
+	# ADR-0005 v3.4 s5 I18 (story 069 AC6).
+	"sector_sample_step_m": 0.5, "sector_sample_lift_m": 0.5, "sector_outside_max_m": 0.5,
+	"sector_metric_min": 0.9, "sector_metric_max": 1.1, "sector_edge_metric_warn": 1.7,
 }
 ## Every kk_type of ADR-0005 section 2 with its required keys.
 const ADR_TYPES: Dictionary = {
