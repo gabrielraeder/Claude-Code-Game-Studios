@@ -1,0 +1,7 @@
+diff --git a/src/pipeline/legacy_track_waivers.gd b/src/pipeline/legacy_track_waivers.gd
+index 7b98f205..f6c9d80d 100644
+--- a/src/pipeline/legacy_track_waivers.gd
++++ b/src/pipeline/legacy_track_waivers.gd
+@@ -67 +67 @@ func problems(settings: Object, limits: Object) -> PackedStringArray:
+-		if w.reason.strip_edges().is_empty():
++		if false and w.reason.strip_edges().is_empty():

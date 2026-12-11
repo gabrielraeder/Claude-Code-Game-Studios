@@ -1,0 +1,6 @@
+head c4c97260 status:  M .godot/global_script_class_cache.cfg; M tools/parity/parity_config.json;?? production/qa/evidence/core-rebuild-story-069/gates/item_net_rerun/;
+run1 item_net exit 0
+note: out/run2 is the partial output of run2, killed by the session restart (no run2.txt line in codes.txt); the second complete run is run3 (RUNS=3)
+head c4c97260 status:  M .godot/global_script_class_cache.cfg; M tools/parity/parity_config.json;?? production/qa/evidence/core-rebuild-story-069/gates/item_net_rerun/;?? production/qa/evidence/core-rebuild-story-069/mutation_remaining/;
+run3 item_net exit 0
+finished

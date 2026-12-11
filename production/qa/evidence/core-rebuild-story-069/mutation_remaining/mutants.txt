@@ -1,0 +1,15 @@
+# Story 069: mutants for the five ACs that had none (successor 12a, 2026-12-11). Runner: run_mutants.sh (beside this file).
+# Source at run: HEAD e6ee8c1c (src/, tools/, tests/ clean). gdUnit exit 100 = killed. Each mutant: one-line sed,
+# cmp proves the change, suite run under godot.lock (port 24690), file restored from a copy, then
+# `git diff --quiet -- <file>` exit 0 and cmp against the copy exit 0 (raw_results.txt). Diffs: mut_<name>.diff; logs: mut_<name>.txt.
+# Baselines on clean code (base_*.txt): legacy_track_waivers_test 12/12 exit 0; import_checks_i9_i16_test 39/39 exit 0;
+# blender_export_test 27/27 exit 0, 0 skipped (Blender present).
+#
+# mutant | file:line | change | killing test (file::function) | exit | restored
+AC1 waivers (empty reason accepted) | src/pipeline/legacy_track_waivers.gd:67 | `if w.reason.strip_edges().is_empty():` -> `if false and w.reason.strip_edges().is_empty():` | tests/unit/pipeline/legacy_track_waivers_test.gd::test_bad_entries_each_refuse_with_a_line_naming_the_entry (3 failures in that test) | 100 | yes (git diff --quiet 0, cmp 0)
+AC2 first corner (waiver not applied after build_settings_from) | src/pipeline/track_baker.gd:163 | `out[CTX_BUILD_SETTINGS] = waivers.apply_settings(shared, track_id)` -> `= shared` | tests/unit/pipeline/legacy_track_waivers_test.gd::test_first_corner_waiver_applies_only_that_field_to_its_track (2 failures) | 100 | yes (git diff --quiet 0, cmp 0)
+AC4 five casts (offsets collapse to one cast) | src/pipeline/track_checks_bake.gd:609 | `var off: float = (...).i16_cast_offset_m` -> `var off: float = 0.0 * (...).i16_cast_offset_m` | tests/unit/pipeline/import_checks_i9_i16_test.gd::test_i16_five_casts_pass_a_single_point_miss_that_one_cast_fails | 100 | yes (git diff --quiet 0, cmp 0)
+AC5 slope clause (limit read 10 deg too loose) | src/pipeline/track_checks_bake.gd:661 | `cos(deg_to_rad(limits.ground_max_slope_deg))` -> `cos(deg_to_rad(limits.ground_max_slope_deg + 10.0))` | tests/unit/pipeline/import_checks_i9_i16_test.gd::test_i16_slope_30_deg_ramp_1_m_tall_in_the_corridor_fails (1 failure + 1 error: its FAIL list is empty, index 0 out of bounds) | 100 | yes (git diff --quiet 0, cmp 0)
+AC7 POLY exporter (POLY spline resampled as smooth) | tools/blender/export_track.py:569 | `corners = o.data.splines[0].type == "POLY"` -> `corners = False` | tests/integration/pipeline/blender_export_test.gd::test_make_fixtures_reproduces_the_committed_fixtures and ::test_exporter_cli_exports_the_saved_blend_identically (6 failures across the two) | 100 | yes (git diff --quiet 0, cmp 0)
+#
+# Survivors: none. No test was added.

@@ -1,0 +1,7 @@
+diff --git a/src/pipeline/track_baker.gd b/src/pipeline/track_baker.gd
+index 975d2c02..00238dfb 100644
+--- a/src/pipeline/track_baker.gd
++++ b/src/pipeline/track_baker.gd
+@@ -163 +163 @@ static func with_waivers(ctx: Dictionary, track_id: StringName, i2: Dictionary)
+-		out[_Bake.CTX_BUILD_SETTINGS] = waivers.apply_settings(shared, track_id)
++		out[_Bake.CTX_BUILD_SETTINGS] = shared

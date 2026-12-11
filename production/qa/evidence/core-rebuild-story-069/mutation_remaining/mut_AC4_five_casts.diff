@@ -1,0 +1,7 @@
+diff --git a/src/pipeline/track_checks_bake.gd b/src/pipeline/track_checks_bake.gd
+index 392e2244..6b72dd80 100644
+--- a/src/pipeline/track_checks_bake.gd
++++ b/src/pipeline/track_checks_bake.gd
+@@ -609 +609 @@ static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: O
+-	var off: float = (ctx[_Checks.CTX_LIMITS] as _Limits).i16_cast_offset_m
++	var off: float = 0.0 * (ctx[_Checks.CTX_LIMITS] as _Limits).i16_cast_offset_m

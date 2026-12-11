@@ -1,0 +1,7 @@
+diff --git a/src/pipeline/track_checks_bake.gd b/src/pipeline/track_checks_bake.gd
+index 392e2244..a180a040 100644
+--- a/src/pipeline/track_checks_bake.gd
++++ b/src/pipeline/track_checks_bake.gd
+@@ -661 +661 @@ static func slope_problems(r: Dictionary, root: Node, ctx: Dictionary, course: _
+-	var cos_limit: float = cos(deg_to_rad(limits.ground_max_slope_deg))
++	var cos_limit: float = cos(deg_to_rad(limits.ground_max_slope_deg + 10.0))

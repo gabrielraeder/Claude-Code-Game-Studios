@@ -1,0 +1,152 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/pipeline/import_checks_i9_i16_test.gd
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_good_scene_passes_every_check_and_bakes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_good_scene_passes_every_check_and_bakes PASSED 153ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_fails PASSED 147ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_wall_out_of_reach_fails_and_route_within_reach_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_wall_out_of_reach_fails_and_route_within_reach_passes PASSED 35ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flat_wall_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flat_wall_warns PASSED 23ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_nearest_route_sample_behind_the_wall_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_nearest_route_sample_behind_the_wall_warns PASSED 29ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_without_authoring_or_routes_is_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_without_authoring_or_routes_is_not_assessed PASSED 29ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_missing_grid_slot_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_missing_grid_slot_fails PASSED 125ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_repeated_grid_slot_and_checkpoint_gap_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_repeated_grid_slot_and_checkpoint_gap_fail PASSED 24ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_duplicate_mover_id_fails_and_no_item_box_warns STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_duplicate_mover_id_fails_and_no_item_box_warns PASSED 47ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_short_main_route_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i10_short_main_route_fails PASSED 27ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_probe_over_grass_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_probe_over_grass_fails PASSED 60ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_face_index_setting_off_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_face_index_setting_off_fails PASSED 45ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_and_i15_not_assessed_when_i5_failed STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i11_and_i15_not_assessed_when_i5_failed PASSED 38ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i12_budget_boundaries STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i12_budget_boundaries PASSED 136ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_duplicate_mover_id_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_duplicate_mover_id_fails PASSED 52ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_bad_keys_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_bad_keys_fail PASSED 78ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_times_not_increasing_and_t0_key_off_node_fail STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_times_not_increasing_and_t0_key_off_node_fail PASSED 58ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_key_conversion_matches_adr_axes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i13_key_conversion_matches_adr_axes PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i14_collision_shape_node_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i14_collision_shape_node_fails PASSED 52ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_course_builder_fail_refuses_with_an_i15_line STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_course_builder_fail_refuses_with_an_i15_line PASSED 172ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_prints_one_line_per_builder_check STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_prints_one_line_per_builder_check PASSED 178ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i15_caps_builder_lines_at_20_per_verdict_and_counts_them_all PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_equal_to_max_step_up_passes_and_just_above_fails PASSED 36ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_made_of_wall_faces_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_rise_made_of_wall_faces_passes PASSED 146ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_ledge_of_0_6_m_fails_and_0_4_m_passes PASSED 319ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_max_step_up_is_the_smallest_probe_lift STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_max_step_up_is_the_smallest_probe_lift PASSED 5ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_vertex_at_2000_5_refuses_with_i4 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_vertex_at_2000_5_refuses_with_i4 PASSED 140ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_unknown_surf_lava2_refuses_with_i5 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_unknown_surf_lava2_refuses_with_i5 PASSED 42ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_wall_facing_away_refuses_with_i9 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_wall_facing_away_refuses_with_i9 PASSED 144ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_ground_ledge_of_0_6_m_refuses_with_i16 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_ground_ledge_of_0_6_m_refuses_with_i16 PASSED 152ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_160001_triangles_refuse_with_i12 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_ac19_160001_triangles_refuse_with_i12 PASSED 799ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_waived_mesh_passes_at_70_5_and_fails_at_70_7 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_waived_mesh_passes_at_70_5_and_fails_at_70_7 PASSED 53ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_waiver_does_not_reach_another_mesh_or_track STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_waiver_does_not_reach_another_mesh_or_track PASSED 59ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_in_another_mesh_of_the_waived_track_still_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i9_flipped_wall_in_another_mesh_of_the_waived_track_still_fails PASSED 31ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_five_casts_pass_a_single_point_miss_that_one_cast_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_five_casts_pass_a_single_point_miss_that_one_cast_fails FAILED 44ms
+  Report:
+  { "FAIL": ["route branch sample 5 at (5.000, -0.000, 0.000) (Blender): the ground rises 5.800 m within one sample (over max_step_up 0.5 m, ADR-0003 probe_lift); put the step on the wall layer"], "NOT_ASSESSED": [], "WARN": [], "PASS": "10 sample steps on drivable routes rise at most 5.800 m (max_step_up 0.5 m, five casts 0.0 m apart)" }	at 'test_i16_five_casts_pass_a_single_point_miss_that_one_cast_fails' in res://tests/unit/pipeline/import_checks_i9_i16_test.gd:535
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_30_deg_ramp_1_m_tall_in_the_corridor_fails STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_30_deg_ramp_1_m_tall_in_the_corridor_fails PASSED 22ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_passes_gentle_ramp_kerb_wall_layer_and_outside_corridor STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_passes_gentle_ramp_kerb_wall_layer_and_outside_corridor PASSED 71ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_without_a_baked_course_is_not_assessed STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_i16_slope_without_a_baked_course_is_not_assessed PASSED 22ms
+
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_slope_limit_at_or_over_the_ray_reach_bound_is_not_assessed_under_i2 STARTED
+  res://tests/unit/pipeline/import_checks_i9_i16_test.gd > test_slope_limit_at_or_over_the_ray_reach_bound_is_not_assessed_under_i2 PASSED 181ms
+
+Statistics: 39 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 4s 439ms
+
+
+Overall Summary: 39 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (39/39)
+Total execution time: 4s 439ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2044/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2044/index.html
+Exit code: 100
+Run dispose test resources

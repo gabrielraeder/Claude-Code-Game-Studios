@@ -1,0 +1,10 @@
+head e6ee8c1c; status:  M .godot/global_script_class_cache.cfg; M tools/parity/parity_config.json;?? production/qa/evidence/core-rebuild-story-069/gates/item_net_rerun/;?? production/qa/evidence/core-rebuild-story-069/mutation_remaining/;
+baseline waivers res://tests/unit/pipeline/legacy_track_waivers_test.gd exit 0
+baseline i9_i16 res://tests/unit/pipeline/import_checks_i9_i16_test.gd exit 0
+baseline blender res://tests/integration/pipeline/blender_export_test.gd exit 0
+AC1_reason src/pipeline/legacy_track_waivers.gd suite=res://tests/unit/pipeline/legacy_track_waivers_test.gd exit=100 git_diff_quiet=0 cmp_backup=0
+AC2_first_corner src/pipeline/track_baker.gd suite=res://tests/unit/pipeline/legacy_track_waivers_test.gd exit=100 git_diff_quiet=0 cmp_backup=0
+AC4_five_casts src/pipeline/track_checks_bake.gd suite=res://tests/unit/pipeline/import_checks_i9_i16_test.gd exit=100 git_diff_quiet=0 cmp_backup=0
+AC5_slope src/pipeline/track_checks_bake.gd suite=res://tests/unit/pipeline/import_checks_i9_i16_test.gd exit=100 git_diff_quiet=0 cmp_backup=0
+AC7_poly tools/blender/export_track.py suite=res://tests/integration/pipeline/blender_export_test.gd exit=100 git_diff_quiet=0 cmp_backup=0
+finished

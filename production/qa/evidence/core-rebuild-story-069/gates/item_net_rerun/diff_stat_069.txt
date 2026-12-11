@@ -1,0 +1,8 @@
+ native/src/course/course_tables.cpp | 2 ++
+ native/src/course/course_tables.h   | 5 +++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+exit 0
+# native commits in range (story attribution):
+d2b66f0e test: story 034 D8 lane tests: off-course recovery beyond the local search, 2b switch on an on-course tick, tie tests; L3 comments, L4 doc
+# does the legacy item_net game load native/src/course? grep CourseTables/course in src/legacy:
+(end grep)

@@ -1,0 +1,7 @@
+diff --git a/tools/blender/export_track.py b/tools/blender/export_track.py
+index 36b82a07..7c67a4ea 100644
+--- a/tools/blender/export_track.py
++++ b/tools/blender/export_track.py
+@@ -569 +569 @@ def _expand_curve(report, name, o, schema, taken):
+-    corners = o.data.splines[0].type == "POLY"  # sharp corners: a point on every vertex (ADR-0005 s3 v3.4)
++    corners = False  # sharp corners: a point on every vertex (ADR-0005 s3 v3.4)

@@ -1,0 +1,69 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/pipeline/legacy_track_waivers_test.gd
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_shipped_file_loads_with_five_usable_entries STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_shipped_file_loads_with_five_usable_entries PASSED 18ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_bad_entries_each_refuse_with_a_line_naming_the_entry STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_bad_entries_each_refuse_with_a_line_naming_the_entry PASSED 13ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_bad_waiver_file_refuses_the_import_with_an_i2_line STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_bad_waiver_file_refuses_the_import_with_an_i2_line PASSED 344ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_castle_key_text_holds_its_pairs_sorted STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_castle_key_text_holds_its_pairs_sorted PASSED 5ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_bake_key_changes_only_for_the_waived_track STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_bake_key_changes_only_for_the_waived_track PASSED 15ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_waiver_key_text_crlf_and_lf_agree STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_waiver_key_text_crlf_and_lf_agree PASSED 14ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_first_corner_waiver_applies_only_that_field_to_its_track STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_first_corner_waiver_applies_only_that_field_to_its_track PASSED 15ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_unlisted_track_with_a_30_m_first_corner_fails_first_corner_at_60_m STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_unlisted_track_with_a_30_m_first_corner_fails_first_corner_at_60_m PASSED 46ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_oracle_legacy_waivers_equal_the_shipped_first_corner_rows STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_oracle_legacy_waivers_equal_the_shipped_first_corner_rows PASSED 10ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_sector_outside_row_refuses_a_lowering_a_wrong_rounding_a_mesh_and_a_non_legacy_id STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_sector_outside_row_refuses_a_lowering_a_wrong_rounding_a_mesh_and_a_non_legacy_id PASSED 12ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_sector_outside_row_applies_to_its_track_only_through_track_limit STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_sector_outside_row_applies_to_its_track_only_through_track_limit PASSED 6ms
+
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_i18_outside_limit_reads_the_waiver_of_the_baked_track STARTED
+  res://tests/unit/pipeline/legacy_track_waivers_test.gd > test_i18_outside_limit_reads_the_waiver_of_the_baked_track PASSED 6ms
+
+Statistics: 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 754ms
+
+
+Overall Summary: 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (12/12)
+Total execution time: 754ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2039/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2039/index.html
+Exit code: 0
+Run dispose test resources
