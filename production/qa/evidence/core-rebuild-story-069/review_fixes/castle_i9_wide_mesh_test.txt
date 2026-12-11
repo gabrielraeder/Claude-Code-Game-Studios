@@ -1,0 +1,39 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/castle_i9_wide_mesh_test.gd
+  res://tests/integration/pipeline/castle_i9_wide_mesh_test.gd > test_unwaived_i9_fail_set_is_exactly_the_wide_mesh STARTED
+  res://tests/integration/pipeline/castle_i9_wide_mesh_test.gd > test_unwaived_i9_fail_set_is_exactly_the_wide_mesh PASSED 1s 729ms
+
+  res://tests/integration/pipeline/castle_i9_wide_mesh_test.gd > test_waived_i9_passes_the_wide_mesh_and_names_its_waiver STARTED
+  res://tests/integration/pipeline/castle_i9_wide_mesh_test.gd > test_waived_i9_passes_the_wide_mesh_and_names_its_waiver PASSED 1s 971ms
+
+Statistics: 2 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 4s 112ms
+
+
+Overall Summary: 2 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (2/2)
+Total execution time: 4s 112ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2048/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2048/index.html
+Exit code: 0
+Run dispose test resources

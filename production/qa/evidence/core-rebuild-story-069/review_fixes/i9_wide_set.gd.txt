@@ -1,0 +1,157 @@
+extends SceneTree
+# Story 069 review fix 1 (AC3), diagnosis retained as evidence: the importer's I9 (check_i9_wall_normals, called) on the
+# committed Castle .glb with the legacy waiver OFF (no CTX_WAIVERS: every wall mesh at the shared 30 m), the FAIL set
+# compared triangle by triangle (node, surface, index) with the triangles of walls_standard_wide; then the waiver ON
+# (the import's own ctx) for contrast; then the 9 story-042 "importer-only" triangles looked up in the current .glb.
+const Compare = preload("res://tools/legacy_blend_compare.gd")
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Checks = preload("res://src/pipeline/track_checks.gd")
+const GLB: String = "res://assets/tracks/core/castle_circuit/castle_circuit.glb"
+const SOURCE_JSON: String = "res://build/legacy_tracks/castle_circuit_blend_source.json"
+const WIDE: String = "walls_standard_wide"
+## Story 042 revise/diagnosis/i9_importer.txt: the 9 importer-only triangles (Blender centroids) and their distances then.
+const OLD_NINE: Array = [["(24.013, -68.380, 0.350)", 30.009], ["(23.952, -68.368, 1.248)", 30.053],
+		["(8.010, -39.246, 0.489)", 30.103], ["(4.350, -26.458, 0.529)", 30.242], ["(4.373, -26.413, 1.611)", 30.216],
+		["(4.420, -26.325, 0.532)", 30.092], ["(4.443, -26.281, 1.617)", 30.066], ["(4.667, -25.873, 0.542)", 30.073],
+		["(4.700, -25.815, 1.637)", 30.031]]
+const CELL: float = 25.0
+const REACH: int = 3
+var _grids: Dictionary = {}
+
+
+func _initialize() -> void:
+	var root: Node = Compare.load_glb(GLB)
+	var ctx: Dictionary = _PostImport.load_context(GLB)
+	var limits: TrackImportLimits = ctx[_Checks.CTX_LIMITS]
+	var a: CourseAuthoring = _Baker.parse_authoring(root)
+	var spacing: float = (ctx[_BakeChecks.CTX_BUILD_SETTINGS] as CourseBuildSettings).sample_spacing_m
+	var samples: PackedVector3Array = _BakeChecks.route_samples(a, spacing)
+	var off: Dictionary = ctx.duplicate()
+	off.erase(_BakeChecks.CTX_WAIVERS)
+	var r: Dictionary = _BakeChecks.check_i9_wall_normals(root, off, a)
+	print("I9_UNWAIVED limit %.1f m: %d FAIL, %d WARN, %d NOT_ASSESSED; PASS text: %s" % [limits.wall_route_max_dist_m,
+			r[_Checks.FAIL].size(), r[_Checks.WARN].size(), r[_Checks.NOT_ASSESSED].size(), r.get(_Checks.PASS, "")])
+	var fail_keys: Dictionary = {}
+	var re: RegEx = RegEx.create_from_string("^(.*) surface (\\d+) triangle (\\d+) at ")
+	for line: String in r[_Checks.FAIL]:
+		var m: RegExMatch = re.search(line)
+		fail_keys["%s|%s|%s" % [m.get_string(1), m.get_string(2), m.get_string(3)]] = line
+	var on: Dictionary = ctx.duplicate()
+	on[_BakeChecks.CTX_TRACK_ID] = _Baker.track_id_of(root)
+	var rw: Dictionary = _BakeChecks.check_i9_wall_normals(root, on, a)
+	print("I9_WAIVED (import ctx, track %s): %d FAIL, %d WARN; PASS text: %s" % [on[_BakeChecks.CTX_TRACK_ID],
+			rw[_Checks.FAIL].size(), rw[_Checks.WARN].size(), rw.get(_Checks.PASS, "")])
+	var per_mesh: Dictionary = {}
+	var wide_total: int = 0
+	var wide_fail: int = 0
+	var wide_dist: PackedFloat64Array = PackedFloat64Array()
+	var wide_not_fail: PackedStringArray = PackedStringArray()
+	var fail_not_wide: PackedStringArray = PackedStringArray()
+	var by_centroid: Dictionary = {}
+	for n: Node in _Checks.nodes_of(root):
+		var mi: MeshInstance3D = n as MeshInstance3D
+		if mi == null or mi.mesh == null or _Checks.extras_of(n).get(_Checks.KEY_LAYER) != _Checks.LAYER_WALLS:
+			continue
+		var nm: String = _Checks.node_name(root, n)
+		var xf: Transform3D = _Checks.global_xform(root, n)
+		var tris: int = 0
+		var fails: int = 0
+		for s: int in mi.mesh.get_surface_count():
+			var tri: PackedVector3Array = _Checks.surface_triangles(mi.mesh, s, xf)
+			for i: int in range(0, tri.size() - 2, 3):
+				@warning_ignore("integer_division")
+				var key: String = "%s|%d|%d" % [nm, s, i / 3]
+				var c: Vector3 = (tri[i] + tri[i + 1] + tri[i + 2]) / 3.0
+				var nrm: Vector3 = (tri[i + 2] - tri[i]).cross(tri[i + 1] - tri[i]).normalized()
+				by_centroid[_Checks.blender(c)] = [key, c, nrm]
+				tris += 1
+				var failed: bool = fail_keys.has(key)
+				fails += 1 if failed else 0
+				var is_wide: bool = String(n.name).begins_with(WIDE)
+				if is_wide:
+					wide_total += 1
+					var f: float = _nearest_front(samples, c, nrm, limits.wall_route_max_dy_m)
+					wide_dist.append(f)
+					if failed:
+						wide_fail += 1
+					else:
+						wide_not_fail.append("%s nearest in-front sample %.3f m" % [key, f])
+				elif failed:
+					fail_not_wide.append(fail_keys[key])
+		per_mesh[nm] = {"triangles": tris, "i9_fail_at_30m": fails}
+	print("I9_PER_MESH %s" % JSON.stringify(per_mesh))
+	wide_dist.sort()
+	print("I9_WIDE %d triangle(s) in %s; %d of them in the 30 m FAIL set; nearest in-front sample min %.3f m, max %.3f m" % [
+			wide_total, WIDE, wide_fail, wide_dist[0], wide_dist[wide_dist.size() - 1]])
+	print("I9_WIDE_NOT_FAIL %d" % wide_not_fail.size())
+	for line in wide_not_fail:
+		print("I9_WIDE_NOT_FAIL %s" % line)
+	print("I9_FAIL_NOT_WIDE %d" % fail_not_wide.size())
+	for line in fail_not_wide:
+		print("I9_FAIL_NOT_WIDE %s" % line)
+	var verdict: String = "EQUAL" if wide_not_fail.is_empty() and fail_not_wide.is_empty() and wide_fail == fail_keys.size() else "DIFFERENT"
+	print("I9_SET %s: 30 m FAIL set %d, %s %d, intersection %d" % [verdict, fail_keys.size(), WIDE, wide_total, wide_fail])
+	# Samples: the importer's (route points of the .glb, densified) against the blend source's own route points.
+	var src: Variant = JSON.parse_string(FileAccess.get_file_as_string(SOURCE_JSON)) if FileAccess.file_exists(SOURCE_JSON) else null
+	if src is Dictionary:
+		var rep: PackedVector3Array = PackedVector3Array()
+		var pts_n: int = 0
+		for rt: Dictionary in src["routes"]:
+			var pts: PackedVector3Array = PackedVector3Array()
+			var flat: Array = rt["points"]
+			for i in range(0, flat.size() - 2, 3):
+				pts.append(Vector3(flat[i], flat[i + 1], flat[i + 2]))
+			pts_n += pts.size()
+			rep.append_array(_BakeChecks.densify(pts, bool(rt["closed"]) or String(rt["kind"]) == "main", spacing))
+		var glb_pts: int = 0
+		for rt in a.routes:
+			glb_pts += rt.points.size()
+		var max_off: float = 0.0
+		for i in mini(rep.size(), samples.size()):
+			max_off = maxf(max_off, rep[i].distance_to(samples[i]))
+		print("I9_SAMPLES importer %d (from %d .glb route points), blend source %d (from %d points); max |importer - blend source| over index-paired samples %.6f m (sizes %s)" % [
+				samples.size(), glb_pts, rep.size(), pts_n, max_off, "equal" if rep.size() == samples.size() else "differ"])
+	else:
+		print("I9_SAMPLES blend source JSON %s absent; importer %d" % [SOURCE_JSON, samples.size()])
+	for row: Array in OLD_NINE:
+		var hit: Variant = by_centroid.get(row[0])
+		if hit == null:
+			print("I9_OLD_NINE %s (story 042: %.3f m): no wall triangle with that centroid in the current .glb" % [row[0], row[1]])
+			continue
+		var f: float = _nearest_front(samples, hit[1], hit[2], limits.wall_route_max_dy_m)
+		print("I9_OLD_NINE %s (story 042: %.3f m): now %s, nearest in-front importer sample %.3f m, %s" % [row[0], row[1], hit[0], f,
+				"FAIL at 30 m" if fail_keys.has(hit[0]) else "passes at 30 m"])
+	root.free()
+	quit(0)
+
+
+## Distance to the nearest sample in front of (c, nrm) with |dy| <= max_dy; INF when none (story 042 diag_i9.gd).
+func _nearest_front(samples: PackedVector3Array, c: Vector3, nrm: Vector3, max_dy: float) -> float:
+	var key: int = samples.size()
+	if not _grids.has(key):
+		var g: Dictionary = {}
+		for p in samples:
+			var k: Vector2i = Vector2i(floori(p.x / CELL), floori(p.z / CELL))
+			if not g.has(k):
+				g[k] = PackedVector3Array()
+			g[k].append(p)
+		_grids[key] = g
+	var grid: Dictionary = _grids[key]
+	var home: Vector2i = Vector2i(floori(c.x / CELL), floori(c.z / CELL))
+	var near: float = INF
+	for dx in range(-REACH, REACH + 1):
+		for dz in range(-REACH, REACH + 1):
+			for p: Vector3 in grid.get(home + Vector2i(dx, dz), PackedVector3Array()):
+				var d: Vector3 = p - c
+				if absf(d.y) <= max_dy and d.dot(nrm) > 0.0:
+					near = minf(near, d.length())
+	if near <= REACH * CELL:
+		return near
+	var best: float = INF
+	for p in samples:
+		var d: Vector3 = p - c
+		if absf(d.y) <= max_dy and d.dot(nrm) > 0.0:
+			best = minf(best, d.length())
+	return best

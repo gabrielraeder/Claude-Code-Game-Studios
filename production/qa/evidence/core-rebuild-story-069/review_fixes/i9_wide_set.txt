@@ -1,0 +1,22 @@
+# HEAD 99cc4d0707d0daa23c8e7a1a0fa17f05a262d8c0 glb sha256 6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4 2026-12-11 10:59:20
+ M tools/parity/parity_config.json
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+I9_UNWAIVED limit 30.0 m: 1503 FAIL, 1454 WARN, 0 NOT_ASSESSED; PASS text: 27204 wall triangles face a route sample (2569 samples)
+I9_WAIVED (import ctx, track castle_circuit): 0 FAIL, 2343 WARN; PASS text: 27204 wall triangles face a route sample (2569 samples); legacy waiver wall_route_max_dist_m: walls_standard_wide 70.6 m
+I9_PER_MESH {"walls_rough":{"i9_fail_at_30m":0,"triangles":686},"walls_standard":{"i9_fail_at_30m":0,"triangles":25014},"walls_standard_slope":{"i9_fail_at_30m":0,"triangles":1},"walls_standard_wide":{"i9_fail_at_30m":1503,"triangles":1503}}
+I9_WIDE 1503 triangle(s) in walls_standard_wide; 1503 of them in the 30 m FAIL set; nearest in-front sample min 30.017 m, max 70.510 m
+I9_WIDE_NOT_FAIL 0
+I9_FAIL_NOT_WIDE 0
+I9_SET EQUAL: 30 m FAIL set 1503, walls_standard_wide 1503, intersection 1503
+I9_SAMPLES importer 2569 (from 1661 .glb route points), blend source 2569 (from 1661 points); max |importer - blend source| over index-paired samples 238.188202 m (sizes equal)
+I9_OLD_NINE (24.013, -68.380, 0.350) (story 042: 30.009 m): now walls_standard|0|558, nearest in-front importer sample 29.901 m, passes at 30 m
+I9_OLD_NINE (23.952, -68.368, 1.248) (story 042: 30.053 m): now walls_standard|0|559, nearest in-front importer sample 29.945 m, passes at 30 m
+I9_OLD_NINE (8.010, -39.246, 0.489) (story 042: 30.103 m): now walls_standard|0|1087, nearest in-front importer sample 29.877 m, passes at 30 m
+I9_OLD_NINE (4.350, -26.458, 0.529) (story 042: 30.242 m): now walls_standard|0|1255, nearest in-front importer sample 29.945 m, passes at 30 m
+I9_OLD_NINE (4.373, -26.413, 1.611) (story 042: 30.216 m): now walls_standard|0|1256, nearest in-front importer sample 29.920 m, passes at 30 m
+I9_OLD_NINE (4.420, -26.325, 0.532) (story 042: 30.092 m): now walls_standard|0|1257, nearest in-front importer sample 29.796 m, passes at 30 m
+I9_OLD_NINE (4.443, -26.281, 1.617) (story 042: 30.066 m): now walls_standard|0|1258, nearest in-front importer sample 29.770 m, passes at 30 m
+I9_OLD_NINE (4.667, -25.873, 0.542) (story 042: 30.073 m): now walls_standard|0|1273, nearest in-front importer sample 29.886 m, passes at 30 m
+I9_OLD_NINE (4.700, -25.815, 1.637) (story 042: 30.031 m): now walls_standard|0|1274, nearest in-front importer sample 29.844 m, passes at 30 m
+EXIT 0
