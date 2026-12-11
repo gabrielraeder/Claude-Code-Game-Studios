@@ -1,0 +1,128 @@
+# Story 069 evidence: accepted import rules
+
+Purpose: this folder proves story 069 (pipeline import rules: legacy waivers, I9 mesh waiver, I16 five casts and slope
+clause, I18 sector coverage, lane separation, Castle through the pipeline). This README is the index.
+Story: `production/epics/core-rebuild/story-069-pipeline-accepted-import-rules.md`. Run history: successors 1-11 and 12a/12b.
+
+## Per acceptance criterion
+
+| AC | What proves it | Evidence path | Commit |
+|---|---|---|---|
+| AC1 Waiver file and schema | `tests/unit/pipeline/legacy_track_waivers_test.gd` (refusals per entry, bake_key text, CRLF/LF, oracle data test) | `gates/unit.txt` (1629/1629) | 5d8f5144, 46ce4b19, 3fe9100a, 3f690442 (I18 rows) |
+| AC2 First-corner waiver | `legacy_track_waivers_test.gd` `test_unlisted_track_with_a_30_m_first_corner_fails_first_corner_at_60_m`, `test_oracle_legacy_waivers_equal_the_shipped_first_corner_rows`; Castle first-corner PASS line in `castle_import_rules_test.gd` | `gates/unit.txt`, `ac9_castle_rules/` | 5d8f5144, 65053417, 15135d05 |
+| AC3 I9 mesh-scoped waiver | `tests/unit/pipeline/import_checks_i9_i16_test.gd`; `tests/unit/pipeline/legacy_blend_source_test.gd` (split, compare accepts exactly the listed moved faces) | `castle_run/` (blend source wide_wall_tris=1502), `castle_run_d11/` (drop face added: 1503) | 5d8f5144, 58c458c4, 14a1dd1d, dbbd9961 |
+| AC4 I16 five casts | `import_checks_i9_i16_test.gd` (story 069 section) | `gates/unit.txt` | 5d8f5144 |
+| AC5 Slope limit | `import_checks_i9_i16_test.gd`; `tests/integration/course/mesh_track_check_test.gd` (mesh.slope on the shipped limit, height test) | `gates/unit.txt`, `gates/course.txt`, `d10_b3_mesh_slope_height/` | 5d8f5144, 65053417, 37d6d308, 41946154, 5a30d077 |
+| AC6 I18 | `tests/unit/pipeline/import_check_i18_test.gd` (stadium, stretched, edge, grid, hairpin, square corner, fork, road-edge, bound data test); `tests/integration/course/course_sector_coverage_test.gd` | `d9/`, `d12/`, `d13/`, `gates/unit.txt`, `gates/course.txt` | c26fb57c, 7e0da896, 0d420d35, 3f690442, 631a5005, ba18e19c |
+| AC7 POLY corners | `tests/integration/pipeline/exporter_round_trip_test.gd` (per-segment rule); `pipeline_pins_test.gd`; test_track re-exported, track_build PASS | `gates/pipeline.txt` | 615da59d |
+| AC8 Lane key separation | `tests/unit/course/course_builder_lane_key_test.gd` (margin fixture, built fork_lanes WARN, fixture lane tables); real-track lane tables in `castle_import_rules_test.gd` | `ac10_ac8/`, `gates/unit.txt` | dc55cef3, 66766412 |
+| AC9 Castle through the pipeline | `tests/integration/pipeline/castle_import_rules_test.gd` (stamped run of record); `castle_bootstrap_test.gd` AC2 PASS form; `tests/integration/race/castle_circuit_laps_test.gd` 3/3 | `ac9_castle_rules/`, `castle_run_d11/`, `ac9_d12/`, `../core-rebuild-story-042/run_of_record/`, `d10_b1_castle_laps/` | 58c458c4, 14a1dd1d, 15e35c02, e196f9d7, dbbd9961, 631a5005, 15135d05 |
+| AC10 Legacy measurements | Castle and Dungeon I18 and lane figures; story-035 mesh track_check re-run; tripwires in `mesh_track_check_test.gd` | `ac10_i18/`, `ac10_ac8/`, `../core-rebuild-story-035/tool/` | 0ede6b83, 4c58587e, 66766412 |
+
+Earlier runs kept for history: `castle_run/` (AC3 split, import FAIL 606 before D9), `castle_run_d9/`, `d10_b3_castle_face/`
+(D10 first run, import FAIL I9), `fresh_clone_s7/` (FAIL: test_track before D12), `core_greps_after_guard.txt` (3fe9100a).
+`i18/` is empty.
+
+## Decisions
+
+All decisions below were made by the coordinator: Claude, under owner delegation; for owner review.
+
+- **D6 (story 034, as it touches 069).** What: 069's `lane_key_separation` (2.0 m) FAILed story 034's stadium fixture and
+  Dungeon. The check and margin stayed; 034 moved its fixture key gate to the branch apex and its oracle relaxes the line.
+  Dungeon still FAILs and goes to story 061. Why: the fixture is test data; Dungeon is 061's. Commit 485e6a91 (story 034).
+- **D9.** What: I18 measures main samples in main's lane at a fork; `sector_outside_max_m` legacy rows (Castle 10.5 m,
+  Dungeon 5.1 m); the I16 slope face (ground 29801, main 759) goes to the wall layer in the blend source. Why: Castle and
+  Dungeon needed the rows (measured), and fork metric FAILs were a check defect, not a track defect.
+  Commits 6ac48f6a (ADR), 3f690442, 37d6d308, 14a1dd1d.
+- **D10.** What: ADR-0003 s5 states I16's height test; mesh.slope gets the same height test (a steep riser no taller than
+  `max_step_up` is a kerb); the blend source moves the mesh.slope FAIL face; a Castle autopilot laps test. Why: the mesh
+  check and I16 disagreed on short risers, and D9 needed a laps proof on Castle. Commits 41946154, 5a30d077, 15e35c02, e196f9d7.
+- **D11(a).** What: the 9.62 m drop face (ground 30899, main 767) goes to `walls_standard_wide`, the mesh the I9 waiver
+  names (nearest front sample 69.515 m, under the measured 70.511 m). Why: in `walls_standard_slope` it faced away from
+  every route and FAILed I9. Commit dbbd9961.
+- **D12.** What: I18 (a) tests a road-edge sample only where it lands on road ground. Why: test_track's 110 inner-corner
+  FAILs landed on no ground; no gate layout fixed them. Commits 631a5005, e5621d9e (ADR-0005).
+- **D13.** What: `tools/track_sector_check.gd` runs I18 with the import's inputs (query, SurfaceSet, settings, waivers)
+  and takes `--limits`; coverage test rewritten (3 cases). Why: the test was stale since 7e0da896 and the tool's verdict
+  must match the import's. Commit ba18e19c.
+
+## Key numbers
+
+- Castle import (run of record, `../core-rebuild-story-042/run_of_record/`): TRACK_IMPORT RESULT PASS, 0 fail, 0 not assessed, 2503 warn.
+- test_track import: PASS, 0 fail, 62 warn (`d12/a_tt.txt`).
+- Castle wall inventory (story-042 `run_of_record/audit.txt`): walls_standard 25014, walls_standard_wide 1503, walls_standard_slope 1.
+- I18 samples more than 4.0 m (`lost_distance`) outside their sector: Castle 225, Dungeon 249; 0 outside every sector
+  (`ac10_i18/i18_lost_measure4.txt`).
+- Fresh clone of 631a5005: FRESH_CLONE RESULT PASS, both tracks (`ac9_d12/b_fresh.txt`). GitHub CI fresh-clone run
+  48751352343 succeeded at e5621d9e (`../core-rebuild-story-041/ci/github_run_48751352343.log.txt`, commit 044193ca).
+
+## Gates (at 66766412 / HEAD 044193ca, commit c4c97260)
+
+From `gates/exits.txt`: parse 31 files ok; build_native --check 0; core_greps 0; native_exit_safety 0; unit 1629/1629;
+integration race 54 (48 run, 6 skipped, 0 fail), kart 9/9, course 53/53, networking 27/27, drive_test 9/9, pipeline 153/153.
+
+Regression (`gates/regression.txt`): 8/11 PASS, RESULT FAIL, attributed:
+- track_check_mesh castle_circuit: FAIL mesh.slope main 767 on the frozen generator bake (the face moved by D11 is still
+  ground there). Expected.
+- track_check_mesh dungeon_depths: FAIL lane_key_separation (story 034 D6, goes to story 061). Expected.
+- item_net_test: 1/2 clients agreed on hits. Re-run 1 PASS (`gates/item_net_rerun/run1.txt`, exit 0).
+  pending: gates/item_net_rerun/ (run 2).
+- trace compare vs golden PASS: golden 49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged.
+
+regression.sh was not loosened.
+
+## Mutation
+
+Every mutant was applied, the named suite run (gdunit exit 100), and the file restored.
+
+| Folder | Mutants | Killed | Mutant -> killer |
+|---|---|---|---|
+| `d9/` | 3 | 3 | D9-1 no main-lane relocation and D9-2 farthest lane as main -> `test_fork_main_samples_are_measured_in_main_lane`; D9-3 outside limit ignores the waiver -> `test_i18_outside_limit_reads_the_waiver_of_the_baked_track` |
+| `mutation_d9_slope/` | 4 | 4 | 1 compare accepts no moved face -> `test_compare_accepts_exactly_the_listed_moved_face` (+3); 2 compare skips the take check -> same + `test_compare_fails_a_listed_face_that_is_not_a_generator_ground_face`; 3 source keeps the face on the ground and 4 source moves every steep tall face -> `test_steep_tall_ground_face_in_a_route_corridor_moves_to_the_slope_wall_mesh` |
+| `d10_b3_mesh_slope_height/` | 1 | 1 | no height test -> `test_steep_kerb_no_taller_than_probe_lift_passes_slope` (+ real-track retained-output tests) |
+| `castle_run_d11/` | 1 | 1 | run faces back in walls_standard_slope -> `test_mesh_slope_run_moves_the_steep_face_it_hit_and_names_its_sample` |
+| `d12/` | 3 | 3 | 1 never exclude and 3 every surface is road -> `test_inner_corner_edge_samples_off_the_road_are_not_tested`; 2 exclude every edge sample -> `test_edge_sample_on_the_road_outside_its_sector_still_fails` |
+| `d13/` | 3 | 3 | 1 tool ignores --limits -> `test_track_sector_check_fails_a_band_the_track_cannot_meet`, `test_track_sector_check_refuses_limits_that_do_not_validate`; 2 no query and 3 baked routes not authored lines -> `test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric` |
+| `ac9_castle_rules/` | 2 | 2 | 1 planted I18 FAIL line -> `test_ac9_run_of_record_result_is_pass_with_no_fail_or_not_assessed`; 2 first-corner PASS reads 30.000 m -> `test_ac9_each_accepted_rule_has_its_pass_line` |
+| `ac10_ac8/` | 2 | 2 | M1 margin ignored -> `test_branch_key_gate_clear_at_a_small_margin_fails_at_the_2_m_margin`; M2 fork_lanes never WARNs -> `test_fork_ending_at_two_line_gates_warns_fork_lanes_in_a_built_course` |
+| `mutation_remaining/` (AC1, AC2, AC4, AC5, AC7) | 5 | pending | pending: mutation_remaining/, gates/item_net_rerun/ |
+
+Existing total: 19 mutants, 19 killed.
+
+## Open risks
+
+- Castle's 9.62 m drop face (main 767) points away from the road. It sits in `walls_standard_wide` under the I9 waiver.
+  A kart driving off that edge is untested; the laps test drives past it on the road (main samples 750-775).
+- Castle has 225 and Dungeon 249 I18 samples more than 4.0 m outside their sector. A kart there may read as lost at run time.
+- Castle's gates should be widened in the .blend, and then the 10.5 m `sector_outside_max_m` row removed.
+- Stamp scope: the story-035 retained-output stamp does not hash `track_import_limits.tres`, so a limits change does not
+  mark those outputs stale. This story's `stamp.txt` is not written yet (last step).
+- track_check P4 (ADR-0005 s7 re-run on loaded data) is not implemented anywhere; not this story's scope.
+
+## Own calls (for owner review)
+
+- s1: the waiver text enters `bake_key` only when non-empty, so test_track's key is unchanged (5d8f5144; progress turn 15).
+- s2: `mesh_track_check_test` expects mesh.slope PASS, not NOT_ASSESSED, once `ground_max_slope_deg` exists (65053417).
+- s2: P4 waiver gap left alone: P4 does not exist; interface noted in progress.md (turn 17).
+- s3: POLY rule is round(len / spacing), at least 1 step per segment; Bezier and NURBS untouched (615da59d).
+- s3: `_sector_of` not refactored, to keep the golden float order; no `BUILDER_VERSION` bump (dc55cef3).
+- s4: I18 choices: centre line is the authored polyline; edges are baked position +- half widths; lift is world up; grid
+  pose not lifted; edge WARN on main only; NOT_ASSESSED text is course_blocked + I15 (7e0da896).
+- s4: the square-corner PASS case has no passing layout; the test asserts the measured FAIL and
+  `docs/architecture/proposals/adr-0005-i18-corner-metric.md` was written (0d420d35, 7e0da896).
+- s4: scene fixtures: respawn moved to vertex 30 and wide I18 bounds in the fixture limits copy (`track_scene_fixtures.gd`).
+- s5: wide wall triangles merged into one entry per wall attribute, to avoid `.001` mesh names (58c458c4).
+- s5: AC9 held and the I18 rows proposal written instead of a code row (0ede6b83).
+- s6: main lane at a fork = the lane whose end gates lie closest to the authored main line; relocated samples count for
+  the metric only (3f690442).
+- s6: I16 slope clause split into per-triangle predicates, behaviour identical (37d6d308).
+- s7: the compare accepts exactly the listed moved faces, no more (14a1dd1d).
+- s8: Castle laps test drop tolerance 0.001 m for the float32 progress buffer (e196f9d7, `d10_b1_castle_laps/README.md`).
+- s9: test_track gate sweep showed no gate knob fixes its I18 edge FAILs; reported, led to D12 (progress.md s9).
+- s10: track_sector_check reads the authored lines from the committed .glb (`d13/README.md`).
+- s11: Castle mesh.slope and Dungeon story-061 FAILs kept as tripwires in `mesh_track_check_test.gd`; regression.sh not loosened (66766412).
+
+## Not sourced
+
+- The AC3 text names 1 511 importer I9-FAIL triangles; the blend source selected 1 502 on the generator bake
+  (`castle_run/blend_source.txt`) and the import then had no I9 FAIL. progress.md records no reason for the 9 difference.
