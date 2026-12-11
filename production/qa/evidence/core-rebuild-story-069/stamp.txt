@@ -1,6 +1,6 @@
 Reviewed-Content-Hash: assets/data/core/course_build_settings.tres 09d196ba723661f90d472181cf968dbc2cb7bd5c
 Reviewed-Content-Hash: assets/data/core/legacy_track_waivers.tres 32224b5ed6ca261c9e14a3dca03d2cd21c003b4a
-Reviewed-Content-Hash: assets/data/core/track_import_limits.tres 67288dcf5a3c119226c119b9f47c36f837cc5ae3
+Reviewed-Content-Hash: assets/data/core/track_import_limits.tres b01b28548e4fa11bdfce1d3a76d7ef3579658e5f
 Reviewed-Content-Hash: assets/tracks/core/castle_circuit/castle_circuit.glb 19dee54de6108395a49ec1612ec2a84819c74ba5
 Reviewed-Content-Hash: assets/tracks/core/test_track/test_track.glb ce81ff438e6371eda4c074c27133bb1485f8b91e
 Reviewed-Content-Hash: src/core/course/course_build_settings.gd 2b8efb6b74e3f6be88463203abd5cf92bca9f4d8
@@ -8,8 +8,8 @@ Reviewed-Content-Hash: src/core/course/course_builder.gd 07d1a9ab4317946c11a8952
 Reviewed-Content-Hash: src/pipeline/legacy_track_waiver.gd 72b8cf7a74acd9dcadba3d69e3a8238a056d75a0
 Reviewed-Content-Hash: src/pipeline/legacy_track_waivers.gd 7b98f205c25580a1f722dd00a068eb118b19ba07
 Reviewed-Content-Hash: src/pipeline/track_baker.gd 975d2c02961db78813bbc728389922d03de7d8f3
-Reviewed-Content-Hash: src/pipeline/track_checks_bake.gd c2578994a013d0af92aa989f6953428e4d9b31b3
-Reviewed-Content-Hash: src/pipeline/track_import_limits.gd 389fb6fd98aa700998c1f83908c006910171def1
+Reviewed-Content-Hash: src/pipeline/track_checks_bake.gd ac24c62f6498382d2caa87739841df72460ea22c
+Reviewed-Content-Hash: src/pipeline/track_import_limits.gd d1b701dd42b6af0bbc82dd1a94f57dd0c852698a
 Reviewed-Content-Hash: src/pipeline/track_loader.gd 9d53d26307c8a941f8be64c8f2d4ed816dbec151
 Reviewed-Content-Hash: src/pipeline/track_post_import.gd e6135d39276dce83ea764364e318ed7b9563b09d
 Reviewed-Content-Hash: tests/integration/course/course_sector_coverage_test.gd 4cf546cac9536ee073e01417ce699d8c07283a20
@@ -17,13 +17,13 @@ Reviewed-Content-Hash: tests/integration/course/mesh_track_check_test.gd 336d601
 Reviewed-Content-Hash: tests/integration/pipeline/castle_bootstrap_test.gd b495173f460c2f10e1ce01d2a8e5854fa75825fd
 Reviewed-Content-Hash: tests/integration/pipeline/castle_import_rules_test.gd 30f8ce0a0563b1288f485520a6d96830f92de589
 Reviewed-Content-Hash: tests/integration/pipeline/exporter_round_trip_test.gd 6a0688158ee88b5de24eddecdead4e834268b0a2
-Reviewed-Content-Hash: tests/integration/pipeline/pipeline_pins_test.gd da735ad9645e23fd414d24af432ff7b7d93de8fa
+Reviewed-Content-Hash: tests/integration/pipeline/pipeline_pins_test.gd a0c6d4fa0651ccf47ab25aa1035ac6d147c89500
 Reviewed-Content-Hash: tests/integration/race/castle_circuit_laps_test.gd e7159ca36cfeea1f2851676301aa5d1cd7bd80d8
 Reviewed-Content-Hash: tests/integration/race/race_autopilot.gd 01825047cebd55dae383dadcf365cd82b232e843
 Reviewed-Content-Hash: tests/unit/course/course_builder_fixtures.gd 265e81e905530bc64daa00b80ddbc4bf367ce979
 Reviewed-Content-Hash: tests/unit/course/course_builder_lane_key_test.gd da1aab59ac7146d624d5ede7a3167f3df9f26cda
 Reviewed-Content-Hash: tests/unit/course/fork_lane_fixtures.gd 04075cc3ac97da82604365b1543c02ae32cf2435
-Reviewed-Content-Hash: tests/unit/pipeline/import_check_i18_test.gd c8e48f35f9a290f4fd01e329aaba9938f8c0a151
+Reviewed-Content-Hash: tests/unit/pipeline/import_check_i18_test.gd 44941ed1ff1a5e815f7ff8827f85319f30dc2e29
 Reviewed-Content-Hash: tests/unit/pipeline/import_checks_i9_i16_test.gd 750736e067bf2dfb5910b82507455252aa350d4e
 Reviewed-Content-Hash: tests/unit/pipeline/legacy_blend_source_test.gd 08c72fdd8383fe9af3652e4a0ac353d39d2d3953
 Reviewed-Content-Hash: tests/unit/pipeline/legacy_track_waivers_test.gd b89a432497cfbf5255753b7624315eff4408d2af
