@@ -55,7 +55,7 @@ DEFAULT_TRACK = "castle_circuit"
 SOURCE_DIR = os.path.join(ROOT, "build", "legacy_tracks")
 # The blend-source format this reads (tools/legacy_blend_source.gd FORMAT_NAME / FORMAT_VERSION).
 FORMAT_NAME = "dogworks-legacy-blend-source"
-FORMAT_VERSION = 2
+FORMAT_VERSION = 3  # v3 (story 069 D9): slope_walls list; its faces are an ordinary "mesh" wall entry
 # Scene frame rate: the sim tick rate (ADR-0001 section 5), so a mover keyed at every frame carries the
 # generator's key at every tick time and the exporter's per-frame sampling reproduces it. Not tuning.
 FPS = 60

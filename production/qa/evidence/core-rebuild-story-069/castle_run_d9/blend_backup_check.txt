@@ -1,0 +1,11 @@
+# before the rebuild
+-rw-r--r-- 1 gabri 197609 2475964 2026-12-11 04:06:07.766069800 -0300 art_src/tracks/castle_circuit.blend
+-rw-r--r-- 1 gabri 197609 2485561 2026-12-06 07:21:27.522363200 -0300 art_src/tracks/castle_circuit.blend1
+66c7fb77b9d7d337e4cd0736f8f3c1de547bb89f425fb3f08e7457960925dce8 *art_src/tracks/castle_circuit.blend
+7fe7818a2989ec7a5661309b11b739e2187aa6251abf35dd900890a007f940bf *art_src/tracks/castle_circuit.blend1
+# after the rebuild
+-rw-r--r-- 1 gabri 197609 2475735 2026-12-11 05:10:19.559213000 -0300 art_src/tracks/castle_circuit.blend
+-rw-r--r-- 1 gabri 197609 2475964 2026-12-11 04:06:07.766069800 -0300 art_src/tracks/castle_circuit.blend1
+93c7c373706d0caeed04eec8c7be7c087263e70b41903bab17053c66d5ef649a *art_src/tracks/castle_circuit.blend
+66c7fb77b9d7d337e4cd0736f8f3c1de547bb89f425fb3f08e7457960925dce8 *art_src/tracks/castle_circuit.blend1
+# HEAD (37d6d308) art_src/tracks/castle_circuit.blend sha256: 66c7fb77b9d7d337e4cd0736f8f3c1de547bb89f425fb3f08e7457960925dce8 (= .blend1 after the rebuild: Blender's backup of the rebuilt file; deleted)

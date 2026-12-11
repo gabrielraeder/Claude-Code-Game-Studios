@@ -1,0 +1,103 @@
+extends SceneTree
+## Story 069 measurement 4 (decision D9 (a)), DEBUG, not game code (kept as .txt in the evidence folder): how many
+## I18 (a) samples of Castle (the importer's own inputs from the .glb) and Dungeon Depths (generator replica, as
+## build/diag069/i18_measure.gd) lie more than CourseTuning.lost_distance outside their sector, i.e. road positions
+## where a kart would be judged off course. Runs track_checks_bake.gd check_i18_sector_metric with a copy of the
+## shipped TrackImportLimits whose sector_outside_max_m is lost_distance and no waiver, so every "m outside sector"
+## FAIL line is a sample over lost_distance; "outside every sector" lines are counted apart. Groups by route, line
+## (centre / left / right) and sector. Run inside the Godot lock:
+##   godot --headless --path . -s res://build/diag069/i18_lost.gd
+
+const Compare = preload("res://tools/legacy_blend_compare.gd")
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Checks = preload("res://src/pipeline/track_checks.gd")
+
+
+func _init() -> void:
+	var tuning: CourseTuning = load("res://assets/data/core/course_tuning.tres") as CourseTuning
+	var limits: TrackImportLimits = (load(TrackImportLimits.CORE_PATH) as TrackImportLimits).duplicate()
+	print("I18LOST lost_distance %s m (CourseTuning), shipped sector_outside_max_m %s m, no waiver" % [tuning.lost_distance,
+			(load(TrackImportLimits.CORE_PATH) as TrackImportLimits).sector_outside_max_m])
+	limits.sector_outside_max_m = tuning.lost_distance
+	_castle(limits)
+	_dungeon(limits)
+	quit(0)
+
+
+func _castle(limits: TrackImportLimits) -> void:
+	var glb: String = "res://assets/tracks/core/castle_circuit/castle_circuit.glb"
+	var root: Node = Compare.load_glb(glb)
+	var ctx: Dictionary = _PostImport.load_context(glb)
+	var i2: Dictionary = _Checks.new_result()
+	ctx = _Baker.with_waivers(ctx, _Baker.track_id_of(root), i2)
+	var authoring: CourseAuthoring = _Baker.parse_authoring(root)
+	var data: TrackCollisionData = _Baker.parse_collision(root, ctx)
+	var probe: Dictionary = _BakeChecks.check_i11_probe(ctx, data, "")
+	var course: Dictionary = _BakeChecks.check_i15_course(ctx, authoring, probe["query"], data.movers, "")
+	print("I18LOST castle_circuit course from the .glb importer path (%s)" % ("built" if course["course"] != null else "NOT BUILT"))
+	_report("castle_circuit", limits, authoring, course["course"])
+	if probe["query"] != null:
+		probe["query"].dispose()
+	root.free()
+
+
+func _dungeon(limits: TrackImportLimits) -> void:
+	var track: String = "dungeon_depths"
+	var doc: Dictionary = Bake.load_doc(Bake.DEFAULT_IN.path_join("%s.json" % track))
+	var surfaces: SurfaceSet = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var baked: Bake.BakeResult = Bake.bake_doc(doc, surfaces, walls)
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
+	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, surfaces, null, track)
+	checked.query.dispose()
+	var course: CourseData = cb.result.course
+	var src: String = "the generator build"
+	if course == null:
+		course = load(Bake.DEFAULT_IN.path_join("%s_course.res" % track)) as CourseData
+		src = "build/legacy_tracks/dungeon_depths_course.res (the build refused)"
+	print("I18LOST dungeon_depths course from %s" % src)
+	_report(track, limits, cb.authoring, course)
+
+
+func _report(track: String, limits: TrackImportLimits, a: CourseAuthoring, course: CourseData) -> void:
+	var r: Dictionary = _BakeChecks.check_i18_sector_metric({_Checks.CTX_LIMITS: limits}, a, course, "")
+	print("I18LOST %s PASS-text %s" % [track, r[_Checks.PASS]])
+	for m in r[_Checks.NOT_ASSESSED]:
+		print("I18LOST %s NOT_ASSESSED %s" % [track, m])
+	var rx: RegEx = RegEx.create_from_string("^route (\\S+) line (\\S+) at \\(.*\\) \\(Blender\\): ([0-9.]+) m outside sector (\\S+)")
+	var groups: Dictionary = {}
+	var every: Dictionary = {}
+	var total: int = 0
+	for m: String in r[_Checks.FAIL]:
+		var mm: RegExMatch = rx.search(m)
+		if mm == null:
+			if m.contains("outside every sector"):
+				var k: String = "%s %s" % [m.get_slice(" ", 1), m.get_slice(" ", 3)]
+				every[k] = int(every.get(k, 0)) + 1
+			print("I18LOST %s OTHER %s" % [track, m])
+			continue
+		total += 1
+		var key: String = "route %s line %s" % [mm.get_string(1), mm.get_string(2)]
+		if not groups.has(key):
+			groups[key] = {"n": 0, "max": 0.0, "sectors": {}}
+		var g: Dictionary = groups[key]
+		g["n"] += 1
+		g["max"] = maxf(g["max"], float(mm.get_string(3)))
+		g["sectors"][mm.get_string(4)] = int(g["sectors"].get(mm.get_string(4), 0)) + 1
+		print("I18LOST %s SAMPLE %s" % [track, m])
+	var keys: Array = groups.keys()
+	keys.sort()
+	for k in keys:
+		var g: Dictionary = groups[k]
+		var secs: Array = g["sectors"].keys()
+		secs.sort_custom(func(x: String, y: String) -> bool: return int(x.get_slice(">", 0)) < int(y.get_slice(">", 0)))
+		var parts: PackedStringArray = PackedStringArray()
+		for s in secs:
+			parts.append("%s x%d" % [s, g["sectors"][s]])
+		print("I18LOST %s GROUP %s: %d samples over %s m, max %.3f m, sectors %s" % [track, k, g["n"], limits.sector_outside_max_m, g["max"], ", ".join(parts)])
+	for k in every:
+		print("I18LOST %s GROUP %s: %d samples outside every sector" % [track, k, every[k]])
+	print("I18LOST %s TOTAL %d samples more than %s m outside their sector, %d outside every sector" % [track, total, limits.sector_outside_max_m, every.values().reduce(func(x, y): return x + y, 0)])

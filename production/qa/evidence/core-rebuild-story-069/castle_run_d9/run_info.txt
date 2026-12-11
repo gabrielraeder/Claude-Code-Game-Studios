@@ -1,0 +1,10 @@
+# run_of_record 2026-12-11 05:08:37 HEAD 37d6d308c8d7a886cde438ff2d0e7dd98a66b5be
+ M tests/integration/course/course_fixture_docs.gd
+ M tests/integration/course/generator_course_equivalence_test.gd
+ M tests/unit/pipeline/legacy_blend_source_test.gd
+ M tools/blender/legacy_to_blend.py
+ M tools/course_equivalence.gd
+ M tools/legacy_blend_compare.gd
+ M tools/legacy_blend_source.gd
+ M tools/parity/parity_config.json
+?? art_src/tracks/castle_circuit.blend1

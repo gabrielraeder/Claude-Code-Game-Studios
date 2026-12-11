@@ -40,10 +40,17 @@ const Bake = preload("res://tools/legacy_test_bake.gd")
 ## Blend-source format name and version; bumped on any change of the document's shape. A format number, not tuning.
 const FORMAT_NAME: String = "dogworks-legacy-blend-source"
 ## v2 (story 069 AC3): a wall entry may carry "mesh", the Blender wall mesh name (default "walls_<wall>").
-const FORMAT_VERSION: int = 2
+## v3 (story 069 D9): "slope_wall_tris" and "slope_walls", and a wall entry "walls_standard_slope" (I16 slope faces).
+const FORMAT_VERSION: int = 3
 ## Suffix of the wall mesh that holds a wall attribute's I9-FAIL triangles (story 069 AC3, ADR-0005 I9 v3.4: Castle's
 ## "walls_standard_wide", the mesh the legacy waiver names). A mesh name, not tuning.
 const WIDE_SUFFIX: String = "_wide"
+## Wall attribute and mesh suffix of the ground triangles the importer's I16 slope clause FAILs (story 069, decision D9:
+## "the blend source moves that one face to the wall layer"; Castle's triangle 29231). "standard" is the default wall
+## attribute (story 069 own call: D9 names the layer, not the attribute). Names, not tuning.
+const SLOPE_WALL: String = "standard"
+const SLOPE_SUFFIX: String = "_slope"
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
 const _ImportBake = preload("res://src/pipeline/track_checks_bake.gd")
 const _ImportChecks = preload("res://src/pipeline/track_checks.gd")
 const DEFAULT_TRACK: String = "castle_circuit"
@@ -102,8 +109,12 @@ func _run() -> int:
 	var settings: CourseBuildSettings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
 	if settings == null:
 		return _fail("the core CourseBuildSettings does not load (%s)" % CourseBuildSettings.CORE_PATH)
+	# The I16 slope verdict's max_step_up: the import's own (smallest probe_lift of the shipped vehicles).
+	var step: float = _ImportBake.max_step_up({_ImportBake.CTX_VEHICLES: _PostImport.load_vehicles()})
+	if not (step >= 0.0):
+		return _fail("no shipped vehicle loads, so the I16 slope clause's max_step_up is unknown")
 	var problem: String = build_source(source, track, json_path, baked.data, cb.authoring, surfaces, walls, limits.degenerate_area_m2,
-			limits, settings.sample_spacing_m)
+			limits, settings.sample_spacing_m, cb.result.course, settings, step)
 	if not problem.is_empty():
 		return _fail(problem)
 	var text: String = JSON.stringify(source, "", true, true)
@@ -127,9 +138,13 @@ func _run() -> int:
 	err = ResourceSaver.save(baked.data, collision_path)
 	if err != OK:
 		return _fail("cannot save %s (error %d)" % [collision_path, err])
-	print("BLEND_SOURCE WRITTEN %s ground_tris=%d visual_vertical_tris=%d wall_tris=%d wide_wall_tris=%d movers=%d gates=%d respawns=%d routes=%d course=%s" % [out_path,
-			int(baked.data.ground_faces.size() / 3.0) - int(source["visual_vertical_tris"]), int(source["visual_vertical_tris"]),
-			_wall_tris(baked.data), int(source["wide_wall_tris"]), baked.data.movers.size(), cb.authoring.gates.size(),
+	for moved: Dictionary in source["slope_walls"]:
+		print("BLEND_SOURCE SLOPE_WALL %s ground triangle %d (%s) at %s (Blender): route %s sample %d of the generator course -> mesh walls_%s%s" % [track,
+				int(moved["ground_index"]), moved["surface"], moved["blender"], moved["route"], int(moved["sample"]), SLOPE_WALL, SLOPE_SUFFIX])
+	print("BLEND_SOURCE WRITTEN %s ground_tris=%d visual_vertical_tris=%d wall_tris=%d wide_wall_tris=%d slope_wall_tris=%d movers=%d gates=%d respawns=%d routes=%d course=%s" % [out_path,
+			int(baked.data.ground_faces.size() / 3.0) - int(source["visual_vertical_tris"]) - int(source["slope_wall_tris"]), int(source["visual_vertical_tris"]),
+			_wall_tris(baked.data) + int(source["slope_wall_tris"]), int(source["wide_wall_tris"]), int(source["slope_wall_tris"]),
+			baked.data.movers.size(), cb.authoring.gates.size(),
 			cb.authoring.respawns.size(), cb.authoring.routes.size(), ProjectSettings.globalize_path(course_path)])
 	return 0
 
@@ -143,8 +158,15 @@ func _run() -> int:
 ## [param spacing] as I9 densifies them) FAILs go to a second entry of the same wall attribute with "mesh"
 ## "walls_<wall>_wide"; "wide_wall_tris" counts them. The collision is unchanged triangle for triangle: same
 ## triangles, same attribute, only the Blender mesh differs.
+## With [param limits], [param course] (the generator CourseData), [param settings] and [param step] (max_step_up,
+## >= 0) as well (story 069 D9), each non-vertical ground triangle that the importer's own I16 slope verdict
+## (track_checks_bake.gd slope_fail_at, called, not copied) FAILs leaves the ground: it goes, corners and winding
+## unchanged, to the wall entry {"wall": SLOPE_WALL, "mesh": "walls_<SLOPE_WALL>_slope"}; "slope_wall_tris" counts
+## them and "slope_walls" lists each (surface, ground index, the 9 floats, route and sample of the verdict), the list
+## tools/legacy_blend_compare.gd accepts as the only ground-to-wall difference from the generator bake.
 static func build_source(out: Dictionary, track: String, json_path: String, data: TrackCollisionData, a: CourseAuthoring,
-		surfaces: SurfaceSet, walls: WallAttrSet, min_area: float, limits: TrackImportLimits = null, spacing: float = 0.0) -> String:
+		surfaces: SurfaceSet, walls: WallAttrSet, min_area: float, limits: TrackImportLimits = null, spacing: float = 0.0,
+		course: CourseData = null, settings: CourseBuildSettings = null, step: float = -1.0) -> String:
 	out["format"] = FORMAT_NAME
 	out["version"] = FORMAT_VERSION
 	out["track_id"] = track
@@ -156,6 +178,13 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 	var vertical: Dictionary = {}
 	var vertical_order: PackedStringArray = PackedStringArray()
 	var vertical_count: int = 0
+	var slope_on: bool = limits != null and course != null and settings != null and step >= 0.0
+	if slope_on and _wall_attr_named(walls, SLOPE_WALL) == null:
+		return "the I16 slope wall attribute '%s' is not in the core WallAttrSet" % SLOPE_WALL
+	var slope_buckets: Dictionary = _ImportBake.slope_buckets(course, settings.lateral_scan_range_m) if slope_on else {}
+	var cos_limit: float = cos(deg_to_rad(limits.ground_max_slope_deg)) if slope_on else 1.0
+	var slope_tris: PackedFloat64Array = PackedFloat64Array()
+	var slope_list: Array = []
 	for t in data.surface_of_face.size():
 		var kind: String = _surface_name(surfaces, data.surface_of_face[t])
 		if kind.is_empty():
@@ -170,6 +199,15 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 				return "ground triangle %d (%s) at %s (Godot) faces down (normal.y %.6f): a winding fault, not a vertical face" % [t, kind, (fa + fb + fc) / 3.0, nrm.normalized().y]
 			is_vertical = true
 			vertical_count += 1
+		if slope_on and not is_vertical:
+			var at: Vector2i = _ImportBake.slope_fail_at(course, slope_buckets, settings, cos_limit, step, fa, fb, fc)
+			if at.x >= 0:
+				var nine: PackedFloat64Array = PackedFloat64Array([fa.x, fa.y, fa.z, fb.x, fb.y, fb.z, fc.x, fc.y, fc.z])
+				slope_tris.append_array(nine)
+				var mid: Vector3 = (fa + fb + fc) / 3.0
+				slope_list.append({"surface": kind, "wall": SLOPE_WALL, "ground_index": t, "tri": Array(nine), "route": String(course.routes[at.x].id),
+						"sample": at.y, "blender": "(%.3f, %.3f, %.3f)" % [mid.x, -mid.z, mid.y]})
+				continue
 		var bucket: Dictionary = vertical if is_vertical else by_surface  # shared by reference
 		if not bucket.has(kind):
 			bucket[kind] = PackedFloat64Array()
@@ -218,8 +256,12 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 			wide_by_wall[String(attr.name)] = wide
 	for wall: String in wide_by_wall:
 		wall_list.append({"wall": wall, "mesh": "walls_%s%s" % [wall, WIDE_SUFFIX], "tris": Array(wide_by_wall[wall])})
+	if not slope_tris.is_empty():
+		wall_list.append({"wall": SLOPE_WALL, "mesh": "walls_%s%s" % [SLOPE_WALL, SLOPE_SUFFIX], "tris": Array(slope_tris)})
 	out["walls"] = wall_list
 	out["wide_wall_tris"] = wide_count
+	out["slope_wall_tris"] = slope_list.size()
+	out["slope_walls"] = slope_list
 	var probe_kind: String = _surface_name(surfaces, data.probe_surface_id)
 	if probe_kind.is_empty():
 		return "probe surface id %d is not in the core SurfaceSet" % data.probe_surface_id
@@ -321,6 +363,13 @@ static func _surface_name(surfaces: SurfaceSet, id: int) -> String:
 static func _wall_attr(walls: WallAttrSet, id: int) -> WallAttr:
 	for w in walls.attrs:
 		if w.id == id:
+			return w
+	return null
+
+
+static func _wall_attr_named(walls: WallAttrSet, wall_name: String) -> WallAttr:
+	for w in walls.attrs:
+		if String(w.name) == wall_name:
 			return w
 	return null
 

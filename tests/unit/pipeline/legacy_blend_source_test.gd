@@ -221,3 +221,167 @@ func test_wall_facing_the_route_stays_in_its_mesh() -> void:
 	assert_int(int(out["wide_wall_tris"])).is_equal(0)
 	assert_int(out["walls"].size()).is_equal(1)
 	assert_bool(out["walls"][0].has("mesh")).is_false()
+
+
+# --- story 069 D9: the I16 slope face to the wall layer -------------------------------------------------------
+
+const Compare = preload("res://tools/legacy_blend_compare.gd")
+## max_step_up passed to build_source (the shipped probe_lift is 0.5 m); the boundary under test, so the number is
+## the point: the steep fixture faces are 1.0 m (over it) and 0.3 m (under it) tall.
+const STEP: float = 0.5
+## Fixture route: main along +x at y 0, a sample every metre, 5 m half widths.
+const ROUTE_SAMPLES: int = 11
+const HALF_WIDTH: float = 5.0
+## Steep (45 deg), 1 m tall, up-facing triangle whose vertex a sits on sample 4 of the fixture route.
+const STEEP_IN: Array[Vector3] = [Vector3(4, 0, -1), Vector3(5, 1, 0), Vector3(4, 0, 1)]
+## The same shape 0.3 m tall (a kerb: steep but under a step).
+const KERB: Array[Vector3] = [Vector3(6, 0, -1), Vector3(6.3, 0.3, 0), Vector3(6, 0, 1)]
+## The steep 1 m face 20 m to the side of the route (outside its 5 m corridor).
+const STEEP_OUT: Array[Vector3] = [Vector3(4, 0, 19), Vector3(5, 1, 20), Vector3(4, 0, 21)]
+
+
+func _slope_course() -> CourseData:
+	var c: CourseData = CourseData.new()
+	var r: CourseRoute = CourseRoute.new()
+	r.id = &"main"
+	r.kind = CourseRoute.KIND_MAIN
+	r.spacing = 1.0
+	for i in ROUTE_SAMPLES:
+		r.pos.append(Vector3(i, 0, 0))
+		r.tangent.append(Vector3.RIGHT)
+		r.up.append(Vector3.UP)
+		r.half_left.append(HALF_WIDTH)
+		r.half_right.append(HALF_WIDTH)
+	c.routes.append(r)
+	return c
+
+
+## _data() plus [param faces] (each an up-facing road triangle).
+func _slope_data(faces: Array) -> TrackCollisionData:
+	var d: TrackCollisionData = _data()
+	for f: Array in faces:
+		_add_ground(d, f[0], f[1], f[2], ROAD_ID)
+	return d
+
+
+func _slope_build(d: TrackCollisionData, with_slope: bool) -> Array:
+	var out: Dictionary = {}
+	var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
+	var settings: CourseBuildSettings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+	var problem: String
+	if with_slope:
+		problem = Source.build_source(out, "unit_track", "res://build/legacy_tracks/absent.json", d, _authoring(), _surfaces(), _walls(),
+				MIN_AREA, limits, SPACING, _slope_course(), settings, STEP)
+	else:
+		problem = Source.build_source(out, "unit_track", "res://build/legacy_tracks/absent.json", d, _authoring(), _surfaces(), _walls(),
+				MIN_AREA, limits, SPACING)
+	return [problem, out]
+
+
+func _nine(f: Array) -> Array:
+	return [float(f[0].x), float(f[0].y), float(f[0].z), float(f[1].x), float(f[1].y), float(f[1].z), float(f[2].x), float(f[2].y), float(f[2].z)]
+
+
+func test_steep_tall_ground_face_in_a_route_corridor_moves_to_the_slope_wall_mesh() -> void:
+	# Arrange: ground 0 flat, 1 steep and tall in the corridor, 2 a kerb, 3 steep and tall outside the corridor.
+	var d: TrackCollisionData = _slope_data([STEEP_IN, KERB, STEEP_OUT])
+	# Act
+	var r: Array = _slope_build(d, true)
+	# Assert: exactly ground triangle 1 moves, corners and winding kept, to walls_standard_slope (wall standard).
+	assert_str(r[0]).is_empty()
+	var out: Dictionary = r[1]
+	assert_int(int(out["slope_wall_tris"])).is_equal(1)
+	var moved: Dictionary = out["slope_walls"][0]
+	assert_int(int(moved["ground_index"])).is_equal(1)
+	assert_str(moved["surface"]).is_equal("road")
+	assert_str(moved["wall"]).is_equal("standard")
+	assert_str(moved["route"]).is_equal("main")
+	assert_int(int(moved["sample"])).is_equal(4)
+	assert_array(moved["tri"]).is_equal(_nine(STEEP_IN))
+	var last: Dictionary = out["walls"][out["walls"].size() - 1]
+	assert_str(last["wall"]).is_equal("standard")
+	assert_str(last["mesh"]).is_equal("walls_standard_slope")
+	assert_array(last["tris"]).is_equal(_nine(STEEP_IN))
+	var ground: Array = out["ground"][0]["tris"]
+	assert_int(ground.size()).is_equal(27)
+	assert_array(ground.slice(9, 18)).is_equal(_nine(KERB))
+	assert_array(ground.slice(18, 27)).is_equal(_nine(STEEP_OUT))
+
+
+func test_without_the_slope_inputs_no_ground_face_moves() -> void:
+	var r: Array = _slope_build(_slope_data([STEEP_IN, KERB, STEEP_OUT]), false)
+	assert_str(r[0]).is_empty()
+	assert_int(int(r[1]["slope_wall_tris"])).is_equal(0)
+	assert_array(r[1]["slope_walls"]).is_empty()
+	assert_int(r[1]["ground"][0]["tris"].size()).is_equal(36)
+
+
+## A generator collision: _data() plus the steep face, both on the ground layer, and the one wall.
+func _gen() -> TrackCollisionData:
+	return _slope_data([STEEP_IN])
+
+
+## A package collision: the generator's ground except the faces at [param to_walls] (ground indices), which are
+## added to the wall layer as a second standard wall shape.
+func _package(gen: TrackCollisionData, to_walls: Array) -> TrackCollisionData:
+	var d: TrackCollisionData = TrackCollisionData.new()
+	var extra: PackedVector3Array = PackedVector3Array()
+	for t in gen.surface_of_face.size():
+		var f: PackedVector3Array = gen.ground_faces.slice(t * 3, t * 3 + 3)
+		if t in to_walls:
+			extra.append_array(f)
+		else:
+			d.ground_faces.append_array(f)
+			d.surface_of_face.append(gen.surface_of_face[t])
+	d.wall_faces = gen.wall_faces.duplicate()
+	d.wall_attr_ids = gen.wall_attr_ids.duplicate()
+	if not extra.is_empty():
+		d.wall_faces.append(extra)
+		d.wall_attr_ids.append(WALL_ID)
+	return d
+
+
+func _compare_line(gen: TrackCollisionData, data: TrackCollisionData, source: Dictionary) -> String:
+	var lines: PackedStringArray = PackedStringArray()
+	Compare.compare_collision_vs_generator(gen, data, source, lines, {})
+	assert_int(lines.size()).is_equal(1)
+	return lines[0]
+
+
+func _moved_source() -> Dictionary:
+	return {"slope_walls": [{"surface": "road", "wall": "standard", "ground_index": 1, "tri": _nine(STEEP_IN)}]}
+
+
+func test_compare_accepts_exactly_the_listed_moved_face() -> void:
+	var gen: TrackCollisionData = _gen()
+	var line: String = _compare_line(gen, _package(gen, [1]), _moved_source())
+	assert_str(line).starts_with("PASS compare.collision_vs_generator the generator bake's 3 triangles (ground 2, walls 1) == the package's 3 ground + wall triangles + 0 Visual vertical faces")
+	assert_str(line).contains("; 0 unmatched, 0 generator triangles left over; 1 generator ground faces expected on the wall layer")
+
+
+func test_compare_fails_a_moved_face_the_blend_source_does_not_list() -> void:
+	var gen: TrackCollisionData = _gen()
+	assert_str(_compare_line(gen, _package(gen, [1]), {})).starts_with("FAIL compare.collision_vs_generator")
+
+
+func test_compare_fails_a_planted_extra_moved_face_beside_the_listed_one() -> void:
+	# Arrange: the package also moves the flat ground triangle 0, which slope_walls does not list.
+	var gen: TrackCollisionData = _gen()
+	# Act
+	var line: String = _compare_line(gen, _package(gen, [0, 1]), _moved_source())
+	# Assert
+	assert_str(line).starts_with("FAIL compare.collision_vs_generator")
+	assert_str(line).contains("1 unmatched")
+
+
+func test_compare_fails_a_listed_face_the_package_left_on_the_ground() -> void:
+	var gen: TrackCollisionData = _gen()
+	assert_str(_compare_line(gen, _package(gen, []), _moved_source())).starts_with("FAIL compare.collision_vs_generator")
+
+
+func test_compare_fails_a_listed_face_that_is_not_a_generator_ground_face() -> void:
+	var gen: TrackCollisionData = _gen()
+	var source: Dictionary = {"slope_walls": [{"surface": "road", "wall": "standard", "ground_index": 9, "tri": _nine(KERB)}]}
+	var line: String = _compare_line(gen, _package(gen, []), source)
+	assert_str(line).starts_with("FAIL compare.collision_vs_generator")
+	assert_str(line).contains("is not a generator ground face")

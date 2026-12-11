@@ -402,6 +402,7 @@ static func compare_collision_vs_generator(gen: TrackCollisionData, data: TrackC
 	var pool: Dictionary = {}
 	_pool_collision(pool, gen, false, [])
 	var unmatched: Array = []
+	var moved: int = accept_moved_faces(pool, source, unmatched)
 	var matched: int = _pool_collision(pool, data, true, unmatched)
 	var visual: int = 0
 	for v: Dictionary in source.get("visual", []):
@@ -417,9 +418,30 @@ static func compare_collision_vs_generator(gen: TrackCollisionData, data: TrackC
 	var gen_tris: int = gen.surface_of_face.size() + _wall_tri_count(gen)
 	measured["generator_tris"] = gen_tris
 	measured["generator_ground_tris"] = gen.surface_of_face.size()
-	lines.append(("PASS" if unmatched.is_empty() and left == 0 else "FAIL") + " compare.collision_vs_generator the generator bake's %d triangles (ground %d, walls %d) == the package's %d ground + wall triangles + %d Visual vertical faces, triangle for triangle (float32 corners, winding, surface / wall name); %d unmatched%s, %d generator triangles left over"
+	lines.append(("PASS" if unmatched.is_empty() and left == 0 else "FAIL") + " compare.collision_vs_generator the generator bake's %d triangles (ground %d, walls %d) == the package's %d ground + wall triangles + %d Visual vertical faces, triangle for triangle (float32 corners, winding, surface / wall name); %d unmatched%s, %d generator triangles left over; %d generator ground faces expected on the wall layer (the blend source's slope_walls, I16 slope, story 069 D9)"
 			% [gen_tris, gen.surface_of_face.size(), _wall_tri_count(gen), matched, visual, unmatched.size(),
-			"" if unmatched.is_empty() else " (first: " + ", ".join(PackedStringArray(unmatched.slice(0, 3))) + ")", left])
+			"" if unmatched.is_empty() else " (first: " + ", ".join(PackedStringArray(unmatched.slice(0, 3))) + ")", left, moved])
+
+
+## Story 069 D9: re-tags in [param pool] (the generator bake's triangles) each face of the blend source's
+## "slope_walls" list from ground "g:<surface>" to wall "w:<wall>", corners and winding unchanged, so the package is
+## expected to hold exactly those faces on the wall layer and nothing else moved. A listed face that is not a
+## generator ground face of that surface goes to [param unmatched] (the compare FAILs). Returns how many moved.
+static func accept_moved_faces(pool: Dictionary, source: Dictionary, unmatched: Array) -> int:
+	var moved: int = 0
+	for m: Dictionary in source.get("slope_walls", []):
+		var tri: Array = m.get("tri", [])
+		if tri.size() != 9:
+			unmatched.append("slope_walls entry %s has %d numbers, not 9" % [m.get("ground_index", "?"), tri.size()])
+			continue
+		var f: PackedVector3Array = PackedVector3Array([Vector3(tri[0], tri[1], tri[2]), Vector3(tri[3], tri[4], tri[5]),
+				Vector3(tri[6], tri[7], tri[8])])
+		if _pool_put_or_take(pool, "g:" + String(m.get("surface", "")), f, true, []) == 0:
+			unmatched.append("slope_walls %s %s is not a generator ground face" % [m.get("surface", ""), f])
+			continue
+		_pool_put_or_take(pool, "w:" + String(m.get("wall", "")), f, false, [])
+		moved += 1
+	return moved
 
 
 ## Adds ([param take] false) or takes every ground and wall triangle of [param d] to / from [param pool]; returns how

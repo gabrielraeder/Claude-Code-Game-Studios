@@ -1,0 +1,504 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://build/diag069/castle_laps_on_castle_test.gd
+  res://build/diag069/castle_laps_on_castle_test.gd > test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance FAILED 4ms
+  Report:
+  no autopilot profile for TRACK castle_circuit: add its entry to race_autopilot.gd PROFILES	at '_has_profile' in res://build/diag069/castle_laps_on_castle_test.gd:95
+	at 'test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance' in res://build/diag069/castle_laps_on_castle_test.gd:150
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_each_shortcut_driven_by_a_scripted_line_counts_the_lap STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_each_shortcut_driven_by_a_scripted_line_counts_the_lap FAILED 4ms
+  Report:
+  not written: needs Castle Circuit's branch routes (story 042)	at 'test_each_shortcut_driven_by_a_scripted_line_counts_the_lap' in res://build/diag069/castle_laps_on_castle_test.gd:162
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_scripted_infield_cut_earns_no_lap STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_scripted_infield_cut_earns_no_lap FAILED 4ms
+  Report:
+  not written: needs Castle Circuit's key groups and infield (story 042)	at 'test_scripted_infield_cut_earns_no_lap' in res://build/diag069/castle_laps_on_castle_test.gd:166
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_failed_speed_gated_jump_respawns_on_main STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_failed_speed_gated_jump_respawns_on_main PASSED 0ms
+  Report:
+  This test is skipped!
+  Reason: 'OPEN (Course Data AC15): the test track has no speed-gated area and Track Hazards (gate_sink) is not built'
+
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event PASSED 0ms
+  Report:
+  This test is skipped!
+  Reason: 'OPEN (story 032 note): needs key groups; on the test track (key_groups = []) the crossing after the gate-0 wrapped respawn is valid. Native labels it REFUSED_WRAP (story 051 part 2)'
+
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged FAILED 4ms
+  Report:
+  no autopilot profile for TRACK castle_circuit: add its entry to race_autopilot.gd PROFILES	at '_has_profile' in res://build/diag069/castle_laps_on_castle_test.gd:95
+	at 'test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged' in res://build/diag069/castle_laps_on_castle_test.gd:203
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_run_really_drives_the_reflected_line STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_run_really_drives_the_reflected_line FAILED 4ms
+  Report:
+  no autopilot profile for TRACK castle_circuit: add its entry to race_autopilot.gd PROFILES	at '_has_profile' in res://build/diag069/castle_laps_on_castle_test.gd:95
+	at 'test_mirrored_run_really_drives_the_reflected_line' in res://build/diag069/castle_laps_on_castle_test.gd:223
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_shortcut_counts_the_lap STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_shortcut_counts_the_lap FAILED 4ms
+  Report:
+  not written: needs Castle Circuit's branch routes, mirrored (story 042)	at 'test_mirrored_shortcut_counts_the_lap' in res://build/diag069/castle_laps_on_castle_test.gd:244
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_infield_cut_earns_no_lap STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_infield_cut_earns_no_lap FAILED 4ms
+  Report:
+  not written: needs Castle Circuit's key groups and infield, mirrored (story 042)	at 'test_mirrored_infield_cut_earns_no_lap' in res://build/diag069/castle_laps_on_castle_test.gd:248
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_ranking_orders_the_twelve_karts_every_tick STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_ranking_orders_the_twelve_karts_every_tick FAILED 4ms
+  Report:
+  no autopilot profile for TRACK castle_circuit: add its entry to race_autopilot.gd PROFILES	at '_has_profile' in res://build/diag069/castle_laps_on_castle_test.gd:95
+	at 'test_ranking_orders_the_twelve_karts_every_tick' in res://build/diag069/castle_laps_on_castle_test.gd:286
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_remote_slot_lap_comes_from_its_drawn_pose_progress_and_ranks_by_it STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_remote_slot_lap_comes_from_its_drawn_pose_progress_and_ranks_by_it FAILED 5ms
+  Report:
+  no autopilot profile for TRACK castle_circuit: add its entry to race_autopilot.gd PROFILES	at '_has_profile' in res://build/diag069/castle_laps_on_castle_test.gd:95
+	at 'test_remote_slot_lap_comes_from_its_drawn_pose_progress_and_ranks_by_it' in res://build/diag069/castle_laps_on_castle_test.gd:347
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_higher_lap_ranks_first_when_its_distance_is_smaller STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_higher_lap_ranks_first_when_its_distance_is_smaller PASSED 169ms
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_course_race_of_thirteen_slots_is_refused STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_course_race_of_thirteen_slots_is_refused PASSED 183ms
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_race_logic_stage_p95_stays_under_the_gross_ceiling STARTED
+  res://build/diag069/castle_laps_on_castle_test.gd > test_race_logic_stage_p95_stays_under_the_gross_ceiling FAILED 4ms
+  Report:
+  no autopilot profile for TRACK castle_circuit: add its entry to race_autopilot.gd PROFILES	at '_has_profile' in res://build/diag069/castle_laps_on_castle_test.gd:95
+	at 'test_race_logic_stage_p95_stays_under_the_gross_ceiling' in res://build/diag069/castle_laps_on_castle_test.gd:457
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag STARTED
+RACE051_FALL mirror=false override={  } fall_at=-1 respawn_at=-1
+  res://build/diag069/castle_laps_on_castle_test.gd > test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag FAILED 286ms
+  Report:
+  the kart never fell	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:577
+	at 'test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag' in res://build/diag069/castle_laps_on_castle_test.gd:613  the kart never respawned	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:578
+	at 'test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag' in res://build/diag069/castle_laps_on_castle_test.gd:613
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn STARTED
+RACE051_FALL mirror=true override={  } fall_at=-1 respawn_at=-1
+  res://build/diag069/castle_laps_on_castle_test.gd > test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn FAILED 242ms
+  Report:
+  the kart never fell	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:577
+	at 'test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn' in res://build/diag069/castle_laps_on_castle_test.gd:617  the kart never respawned	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:578
+	at 'test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn' in res://build/diag069/castle_laps_on_castle_test.gd:617
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_airtime_off_course_over_fall_respawn_time_starts_the_fall STARTED
+RACE051_FALL mirror=false override={ "fall_respawn_depth": 1000.0 } fall_at=-1 respawn_at=-1
+  res://build/diag069/castle_laps_on_castle_test.gd > test_airtime_off_course_over_fall_respawn_time_starts_the_fall FAILED 231ms
+  Report:
+  the kart never fell	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:577
+	at 'test_airtime_off_course_over_fall_respawn_time_starts_the_fall' in res://build/diag069/castle_laps_on_castle_test.gd:623  the kart never respawned	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:578
+	at 'test_airtime_off_course_over_fall_respawn_time_starts_the_fall' in res://build/diag069/castle_laps_on_castle_test.gd:623
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_depth_trigger_runs_only_off_course STARTED
+RACE051_DEPTH placed_at=210 fall_at=243 deep_on_course_ticks=32
+  res://build/diag069/castle_laps_on_castle_test.gd > test_depth_trigger_runs_only_off_course PASSED 140ms
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport STARTED
+RACE051_FALL mirror=false override={ "fall_floor_y": -1000.0 } fall_at=-1 respawn_at=-1
+  res://build/diag069/castle_laps_on_castle_test.gd > test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport FAILED 223ms
+  Report:
+  the kart never fell	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:577
+	at 'test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport' in res://build/diag069/castle_laps_on_castle_test.gd:674  the kart never respawned	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:578
+	at 'test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport' in res://build/diag069/castle_laps_on_castle_test.gd:674
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_kart_already_below_fall_floor_y_holds_its_height_while_falling STARTED
+RACE051_FALL mirror=false override={  } fall_at=-1 respawn_at=-1
+  res://build/diag069/castle_laps_on_castle_test.gd > test_kart_already_below_fall_floor_y_holds_its_height_while_falling FAILED 224ms
+  Report:
+  the kart never fell	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:577
+	at 'test_kart_already_below_fall_floor_y_holds_its_height_while_falling' in res://build/diag069/castle_laps_on_castle_test.gd:704  the kart never respawned	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:578
+	at 'test_kart_already_below_fall_floor_y_holds_its_height_while_falling' in res://build/diag069/castle_laps_on_castle_test.gd:704
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn STARTED
+RACE051_FALL mirror=false override={  } fall_at=-1 respawn_at=-1
+  res://build/diag069/castle_laps_on_castle_test.gd > test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn FAILED 224ms
+  Report:
+  the kart never fell	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:577
+	at 'test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn' in res://build/diag069/castle_laps_on_castle_test.gd:717  the kart never respawned	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:578
+	at 'test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn' in res://build/diag069/castle_laps_on_castle_test.gd:717
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_prog_flag_bits_are_one_tick_edges STARTED
+RACE051_FALL mirror=false override={  } fall_at=-1 respawn_at=-1
+SCRIPT ERROR: Assertion failed: RaceAutopilot: gains must be a PROFILES entry (profile(track))
+   at: _init (res://tests/integration/race/race_autopilot.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://tests/integration/race/race_autopilot.gd:54)
+       [1] _pilot (res://build/diag069/castle_laps_on_castle_test.gd:101)
+       [2] _finish_run (res://build/diag069/castle_laps_on_castle_test.gd:758)
+       [3] test_prog_flag_bits_are_one_tick_edges (res://build/diag069/castle_laps_on_castle_test.gd:740)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+RACE051_FINISH laps=1 finish_at=-1 ticks=24000 end_speed=-0.000309
+  res://build/diag069/castle_laps_on_castle_test.gd > test_prog_flag_bits_are_one_tick_edges FAILED 1s 788ms
+  Report:
+  Godot Runtime Error !
+  'Assertion failed: RaceAutopilot: gains must be a PROFILES entry (profile(track))'	at '_init' in res://tests/integration/race/race_autopilot.gd:54
+	at '_pilot' in res://build/diag069/castle_laps_on_castle_test.gd:101
+	at '_finish_run' in res://build/diag069/castle_laps_on_castle_test.gd:758
+	at 'test_prog_flag_bits_are_one_tick_edges' in res://build/diag069/castle_laps_on_castle_test.gd:740  the kart never fell	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:577
+	at 'test_prog_flag_bits_are_one_tick_edges' in res://build/diag069/castle_laps_on_castle_test.gd:734  the kart never respawned	at '_fall_run' in res://build/diag069/castle_laps_on_castle_test.gd:578
+	at 'test_prog_flag_bits_are_one_tick_edges' in res://build/diag069/castle_laps_on_castle_test.gd:734  slot 0 never finished	at '_finish_run' in res://build/diag069/castle_laps_on_castle_test.gd:770
+	at 'test_prog_flag_bits_are_one_tick_edges' in res://build/diag069/castle_laps_on_castle_test.gd:740  Expecting:
+ 2
+ but was
+ 0	at 'test_prog_flag_bits_are_one_tick_edges' in res://build/diag069/castle_laps_on_castle_test.gd:750
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop STARTED
+SCRIPT ERROR: Assertion failed: RaceAutopilot: gains must be a PROFILES entry (profile(track))
+   at: _init (res://tests/integration/race/race_autopilot.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://tests/integration/race/race_autopilot.gd:54)
+       [1] _pilot (res://build/diag069/castle_laps_on_castle_test.gd:101)
+       [2] _finish_run (res://build/diag069/castle_laps_on_castle_test.gd:758)
+       [3] test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop (res://build/diag069/castle_laps_on_castle_test.gd:776)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+RACE051_FINISH laps=0 finish_at=-1 ticks=24000 end_speed=-0.000309
+  res://build/diag069/castle_laps_on_castle_test.gd > test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop FAILED 1s 76ms
+  Report:
+  Godot Runtime Error !
+  'Assertion failed: RaceAutopilot: gains must be a PROFILES entry (profile(track))'	at '_init' in res://tests/integration/race/race_autopilot.gd:54
+	at '_pilot' in res://build/diag069/castle_laps_on_castle_test.gd:101
+	at '_finish_run' in res://build/diag069/castle_laps_on_castle_test.gd:758
+	at 'test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop' in res://build/diag069/castle_laps_on_castle_test.gd:776  slot 0 never finished	at '_finish_run' in res://build/diag069/castle_laps_on_castle_test.gd:770
+	at 'test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop' in res://build/diag069/castle_laps_on_castle_test.gd:776
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap STARTED
+SCRIPT ERROR: Assertion failed: RaceAutopilot: gains must be a PROFILES entry (profile(track))
+   at: _init (res://tests/integration/race/race_autopilot.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://tests/integration/race/race_autopilot.gd:54)
+       [1] _pilot (res://build/diag069/castle_laps_on_castle_test.gd:101)
+       [2] test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap (res://build/diag069/castle_laps_on_castle_test.gd:807)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Invalid assignment of index '1' (on base: 'PackedInt32Array') with value of type 'int'.
+   at: test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap (res://build/diag069/castle_laps_on_castle_test.gd:809)
+   GDScript backtrace (most recent call first):
+       [0] test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap (res://build/diag069/castle_laps_on_castle_test.gd:809)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://build/diag069/castle_laps_on_castle_test.gd > test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap FAILED 141ms
+  Report:
+  Godot Runtime Error !
+  'Assertion failed: RaceAutopilot: gains must be a PROFILES entry (profile(track))'	at '_init' in res://tests/integration/race/race_autopilot.gd:54
+	at '_pilot' in res://build/diag069/castle_laps_on_castle_test.gd:101
+	at 'test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap' in res://build/diag069/castle_laps_on_castle_test.gd:807  Godot Runtime Error !
+  'Invalid assignment of index '1' (on base: 'PackedInt32Array') with value of type 'int'.'	at 'test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap' in res://build/diag069/castle_laps_on_castle_test.gd:809
+
+  res://build/diag069/castle_laps_on_castle_test.gd > test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key STARTED
+ERROR: RaceSim.configure_respawn: missing key 'fall_respawn_time'
+   at: godot::RaceSim::configure_respawn (src\race\race_sim.cpp:1645)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:849)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_respawn: unknown key 'fall_depth'
+   at: godot::RaceSim::configure_respawn (src\race\race_sim.cpp:1645)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:849)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_respawn: 'schema_version' is not an int
+   at: godot::RaceSim::configure_respawn (src\race\race_sim.cpp:1645)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:849)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_respawn: 'schema_version' is 2, expected 1
+   at: godot::RaceSim::configure_respawn (src\race\race_sim.cpp:1645)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:849)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_respawn: 'fall_respawn_delay' is not a float
+   at: godot::RaceSim::configure_respawn (src\race\race_sim.cpp:1645)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:849)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_respawn: 'fall_respawn_depth' must be > 0
+   at: godot::RaceSim::configure_respawn (src\race\race_sim.cpp:1645)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:849)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_respawn: 'respawn_speed_frac' must be >= 0
+   at: godot::RaceSim::configure_respawn (src\race\race_sim.cpp:1645)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:849)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_respawn: 'fall_floor_y' is not finite
+   at: godot::RaceSim::configure_respawn (src\race\race_sim.cpp:1645)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:849)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_laps: 'lap_count' is 0, must be 1..254
+   at: godot::RaceSim::configure_laps (src\race\race_sim.cpp:1662)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:851)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.configure_laps: 'lap_count' is 255, must be 1..254
+   at: godot::RaceSim::configure_laps (src\race\race_sim.cpp:1662)
+   GDScript backtrace (most recent call first):
+       [0] test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key (res://build/diag069/castle_laps_on_castle_test.gd:852)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://build/diag069/castle_laps_on_castle_test.gd > test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key PASSED 154ms
+
+Statistics: 25 test cases | 4 errors | 27 failures | 0 flaky | 2 skipped | 0 orphans | FAILED 6s 83ms
+
+
+Overall Summary: 25 test cases | 4 errors | 27 failures | 0 flaky | 2 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (23/25), 2 skipped
+Total execution time: 6s 83ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1990/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_1990/index.html
+Exit code: 100
+Run dispose test resources
+gdunit exit 100

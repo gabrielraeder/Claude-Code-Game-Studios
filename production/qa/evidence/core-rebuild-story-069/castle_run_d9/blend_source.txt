@@ -1,0 +1,32 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+BLEND_SOURCE baked castle_circuit: {"centroid_splits":153,"clipped_triangles":1988,"collision_triangles":87433,"deck_edge_fan_triangles":1170,"deck_edge_fans":299,"deck_edge_fans_failed":0,"deck_final_edges":{"degenerate_under_0.1mm":0,"edges":93472,"unexpected":0},"deck_leaf_triangles":57403,"deck_open_edges":{"frozen_step":5238,"outer":3160,"path_end_or_gate":24,"unexpected":0},"edge_splits":15952,"fence_pieces_clipped_at_deck":2,"fence_pieces_dropped":6,"flare_wall_pieces":40,"fold_points":2267,"ground_by_part":{"decks":59380,"floor":2,"ramps":402,"zones":447},"ground_triangles":60231,"movers":5,"owner_samples_given_to_other_road":39092,"owner_splits_past_refine_depth":4,"ownership_cut_cells":2397,"ownership_cut_points":2441,"seam_probes":7191,"smooth_splits_past_refine_depth":1149,"solid_movers":2,"three_owner_cells_uncut":0,"vertices_given_to_owner":994,"wall_attr_ids":[0,1],"wall_chords_clipped":34,"wall_pieces_at_opening_offset":958,"wall_pieces_refined":2013,"wall_shapes":2,"wall_triangles":[26516,686],"wall_triangles_total":27202,"walls_clipped_junction":47,"walls_dropped_junction":2694,"zone_ground":{"area_removed_m2":37.466,"clipped_by_deck":110,"convex_fallback":0,"deck_cells":1580,"hole_splits":21,"pieces_failed":0,"rounding_slivers":5,"triangles":348}}
+BLEND_SOURCE COURSE PASS input_authoring 253 gate(s), 4 route(s), 229 respawn(s)
+BLEND_SOURCE COURSE PASS input_query a CollisionQuery was passed
+BLEND_SOURCE COURSE PASS input_settings valid
+BLEND_SOURCE COURSE PASS input_context 9 surface type(s), 2 vehicle(s) (largest radius 1.000 m, bump capsule 0.850 / 0.650 m), 5 mover(s)
+BLEND_SOURCE COURSE PASS gate_fields 253 gate(s)
+BLEND_SOURCE COURSE PASS next_links 256 link(s)
+BLEND_SOURCE COURSE PASS respawn_links 253 gate(s) name a respawn, 229 respawn(s)
+BLEND_SOURCE COURSE PASS group_order groups never decrease along a link
+BLEND_SOURCE COURSE PASS key_agreement 250 group(s) agree
+BLEND_SOURCE COURSE PASS key_coverage every lap path (1 distinct key sequence(s)) crosses key groups [46, 88, 132, 172, 214, 256, 298, 338, 378] once each
+BLEND_SOURCE COURSE PASS gate_sectors 256 sector(s) within 0.010 m
+BLEND_SOURCE COURSE PASS respawn_default 0 gate(s) take the nearest respawn behind them (gate 0 wraps)
+BLEND_SOURCE COURSE PASS structure one closed main route, gate 0 in group 0, 12 grid poses, every gate on a lap path
+BLEND_SOURCE COURSE PASS areas 0 area(s)
+BLEND_SOURCE COURSE PASS routes 4 route(s), 1423 sample(s) every 1.000 m, 9 span(s)
+BLEND_SOURCE COURSE PASS respawn_progress 253 gate(s): no respawn is ahead of its gate
+BLEND_SOURCE COURSE PASS respawn_line 253 gate(s): no respawn lies across the line from its gate
+BLEND_SOURCE COURSE PASS respawn_ground 229 respawn(s) on road ground, none on a pad or ramp
+BLEND_SOURCE COURSE PASS respawn_clear 229 respawn(s) clear of 0 area(s) and 5 mover(s)
+BLEND_SOURCE COURSE PASS respawn_main 0 gate(s) in min_speed run-ups use a main respawn; every respawn has a main fallback
+BLEND_SOURCE COURSE PASS respawn_drop 203 gate(s) on DROP / OPEN_EDGE routes within 40.000 m of their respawn
+BLEND_SOURCE COURSE PASS grid_behind 12 grid pose(s) behind gate 0
+BLEND_SOURCE COURSE PASS grid_ground 12 grid pose(s) on road ground
+BLEND_SOURCE COURSE PASS grid_spacing every two grid poses at least 3.500 m apart along or 2.200 m across (bump capsule 0.850 / 0.650 m, margin 0.500 m)
+BLEND_SOURCE COURSE PASS first_corner 1 first corner(s), each at least 35.000 m after the line
+BLEND_SOURCE COURSE PASS lane_key_separation 4 key gate(s) on fork lanes clear of the other lanes 2.000 m before the gate
+BLEND_SOURCE COURSE PASS fork_lanes 3 fork(s), each with a merge
+BLEND_SOURCE SLOPE_WALL castle_circuit ground triangle 29801 (road) at (-100.847, -162.494, 5.522) (Blender): route main sample 759 of the generator course -> mesh walls_standard_slope
+BLEND_SOURCE WRITTEN C:/writechoice/Claude-Code-Game-Studios/build/legacy_tracks/castle_circuit_blend_source.json ground_tris=60148 visual_vertical_tris=82 wall_tris=27203 wide_wall_tris=1502 slope_wall_tris=1 movers=5 gates=253 respawns=229 routes=4 course=C:/writechoice/Claude-Code-Game-Studios/build/legacy_tracks/castle_circuit_blend_source_course.res
