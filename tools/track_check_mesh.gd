@@ -225,6 +225,9 @@ class GroundScan:
 	## Steep hits whose steep run is no taller than max_step_up (kerbs), and the tallest of those runs (m).
 	var kerbs: int = 0
 	var tallest_kerb: float = 0.0
+	## Each mesh.slope FAIL as {"route": String, "sample": int, "lateral": float, "height": float, "points": Array of
+	## Vector3 (the steep hits of the run, the lane hit first)}; read by slope_fail_runs.
+	var slope_runs: Array = []
 	var steps: Array[String] = []
 	var road_steps: Array[String] = []
 	var slopes: Array[String] = []
@@ -575,6 +578,21 @@ static func check_ground(course: CourseData, query: Object, limits: Limits, sett
 	if not step_na.is_empty():
 		return [CourseCheckLine.make(CHECK_STEP_UP, _NA, step_na), CourseCheckLine.make(CHECK_STEP_UP_ROAD, _NA, step_na),
 				CourseCheckLine.make(CHECK_SLOPE, _NA, step_na)] as Array[CourseCheckLine]
+	var scan: GroundScan = _scan(course, query, limits, settings)
+	return [_step_line(scan), _road_line(scan), _slope_line(scan)] as Array[CourseCheckLine]
+
+
+## The mesh.slope FAILs of check_ground's pass over [param course] (GroundScan.slope_runs), for the Castle blend
+## source (tools/legacy_blend_source.gd, story 069 D10), which moves the ground faces they hit to the wall layer.
+## Empty when check_ground would not assess mesh.slope (no query or settings, no max_step_up, no slope limit).
+static func slope_fail_runs(course: CourseData, query: Object, limits: Limits, settings: CourseBuildSettings) -> Array:
+	if query == null or settings == null or not (limits.max_step_up >= 0.0) or not is_finite(limits.slope_limit_deg):
+		return []
+	return _scan(course, query, limits, settings).slope_runs
+
+
+## One sampling pass of check_ground over every drivable route of [param course].
+static func _scan(course: CourseData, query: Object, limits: Limits, settings: CourseBuildSettings) -> GroundScan:
 	var scan: GroundScan = GroundScan.new()
 	scan.query = query
 	scan.limits = limits
@@ -587,7 +605,7 @@ static func check_ground(course: CourseData, query: Object, limits: Limits, sett
 	for r in course.routes:
 		if r.kind != CourseRoute.KIND_ITEM and r.sample_count() >= 2 and r.spacing > 0.0:
 			_scan_route(scan, r)
-	return [_step_line(scan), _road_line(scan), _slope_line(scan)] as Array[CourseCheckLine]
+	return scan
 
 
 ## Samples every lane of route [param r] into [param scan].
@@ -632,8 +650,10 @@ static func _lane_hit(scan: GroundScan, r: CourseRoute, i: int, lat: float, up_i
 		scan.worst_slope = maxf(scan.worst_slope, angle)
 		if angle > scan.limits.slope_limit_deg:
 			var p0: Vector3 = scan.hit.point
-			var height: float = steep_run_height(scan, p0, scan.hit.normal.normalized(), up_i)
+			var points: Array = [p0]
+			var height: float = steep_run_height(scan, p0, scan.hit.normal.normalized(), up_i, points)
 			if height > scan.limits.max_step_up:
+				scan.slope_runs.append({"route": String(r.id), "sample": i, "lateral": lat, "height": height, "points": points})
 				scan.slopes.append("route %s sample %d lateral %+.1f m: ground %.1f deg steep, the steep run %.3f m tall" % [r.id, i, lat, angle, height])
 			else:
 				scan.kerbs += 1
@@ -647,8 +667,9 @@ static func _lane_hit(scan: GroundScan, r: CourseRoute, i: int, lat: float, up_i
 ## ground_cast_up_m + max_step_up above the last hit, ground_cast_up_m + max_step_up + ground_cast_down_m long. A side
 ## ends at its first hit that is not steeper than the limit (the run's foot or top, counted), at a miss or a mover hit
 ## (not counted), or past walk_reach_m(limits) (a run steep that far is taller than max_step_up). Returns the spread
-## of the counted hits' heights along up_i, p0 included; 0 when n0 gives no slope direction.
-static func steep_run_height(scan: GroundScan, p0: Vector3, n0: Vector3, up_i: Vector3) -> float:
+## of the counted hits' heights along up_i, p0 included; 0 when n0 gives no slope direction. Appends each steep hit of
+## the walk to [param steep_points].
+static func steep_run_height(scan: GroundScan, p0: Vector3, n0: Vector3, up_i: Vector3, steep_points: Array = []) -> float:
 	var across: Vector3 = n0 - up_i * n0.dot(up_i)
 	if across.length() <= SLOPE_ACROSS_EPSILON:
 		return 0.0
@@ -672,6 +693,7 @@ static func steep_run_height(scan: GroundScan, p0: Vector3, n0: Vector3, up_i: V
 			hi = maxf(hi, last)
 			if scan.walk_hit.normal.normalized().dot(up_i) >= cos_limit:
 				break
+			steep_points.append(scan.walk_hit.point)
 			d += SLOPE_WALK_STEP_M
 	return hi - lo
 

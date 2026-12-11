@@ -316,6 +316,41 @@ func test_without_the_slope_inputs_no_ground_face_moves() -> void:
 	assert_int(r[1]["ground"][0]["tris"].size()).is_equal(36)
 
 
+func test_mesh_slope_run_moves_the_steep_face_it_hit_and_names_its_sample() -> void:
+	# Arrange: story 069 D10. A mesh.slope FAIL run (track_check_mesh.gd slope_fail_runs) whose steep hit lies on
+	# STEEP_OUT, the steep face the I16 corridor test does not move (outside the corridor), and a run point on the
+	# flat ground just off it (on no fixture triangle's plane): only STEEP_OUT moves, named by the run.
+	var d: TrackCollisionData = _slope_data([STEEP_IN, KERB, STEEP_OUT])
+	var on_face: Vector3 = (STEEP_OUT[0] + STEEP_OUT[1] + STEEP_OUT[2]) / 3.0
+	var runs: Array = [{"route": "main", "sample": 7, "lateral": 0.0, "height": 1.0, "points": [on_face, Vector3(8, 0.5, 30)]}]
+	var out: Dictionary = {}
+	# Act
+	var problem: String = Source.build_source(out, "unit_track", "res://build/legacy_tracks/absent.json", d, _authoring(), _surfaces(),
+			_walls(), MIN_AREA, load(TrackImportLimits.CORE_PATH), SPACING, _slope_course(), load(CourseBuildSettings.CORE_PATH), STEP, runs)
+	# Assert: STEEP_IN (I16) and STEEP_OUT (the run) move; the kerb and the flat ground stay.
+	assert_str(problem).is_empty()
+	assert_int(int(out["slope_wall_tris"])).is_equal(2)
+	var moved: Dictionary = out["slope_walls"][1]
+	assert_int(int(moved["ground_index"])).is_equal(3)
+	assert_str(moved["route"]).is_equal("main")
+	assert_int(int(moved["sample"])).is_equal(7)
+	assert_array(moved["tri"]).is_equal(_nine(STEEP_OUT))
+	var ground: Array = out["ground"][0]["tris"]
+	assert_int(ground.size()).is_equal(18)
+	assert_array(ground.slice(9, 18)).is_equal(_nine(KERB))
+
+
+func test_mesh_slope_run_point_must_be_on_the_triangle() -> void:
+	var a: Vector3 = STEEP_OUT[0]
+	var b: Vector3 = STEEP_OUT[1]
+	var c: Vector3 = STEEP_OUT[2]
+	var mid: Vector3 = (a + b + c) / 3.0
+	var n: Vector3 = (b - a).cross(c - a).normalized()
+	assert_bool(Source.point_on_triangle(mid, a, b, c, Source.MESH_SLOPE_MATCH_M)).is_true()
+	assert_bool(Source.point_on_triangle(mid + n * 0.01, a, b, c, Source.MESH_SLOPE_MATCH_M)).is_false()
+	assert_bool(Source.point_on_triangle(a + (a - mid) * 0.1, a, b, c, Source.MESH_SLOPE_MATCH_M)).is_false()
+
+
 ## A generator collision: _data() plus the steep face, both on the ground layer, and the one wall.
 func _gen() -> TrackCollisionData:
 	return _slope_data([STEEP_IN])

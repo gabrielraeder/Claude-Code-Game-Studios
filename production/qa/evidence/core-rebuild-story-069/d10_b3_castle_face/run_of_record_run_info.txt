@@ -1,0 +1,9 @@
+# run_of_record 2026-12-11 05:37:48 HEAD 4d1304ff0d7be55ff94d151cbbb92c38c3ff407b
+ M art_src/tracks/castle_circuit.blend
+ M assets/tracks/core/castle_circuit/castle_circuit.glb
+ M tests/integration/race/race_autopilot.gd
+ M tests/unit/pipeline/legacy_blend_source_test.gd
+ M tools/legacy_blend_source.gd
+ M tools/parity/parity_config.json
+ M tools/track_check_mesh.gd
+?? tests/integration/race/castle_circuit_laps_test.gd

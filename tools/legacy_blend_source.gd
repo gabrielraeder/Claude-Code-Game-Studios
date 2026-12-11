@@ -50,6 +50,10 @@ const WIDE_SUFFIX: String = "_wide"
 ## attribute (story 069 own call: D9 names the layer, not the attribute). Names, not tuning.
 const SLOPE_WALL: String = "standard"
 const SLOPE_SUFFIX: String = "_slope"
+## How far (m) a mesh.slope steep hit may lie from a ground triangle's plane and edges and still be on it (story 069
+## D10). A float match of a ray hit to the triangle it hit, not tuning.
+const MESH_SLOPE_MATCH_M: float = 0.001
+const Check = preload("res://tools/track_check_mesh.gd")
 const _PostImport = preload("res://src/pipeline/track_post_import.gd")
 const _ImportBake = preload("res://src/pipeline/track_checks_bake.gd")
 const _ImportChecks = preload("res://src/pipeline/track_checks.gd")
@@ -95,6 +99,17 @@ func _run() -> int:
 	if not checked.problem.is_empty():
 		return _fail("checked_query: %s" % checked.problem)
 	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, surfaces, null, track)
+	# Story 069 D10: the mesh track_check's mesh.slope FAILs (steep runs taller than max_step_up) on the generator
+	# course, measured before the query goes; build_source moves the ground faces they hit to the wall layer.
+	var mesh_runs: Array = []
+	var core_limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
+	if cb.problem.is_empty() and core_limits != null:
+		var mesh_settings: CourseBuildSettings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+		var mesh_limits: Check.Limits = Check.Limits.from_data(_PostImport.load_vehicles(), Bake.load_doc(Check.CONFIG_PATH), core_limits)
+		mesh_runs = Check.slope_fail_runs(cb.result.course, checked.query, mesh_limits, mesh_settings)
+		for run: Dictionary in mesh_runs:
+			print("BLEND_SOURCE MESH_SLOPE_RUN %s route %s sample %d lateral %+.1f m: steep run %.3f m tall, %d steep hits" % [track,
+					run["route"], int(run["sample"]), float(run["lateral"]), float(run["height"]), (run["points"] as Array).size()])
 	checked.query.dispose()
 	if not cb.problem.is_empty():
 		return _fail("course: %s" % cb.problem)
@@ -114,7 +129,7 @@ func _run() -> int:
 	if not (step >= 0.0):
 		return _fail("no shipped vehicle loads, so the I16 slope clause's max_step_up is unknown")
 	var problem: String = build_source(source, track, json_path, baked.data, cb.authoring, surfaces, walls, limits.degenerate_area_m2,
-			limits, settings.sample_spacing_m, cb.result.course, settings, step)
+			limits, settings.sample_spacing_m, cb.result.course, settings, step, mesh_runs)
 	if not problem.is_empty():
 		return _fail(problem)
 	var text: String = JSON.stringify(source, "", true, true)
@@ -164,9 +179,13 @@ func _run() -> int:
 ## unchanged, to the wall entry {"wall": SLOPE_WALL, "mesh": "walls_<SLOPE_WALL>_slope"}; "slope_wall_tris" counts
 ## them and "slope_walls" lists each (surface, ground index, the 9 floats, route and sample of the verdict), the list
 ## tools/legacy_blend_compare.gd accepts as the only ground-to-wall difference from the generator bake.
+## [param mesh_slope_runs] (story 069 D10: track_check_mesh.gd slope_fail_runs on the generator course, the mesh.slope
+## FAILs, steep runs taller than max_step_up) moves the same way, to the same entry and list, every other non-vertical
+## ground triangle steeper than ground_max_slope_deg against the run's route up that holds one of a run's steep hits
+## (within MESH_SLOPE_MATCH_M); its list entry names the run's route and sample. Needs slope_on as well.
 static func build_source(out: Dictionary, track: String, json_path: String, data: TrackCollisionData, a: CourseAuthoring,
 		surfaces: SurfaceSet, walls: WallAttrSet, min_area: float, limits: TrackImportLimits = null, spacing: float = 0.0,
-		course: CourseData = null, settings: CourseBuildSettings = null, step: float = -1.0) -> String:
+		course: CourseData = null, settings: CourseBuildSettings = null, step: float = -1.0, mesh_slope_runs: Array = []) -> String:
 	out["format"] = FORMAT_NAME
 	out["version"] = FORMAT_VERSION
 	out["track_id"] = track
@@ -207,6 +226,14 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 				var mid: Vector3 = (fa + fb + fc) / 3.0
 				slope_list.append({"surface": kind, "wall": SLOPE_WALL, "ground_index": t, "tri": Array(nine), "route": String(course.routes[at.x].id),
 						"sample": at.y, "blender": "(%.3f, %.3f, %.3f)" % [mid.x, -mid.z, mid.y]})
+				continue
+			var run: Dictionary = mesh_slope_run_of(course, mesh_slope_runs, cos_limit, fa, fb, fc)
+			if not run.is_empty():
+				var nine2: PackedFloat64Array = PackedFloat64Array([fa.x, fa.y, fa.z, fb.x, fb.y, fb.z, fc.x, fc.y, fc.z])
+				slope_tris.append_array(nine2)
+				var mid2: Vector3 = (fa + fb + fc) / 3.0
+				slope_list.append({"surface": kind, "wall": SLOPE_WALL, "ground_index": t, "tri": Array(nine2), "route": String(run["route"]),
+						"sample": int(run["sample"]), "blender": "(%.3f, %.3f, %.3f)" % [mid2.x, -mid2.z, mid2.y]})
 				continue
 		var bucket: Dictionary = vertical if is_vertical else by_surface  # shared by reference
 		if not bucket.has(kind):
@@ -312,6 +339,50 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 
 ## I9's route-sample buckets for [param a] (track_checks_bake.gd check_i9_wall_normals: every route densified at
 ## [param spacing], cells of wall_route_max_dist_m).
+## The first run of [param runs] (track_check_mesh.gd slope_fail_runs) that has a steep hit on the ground triangle
+## a, b, c, when the triangle is steeper than acos([param cos_limit]) against that run's route up at its sample; {}
+## otherwise (story 069 D10). Pure.
+static func mesh_slope_run_of(course: CourseData, runs: Array, cos_limit: float, a: Vector3, b: Vector3, c: Vector3) -> Dictionary:
+	if runs.is_empty() or course == null:
+		return {}
+	var nrm: Vector3 = (c - a).cross(b - a)
+	if not (nrm.length() > 0.0):
+		return {}
+	var n: Vector3 = nrm.normalized()
+	var box: AABB = AABB(a, Vector3.ZERO).expand(b).expand(c).grow(MESH_SLOPE_MATCH_M)
+	for run: Dictionary in runs:
+		var route: CourseRoute = null
+		for r: CourseRoute in course.routes:
+			if String(r.id) == String(run["route"]):
+				route = r
+		if route == null or int(run["sample"]) >= route.up.size():
+			continue
+		if absf(n.dot(route.up[int(run["sample"])].normalized())) >= cos_limit:
+			continue
+		for q: Vector3 in run["points"]:
+			if box.has_point(q) and point_on_triangle(q, a, b, c, MESH_SLOPE_MATCH_M):
+				return run
+	return {}
+
+
+## True when [param q] lies within [param eps] m of the plane of a, b, c and inside the triangle (each edge's
+## outward distance at most eps). Pure.
+static func point_on_triangle(q: Vector3, a: Vector3, b: Vector3, c: Vector3, eps: float) -> bool:
+	var n: Vector3 = (b - a).cross(c - a)
+	if not (n.length() > 0.0):
+		return false
+	n = n.normalized()
+	if absf((q - a).dot(n)) > eps:
+		return false
+	for e: Array in [[a, b], [b, c], [c, a]]:
+		var p0: Vector3 = e[0]
+		var p1: Vector3 = e[1]
+		var out_dir: Vector3 = (p1 - p0).cross(n).normalized()
+		if (q - p0).dot(out_dir) > eps:
+			return false
+	return true
+
+
 static func wide_buckets(a: CourseAuthoring, limits: TrackImportLimits, spacing: float) -> Dictionary:
 	var cell: float = limits.wall_route_max_dist_m
 	var buckets: Dictionary = {}

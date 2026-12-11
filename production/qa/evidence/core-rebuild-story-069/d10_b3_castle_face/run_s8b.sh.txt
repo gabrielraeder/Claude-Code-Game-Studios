@@ -1,0 +1,13 @@
+#!/bin/bash
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s8
+cd /c/writechoice/Claude-Code-Game-Studios
+until mkdir $L 2>/dev/null; do sleep 5; done
+"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tools/track_check_mesh.gd res://tools/legacy_blend_source.gd res://tests/unit/pipeline/legacy_blend_source_test.gd > $O/b3b_parse.txt 2>&1; echo "parse $?" >> $O/b3b_parse.txt
+"$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/pipeline/legacy_blend_source_test.gd --ignoreHeadlessMode --continue > $O/b3b_unit.txt 2>&1; U=$?; echo "gdunit $U" >> $O/b3b_unit.txt
+"$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/course/mesh_track_check_test.gd --ignoreHeadlessMode --continue > $O/b3b_mesh.txt 2>&1; echo "gdunit $?" >> $O/b3b_mesh.txt
+rmdir $L
+[ $U -eq 0 ] || { echo "unit red, chain skipped" > $O/b3b_chain.txt; exit 1; }
+LOCK=$L bash production/qa/evidence/core-rebuild-story-042/run_of_record/run_of_record.sh > $O/b3b_chain.txt 2>&1
+echo "chain exit $?" >> $O/b3b_chain.txt
