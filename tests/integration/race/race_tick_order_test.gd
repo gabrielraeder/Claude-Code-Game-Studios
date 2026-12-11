@@ -355,8 +355,9 @@ static func _ram_inputs(_tick: int, rows: PackedFloat32Array) -> void:
 
 
 func test_broadphase_misses_no_contact_against_all_pairs(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
-	# Arrange: two identical all-local 12-kart races, one testing every pair (AC-25 brute force); the rear karts ram the
-	# front ones so the cross-check sees real contacts.
+	# Arrange: two identical all-local 12-kart races, one told explicitly to test every pair (AC-25 brute force); the rear
+	# karts ram the front ones so the cross-check sees real contacts. Since 2026-12-11 (story 050, owner) the shipped contact
+	# stage culls nothing, so it tests exactly the pairs the brute force tests.
 	var fast: RaceMain = _race(false, false, GRID)
 	var brute: RaceMain = _race(false, false, GRID)
 	brute.sim.debug_set_broadphase(false)
@@ -364,26 +365,30 @@ func test_broadphase_misses_no_contact_against_all_pairs(do_skip := not ClassDB.
 	brute.input_source = _ram_inputs
 	var hits: int = 0
 	var candidates: int = 0
-	var fewer: int = 0
+	var full: int = 0
 	# Act / Assert: tick for tick, the same hits and the same snapshots (zero misses).
 	for tick in fast.go_tick + RUN_TICKS:
 		fast.run_tick(tick)
 		brute.run_tick(tick)
-		assert_int(fast.sim.debug_contact_hits()).override_failure_message("tick %d" % tick).is_equal(brute.sim.debug_contact_hits())
+		assert_int(fast.sim.debug_contact_candidates()).override_failure_message("tick %d: shipped contact tested %d pairs, all-pairs %d" % [tick, fast.sim.debug_contact_candidates(), brute.sim.debug_contact_candidates()]).is_equal(brute.sim.debug_contact_candidates())
+		assert_int(fast.sim.debug_contact_hits()).override_failure_message("tick %d: shipped contact hits %d, all-pairs hits %d" % [tick, fast.sim.debug_contact_hits(), brute.sim.debug_contact_hits()]).is_equal(brute.sim.debug_contact_hits())
 		assert_bool(fast.sim.snapshots() == brute.sim.snapshots()).override_failure_message("tick %d" % tick).is_true()
 		hits += fast.sim.debug_contact_hits()
 		candidates += fast.sim.debug_contact_candidates()
-		fewer += 1 if fast.sim.debug_contact_candidates() < brute.sim.debug_contact_candidates() else 0
-	print("RACE050_CONTACT hits=%d candidates=%d ticks_with_fewer_candidates=%d" % [hits, candidates, fewer])
+		full += 1 if fast.sim.debug_contact_candidates() == GRID * (GRID - 1) / 2 else 0
+	print("RACE050_CONTACT hits=%d candidates=%d ticks_with_all_66_pairs=%d" % [hits, candidates, full])
 	assert_int(candidates).is_greater(0)
 	assert_int(hits).is_greater(0)
-	assert_int(fewer).is_greater(0)
+	assert_int(full).is_greater(0)
 
 
 func test_self_crossing_course_tests_every_pair(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
-	# Arrange
+	# Arrange: both under the debug course-distance cull (story 050, owner 2026-12-11: the shipped stage tests every pair on
+	# every course; the self-crossing flag now only turns that debug cull off).
 	var crossing: RaceMain = _race(false, true)
 	var plain: RaceMain = _race(false, false)
+	crossing.sim.debug_set_broadphase(true)
+	plain.sim.debug_set_broadphase(true)
 	var all_pairs: int = GRID * (GRID - 1) / 2
 	# Act
 	_run_to(crossing, crossing.go_tick + 1)

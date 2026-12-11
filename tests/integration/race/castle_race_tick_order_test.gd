@@ -1,13 +1,18 @@
 extends GdUnitTestSuite
 ## Core-rebuild story 050, AC1's Castle half (Held at Blocked "To finish", 2026-12-10): the RaceMain composition root runs a
 ## 12-kart race on story 042's Castle Circuit package, unmirrored and mirrored, in the ADR-0003 v4 tick order, and the
-## criteria race_tick_order_test.gd proves on the test track (decision D1) are re-checked here where they are cheap:
+## criteria race_tick_order_test.gd proves on the test track (decision D1) are re-checked here where they are cheap.
+## The order proof is the composition root's call order: RaceMain.run_tick logs each stage label right after it calls that
+## stage, so the stage log is the order RaceMain calls RaceSim in (RaceSim's own stage-order assert refuses any other order).
 ##   AC1 tick order        test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order,
 ##                         test_castle_mirrored_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order
 ##   AC3 determinism       test_castle_two_headless_runs_with_same_inputs_and_seed_give_identical_traces
 ##   AC4 start (spawn)     the grid pose and heading asserts of the two AC1 tests
-##   story 022 note        test_castle_broadphase_misses_no_contact_against_all_pairs,
-##                         test_castle_mirrored_broadphase_misses_no_contact_against_all_pairs
+##   story 022 note        test_castle_contact_tests_every_pair_on_the_grid_stretch,
+##                         test_castle_mirrored_contact_tests_every_pair_on_the_grid_stretch
+##   corner contact        test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_touch,
+##   (owner 2026-12-11)    test_castle_corner_sites_shipped_contact_matches_all_pairs (the shipped contact stage tests every
+##                         pair; the course-distance window cull it replaced missed touching karts at Castle's corners)
 ## The Castle package (assets/tracks/core/castle_circuit/castle_circuit.track.res) is gitignored: on a fresh clone every
 ## case here skips with CASTLE_SKIP until `tools/track_build.sh castle_circuit` builds it (story 042 evidence README).
 ## The course coverage check on Castle is in tests/integration/course/course_sector_coverage_test.gd.
@@ -27,8 +32,12 @@ const LOCALS: int = 3
 ## Ticks driven after GO (4 s), as race_tick_order_test.gd.
 const RUN_TICKS: int = 240
 ## Least course distance (m) a driving local slot must gain from its grid distance by the end of the run: it has 3 s of
-## driving after the 1 s start stall, so a kart that never left the grid (or whose progress never ran) fails.
-const MIN_PROGRESS: float = 5.0
+## driving after the 1 s start stall (about 40 to 50 m on 2026-12-11), so a kart that never left the grid, or whose progress
+## stalled for half the run, fails.
+const MIN_PROGRESS: float = 18.0
+## Most course distance (m), either way, an idle bot slot (LOCALS..GRID-1, no driver until story 054) may gain: it settles on
+## the grid and does not move, so its progress must not drift.
+const IDLE_GAIN_MAX: float = 0.5
 const STEER_PATTERN: PackedFloat32Array = [0.0, 0.35, -0.35, 0.0]
 const STEER_HOLD: int = 30
 ## The contact runs: slots from this one drive, the front ones stand (race_tick_order_test.gd RAM_FIRST_DRIVER).
@@ -100,12 +109,13 @@ func _ordered_run(mirror: bool) -> void:
 	var sent: Array[int] = []
 	race.send_sink = func(tick: int, _sim: RaceSim) -> void: sent.append(tick)
 	var grid_distance := PackedFloat64Array()
-	for slot in LOCALS:
-		grid_distance.append(race.sim.progress_distance(slot))
 	var last: int = race.go_tick + RUN_TICKS
-	# Act
+	# Act. The progress buffer is projected at end_tick, so the grid distances are read after tick 0 (held).
 	for tick in last + 1:
 		race.run_tick(tick)
+		if tick == 0:
+			for slot in GRID:
+				grid_distance.append(race.sim.progress_distance(slot))
 	# Assert: every tick ran the eight stages in the ADR-0003 v4 order, then the send.
 	var labels: PackedStringArray = RaceMain.STAGE_LABELS
 	assert_int(race.stage_log.size()).is_equal((last + 1) * labels.size())
@@ -125,7 +135,11 @@ func _ordered_run(mirror: bool) -> void:
 	for slot in LOCALS:
 		gained.append(race.sim.progress_distance(slot) - grid_distance[slot])
 		assert_float(gained[slot]).override_failure_message("slot %d gained %f m of course distance" % [slot, gained[slot]]).is_greater(MIN_PROGRESS)
-	print("RACE050_CASTLE_ORDER mirrored=%s ticks=%d go_tick=%d lap_length=%.3f gained=%s" % [mirror, last + 1, race.go_tick, race.sim.course_lap_length(), gained])
+	var idle := PackedFloat64Array()
+	for slot in range(LOCALS, GRID):
+		idle.append(race.sim.progress_distance(slot) - grid_distance[slot])
+		assert_float(absf(idle[slot - LOCALS])).override_failure_message("idle bot slot %d gained %f m of course distance" % [slot, idle[slot - LOCALS]]).is_less_equal(IDLE_GAIN_MAX)
+	print("RACE050_CASTLE_ORDER mirrored=%s ticks=%d go_tick=%d lap_length=%.3f gained=%s idle_gained=%s" % [mirror, last + 1, race.go_tick, race.sim.course_lap_length(), gained, idle])
 
 
 func test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order(do_skip := not FileAccess.file_exists(PACKAGE), skip_reason := CASTLE_SKIP) -> void:
@@ -159,35 +173,352 @@ func test_castle_two_headless_runs_with_same_inputs_and_seed_give_identical_trac
 	print("RACE050_CASTLE_TRACE_SHA256 ", ctx.finish().hex_encode())
 
 
-## Two identical all-local 12-kart Castle races, one testing every pair (AC-25 brute force), compared tick for tick.
+## Two identical all-local 12-kart Castle races on the grid stretch (the rear six ram the front six): the shipped contact
+## stage and one told explicitly to test every pair (debug_set_broadphase(false), AC-25 brute force), compared tick for tick
+## through GO + RUN_TICKS. Since 2026-12-11 the shipped stage culls nothing, so it must test exactly the pairs all-pairs tests.
 func _contact_cross_check(mirror: bool) -> void:
 	# Arrange
-	var fast: RaceMain = _race(mirror, GRID)
-	var brute: RaceMain = _race(mirror, GRID)
-	brute.sim.debug_set_broadphase(false)
-	fast.input_source = _ram_inputs
-	brute.input_source = _ram_inputs
+	var shipped: RaceMain = _race(mirror, GRID)
+	var all_pairs: RaceMain = _race(mirror, GRID)
+	all_pairs.sim.debug_set_broadphase(false)
+	shipped.input_source = _ram_inputs
+	all_pairs.input_source = _ram_inputs
 	var hits: int = 0
 	var candidates: int = 0
-	var fewer: int = 0
-	# Act / Assert: the same hits and the same snapshots every tick (zero misses).
-	for tick in fast.go_tick + RUN_TICKS:
-		fast.run_tick(tick)
-		brute.run_tick(tick)
-		assert_int(fast.sim.debug_contact_hits()).override_failure_message("tick %d" % tick).is_equal(brute.sim.debug_contact_hits())
-		assert_bool(fast.sim.snapshots() == brute.sim.snapshots()).override_failure_message("tick %d" % tick).is_true()
-		hits += fast.sim.debug_contact_hits()
-		candidates += fast.sim.debug_contact_candidates()
-		fewer += 1 if fast.sim.debug_contact_candidates() < brute.sim.debug_contact_candidates() else 0
-	print("RACE050_CASTLE_CONTACT mirrored=%s hits=%d candidates=%d ticks_with_fewer_candidates=%d" % [mirror, hits, candidates, fewer])
-	# A cross-check that sees no contact, or a broadphase that never prunes, proves nothing.
+	var full_ticks: int = 0
+	# Act / Assert: the same candidates, hits and snapshots every tick (zero misses), GO tick and the last tick included.
+	for tick in shipped.go_tick + RUN_TICKS + 1:
+		shipped.run_tick(tick)
+		all_pairs.run_tick(tick)
+		var sc: int = shipped.sim.debug_contact_candidates()
+		var ac: int = all_pairs.sim.debug_contact_candidates()
+		var sh: int = shipped.sim.debug_contact_hits()
+		var ah: int = all_pairs.sim.debug_contact_hits()
+		assert_int(sc).override_failure_message("tick %d: shipped contact tested %d pairs, all-pairs %d" % [tick, sc, ac]).is_equal(ac)
+		assert_int(sh).override_failure_message("tick %d: shipped contact hits %d, all-pairs hits %d" % [tick, sh, ah]).is_equal(ah)
+		assert_bool(shipped.sim.snapshots() == all_pairs.sim.snapshots()).override_failure_message("tick %d: shipped and all-pairs snapshots differ" % tick).is_true()
+		hits += sh
+		candidates += sc
+		full_ticks += 1 if sc == GRID * (GRID - 1) / 2 else 0
+	print("RACE050_CASTLE_CONTACT mirrored=%s hits=%d candidates=%d ticks_with_all_66_pairs=%d" % [mirror, hits, candidates, full_ticks])
+	# A cross-check that sees no contact, or never sees the full grid captured, proves nothing.
 	assert_int(hits).is_greater(0)
-	assert_int(fewer).is_greater(0)
+	assert_int(full_ticks).is_greater(0)
 
 
-func test_castle_broadphase_misses_no_contact_against_all_pairs(do_skip := not (FileAccess.file_exists(PACKAGE) and ClassDB.class_has_method("RaceSim", "debug_contact_key")), skip_reason := CASTLE_DEBUG_SKIP) -> void:
+func test_castle_contact_tests_every_pair_on_the_grid_stretch(do_skip := not (FileAccess.file_exists(PACKAGE) and ClassDB.class_has_method("RaceSim", "debug_set_broadphase")), skip_reason := CASTLE_DEBUG_SKIP) -> void:
 	_contact_cross_check(false)
 
 
-func test_castle_mirrored_broadphase_misses_no_contact_against_all_pairs(do_skip := not (FileAccess.file_exists(PACKAGE) and ClassDB.class_has_method("RaceSim", "debug_contact_key")), skip_reason := CASTLE_DEBUG_SKIP) -> void:
+func test_castle_mirrored_contact_tests_every_pair_on_the_grid_stretch(do_skip := not (FileAccess.file_exists(PACKAGE) and ClassDB.class_has_method("RaceSim", "debug_set_broadphase")), skip_reason := CASTLE_DEBUG_SKIP) -> void:
 	_contact_cross_check(true)
+
+
+# --- Corner contact (owner decision 2026-12-11): contact at Castle's tight corners. -------------------------------------------
+# The sweep measures the course-distance window cull the contact stage ran before 2026-12-11 (now debug-only,
+# debug_set_broadphase(true)), which kept a pair only when the wrapped difference of the two contact keys (course distance, RaceSim
+# broadphase_key) is within the window W = 2 * max(bump_half_length + bump_radius) + broadphase_margin. The sweep samples
+# on-course poses over every main, branch and cut route, keys each one with the native CourseRuntime (relocate, then
+# progress with no motion: the instant key a place gives), and checks every pair of poses within contact reach. Limit: the
+# in-race key is smoothed (progress_rate_cap, progress_slack), so a driving kart's key can lag the instant key measured here.
+
+## Sweep spacing along each route (m).
+const SWEEP_ALONG: float = 0.5
+## Sweep spacing across the road (m).
+const SWEEP_LATERAL: float = 0.5
+## Height of a swept pose above the road surface, along the route up (m).
+const SWEEP_LIFT: float = 0.5
+## Least spacing between two reported sites (m).
+const SITE_SPACING: float = 15.0
+## Sites reported and placed at run time.
+const SITES: int = 5
+## A runtime pair sits this much inside the contact reach (m), so the narrow phase is sure to hit.
+const RUNTIME_INSET: float = 0.3
+## Ticks run per site after the place.
+const RUNTIME_TICKS: int = 2
+## Most miss lines printed (the miss count is always complete).
+const MISS_PRINT_CAP: int = 3000
+
+static var _sweep: Dictionary = {}
+
+
+static func _v(p: Vector3) -> String:
+	return "(%.3f, %.3f, %.3f)" % [p.x, p.y, p.z]
+
+
+static func _xz(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
+
+
+## One sweep per run, cached: points, keys, pairs, misses, worst sites and the runtime pair of each site.
+func _corner_sweep(race: RaceMain) -> Dictionary:
+	if not _sweep.is_empty():
+		return _sweep
+	var rt: CourseRuntime = race.course_runtime
+	var lap: float = rt.lap_length()
+	var lost: float = (load(CourseTuning.CORE_PATH) as CourseTuning).lost_distance
+	var window: float = race.sim.debug_contact_window() if ClassDB.class_has_method("RaceSim", "debug_contact_window") else 0.0
+	var config: KartPhysicsConfig = KartDataLoader.load_config()
+	var stats: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.CART_PATH, config)
+	var reach: float = window - config.broadphase_margin
+	var max_dy: float = stats.bump_max_height_diff
+	var pts := PackedVector3Array()
+	var keys := PackedFloat64Array()
+	var gates := PackedInt32Array()
+	var off: int = 0
+	for route in race.loaded.course.routes:
+		if not route.kind in [CourseRoute.KIND_MAIN, CourseRoute.KIND_BRANCH, CourseRoute.KIND_CUT]:
+			continue
+		var n: int = route.pos.size()
+		var segs: int = n if route.closed else n - 1
+		for i in segs:
+			var j: int = (i + 1) % n
+			var steps: int = maxi(1, ceili(route.pos[i].distance_to(route.pos[j]) / SWEEP_ALONG))
+			var last_k: int = steps if (not route.closed and i == segs - 1) else steps - 1
+			for k in last_k + 1:
+				var t: float = float(k) / steps
+				var c: Vector3 = route.pos[i].lerp(route.pos[j], t)
+				var tg: Vector3 = route.tangent[i].lerp(route.tangent[j], t).normalized()
+				var up: Vector3 = route.up[i].lerp(route.up[j], t).normalized()
+				var right: Vector3 = tg.cross(up).normalized()
+				var lo: float = -minf(lerpf(route.clear_left[i], route.clear_left[j], t), lerpf(route.half_left[i], route.half_left[j], t) + lost)
+				var hi: float = minf(lerpf(route.clear_right[i], route.clear_right[j], t), lerpf(route.half_right[i], route.half_right[j], t) + lost)
+				for m in range(ceili(lo / SWEEP_LATERAL), floori(hi / SWEEP_LATERAL) + 1):
+					var q: Vector3 = c + right * (m * SWEEP_LATERAL) + up * SWEEP_LIFT
+					var p := CourseProgress.new()
+					# sector_of first: relocate_search prints an error on a pose off every sector.
+					if rt.sector_of(q).x < 0 or not rt.relocate_search(p, q):
+						off += 1
+						continue
+					rt.progress(p, q, 0.0, true, 0, 0)
+					if p.is_off_course() or not is_finite(p.get_distance()):
+						off += 1
+						continue
+					pts.append(q)
+					keys.append(fposmod(p.get_distance(), lap))
+					gates.append(p.get_gate())
+	# Pairs within reach: an xz hash with cells of the reach, then the height limit of the narrow phase.
+	var grid: Dictionary = {}
+	for i in pts.size():
+		var cell := Vector2i(floori(pts[i].x / reach), floori(pts[i].z / reach))
+		if not grid.has(cell):
+			grid[cell] = []
+		grid[cell].append(i)
+	var best_d := PackedFloat64Array()
+	best_d.resize(pts.size())
+	best_d.fill(-1.0)
+	var best_j := PackedInt32Array()
+	best_j.resize(pts.size())
+	best_j.fill(-1)
+	var best_dist := PackedFloat64Array()
+	best_dist.resize(pts.size())
+	var tight_d := best_d.duplicate()
+	var tight_j := best_j.duplicate()
+	var pairs: int = 0
+	var misses: int = 0
+	var max_dkey: float = 0.0
+	for i in pts.size():
+		var a: Vector3 = pts[i]
+		var cell := Vector2i(floori(a.x / reach), floori(a.z / reach))
+		for dx in [-1, 0, 1]:
+			for dz in [-1, 0, 1]:
+				var bucket: Variant = grid.get(Vector2i(cell.x + dx, cell.y + dz))
+				if bucket == null:
+					continue
+				for j: int in bucket:
+					if j <= i:
+						continue
+					var b: Vector3 = pts[j]
+					if absf(a.y - b.y) > max_dy:
+						continue
+					var dist: float = _xz(a, b)
+					if dist > reach:
+						continue
+					pairs += 1
+					var d: float = absf(keys[i] - keys[j])
+					d = minf(d, lap - d)
+					max_dkey = maxf(max_dkey, d)
+					if d > window:
+						misses += 1
+					if d > best_d[i]:
+						best_d[i] = d
+						best_j[i] = j
+						best_dist[i] = dist
+					if d > best_d[j]:
+						best_d[j] = d
+						best_j[j] = i
+						best_dist[j] = dist
+					if dist <= reach - RUNTIME_INSET:
+						if d > tight_d[i]:
+							tight_d[i] = d
+							tight_j[i] = j
+						if d > tight_d[j]:
+							tight_d[j] = d
+							tight_j[j] = i
+	# Sites: the worst points, greedily kept SITE_SPACING apart; miss sites the same over the points with a miss.
+	var order: Array = range(pts.size()).filter(func(i: int) -> bool: return best_j[i] >= 0)
+	order.sort_custom(func(x: int, y: int) -> bool: return best_d[x] > best_d[y] or (best_d[x] == best_d[y] and x < y))
+	var sites: Array[int] = []
+	var miss_sites: Array[int] = []
+	var miss_points: Array[int] = []
+	for i: int in order:
+		if best_d[i] > window:
+			miss_points.append(i)
+			if miss_sites.all(func(s: int) -> bool: return _xz(pts[s], pts[i]) >= SITE_SPACING):
+				miss_sites.append(i)
+		if sites.size() < SITES and sites.all(func(s: int) -> bool: return _xz(pts[s], pts[i]) >= SITE_SPACING):
+			sites.append(i)
+	var site_rows: Array[Dictionary] = []
+	for s in sites:
+		# The runtime pair: the largest key gap among pairs RUNTIME_INSET inside reach within half the site spacing (so no two
+		# sites share a pair).
+		var ra: int = -1
+		for i in pts.size():
+			if tight_j[i] >= 0 and _xz(pts[i], pts[s]) < SITE_SPACING * 0.5 and (ra < 0 or tight_d[i] > tight_d[ra]):
+				ra = i
+		site_rows.append({"point": s, "partner": best_j[s], "dist": best_dist[s], "dkey": best_d[s], "gate": gates[s],
+			"partner_gate": gates[best_j[s]], "run_a": ra, "run_b": tight_j[ra] if ra >= 0 else -1,
+			"run_dkey": tight_d[ra] if ra >= 0 else -1.0})
+	# The runtime pair of each miss site: a window miss RUNTIME_INSET inside reach within half the site spacing.
+	var miss_runs: Array[Vector2i] = []
+	for s in miss_sites:
+		var ma: int = -1
+		for i in pts.size():
+			if tight_j[i] >= 0 and tight_d[i] > window and _xz(pts[i], pts[s]) < SITE_SPACING * 0.5 and (ma < 0 or tight_d[i] > tight_d[ma]):
+				ma = i
+		miss_runs.append(Vector2i(ma, tight_j[ma] if ma >= 0 else -1))
+	_sweep = {"miss_runs": miss_runs, "points": pts, "keys": keys, "gates": gates, "off": off, "pairs": pairs, "misses": misses, "max_dkey": max_dkey,
+		"window": window, "reach": reach, "max_dy": max_dy, "lap": lap, "sites": site_rows, "miss_sites": miss_sites,
+		"miss_points": miss_points, "best_d": best_d, "best_j": best_j, "best_dist": best_dist}
+	return _sweep
+
+
+func _site_line(sw: Dictionary, rank: int, i: int) -> String:
+	var pts: PackedVector3Array = sw.points
+	var j: int = sw.best_j[i]
+	return "rank=%d gate=%d/%d a=%s key_a=%.3f b=%s key_b=%.3f dist=%.3f dkey=%.3f window=%.3f" % [rank, sw.gates[i], sw.gates[j],
+		_v(pts[i]), sw.keys[i], _v(pts[j]), sw.keys[j], sw.best_dist[i], sw.best_d[i], sw.window]
+
+
+func test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_touch(timeout := 900000, do_skip := not (FileAccess.file_exists(PACKAGE) and ClassDB.class_has_method("RaceSim", "debug_contact_window")), skip_reason := CASTLE_DEBUG_SKIP) -> void:
+	# Arrange: the sweep (an observation of the old window cull: its misses are the pairs the shipped stage must not lose).
+	var race: RaceMain = _race(false, GRID)
+	race.input_source = _idle_inputs
+	var sw: Dictionary = _corner_sweep(race)
+	var pts: PackedVector3Array = sw.points
+	print("RACE050_CORNER_SWEEP points=%d off_course=%d pairs=%d misses=%d miss_points=%d miss_sites=%d max_dkey=%.3f window=%.3f reach=%.3f max_dy=%.3f lap=%.3f along=%.2f lateral=%.2f lift=%.2f" % [
+		pts.size(), sw.off, sw.pairs, sw.misses, sw.miss_points.size(), sw.miss_sites.size(), sw.max_dkey, sw.window, sw.reach,
+		sw.max_dy, sw.lap, SWEEP_ALONG, SWEEP_LATERAL, SWEEP_LIFT])
+	for r in sw.sites.size():
+		print("RACE050_CORNER_SITE ", _site_line(sw, r, sw.sites[r].point))
+	var miss_site_text := PackedStringArray()
+	for r in sw.miss_sites.size():
+		var s: int = sw.miss_sites[r]
+		var near: int = sw.miss_points.filter(func(i: int) -> bool: return _xz(pts[i], pts[s]) < SITE_SPACING).size()
+		var line: String = "%s miss_points_within_%dm=%d" % [_site_line(sw, r, s), int(SITE_SPACING), near]
+		print("RACE050_CORNER_MISS_SITE ", line)
+		miss_site_text.append(line)
+	for k in mini(sw.miss_points.size(), MISS_PRINT_CAP):
+		print("RACE050_CORNER_MISS ", _site_line(sw, k, sw.miss_points[k]))
+	# A sweep that found no pairs, or no pair the old window misses, has nothing to place.
+	assert_int(pts.size()).is_greater(0)
+	assert_int(sw.pairs).is_greater(0)
+	assert_int(sw.miss_sites.size()).is_greater(0)
+	var tick: int = 0
+	while tick <= race.go_tick:
+		race.run_tick(tick)
+		tick += 1
+	# Act / Assert: the miss sites' runtime pairs, GRID / 2 at a time (slots 2k and 2k + 1), one tick each round: the shipped
+	# stage tests all 66 pairs and finds every placed pair touching. A miss site whose misses all lie within RUNTIME_INSET of
+	# the reach has no pair sure to touch; it is counted, not placed.
+	var runs: Array[Vector2i] = sw.miss_runs.filter(func(v: Vector2i) -> bool: return v.x >= 0)
+	var unplaceable: int = sw.miss_runs.size() - runs.size()
+	var placed: int = 0
+	var rounds := PackedStringArray()
+	for first in range(0, runs.size(), GRID / 2):
+		var pairs_here: int = 0
+		for k in mini(GRID / 2, runs.size() - first):
+			var run: Vector2i = runs[first + k]
+			race.sim.place(2 * k, RaceMain.pose_packed(_facing(pts[run.x], pts[run.y])))
+			race.sim.place(2 * k + 1, RaceMain.pose_packed(_facing(pts[run.y], pts[run.y] + (pts[run.y] - pts[run.x]))))
+			pairs_here += 1
+		race.run_tick(tick)
+		var c: int = race.sim.debug_contact_candidates()
+		var h: int = race.sim.debug_contact_hits()
+		rounds.append("tick %d placed=%d candidates=%d hits=%d" % [tick, pairs_here, c, h])
+		assert_int(c).override_failure_message("tick %d: the contact stage tested %d pairs, all pairs are %d" % [tick, c, GRID * (GRID - 1) / 2]).is_equal(GRID * (GRID - 1) / 2)
+		assert_int(h).override_failure_message("tick %d: %d placed miss-site pairs, contact hits %d" % [tick, pairs_here, h]).is_greater_equal(pairs_here)
+		placed += pairs_here
+		tick += 1
+	print("RACE050_CORNER_PLACED miss_sites=%d placed_pairs=%d no_pair_%.1fm_inside_reach=%d rounds=[%s]" % [sw.miss_runs.size(), placed, RUNTIME_INSET, unplaceable, "; ".join(rounds)])
+	assert_int(placed).override_failure_message("only %d of %d miss sites placed" % [placed, sw.miss_runs.size()]).is_greater_equal(SITES)
+
+
+## Zero inputs after GO: the placed karts only meet.
+static func _idle_inputs(_tick: int, _rows: PackedFloat32Array) -> void:
+	pass
+
+
+static func _facing(a: Vector3, b: Vector3) -> Transform3D:
+	var fwd := Vector3(b.x - a.x, 0.0, b.z - a.z).normalized()
+	var z: Vector3 = -fwd
+	var x: Vector3 = Vector3.UP.cross(z).normalized()
+	return Transform3D(Basis(x, Vector3.UP, z), a)
+
+
+func test_castle_corner_sites_shipped_contact_matches_all_pairs(timeout := 900000, do_skip := not (FileAccess.file_exists(PACKAGE) and ClassDB.class_has_method("RaceSim", "debug_set_broadphase")), skip_reason := CASTLE_DEBUG_SKIP) -> void:
+	# Arrange: three identical all-local races to GO: shipped, all pairs (debug_set_broadphase(false)) and the old course-
+	# distance cull (debug_set_broadphase(true), an observation only: what the stage found before 2026-12-11).
+	var fast: RaceMain = _race(false, GRID)
+	var brute: RaceMain = _race(false, GRID)
+	var culled: RaceMain = _race(false, GRID)
+	brute.sim.debug_set_broadphase(false)
+	culled.sim.debug_set_broadphase(true)
+	fast.input_source = _idle_inputs
+	brute.input_source = _idle_inputs
+	culled.input_source = _idle_inputs
+	var sw: Dictionary = _corner_sweep(fast)
+	var pts: PackedVector3Array = sw.points
+	var tick: int = 0
+	while tick <= fast.go_tick:
+		fast.run_tick(tick)
+		brute.run_tick(tick)
+		culled.run_tick(tick)
+		tick += 1
+	assert_int(sw.sites.size()).is_equal(SITES)
+	# Act / Assert per site: place slots 0 and 1 on the site's runtime pair in both races, same hits and snapshots, hits > 0.
+	for r in sw.sites.size():
+		var row: Dictionary = sw.sites[r]
+		assert_int(row.run_a).override_failure_message("site %d has no pair %.1f m inside reach" % [r, RUNTIME_INSET]).is_not_equal(-1)
+		if row.run_a < 0:
+			continue
+		var a: Vector3 = pts[row.run_a]
+		var b: Vector3 = pts[row.run_b]
+		var site_hits: int = 0
+		var brute_hits: int = 0
+		var culled_hits: int = 0
+		var per_tick := PackedStringArray()
+		for race in [fast, brute, culled]:
+			race.sim.place(0, RaceMain.pose_packed(_facing(a, b)))
+			race.sim.place(1, RaceMain.pose_packed(_facing(b, b + (b - a))))
+		for n in RUNTIME_TICKS:
+			fast.run_tick(tick)
+			brute.run_tick(tick)
+			culled.run_tick(tick)
+			var fh: int = fast.sim.debug_contact_hits()
+			var bh: int = brute.sim.debug_contact_hits()
+			assert_int(fh).override_failure_message("site %d tick %d: shipped contact hits %d, all-pairs hits %d" % [r, tick, fh, bh]).is_equal(bh)
+			assert_bool(fast.sim.snapshots() == brute.sim.snapshots()).override_failure_message("site %d tick %d: shipped and all-pairs snapshots differ" % [r, tick]).is_true()
+			site_hits += fh
+			brute_hits += bh
+			culled_hits += culled.sim.debug_contact_hits()
+			per_tick.append("%d:%d/%d/%d" % [tick, fh, bh, culled.sim.debug_contact_hits()])
+			tick += 1
+		var ka: float = fast.sim.debug_contact_key(0)
+		var kb: float = fast.sim.debug_contact_key(1)
+		assert_bool(is_finite(ka) and is_finite(kb)).override_failure_message("site %d keys %f %f" % [r, ka, kb]).is_true()
+		var d: float = absf(fposmod(ka, sw.lap) - fposmod(kb, sw.lap))
+		d = minf(d, sw.lap - d)
+		print("RACE050_CORNER_RUNTIME site=%d gate=%d a=%s b=%s dist=%.3f sweep_dkey=%.3f runtime_dkey=%.3f window=%.3f shipped_hits=%d all_pairs_hits=%d old_cull_hits=%d ticks(shipped/all_pairs/old_cull)=%s" % [
+			r, sw.gates[row.run_a], _v(a), _v(b), _xz(a, b), row.run_dkey, d, sw.window, site_hits, brute_hits, culled_hits, ",".join(per_tick)])
+		assert_int(site_hits).override_failure_message("site %d: shipped contact hits 0 (all-pairs hits %d), so the cross-check proves nothing" % [r, brute_hits]).is_greater(0)

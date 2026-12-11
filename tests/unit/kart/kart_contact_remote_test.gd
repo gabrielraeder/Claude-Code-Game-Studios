@@ -275,8 +275,10 @@ func test_pair_of_two_remote_karts_is_skipped(do_skip := not ClassDB.class_has_m
 	# Act
 	sim.step_contact()
 	_finish(sim)
-	# Assert: the remote pair is never a candidate (GDD E-25), so nothing is resolved and no event goes out.
-	assert_int(sim.debug_contact_candidates()).is_equal(0)
+	# Assert: the remote pair is never a candidate (GDD E-25), so nothing is resolved and no event goes out. Every other pair
+	# is (story 050, owner 2026-12-11: no course-distance cull): the two local-remote pairs, far apart; the remote pair would
+	# make it three.
+	assert_int(sim.debug_contact_candidates()).is_equal(2)
 	assert_int(sim.debug_contact_hits()).is_equal(0)
 	assert_int(sim.event_count()).is_equal(0)
 
@@ -607,6 +609,7 @@ func test_remote_broadphase_key_is_the_distance_at_the_drawn_pose(do_skip := not
 	# disagree; the local kart's key is 0 and the window is 4.7 m.
 	for drawn_close: bool in [true, false]:
 		var sim: RaceSim = _make(PackedInt32Array([0, 2]))
+		sim.debug_set_broadphase(true)  # the debug course-distance cull (story 050: shipped contact tests every pair)
 		_open(sim, 0)
 		sim.set_remote(_remote_rows([Vector3(SIDE_GAP, 0, 0)], [Vector3.LEFT * SIDE_CLOSING]), 1 << 1)
 		sim.debug_write_progress(1, RaceLayout.PROG_DISTANCE, LATEST_DISTANCE if drawn_close else DRAWN_DISTANCE)

@@ -593,8 +593,9 @@ void RaceSim::configure_contact(const Dictionary &p_packed) {
 	if (any_body != nullptr) {
 		contact.configure(reach, any_body->config_params().broadphase_margin, any_body->config_params().bot_push_mult);
 	}
-	// Story 050 (owner 2026-12-04, story 022 review O2): the broadphase wraps at the course lap length, and a self-crossing
-	// course tests every pair (ADR-0003 section 7 item 4). Without a course the key does not wrap.
+	// Story 050 (owner 2026-12-04, story 022 review O2): the debug cull's key wraps at the course lap length, and a
+	// self-crossing course skips that cull (ADR-0003 section 7 item 4). The shipped stage tests every pair (owner 2026-12-11),
+	// so both matter only under debug_set_broadphase(true). Without a course the key does not wrap.
 	contact.set_self_crossing(p_packed.has("self_crossing") && (bool)p_packed.get("self_crossing", Variant()));
 }
 

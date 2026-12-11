@@ -416,6 +416,7 @@ func test_broadphase_wraps_at_the_lap_end(do_skip := not ClassDB.class_has_metho
 	# Arrange: two touching karts either side of the line (course distances 99 and 1 of a 100 m lap).
 	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
 	sim.debug_set_lap_length(LAP_LENGTH)
+	sim.debug_set_broadphase(true)  # the debug course-distance cull (story 050: shipped contact tests every pair)
 	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0), Vector3(0, 0, -FAR_DISTANCE)], [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD],
 			[Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])
 	sim.debug_write_progress(0, RaceLayout.PROG_DISTANCE, BEFORE_LINE)
@@ -432,6 +433,7 @@ func test_broadphase_wraps_at_the_lap_end(do_skip := not ClassDB.class_has_metho
 func test_kart_with_invalid_progress_tests_against_all(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_write_progress"), skip_reason := NO_SEAMS) -> void:
 	# Arrange: touching in the world, far apart on the course, one with a non-finite distance; a third kart far on the course.
 	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	sim.debug_set_broadphase(true)  # the debug course-distance cull (story 050: shipped contact tests every pair)
 	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0), Vector3(0, 0, -FAR_DISTANCE)], [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD],
 			[Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])
 	sim.debug_write_progress(0, RaceLayout.PROG_DISTANCE, NAN)

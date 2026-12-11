@@ -182,9 +182,20 @@ void KartContactSolver::mark(int64_t p_a, int64_t p_b) {
 }
 
 uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
-	// Broadphase (GDD 3.1.11, 4.17): insertion sort by (course distance, slot), then a sweep within the window, plus the wrap at
-	// the lap end; a kart with invalid progress tests against all. With the broadphase off every captured pair is a candidate.
-	for (int a = 1; a < count; a++) {
+	// Story 050 (owner 2026-12-11): every captured pair is a candidate; a pair of two remote karts is skipped (story 023). At
+	// most 32 x 31 / 2 bits, set without sorting: the narrow phase below walks the bits in slot order either way.
+	if (!broadphase || self_crossing) {
+		for (int a = 0; a < count; a++) {
+			for (int b = a + 1; b < count; b++) {
+				if (karts[(size_t)order[(size_t)a]].local || karts[(size_t)order[(size_t)b]].local) {
+					mark(order[(size_t)a], order[(size_t)b]);
+				}
+			}
+		}
+	}
+	// Debug cull only (set_broadphase(true); GDD 3.1.11, 4.17 as before 2026-12-11): insertion sort by (course distance, slot),
+	// then a sweep within the window, plus the wrap at the lap end; a kart with invalid progress tests against all.
+	for (int a = 1; broadphase && !self_crossing && a < count; a++) {
 		const int64_t s = order[(size_t)a];
 		int b = a - 1;
 		while (b >= 0 && (karts[(size_t)order[(size_t)b]].key > karts[(size_t)s].key || (karts[(size_t)order[(size_t)b]].key == karts[(size_t)s].key && order[(size_t)b] > s))) {
@@ -193,7 +204,7 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
 		}
 		order[(size_t)b + 1] = s;
 	}
-	for (int a = 0; a < count; a++) {
+	for (int a = 0; broadphase && !self_crossing && a < count; a++) {
 		const Kart &ka = karts[(size_t)order[(size_t)a]];
 		for (int b = a + 1; b < count; b++) {
 			const Kart &kb = karts[(size_t)order[(size_t)b]];
@@ -201,7 +212,7 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
 			if (!ka.local && !kb.local) {
 				continue;
 			}
-			if (!broadphase || self_crossing || !ka.key_valid || !kb.key_valid || kb.key - ka.key <= window_) {
+			if (!ka.key_valid || !kb.key_valid || kb.key - ka.key <= window_) {
 				mark(order[(size_t)a], order[(size_t)b]);
 			} else if (ka.key_valid && kb.key_valid && lap_length > 0.0 && ka.key + lap_length - kb.key <= window_) {
 				// Across the lap end: the front of the sorted list is close to its back.

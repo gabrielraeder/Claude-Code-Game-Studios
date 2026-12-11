@@ -298,18 +298,20 @@ public:
 	/// GDScript: `debug_set_frozen(slot: int, frozen: bool) -> void`. Between ticks only: `KartBody.set_frozen` on the slot's
 	/// body (ADR-0003 section 8; Fall and Respawn wires the real caller). Refuses a slot with no body.
 	void debug_set_frozen(int64_t p_slot, bool p_frozen);
-	/// GDScript: `debug_set_broadphase(enabled: bool) -> void`. false: the contact stage tests every pair (brute force, AC-25).
+	/// GDScript: `debug_set_broadphase(enabled: bool) -> void`. true: the contact stage culls pairs by course distance (the
+	/// window cull the shipped stage dropped on 2026-12-11, story 050: it missed touching karts at Castle's corners); false (the
+	/// default): every pair is tested. Example: `sim.debug_set_broadphase(true)  # show what the old cull would miss`
 	void debug_set_broadphase(bool p_enabled);
 	/// GDScript: `debug_set_lap_length(length: float) -> void`. Lap length (m) the broadphase wraps at; 0 = no wrap (no course yet).
 	void debug_set_lap_length(double p_length);
-	/// GDScript: `debug_contact_window() -> float`. The broadphase window W_bp (m, GDD 4.17).
+	/// GDScript: `debug_contact_window() -> float`. The window W_bp (m, GDD 4.17) the debug cull uses (`debug_set_broadphase`).
 	double debug_contact_window() const;
-	/// GDScript: `debug_contact_candidates() -> int`. Pairs the last contact stage tested after the broadphase.
+	/// GDScript: `debug_contact_candidates() -> int`. Pairs the last contact stage tested (all captured pairs unless culled).
 	int64_t debug_contact_candidates() const;
 	/// GDScript: `debug_contact_hits() -> int`. Pairs the last contact stage found touching.
 	int64_t debug_contact_hits() const;
-	/// GDScript: `debug_contact_key(slot: int) -> float`. The broadphase key the last contact stage captured the slot with (NaN:
-	/// unkeyed, tested against every kart; also NaN when the slot was not captured). Story 050.
+	/// GDScript: `debug_contact_key(slot: int) -> float`. The course-distance key the last contact stage captured the slot with
+	/// (the debug cull's key; NaN: unkeyed, or the slot was not captured). Story 050.
 	double debug_contact_key(int64_t p_slot) const;
 	/// GDScript: `debug_set_relocate_fails(fails: bool) -> void`. Story 050 (LP3): while true, every course relocate by search
 	/// the sim makes (place, the progress retry, remote slots) reports failure, a stand-in for a pose where no sector is usable
