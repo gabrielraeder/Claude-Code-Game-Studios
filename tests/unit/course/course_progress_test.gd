@@ -42,6 +42,13 @@ const TOL: float = 1e-4
 const LOOSE_TOL: float = 1e-3
 # Kart B of the determinism trace drives this far (m) outside kart A's line, inside the corridor.
 const TRACE_LANE_M: float = 2.0
+## Story 034 lane fixtures (parallel_course): the long branch's fork, merge, offset and the main gate the cursor sits on,
+## and the tie fixtures' lane offset (> HALF.x, so a kart on the centre line is outside every lane).
+const LONG_FORK: int = 1
+const LONG_MERGE: int = 10
+const LONG_BRANCH_X: float = 30.0
+const LONG_CURSOR_GATE: int = 6
+const TIE_LANE_X: float = 20.0
 # Story 032 (schema 2): fixture respawns sit this far (m) behind their gate; the grid follows the frozen GDD 4.4 layout.
 const RESPAWN_BACK_M: float = 1.0
 const GRID_BEHIND_M: float = 6.0
@@ -1119,6 +1126,57 @@ static func trace_paths() -> Array[PackedVector3Array]:
 
 # --- story 034: fork lanes and step 2b (ADR-0004 v3.5 section 4) ----------------------------------------------------------
 
+## The straight course with a fork at gate [param fork] and its merge at gate [param merge]. Lane 0 is the main gates
+## fork + 1 .. merge - 1, moved to x = lane_x[0]; lane j >= 1 adds a parallel gate per main gate (same group and s) at
+## x = lane_x[j], numbered from STRAIGHT_GATES in lane order (see parallel_gate). Only gate 0 is a key gate.
+static func parallel_course(lane_x: Array[float], fork: int, merge: int) -> CourseData:
+	var c: CourseData = straight_course()
+	var xf: Array[Transform3D] = c.gate_xform
+	var nxt: Array = []
+	var prv: Array = []
+	for i in STRAIGHT_GATES:
+		nxt.append([(i + 1) % STRAIGHT_GATES])
+		prv.append([(i + STRAIGHT_GATES - 1) % STRAIGHT_GATES])
+	for g in range(fork + 1, merge):
+		var moved: Transform3D = xf[g]
+		moved.origin.x = lane_x[0]
+		xf[g] = moved
+	for j in range(1, lane_x.size()):
+		for g in range(fork + 1, merge):
+			var id: int = parallel_gate(j, g, fork, merge)
+			xf.append(gate_frame(Vector3(lane_x[j], GATE_Y, -STRAIGHT_SPACING * float(g)), Vector3.FORWARD))
+			c.gate_half.append(HALF)
+			c.gate_group.append(g)
+			c.gate_s.append(STRAIGHT_SPACING * float(g))
+			c.gate_key.append(0)
+			nxt.append([merge if g == merge - 1 else id + 1])
+			prv.append([fork if g == fork + 1 else id - 1])
+		nxt[fork].append(parallel_gate(j, fork + 1, fork, merge))
+		prv[merge].append(parallel_gate(j, merge - 1, fork, merge))
+	c.gate_xform = xf
+	var n: Array[PackedInt32Array] = csr(nxt)
+	var pv: Array[PackedInt32Array] = csr(prv)
+	c.gate_next_start = n[0]
+	c.gate_next = n[1]
+	c.gate_prev_start = pv[0]
+	c.gate_prev = pv[1]
+	c.respawn_pose = []
+	c.respawn_sector_gate = PackedInt32Array()
+	c.respawn_sector_link = PackedInt32Array()
+	c.respawn_fallback = PackedInt32Array()
+	c.gate_respawn = PackedInt32Array()
+	c.grid_pose = []
+	c.grid_sector_gate = PackedInt32Array()
+	c.grid_sector_link = PackedInt32Array()
+	add_respawns_and_grid(c)
+	return c
+
+
+## The gate of parallel_course's lane [param lane] (>= 1) beside main gate [param g].
+static func parallel_gate(lane: int, g: int, fork: int, merge: int) -> int:
+	return STRAIGHT_GATES + (lane - 1) * (merge - fork - 1) + (g - fork - 1)
+
+
 ## A point on the chord branch, fraction [param f] of the way from gate 2 to gate 4 (gate 8 sits at f = 0.5).
 static func chord_point(f: float) -> Vector3:
 	return ring_point(ring_angle(2)).lerp(ring_point(ring_angle(4)), f)
@@ -1164,10 +1222,20 @@ func test_lane_reassignment_credits_no_key() -> void:
 	assert_int(p.get_key_next()).is_equal(0)
 	# Act: drive the chord until the cursor is on the branch lane (before gate 8).
 	var recs: Array[Dictionary] = drive_line(rt, p, chord_point(0.02), chord_point(0.4), FINE_STEP_M)
-	# Assert: the switch to (2, 1) happened, and no key was credited by it (gate 2 is a key gate of group 2).
+	# Assert: the switch to (2, 1) happened, and no key was credited by it (gate 2 is a key gate of group 2). Without step 2b
+	# the cursor still reaches (2, 1), by another path: main (2, 0)'s outside passes lost_distance, the kart is held off
+	# course for a tick, and step 3's local search finds (2, 1) the next tick. The walk cannot switch lanes here (the kart
+	# never leaves (2, 0)'s span). So every tick must be on course, and the switch tick's main outside within lost_distance:
+	# only step 2b moves the cursor that way.
 	var switched: bool = false
-	for r in recs:
-		switched = switched or (int(r["gate"]) == 2 and int(r["link"]) == 1)
+	for i in recs.size():
+		var r: Dictionary = recs[i]
+		assert_bool(r["off"]).is_false()
+		assert_bool(r["full"]).is_false()
+		if not switched and int(r["gate"]) == 2 and int(r["link"]) == 1:
+			switched = true
+			var pos: Vector3 = chord_point(0.02).lerp(chord_point(0.4), float(i + 1) / float(recs.size()))
+			assert_float(rt.sector_outside(2, 0, pos)).is_less_equal(T_LOST)
 		assert_int(r["key"]).is_equal(0)
 		assert_int(r["line"]).is_equal(0)
 	assert_bool(switched).is_true()
@@ -1192,21 +1260,65 @@ func test_a_kart_past_the_end_plane_is_a_crossing_not_a_lane_change() -> void:
 
 
 func test_an_off_course_kart_inside_the_other_lane_is_recovered_by_reassignment_without_a_search() -> void:
-	# Arrange: cursor on main (2, 0) at the fork, marked off course by a point far outside every sector.
-	var rt: CourseRuntime = runtime(ring_course())
+	# Arrange: fork at gate 1, merge at gate 10, main lane on the centre line, branch lane LONG_BRANCH_X to the side. Cursor on
+	# main sector (6, 0), marked off course by a point far on the side away from the branch (so step 2b keeps main).
+	var c: CourseData = parallel_course([0.0, LONG_BRANCH_X], LONG_FORK, LONG_MERGE)
+	var rt: CourseRuntime = runtime(c)
 	var p: CourseProgress = CourseProgress.new()
-	assert_bool(rt.relocate(p, 2, 0, ring_point(ring_angle(2) + 0.02))).is_true()
-	var far: Vector3 = Vector3(0.0, DRIVE_Y, 0.0)
-	var r0: Dictionary = step(rt, p, far, 0.0, 1)
+	var z: float = -STRAIGHT_SPACING * (float(LONG_CURSOR_GATE) + 0.5)
+	assert_bool(rt.relocate(p, LONG_CURSOR_GATE, 0, straight_point(z))).is_true()
+	var r0: Dictionary = step(rt, p, straight_point(z, -LONG_BRANCH_X * 4.0), 0.0, 1)
 	assert_bool(r0["off"]).is_true()
-	# Act: a point on the chord inside (2, 1)'s span, more than lost_distance outside main (2, 0); the tick is not this
-	# slot's full-search tick.
-	var q: Vector3 = chord_point(0.35)
-	assert_float(rt.sector_outside(2, 0, q)).is_greater(T_LOST)
+	assert_that(Vector2i(r0["gate"], r0["link"])).is_equal(Vector2i(LONG_CURSOR_GATE, 0))
+	# The branch sector beside the cursor is more than LOCAL_SEARCH_LINKS (2) links from gate 6 (6-5-4-3-2-1-branch), so
+	# only step 2b reaches it on a tick that is not this slot's full-search tick.
+	var target: Vector2i = Vector2i(parallel_gate(1, LONG_CURSOR_GATE, LONG_FORK, LONG_MERGE), 0)
+	var q: Vector3 = straight_point(z, LONG_BRANCH_X)
+	assert_float(rt.sector_outside(LONG_CURSOR_GATE, 0, q)).is_greater(T_LOST)
+	assert_float(rt.sector_outside(target.x, target.y, q)).is_equal(0.0)
+	while (_tick + 1) % T_INTERVAL == 0:
+		step(rt, p, straight_point(z, -LONG_BRANCH_X * 4.0), 0.0, 1)
+	# Act
 	var r: Dictionary = step(rt, p, q, 1.0, 1)
 	# Assert: recovered onto the branch lane with no full search and no key or lap change.
 	assert_bool(r["off"]).is_false()
 	assert_bool(r["full"]).is_false()
-	assert_int(r["gate"]).is_equal(2)
-	assert_int(r["link"]).is_equal(1)
+	assert_that(Vector2i(r["gate"], r["link"])).is_equal(target)
 	assert_int(r["key"]).is_equal(r0["key"])
+	assert_int(r["lap"]).is_equal(r0["lap"])
+
+
+func test_a_lane_reassignment_tie_with_the_current_sector_keeps_it() -> void:
+	# Arrange: fork at gate 1, merge at gate 4; main lane at -TIE_LANE_X, branch at +TIE_LANE_X (mirror images). On the centre
+	# line both lanes' sectors are exactly TIE_LANE_X - HALF.x outside.
+	var c: CourseData = parallel_course([-TIE_LANE_X, TIE_LANE_X], 1, 4)
+	var rt: CourseRuntime = runtime(c)
+	var p: CourseProgress = CourseProgress.new()
+	var q: Vector3 = straight_point(-STRAIGHT_SPACING * 2.5)
+	var other: int = parallel_gate(1, 2, 1, 4)
+	assert_float(rt.sector_outside(2, 0, q)).is_greater(0.0)
+	assert_float(rt.sector_outside(other, 0, q)).is_equal(rt.sector_outside(2, 0, q))
+	assert_bool(rt.relocate(p, 2, 0, q)).is_true()
+	# Act
+	var r: Dictionary = step(rt, p, q, 0.0)
+	# Assert: step 2b needs a strictly smaller outside; a tie keeps the current sector.
+	assert_that(Vector2i(r["gate"], r["link"])).is_equal(Vector2i(2, 0))
+
+
+func test_a_lane_reassignment_tie_between_other_lanes_goes_to_the_lowest_sector() -> void:
+	# Arrange: fork at gate 1, merge at gate 4; main lane far to the side (3 x TIE_LANE_X), branch lanes 1 and 2 at
+	# -TIE_LANE_X and +TIE_LANE_X. On the centre line lanes 1 and 2 tie, both nearer than main.
+	var c: CourseData = parallel_course([3.0 * TIE_LANE_X, -TIE_LANE_X, TIE_LANE_X], 1, 4)
+	var rt: CourseRuntime = runtime(c)
+	var p: CourseProgress = CourseProgress.new()
+	var q: Vector3 = straight_point(-STRAIGHT_SPACING * 2.5)
+	var lane1: int = parallel_gate(1, 2, 1, 4)
+	var lane2: int = parallel_gate(2, 2, 1, 4)
+	assert_int(lane1).is_less(lane2)
+	assert_float(rt.sector_outside(lane1, 0, q)).is_equal(rt.sector_outside(lane2, 0, q))
+	assert_float(rt.sector_outside(lane1, 0, q)).is_less(rt.sector_outside(2, 0, q))
+	assert_bool(rt.relocate(p, 2, 0, q)).is_true()
+	# Act
+	var r: Dictionary = step(rt, p, q, 0.0)
+	# Assert: ties go to the lowest sector id (ascending gate, then link), as in the searches.
+	assert_that(Vector2i(r["gate"], r["link"])).is_equal(Vector2i(lane1, 0))

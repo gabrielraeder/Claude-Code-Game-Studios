@@ -1,0 +1,11 @@
+--- /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/course_tables_d8.cpp.bak	2026-12-11 04:22:08.030231200 -0300
++++ native/src/course/course_tables.cpp	2026-12-11 04:25:02.414879700 -0300
+@@ -1036,7 +1036,7 @@
+ 				const int64_t gate = p_c.sector_gate[(size_t)sec];
+ 				SectorEval e;
+ 				eval_sector(p_c, gate, sec - (int64_t)p_c.next_start[(size_t)gate], p_point, e);
+-				if (!e.past_b && !e.behind_a && e.outside < best_outside) {
++				if (!e.past_b && !e.behind_a && e.outside <= best_outside) {
+ 					best_outside = e.outside;
+ 					best = sec;
+ 					best_e = e;

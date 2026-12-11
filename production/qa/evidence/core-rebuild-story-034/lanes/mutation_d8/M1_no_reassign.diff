@@ -1,0 +1,11 @@
+--- /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s034/course_tables_d8.cpp.bak	2026-12-11 04:22:08.030231200 -0300
++++ native/src/course/course_tables.cpp	2026-12-11 04:23:02.592636200 -0300
+@@ -1005,7 +1005,7 @@
+ 
+ bool lane_reassign(const CourseTables &p_c, ProgressState &r_st, const double p_point[3], SectorEval &r_e) {
+ 	// Trigger: inside C's span (a kart past an end plane is a crossing, step 2) with a lateral or vertical excess.
+-	if (r_e.past_b || r_e.behind_a || !(r_e.outside > 0.0)) {
++	if (r_e.past_b || r_e.behind_a || !(r_e.outside > 0.0) || p_c.gate_count > 0) {
+ 		return false;
+ 	}
+ 	const int64_t current = (int64_t)p_c.next_start[(size_t)r_st.gate] + r_st.link;

@@ -1,0 +1,22 @@
+HEAD 0ede6b834d97fe09374a639389d10e24dd943827 + working-tree L3 comment edits; start 2026-12-11T07:22:08Z
+base build exit 0
+base check exit 0
+parse exit 0
+base unit exit 0
+M1_no_reassign edit_count 1
+M1_no_reassign build exit 0
+M1_no_reassign unit exit 100
+M3_drop_span_trigger edit_count 1
+M3_drop_span_trigger build exit 0
+M3_drop_span_trigger unit exit 100
+M5_no_offcourse_reassign edit_count 1
+M5_no_offcourse_reassign build exit 0
+M5_no_offcourse_reassign unit exit 100
+M6_tie_le edit_count 1
+M6_tie_le build exit 0
+M6_tie_le unit exit 100
+restore_build exit 0
+restore_check exit 0
+restored_source_identical exit 0
+restored unit exit 0
+end 2026-12-11T07:26:24Z

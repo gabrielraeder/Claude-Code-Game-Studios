@@ -1072,6 +1072,8 @@ void step_progress(const CourseTables &p_c, const ProgressTuning &p_tuning, Prog
 		// Step 2b runs whether or not the kart is off course: a kart held off course on one lane but inside another lane's
 		// corridor is recovered here, with no search and nothing credited. Otherwise step 3's searches run as before.
 		eval_sector(p_c, r_st.gate, r_st.link, point, e);
+		// lane_reassign moves the cursor to X even when X's outside is still beyond lost_distance: the kart then stays off
+		// course, s and distance stay held, and step 3's searches run from X.
 		if (lane_reassign(p_c, r_st, point, e) && e.outside <= p_tuning.lost_distance) {
 			r_st.off_course = false;
 		} else {

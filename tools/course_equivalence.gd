@@ -222,7 +222,6 @@ func _run() -> int:
 	return 0 if failures == 0 else 1
 
 
-## True when every id of [param ids] is in RELAXABLE.
 ## CourseRuntime.fork_lanes() with every sector as a [gate, link] pair (JSON-friendly; the as_plain shape of
 ## tests/unit/course/fork_lane_fixtures.gd).
 static func plain_lanes(table: Array) -> Array:
@@ -238,6 +237,7 @@ static func plain_lanes(table: Array) -> Array:
 	return out
 
 
+## True when every id of [param ids] is in RELAXABLE.
 static func _relaxable(ids: PackedStringArray) -> bool:
 	for i in ids:
 		if not RELAXABLE.has(i):

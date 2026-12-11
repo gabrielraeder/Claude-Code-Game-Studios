@@ -92,8 +92,9 @@ struct CourseTables {
 	/// CourseData. A sector id is its CSR index into `next` (next_start[gate] + link), so ascending ids are ascending
 	/// (gate, link). Per sector id: its start gate.
 	std::vector<int32_t> sector_gate;
-	/// Per fork (a gate with two or more next links), ascending gate: the gate, its merge (-1 when no merge is reached before
-	/// group 0: no lanes) and its first lane index (fork_count + 1 starts; a fork with no merge has none).
+	/// Per fork (a gate with two or more next links), ascending gate: the gate, its merge (the first gate every path from the
+	/// fork reaches; -1 when no gate, a group-0 gate included, is reached by every path: no lanes) and its first lane index
+	/// (fork_count + 1 starts; a fork with no merge has none).
 	std::vector<int32_t> fork_gate;
 	std::vector<int32_t> fork_merge;
 	std::vector<int32_t> fork_lane_start;
