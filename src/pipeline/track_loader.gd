@@ -226,9 +226,9 @@ static func stale_problem(pkg: _Package, glb: String) -> String:
 	var post_import: Script = load(POST_IMPORT_PATH) as Script
 	if post_import == null:
 		return "the bake_key cannot be checked: %s did not load" % POST_IMPORT_PATH
-	var key: String = _Baker.bake_key(bytes, post_import.call(&"key_texts"))
+	var key: String = _Baker.bake_key(bytes, post_import.call(&"key_texts_for", pkg.track_id))
 	if key != pkg.bake_key:
-		return "the bake inputs changed since the import (package bake_key %s, current %s: the schema, a registry, the limits, the build settings, a vehicle or a format version)" % [pkg.bake_key, key]
+		return "the bake inputs changed since the import (package bake_key %s, current %s: the schema, a registry, the limits, the build settings, a vehicle, the track's legacy waivers or a format version)" % [pkg.bake_key, key]
 	return ""
 
 

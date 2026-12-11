@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LegacyTrackWaivers" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/pipeline/legacy_track_waivers.gd" id="1_waivers"]
+[ext_resource type="Script" path="res://src/pipeline/legacy_track_waiver.gd" id="2_waiver"]
+
+[sub_resource type="Resource" id="Resource_castle_corner"]
+script = ExtResource("2_waiver")
+track_id = &"castle_circuit"
+field = &"first_corner_min_m"
+value = 35.0
+measured = 35.015
+reason = "Story 042 D5: Castle Circuit's first corner (gate 7) is at s 35.015 m on the frozen generator line; ADR-0004 s14 v3.5, proposals/adr-0004-per-track-first-corner.md"
+
+[sub_resource type="Resource" id="Resource_dungeon_corner"]
+script = ExtResource("2_waiver")
+track_id = &"dungeon_depths"
+field = &"first_corner_min_m"
+value = 21.2
+measured = 21.223
+reason = "Story 042 D5: Dungeon Depths' first corner (gate 4) is at s 21.223 m on the frozen generator line; ADR-0004 s14 v3.5, proposals/adr-0004-per-track-first-corner.md"
+
+[sub_resource type="Resource" id="Resource_castle_wide_walls"]
+script = ExtResource("2_waiver")
+track_id = &"castle_circuit"
+field = &"wall_route_max_dist_m"
+value = 70.6
+measured = 70.511
+reason = "Story 042 D7: the wide-opening walls of Castle Circuit (mesh walls_standard_wide) are up to 70.511 m from the nearest front route sample; ADR-0005 s5 I9 v3.4, proposals/adr-0005-i9-wall-route-distance.md"
+mesh = &"walls_standard_wide"
+
+[resource]
+script = ExtResource("1_waivers")
+entries = Array[ExtResource("2_waiver")]([SubResource("Resource_castle_corner"), SubResource("Resource_dungeon_corner"), SubResource("Resource_castle_wide_walls")])

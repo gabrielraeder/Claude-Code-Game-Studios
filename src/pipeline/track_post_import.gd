@@ -31,6 +31,7 @@ const _Package = preload("res://src/pipeline/track_package.gd")
 const _BootCheck = preload("res://src/core/collision/collision_boot_check.gd")
 const _BuildSettings = preload("res://src/core/course/course_build_settings.gd")
 const _VehicleStats = preload("res://src/data/vehicle_stats.gd")
+const _Waivers = preload("res://src/pipeline/legacy_track_waivers.gd")
 
 ## The shipped inputs (ADR-0005 section 5; ADR-0002 registries).
 const LIMITS_PATH: String = "res://assets/data/core/track_import_limits.tres"
@@ -128,6 +129,7 @@ static func load_context(source_file: String) -> Dictionary:
 		_Bake.CTX_WALL_SET: load(WALLS_PATH) if ResourceLoader.exists(WALLS_PATH) else null,
 		_Bake.CTX_BUILD_SETTINGS: load(_BuildSettings.CORE_PATH) if ResourceLoader.exists(_BuildSettings.CORE_PATH) else null,
 		_Bake.CTX_VEHICLES: load_vehicles(),
+		_Bake.CTX_WAIVERS: load(_Waivers.CORE_PATH) as _Waivers if ResourceLoader.exists(_Waivers.CORE_PATH) else null,
 		_Bake.CTX_PHYSICS: _BootCheck.current_settings(),
 		_Baker.CTX_SOURCE_BYTES: FileAccess.get_file_as_bytes(source_file) if FileAccess.file_exists(source_file) else PackedByteArray(),
 		_Baker.CTX_KEY_TEXTS: key_texts(),
@@ -144,6 +146,13 @@ static func key_texts() -> Dictionary:
 	for f: String in vehicle_files():
 		out[_Baker.KEY_VEHICLE_PREFIX + f] = FileAccess.get_file_as_string(VEHICLES_DIR.path_join(f))
 	return out
+
+
+## The bake_key texts of the package of [param track_id]: key_texts() plus its applied legacy waivers
+## (TrackBaker.KEY_WAIVERS; "" when the waiver file does not load or holds no entry for it). Tool time.
+static func key_texts_for(track_id: StringName) -> Dictionary:
+	var waivers: _Waivers = load(_Waivers.CORE_PATH) as _Waivers if ResourceLoader.exists(_Waivers.CORE_PATH) else null
+	return _Baker.key_texts_with_waivers(key_texts(), waivers, track_id)
 
 
 ## The .tres file names of VEHICLES_DIR, sorted (the bake_key inputs and the vehicles the checks read).

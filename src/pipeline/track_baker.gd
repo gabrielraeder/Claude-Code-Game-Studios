@@ -29,6 +29,9 @@ const _CourseData = preload("res://src/core/course/course_data.gd")
 const _SurfaceSet = preload("res://src/data/surface_set.gd")
 const _Route = preload("res://src/core/course/course_route.gd")
 const _WallAttrSet = preload("res://src/core/collision/wall_attr_set.gd")
+const _Waivers = preload("res://src/pipeline/legacy_track_waivers.gd")
+const _Limits = preload("res://src/pipeline/track_import_limits.gd")
+const _BuildSettings = preload("res://src/core/course/course_build_settings.gd")
 
 ## Version of this baker's output; any change to what bake() writes bumps it (part of bake_key).
 const BAKER_VERSION: int = 1
@@ -36,6 +39,10 @@ const BAKER_VERSION: int = 1
 const CTX_SOURCE_BYTES: String = "source_bytes"
 ## Context key: Dictionary of the bake_key text inputs, KEY_TEXTS name -> file text.
 const CTX_KEY_TEXTS: String = "key_texts"
+## Name of the bake_key input that holds the applied legacy waivers of the baked track (LegacyTrackWaivers
+## key_text(); ADR-0004 section 14 v3.5, ADR-0005 section 6 v3.4). Framed after the vehicles, and only when
+## not empty, so a track with no waiver keeps its bake_key.
+const KEY_WAIVERS: String = "legacy_waivers"
 ## The bake_key text inputs in hash order (ADR-0005 section 6): the schema, the registry instances, the
 ## limits and the CourseBuildSettings instance. Their text is hashed after removing every carriage return.
 const KEY_TEXTS: Array[String] = ["track_schema", "surface_set", "wall_attr_set", "track_import_limits", "course_build_settings"]
@@ -90,6 +97,10 @@ func bake(root: Node, ctx: Dictionary) -> Dictionary:
 	var key_missing: String = _key_inputs_problem(ctx)
 	if not key_missing.is_empty():
 		res["I2"][_Checks.NOT_ASSESSED].append(key_missing)
+	var slope_missing: String = _Bake.slope_limit_problem(ctx)
+	if not slope_missing.is_empty():
+		res["I2"][_Checks.NOT_ASSESSED].append(slope_missing)
+	ctx = with_waivers(ctx, track_id_of(root), res["I2"])
 	res["I14"] = _Bake.check_i14_no_collision_nodes(root)
 	var authoring: _Authoring = parse_authoring(root) if _passed(res, ["I1", "I3"]).is_empty() else null
 	res["I9"] = _Bake.check_i9_wall_normals(root, ctx, authoring)
@@ -107,12 +118,48 @@ func bake(root: Node, ctx: Dictionary) -> Dictionary:
 		movers = data.movers
 	var course: Dictionary = _Bake.check_i15_course(ctx, authoring, query, movers, course_blocked)
 	res["I15"] = course["result"]
-	res["I16"] = _Bake.check_i16_climbable(ctx, authoring, query, course_blocked)
+	res["I16"] = _Bake.check_i16_climbable(ctx, authoring, query, course_blocked, root, course["course"])
 	if query != null:
 		query.dispose()
 	var report: Dictionary = _Checks.summarize(res, ORDER)
 	report["package"] = null if report["refused"] else _package(root, ctx, data, course["course"])
 	return report
+
+
+## The kk_track_id of [param root]'s track empty, or &"" without one (I10 reports that).
+static func track_id_of(root: Node) -> StringName:
+	var tracks: Array = _Checks.course_nodes_of_type(root, _Checks.TYPE_TRACK)
+	if tracks.is_empty():
+		return &""
+	return StringName(str(_Checks.extras_of(tracks[0]).get(_Checks.KEY_TRACK_ID, "")))
+
+
+## A copy of [param ctx] with the legacy waivers of [param track_id] applied (ADR-0004 section 14 v3.5):
+## CTX_TRACK_ID set, and the build settings replaced by
+## waivers.apply_settings(limits.build_settings_from(settings)), so CourseBuilder sees one CourseBuildSettings.
+## A waiver file that did not load (CTX_WAIVERS present and null) is an I2 NOT_ASSESSED line in [param i2];
+## each bad entry is an I2 FAIL line, and then no waiver applies. Without CTX_WAIVERS nothing applies.
+static func with_waivers(ctx: Dictionary, track_id: StringName, i2: Dictionary) -> Dictionary:
+	var out: Dictionary = ctx.duplicate()
+	out[_Bake.CTX_TRACK_ID] = track_id
+	if not ctx.has(_Bake.CTX_WAIVERS):
+		return out
+	var waivers: _Waivers = ctx[_Bake.CTX_WAIVERS] as _Waivers
+	if waivers == null:
+		i2[_Checks.NOT_ASSESSED].append("%s did not load, so the legacy waivers cannot be judged" % _Waivers.CORE_PATH)
+		out.erase(_Bake.CTX_WAIVERS)
+		return out
+	var settings: _BuildSettings = ctx.get(_Bake.CTX_BUILD_SETTINGS) as _BuildSettings
+	var limits: _Limits = ctx.get(_Checks.CTX_LIMITS) as _Limits
+	var problems: PackedStringArray = waivers.problems(settings, limits)
+	if not problems.is_empty():
+		i2[_Checks.FAIL].append_array(problems)
+		out.erase(_Bake.CTX_WAIVERS)
+		return out
+	if settings != null:
+		var shared: _BuildSettings = limits.build_settings_from(settings) if limits != null else settings
+		out[_Bake.CTX_BUILD_SETTINGS] = waivers.apply_settings(shared, track_id)
+	return out
 
 
 ## "" when every check of [param ids] gave PASS or WARN, else why the dependent checks cannot run.
@@ -136,7 +183,7 @@ static func sha256_hex(bytes: PackedByteArray) -> String:
 
 
 ## The bake_key (ADR-0005 section 6): SHA-256 (64 lowercase hex) over the .glb bytes, each KEY_TEXTS text in
-## that order, then every KEY_VEHICLE_PREFIX text sorted by name, each with every carriage return removed (a
+## that order, then every KEY_VEHICLE_PREFIX text sorted by name, then the KEY_WAIVERS text when not empty, each with every carriage return removed (a
 ## CRLF checkout gives the same key), and the versions
 ## CourseBuilder.BUILDER_VERSION, BAKER_VERSION, CourseData.FORMAT_VERSION and
 ## TrackCollisionData.FORMAT_VERSION. Each input is framed by its name and byte length, so no two input
@@ -147,6 +194,9 @@ static func bake_key(glb: PackedByteArray, texts: Dictionary) -> String:
 	_frame(h, "glb", glb)
 	for name: String in KEY_TEXTS + vehicle_key_names(texts):
 		_frame(h, name, str(texts.get(name, "")).replace("\r", "").to_utf8_buffer())
+	var waived: String = str(texts.get(KEY_WAIVERS, "")).replace("\r", "")
+	if not waived.is_empty():
+		_frame(h, KEY_WAIVERS, waived.to_utf8_buffer())
 	var versions: String = "%d,%d,%d,%d" % [_Builder.BUILDER_VERSION, BAKER_VERSION, _CourseData.FORMAT_VERSION, _CollisionData.FORMAT_VERSION]
 	_frame(h, "versions", versions.to_utf8_buffer())
 	return h.finish().hex_encode()
@@ -159,6 +209,13 @@ static func vehicle_key_names(texts: Dictionary) -> Array[String]:
 		if name is String and (name as String).begins_with(KEY_VEHICLE_PREFIX):
 			out.append(name)
 	out.sort()
+	return out
+
+
+## [param texts] plus the KEY_WAIVERS text of [param track_id] from [param waivers] (null: none). Pure.
+static func key_texts_with_waivers(texts: Dictionary, waivers: _Waivers, track_id: StringName) -> Dictionary:
+	var out: Dictionary = texts.duplicate()
+	out[KEY_WAIVERS] = waivers.key_text(track_id) if waivers != null else ""
 	return out
 
 
@@ -365,7 +422,7 @@ static func _package(root: Node, ctx: Dictionary, data: _CollisionData, course: 
 	pkg.source_glb = str(ctx.get(_Checks.CTX_SOURCE, ""))
 	pkg.visual_scene = _Package.visual_reference(pkg.source_glb)
 	pkg.source_sha256 = sha256_hex(ctx[CTX_SOURCE_BYTES])
-	pkg.bake_key = bake_key(ctx[CTX_SOURCE_BYTES], ctx[CTX_KEY_TEXTS])
+	pkg.bake_key = bake_key(ctx[CTX_SOURCE_BYTES], key_texts_with_waivers(ctx[CTX_KEY_TEXTS], ctx.get(_Bake.CTX_WAIVERS) as _Waivers, pkg.track_id))
 	pkg.render_collision = bool(track.get(KEY_RENDER_COLLISION, false))
 	pkg.collision = data
 	pkg.collision_format_version = _CollisionData.FORMAT_VERSION

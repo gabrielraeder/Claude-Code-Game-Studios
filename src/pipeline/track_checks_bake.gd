@@ -28,6 +28,7 @@ const _CourseData = preload("res://src/core/course/course_data.gd")
 const _SurfaceSet = preload("res://src/data/surface_set.gd")
 const _WallAttrSet = preload("res://src/core/collision/wall_attr_set.gd")
 const _VehicleStats = preload("res://src/data/vehicle_stats.gd")
+const _Waivers = preload("res://src/pipeline/legacy_track_waivers.gd")
 
 ## Context keys added by story 039 (track_checks.gd holds the I1-I8 ones).
 ## The SurfaceSet instance (assets/data/core/surface_set.tres).
@@ -40,6 +41,13 @@ const CTX_VEHICLES: String = "vehicles"
 const CTX_BUILD_SETTINGS: String = "build_settings"
 ## Dictionary setting path -> value of the project's physics settings (CollisionBootCheck.current_settings()).
 const CTX_PHYSICS: String = "physics_settings"
+## Context key: the LegacyTrackWaivers instance (assets/data/core/legacy_track_waivers.tres). Absent: no waiver
+## applies (the strict rules); present but null: the file did not load, an I2 NOT_ASSESSED line (TrackBaker).
+const CTX_WAIVERS: String = "legacy_waivers"
+## Context key: the kk_track_id of the track being baked (StringName), set by TrackBaker for the waivers.
+const CTX_TRACK_ID: String = "track_id"
+## The simulation tick (s), ADR-0001 (60 Hz; RaceClock.SIM_DT), for the I16 slope ray-reach bound. Not tuning.
+const SIM_DT: float = 1.0 / 60.0
 
 ## The checks of this file in print order, id -> name (ADR-0005 section 5).
 const CHECKS: Dictionary = {
@@ -187,22 +195,37 @@ static func check_i9_wall_normals(root: Node, ctx: Dictionary, authoring: _Autho
 			buckets[k] = PackedVector3Array()
 		buckets[k].append(s)
 	var tested: int = 0
+	var waived: Array[String] = []
 	for n: Node in _Checks.nodes_of(root):
 		var mi: MeshInstance3D = n as MeshInstance3D
 		if mi == null or mi.mesh == null or _Checks.extras_of(n).get(_Checks.KEY_LAYER) != _Checks.LAYER_WALLS:
 			continue
+		var max_dist: float = wall_route_limit(ctx, StringName(n.name))
+		if max_dist != limits.wall_route_max_dist_m:
+			waived.append("%s %s m" % [n.name, max_dist])
 		var xf: Transform3D = _Checks.global_xform(root, n)
 		for s: int in mi.mesh.get_surface_count():
 			var tri: PackedVector3Array = _Checks.surface_triangles(mi.mesh, s, xf)
 			for i: int in range(0, tri.size() - 2, 3):
 				@warning_ignore("integer_division")
-				tested += _wall_triangle(r, buckets, limits, "%s surface %d triangle %d" % [_Checks.node_name(root, n), s, i / 3], tri[i], tri[i + 1], tri[i + 2])
-	r[_Checks.PASS] = "%d wall triangles face a route sample (%d samples)" % [tested, samples.size()]
+				tested += _wall_triangle(r, buckets, limits, max_dist, "%s surface %d triangle %d" % [_Checks.node_name(root, n), s, i / 3], tri[i], tri[i + 1], tri[i + 2])
+	r[_Checks.PASS] = "%d wall triangles face a route sample (%d samples)%s" % [tested, samples.size(),
+			"" if waived.is_empty() else "; legacy waiver wall_route_max_dist_m: " + ", ".join(waived)]
 	return r
 
 
+## I9's wall_route_max_dist_m for the wall mesh [param mesh] (the imported node name): the legacy waiver
+## scoped to that mesh of the baked track (ADR-0005 I9 v3.4), else the shared TrackImportLimits value.
+static func wall_route_limit(ctx: Dictionary, mesh: StringName) -> float:
+	var shared: float = (ctx[_Checks.CTX_LIMITS] as _Limits).wall_route_max_dist_m
+	var waivers: _Waivers = ctx.get(CTX_WAIVERS) as _Waivers
+	if waivers == null:
+		return shared
+	return waivers.limit_for(StringName(str(ctx.get(CTX_TRACK_ID, ""))), &"wall_route_max_dist_m", mesh, shared)
+
+
 ## One wall triangle against the bucketed samples; returns 1 when it was tested (0 when degenerate).
-static func _wall_triangle(r: Dictionary, buckets: Dictionary, limits: _Limits, label: String, a: Vector3, b: Vector3, c: Vector3) -> int:
+static func _wall_triangle(r: Dictionary, buckets: Dictionary, limits: _Limits, max_dist: float, label: String, a: Vector3, b: Vector3, c: Vector3) -> int:
 	var nrm: Vector3 = (c - a).cross(b - a)
 	if not (nrm.length() > NORMAL_EPSILON):
 		return 0
@@ -210,15 +233,16 @@ static func _wall_triangle(r: Dictionary, buckets: Dictionary, limits: _Limits, 
 	var centre: Vector3 = (a + b + c) / 3.0
 	var cell: float = limits.wall_route_max_dist_m
 	var home: Vector2i = Vector2i(floori(centre.x / cell), floori(centre.z / cell))
+	var reach: int = maxi(1, ceili(max_dist / cell))
 	var front: bool = false
 	var nearest: float = INF
 	var nearest_front: bool = false
-	for dx: int in [-1, 0, 1]:
-		for dz: int in [-1, 0, 1]:
+	for dx: int in range(-reach, reach + 1):
+		for dz: int in range(-reach, reach + 1):
 			for p: Vector3 in buckets.get(home + Vector2i(dx, dz), PackedVector3Array()):
 				var d: Vector3 = p - centre
 				var dist: float = d.length()
-				if not (absf(d.y) <= limits.wall_route_max_dy_m and dist <= limits.wall_route_max_dist_m):
+				if not (absf(d.y) <= limits.wall_route_max_dy_m and dist <= max_dist):
 					continue
 				front = front or d.dot(nrm) > 0.0
 				if dist < nearest:
@@ -226,7 +250,7 @@ static func _wall_triangle(r: Dictionary, buckets: Dictionary, limits: _Limits, 
 					nearest_front = d.dot(nrm) > 0.0
 	if not front:
 		r[_Checks.FAIL].append("%s at %s (Blender) faces away from every route (no route sample within %s m and %s m height in front of it; flip its normal)" % [
-				label, _Checks.blender(centre), limits.wall_route_max_dist_m, limits.wall_route_max_dy_m])
+				label, _Checks.blender(centre), max_dist, limits.wall_route_max_dy_m])
 	elif not nearest_front:
 		r[_Checks.WARN].append("%s at %s (Blender): the nearest route sample is behind it (a possibly flipped median face)" % [label, _Checks.blender(centre)])
 	if not (absf(nrm.y) <= limits.wall_flat_normal_y):
@@ -560,11 +584,16 @@ static func builder_lines(r: Dictionary, check_lines: Array) -> PackedStringArra
 ## CourseBuilder's route checks. Wall faces are not ground (cast_ground sees the ground layer only), so a
 ## rise built from wall faces passes. NOT_ASSESSED when [param blocked] names a failed earlier check, or
 ## without a query, authoring, settings or vehicles.
-## I16 is step-only, pending ADR-0003: the slope part of ADR-0005 I16 is not checked, because no ADR or data
-## field holds a ground slope limit (story 039 decision D5, open for the owner).
-static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: Object, blocked: String) -> Dictionary:
+## Each sample's height is the highest hit of five straight-down casts, at the sample and
+## TrackImportLimits.i16_cast_offset_m off in +x, -x, +z and -z (ADR-0005 I16 v3.4: one ray can miss at an
+## isolated float32 point beside a welded edge and read the floor below a deck).
+## With [param root], the slope clause also runs (ADR-0003 section 5 v5, ADR-0005 I16 v3.4; slope_problems()):
+## it needs the baked [param course] for the corridor half widths and is NOT_ASSESSED without it. Without
+## [param root] (direct calls) only the step part runs.
+static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: Object, blocked: String, root: Node = null,
+		course: _CourseData = null) -> Dictionary:
 	var r: Dictionary = _Checks.new_result()
-	var why: String = blocked + settings_problem(ctx)
+	var why: String = blocked + settings_problem(ctx) + _Checks.limits_problem(ctx)
 	if why.is_empty() and (authoring == null or query == null):
 		why = "no CourseAuthoring or CollisionQuery"
 	var step: float = max_step_up(ctx)
@@ -573,6 +602,8 @@ static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: O
 	if not why.is_empty():
 		return _na(r, why)
 	var settings: _BuildSettings = ctx[CTX_BUILD_SETTINGS]
+	var off: float = (ctx[_Checks.CTX_LIMITS] as _Limits).i16_cast_offset_m
+	var offsets: Array[Vector3] = [Vector3.ZERO, Vector3(off, 0.0, 0.0), Vector3(-off, 0.0, 0.0), Vector3(0.0, 0.0, off), Vector3(0.0, 0.0, -off)]
 	var cursor: Object = QueryCursor.new()
 	var hit: Object = GroundHit.new()
 	var tested: int = 0
@@ -584,9 +615,13 @@ static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: O
 		var samples: PackedVector3Array = densify(route.points, closed, settings.sample_spacing_m)
 		var heights: PackedFloat64Array = PackedFloat64Array()
 		for p: Vector3 in samples:
-			var from: Vector3 = p + Vector3.UP * settings.ground_cast_up_m
-			var got: bool = query.cast_ground(cursor, from, Vector3.DOWN, settings.ground_cast_up_m + settings.ground_cast_down_m, _Builder.BAKE_T, hit)
-			heights.append(hit.point.y if got and hit.collider_id == 0 else NAN)
+			var best: float = NAN
+			for o: Vector3 in offsets:
+				var from: Vector3 = p + o + Vector3.UP * settings.ground_cast_up_m
+				var got: bool = query.cast_ground(cursor, from, Vector3.DOWN, settings.ground_cast_up_m + settings.ground_cast_down_m, _Builder.BAKE_T, hit)
+				if got and hit.collider_id == 0 and (is_nan(best) or hit.point.y > best):
+					best = hit.point.y
+			heights.append(best)
 		var pairs: int = samples.size() if closed else samples.size() - 1
 		for i: int in pairs:
 			var j: int = (i + 1) % samples.size()
@@ -598,8 +633,105 @@ static func check_i16_climbable(ctx: Dictionary, authoring: _Authoring, query: O
 			if rise > step:
 				r[_Checks.FAIL].append("route %s sample %d at %s (Blender): the ground rises %.3f m within one sample (over max_step_up %s m, ADR-0003 probe_lift); put the step on the wall layer" % [
 						route.id, j, _Checks.blender(samples[j]), rise, step])
-	r[_Checks.PASS] = "%d sample steps on drivable routes rise at most %.3f m (max_step_up %s m)" % [tested, worst, step]
+	var slope_text: String = ""
+	if root != null:
+		if course == null:
+			r[_Checks.NOT_ASSESSED].append("slope clause: no baked course (I15 did not pass), so the route corridors are unknown")
+		else:
+			slope_text = slope_problems(r, root, ctx, course, step)
+	r[_Checks.PASS] = "%d sample steps on drivable routes rise at most %.3f m (max_step_up %s m, five casts %s m apart)%s" % [
+			tested, worst, step, off, slope_text]
 	return r
+
+
+## The I16 slope clause (ADR-0003 section 5 v5; ADR-0005 I16 v3.4): a ground-layer triangle with
+## |normal . up| < cos(ground_max_slope_deg) and a vertical extent (its own) above [param step] FAILs when a
+## point of it (a vertex or the centre) lies in a drivable route's corridor: within half a sample spacing along
+## a baked sample, between its baked half_right and half_left across (left = up x tangent), and within the
+## builder's ground cast band (ground_cast_down_m below to ground_cast_up_m above the sample). Wall-layer
+## triangles are never ground, so a steep face on the wall layer passes. Appends FAIL lines to [param r];
+## returns the PASS text part.
+static func slope_problems(r: Dictionary, root: Node, ctx: Dictionary, course: _CourseData, step: float) -> String:
+	var limits: _Limits = ctx[_Checks.CTX_LIMITS]
+	var settings: _BuildSettings = ctx[CTX_BUILD_SETTINGS]
+	var cos_limit: float = cos(deg_to_rad(limits.ground_max_slope_deg))
+	var cell: float = settings.lateral_scan_range_m
+	var buckets: Dictionary = {}
+	for ri: int in course.routes.size():
+		var route: _Route = course.routes[ri]
+		if route.kind == _Route.KIND_ITEM:
+			continue
+		for i: int in route.pos.size():
+			var k: Vector2i = Vector2i(floori(route.pos[i].x / cell), floori(route.pos[i].z / cell))
+			if not buckets.has(k):
+				buckets[k] = []
+			buckets[k].append(Vector2i(ri, i))
+	var steep: int = 0
+	for n: Node in _Checks.nodes_of(root):
+		var mi: MeshInstance3D = n as MeshInstance3D
+		if mi == null or mi.mesh == null or _Checks.extras_of(n).get(_Checks.KEY_LAYER) != _Checks.LAYER_GROUND:
+			continue
+		var xf: Transform3D = _Checks.global_xform(root, n)
+		for s: int in mi.mesh.get_surface_count():
+			var tri: PackedVector3Array = _Checks.surface_triangles(mi.mesh, s, xf)
+			for i: int in range(0, tri.size() - 2, 3):
+				var a: Vector3 = tri[i]
+				var b: Vector3 = tri[i + 1]
+				var c: Vector3 = tri[i + 2]
+				var nrm: Vector3 = (c - a).cross(b - a)
+				if not (nrm.length() > NORMAL_EPSILON):
+					continue
+				var ny: float = absf(nrm.normalized().y)
+				var extent: float = maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y))
+				if ny >= cos_limit or extent <= step:
+					continue
+				steep += 1
+				var hit: Vector2i = _in_corridor(course, buckets, cell, settings, [a, b, c, (a + b + c) / 3.0])
+				if hit.x >= 0:
+					@warning_ignore("integer_division")
+					r[_Checks.FAIL].append("%s surface %d triangle %d at %s (Blender): ground slope %.1f deg over ground_max_slope_deg %s and %.3f m tall (over max_step_up %s m) inside the corridor of route %s at sample %d; put it on the wall layer" % [
+							_Checks.node_name(root, n), s, i / 3, _Checks.blender((a + b + c) / 3.0), rad_to_deg(acos(clampf(ny, 0.0, 1.0))),
+							limits.ground_max_slope_deg, extent, step, course.routes[hit.x].id, hit.y])
+	return "; %d ground triangles over ground_max_slope_deg %s deg and taller than a step, none in a route corridor" % [steep, limits.ground_max_slope_deg]
+
+
+## The first (route, sample) whose corridor holds one of [param points], or (-1, -1).
+static func _in_corridor(course: _CourseData, buckets: Dictionary, cell: float, settings: _BuildSettings, points: Array) -> Vector2i:
+	for q: Vector3 in points:
+		var home: Vector2i = Vector2i(floori(q.x / cell), floori(q.z / cell))
+		for dx: int in [-1, 0, 1]:
+			for dz: int in [-1, 0, 1]:
+				for at: Vector2i in buckets.get(home + Vector2i(dx, dz), []):
+					var route: _Route = course.routes[at.x]
+					var p: Vector3 = route.pos[at.y]
+					var t: Vector3 = route.tangent[at.y]
+					var d: Vector3 = q - p
+					if absf(d.dot(t)) > route.spacing * 0.5 or d.y > settings.ground_cast_up_m or -d.y > settings.ground_cast_down_m:
+						continue
+					var side: float = d.dot(route.up[at.y].cross(t))
+					if side <= route.half_left[at.y] and -side <= route.half_right[at.y]:
+						return at
+	return Vector2i(-1, -1)
+
+
+## Why the limits cannot judge the I16 slope clause (ADR-0003 section 5 v5), or "": ground_max_slope_deg at or
+## above the ray-reach bound (min over the vehicles of atan(probe_lift / (max_speed x boost_speed_mult x
+## SIM_DT))) or at or above acos(wall_flat_normal_y). The baker adds it to I2 as NOT_ASSESSED.
+static func slope_limit_problem(ctx: Dictionary) -> String:
+	var limits: _Limits = ctx.get(_Checks.CTX_LIMITS) as _Limits
+	if limits == null or not (ctx.get(CTX_VEHICLES) is Array):
+		return ""
+	var bound: float = INF
+	for v: Variant in ctx[CTX_VEHICLES]:
+		var stats: _VehicleStats = v as _VehicleStats
+		if stats != null:
+			bound = minf(bound, rad_to_deg(atan(stats.probe_lift / (stats.max_speed * stats.boost_speed_mult * SIM_DT))))
+	var wall: float = rad_to_deg(acos(clampf(limits.wall_flat_normal_y, -1.0, 1.0)))
+	if limits.ground_max_slope_deg >= bound:
+		return "TrackImportLimits.ground_max_slope_deg %s is at or above the ray-reach bound %.2f deg (ADR-0003 section 5)" % [limits.ground_max_slope_deg, bound]
+	if limits.ground_max_slope_deg >= wall:
+		return "TrackImportLimits.ground_max_slope_deg %s is at or above acos(wall_flat_normal_y) %.2f deg (ADR-0003 section 5)" % [limits.ground_max_slope_deg, wall]
+	return ""
 
 
 ## ADR-0003's max step-up: the smallest probe_lift of the context's vehicles, or -1 with none.

@@ -1,7 +1,7 @@
 @tool
 class_name TrackImportLimits
 extends Resource
-## The thresholds of the track import checks (ADR-0005 section 5, I1-I16) and of the mesh track_check
+## The thresholds of the track import checks (ADR-0005 section 5, I1-I18) and of the mesh track_check
 ## (ADR-0005 section 7), shared by both. Owned by the track pipeline; instance
 ## assets/data/core/track_import_limits.tres. Core-rebuild story 036.
 ##
@@ -33,6 +33,9 @@ const CORE_PATH: String = "res://assets/data/core/track_import_limits.tres"
 ## (ADR-0004 section 14). Empty: no ADR-0005 threshold coincides with a builder threshold today. A field
 ## added to both classes under the same name must be listed here, or validate() reports it.
 const BUILDER_FIELDS: Dictionary = {}
+
+## Upper bound of ground_max_slope_deg in validate() (geometry: a slope is below vertical), not tuning.
+const RIGHT_ANGLE_DEG: float = 90.0
 
 ## I12 FAIL: ground + wall triangles above this refuse the file. ADR-0005 I12: ADR-0002 measured a flat
 ## query cost up to 154k triangles, so 160,000.
@@ -74,15 +77,44 @@ const BUILDER_FIELDS: Dictionary = {}
 ## ADR-0005 section 2: 0.1 degrees.
 @export var mover_key_rot_tol_deg: float = 0.1
 
+## I16: horizontal offset (m, Godot x and z) of the four extra ground casts per route sample; must be far
+## above the float32 step at track coordinates (about 1e-5 m at 100 m) and far below a real step. ADR-0005
+## I16 v3.4: 1 mm.
+@export var i16_cast_offset_m: float = 0.001
+## I16 slope clause: a ground triangle in a drivable route corridor steeper than this (degrees, normal . up <
+## cos of it) and taller than max_step_up must be on the wall layer. ADR-0003 section 5 v5: 26.5; must stay
+## below the ray-reach bound (min over the core vehicles of atan(probe_lift / (max_speed x boost_speed_mult x
+## SIM_DT)), 40.5 today) and below acos(wall_flat_normal_y), else the import is NOT ASSESSED under I2.
+@export var ground_max_slope_deg: float = 26.5
+## I18: the distance (m) between two coverage and metric samples along a route line. ADR-0005 I18 v3.4: 0.5.
+@export var sector_sample_step_m: float = 0.5
+## I18: the height (m) each sample is lifted above the route before its sector is looked up. ADR-0005 I18
+## v3.4: 0.5.
+@export var sector_sample_lift_m: float = 0.5
+## I18 FAIL: a sample (or a grid pose) more than this (m) outside its sector. ADR-0005 I18 v3.4: 0.5.
+@export var sector_outside_max_m: float = 0.5
+## I18 FAIL: the lowest allowed main-line ratio of s change to world distance. ADR-0005 I18 v3.4: 0.9.
+@export var sector_metric_min: float = 0.9
+## I18 FAIL: the highest allowed main-line ratio of s change to world distance; x 2 x the largest vehicle
+## reach must stay within the ADR-0003 section 7 contact window (1.1 x 2.7 = 2.97 <= 4.7 m). ADR-0005 I18
+## v3.4: 1.1.
+@export var sector_metric_max: float = 1.1
+## I18 WARN: a main road-edge ratio over this (the window allows 4.7 / 2.7 = 1.74 at full reach). ADR-0005
+## I18 v3.4: 1.7.
+@export var sector_edge_metric_warn: float = 1.7
+
 ## The float fields that must be finite and > 0 (every float field).
 const _POSITIVE_FLOATS: Array[StringName] = [&"min_extent_m", &"degenerate_area_m2", &"wall_route_max_dist_m",
 		&"wall_route_max_dy_m", &"wall_flat_normal_y", &"probe_max_drop_m", &"visual_gap_max_m", &"identity_tol",
-		&"pose_scale_tol", &"int_integral_tol", &"mover_key_pos_tol_m", &"mover_key_rot_tol_deg"]
+		&"pose_scale_tol", &"int_integral_tol", &"mover_key_pos_tol_m", &"mover_key_rot_tol_deg", &"i16_cast_offset_m",
+		&"ground_max_slope_deg", &"sector_sample_step_m", &"sector_sample_lift_m", &"sector_outside_max_m",
+		&"sector_metric_min", &"sector_metric_max", &"sector_edge_metric_warn"]
 
 
 ## The problems of these limits, one line each naming the field; empty when every value is usable:
 ## collision_tris_warn > 0 and below collision_tris_fail; every float finite and > 0;
-## wall_flat_normal_y < 1; every BUILDER_FIELDS pair names a field of both classes; and no field shares a
+## wall_flat_normal_y < 1; ground_max_slope_deg < 90; sector_metric_min < 1 < sector_metric_max (the
+## vehicle-dependent slope bounds are the baker's I2 line, track_checks_bake.gd slope_limit_problem); every BUILDER_FIELDS pair names a field of both classes; and no field shares a
 ## name with a CourseBuildSettings field unless BUILDER_FIELDS lists it (ADR-0004 section 14).
 func validate() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
@@ -100,6 +132,10 @@ func validate() -> PackedStringArray:
 			out.append("TrackImportLimits.%s is %s (must be finite and > 0)" % [field, v])
 	if is_finite(wall_flat_normal_y) and wall_flat_normal_y >= 1.0:
 		out.append("TrackImportLimits.wall_flat_normal_y is %s (must be < 1)" % wall_flat_normal_y)
+	if is_finite(ground_max_slope_deg) and ground_max_slope_deg >= RIGHT_ANGLE_DEG:
+		out.append("TrackImportLimits.ground_max_slope_deg is %s (must be < %s)" % [ground_max_slope_deg, RIGHT_ANGLE_DEG])
+	if is_finite(sector_metric_min) and is_finite(sector_metric_max) and not (sector_metric_min < 1.0 and 1.0 < sector_metric_max):
+		out.append("TrackImportLimits.sector_metric_min %s and sector_metric_max %s must bracket 1" % [sector_metric_min, sector_metric_max])
 	out.append_array(_builder_field_problems(_BuildSettings.new()))
 	return out
 

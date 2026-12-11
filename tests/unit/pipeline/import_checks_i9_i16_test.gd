@@ -436,3 +436,175 @@ func test_ac19_160001_triangles_refuse_with_i12() -> void:
 	var root: Node3D = _good()
 	_dense(root, Limits.new().collision_tris_fail + 1 - 4)
 	_refused_by(_bake(root), "I12", "160001 collision triangles")
+
+
+# --- story 069: I9 mesh-scoped waiver, I16 five casts and slope (ADR-0005 I9, I16 v3.4; ADR-0003 s5 v5) -------
+
+const _Waivers = preload("res://src/pipeline/legacy_track_waivers.gd")
+const _CourseData = preload("res://src/core/course/course_data.gd")
+## The story 069 AC3 boundary: the Castle waiver 70.6 m; a wall 70.5 m from its route passes, 70.7 m fails.
+const WIDE_NEAR: float = 70.5
+const WIDE_FAR: float = 70.7
+## The AC4 stand-in: the single-ray miss at one exact sample reads the floor this far (m) below the deck.
+const MISS_X: float = 4.0
+const MISS_DROP: float = 5.8
+## The miss window (m) around MISS_X: covers float rounding of the densified sample, far inside the 1 mm offset.
+const MISS_TOL: float = 0.0001
+## An i16_cast_offset_m inside the miss window: the five casts collapse onto the missing point (the "offset 0"
+## case of the story; 0 itself is refused by TrackImportLimits.validate, so I16 would be NOT_ASSESSED).
+const COLLAPSED_OFFSET: float = 0.00001
+## The AC5 ramps: slope (deg) and height (m); the corridor half width (m) of the stand-in route.
+const STEEP_DEG: float = 30.0
+const GENTLE_DEG: float = 20.0
+const RAMP_TALL: float = 1.0
+const KERB_TALL: float = 0.3
+const CORRIDOR_HALF: float = 5.0
+const OUTSIDE_Z: float = 20.0
+const RAMP_X: float = 2.0
+
+
+## A stand-in query whose ground is a flat deck at y = 0, except a ray from exactly (MISS_X, *, 0), which misses
+## the deck and reads the floor MISS_DROP below (story 042 D8's isolated float32 miss).
+class PointMissGround extends RefCounted:
+	func cast_ground(_cursor: Object, from: Vector3, _dir: Vector3, _max_dist: float, _t: float, hit: Object) -> bool:
+		var miss: bool = absf(from.x - MISS_X) < MISS_TOL and absf(from.z) < MISS_TOL
+		hit.set_point(Vector3(from.x, -MISS_DROP if miss else 0.0, from.z))
+		hit.set_collider_id(0)
+		return true
+
+
+## One wall triangle facing +x at the origin in mesh [param mesh] and an open branch route whose first sample
+## is [param dist] m in front of the triangle centre; I9 run as track [param track] with the shipped waivers.
+func _i9_wide(mesh: StringName, track: StringName, dist: float) -> Dictionary:
+	var root: Node3D = auto_free(Node3D.new())
+	var a: Vector3 = Vector3(0, 0, 1)
+	var b: Vector3 = Vector3(0, 2, 0)
+	var c: Vector3 = Vector3(0, 0, -1)
+	TF.mesh_node(root, String(mesh), "walls", TF.mesh(PackedVector3Array([a, b, c]), "wall_standard"))
+	var centre: Vector3 = (a + b + c) / 3.0
+	var authoring: CourseAuthoring = CourseAuthoring.new()
+	authoring.add_route(&"branch", Route.KIND_BRANCH, PackedVector3Array([centre + Vector3(dist, 0, 0), centre + Vector3(dist + 1.0, 0, 0)]))
+	var ctx: Dictionary = TF.ctx()
+	ctx[Bake.CTX_WAIVERS] = load(_Waivers.CORE_PATH)
+	ctx[Bake.CTX_TRACK_ID] = track
+	return Bake.check_i9_wall_normals(root, ctx, authoring)
+
+
+func test_i9_waived_mesh_passes_at_70_5_and_fails_at_70_7() -> void:
+	var near: Dictionary = _i9_wide(&"walls_standard_wide", &"castle_circuit", WIDE_NEAR)
+	assert_str(Checks.verdict(near)).override_failure_message(str(near)).is_equal(Checks.PASS)
+	assert_str(near[Checks.PASS]).contains("legacy waiver wall_route_max_dist_m: walls_standard_wide 70.6 m")
+	var far: Dictionary = _i9_wide(&"walls_standard_wide", &"castle_circuit", WIDE_FAR)
+	assert_str(Checks.verdict(far)).is_equal(Checks.FAIL)
+	assert_str((far[Checks.FAIL] as PackedStringArray)[0]).contains("within 70.6 m")
+
+
+func test_i9_waiver_does_not_reach_another_mesh_or_track() -> void:
+	assert_str(Checks.verdict(_i9_wide(&"walls_standard", &"castle_circuit", WIDE_NEAR))).is_equal(Checks.FAIL)
+	assert_str(Checks.verdict(_i9_wide(&"walls_standard_wide", &"test_track", WIDE_NEAR))).is_equal(Checks.FAIL)
+	assert_str(Checks.verdict(_i9_wide(&"walls_standard_wide", &"dungeon_depths", WIDE_NEAR))).is_equal(Checks.FAIL)
+
+
+func test_i9_flipped_wall_in_another_mesh_of_the_waived_track_still_fails() -> void:
+	var root: Node3D = _good()
+	(TF.node(root, "wall_outer") as MeshInstance3D).mesh = TF.mesh(TF.wall_faces(false), "wall_standard")
+	var ctx: Dictionary = TF.ctx()
+	ctx[Bake.CTX_WAIVERS] = load(_Waivers.CORE_PATH)
+	ctx[Bake.CTX_TRACK_ID] = &"castle_circuit"
+	var r: Dictionary = Bake.check_i9_wall_normals(root, ctx, TF.baker().parse_authoring(root))
+	assert_str(Checks.verdict(r)).is_equal(Checks.FAIL)
+	assert_str((r[Checks.FAIL] as PackedStringArray)[0]).contains("within 30.0 m")
+
+
+## I16 over PointMissGround on an open branch from x = 0 to ROUTE_END_X, with i16_cast_offset_m [param offset].
+func _i16_point_miss(offset: float) -> Dictionary:
+	var ctx: Dictionary = TF.ctx()
+	var limits: Limits = (ctx[Checks.CTX_LIMITS] as Limits).duplicate()
+	limits.i16_cast_offset_m = offset
+	ctx[Checks.CTX_LIMITS] = limits
+	var v: VehicleStats = BF.vehicle(BF.KART_RADIUS)
+	v.probe_lift = STEP_UP
+	ctx[Bake.CTX_VEHICLES] = [v]
+	var a: CourseAuthoring = CourseAuthoring.new()
+	a.add_route(&"branch", Route.KIND_BRANCH, PackedVector3Array([Vector3.ZERO, Vector3(ROUTE_END_X, 0, 0)]))
+	return Bake.check_i16_climbable(ctx, a, PointMissGround.new(), "")
+
+
+func test_i16_five_casts_pass_a_single_point_miss_that_one_cast_fails() -> void:
+	var five: Dictionary = _i16_point_miss((TF.ctx()[Checks.CTX_LIMITS] as Limits).i16_cast_offset_m)
+	assert_str(Checks.verdict(five)).override_failure_message(str(five)).is_equal(Checks.PASS)
+	var one: Dictionary = _i16_point_miss(COLLAPSED_OFFSET)
+	assert_str(Checks.verdict(one)).is_equal(Checks.FAIL)
+	assert_str((one[Checks.FAIL] as PackedStringArray)[0]).contains("route branch sample 5").contains("rises 5.800 m")
+
+
+## A stand-in baked course: one open branch along +x from 0 to ROUTE_END_X, half widths CORRIDOR_HALF.
+func _corridor() -> _CourseData:
+	var rt: Route = Route.new()
+	rt.id = &"branch"
+	rt.kind = Route.KIND_BRANCH
+	rt.spacing = 1.0
+	var pos: PackedVector3Array = PackedVector3Array()
+	var tan: PackedVector3Array = PackedVector3Array()
+	var up: PackedVector3Array = PackedVector3Array()
+	var half: PackedFloat32Array = PackedFloat32Array()
+	for i: int in int(ROUTE_END_X) + 1:
+		pos.append(Vector3(i, 0, 0))
+		tan.append(Vector3.RIGHT)
+		up.append(Vector3.UP)
+		half.append(CORRIDOR_HALF)
+	rt.pos = pos
+	rt.tangent = tan
+	rt.up = up
+	rt.half_left = half
+	rt.half_right = half
+	var cd: _CourseData = _CourseData.new()
+	cd.routes.append(rt)
+	return cd
+
+
+## I16 with the slope clause on one ramp triangle of slope [param deg] and height [param tall] at z [param z] on
+## layer [param layer], over a flat StepGround and the _corridor() course.
+func _i16_ramp(deg: float, tall: float, z: float = 0.0, layer: String = "ground", ctx: Dictionary = TF.ctx()) -> Dictionary:
+	var root: Node3D = auto_free(Node3D.new())
+	var run: float = tall / tan(deg_to_rad(deg))
+	var tri: PackedVector3Array = PackedVector3Array([Vector3(RAMP_X, 0, z - 1), Vector3(RAMP_X + run, tall, z), Vector3(RAMP_X, 0, z + 1)])
+	TF.mesh_node(root, "ramp", layer, TF.mesh(tri, "wall_standard" if layer == "walls" else "road"))
+	var v: VehicleStats = BF.vehicle(BF.KART_RADIUS)
+	v.probe_lift = STEP_UP
+	ctx[Bake.CTX_VEHICLES] = [v]
+	var a: CourseAuthoring = CourseAuthoring.new()
+	a.add_route(&"branch", Route.KIND_BRANCH, PackedVector3Array([Vector3.ZERO, Vector3(ROUTE_END_X, 0, 0)]))
+	return Bake.check_i16_climbable(ctx, a, StepGround.new(STEP_X, 0.0, 0.0), "", root, _corridor())
+
+
+func test_i16_slope_30_deg_ramp_1_m_tall_in_the_corridor_fails() -> void:
+	var r: Dictionary = _i16_ramp(STEEP_DEG, RAMP_TALL)
+	assert_str(Checks.verdict(r)).override_failure_message(str(r)).is_equal(Checks.FAIL)
+	assert_str((r[Checks.FAIL] as PackedStringArray)[0]).contains("ground slope 30.0 deg").contains("route branch")
+
+
+func test_i16_slope_passes_gentle_ramp_kerb_wall_layer_and_outside_corridor() -> void:
+	for r: Dictionary in [_i16_ramp(GENTLE_DEG, RAMP_TALL), _i16_ramp(STEEP_DEG, KERB_TALL),
+			_i16_ramp(STEEP_DEG, RAMP_TALL, 0.0, "walls"), _i16_ramp(STEEP_DEG, RAMP_TALL, OUTSIDE_Z)]:
+		assert_str(Checks.verdict(r)).override_failure_message(str(r)).is_equal(Checks.PASS)
+
+
+func test_i16_slope_without_a_baked_course_is_not_assessed() -> void:
+	var ctx: Dictionary = TF.ctx()
+	var a: CourseAuthoring = CourseAuthoring.new()
+	a.add_route(&"branch", Route.KIND_BRANCH, PackedVector3Array([Vector3.ZERO, Vector3(ROUTE_END_X, 0, 0)]))
+	var r: Dictionary = Bake.check_i16_climbable(ctx, a, StepGround.new(STEP_X, 0.0, 0.0), "", auto_free(Node3D.new()), null)
+	assert_str(Checks.verdict(r)).is_equal(Checks.NOT_ASSESSED)
+
+
+func test_slope_limit_at_or_over_the_ray_reach_bound_is_not_assessed_under_i2() -> void:
+	var ctx: Dictionary = TF.ctx()
+	assert_str(Bake.slope_limit_problem(ctx)).is_empty()
+	var limits: Limits = (ctx[Checks.CTX_LIMITS] as Limits).duplicate()
+	limits.ground_max_slope_deg = 41.0
+	ctx[Checks.CTX_LIMITS] = limits
+	assert_str(Bake.slope_limit_problem(ctx)).contains("ray-reach bound")
+	var report: Dictionary = _bake(_good(), ctx)
+	_expect(report, "I2", Checks.NOT_ASSESSED, "ray-reach bound")
+	assert_bool(report["refused"]).is_true()
