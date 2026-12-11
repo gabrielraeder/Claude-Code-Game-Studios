@@ -72,6 +72,17 @@ static func ctx() -> Dictionary:
 	limits.set("sector_metric_max", I18_RING_METRIC_MAX)
 	limits.set("sector_edge_metric_warn", I18_RING_EDGE_WARN)
 	c[Checks.CTX_LIMITS] = limits
+	# The shipped I18 legacy rows (sector_outside_max_m, ADR-0004 s14 v3.6) sit below the fixture bound above, so
+	# I2 would read them as lowering it: ctx() carries the shipped waivers without those rows (story 069 D9).
+	var shipped: Resource = c.get(Bake.CTX_WAIVERS) as Resource
+	if shipped != null:
+		var waivers: Resource = shipped.duplicate()
+		var kept: Array = []
+		for w: Resource in shipped.entries:
+			if w.field != &"sector_outside_max_m":
+				kept.append(w)
+		waivers.entries.assign(kept)
+		c[Bake.CTX_WAIVERS] = waivers
 	return c
 
 

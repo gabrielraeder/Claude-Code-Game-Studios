@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LegacyTrackWaivers" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="LegacyTrackWaivers" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://src/pipeline/legacy_track_waivers.gd" id="1_waivers"]
 [ext_resource type="Script" path="res://src/pipeline/legacy_track_waiver.gd" id="2_waiver"]
@@ -28,6 +28,22 @@ measured = 70.511
 reason = "Story 042 D7: the wide-opening walls of Castle Circuit (mesh walls_standard_wide) are up to 70.511 m from the nearest front route sample; ADR-0005 s5 I9 v3.4, proposals/adr-0005-i9-wall-route-distance.md"
 mesh = &"walls_standard_wide"
 
+[sub_resource type="Resource" id="Resource_castle_sector_outside"]
+script = ExtResource("2_waiver")
+track_id = &"castle_circuit"
+field = &"sector_outside_max_m"
+value = 10.5
+measured = 10.478
+reason = "Story 069 D9: Castle Circuit's frozen gates span the kart line, not the full deck; the main left road edge lies up to 10.478 m outside its sector (sectors 137-141); ADR-0004 s14 v3.6, proposals/adr-0004-s14-i18-legacy-rows.md, evidence production/qa/evidence/core-rebuild-story-069/ac10_i18/"
+
+[sub_resource type="Resource" id="Resource_dungeon_sector_outside"]
+script = ExtResource("2_waiver")
+track_id = &"dungeon_depths"
+field = &"sector_outside_max_m"
+value = 5.1
+measured = 5.051
+reason = "Story 069 D9: Dungeon Depths' frozen gates span the kart line, not the full deck; the main left road edge lies up to 5.051 m outside its sector (sectors 115-123, generator bake); ADR-0004 s14 v3.6, proposals/adr-0004-s14-i18-legacy-rows.md, evidence production/qa/evidence/core-rebuild-story-069/ac10_i18/"
+
 [resource]
 script = ExtResource("1_waivers")
-entries = Array[ExtResource("2_waiver")]([SubResource("Resource_castle_corner"), SubResource("Resource_dungeon_corner"), SubResource("Resource_castle_wide_walls")])
+entries = Array[ExtResource("2_waiver")]([SubResource("Resource_castle_corner"), SubResource("Resource_dungeon_corner"), SubResource("Resource_castle_wide_walls"), SubResource("Resource_castle_sector_outside"), SubResource("Resource_dungeon_sector_outside")])

@@ -1,0 +1,9 @@
+Story 069 D9 mutants (2026-12-11, successor 6). Each applied by sed to src/pipeline/track_checks_bake.gd, the two suites
+(import_check_i18_test.gd, legacy_track_waivers_test.gd) run, the file restored (cmp OK). Script: run_mut_d9.sh (scratchpad).
+D9-1 (the pre-D9 choice: no main-lane relocation)  -> killed by test_fork_main_samples_are_measured_in_main_lane
+      (main metric -0.5279..2.5279, 0 samples relocated; mut_d9_1.txt, gdunit exit 100)
+D9-2 (main lane = the lane farthest from main)       -> killed by test_fork_main_samples_are_measured_in_main_lane
+      (main metric 0.8909..1.2546; mut_d9_2.txt, gdunit exit 100)
+D9-3 (i18_outside_limit ignores the waiver)          -> killed by test_i18_outside_limit_reads_the_waiver_of_the_baked_track
+      (mut_d9_3.txt, gdunit exit 100)
+Unmutated: s6_units.txt 21/21 PASS (exit 0); s6_unit_pipeline.txt 184/184 PASS (exit 0).

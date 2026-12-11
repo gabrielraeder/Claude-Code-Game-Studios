@@ -41,6 +41,16 @@ const CORNER_LEGS: Array[float] = [0.0, 10.0]
 const MAIN_ID: StringName = &"main"
 ## How far (m) the grass plane lies under the road strip (under max_step_up, so it is one ground).
 const GRASS_DROP: float = 0.05
+## Fork fixture (story 069 D9): extra main vertices every FORK_STEP m on the first straight (z = FORK_STEP ...
+## STADIUM_HALF - FORK_STEP), each a gate. The fork is main gate FORK_K (z = 20, a key), the merge main gate
+## FORK_K + 2 (z = 40); the branch leaves the fork, bends out to x = BRANCH_X and back, with one gate (kk_index
+## BRANCH_INDEX, before main gate FORK_K + 1 in kk order, not a key) at BRANCH_GATE_Z.
+const FORK_STEP: float = 10.0
+const FORK_K: int = 2
+const BRANCH_ID: StringName = &"detour"
+const BRANCH_X: float = 30.0
+const BRANCH_GATE_Z: float = 26.0
+const BRANCH_INDEX: int = 25
 
 var _queries: Array = []
 
@@ -78,7 +88,15 @@ func _road_ground(pts: PackedVector3Array) -> TrackCollisionData:
 
 
 func _build(a: CourseAuthoring) -> CourseData:
-	var q: CollisionQuery = CollisionQuery.create(_road_ground(a.routes[0].points).pack_native())
+	var data: TrackCollisionData = _road_ground(a.routes[0].points)
+	for route: CourseAuthoring.Route in a.routes:
+		if route.kind == CourseRoute.KIND_BRANCH:
+			for i in route.points.size() - 1:
+				var p0: Vector3 = route.points[i]
+				var p1: Vector3 = route.points[i + 1]
+				BF.add_patch(data, (p0 + p1) / 2.0, p1 - p0, p0.distance_to(p1) / 2.0, ROAD_HALF, 0.0, 0.0, BF.ROAD_ID)
+				BF.add_patch(data, p1, p1 - p0, ROAD_HALF, ROAD_HALF, 0.0, 0.0, BF.ROAD_ID)
+	var q: CollisionQuery = CollisionQuery.create(data.pack_native())
 	_queries.append(q)
 	var settings: CourseBuildSettings = CourseBuildSettings.new()
 	settings.first_corner_min_m = FIRST_CORNER_M
@@ -181,6 +199,43 @@ func _square(leg: float, bisector: bool) -> CourseAuthoring:
 	return _course(pts, gates, widths)
 
 
+## The dense stadium with FORK_STEP vertices (all gates) on its first straight and a branch from main gate FORK_K
+## to FORK_K + 2 whose one gate lies BRANCH_X off main and before main gate FORK_K + 1 in kk order. The fork's
+## authored next lists the branch first, so near the fork a main centre sample inside both sectors takes the
+## branch sector by the full search's tie rule (lowest link), and past the branch gate the branch sector by the
+## lowest gate: the legacy pattern (story 069 D9) where s is read on the branch's scale.
+func _fork() -> CourseAuthoring:
+	var base: PackedVector3Array = _stadium_points()
+	var pts: PackedVector3Array = PackedVector3Array([base[0]])
+	var z: float = FORK_STEP
+	while z < STADIUM_HALF - 1e-3:
+		pts.append(Vector3(STADIUM_R, BF.ROAD_Y, z))
+		z += FORK_STEP
+	for i in range(1, base.size()):
+		pts.append(base[i])
+	var gates: Array[int] = []
+	for i in pts.size():
+		gates.append(i)
+	var a: CourseAuthoring = _course(pts, gates)
+	var y: float = BF.ROAD_Y
+	# The first respawn moves from z = RESPAWN_BACK to FORK_STEP / 2, behind the first straight gate.
+	for rs: CourseAuthoring.Respawn in a.respawns:
+		if rs.index == BF.RING_INDEX_STEP:
+			rs.pose = _pose(pts[0] + Vector3.BACK * (FORK_STEP / 2.0), Vector3.BACK)
+	var fork_z: float = FORK_K * FORK_STEP
+	var merge_z: float = (FORK_K + 2) * FORK_STEP
+	for g: CourseAuthoring.Gate in a.gates:
+		if g.index == FORK_K * BF.RING_INDEX_STEP:
+			g.next = PackedInt32Array([BRANCH_INDEX, (FORK_K + 1) * BF.RING_INDEX_STEP])
+	a.add_gate(_pose(Vector3(BRANCH_X, y, BRANCH_GATE_Z), Vector3.BACK), BRANCH_INDEX, FORK_K + 1, BF.GATE_WIDTH,
+			BF.GATE_HEIGHT, PackedInt32Array([(FORK_K + 2) * BF.RING_INDEX_STEP]), false, BF.RING_INDEX_STEP)
+	var mid: float = (fork_z + merge_z) / 2.0
+	a.add_route(BRANCH_ID, CourseRoute.KIND_BRANCH, PackedVector3Array([Vector3(STADIUM_R, y, fork_z),
+			Vector3(BRANCH_X, y, mid - FORK_STEP / 2.0), Vector3(BRANCH_X, y, mid + FORK_STEP / 2.0),
+			Vector3(STADIUM_R, y, merge_z)])).branch_type = &"shortcut"
+	return a
+
+
 func _check(a: CourseAuthoring, course: CourseData, blocked: String = "") -> Dictionary:
 	return Bake.check_i18_sector_metric(_ctx(), a, course, blocked)
 
@@ -270,6 +325,28 @@ func test_sharp_square_corner_fails_the_metric_in_every_measured_gate_layout() -
 			assert_str(Checks.verdict(r)).is_equal(Checks.FAIL)
 			assert_int(_count(r, Checks.FAIL, "line centre")).is_greater(0)
 			assert_bool(_has(r, Checks.FAIL, ["metric", "outside [0.9, 1.1]"])).is_true()
+
+
+## D9 (ADR-0005 I18 amended v3.5): at a fork a main centre sample is located for the metric in main's own lane.
+## The full search puts main samples near the fork in the branch's sectors (s on the branch's scale), which FAILs
+## the metric (the pre-D9 choice; mutant D9-1 restores it); located in main's lane they pass. Coverage keeps the
+## full search.
+func test_fork_main_samples_are_measured_in_main_lane() -> void:
+	var a: CourseAuthoring = _fork()
+	var course: CourseData = _build(a)
+	assert_object(course).is_not_null()
+	if course == null:
+		return
+	var off: Dictionary = Bake.i18_off_main_sectors(course, Bake.i18_distinct(a.routes[0].points, true))
+	var r: Dictionary = _check(a, course)
+	_show("fork", r)
+	for m: String in r[Checks.FAIL]:
+		print("I18 fork FAIL line %s" % m)
+	# The branch lane (fork link 0 and the branch gate's link) is off main; main's lane is not.
+	assert_int(off.size()).is_equal(2)
+	assert_int(_count(r, Checks.FAIL, "metric")).override_failure_message(str(r[Checks.FAIL])).is_equal(0)
+	assert_str(String(r[Checks.PASS])).contains("main metric")
+	assert_bool(String(r[Checks.PASS]).contains("; 0 main samples located")).is_false()
 
 
 func test_not_assessed_when_i15_did_not_pass() -> void:

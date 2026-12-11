@@ -762,7 +762,11 @@ static func max_step_up(ctx: Dictionary) -> float:
 ## (lap-wrapped; gate_s lerped by sector_fraction, the lap-line end gate at lap_length) to the world distance along
 ## the authored line outside [sector_metric_min, sector_metric_max]; (c) a grid pose more than
 ## sector_outside_max_m outside its baked sector (grid_sector_gate / grid_sector_link). WARN a ratio along either
-## main road edge over sector_edge_metric_warn. Branch routes are exempt from the metric. NOT_ASSESSED when
+## main road edge over sector_edge_metric_warn. Branch routes are exempt from the metric. At a fork, a main
+## centre sample whose full-search sector lies on a lane main does not run through is located for the metric in
+## main's own lane (i18_off_main_sectors(); amended v3.5, story 069 D9); coverage keeps the full search. (a) reads
+## sector_outside_max_m through the legacy waiver of the baked track (i18_outside_limit(), ADR-0004 s14 v3.6);
+## (c) keeps the shared value. NOT_ASSESSED when
 ## [param blocked] names a failed check (I15 did not pass), without a course or authoring main route, without
 ## limits, or when CourseRuntime refuses the course. Import only (not track_check P4).
 static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, course: _CourseData, blocked: String) -> Dictionary:
@@ -783,7 +787,8 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 	if rt == null:
 		return _na(r, "CourseRuntime.create refused the baked course (see the error above)")
 	var limits: _Limits = ctx[_Checks.CTX_LIMITS]
-	var stats: Dictionary = {"lo": INF, "hi": -INF, "edge_hi": -INF, "out": 0.0, "grid": 0.0, "samples": 0}
+	var stats: Dictionary = {"lo": INF, "hi": -INF, "edge_hi": -INF, "out": 0.0, "grid": 0.0, "samples": 0,
+			"out_max": i18_outside_limit(ctx), "off_main": i18_off_main_sectors(course, main_line), "relocated": 0}
 	for route: _Authoring.Route in authoring.routes:
 		if route.kind != _Route.KIND_MAIN and route.kind != _Route.KIND_BRANCH:
 			continue
@@ -807,8 +812,9 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 			r[_Checks.FAIL].append("grid slot %d at %s (Blender): %.3f m outside its baked sector %s (over sector_outside_max_m %s m)" % [
 					slot, _Checks.blender(gp), go, _sector_name(course, g, link), limits.sector_outside_max_m])
 	rt.dispose()
-	r[_Checks.PASS] = "%d samples; main metric %.4f..%.4f (bounds %s..%s, along the authored line); outside max %.4f m, grid %.4f m (max %s m); main edge ratio max %.4f (warn over %s)" % [
-			stats["samples"], stats["lo"], stats["hi"], limits.sector_metric_min, limits.sector_metric_max, stats["out"],
+	r[_Checks.PASS] = "%d samples; main metric %.4f..%.4f (bounds %s..%s, along the authored line; %d main samples located in main's lane at a fork); outside max %.4f m (max %s m%s), grid %.4f m (max %s m); main edge ratio max %.4f (warn over %s)" % [
+			stats["samples"], stats["lo"], stats["hi"], limits.sector_metric_min, limits.sector_metric_max, stats["relocated"],
+			stats["out"], stats["out_max"], ", legacy waiver" if stats["out_max"] != limits.sector_outside_max_m else "",
 			stats["grid"], limits.sector_outside_max_m, stats["edge_hi"], limits.sector_edge_metric_warn]
 	return r
 
@@ -834,11 +840,18 @@ static func _i18_line(r: Dictionary, rt: CourseRuntime, course: _CourseData, lim
 			continue
 		var out: float = rt.sector_outside(sec.x, sec.y, p)
 		stats["out"] = maxf(stats["out"], out)
-		if out > limits.sector_outside_max_m:
+		if out > stats["out_max"]:
 			r[_Checks.FAIL].append("route %s line %s at %s (Blender): %.3f m outside sector %s (over sector_outside_max_m %s m)" % [
-					route, line, _Checks.blender(p), out, _sector_name(course, sec.x, sec.y), limits.sector_outside_max_m])
+					route, line, _Checks.blender(p), out, _sector_name(course, sec.x, sec.y), stats["out_max"]])
 		if not metric:
 			continue
+		if line == "centre" and (stats["off_main"] as Dictionary).has(sec):
+			sec = i18_main_lane_sector(rt, course, stats["off_main"], p)
+			stats["relocated"] += 1
+			if sec.x < 0:
+				r[_Checks.FAIL].append("route %s line %s at %s (Blender): outside every sector of main's lanes" % [route, line, _Checks.blender(p)])
+				prev_s = NAN
+				continue
 		var b: int = course.gate_next[course.gate_next_start[sec.x] + sec.y]
 		var sb: float = lap if course.gate_group[b] == _CourseData.LAP_GROUP else course.gate_s[b]
 		var s: float = course.gate_s[sec.x] + (sb - course.gate_s[sec.x]) * rt.sector_fraction(sec.x, sec.y, p)
@@ -861,6 +874,76 @@ static func _i18_line(r: Dictionary, rt: CourseRuntime, course: _CourseData, lim
 						r[_Checks.WARN].append("route %s line %s at %s (Blender): sector %s edge ratio %.4f (over sector_edge_metric_warn %s)" % [
 								route, line, _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_edge_metric_warn])
 		prev_s = s
+
+
+## I18 (a)'s sector_outside_max_m: the whole-track legacy waiver of the baked track (ADR-0004 s14 v3.6,
+## LegacyTrackWaivers.track_limit()), else the shared TrackImportLimits value.
+static func i18_outside_limit(ctx: Dictionary) -> float:
+	var shared: float = (ctx[_Checks.CTX_LIMITS] as _Limits).sector_outside_max_m
+	var waivers: _Waivers = ctx.get(CTX_WAIVERS) as _Waivers
+	if waivers == null:
+		return shared
+	return waivers.track_limit(StringName(str(ctx.get(CTX_TRACK_ID, ""))), &"sector_outside_max_m", shared)
+
+
+## The sectors (Vector2i(gate, link) -> true) of every fork lane that main does not run through (ADR-0005 I18
+## amended v3.5): per fork of CourseBuilder.fork_lanes(), main's lane is the one whose sectors' end gates lie
+## closest to the authored main polyline [param main_line] (the largest such distance per lane, smallest wins,
+## ties to the lowest lane); every other lane of that fork is off main. Empty without forks. Pure.
+static func i18_off_main_sectors(course: _CourseData, main_line: PackedVector3Array) -> Dictionary:
+	var next: Array = []
+	var group: Array = []
+	for g: int in course.gate_group.size():
+		next.append(Array(course.gate_next.slice(course.gate_next_start[g], course.gate_next_start[g + 1]
+				if g + 1 < course.gate_next_start.size() else course.gate_next.size())))
+		group.append(course.gate_group[g])
+	var off: Dictionary = {}
+	for fork: Dictionary in _Builder.fork_lanes(next, group):
+		var lanes: Array = fork["lanes"]
+		var best: int = -1
+		var best_d: float = INF
+		for k: int in lanes.size():
+			var d: float = 0.0
+			for sec: Vector2i in lanes[k]:
+				var b: int = course.gate_next[course.gate_next_start[sec.x] + sec.y]
+				d = maxf(d, i18_polyline_distance(course.gate_xform[b].origin, main_line, true))
+			if d < best_d:
+				best_d = d
+				best = k
+		for k: int in lanes.size():
+			if k != best:
+				for sec: Vector2i in lanes[k]:
+					off[sec] = true
+	return off
+
+
+## The sector of [param p] among the sectors not in [param off_main]: the smallest outside distance, ties to the
+## lowest gate, then the lowest link (the full search's rule, ADR-0004 s3); (-1, -1) when none measures.
+static func i18_main_lane_sector(rt: CourseRuntime, course: _CourseData, off_main: Dictionary, p: Vector3) -> Vector2i:
+	var best: Vector2i = Vector2i(-1, -1)
+	var best_out: float = INF
+	for g: int in course.gate_group.size():
+		var links: int = (course.gate_next_start[g + 1] if g + 1 < course.gate_next_start.size() else course.gate_next.size()) - course.gate_next_start[g]
+		for k: int in links:
+			if off_main.has(Vector2i(g, k)):
+				continue
+			var o: float = rt.sector_outside(g, k, p)
+			if o >= 0.0 and o < best_out:
+				best_out = o
+				best = Vector2i(g, k)
+	return best
+
+
+## Distance (m) from [param p] to the polyline [param pts] (closing back to its first point when [param closed]). Pure.
+static func i18_polyline_distance(p: Vector3, pts: PackedVector3Array, closed: bool) -> float:
+	var best: float = INF
+	var segs: int = pts.size() if closed else pts.size() - 1
+	for i: int in segs:
+		var a: Vector3 = pts[i]
+		var ab: Vector3 = pts[(i + 1) % pts.size()] - a
+		var t: float = clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0) if ab.length_squared() > 0.0 else 0.0
+		best = minf(best, p.distance_to(a + ab * t))
+	return best
 
 
 ## "gate>next gate" of sector ([param gate], [param link]) of [param course].

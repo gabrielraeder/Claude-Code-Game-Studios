@@ -28,12 +28,14 @@ const RAISE: int = 1
 const OWNER_SETTINGS: String = "CourseBuildSettings"
 ## ALLOW_LIST owner: TrackImportLimits (read by the check through limit_for()).
 const OWNER_LIMITS: String = "TrackImportLimits"
-## The allow-list (ADR-0004 section 14 v3.5; a new row is an ADR amendment, never a code-only change):
+## The allow-list (ADR-0004 section 14 v3.5, sector_outside_max_m added by v3.6 (story 069 D9, I18 (a) coverage,
+## read through track_limit()); a new row is an ADR amendment, never a code-only change):
 ## field -> {owner: the class holding the shared value, direction: LOWER or RAISE (measured is rounded down
 ## for LOWER, up for RAISE), per_mesh: the waiver names one wall mesh (required) instead of the whole track}.
 const ALLOW_LIST: Dictionary = {
 	&"first_corner_min_m": {"owner": OWNER_SETTINGS, "direction": LOWER, "per_mesh": false},
 	&"wall_route_max_dist_m": {"owner": OWNER_LIMITS, "direction": RAISE, "per_mesh": true},
+	&"sector_outside_max_m": {"owner": OWNER_LIMITS, "direction": RAISE, "per_mesh": false},
 }
 ## The rounding step of every waiver value (ADR-0004 section 14: "rounded ... to 0.1 m"); an ADR rule, not tuning.
 const ROUND_STEP_M: float = 0.1
@@ -115,6 +117,17 @@ func apply_settings(settings: Resource, track_id: StringName) -> Resource:
 func limit_for(track_id: StringName, field: StringName, mesh: StringName, shared: float) -> float:
 	for w: _Waiver in for_track(track_id):
 		if w.field == field and w.mesh != &"" and w.mesh == mesh:
+			return w.value
+	return shared
+
+
+## The value of the whole-track [param field] (an OWNER_LIMITS row that is not per mesh, e.g.
+## sector_outside_max_m for I18 (a)) for [param track_id]: its waiver, else [param shared] (every other track
+## keeps the shared limit).
+func track_limit(track_id: StringName, field: StringName, shared: float) -> float:
+	for w: _Waiver in for_track(track_id):
+		if w.field == field and w.mesh == &"" and ALLOW_LIST.has(field) and ALLOW_LIST[field]["owner"] == OWNER_LIMITS \
+				and not bool(ALLOW_LIST[field]["per_mesh"]):
 			return w.value
 	return shared
 
