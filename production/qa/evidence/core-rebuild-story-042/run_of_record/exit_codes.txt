@@ -1,6 +1,6 @@
 blend_source 0
 legacy_to_blend 0
-track_build 1
+track_build 0
 compare_waived 0
 compare_shipped 1
 audit 0

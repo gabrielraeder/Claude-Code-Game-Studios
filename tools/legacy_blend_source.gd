@@ -41,7 +41,8 @@ const Bake = preload("res://tools/legacy_test_bake.gd")
 const FORMAT_NAME: String = "dogworks-legacy-blend-source"
 ## v2 (story 069 AC3): a wall entry may carry "mesh", the Blender wall mesh name (default "walls_<wall>").
 ## v3 (story 069 D9): "slope_wall_tris" and "slope_walls", and a wall entry "walls_standard_slope" (I16 slope faces).
-const FORMAT_VERSION: int = 3
+## v4 (story 069 D11): each "slope_walls" entry names its wall "mesh"; mesh.slope run faces go to "walls_standard_wide".
+const FORMAT_VERSION: int = 4
 ## Suffix of the wall mesh that holds a wall attribute's I9-FAIL triangles (story 069 AC3, ADR-0005 I9 v3.4: Castle's
 ## "walls_standard_wide", the mesh the legacy waiver names). A mesh name, not tuning.
 const WIDE_SUFFIX: String = "_wide"
@@ -154,8 +155,8 @@ func _run() -> int:
 	if err != OK:
 		return _fail("cannot save %s (error %d)" % [collision_path, err])
 	for moved: Dictionary in source["slope_walls"]:
-		print("BLEND_SOURCE SLOPE_WALL %s ground triangle %d (%s) at %s (Blender): route %s sample %d of the generator course -> mesh walls_%s%s" % [track,
-				int(moved["ground_index"]), moved["surface"], moved["blender"], moved["route"], int(moved["sample"]), SLOPE_WALL, SLOPE_SUFFIX])
+		print("BLEND_SOURCE SLOPE_WALL %s ground triangle %d (%s) at %s (Blender): route %s sample %d of the generator course -> mesh %s" % [track,
+				int(moved["ground_index"]), moved["surface"], moved["blender"], moved["route"], int(moved["sample"]), moved["mesh"]])
 	print("BLEND_SOURCE WRITTEN %s ground_tris=%d visual_vertical_tris=%d wall_tris=%d wide_wall_tris=%d slope_wall_tris=%d movers=%d gates=%d respawns=%d routes=%d course=%s" % [out_path,
 			int(baked.data.ground_faces.size() / 3.0) - int(source["visual_vertical_tris"]) - int(source["slope_wall_tris"]), int(source["visual_vertical_tris"]),
 			_wall_tris(baked.data) + int(source["slope_wall_tris"]), int(source["wide_wall_tris"]), int(source["slope_wall_tris"]),
@@ -180,9 +181,12 @@ func _run() -> int:
 ## them and "slope_walls" lists each (surface, ground index, the 9 floats, route and sample of the verdict), the list
 ## tools/legacy_blend_compare.gd accepts as the only ground-to-wall difference from the generator bake.
 ## [param mesh_slope_runs] (story 069 D10: track_check_mesh.gd slope_fail_runs on the generator course, the mesh.slope
-## FAILs, steep runs taller than max_step_up) moves the same way, to the same entry and list, every other non-vertical
+## FAILs, steep runs taller than max_step_up) moves the same way, to the same list, every other non-vertical
 ## ground triangle steeper than ground_max_slope_deg against the run's route up that holds one of a run's steep hits
-## (within MESH_SLOPE_MATCH_M); its list entry names the run's route and sample. Needs slope_on as well.
+## (within MESH_SLOPE_MATCH_M); its list entry names the run's route and sample. Needs slope_on as well. Those faces
+## go to the SLOPE_WALL wide entry "walls_<SLOPE_WALL>_wide" after its I9 triangles (story 069 D11: a drop face as a
+## wall can face away from every route within the shared limit; the wide mesh is the one the I9 waiver names), and
+## are not counted in "wide_wall_tris". Every "slope_walls" entry names its "mesh".
 static func build_source(out: Dictionary, track: String, json_path: String, data: TrackCollisionData, a: CourseAuthoring,
 		surfaces: SurfaceSet, walls: WallAttrSet, min_area: float, limits: TrackImportLimits = null, spacing: float = 0.0,
 		course: CourseData = null, settings: CourseBuildSettings = null, step: float = -1.0, mesh_slope_runs: Array = []) -> String:
@@ -203,6 +207,9 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 	var slope_buckets: Dictionary = _ImportBake.slope_buckets(course, settings.lateral_scan_range_m) if slope_on else {}
 	var cos_limit: float = cos(deg_to_rad(limits.ground_max_slope_deg)) if slope_on else 1.0
 	var slope_tris: PackedFloat64Array = PackedFloat64Array()
+	# Story 069 D11: a mesh.slope run's face (a drop face, which as a wall may face away from every route within the
+	# shared wall_route_max_dist_m) joins the wall attribute's wide mesh, the mesh the I9 legacy waiver names.
+	var run_tris: PackedFloat64Array = PackedFloat64Array()
 	var slope_list: Array = []
 	for t in data.surface_of_face.size():
 		var kind: String = _surface_name(surfaces, data.surface_of_face[t])
@@ -224,15 +231,17 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 				var nine: PackedFloat64Array = PackedFloat64Array([fa.x, fa.y, fa.z, fb.x, fb.y, fb.z, fc.x, fc.y, fc.z])
 				slope_tris.append_array(nine)
 				var mid: Vector3 = (fa + fb + fc) / 3.0
-				slope_list.append({"surface": kind, "wall": SLOPE_WALL, "ground_index": t, "tri": Array(nine), "route": String(course.routes[at.x].id),
+				slope_list.append({"surface": kind, "wall": SLOPE_WALL, "mesh": "walls_%s%s" % [SLOPE_WALL, SLOPE_SUFFIX], "ground_index": t,
+						"tri": Array(nine), "route": String(course.routes[at.x].id),
 						"sample": at.y, "blender": "(%.3f, %.3f, %.3f)" % [mid.x, -mid.z, mid.y]})
 				continue
 			var run: Dictionary = mesh_slope_run_of(course, mesh_slope_runs, cos_limit, fa, fb, fc)
 			if not run.is_empty():
 				var nine2: PackedFloat64Array = PackedFloat64Array([fa.x, fa.y, fa.z, fb.x, fb.y, fb.z, fc.x, fc.y, fc.z])
-				slope_tris.append_array(nine2)
+				run_tris.append_array(nine2)
 				var mid2: Vector3 = (fa + fb + fc) / 3.0
-				slope_list.append({"surface": kind, "wall": SLOPE_WALL, "ground_index": t, "tri": Array(nine2), "route": String(run["route"]),
+				slope_list.append({"surface": kind, "wall": SLOPE_WALL, "mesh": "walls_%s%s" % [SLOPE_WALL, WIDE_SUFFIX], "ground_index": t,
+						"tri": Array(nine2), "route": String(run["route"]),
 						"sample": int(run["sample"]), "blender": "(%.3f, %.3f, %.3f)" % [mid2.x, -mid2.z, mid2.y]})
 				continue
 		var bucket: Dictionary = vertical if is_vertical else by_surface  # shared by reference
@@ -281,6 +290,10 @@ static func build_source(out: Dictionary, track: String, json_path: String, data
 		wall_list.append({"wall": String(attr.name), "tris": Array(tris)})
 		if not wide.is_empty():
 			wide_by_wall[String(attr.name)] = wide
+	if not run_tris.is_empty():
+		var joined: PackedFloat64Array = wide_by_wall.get(SLOPE_WALL, PackedFloat64Array())
+		joined.append_array(run_tris)
+		wide_by_wall[SLOPE_WALL] = joined
 	for wall: String in wide_by_wall:
 		wall_list.append({"wall": wall, "mesh": "walls_%s%s" % [wall, WIDE_SUFFIX], "tris": Array(wide_by_wall[wall])})
 	if not slope_tris.is_empty():

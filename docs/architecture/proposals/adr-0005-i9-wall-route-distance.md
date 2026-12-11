@@ -1,6 +1,6 @@
 # Proposal: ADR-0005 §5 I9, the wall-to-route distance on wide legacy openings
 
-**Status:** Proposed — awaiting owner (written by Claude under delegation, 2026-12-06; coordinator decision D7 of story 042)
+**Status:** Accepted — the ADR accepted it 2026-12-10; the Castle import passes under it (story 069 AC9). (Originally written by Claude under delegation, 2026-12-06; coordinator decision D7 of story 042)
 **Amends:** `docs/architecture/adr-0005-blender-track-pipeline.md` §5, row **I9 Wall normals**. The ADR is not edited by this proposal.
 **Affects:** story 042 (Castle Circuit bootstrap; AC2 blocked on this), story 061 (Dungeon Depths bootstrap; not measured, it may hit the same); `assets/data/core/track_import_limits.tres` (`wall_route_max_dist_m = 30.0`); `src/pipeline/track_checks_bake.gd` I9.
 

@@ -1,0 +1,23 @@
+extends SceneTree
+## Story 069 D11 diag: nearest front route sample (I9 rule: |dy| <= max_dy, d . n > 0) of each blend-source slope_walls
+## face, against the Castle package's baked route samples (1 m), any distance.
+func _init() -> void:
+	var src: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://build/legacy_tracks/castle_circuit_blend_source.json"))
+	var pkg: Resource = load("res://assets/tracks/core/castle_circuit/castle_circuit.track.res")
+	var lim: Resource = load("res://assets/data/core/track_import_limits.tres")
+	for m: Dictionary in src["slope_walls"]:
+		var t: Array = m["tri"]
+		var a := Vector3(t[0], t[1], t[2]); var b := Vector3(t[3], t[4], t[5]); var c := Vector3(t[6], t[7], t[8])
+		var n: Vector3 = (c - a).cross(b - a).normalized()
+		var ctr: Vector3 = (a + b + c) / 3.0
+		var best: float = INF; var best_any: float = INF; var best_route: String = ""
+		for r in pkg.course.routes:
+			for p: Vector3 in r.pos:
+				var d: Vector3 = p - ctr
+				if absf(d.y) > lim.wall_route_max_dy_m:
+					continue
+				best_any = minf(best_any, d.length())
+				if d.dot(n) > 0.0 and d.length() < best:
+					best = d.length(); best_route = String(r.id)
+		print("I9_FACE ground %d mesh %s normal %s |n.y| %.3f nearest_front %.3f m (route %s) nearest_any %.3f m" % [int(m["ground_index"]), m["mesh"], n, absf(n.y), best, best_route, best_any])
+	quit(0)

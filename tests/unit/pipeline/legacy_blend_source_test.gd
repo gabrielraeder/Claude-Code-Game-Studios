@@ -338,6 +338,19 @@ func test_mesh_slope_run_moves_the_steep_face_it_hit_and_names_its_sample() -> v
 	var ground: Array = out["ground"][0]["tris"]
 	assert_int(ground.size()).is_equal(18)
 	assert_array(ground.slice(9, 18)).is_equal(_nine(KERB))
+	# Assert (story 069 D11): the run's face goes to walls_standard_wide (the mesh the I9 waiver names), the I16 face
+	# stays in walls_standard_slope; each entry names its mesh. The fixture's own I9 wide triangle comes first in the
+	# wide mesh, the run's face after it, and wide_wall_tris still counts only the I9 triangles.
+	assert_str(moved["mesh"]).is_equal("walls_standard_wide")
+	assert_str(out["slope_walls"][0]["mesh"]).is_equal("walls_standard_slope")
+	var by_mesh: Dictionary = {}
+	for w: Dictionary in out["walls"]:
+		by_mesh[String(w.get("mesh", "walls_" + String(w["wall"])))] = w["tris"]
+	var wide: Array = by_mesh["walls_standard_wide"]
+	assert_int(int(out["wide_wall_tris"])).is_equal(1)
+	assert_int(wide.size()).is_equal(18)
+	assert_array(wide.slice(9, 18)).is_equal(_nine(STEEP_OUT))
+	assert_array(by_mesh["walls_standard_slope"]).is_equal(_nine(STEEP_IN))
 
 
 func test_mesh_slope_run_point_must_be_on_the_triangle() -> void:

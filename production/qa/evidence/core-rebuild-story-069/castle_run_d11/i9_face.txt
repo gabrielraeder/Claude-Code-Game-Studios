@@ -1,0 +1,5 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+I9_FACE ground 29801 mesh walls_standard_slope normal (-0.514999, 0.85488, 0.062903) |n.y| 0.855 nearest_front 10.039 m (route main) nearest_any 10.039 m
+I9_FACE ground 30899 mesh walls_standard_wide normal (0.69974, 0.259119, -0.665749) |n.y| 0.259 nearest_front 69.515 m (route main) nearest_any 9.115 m
+exit 0

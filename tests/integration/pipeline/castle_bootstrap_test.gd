@@ -5,20 +5,20 @@ extends GdUnitTestSuite
 ## AC -> tests:
 ##   AC1 Bootstrap: test_ac1_blend_holds_ground_walls_course_empties_and_route_curves_in_the_fresh_audit,
 ##       test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source
-##   AC2 Through the pipeline (BLOCKED: asserted as its current FAIL, see below):
-##       test_ac2_blocked_import_fails_only_on_i9_first_corner_and_i16_while_the_three_proposals_are_open
+##   AC2 Through the pipeline (story 069 AC9): test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed
 ##   AC3 Matches the generator course: test_ac3_waived_compare_passes_every_compare_and_mesh_line_in_fresh_output,
 ##       test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces,
-##       test_ac3_shipped_settings_build_no_course_while_the_first_corner_proposal_is_open
+##       test_ac3_shipped_settings_without_the_waiver_build_no_course
 ##   AC4 Boundary: test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_and_import_file,
 ##       test_ac4_live_glb_json_chunk_names_no_src_legacy,
 ##       test_ac4_bootstrap_tools_are_listed_for_retirement_at_a3
 ##
-## AC2 is blocked on three ADR amendment proposals (docs/architecture/proposals/): adr-0004-per-track-first-corner.md
-## (I15.first_corner), adr-0005-i9-wall-route-distance.md (I9) and adr-0005-i16-shared-edge-miss.md (I16). The AC2
-## test asserts today's refusal exactly (those three checks FAIL, nothing else, no NOT_ASSESSED) and that each
-## proposal still reads "Proposed": when the owner decides one, the test FAILS by name, telling whoever lands it to
-## re-run the import and turn this test into the AC2 PASS test.
+## AC2 was blocked on three ADR amendment proposals (docs/architecture/proposals/): adr-0004-per-track-first-corner.md
+## (I15.first_corner), adr-0005-i9-wall-route-distance.md (I9) and adr-0005-i16-shared-edge-miss.md (I16). The ADRs
+## accepted them on 2026-12-10; story 069 implemented the rules (AC1-AC8), re-ran the run of record (AC9) and, in the
+## same commit, set the three proposals to Accepted and turned the blocked test into the PASS test. Story 069 D11: the
+## mesh.slope run's drop face (generator ground 30899, main sample 767, 9.620 m tall) is a wall in walls_standard_wide,
+## the mesh the I9 legacy waiver names (its nearest front route sample is 69.515 m away, inside the 70.511 m measured).
 ##
 ## Real-track runs (the .blend, the export and import, the compare) take minutes and need Blender, so (story 026,
 ## 034 and 035 precedent) they run outside gdUnit inside the Godot lock
@@ -44,42 +44,47 @@ const PROPOSALS: Dictionary = {
 	"I16": "res://docs/architecture/proposals/adr-0005-i16-shared-edge-miss.md",
 }
 const STATUS_PREFIX: String = "**Status:** "
-const PROPOSED_WORD: String = "Proposed"
+const ACCEPTED_WORD: String = "Accepted"
 
 ## The run of record's counts (the blend source of the story-034 generator course; see the evidence README).
-const GROUND_LINE: String = "OBSERVE inventory.mesh.ground 60149 triangles: ground_boost_pad[surf_boost_pad]=454 ground_grass[surf_grass]=313 ground_mud[surf_mud]=108 ground_road[surf_road]=58316 ground_shallows[surf_shallows]=467 ground_slick[surf_slick]=171 ground_trick_ramp[surf_trick_ramp]=320"
-const WALLS_LINE: String = "OBSERVE inventory.mesh.walls 27202 triangles: walls_rough[wall_rough]=686 walls_standard[wall_standard]=26516"
+## Story 069: two road faces left the ground for the wall layer (D9 I16 face -> walls_standard_slope, D10/D11 mesh.slope
+## face -> walls_standard_wide), and the AC3 split moved the I9 wide-opening walls to walls_standard_wide.
+const GROUND_LINE: String = "OBSERVE inventory.mesh.ground 60147 triangles: ground_boost_pad[surf_boost_pad]=454 ground_grass[surf_grass]=313 ground_mud[surf_mud]=108 ground_road[surf_road]=58314 ground_shallows[surf_shallows]=467 ground_slick[surf_slick]=171 ground_trick_ramp[surf_trick_ramp]=320"
+const WALLS_LINE: String = "OBSERVE inventory.mesh.walls 27204 triangles: walls_rough[wall_rough]=686 walls_standard[wall_standard]=25014 walls_standard_slope[wall_standard]=1 walls_standard_wide[wall_standard]=1503"
 const VISUAL_LINE: String = "OBSERVE inventory.mesh.visual 82 triangles: visual_trick_ramp_vertical_faces[visual_trick_ramp_vertical_faces]=82"
 ## No item_box: the frozen Castle has none (the blend source lists 0; the import WARNs I10).
 const EMPTIES_LINE: String = "OBSERVE inventory.empties checkpoint=253 grid=12 mover=5 probe=1 respawn=229 track=1"
 const ROUTES_LINE: String = "OBSERVE inventory.routes 4: drawbridge(kind=branch,POLY,open,469 points) main(kind=main,POLY,cyclic,922 points) secret_passage(kind=branch,POLY,open,109 points) village_lane(kind=branch,POLY,open,161 points)"
-const SAVED_COUNTS: String = "ground_tris=60149 wall_tris=27202 visual_tris=82 movers=5 gates=253 respawns=229 grid=12 item_boxes=0 routes=4"
+const SAVED_COUNTS: String = "ground_tris=60147 wall_tris=27204 visual_tris=82 movers=5 gates=253 respawns=229 grid=12 item_boxes=0 routes=4"
 ## The generator bake's ground triangles: the package's plus the 82 exactly vertical faces moved to Visual.
 const GENERATOR_GROUND: int = 60231
 const VERTICAL_FACES: int = 82
 const GENERATOR_WALLS: int = 27202
-## The import's refusal of record: I9 FAIL lines (20 printed plus "... and N more"), the first-corner gate and s,
-## the I16 sample and rise.
-const I9_FAILS: int = 1511
-const I9_PRINTED: int = 20
-const FIRST_CORNER_LINE: String = "TRACK_IMPORT FAIL I15.first_corner gate 7 turns 20.1 deg from gate 0 at s 35.014 m, under 60.000 m after the line"
-const I16_LINE: String = "TRACK_IMPORT FAIL I16 Climbable: route main sample 972 at (-20.070, -76.945, 5.777) (Blender): the ground rises 5.827 m within one sample"
-const IMPORT_RESULT: String = "TRACK_IMPORT RESULT FAIL 1513 fail, 0 not assessed,"
+## The import of record (story 069 AC9): the first corner under the legacy waiver, I16 with the slope clause, the
+## result. I9 and I18 print WARN lines only (no FAIL): a check with a WARN prints no PASS summary line.
+const FIRST_CORNER_LINE: String = "TRACK_IMPORT PASS I15.first_corner 1 first corner(s), each at least 35.000 m after the line"
+const I16_LINE: String = "TRACK_IMPORT PASS I16 Climbable: 2564 sample steps on drivable routes rise at most 0.130 m (max_step_up 0.5 m, five casts 0.001 m apart); 3 ground triangles over ground_max_slope_deg 26.5 deg and taller than a step, none in a route corridor"
+const IMPORT_RESULT: String = "TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed,"
+## Checks that must each print a PASS line (ADR-0005 I1-I16 bar I9 / I10, which WARN on Castle; I15 per sub-check).
+const IMPORT_PASS: Array[String] = ["I8", "I15.first_corner", "I15.lane_key_separation", "I15.fork_lanes", "I15.gate_sectors", "I16"]
+## Checks whose lines on Castle are WARN only: no FAIL, no NOT_ASSESSED (story 069 AC9).
+const IMPORT_WARN_ONLY: Array[String] = ["I9", "I18"]
 ## The compare lines that decide AC3 (story 042 tool), and the tolerance key it reads (story 034).
 const COMPARE_LINES: Array[String] = ["compare.gates", "compare.routes", "compare.surface_spans", "compare.poses",
 		"compare.surfaces", "compare.geometry", "compare.movers", "compare.collision_vs_generator"]
 const MESH_PASS: Array[String] = ["mesh.load", "mesh.route_tables", "mesh.span_next", "mesh.hint_arrays", "mesh.step_up",
 		"mesh.key_groups", "mesh.main_gate_turn"]
-## The exporter's uniform re-sampling of main (curve_expand_spacing_m 1.0) cuts the 922-point polyline's corners:
-## 1145.8748 m -> 1145.7290 m (story 042 progress, py/lap_resample.py). Not a fault; well inside the tolerance.
-const LAP_LENGTH_DELTA: String = "lap_length -0.1458 m"
-## The run of record's measured differences (story 042 revise, 2026-12-06), pinned exactly: gates (origin, axis,
+## Story 069 AC7: the exporter puts a route point on every POLY vertex, so main's corners are kept and the lap length
+## matches the generator's (story 042 measured -0.1458 m under the old uniform re-sampling).
+const LAP_LENGTH_DELTA: String = "lap_length +0.0000 m"
+## The run of record's measured differences (story 042 revise, 2026-12-06; re-measured story 069 AC9 after the AC7
+## exporter change), pinned exactly: gates (origin, axis,
 ## half-size, s, basis angle), routes (sample position / span end, s_main) and their attributes, poses (origin, basis),
 ## movers (size, key position, key rotation). Gate / pose basis limit 0.10 deg (the compare's BASIS_ANGLE_LIMIT_DEG),
 ## mover limits ADR-0005 I13's.
 const MEASURED: Array[String] = [
-	"origin 0.0000 m, axis 0.0000, half-size 0.0000 m, s 0.5222 m (tolerance 3.22 m), basis 0.0280 deg (limit 0.10 deg)",
-	"largest sample position / span end difference 1.0000 m, s_main difference 1.0128 m (tolerance 3.22 m); kind, closed, branch_type, min_speed, min_boost, lane_count and lane offsets identical",
+	"origin 0.0000 m, axis 0.0000, half-size 0.0000 m, s 0.0000 m (tolerance 3.22 m), basis 0.0280 deg (limit 0.10 deg)",
+	"largest sample position / span end difference 0.0000 m, s_main difference 0.0000 m (tolerance 3.22 m); kind, closed, branch_type, min_speed, min_boost, lane_count and lane offsets identical",
 	"largest origin difference 0.0000 m (tolerance 3.22 m), basis respawn 0.0198 deg, grid 0.0000 deg (limit 0.10 deg)",
 	"largest size difference 0.000000 m, key position difference 0.000602 m (limit 0.001 m), key rotation difference 0.0560 deg (limit 0.10 deg",
 ]
@@ -127,14 +132,11 @@ func _status_of(path: String) -> String:
 	return ""
 
 
-## Fails, naming the new status, once the proposal at [param path] is no longer Proposed: Accepted means re-run with
-## the decided rule and turn the blocked test into the PASS test; anything else (Rejected) means the import keeps
-## refusing and the story needs a new plan from the owner.
-func _assert_still_proposed(check: String, path: String) -> void:
+## Fails unless the proposal at [param path] reads Accepted (story 069 AC9 landed the decided rules; a later status
+## change means the rule the import passes under is no longer the decided one).
+func _assert_accepted(check: String, path: String) -> void:
 	var status: String = _status_of(path)
-	var what: String = ("re-run run_of_record.sh with the decided rule and turn this test into the PASS test (no FAIL, no NOT_ASSESSED, the package loads)"
-			if status == "Accepted" else "the import still refuses %s: the story needs the owner's new plan before this test changes" % check)
-	assert_str(status).override_failure_message("proposal for %s (%s) is now '%s', not Proposed: %s" % [check, path, status, what]).is_equal(PROPOSED_WORD)
+	assert_str(status).override_failure_message("proposal for %s (%s) is '%s', not Accepted: the Castle import of record passes under that rule" % [check, path, status]).is_equal(ACCEPTED_WORD)
 
 
 func _audit() -> String:
@@ -189,27 +191,25 @@ func test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source() -
 	assert_str(_stamp_of(_read(RUN_DIR.path_join("audit.txt"))).get("blend", "none")).is_equal(_stamp_of(_read(RUN_DIR.path_join("track_build.txt"))).get("blend", "x"))
 
 
-# --- AC2: through the pipeline (blocked) ------------------------------------------------------------------------
+# --- AC2: through the pipeline (story 069 AC9) ---------------------------------------------------------------
 
-func test_ac2_blocked_import_fails_only_on_i9_first_corner_and_i16_while_the_three_proposals_are_open() -> void:
+func test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed() -> void:
 	for check: String in PROPOSALS:
-		_assert_still_proposed(check, PROPOSALS[check])
+		_assert_accepted(check, PROPOSALS[check])
 	var build: String = _read(RUN_DIR.path_join("track_build.txt"))
 	_assert_fresh("track_build.txt", build, {"blend": Compare.raw_sha256(BLEND), "glb": Compare.raw_sha256(GLB), "inputs": Compare.inputs_sha256()})
-	assert_str(build).contains("TRACK_BUILD RESULT FAIL castle_circuit: " + IMPORT_RESULT)
-	assert_str(_exit_code("track_build")).is_equal("1")
+	assert_str(build).contains("TRACK_BUILD RESULT PASS castle_circuit: " + IMPORT_RESULT)
+	assert_str(_exit_code("track_build")).is_equal("0")
 	var import_log: String = _read(RUN_DIR.path_join("castle_circuit.import.log"))
-	var fails: PackedStringArray = _lines_starting(import_log, "TRACK_IMPORT FAIL ")
-	var i9: PackedStringArray = _lines_starting(import_log, "TRACK_IMPORT FAIL I9 Wall normals: walls_standard ")
-	assert_int(i9.size()).override_failure_message("I9 lines: %d" % i9.size()).is_equal(I9_PRINTED)
-	for line in i9:
-		assert_str(line).contains("faces away from every route (no route sample within 30.0 m and 5.0 m height in front of it")
-	assert_bool(import_log.contains("\nTRACK_IMPORT FAIL I9 Wall normals: ... and %d more\n" % (I9_FAILS - I9_PRINTED))).is_true()
+	assert_int(_lines_starting(import_log, "TRACK_IMPORT FAIL ").size()).override_failure_message(
+			"\n".join(_lines_starting(import_log, "TRACK_IMPORT FAIL ").slice(0, 30))).is_equal(0)
+	assert_int(_lines_starting(import_log, "TRACK_IMPORT NOT_ASSESSED ").size()).is_equal(0)
+	for id: String in IMPORT_PASS:
+		assert_int(_lines_starting(import_log, "TRACK_IMPORT PASS %s " % id).size()).override_failure_message("no PASS %s" % id).is_equal(1)
+	for id: String in IMPORT_WARN_ONLY:
+		assert_int(_lines_starting(import_log, "TRACK_IMPORT WARN %s " % id).size()).override_failure_message("no WARN %s" % id).is_greater(0)
 	assert_bool(import_log.contains("\n" + FIRST_CORNER_LINE + "\n")).is_true()
 	assert_bool(import_log.contains("\n" + I16_LINE)).is_true()
-	# Nothing else refuses the file: 20 + 1 ("and N more") I9 lines, one first-corner line, one I16 line.
-	assert_int(fails.size()).override_failure_message("\n".join(fails.slice(0, 30))).is_equal(I9_PRINTED + 3)
-	assert_int(_lines_starting(import_log, "TRACK_IMPORT NOT_ASSESSED ").size()).is_equal(0)
 	assert_str(import_log).contains(IMPORT_RESULT)
 
 
@@ -224,9 +224,11 @@ func test_ac3_waived_compare_passes_every_compare_and_mesh_line_in_fresh_output(
 	for id: String in MESH_PASS:
 		for side: String in ["unmirrored", "mirrored"]:
 			assert_int(_lines_starting(out, "PASS %s.%s " % [side, id]).size()).override_failure_message("no PASS %s.%s" % [side, id]).is_equal(1)
+	# Story 069 D10/D11: mesh.slope has a limit and a height test now; no compare or mesh line FAILs or is NOT_ASSESSED.
 	for verdict: String in ["FAIL ", "NOT_ASSESSED "]:
-		for line in _lines_starting(out, verdict):
-			assert_str(line).override_failure_message(line).contains(".mesh.slope no slope limit in data/ADR")
+		assert_int(_lines_starting(out, verdict).size()).override_failure_message("\n".join(_lines_starting(out, verdict))).is_equal(0)
+	for side: String in ["unmirrored", "mirrored"]:
+		assert_int(_lines_starting(out, "PASS %s.mesh.slope " % side).size()).override_failure_message("no PASS %s.mesh.slope" % side).is_equal(1)
 	assert_str(out).contains(LAP_LENGTH_DELTA)
 	assert_str(out).contains("(tolerance 3.22 m)")
 	# The run of record's own figures (QL G4 / LP7): a regression inside the 3.22 m tolerance still changes them.
@@ -241,15 +243,17 @@ func test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_f
 			% [GENERATOR_GROUND + GENERATOR_WALLS, GENERATOR_GROUND, GENERATOR_WALLS, GENERATOR_GROUND - VERTICAL_FACES + GENERATOR_WALLS, VERTICAL_FACES])
 	assert_str(out).contains("; 0 unmatched, 0 generator triangles left over")
 	assert_str(out).contains("PASS compare.geometry 87351 ground + wall triangles identical to the blend source")
-	assert_str(out).contains("OBSERVE bake.TRACK_IMPORT PASS I8 Ground winding: 60149 ground triangles face up")
+	assert_str(out).contains("OBSERVE bake.TRACK_IMPORT PASS I8 Ground winding: 60147 ground triangles face up")
+	# Story 069 D9-D11: exactly the blend source's two moved faces are accepted as ground-to-wall differences.
+	assert_str(out).contains("2 generator ground faces expected on the wall layer")
 	assert_str(_audit()).contains(VISUAL_LINE)
 
 
-## Under the shipped settings (first_corner_min_m 60 m) the CourseBuilder refuses Castle and builds no course, so
-## nothing can be compared: the AC3 comparison needs the story-034 waiver until adr-0004-per-track-first-corner.md is
-## decided (then this test fails by name, like the AC2 one).
-func test_ac3_shipped_settings_build_no_course_while_the_first_corner_proposal_is_open() -> void:
-	_assert_still_proposed("I15.first_corner", PROPOSALS["I15.first_corner"])
+## Under the shipped settings without the waiver (first_corner_min_m 60 m) the compare's own CourseBuilder still
+## refuses Castle and builds no course: the first corner sits at 35 m, which is why the accepted per-track waiver
+## (adr-0004-per-track-first-corner.md) exists. The import inside the same run applies the waiver and passes.
+func test_ac3_shipped_settings_without_the_waiver_build_no_course() -> void:
+	_assert_accepted("I15.first_corner", PROPOSALS["I15.first_corner"])
 	var out: String = _compare("shipped")
 	assert_str(_exit_code("compare_shipped")).is_equal("1")
 	assert_str(out).contains("PASS measure settings shipped: first_corner_min_m 60.000")

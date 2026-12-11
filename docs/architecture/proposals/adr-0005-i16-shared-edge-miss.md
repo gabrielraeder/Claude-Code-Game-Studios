@@ -1,6 +1,6 @@
 # Proposal: ADR-0005 §5 I16, a straight-down cast that lands on a shared mesh edge
 
-**Status:** Proposed — awaiting owner (written by Claude under delegation, 2026-12-06; coordinator decision D8 of story 042)
+**Status:** Accepted — the ADR accepted it 2026-12-10; the Castle import passes under it (story 069 AC9). (Originally written by Claude under delegation, 2026-12-06; coordinator decision D8 of story 042)
 **Amends:** `docs/architecture/adr-0005-blender-track-pipeline.md` §5, row **I16 Climbable** (how the ground height of a route sample is measured). The ADR is not edited by this proposal.
 **Affects:** story 042 (Castle Circuit bootstrap; AC2 blocked on this); `src/pipeline/track_checks_bake.gd` `check_i16_climbable`; possibly the kart ground probe (`native/src/kart/kart_body.cpp`), see "Run-time risk".
 

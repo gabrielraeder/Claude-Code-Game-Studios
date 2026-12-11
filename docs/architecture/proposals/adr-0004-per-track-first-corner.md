@@ -1,6 +1,6 @@
 # Proposal: ADR-0004 §14, a per-track first-corner minimum for the frozen legacy tracks
 
-**Status:** Proposed — awaiting owner (written by Claude under delegation, 2026-12-06; coordinator decision D5 of story 042)
+**Status:** Accepted — the ADR accepted it 2026-12-10; the Castle import passes under it (story 069 AC9). (Originally written by Claude under delegation, 2026-12-06; coordinator decision D5 of story 042)
 **Amends:** `docs/architecture/adr-0004-course-data-format.md` §14 "`CourseBuilder` and `CourseAuthoring`", the **`CourseBuildSettings`** bullet. The ADR is not edited by this proposal.
 **Affects:** story 042 (Castle Circuit bootstrap; AC2 blocked on this), story 061 (Dungeon Depths bootstrap, same case); GDD `design/gdd/course-data.md` §3.5.5 rule 2 and AC9 (game-designer edit, if accepted); `tools/parity/course_equivalence.json` (the story-034 waiver this generalises).
 
