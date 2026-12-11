@@ -3,7 +3,7 @@
 # the scripts, run the track post-import script and bake and save every committed track's package with no
 # second pass; tools/ci/fresh_clone_import.sh decides it from the anchored TRACK_IMPORT RESULT lines and then
 # runs story 039's import guards on the same throwaway checkout.
-# Written in story 041 and run locally only (a clean `git clone` of the repository); NOT YET RUN ON GITHUB.
+# Written in story 041 and run locally first (a clean `git clone` of the repository); first GitHub run 2026-12-11.
 # Windows runner: tools/build_native.sh and the pinned editor are Windows-only in this project today.
 name: fresh-clone-import
 
@@ -94,7 +94,7 @@ jobs:
       - name: One headless --import on the clean checkout, then the import guards
         env:
           FRESH_CLONE_LOGS: ${{ runner.temp }}/fresh_clone_logs
-        # $GITHUB_WORKSPACE is a Windows path (D:\...); the script normalises it with cd + pwd.
+        # $GITHUB_WORKSPACE is a Windows path (D:/a/...); the script normalises it with cd + pwd.
         run: bash tools/ci/fresh_clone_import.sh --guards "$GITHUB_WORKSPACE"
 
       - name: Keep the import logs
