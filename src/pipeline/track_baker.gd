@@ -120,7 +120,7 @@ func bake(root: Node, ctx: Dictionary) -> Dictionary:
 	var course: Dictionary = _Bake.check_i15_course(ctx, authoring, query, movers, course_blocked)
 	res["I15"] = course["result"]
 	res["I16"] = _Bake.check_i16_climbable(ctx, authoring, query, course_blocked, root, course["course"])
-	res["I18"] = _Bake.check_i18_sector_metric(ctx, authoring, course["course"], course_blocked + _passed(res, ["I15"]))
+	res["I18"] = _Bake.check_i18_sector_metric(ctx, authoring, course["course"], course_blocked + _passed(res, ["I15"]), query)
 	if query != null:
 		query.dispose()
 	var report: Dictionary = _Checks.summarize(res, ORDER)

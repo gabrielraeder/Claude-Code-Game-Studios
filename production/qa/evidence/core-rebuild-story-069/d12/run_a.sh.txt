@@ -1,0 +1,21 @@
+#!/bin/bash
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s10
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+until mkdir $L 2>/dev/null; do sleep 5; done
+cd /c/writechoice/Claude-Code-Game-Studios
+echo start > $O/a_status.txt
+$G --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://src/pipeline/track_checks_bake.gd res://src/pipeline/track_baker.gd res://tests/unit/pipeline/import_check_i18_test.gd res://build/diag069/i18_cast.gd > $O/a_parse.txt 2>&1; echo "parse exit $?" >> $O/a_status.txt
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/pipeline/import_check_i18_test.gd --ignoreHeadlessMode --continue > $O/a_i18.txt 2>&1; echo "i18 exit $?" >> $O/a_status.txt
+cp src/pipeline/track_checks_bake.gd $O/track_checks_bake.gd.keep
+for m in 1 2 3; do
+  python $O/mut.py $m
+  $G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/pipeline/import_check_i18_test.gd --ignoreHeadlessMode --continue > $O/a_mut_$m.txt 2>&1; echo "mut $m exit $?" >> $O/a_status.txt
+  cp $O/track_checks_bake.gd.keep src/pipeline/track_checks_bake.gd
+done
+cmp $O/track_checks_bake.gd.keep src/pipeline/track_checks_bake.gd && echo "restored ok" >> $O/a_status.txt
+$G --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/pipeline --ignoreHeadlessMode --continue > $O/a_unit_pipeline.txt 2>&1; echo "unit pipeline exit $?" >> $O/a_status.txt
+bash tools/track_build.sh test_track --skip-export > $O/a_tt.txt 2>&1; echo "track_build test_track exit $?" >> $O/a_status.txt
+timeout 1500 $G --headless --path . -s res://build/diag069/i18_cast.gd > $O/a_cast.txt 2>&1; echo "cast exit $?" >> $O/a_status.txt
+rmdir $L
+echo done >> $O/a_status.txt

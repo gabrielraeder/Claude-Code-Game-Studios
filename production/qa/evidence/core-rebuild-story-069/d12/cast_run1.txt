@@ -1,0 +1,138 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+D12 test_track I15 course built
+D12 test_track FAILSAMPLE route main line right at (11.707, 98.221, 0.500) (Blender) out 0.549 sector 5/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (11.413, 97.817, 0.500) (Blender) out 0.744 sector 5/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (11.119, 97.412, 0.500) (Blender) out 0.940 sector 5/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (10.825, 97.008, 0.500) (Blender) out 1.006 sector 4/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (10.531, 96.603, 0.500) (Blender) out 1.288 sector 4/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (10.237, 96.199, 0.500) (Blender) out 1.554 sector 3/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (9.943, 95.794, 0.500) (Blender) out 1.795 sector 3/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (9.649, 95.390, 0.500) (Blender) out 2.046 sector 3/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (9.355, 94.986, 0.500) (Blender) out 2.307 sector 3/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (9.061, 94.581, 0.500) (Blender) out 2.247 sector 2/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (8.767, 94.177, 0.500) (Blender) out 1.878 sector 2/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (8.473, 93.772, 0.500) (Blender) out 1.521 sector 2/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (8.179, 93.368, 0.500) (Blender) out 1.178 sector 2/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (7.885, 92.963, 0.500) (Blender) out 0.848 sector 2/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (169.333, 93.250, 0.500) (Blender) out 0.758 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (169.019, 93.639, 0.500) (Blender) out 1.027 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (168.705, 94.029, 0.500) (Blender) out 1.296 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (168.392, 94.418, 0.500) (Blender) out 1.565 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (168.078, 94.807, 0.500) (Blender) out 1.833 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (167.764, 95.197, 0.500) (Blender) out 2.102 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (167.451, 95.586, 0.500) (Blender) out 2.371 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (167.137, 95.975, 0.500) (Blender) out 2.640 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (166.823, 96.365, 0.500) (Blender) out 2.908 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (166.510, 96.754, 0.500) (Blender) out 3.177 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (166.196, 97.144, 0.500) (Blender) out 3.446 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (165.882, 97.533, 0.500) (Blender) out 3.715 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (165.569, 97.922, 0.500) (Blender) out 3.983 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (165.255, 98.312, 0.500) (Blender) out 4.252 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (164.942, 98.701, 0.500) (Blender) out 4.521 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (164.628, 99.091, 0.500) (Blender) out 4.790 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (164.314, 99.480, 0.500) (Blender) out 5.298 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (164.001, 99.869, 0.500) (Blender) out 5.913 sector 13/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (163.687, 100.259, 0.500) (Blender) out 6.360 sector 12/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (163.373, 100.648, 0.500) (Blender) out 6.809 sector 12/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (163.060, 101.037, 0.500) (Blender) out 7.274 sector 12/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (162.746, 101.427, 0.500) (Blender) out 7.752 sector 12/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (162.432, 101.816, 0.500) (Blender) out 7.335 sector 11/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (162.119, 102.206, 0.500) (Blender) out 6.818 sector 11/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (161.805, 102.595, 0.500) (Blender) out 6.319 sector 11/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (161.491, 102.984, 0.500) (Blender) out 5.830 sector 10/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (161.178, 103.374, 0.500) (Blender) out 5.355 sector 10/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (160.864, 103.763, 0.500) (Blender) out 4.691 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (160.550, 104.153, 0.500) (Blender) out 4.283 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (160.237, 104.542, 0.500) (Blender) out 3.971 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (159.923, 104.931, 0.500) (Blender) out 3.659 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (159.609, 105.321, 0.500) (Blender) out 3.347 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (159.296, 105.710, 0.500) (Blender) out 3.035 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (158.982, 106.099, 0.500) (Blender) out 2.723 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (158.668, 106.489, 0.500) (Blender) out 2.411 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (158.355, 106.878, 0.500) (Blender) out 2.099 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (158.041, 107.268, 0.500) (Blender) out 1.787 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (157.727, 107.657, 0.500) (Blender) out 1.475 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (157.414, 108.046, 0.500) (Blender) out 1.162 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (157.100, 108.436, 0.500) (Blender) out 0.850 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (156.786, 108.825, 0.500) (Blender) out 0.538 sector 8/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (173.294, 0.028, 0.500) (Blender) out 0.553 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (173.531, 0.468, 0.500) (Blender) out 0.800 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (173.769, 0.908, 0.500) (Blender) out 1.047 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (174.007, 1.348, 0.500) (Blender) out 1.294 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (174.245, 1.787, 0.500) (Blender) out 1.541 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (174.483, 2.227, 0.500) (Blender) out 1.788 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (174.721, 2.667, 0.500) (Blender) out 2.035 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (174.959, 3.107, 0.500) (Blender) out 2.281 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (175.197, 3.547, 0.500) (Blender) out 2.528 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (175.435, 3.986, 0.500) (Blender) out 2.775 sector 20/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (175.673, 4.426, 0.500) (Blender) out 3.258 sector 18/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (175.910, 4.866, 0.500) (Blender) out 3.624 sector 18/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (176.148, 5.306, 0.500) (Blender) out 4.014 sector 18/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (176.386, 5.745, 0.500) (Blender) out 3.858 sector 17/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (176.624, 6.185, 0.500) (Blender) out 3.433 sector 17/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (176.862, 6.625, 0.500) (Blender) out 3.037 sector 17/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (177.100, 7.065, 0.500) (Blender) out 2.556 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (177.338, 7.505, 0.500) (Blender) out 2.271 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (177.576, 7.944, 0.500) (Blender) out 1.986 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (177.814, 8.384, 0.500) (Blender) out 1.701 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (178.051, 8.824, 0.500) (Blender) out 1.416 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (178.289, 9.264, 0.500) (Blender) out 1.131 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (178.527, 9.703, 0.500) (Blender) out 0.846 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (178.765, 10.143, 0.500) (Blender) out 0.561 sector 15/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (7.403, -66.230, 0.500) (Blender) out 0.521 sector 30/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (7.761, -55.168, 0.500) (Blender) out 0.798 sector 33/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (8.137, -55.497, 0.500) (Blender) out 1.262 sector 33/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (8.513, -55.827, 0.500) (Blender) out 1.735 sector 33/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (8.889, -56.156, 0.500) (Blender) out 2.218 sector 33/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (9.266, -56.485, 0.500) (Blender) out 2.721 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (9.642, -56.815, 0.500) (Blender) out 3.255 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (10.018, -57.144, 0.500) (Blender) out 3.800 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (10.394, -57.473, 0.500) (Blender) out 4.353 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (10.771, -57.803, 0.500) (Blender) out 4.915 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (11.147, -58.132, 0.500) (Blender) out 5.478 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (11.523, -58.461, 0.500) (Blender) out 6.041 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (11.899, -58.791, 0.500) (Blender) out 6.604 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (12.275, -59.120, 0.500) (Blender) out 7.167 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (12.652, -59.449, 0.500) (Blender) out 7.730 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (13.028, -59.779, 0.500) (Blender) out 8.293 sector 32/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (13.404, -60.108, 0.500) (Blender) out 8.023 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (13.780, -60.437, 0.500) (Blender) out 7.456 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (14.156, -60.767, 0.500) (Blender) out 6.889 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (14.533, -61.096, 0.500) (Blender) out 6.322 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (14.909, -61.425, 0.500) (Blender) out 5.755 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (15.285, -61.755, 0.500) (Blender) out 5.188 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (15.661, -62.084, 0.500) (Blender) out 4.621 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (16.037, -62.413, 0.500) (Blender) out 4.059 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (16.414, -62.743, 0.500) (Blender) out 3.507 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (16.790, -63.072, 0.500) (Blender) out 2.964 sector 27/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (17.166, -63.401, 0.500) (Blender) out 2.435 sector 26/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (17.542, -63.731, 0.500) (Blender) out 1.945 sector 26/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (17.918, -64.060, 0.500) (Blender) out 1.463 sector 26/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (18.295, -64.390, 0.500) (Blender) out 0.992 sector 26/0 -> nothing; same surface as baked route: n/a
+D12 test_track FAILSAMPLE route main line right at (18.671, -64.719, 0.500) (Blender) out 0.530 sector 26/0 -> nothing; same surface as baked route: n/a
+D12 test_track COUNT main line=right land=nothing route_surface=n/a 110
+D12 test_track TOTAL (a) FAIL samples at shared sector_outside_max_m 0.5: 110
+D12 test_track MAXOUT every sample, line+land centre road: 0.0000 m
+D12 test_track MAXOUT every sample, line+land left nothing: 0.0000 m
+D12 test_track MAXOUT every sample, line+land left road: 0.0000 m
+D12 test_track MAXOUT every sample, line+land right nothing: 8.2935 m
+D12 test_track MAXOUT every sample, line+land right road: 0.0000 m
+D12 castle_circuit I15 course NONE
+SCRIPT ERROR: Invalid call. Nonexistent function 'pack_native' in base 'Nil'.
+   at: _measure (res://build/diag069/i18_cast.gd:67)
+   GDScript backtrace (most recent call first):
+       [0] _measure (res://build/diag069/i18_cast.gd:67)
+       [1] _glb (res://build/diag069/i18_cast.gd:42)
+       [2] _init (res://build/diag069/i18_cast.gd:29)
+D12 dungeon_depths course data from build/legacy_tracks/dungeon_depths_course.res (the build refused)
+D12 dungeon_depths COUNT main line=left land=road route_surface=yes 221
+D12 dungeon_depths COUNT main line=right land=road route_surface=yes 137
+D12 dungeon_depths TOTAL (a) FAIL samples at shared sector_outside_max_m 0.5: 358
+D12 dungeon_depths MAXOUT every sample, line+land centre other: 0.0000 m
+D12 dungeon_depths MAXOUT every sample, line+land centre road: 0.0000 m
+D12 dungeon_depths MAXOUT every sample, line+land left other: 0.0000 m
+D12 dungeon_depths MAXOUT every sample, line+land left road: 5.0510 m
+D12 dungeon_depths MAXOUT every sample, line+land right other: 0.0000 m
+D12 dungeon_depths MAXOUT every sample, line+land right road: 4.7470 m
+exit 0

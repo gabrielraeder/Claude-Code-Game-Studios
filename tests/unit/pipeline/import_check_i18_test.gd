@@ -376,3 +376,56 @@ func test_sector_metric_bounds_times_twice_max_reach_fit_the_contact_window() ->
 	# Assert: s may run sector_metric_max (FAIL bound) or sector_edge_metric_warn (WARN bound) units per metre.
 	assert_float(limits.sector_metric_max * 2.0 * reach).is_less_equal(window)
 	assert_float(limits.sector_edge_metric_warn * 2.0 * reach).is_less_equal(window)
+
+
+# --- story 069 D12: an edge sample counts for (a) only on road ground ------------------------------------------
+
+## The ctx with the edge road test inputs: the fixtures' SurfaceSet (road neutral, grass not) and build settings.
+func _road_ctx() -> Dictionary:
+	var ctx: Dictionary = _ctx()
+	ctx[Bake.CTX_SURFACE_SET] = BF.surfaces()
+	ctx[Bake.CTX_BUILD_SETTINGS] = CourseBuildSettings.new()
+	return ctx
+
+
+## [authoring, course, the fixture ground's query]: the dense stadium with the inner (right) edge of every arc
+## sample pushed EDGE_STRETCH times out, past the road onto the grass inside the bend and outside its sectors
+## (the test_track inner-corner case: the baked edge projected past the road's inner edge).
+func _inner_edges_off_road() -> Array:
+	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP)
+	var course: CourseData = _build(a)
+	var q: CollisionQuery = _queries[_queries.size() - 1]
+	var main: CourseRoute = course.routes[0]
+	for i in main.half_right.size():
+		if absf(main.pos[i].z) > STADIUM_HALF:
+			main.half_right[i] *= EDGE_STRETCH
+	return [a, course, q]
+
+
+func test_inner_corner_edge_samples_off_the_road_are_not_tested() -> void:
+	var c: Array = _inner_edges_off_road()
+	# Without the road test (no query) the pushed edge samples FAIL (a): the case D12 fixes.
+	var before: Dictionary = Bake.check_i18_sector_metric(_road_ctx(), c[0], c[1], "")
+	assert_bool(_has(before, Checks.FAIL, ["route main line right", "outside sector", "over sector_outside_max_m 0.5"])).is_true()
+	var after: Dictionary = Bake.check_i18_sector_metric(_road_ctx(), c[0], c[1], "", c[2])
+	_show("d12_off_road", after)
+	assert_str(Checks.verdict(after)).is_equal(Checks.PASS)
+	assert_str(String(after[Checks.PASS])).contains("edge samples off the road not tested for (a)")
+	assert_str(String(after[Checks.PASS])).not_contains(" 0 edge samples off the road")
+
+
+func test_edge_sample_on_the_road_outside_its_sector_still_fails() -> void:
+	var c: Array = _inner_edges_off_road()
+	# The same pushed edges over ground that is road everywhere: every one is tested and FAILs as before.
+	var data: TrackCollisionData = TrackCollisionData.new()
+	data.ground_faces = PackedVector3Array()
+	data.surface_of_face = PackedInt32Array()
+	BF.add_patch(data, Vector3(0.0, BF.ROAD_Y, 0.0), Vector3.BACK, BF.GROUND_HALF, BF.GROUND_HALF, 0.0, 0.0, BF.ROAD_ID)
+	var all_road: CollisionQuery = CollisionQuery.create(data.pack_native())
+	_queries.append(all_road)
+	var before: Dictionary = Bake.check_i18_sector_metric(_road_ctx(), c[0], c[1], "")
+	var r: Dictionary = Bake.check_i18_sector_metric(_road_ctx(), c[0], c[1], "", all_road)
+	_show("d12_on_road", r)
+	assert_str(Checks.verdict(r)).is_equal(Checks.FAIL)
+	assert_int(_count(r, Checks.FAIL, "route main line right")).is_equal(_count(before, Checks.FAIL, "route main line right"))
+	assert_str(String(r[Checks.FAIL][0])).contains("[I18 total: 0 edge samples off the road not tested for (a)]")

@@ -1,0 +1,263 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/pipeline/import_check_i18_test.gd
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_dense_stadium_passes STARTED
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_dense_stadium_passes PASSED 77ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_stretched_sectors_fail_the_metric STARTED
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_stretched_sectors_fail_the_metric PASSED 77ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_road_edge_outside_its_sector_fails STARTED
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_road_edge_outside_its_sector_fails PASSED 84ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_grid_pose_outside_its_sector_fails STARTED
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_grid_pose_outside_its_sector_fails PASSED 77ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_hairpin_inner_edge_warns STARTED
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_hairpin_inner_edge_warns PASSED 50ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_sharp_square_corner_fails_the_metric_in_every_measured_gate_layout STARTED
+I18 square leg 0.0 bisector true verdict FAIL: 3646 samples; main metric 0.7088..1.4093 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 14.5003 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 1.5421 (warn over 1.7); metric FAILs 688
+I18 square leg 10.0 bisector false verdict FAIL: 3646 samples; main metric 0.5128..1.9048 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 10.2531 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.2631 (warn over 1.7); metric FAILs 136
+I18 square leg 10.0 bisector true verdict FAIL: 3646 samples; main metric 0.7176..1.3855 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 10.2531 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 3.2189 (warn over 1.7); metric FAILs 112
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_sharp_square_corner_fails_the_metric_in_every_measured_gate_layout PASSED 234ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_fork_main_samples_are_measured_in_main_lane STARTED
+I18 fork verdict FAIL PASS 3421 samples; main metric 0.9972..1.0031 (bounds 0.9..1.1, along the authored line; 21 main samples located in main's lane at a fork); outside max 8.9245 m (max 0.5 m; edge road test off (no CollisionQuery), every edge sample tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 15.2420 (warn over 1.7)
+I18 fork FAIL count 151 first route main line left at (45.707, -37.707, 2.000) (Blender): 0.707 m outside sector 4>5 (over sector_outside_max_m 0.5 m) [I18 total: edge road test off (no CollisionQuery), every edge sample tested for (a)]
+I18 fork WARN count 1 first route main line right at (28.739, -20.130, 2.000) (Blender): sector 3>5 edge ratio 15.2420 (over sector_edge_metric_warn 1.7)
+I18 fork WARN first metric line route main line right at (28.739, -20.130, 2.000) (Blender): sector 3>5 edge ratio 15.2420 (over sector_edge_metric_warn 1.7)
+I18 fork NOT_ASSESSED count 0 first 
+I18 fork FAIL line route main line left at (45.707, -37.707, 2.000) (Blender): 0.707 m outside sector 4>5 (over sector_outside_max_m 0.5 m) [I18 total: edge road test off (no CollisionQuery), every edge sample tested for (a)]
+I18 fork FAIL line route main line left at (46.000, -38.086, 2.000) (Blender): 1.000 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line left at (46.000, -38.586, 2.000) (Blender): 1.000 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line left at (45.939, -39.061, 2.000) (Blender): 0.939 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line left at (45.586, -39.414, 2.000) (Blender): 0.586 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (34.106, -17.447, 2.000) (Blender): 0.894 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (33.658, -17.671, 2.000) (Blender): 1.342 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (33.211, -17.894, 2.000) (Blender): 1.789 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (32.764, -18.118, 2.000) (Blender): 2.236 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (32.317, -18.342, 2.000) (Blender): 2.683 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (31.870, -18.565, 2.000) (Blender): 3.130 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (31.422, -18.789, 2.000) (Blender): 3.578 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (30.975, -19.012, 2.000) (Blender): 4.025 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (30.528, -19.236, 2.000) (Blender): 4.472 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (30.081, -19.460, 2.000) (Blender): 4.919 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (29.633, -19.683, 2.000) (Blender): 5.367 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (29.186, -19.907, 2.000) (Blender): 5.814 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (28.739, -20.130, 2.000) (Blender): 5.870 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (28.292, -20.354, 2.000) (Blender): 5.646 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (27.845, -20.578, 2.000) (Blender): 5.422 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (27.397, -20.801, 2.000) (Blender): 5.199 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.950, -21.025, 2.000) (Blender): 4.975 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.503, -21.249, 2.000) (Blender): 4.751 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.056, -21.472, 2.000) (Blender): 4.528 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (25.609, -21.696, 2.000) (Blender): 4.304 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (25.161, -21.919, 2.000) (Blender): 4.081 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (24.774, -22.226, 2.000) (Blender): 4.000 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (24.420, -22.580, 2.000) (Blender): 4.000 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (24.067, -22.933, 2.000) (Blender): 4.000 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (24.000, -23.405, 2.000) (Blender): 3.595 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (24.000, -23.905, 2.000) (Blender): 3.095 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (24.287, -24.287, 2.000) (Blender): 2.427 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (24.640, -24.640, 2.000) (Blender): 1.720 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (24.994, -24.994, 2.000) (Blender): 1.012 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (25.000, -25.491, 2.000) (Blender): 0.509 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -28.577, 2.000) (Blender): 0.841 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -29.077, 2.000) (Blender): 1.198 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -29.577, 2.000) (Blender): 1.555 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -30.077, 2.000) (Blender): 1.912 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -30.577, 2.000) (Blender): 2.269 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -31.077, 2.000) (Blender): 2.626 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -31.577, 2.000) (Blender): 2.984 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -32.077, 2.000) (Blender): 3.341 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -32.577, 2.000) (Blender): 3.698 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -33.077, 2.000) (Blender): 4.055 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -33.577, 2.000) (Blender): 4.412 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -34.077, 2.000) (Blender): 4.769 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -34.577, 2.000) (Blender): 5.126 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -35.077, 2.000) (Blender): 5.484 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -35.577, 2.000) (Blender): 5.841 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -36.077, 2.000) (Blender): 6.198 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -36.577, 2.000) (Blender): 6.555 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -37.077, 2.000) (Blender): 6.912 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -37.577, 2.000) (Blender): 7.269 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -38.077, 2.000) (Blender): 7.626 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -38.577, 2.000) (Blender): 7.984 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -39.077, 2.000) (Blender): 8.341 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.000, -39.577, 2.000) (Blender): 8.698 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.076, -40.015, 2.000) (Blender): 8.924 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (26.566, -40.113, 2.000) (Blender): 8.434 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (27.056, -40.211, 2.000) (Blender): 7.944 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (27.546, -40.309, 2.000) (Blender): 7.454 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (28.037, -40.407, 2.000) (Blender): 6.963 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (28.527, -40.505, 2.000) (Blender): 6.473 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (29.017, -40.603, 2.000) (Blender): 5.983 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (29.508, -40.702, 2.000) (Blender): 5.492 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (29.998, -40.800, 2.000) (Blender): 5.002 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (30.488, -40.898, 2.000) (Blender): 4.512 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (30.978, -40.996, 2.000) (Blender): 4.022 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (31.428, -41.214, 2.000) (Blender): 3.572 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (31.875, -41.437, 2.000) (Blender): 3.125 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (32.322, -41.661, 2.000) (Blender): 2.678 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (32.769, -41.885, 2.000) (Blender): 2.231 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (33.216, -42.108, 2.000) (Blender): 1.784 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (33.664, -42.332, 2.000) (Blender): 1.336 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route main line right at (34.111, -42.555, 2.000) (Blender): 0.889 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line centre at (30.000, -33.820, 2.000) (Blender): 0.585 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line centre at (30.000, -34.320, 2.000) (Blender): 0.943 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line centre at (30.000, -34.820, 2.000) (Blender): 1.300 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line centre at (30.286, -35.143, 2.000) (Blender): 1.245 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line centre at (30.733, -35.367, 2.000) (Blender): 0.957 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line centre at (31.180, -35.590, 2.000) (Blender): 0.670 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line left at (45.576, -37.267, 2.000) (Blender): 0.576 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line left at (45.685, -37.755, 2.000) (Blender): 0.685 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line left at (45.793, -38.243, 2.000) (Blender): 0.793 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line left at (45.686, -38.720, 2.000) (Blender): 0.686 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line left at (45.528, -39.194, 2.000) (Blender): 0.528 m outside sector 4>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (34.372, -17.224, 2.000) (Blender): 0.628 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (34.094, -17.594, 2.000) (Blender): 0.906 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (33.936, -18.068, 2.000) (Blender): 1.064 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (33.778, -18.542, 2.000) (Blender): 1.222 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (33.401, -18.827, 2.000) (Blender): 1.599 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (32.954, -19.051, 2.000) (Blender): 2.046 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (32.507, -19.274, 2.000) (Blender): 2.493 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (32.060, -19.498, 2.000) (Blender): 2.940 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (31.612, -19.722, 2.000) (Blender): 3.388 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (31.165, -19.945, 2.000) (Blender): 3.835 m outside sector 1>2 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (30.718, -20.169, 2.000) (Blender): 4.001 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (30.271, -20.392, 2.000) (Blender): 4.075 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (29.824, -20.616, 2.000) (Blender): 4.150 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (29.376, -20.840, 2.000) (Blender): 4.224 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (28.929, -21.063, 2.000) (Blender): 4.299 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (28.482, -21.287, 2.000) (Blender): 4.373 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (28.145, -21.643, 2.000) (Blender): 4.116 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (27.845, -22.043, 2.000) (Blender): 3.751 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (27.544, -22.442, 2.000) (Blender): 3.386 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (27.243, -22.841, 2.000) (Blender): 3.021 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.942, -23.241, 2.000) (Blender): 2.656 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.641, -23.640, 2.000) (Blender): 2.292 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.341, -24.040, 2.000) (Blender): 1.927 m outside sector 2>3 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.040, -24.439, 2.000) (Blender): 1.561 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (25.739, -24.838, 2.000) (Blender): 1.162 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (25.438, -25.238, 2.000) (Blender): 0.762 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -28.177, 2.000) (Blender): 0.555 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -28.677, 2.000) (Blender): 0.912 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -29.177, 2.000) (Blender): 1.269 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -29.677, 2.000) (Blender): 1.627 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -30.177, 2.000) (Blender): 1.984 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -30.677, 2.000) (Blender): 2.341 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -31.177, 2.000) (Blender): 2.698 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -31.677, 2.000) (Blender): 3.055 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -32.177, 2.000) (Blender): 3.412 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -32.677, 2.000) (Blender): 3.769 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -33.177, 2.000) (Blender): 4.127 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -33.677, 2.000) (Blender): 4.484 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -34.177, 2.000) (Blender): 4.841 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.000, -34.677, 2.000) (Blender): 5.198 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.159, -35.140, 2.000) (Blender): 5.369 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.382, -35.587, 2.000) (Blender): 5.466 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.605, -36.035, 2.000) (Blender): 5.563 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (26.827, -36.483, 2.000) (Blender): 5.660 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (27.050, -36.930, 2.000) (Blender): 5.757 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (27.273, -37.378, 2.000) (Blender): 5.854 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (27.496, -37.826, 2.000) (Blender): 5.951 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (27.718, -38.273, 2.000) (Blender): 6.048 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (27.941, -38.721, 2.000) (Blender): 6.145 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (28.164, -39.169, 2.000) (Blender): 6.242 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (28.386, -39.616, 2.000) (Blender): 6.340 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (28.722, -39.951, 2.000) (Blender): 6.243 m outside sector 3>5 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (29.169, -40.175, 2.000) (Blender): 5.831 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (29.617, -40.398, 2.000) (Blender): 5.383 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (30.064, -40.622, 2.000) (Blender): 4.936 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (30.511, -40.846, 2.000) (Blender): 4.489 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (30.958, -41.069, 2.000) (Blender): 4.042 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (31.405, -41.293, 2.000) (Blender): 3.595 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (31.853, -41.516, 2.000) (Blender): 3.147 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (32.300, -41.740, 2.000) (Blender): 2.700 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (32.747, -41.964, 2.000) (Blender): 2.253 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (33.194, -42.187, 2.000) (Blender): 1.806 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (33.641, -42.411, 2.000) (Blender): 1.359 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+I18 fork FAIL line route detour line right at (34.089, -42.634, 2.000) (Blender): 0.911 m outside sector 5>6 (over sector_outside_max_m 0.5 m)
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_fork_main_samples_are_measured_in_main_lane PASSED 167ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_not_assessed_when_i15_did_not_pass STARTED
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_not_assessed_when_i15_did_not_pass PASSED 86ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_sector_metric_bounds_times_twice_max_reach_fit_the_contact_window STARTED
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_sector_metric_bounds_times_twice_max_reach_fit_the_contact_window PASSED 10ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_inner_corner_edge_samples_off_the_road_are_not_tested STARTED
+I18 d12_off_road verdict PASS PASS 3316 samples; main metric 0.9991..1.0010 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 2334 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 1.6047 (warn over 1.7)
+I18 d12_off_road FAIL count 0 first 
+I18 d12_off_road WARN count 0 first 
+I18 d12_off_road NOT_ASSESSED count 0 first 
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_inner_corner_edge_samples_off_the_road_are_not_tested PASSED 109ms
+
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_edge_sample_on_the_road_outside_its_sector_still_fails STARTED
+I18 d12_on_road verdict PASS PASS 3316 samples; main metric 0.9991..1.0010 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 2334 edge samples off the road not tested for (a)), grid 0.0000 m (max 0.5 m); main edge ratio max 1.6047 (warn over 1.7)
+I18 d12_on_road FAIL count 0 first 
+I18 d12_on_road WARN count 0 first 
+I18 d12_on_road NOT_ASSESSED count 0 first 
+SCRIPT ERROR: Invalid access of index '0' on a base object of type: 'PackedStringArray'.
+   at: test_edge_sample_on_the_road_outside_its_sector_still_fails (res://tests/unit/pipeline/import_check_i18_test.gd:431)
+   GDScript backtrace (most recent call first):
+       [0] test_edge_sample_on_the_road_outside_its_sector_still_fails (res://tests/unit/pipeline/import_check_i18_test.gd:431)
+       [1] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [2] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [3] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [4] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/pipeline/import_check_i18_test.gd > test_edge_sample_on_the_road_outside_its_sector_still_fails FAILED 96ms
+  Report:
+  Godot Runtime Error !
+  'Invalid access of index '0' on a base object of type: 'PackedStringArray'.'	at 'test_edge_sample_on_the_road_outside_its_sector_still_fails' in res://tests/unit/pipeline/import_check_i18_test.gd:431  Expecting:
+ 'FAIL'
+ but was
+ 'FPAILSS'	at 'test_edge_sample_on_the_road_outside_its_sector_still_fails' in res://tests/unit/pipeline/import_check_i18_test.gd:429  Expecting:
+ 796
+ but was
+ 0	at 'test_edge_sample_on_the_road_outside_its_sector_still_fails' in res://tests/unit/pipeline/import_check_i18_test.gd:430
+
+Statistics: 11 test cases | 1 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 152ms
+
+
+Overall Summary: 11 test cases | 1 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (11/11)
+Total execution time: 1s 152ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2010/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2010/index.html
+Exit code: 100
+Run dispose test resources

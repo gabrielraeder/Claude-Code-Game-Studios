@@ -1,0 +1,173 @@
+extends SceneTree
+## Story 069 D12 measurement 1 (DEBUG, not game code; kept as .txt in the evidence folder). For every I18 (a)
+## FAIL sample (sample outside every sector, or more than the shared sector_outside_max_m outside its sector;
+## the legacy waiver is NOT applied) on test_track, Castle Circuit and Dungeon Depths, casts ground straight
+## down at the unlifted sample the way I16 casts (from ground_cast_up_m above, ground_cast_up_m +
+## ground_cast_down_m long, BAKE_T, static ground only: collider_id 0) and records what it lands on:
+##   road      = a surface whose SurfaceType is neutral (the builder's road-ground rule that ends half_left /
+##               half_right), also reported: same surface id as under the baked route sample the edge came from
+##   other     = ground of a non-neutral surface
+##   nothing   = no static ground hit
+## Castle's course is built with its legacy waivers applied (as the bake does); (a) is still measured at the
+## shared sector_outside_max_m. Samples are rebuilt exactly as _i18_line does (i18_distinct, i18_resample at sector_sample_step_m, lift).
+## Run inside the Godot lock: godot --headless --path . -s res://build/diag069/i18_cast.gd
+
+const Compare = preload("res://tools/legacy_blend_compare.gd")
+const Bake = preload("res://tools/legacy_test_bake.gd")
+const _PostImport = preload("res://src/pipeline/track_post_import.gd")
+const _Baker = preload("res://src/pipeline/track_baker.gd")
+const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Checks = preload("res://src/pipeline/track_checks.gd")
+
+var surfaces: SurfaceSet
+var settings: CourseBuildSettings
+
+
+func _init() -> void:
+	surfaces = SurfaceSet.load_checked(SurfaceSet.CORE_PATH)
+	settings = load(CourseBuildSettings.CORE_PATH) as CourseBuildSettings
+	if not OS.get_cmdline_user_args().has("--castle-only"):
+		_glb("test_track", "res://assets/tracks/core/test_track/test_track.glb", true)
+	_glb("castle_circuit", "res://assets/tracks/core/castle_circuit/castle_circuit.glb", false)
+	if not OS.get_cmdline_user_args().has("--castle-only"):
+		_dungeon()
+	quit(0)
+
+
+func _glb(track: String, glb: String, detail: bool) -> void:
+	var root: Node = Compare.load_glb(glb)
+	var ctx: Dictionary = _PostImport.load_context(glb)
+	var i2: Dictionary = _Checks.new_result()
+	ctx = _Baker.with_waivers(ctx, _Baker.track_id_of(root), i2)
+	var authoring: CourseAuthoring = _Baker.parse_authoring(root)
+	var data: TrackCollisionData = _Baker.parse_collision(root, ctx)
+	var probe: Dictionary = _BakeChecks.check_i11_probe(ctx, data, "")
+	var course: Dictionary = _BakeChecks.check_i15_course(ctx, authoring, probe["query"], data.movers, "")
+	print("D12 %s I15 course %s" % [track, "built" if course["course"] != null else "NONE"])
+	_measure(track, ctx[_Checks.CTX_LIMITS], authoring, course["course"], probe["query"], detail)
+	_new_rule(track + " (as the bake: waivers applied)", ctx, authoring, course["course"], probe["query"])
+	var shared: Dictionary = ctx.duplicate()
+	shared.erase(_BakeChecks.CTX_WAIVERS)
+	_new_rule(track + " (shared limit)", shared, authoring, course["course"], probe["query"])
+	if probe["query"] != null:
+		probe["query"].dispose()
+	root.free()
+
+
+func _dungeon() -> void:
+	var track: String = "dungeon_depths"
+	var doc: Dictionary = Bake.load_doc(Bake.DEFAULT_IN.path_join("%s.json" % track))
+	var walls: WallAttrSet = WallAttrSet.load_checked(WallAttrSet.CORE_PATH)
+	var baked: Bake.BakeResult = Bake.bake_doc(doc, surfaces, walls)
+	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(baked.data, surfaces, walls, Bake.PROBE_MAX_DROP)
+	var cb: Bake.CourseBuild = Bake.build_course(doc, baked, checked.query, surfaces, null, track)
+	var course: CourseData = cb.result.course
+	var src: String = "this build"
+	if course == null:
+		course = load(Bake.DEFAULT_IN.path_join("%s_course.res" % track)) as CourseData
+		src = "build/legacy_tracks/dungeon_depths_course.res (the build refused)"
+	print("D12 %s course data from %s" % [track, src])
+	var limits: TrackImportLimits = load(TrackImportLimits.CORE_PATH) as TrackImportLimits
+	_measure(track, limits, cb.authoring, course, checked.query, false)
+	var ctx: Dictionary = {_Checks.CTX_LIMITS: limits, _BakeChecks.CTX_SURFACE_SET: surfaces, _BakeChecks.CTX_BUILD_SETTINGS: settings}
+	_new_rule(track + " (shared limit)", ctx, cb.authoring, course, checked.query)
+	ctx[_BakeChecks.CTX_WAIVERS] = load("res://assets/data/core/legacy_track_waivers.tres")
+	ctx[_BakeChecks.CTX_TRACK_ID] = track
+	_new_rule(track + " (legacy waiver)", ctx, cb.authoring, course, checked.query)
+	checked.query.dispose()
+
+
+func _measure(track: String, limits: TrackImportLimits, a: CourseAuthoring, course: CourseData, query: Object, detail: bool) -> void:
+	var rt: CourseRuntime = CourseRuntime.create(course.pack_native())
+	var cursor: Object = QueryCursor.new()
+	var hit: Object = GroundHit.new()
+	var counts: Dictionary = {}
+	var out_max_by: Dictionary = {}
+	for route: CourseAuthoring.Route in a.routes:
+		if route.kind != CourseRoute.KIND_MAIN and route.kind != CourseRoute.KIND_BRANCH:
+			continue
+		var is_main: bool = route.kind == CourseRoute.KIND_MAIN
+		var baked: CourseRoute = null
+		for r: CourseRoute in course.routes:
+			if r.id == route.id:
+				baked = r
+		var lines: Dictionary = {"centre": _BakeChecks.i18_distinct(route.points, is_main)}
+		if baked != null:
+			var edges: Array = _BakeChecks.i18_edges(baked)
+			lines["left"] = _BakeChecks.i18_distinct(edges[0], is_main)
+			lines["right"] = _BakeChecks.i18_distinct(edges[1], is_main)
+		for line: String in lines:
+			var samples: PackedVector3Array = _BakeChecks.i18_resample(lines[line], limits.sector_sample_step_m, is_main)
+			for q: Vector3 in samples:
+				var p: Vector3 = q + Vector3.UP * limits.sector_sample_lift_m
+				var sec: Vector2i = rt.sector_of(p)
+				var out: float = rt.sector_outside(sec.x, sec.y, p) if sec.x >= 0 else INF
+				var land: String = _land(query, cursor, hit, q)
+				var key2: String = "%s %s" % [line, land.get_slice(" ", 0)]
+				out_max_by[key2] = maxf(out_max_by.get(key2, 0.0), out if sec.x >= 0 else 0.0)
+				if not (out > limits.sector_outside_max_m):
+					continue
+				var same: String = _same_as_route(query, cursor, hit, baked, q, land)
+				var key: String = "%s line=%s land=%s route_surface=%s" % [route.id, line, land.get_slice(" ", 0), same]
+				counts[key] = counts.get(key, 0) + 1
+				if detail:
+					print("D12 %s FAILSAMPLE route %s line %s at %s (Blender) out %.3f sector %d/%d -> %s; same surface as baked route: %s" % [
+							track, route.id, line, _Checks.blender(p), out, sec.x, sec.y, land, same])
+	var keys: Array = counts.keys()
+	keys.sort()
+	var total: int = 0
+	for k in keys:
+		total += counts[k]
+		print("D12 %s COUNT %s %d" % [track, k, counts[k]])
+	print("D12 %s TOTAL (a) FAIL samples at shared sector_outside_max_m %s: %d" % [track, limits.sector_outside_max_m, total])
+	var k2: Array = out_max_by.keys()
+	k2.sort()
+	for k in k2:
+		print("D12 %s MAXOUT every sample, line+land %s: %.4f m" % [track, k, out_max_by[k]])
+	rt.dispose()
+
+
+## "road <id> <kind>" / "other <id> <kind>" / "nothing" under [param q].
+func _land(query: Object, cursor: Object, hit: Object, q: Vector3) -> String:
+	var from: Vector3 = q + Vector3.UP * settings.ground_cast_up_m
+	if not query.cast_ground(cursor, from, Vector3.DOWN, settings.ground_cast_up_m + settings.ground_cast_down_m, CourseBuilder.BAKE_T, hit):
+		return "nothing"
+	if hit.collider_id != 0:
+		return "nothing (mover %d)" % hit.collider_id
+	var t: SurfaceType = _type(hit.surface_id)
+	return "%s %d %s y=%.3f" % ["road" if t != null and t.neutral else "other", hit.surface_id, t.kind if t != null else &"unknown", hit.point.y]
+
+
+## Whether the hit under [param q] has the surface id under the nearest baked sample of [param baked].
+func _same_as_route(query: Object, cursor: Object, hit: Object, baked: CourseRoute, q: Vector3, land: String) -> String:
+	if baked == null or land.begins_with("nothing"):
+		return "n/a"
+	var id_q: int = int(land.get_slice(" ", 1))
+	var best: int = 0
+	for i in baked.pos.size():
+		if baked.pos[i].distance_squared_to(q) < baked.pos[best].distance_squared_to(q):
+			best = i
+	var l2: String = _land(query, cursor, hit, baked.pos[best])
+	if l2.begins_with("nothing"):
+		return "route-sample-no-ground"
+	return "yes" if int(l2.get_slice(" ", 1)) == id_q else "no(%s)" % l2.get_slice(" ", 2)
+
+
+## check_i18_sector_metric with the D12 edge road test (the query passed), as the bake calls it.
+func _new_rule(track: String, ctx: Dictionary, a: CourseAuthoring, course: CourseData, query: Object) -> void:
+	var r: Dictionary = _BakeChecks.check_i18_sector_metric(ctx, a, course, "", query)
+	var outside: int = 0
+	for m: String in r[_Checks.FAIL]:
+		outside += 1 if m.contains("outside sector") or m.contains("outside every sector") else 0
+	print("D12NEW %s verdict %s FAIL %d (a-lines %d) WARN %d NA %d" % [track, _Checks.verdict(r), r[_Checks.FAIL].size(), outside,
+			r[_Checks.WARN].size(), r[_Checks.NOT_ASSESSED].size()])
+	print("D12NEW %s PASS-line %s" % [track, r[_Checks.PASS]])
+	if not r[_Checks.FAIL].is_empty():
+		print("D12NEW %s first FAIL %s" % [track, r[_Checks.FAIL][0]])
+
+
+func _type(id: int) -> SurfaceType:
+	for t in surfaces.types:
+		if t != null and t.id == id:
+			return t
+	return null

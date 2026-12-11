@@ -1,0 +1,12 @@
+import sys
+p='src/pipeline/track_checks_bake.gd'
+s=open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+fin='	return hit.collider_id != 0 or (probe["road"] as Dictionary).has(int(hit.surface_id))'
+miss='_Builder.BAKE_T, hit):'+nl+'		return false'
+m=sys.argv[1]
+assert s.count(fin)==1 and s.count(miss)==1
+if m=='1': s=s.replace(fin,'	return true').replace(miss,'_Builder.BAKE_T, hit):'+nl+'		return true')
+if m=='2': s=s.replace(fin,'	return false')
+if m=='3': s=s.replace(fin,'	return true')
+open(p,'w',encoding='utf-8',newline='').write(s)

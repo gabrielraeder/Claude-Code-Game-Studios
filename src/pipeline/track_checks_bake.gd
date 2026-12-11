@@ -790,10 +790,17 @@ static func max_step_up(ctx: Dictionary) -> float:
 ## centre sample whose full-search sector lies on a lane main does not run through is located for the metric in
 ## main's own lane (i18_off_main_sectors(); amended v3.5, story 069 D9); coverage keeps the full search. (a) reads
 ## sector_outside_max_m through the legacy waiver of the baked track (i18_outside_limit(), ADR-0004 s14 v3.6);
-## (c) keeps the shared value. NOT_ASSESSED when
+## (c) keeps the shared value. An edge sample counts for (a) only where ground cast straight down at it (the
+## I16 cast: from ground_cast_up_m above, ground_cast_up_m + ground_cast_down_m long, BAKE_T) lands on road
+## ground: a static hit on a surface whose SurfaceType is neutral, the builder's rule that ends the baked
+## half_left / half_right (story 069 D12); a mover hit counts. An edge sample off the road (non-road ground or no
+## ground, e.g. an inner-corner edge projected past the road) is not tested for (a) and is counted in the PASS
+## line; its metric ratio is still measured. The road test needs [param query], the context's SurfaceSet and
+## CourseBuildSettings; without them every edge sample counts (the PASS line says so). NOT_ASSESSED when
 ## [param blocked] names a failed check (I15 did not pass), without a course or authoring main route, without
 ## limits, or when CourseRuntime refuses the course. Import only (not track_check P4).
-static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, course: _CourseData, blocked: String) -> Dictionary:
+static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, course: _CourseData, blocked: String,
+		query: Object = null) -> Dictionary:
 	var r: Dictionary = _Checks.new_result()
 	var why: String = blocked + _Checks.limits_problem(ctx)
 	if why.is_empty() and (course == null or authoring == null):
@@ -812,7 +819,8 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 		return _na(r, "CourseRuntime.create refused the baked course (see the error above)")
 	var limits: _Limits = ctx[_Checks.CTX_LIMITS]
 	var stats: Dictionary = {"lo": INF, "hi": -INF, "edge_hi": -INF, "out": 0.0, "grid": 0.0, "samples": 0,
-			"out_max": i18_outside_limit(ctx), "off_main": i18_off_main_sectors(course, main_line), "relocated": 0}
+			"out_max": i18_outside_limit(ctx), "off_main": i18_off_main_sectors(course, main_line), "relocated": 0,
+			"off_road": 0, "road": i18_road_probe(ctx, query)}
 	for route: _Authoring.Route in authoring.routes:
 		if route.kind != _Route.KIND_MAIN and route.kind != _Route.KIND_BRANCH:
 			continue
@@ -836,11 +844,42 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 			r[_Checks.FAIL].append("grid slot %d at %s (Blender): %.3f m outside its baked sector %s (over sector_outside_max_m %s m)" % [
 					slot, _Checks.blender(gp), go, _sector_name(course, g, link), limits.sector_outside_max_m])
 	rt.dispose()
-	r[_Checks.PASS] = "%d samples; main metric %.4f..%.4f (bounds %s..%s, along the authored line; %d main samples located in main's lane at a fork); outside max %.4f m (max %s m%s), grid %.4f m (max %s m); main edge ratio max %.4f (warn over %s)" % [
+	var probe: Dictionary = stats["road"]
+	var road_text: String = ("%d edge samples off the road not tested for (a)" % stats["off_road"]) if probe.has("query") \
+			else "edge road test off (%s), every edge sample tested for (a)" % probe["why"]
+	r[_Checks.PASS] = "%d samples; main metric %.4f..%.4f (bounds %s..%s, along the authored line; %d main samples located in main's lane at a fork); outside max %.4f m (max %s m%s; %s), grid %.4f m (max %s m); main edge ratio max %.4f (warn over %s)" % [
 			stats["samples"], stats["lo"], stats["hi"], limits.sector_metric_min, limits.sector_metric_max, stats["relocated"],
-			stats["out"], stats["out_max"], ", legacy waiver" if stats["out_max"] != limits.sector_outside_max_m else "",
+			stats["out"], stats["out_max"], ", legacy waiver" if stats["out_max"] != limits.sector_outside_max_m else "", road_text,
 			stats["grid"], limits.sector_outside_max_m, stats["edge_hi"], limits.sector_edge_metric_warn]
+	if not r[_Checks.FAIL].is_empty():
+		r[_Checks.FAIL][0] = "%s [I18 total: %s]" % [r[_Checks.FAIL][0], road_text]
 	return r
+
+
+## I18's edge road test inputs: {"query", "cursor", "hit", "road" (neutral surface id -> true), "up", "len"}, or
+## {"why": reason} when [param query], the context's SurfaceSet or CourseBuildSettings is missing.
+static func i18_road_probe(ctx: Dictionary, query: Object) -> Dictionary:
+	var surfaces: _SurfaceSet = ctx.get(CTX_SURFACE_SET) as _SurfaceSet
+	var settings: _BuildSettings = ctx.get(CTX_BUILD_SETTINGS) as _BuildSettings
+	if query == null or surfaces == null or settings == null:
+		return {"why": "no %s" % ("CollisionQuery" if query == null else "SurfaceSet" if surfaces == null else "CourseBuildSettings")}
+	var road: Dictionary = {}
+	for t: SurfaceType in surfaces.types:
+		if t != null and t.neutral:
+			road[t.id] = true
+	return {"query": query, "cursor": QueryCursor.new(), "hit": GroundHit.new(), "road": road,
+			"up": settings.ground_cast_up_m, "len": settings.ground_cast_up_m + settings.ground_cast_down_m}
+
+
+## Whether ground cast straight down at [param p] (the I16 cast) lands on road ground (a neutral surface, or a
+## mover) per [param probe] (i18_road_probe(); true when the probe is off).
+static func i18_on_road(probe: Dictionary, p: Vector3) -> bool:
+	if not probe.has("query"):
+		return true
+	var hit: Object = probe["hit"]
+	if not probe["query"].cast_ground(probe["cursor"], p + Vector3.UP * float(probe["up"]), Vector3.DOWN, float(probe["len"]), _Builder.BAKE_T, hit):
+		return false
+	return hit.collider_id != 0 or (probe["road"] as Dictionary).has(int(hit.surface_id))
 
 
 ## One I18 line: samples [param pts] every sector_sample_step_m (closed when [param closed]), checks coverage and,
@@ -858,13 +897,19 @@ static func _i18_line(r: Dictionary, rt: CourseRuntime, course: _CourseData, lim
 		var p: Vector3 = samples[i % samples.size()] + lift
 		var sec: Vector2i = rt.sector_of(p)
 		stats["samples"] += 1 if i < samples.size() else 0
+		# D12: an edge sample counts for (a) only on road ground; the wrap-around repeat is not counted twice.
+		var tested: bool = line == "centre" or i18_on_road(stats["road"], samples[i % samples.size()])
+		if not tested and i < samples.size():
+			stats["off_road"] += 1
 		if sec.x < 0:
-			r[_Checks.FAIL].append("route %s line %s at %s (Blender): outside every sector" % [route, line, _Checks.blender(p)])
+			if tested:
+				r[_Checks.FAIL].append("route %s line %s at %s (Blender): outside every sector" % [route, line, _Checks.blender(p)])
 			prev_s = NAN
 			continue
 		var out: float = rt.sector_outside(sec.x, sec.y, p)
-		stats["out"] = maxf(stats["out"], out)
-		if out > stats["out_max"]:
+		if tested:
+			stats["out"] = maxf(stats["out"], out)
+		if tested and out > stats["out_max"]:
 			r[_Checks.FAIL].append("route %s line %s at %s (Blender): %.3f m outside sector %s (over sector_outside_max_m %s m)" % [
 					route, line, _Checks.blender(p), out, _sector_name(course, sec.x, sec.y), stats["out_max"]])
 		if not metric:

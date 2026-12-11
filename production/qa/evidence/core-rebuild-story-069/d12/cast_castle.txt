@@ -1,0 +1,17 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+D12 castle_circuit I15 course built
+D12 castle_circuit COUNT drawbridge line=left land=road route_surface=yes 107
+D12 castle_circuit COUNT drawbridge line=right land=road route_surface=yes 125
+D12 castle_circuit COUNT main line=left land=road route_surface=yes 299
+D12 castle_circuit COUNT main line=right land=road route_surface=yes 63
+D12 castle_circuit COUNT secret_passage line=right land=road route_surface=yes 5
+D12 castle_circuit TOTAL (a) FAIL samples at shared sector_outside_max_m 0.5: 599
+D12 castle_circuit MAXOUT every sample, line+land centre nothing: 0.0000 m
+D12 castle_circuit MAXOUT every sample, line+land centre other: 0.0000 m
+D12 castle_circuit MAXOUT every sample, line+land centre road: 0.0000 m
+D12 castle_circuit MAXOUT every sample, line+land left other: 0.0000 m
+D12 castle_circuit MAXOUT every sample, line+land left road: 10.4785 m
+D12 castle_circuit MAXOUT every sample, line+land right other: 0.0000 m
+D12 castle_circuit MAXOUT every sample, line+land right road: 5.5827 m
+exit 0
