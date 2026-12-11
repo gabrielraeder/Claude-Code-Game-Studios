@@ -36,6 +36,9 @@ const BUILDER_FIELDS: Dictionary = {}
 
 ## Upper bound of ground_max_slope_deg in validate() (geometry: a slope is below vertical), not tuning.
 const RIGHT_ANGLE_DEG: float = 90.0
+## Upper bound of sector_corner_turn_deg in validate() (geometry: a polyline vertex turns at most 180 degrees, so
+## 180 disables the I18 corner window), not tuning.
+const STRAIGHT_ANGLE_DEG: float = 180.0
 
 ## I12 FAIL: ground + wall triangles above this refuse the file. ADR-0005 I12: ADR-0002 measured a flat
 ## query cost up to 154k triangles, so 160,000.
@@ -102,18 +105,29 @@ const RIGHT_ANGLE_DEG: float = 90.0
 ## I18 WARN: a main road-edge ratio over this (the window allows 4.7 / 2.7 = 1.74 at full reach). ADR-0005
 ## I18 v3.4: 1.7.
 @export var sector_edge_metric_warn: float = 1.7
+## I18 corner window (ADR-0005 I18 v3.6, owner decision 2026-12-11, story 069 AC6): a main metric step (b) is
+## skipped when either of its two authored-line samples lies within one road half width of a main polyline vertex
+## whose horizontal turn exceeds this (degrees); coverage (a) and grid (c) still run there. In (0, 180]; 180
+## disables the window. Measured (story 069 AC6, evidence ac6_corner/; regular POLY polygons of 120 m sides, four gate
+## layouts, window off): with the best layout (side-mid gates, gates 10 m before and after each vertex and one on its
+## bisector) a vertex turn up to 45 deg keeps the metric in [0.9, 1.1] (0.9274..1.0780) and 51.4 deg does not
+## (0.9054..1.1039; analytically the fraction between a square gate and a bisector gate runs cos(turn / 2) ..
+## 1 / cos(turn / 2), out of bounds past 49.2 deg). Stadium arcs (11.25 deg) and Castle and Dungeon (no main vertex
+## over 15 deg) are never windowed.
+@export var sector_corner_turn_deg: float = 45.0
 
 ## The float fields that must be finite and > 0 (every float field).
 const _POSITIVE_FLOATS: Array[StringName] = [&"min_extent_m", &"degenerate_area_m2", &"wall_route_max_dist_m",
 		&"wall_route_max_dy_m", &"wall_flat_normal_y", &"probe_max_drop_m", &"visual_gap_max_m", &"identity_tol",
 		&"pose_scale_tol", &"int_integral_tol", &"mover_key_pos_tol_m", &"mover_key_rot_tol_deg", &"i16_cast_offset_m",
 		&"ground_max_slope_deg", &"sector_sample_step_m", &"sector_sample_lift_m", &"sector_outside_max_m",
-		&"sector_metric_min", &"sector_metric_max", &"sector_edge_metric_warn"]
+		&"sector_metric_min", &"sector_metric_max", &"sector_edge_metric_warn", &"sector_corner_turn_deg"]
 
 
 ## The problems of these limits, one line each naming the field; empty when every value is usable:
 ## collision_tris_warn > 0 and below collision_tris_fail; every float finite and > 0;
-## wall_flat_normal_y < 1; ground_max_slope_deg < 90; sector_metric_min < 1 < sector_metric_max (the
+## wall_flat_normal_y < 1; ground_max_slope_deg < 90; sector_corner_turn_deg <= 180; sector_metric_min < 1 <
+## sector_metric_max (the
 ## vehicle-dependent slope bounds are the baker's I2 line, track_checks_bake.gd slope_limit_problem); every BUILDER_FIELDS pair names a field of both classes; and no field shares a
 ## name with a CourseBuildSettings field unless BUILDER_FIELDS lists it (ADR-0004 section 14).
 func validate() -> PackedStringArray:
@@ -134,6 +148,8 @@ func validate() -> PackedStringArray:
 		out.append("TrackImportLimits.wall_flat_normal_y is %s (must be < 1)" % wall_flat_normal_y)
 	if is_finite(ground_max_slope_deg) and ground_max_slope_deg >= RIGHT_ANGLE_DEG:
 		out.append("TrackImportLimits.ground_max_slope_deg is %s (must be < %s)" % [ground_max_slope_deg, RIGHT_ANGLE_DEG])
+	if is_finite(sector_corner_turn_deg) and sector_corner_turn_deg > STRAIGHT_ANGLE_DEG:
+		out.append("TrackImportLimits.sector_corner_turn_deg is %s (must be <= %s)" % [sector_corner_turn_deg, STRAIGHT_ANGLE_DEG])
 	if is_finite(sector_metric_min) and is_finite(sector_metric_max) and not (sector_metric_min < 1.0 and 1.0 < sector_metric_max):
 		out.append("TrackImportLimits.sector_metric_min %s and sector_metric_max %s must bracket 1" % [sector_metric_min, sector_metric_max])
 	out.append_array(_builder_field_problems(_BuildSettings.new()))

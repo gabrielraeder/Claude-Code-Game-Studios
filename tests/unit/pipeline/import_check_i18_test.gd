@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## I18 sector coverage and metric (core-rebuild story 069 AC6; ADR-0005 section 5 I18 v3.4, ADR-0003 section 7 v5):
+## I18 sector coverage and metric (core-rebuild story 069 AC6; ADR-0005 section 5 I18 v3.6, ADR-0003 section 7 v5):
 ## check_i18_sector_metric on courses CourseBuilder builds from code-made authorings (the story 030 fixtures), and
 ## the data test of the I18 bound.
 
@@ -51,6 +51,18 @@ const BRANCH_ID: StringName = &"detour"
 const BRANCH_X: float = 30.0
 const BRANCH_GATE_Z: float = 26.0
 const BRANCH_INDEX: int = 25
+## Grass plane margin (m) past the farthest course point, for the large regular polygons of the corner measurement.
+const GRASS_MARGIN: float = 50.0
+## The corner window disabled (story 069 AC6): no vertex turns more than 180 deg (TrackImportLimits.STRAIGHT_ANGLE_DEG).
+const WINDOW_OFF_DEG: float = 180.0
+## Corner measurement (story 069 AC6, owner decision 2026-12-11): regular polygons of side 2 x SQUARE_HALF, whose every
+## vertex is one POLY turn of 360 / sides deg: 15, 30, 36, 40, 45, 51.4, 60, 72 and 90 deg.
+const MEASURED_SIDES: Array[int] = [24, 12, 10, 9, 8, 7, 6, 5, 4]
+## A regular nonagon: every vertex turns 40 deg, just under the shipped sector_corner_turn_deg (45), so it is
+## measured, not windowed. (A polygon at exactly the threshold is float-fragile: its computed turn can land just over.)
+const NONAGON: int = 9
+## sector_corner_turn_deg of the copy that windows the nonagon's 40 deg vertices (just under them).
+const UNDER_NONAGON_DEG: float = 39.0
 
 var _queries: Array = []
 
@@ -78,7 +90,10 @@ func _road_ground(pts: PackedVector3Array) -> TrackCollisionData:
 	var data: TrackCollisionData = TrackCollisionData.new()
 	data.ground_faces = PackedVector3Array()
 	data.surface_of_face = PackedInt32Array()
-	BF.add_patch(data, Vector3(0.0, BF.ROAD_Y - GRASS_DROP, 0.0), Vector3.BACK, BF.GROUND_HALF, BF.GROUND_HALF, 0.0, 0.0, BF.GRASS_ID)
+	var grass: float = BF.GROUND_HALF
+	for p: Vector3 in pts:
+		grass = maxf(grass, maxf(absf(p.x), absf(p.z)) + GRASS_MARGIN)
+	BF.add_patch(data, Vector3(0.0, BF.ROAD_Y - GRASS_DROP, 0.0), Vector3.BACK, grass, grass, 0.0, 0.0, BF.GRASS_ID)
 	for i in pts.size():
 		var a: Vector3 = pts[i]
 		var b: Vector3 = pts[(i + 1) % pts.size()]
@@ -171,10 +186,20 @@ func _stadium(arc_step: int, r: float = STADIUM_R) -> CourseAuthoring:
 ## [param bisector] a gate on every corner, on its bisector and GATE_WIDTH x sqrt 2 wide (spans the road's corner).
 ## Gate positions are polyline vertices (collinear ones change nothing).
 func _square(leg: float, bisector: bool) -> CourseAuthoring:
-	var h: float = SQUARE_HALF
+	return _polygon(4, leg, bisector)
+
+
+## The regular [param sides]-gon POLY course of side 2 x SQUARE_HALF (so the grid fits behind the line on its side),
+## the line at the mid of the side at (apothem, 0) heading +Z, travel counter-clockwise; every vertex turns
+## 360 / sides deg. Gates as _square(), the bisector gate GATE_WIDTH / cos(turn / 2) wide. _square() is the 4-gon.
+func _polygon(sides: int, leg: float, bisector: bool) -> CourseAuthoring:
 	var y: float = BF.ROAD_Y
-	var corners: Array[Vector3] = [Vector3(h, y, h), Vector3(-h, y, h), Vector3(-h, y, -h), Vector3(h, y, -h)]
-	var pts: PackedVector3Array = PackedVector3Array([Vector3(h, y, 0.0)])
+	var rad: float = SQUARE_HALF / sin(PI / sides)
+	var corners: Array[Vector3] = []
+	for k in sides:
+		var ang: float = PI / sides + TAU * k / sides
+		corners.append(Vector3(rad * cos(ang), y, rad * sin(ang)))
+	var pts: PackedVector3Array = PackedVector3Array([Vector3(SQUARE_HALF / tan(PI / sides), y, 0.0)])
 	var gates: Array[int] = [0]
 	var widths: Dictionary = {}
 	for k in corners.size():
@@ -189,7 +214,7 @@ func _square(leg: float, bisector: bool) -> CourseAuthoring:
 		pts.append(c)
 		if bisector:
 			gates.append(pts.size() - 1)
-			widths[pts.size() - 1] = BF.GATE_WIDTH * sqrt(2.0)
+			widths[pts.size() - 1] = BF.GATE_WIDTH / cos(PI / sides)
 		if leg > 0.0:
 			pts.append(c + out * leg)
 			gates.append(pts.size() - 1)
@@ -272,6 +297,8 @@ func test_dense_stadium_passes() -> void:
 	var r: Dictionary = _check(a, _build(a))
 	assert_str(Checks.verdict(r)).is_equal(Checks.PASS)
 	assert_str(String(r[Checks.PASS])).contains("main metric")
+	# Smooth 11.25 deg arc vertices are never a sharp corner (story 069 AC6).
+	assert_str(String(r[Checks.PASS])).contains("; 0 main steps skipped in 0 sharp-corner windows")
 
 
 func test_stretched_sectors_fail_the_metric() -> void:
@@ -330,23 +357,137 @@ func test_hairpin_inner_edge_warns() -> void:
 	assert_bool(_has(r, Checks.WARN, ["line centre"])).is_false()
 
 
-## The QA case "a sharp 90 deg POLY corner PASSes along the authored line" as measured (story 069 AC6): no gate
-## layout tried keeps the main metric in [0.9, 1.1] across a sharp corner (sector fractions between non-parallel
-## gate planes are not proportional to distance). Finding: docs/architecture/proposals/adr-0005-i18-corner-metric.md.
-## Measured 2026-12-11: bisector gates only 0.7088..1.4093; 10 m legs 0.5128..1.9048; 10 m legs + bisector
-## 0.7176..1.3855.
-func test_sharp_square_corner_fails_the_metric_in_every_measured_gate_layout() -> void:
+## The ctx of [param base] (_ctx() or _road_ctx()) with a limits copy whose sector_corner_turn_deg is [param turn_deg].
+func _with_turn(base: Dictionary, turn_deg: float) -> Dictionary:
+	var limits: Limits = (base[Checks.CTX_LIMITS] as Limits).duplicate() as Limits
+	limits.sector_corner_turn_deg = turn_deg
+	base[Checks.CTX_LIMITS] = limits
+	return base
+
+
+## I18 of [param a] with the D12 road test on the fixture ground and the corner window at [param turn_deg].
+func _check_road(a: CourseAuthoring, turn_deg: float) -> Dictionary:
+	var course: CourseData = _build(a)
+	return Bake.check_i18_sector_metric(_with_turn(_road_ctx(), turn_deg), a, course, "", _queries[_queries.size() - 1])
+
+
+## Story 069 AC6, owner decision 2026-12-11 (ADR-0005 I18 v3.6): the sharp 90 deg POLY square FAILs the main
+## metric in every measured gate layout without the corner window (sector_corner_turn_deg 180; bisector gates only
+## 0.7088..1.4093, 10 m legs 0.5128..1.9048, 10 m legs + bisector 0.7176..1.3855; proposals/adr-0005-i18-corner-
+## metric.md). With the shipped window the steps in its four corner windows are skipped and counted in the line, and
+## the best layout (10 m legs + bisector) has no FAIL left (only the inner edge ratio WARN). A layout whose sectors
+## distort beyond the window (bisector gates only: the whole side-mid-to-corner sector reads off) still FAILs.
+func test_sharp_square_corner_passes_the_metric_with_the_corner_window_and_fails_without() -> void:
+	var turn: float = (_ctx()[Checks.CTX_LIMITS] as Limits).sector_corner_turn_deg
 	for leg: float in CORNER_LEGS:
 		for bisector: bool in [false, true]:
 			if leg == 0.0 and not bisector:
 				continue
+			# Arrange
 			var a: CourseAuthoring = _square(leg, bisector)
-			var r: Dictionary = _check(a, _build(a))
-			print("I18 square leg %s bisector %s verdict %s: %s; metric FAILs %d" % [leg, bisector, Checks.verdict(r), r[Checks.PASS],
-					_count(r, Checks.FAIL, "metric")])
-			assert_str(Checks.verdict(r)).is_equal(Checks.FAIL)
-			assert_int(_count(r, Checks.FAIL, "line centre")).is_greater(0)
-			assert_bool(_has(r, Checks.FAIL, ["metric", "outside [0.9, 1.1]"])).is_true()
+			# Act
+			var off: Dictionary = _check_road(a, WINDOW_OFF_DEG)
+			var on: Dictionary = _check_road(a, turn)
+			_show("square leg %s bisector %s window off" % [leg, bisector], off)
+			_show("square leg %s bisector %s window on" % [leg, bisector], on)
+			# Assert
+			assert_bool(_has(off, Checks.FAIL, ["line centre", "metric", "outside [0.9, 1.1]"])).is_true()
+			assert_str(String(off[Checks.PASS])).contains("; 0 main steps skipped in 0 sharp-corner windows")
+			assert_int(_count(on, Checks.FAIL, "outside [0.9, 1.1]")).is_less(_count(off, Checks.FAIL, "outside [0.9, 1.1]"))
+			assert_str(String(on[Checks.PASS])).contains("main steps skipped in 4 sharp-corner windows (turn over %s deg)" % turn)
+			assert_str(String(on[Checks.PASS])).not_contains("; 0 main steps skipped")
+			if leg > 0.0 and bisector:
+				assert_array(on[Checks.FAIL]).is_empty()
+				assert_str(Checks.verdict(on)).is_equal(Checks.WARN)
+				assert_str(String(on[Checks.PASS])).contains("main metric 1.0000..1.0000")
+
+
+## A corner just under the threshold is measured, not windowed (the window needs a turn over
+## sector_corner_turn_deg): the regular nonagon (40 deg vertices) with side-mid gates only FAILs the metric under the
+## shipped value exactly as with the window off (0 windows), and a copy at UNDER_NONAGON_DEG windows its 9 vertices
+## and skips steps there (fewer FAILs).
+func test_corner_just_under_the_threshold_is_still_measured() -> void:
+	# Arrange
+	var a: CourseAuthoring = _polygon(NONAGON, 0.0, false)
+	# Act
+	var shipped: Dictionary = _check_road(a, (_ctx()[Checks.CTX_LIMITS] as Limits).sector_corner_turn_deg)
+	var off: Dictionary = _check_road(a, WINDOW_OFF_DEG)
+	var under: Dictionary = _check_road(a, UNDER_NONAGON_DEG)
+	_show("nonagon shipped", shipped)
+	_show("nonagon under", under)
+	# Assert
+	assert_int(_count(shipped, Checks.FAIL, "outside [0.9, 1.1]")).is_greater(0)
+	assert_int(_count(shipped, Checks.FAIL, "outside [0.9, 1.1]")).is_equal(_count(off, Checks.FAIL, "outside [0.9, 1.1]"))
+	assert_str(String(shipped[Checks.FAIL][0])).contains("; 0 main steps skipped in 0 sharp-corner windows")
+	assert_int(_count(under, Checks.FAIL, "outside [0.9, 1.1]")).is_less(_count(off, Checks.FAIL, "outside [0.9, 1.1]"))
+	var under_text: String = String(under[Checks.FAIL][0]) if not (under[Checks.FAIL] as Array).is_empty() else String(under[Checks.PASS])
+	assert_str(under_text).contains("in %d sharp-corner windows (turn over %s deg)" % [NONAGON, UNDER_NONAGON_DEG])
+	assert_str(under_text).not_contains("; 0 main steps skipped")
+
+
+## Coverage (a) still runs inside a corner window: the square's left (outer) edge pushed EDGE_STRETCH times out FAILs
+## (a) on the same samples with the window on as with it off, and the first FAIL line counts the skipped steps.
+func test_coverage_still_fails_inside_a_corner_window() -> void:
+	# Arrange
+	var a: CourseAuthoring = _square(0.0, true)
+	var course: CourseData = _build(a)
+	var main: CourseRoute = course.routes[0]
+	for i in main.half_left.size():
+		main.half_left[i] *= EDGE_STRETCH
+	var windows: PackedVector3Array = Bake.i18_corner_windows(Bake.i18_distinct(a.routes[0].points, true), main,
+			(_ctx()[Checks.CTX_LIMITS] as Limits).sector_corner_turn_deg)
+	# Act
+	var on: Dictionary = Bake.check_i18_sector_metric(_ctx(), a, course, "")
+	var off: Dictionary = Bake.check_i18_sector_metric(_with_turn(_ctx(), WINDOW_OFF_DEG), a, course, "")
+	# Assert: four windows of the stretched half width; (a) FAIL lines identical with and without them.
+	assert_int(windows.size()).is_equal(4)
+	var inside: int = 0
+	var on_a: Array = []
+	for m: String in on[Checks.FAIL]:
+		if m.contains("outside sector"):
+			on_a.append(m.get_slice(" [I18 total", 0))
+	var off_a: Array = []
+	for m: String in off[Checks.FAIL]:
+		if m.contains("outside sector"):
+			off_a.append(m.get_slice(" [I18 total", 0))
+	assert_array(on_a).is_not_empty()
+	assert_array(on_a).is_equal(off_a)
+	# The left edge as the check samples it (lifted), and the (a) FAILs among those inside a window.
+	var limits: Limits = _ctx()[Checks.CTX_LIMITS] as Limits
+	var left: PackedVector3Array = Bake.i18_resample(Bake.i18_distinct(Bake.i18_edges(main)[0], true), limits.sector_sample_step_m, true)
+	for p: Vector3 in left:
+		var lifted: Vector3 = p + Vector3.UP * limits.sector_sample_lift_m
+		if Bake.i18_in_corner_window(windows, lifted) and _has(on, Checks.FAIL, ["line left at %s" % Checks.blender(lifted), "outside sector"]):
+			inside += 1
+	assert_int(inside).is_greater(0)
+	assert_str(String(on[Checks.FAIL][0])).contains("main steps skipped in 4 sharp-corner windows")
+
+
+## The measurement behind sector_corner_turn_deg (story 069 AC6): regular polygons whose every vertex is one POLY turn
+## (MEASURED_SIDES), each in four gate layouts (side mids; + bisector; + 10 m legs; + both), window off. With the
+## best layout a turn up to the shipped value keeps the metric in [0.9, 1.1]; every measured turn over it FAILs in
+## every layout (the window is needed exactly there). The table goes to the log (evidence ac6_corner/).
+func test_single_vertex_turn_measurement_brackets_the_shipped_corner_turn() -> void:
+	var shipped: float = (_ctx()[Checks.CTX_LIMITS] as Limits).sector_corner_turn_deg
+	for sides: int in MEASURED_SIDES:
+		var turn: float = 360.0 / sides
+		var best: int = -1
+		for leg: float in CORNER_LEGS:
+			for bisector: bool in [false, true]:
+				var r: Dictionary = _check_road(_polygon(sides, leg, bisector), WINDOW_OFF_DEG)
+				var fails: int = _count(r, Checks.FAIL, "outside [0.9, 1.1]")
+				best = fails if best < 0 else mini(best, fails)
+				print("I18 CORNER turn %.2f deg sides %d leg %s bisector %s: %s; metric FAILs %d; (a)/(c) FAILs %d" % [turn, sides,
+						leg, bisector, String(r[Checks.PASS]).get_slice(" (bounds", 0), fails, r[Checks.FAIL].size() - fails])
+		print("I18 CORNER turn %.2f deg best layout metric FAILs %d" % [turn, best])
+		if turn > shipped:
+			var on: Dictionary = _check_road(_polygon(sides, 10.0, true), shipped)
+			print("I18 CORNER turn %.2f deg legs 10 + bisector WINDOW ON: %s; metric FAILs %d" % [turn,
+					String(on[Checks.PASS]).get_slice(" (bounds", 0), _count(on, Checks.FAIL, "outside [0.9, 1.1]")])
+		if turn <= shipped:
+			assert_int(best).override_failure_message("turn %s deg" % turn).is_equal(0)
+		else:
+			assert_int(best).override_failure_message("turn %s deg" % turn).is_greater(0)
 
 
 ## D9 (ADR-0005 I18 amended v3.5): at a fork a main centre sample is located for the metric in main's own lane.
@@ -450,4 +591,4 @@ func test_edge_sample_on_the_road_outside_its_sector_still_fails() -> void:
 	_show("d12_on_road", r)
 	assert_str(Checks.verdict(r)).is_equal(Checks.FAIL)
 	assert_int(_count(r, Checks.FAIL, "route main line right")).is_equal(_count(before, Checks.FAIL, "route main line right"))
-	assert_str(String(r[Checks.FAIL][0])).contains("[I18 total: 0 edge samples off the road not tested for (a)]")
+	assert_str(String(r[Checks.FAIL][0])).contains("[I18 total: 0 edge samples off the road not tested for (a); 0 main steps skipped")

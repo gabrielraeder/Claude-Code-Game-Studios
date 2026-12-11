@@ -821,7 +821,10 @@ static func max_step_up(ctx: Dictionary) -> float:
 ## half_left / half_right (story 069 D12); a mover hit counts. An edge sample off the road (non-road ground or no
 ## ground, e.g. an inner-corner edge projected past the road) is not tested for (a) and is counted in the PASS
 ## line; its metric ratio is still measured. The road test needs [param query], the context's SurfaceSet and
-## CourseBuildSettings; without them every edge sample counts (the PASS line says so). NOT_ASSESSED when
+## CourseBuildSettings; without them every edge sample counts (the PASS line says so). Sharp corners (amended
+## v3.6, owner decision 2026-12-11, story 069 AC6): a main metric step (b) whose either authored-line sample lies in
+## a corner window (i18_corner_windows(): within one road half width of a main vertex turning more than
+## sector_corner_turn_deg) is skipped and counted in the I18 line; (a) and (c) still run there. NOT_ASSESSED when
 ## [param blocked] names a failed check (I15 did not pass), without a course or authoring main route, without
 ## limits, or when CourseRuntime refuses the course. Import only (not track_check P4).
 static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, course: _CourseData, blocked: String,
@@ -837,7 +840,8 @@ static func check_i18_sector_metric(ctx: Dictionary, authoring: _Authoring, cour
 	var limits: _Limits = ctx[_Checks.CTX_LIMITS]
 	var stats: Dictionary = {"lo": INF, "hi": -INF, "edge_hi": -INF, "out": 0.0, "grid": 0.0, "samples": 0,
 			"out_max": i18_outside_limit(ctx), "off_main": i18_off_main_sectors(course, main_line), "relocated": 0,
-			"off_road": 0, "road": i18_road_probe(ctx, query)}
+			"off_road": 0, "road": i18_road_probe(ctx, query), "corner_skipped": 0,
+			"corners": i18_corner_windows(main_line, _main_baked(course), limits.sector_corner_turn_deg)}
 	_i18_routes(r, rt, course, limits, stats, authoring)
 	_i18_grid(r, rt, course, limits, stats)
 	rt.dispose()
@@ -902,11 +906,14 @@ static func _i18_grid(r: Dictionary, rt: CourseRuntime, course: _CourseData, lim
 					slot, _Checks.blender(gp), go, _sector_name(course, g, link), limits.sector_outside_max_m])
 
 
-## I18's PASS text from [param stats], and the same road-test total appended to the first FAIL line.
+## I18's PASS text from [param stats], and the same road-test and corner-window totals appended to the first FAIL
+## line.
 static func _i18_pass(r: Dictionary, limits: _Limits, stats: Dictionary) -> void:
 	var probe: Dictionary = stats["road"]
 	var road_text: String = ("%d edge samples off the road not tested for (a)" % stats["off_road"]) if probe.has("query") \
 			else "edge road test off (%s), every edge sample tested for (a)" % probe["why"]
+	road_text += "; %d main steps skipped in %d sharp-corner windows (turn over %s deg)" % [stats["corner_skipped"],
+			(stats["corners"] as Array).size(), limits.sector_corner_turn_deg]
 	r[_Checks.PASS] = "%d samples; main metric %.4f..%.4f (bounds %s..%s, along the authored line; %d main samples located in main's lane at a fork); outside max %.4f m (max %s m%s; %s), grid %.4f m (max %s m); main edge ratio max %.4f (warn over %s)" % [
 			stats["samples"], stats["lo"], stats["hi"], limits.sector_metric_min, limits.sector_metric_max, stats["relocated"],
 			stats["out"], stats["out_max"], ", legacy waiver" if stats["out_max"] != limits.sector_outside_max_m else "", road_text,
@@ -948,7 +955,7 @@ static func _i18_line(r: Dictionary, rt: CourseRuntime, course: _CourseData, lim
 	var samples: PackedVector3Array = i18_resample(pts, step, closed)
 	var lift: Vector3 = Vector3.UP * limits.sector_sample_lift_m
 	var walk: Dictionary = {"route": route, "line": line, "step": step, "n": samples.size(), "total": i18_length(pts, closed),
-			"prev_s": NAN}
+			"prev_s": NAN, "prev_p": Vector3.ZERO}
 	var count: int = samples.size() + (1 if closed and metric else 0)
 	for i: int in count:
 		var p: Vector3 = samples[i % samples.size()] + lift
@@ -987,7 +994,9 @@ static func _i18_cover(r: Dictionary, rt: CourseRuntime, course: _CourseData, st
 
 ## I18 metric at sample [param i] of [param walk] in sector [param sec]: a centre sample in a lane main does not run
 ## through is located in main's own lane first (FAIL when none); then the s of [param p] (lap-wrapped) against the
-## previous sample's, over the distance along the line, goes to _i18_ratio(). Updates walk["prev_s"].
+## previous sample's, over the distance along the line, goes to _i18_ratio(), unless the step is a centre step in
+## a sharp-corner window (i18_in_corner_window() of either sample; counted in stats["corner_skipped"]). Updates
+## walk["prev_s"] and walk["prev_p"].
 static func _i18_metric(r: Dictionary, rt: CourseRuntime, course: _CourseData, limits: _Limits, stats: Dictionary,
 		walk: Dictionary, i: int, p: Vector3, sec: Vector2i) -> void:
 	if walk["line"] == "centre" and (stats["off_main"] as Dictionary).has(sec):
@@ -1008,9 +1017,13 @@ static func _i18_metric(r: Dictionary, rt: CourseRuntime, course: _CourseData, l
 		var step: float = walk["step"]
 		var n: int = walk["n"]
 		var dw: float = step if i < n else float(walk["total"]) - step * (n - 1)
-		if dw > I18_MIN_PIECE_M:
+		if dw > I18_MIN_PIECE_M and walk["line"] == "centre" and (i18_in_corner_window(stats["corners"], p)
+				or i18_in_corner_window(stats["corners"], walk["prev_p"])):
+			stats["corner_skipped"] += 1
+		elif dw > I18_MIN_PIECE_M:
 			_i18_ratio(r, course, limits, stats, walk, p, sec, ds / dw)
 	walk["prev_s"] = s
+	walk["prev_p"] = p
 
 
 ## One I18 metric ratio [param m] at [param p] in sector [param sec]: on the centre line it widens the main metric
@@ -1030,6 +1043,65 @@ static func _i18_ratio(r: Dictionary, course: _CourseData, limits: _Limits, stat
 		if m > limits.sector_edge_metric_warn:
 			r[_Checks.WARN].append("route %s line %s at %s (Blender): sector %s edge ratio %.4f (over sector_edge_metric_warn %s)" % [
 					walk["route"], walk["line"], _Checks.blender(p), _sector_name(course, sec.x, sec.y), m, limits.sector_edge_metric_warn])
+
+## The sharp-corner windows of the authored main polyline [param main_line] (closed; ADR-0005 I18 v3.6): for each
+## vertex whose horizontal turn (i18_vertex_turn_deg()) exceeds [param turn_deg], Vector3(x, z, radius) with the
+## vertex's Godot x and z and the radius one road half width there: the larger of half_left / half_right at the
+## baked sample of [param baked] nearest the vertex (0 without a baked main route: no window). Pure.
+static func i18_corner_windows(main_line: PackedVector3Array, baked: _Route, turn_deg: float) -> PackedVector3Array:
+	var out: PackedVector3Array = PackedVector3Array()
+	for i: int in main_line.size():
+		if i18_vertex_turn_deg(main_line, i) > turn_deg:
+			var c: Vector3 = main_line[i]
+			out.append(Vector3(c.x, c.z, i18_half_width_at(baked, c)))
+	return out
+
+
+## The horizontal turn (degrees, 0..180) of the closed polyline [param pts] at vertex [param i]: the angle between
+## the XZ directions into and out of it; 0 when either piece has no horizontal length. Pure.
+static func i18_vertex_turn_deg(pts: PackedVector3Array, i: int) -> float:
+	var n: int = pts.size()
+	var a: Vector3 = pts[i] - pts[posmod(i - 1, n)]
+	var b: Vector3 = pts[(i + 1) % n] - pts[i]
+	var d0: Vector2 = Vector2(a.x, a.z)
+	var d1: Vector2 = Vector2(b.x, b.z)
+	if d0.length() <= I18_MIN_PIECE_M or d1.length() <= I18_MIN_PIECE_M:
+		return 0.0
+	return rad_to_deg(absf(d0.angle_to(d1)))
+
+
+## One road half width at [param p]: the larger of half_left / half_right at the sample of [param baked] nearest
+## [param p] (3D distance, ties to the lowest sample); 0 without a route or samples. Pure.
+static func i18_half_width_at(baked: _Route, p: Vector3) -> float:
+	if baked == null:
+		return 0.0
+	var best: float = INF
+	var hw: float = 0.0
+	for s: int in baked.pos.size():
+		var d: float = baked.pos[s].distance_squared_to(p)
+		if d < best:
+			best = d
+			hw = maxf(baked.half_left[s], baked.half_right[s])
+	return hw
+
+
+## Whether [param p] lies in one of [param windows] (i18_corner_windows()): its horizontal distance to a window's
+## vertex is at most that window's radius. Pure.
+static func i18_in_corner_window(windows: PackedVector3Array, p: Vector3) -> bool:
+	for w: Vector3 in windows:
+		if Vector2(p.x - w.x, p.z - w.y).length() <= w.z:
+			return true
+	return false
+
+
+## The baked main route of [param course] (the last one of kind main), or null.
+static func _main_baked(course: _CourseData) -> _Route:
+	var out: _Route = null
+	for route: _Route in course.routes:
+		if route.kind == _Route.KIND_MAIN:
+			out = route
+	return out
+
 
 ## I18 (a)'s sector_outside_max_m: the whole-track legacy waiver of the baked track (ADR-0004 s14 v3.6,
 ## LegacyTrackWaivers.track_limit()), else the shared TrackImportLimits value.

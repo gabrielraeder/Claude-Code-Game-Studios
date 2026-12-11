@@ -39,6 +39,8 @@ const DOCUMENTED_LIMITS: Dictionary = {
 	# ADR-0005 v3.4 s5 I18 (story 069 AC6).
 	"sector_sample_step_m": 0.5, "sector_sample_lift_m": 0.5, "sector_outside_max_m": 0.5,
 	"sector_metric_min": 0.9, "sector_metric_max": 1.1, "sector_edge_metric_warn": 1.7,
+	# ADR-0005 v3.6 s5 I18 corner window (story 069 AC6, owner decision 2026-12-11; value measured, ac6_corner/).
+	"sector_corner_turn_deg": 45.0,
 }
 ## Every kk_type of ADR-0005 section 2 with its required keys.
 const ADR_TYPES: Dictionary = {
