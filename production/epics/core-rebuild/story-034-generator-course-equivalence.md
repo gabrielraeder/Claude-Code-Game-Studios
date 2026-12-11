@@ -1,7 +1,7 @@
 # Story 034: Generator-course equivalence oracle
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Review -- implementation, reviews (LP APPROVE, QL ADEQUATE, round 2) and evidence done 2026-12-11; close waits on the owner: own calls, AC2 solo-only tolerance; Dungeon AC1/AC10 fixed in this story by owner decision D14 (2026-12-11, checkpoint override; no longer deferred to story 061)
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
@@ -107,7 +107,7 @@
 **D8 (2026-12-11)**: lane unit tests 37/37; mutants M1, M3, M5 (no off-course re-assignment) and M6 (tie `<=`) each killed by a named test (`lanes/mutation_d8/`). Performance: fork bench p95 22 us per tick (gate run; 37 us first run) against the 150 us race-logic row; step 2b scans O(sectors in other lanes) only while outside the corridor and inside the span. See the evidence README "D8 review fixes".
 **D8 Q1-Q4 (2026-12-11)**: every real-track test reads a stamped run and fails "stale evidence" on a changed input (Castle: `lanes/fresh_head/` at HEAD; Dungeon: `lanes/fresh_dungeon_d6/`, HEAD with only the pre-dc55cef3 builder files, D6). Dungeon AC10 PASS on that setup (laps 1-4, 0 rejected, no decrease). Story-061 tripwire: Dungeon at HEAD FAILs only lane_key_separation at fork 36 gates 38/188/204 and fork 144 gates 175/260. Suite 13/13; guard mutants MQ1-MQ3 killed; Q3 geometric check: ours 0.02 m from the mine_rail nearest point, golden 18.3 / 18.5 m. See the evidence README "D8 QA-lead items Q1-Q4".
 **D14 (owner decision 2026-12-11)**: Dungeon's checkpoint override (`tools/parity/course_equivalence.json` `legacy_waivers.checkpoint_s_override`, applied by `legacy_test_bake.gd` `checkpoint_doc`). At HEAD both tracks build with no FAIL (Dungeon lane_key_separation PASS); Dungeon solo 2.255 / 0.709 m, laps exact, AC10 laps 1-4 PASS, every Dungeon number identical to the D6 run; Castle's oracle outputs byte-identical to `lanes/fresh_head/`. Mutants MC1-MC3 killed (`lanes/d14/mutation/`); gates `lanes/d14/gates/exits.txt`. Dungeon AC1/AC10 are no longer deferred to story 061. See the evidence README "D14".
-**Status**: [x] Created and run. Equivalence suite 13/13 PASS (`lanes/gates_d8/equivalence_suite*.txt`); lane unit tests 37/37; mutants M1-M6 and MQ1-MQ3 each killed by a named test (`lanes/mutation/`, `lanes/mutation_d8/`, `lanes/mutation_q1/`); AC10 PASS for Castle at HEAD and for Dungeon on the D6 builder files; Dungeon at HEAD FAILs only lane_key_separation (story 061 tripwire); gates in `lanes/gates_d8/exits.txt`. Reviews round 2: LP-CODE-REVIEW APPROVE, QL-TEST-COVERAGE ADEQUATE (2026-12-11).
+**Status**: [x] Created and run. Equivalence suite 13/13 PASS (`lanes/gates_d8/equivalence_suite*.txt`); lane unit tests 37/37; mutants M1-M6 and MQ1-MQ3 each killed by a named test (`lanes/mutation/`, `lanes/mutation_d8/`, `lanes/mutation_q1/`); AC10 PASS for Castle at HEAD and for Dungeon on the D6 builder files; gates in `lanes/gates_d8/exits.txt`. Reviews round 2: LP-CODE-REVIEW APPROVE, QL-TEST-COVERAGE ADEQUATE (2026-12-11). D14 (owner decision 2026-12-11): Dungeon builds at HEAD with no FAIL (lane_key_separation PASS), AC2 solo 2.255 / 0.709 m, laps exact, AC10 laps 1-4 PASS; Castle byte-identical; `legacy_checkpoint_override_test.gd` 5 tests, mutants MC1-MC3 killed; gates in `lanes/d14/gates/` (unit 1639/0, course 55/0, regression 10/11 with Castle mesh.slope known). D14 reviews: LP-CODE-REVIEW APPROVE, QL-TEST-COVERAGE ADEQUATE.
 
 ---
 
@@ -115,3 +115,17 @@
 
 - Depends on: `production/epics/core-rebuild/story-008-legacy-extractor-and-test-mesh.md`, `production/epics/core-rebuild/story-026-parity-run-rebuilt-kart.md`, `production/epics/core-rebuild/story-033-race-ranking-and-progress-budget.md`; owner approval of the ADR-0001 §9 amendment (ADR-0004 §15)
 - Unlocks: `production/epics/core-rebuild/story-035-mesh-track-check.md`
+
+## Completion Notes
+**Completed**: 2026-12-11
+**Criteria**: all passing on Castle Circuit and Dungeon Depths at HEAD (Dungeon by owner decision D14); AC2's 3.22 m tolerance gates the solo traces only, bot traces are checked for exact laps and explained by diagnosis (owner decision 2026-12-11)
+**Deviations**: advisory, logged as TD-030 to TD-034: `checkpoint_doc` 45 lines; checkpoint index/number wording mixed in the `legacy_test_bake.gd` header; two misplaced doc comments in `tools/course_equivalence.gd`; the evidence stamp does not cover the collision folders or input JSONs; Dungeon `mesh.step_up_road` WARN (6 off-line road steps, up to 8.2 m) with no owner yet
+**Test Evidence**: `tests/integration/course/generator_course_equivalence_test.gd`, `tests/unit/course/legacy_checkpoint_override_test.gd`, `production/qa/evidence/core-rebuild-story-034/` (README, `lanes/d14/`)
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW APPROVE, round 2 and D14), qa-lead (QL-TEST-COVERAGE ADEQUATE, round 2 and D14)
+
+## Calls beyond the design
+- D1: the frozen tracks keep their measured first corner (Castle 35.0 m, Dungeon 21.2 m) through `legacy_waivers.first_corner_min_m` in `tools/parity/course_equivalence.json`; new tracks keep the 60 m minimum · kept 2026-12-11
+- D3/D5: a kart entering a branch stays on `main` through the ~10 m overlap, then switches; in the merge sector the progress error may grow only within the [0.9, 1.1] metric bounds (`generator_course_equivalence_test.gd` branch-drive test) · kept 2026-12-11
+- D6: the test stadium's second checkpoint at 0.49 of the lap instead of 0.45 (`tests/integration/course/course_fixture_docs.gd` `CHECKPOINT_FRACTIONS`) · kept 2026-12-11
+- D8: retained evidence is refused when any file it was made from changed (`_assert_fresh`, `tools/course_equivalence.gd` `stamp()`) · kept 2026-12-11
+- D14 details: the two Dungeon checkpoints sit exactly on existing gates (s 210.711 and 1014.058); the row records the extracted values (`frozen`) so a re-extracted track refuses it; the override applies on every legacy build path, including the oracle's `--measure-despite` rebuild · kept 2026-12-11

@@ -8,7 +8,7 @@ Reviewed-Content-Hash: tests/unit/course/fork_lane_fixtures.gd 04075cc3ac97da826
 Reviewed-Content-Hash: tests/unit/course/course_progress_test.gd 8715b96fc35cb3d6c13ff6a0c8e6f948e89bfb28
 Reviewed-Content-Hash: tests/integration/course/course_progress_bench_test.gd cce25b065c45f744c5ee50545fb3d4bcea712337
 Reviewed-Content-Hash: tests/integration/course/course_fixture_docs.gd 95a6e1a85b3d8bb76c25bdfc7810970018f7c9b3
-Reviewed-Content-Hash: production/epics/core-rebuild/story-034-generator-course-equivalence.md 752fd2bcfec76f8a8a57f66029856f608c4dd07e
+Reviewed-Content-Hash: production/epics/core-rebuild/story-034-generator-course-equivalence.md 609c1ae35275b1e77abe658751f8b568c6dfda7e
 Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-034/README.md 0653df4894ebbc86ff1d8e5a3675d6056ea4d1c8
 Reviewed-Content-Hash: tools/legacy_test_bake.gd 8460c94b580dab52de0177b3c274c428e24afccf
 Reviewed-Content-Hash: tools/parity/course_equivalence.json 7ad60a4f8931b63d322201c0e997428dab92f640
