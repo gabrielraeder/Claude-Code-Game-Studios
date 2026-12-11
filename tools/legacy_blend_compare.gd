@@ -6,11 +6,17 @@ extends SceneTree
 ## with the runtime GLTFDocument, mesh compression off as the import preset sets it (tools/track_import_preset.gd
 ## meshes/force_disable_compression; without it positions are quantised and I8 / I11 judge different triangles), and
 ## runs the pipeline's own TrackBaker on it with the import's own inputs (TrackPostImport.load_context) except one,
-## named on the MEASURE line: --settings=waived replaces the shipped CourseBuildSettings with the story-034 legacy
-## copy (tools/legacy_test_bake.gd legacy_settings: first_corner_min_m from tools/parity/course_equivalence.json
-## legacy_waivers), the settings the generator course was built with. This is a measurement, never a package:
-## nothing is saved, the shipped limits are unchanged, and the import itself (tools/track_build.sh) still uses the
-## shipped settings. --settings=shipped (the default) bakes exactly as the import does.
+## named on the MEASURE line, chosen by --settings:
+## [br]- accepted (story 042 AC3 since 2026-12-11): the shipped settings with the accepted legacy waivers applied the
+##   way the import applies them (TrackBaker.with_waivers: assets/data/core/legacy_track_waivers.tres, ADR-0004
+##   section 14 v3.5), for the bake and for this tool's own CourseBuilder pass and mesh checks. It also loads the
+##   package the import wrote (TrackLoader.load_track, unmirrored and mirrored: "package.load" lines), compares its
+##   course with the generator course ("compare.package.*") and runs the mesh checks on it ("package.<side>.mesh.*").
+## [br]- shipped (the default): the shipped settings without any waiver for this tool's own CourseBuilder pass, so
+##   Castle builds no course (first corner 35 m < 60 m): why the waiver exists. The bake inside still applies them.
+## [br]- waived: the story-034 legacy copy (tools/legacy_test_bake.gd legacy_settings: first_corner_min_m from
+##   tools/parity/course_equivalence.json legacy_waivers), the settings the generator course was built with.
+## None of them writes a package: nothing is saved and the shipped limits are unchanged.
 ## The bake's own lines are printed as "OBSERVE bake.<line>" (AC2 is tools/track_build.sh's verdict, not this
 ## tool's). Then, whether or not the bake refused, it parses the collision and authoring with the baker's own
 ## functions (TrackBaker.parse_collision / parse_authoring, TrackChecksBake.check_i15_course) and compares them with
@@ -24,16 +30,16 @@ extends SceneTree
 ## (compare.geometry proves the triangles are).
 ##
 ## Run (inside the Godot lock; about 1 minute):
-##   godot --headless --path . -s res://tools/legacy_blend_compare.gd -- [--track=castle_circuit] [--settings=waived|shipped] [--glb=PATH]
+##   godot --headless --path . -s res://tools/legacy_blend_compare.gd -- [--track=castle_circuit] [--settings=accepted|shipped|waived] [--glb=PATH]
 ## --glb reads another .glb (the mutation pass exports mutated producers to build/legacy_tracks/mutants/).
 ## Prints a "# stamp" line (LF-normalised sha256 of this script, the .glb, the blend source, the generator course and
 ## collision, and "inputs": one sha256 over every importer / builder / producer input, see INPUT_GLOBS),
 ## then "<PASS|WARN|NOT_ASSESSED|FAIL|OBSERVE> <check> <message>" lines, then "RESULT PASS|FAIL: ...". Exit 0 when no
-## compare.* or mesh.* line FAILs or is NOT_ASSESSED except mesh.slope (story 035: NOT_ASSESSED by design until
-## docs/architecture/proposals/adr-0003-slope-limit.md is decided), 1 otherwise, 2 on bad usage.
+## line FAILs or is NOT_ASSESSED, 1 otherwise, 2 on bad usage. (Story 042 D9 tolerated a mesh.slope NOT_ASSESSED line
+## until ground_max_slope_deg existed; story 069 added it, so mesh.slope is judged like every other line.)
 ## [codeblock]
 ## const Compare = preload("res://tools/legacy_blend_compare.gd")
-## var r: Dictionary = Compare.run("castle_circuit", true)  # {lines: PackedStringArray, exit: int, measured: {...}}
+## var r: Dictionary = Compare.run("castle_circuit", Compare.SETTINGS_ACCEPTED)  # {lines, exit, measured}
 ## [/codeblock]
 
 const Bake = preload("res://tools/legacy_test_bake.gd")
@@ -41,6 +47,9 @@ const Check = preload("res://tools/track_check_mesh.gd")
 const _PostImport = preload("res://src/pipeline/track_post_import.gd")
 const _Baker = preload("res://src/pipeline/track_baker.gd")
 const _BakeChecks = preload("res://src/pipeline/track_checks_bake.gd")
+const _Checks = preload("res://src/pipeline/track_checks.gd")
+const _Loader = preload("res://src/pipeline/track_loader.gd")
+const _Loaded = preload("res://src/pipeline/loaded_track.gd")
 
 const DEFAULT_TRACK: String = "castle_circuit"
 const TRACKS_ROOT: String = "res://assets/tracks/core"
@@ -49,8 +58,11 @@ const SELF_PATH: String = "res://tools/legacy_blend_compare.gd"
 ## Story 034's tolerance file; AC3 compares "within that story's tolerance": solo_norm_error_max_m (m).
 const TOLERANCE_PATH: String = "res://tools/parity/course_equivalence.json"
 const TOLERANCE_KEY: String = "solo_norm_error_max_m"
-## The only NOT_ASSESSED line the result tolerates (story 035 design; story 042 decision D9).
-const TOLERATED_NA: StringName = &"mesh.slope"
+## The --settings values (see the header).
+const SETTINGS_ACCEPTED: String = "accepted"
+const SETTINGS_SHIPPED: String = "shipped"
+const SETTINGS_WAIVED: String = "waived"
+const SETTINGS: Array[String] = [SETTINGS_ACCEPTED, SETTINGS_SHIPPED, SETTINGS_WAIVED]
 ## How far (degrees) a gate, respawn or grid basis column may turn between the generator course and the package.
 ## Float32 and export round-off only (the run of record measured 0.0000); a tool epsilon, not tuning. A reversed gate
 ## or an identity-rotated pose turns by 90-180 degrees.
@@ -74,29 +86,27 @@ const EXIT_USAGE: int = 2
 
 func _initialize() -> void:
 	var track: String = DEFAULT_TRACK
-	var waived: bool = false
+	var settings: String = SETTINGS_SHIPPED
 	var glb_override: String = ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--track="):
 			track = arg.substr(8)
-		elif arg == "--settings=waived":
-			waived = true
-		elif arg == "--settings=shipped":
-			waived = false
+		elif arg.begins_with("--settings=") and arg.substr(11) in SETTINGS:
+			settings = arg.substr(11)
 		elif arg.begins_with("--glb="):
 			glb_override = arg.substr(6)
 		else:
-			print("FAIL usage unknown argument %s (-- [--track=ID] [--settings=waived|shipped])" % arg)
+			print("FAIL usage unknown argument %s (-- [--track=ID] [--settings=accepted|shipped|waived])" % arg)
 			quit(EXIT_USAGE)
 			return
-	var r: Dictionary = run(track, waived, glb_override)
+	var r: Dictionary = run(track, settings, glb_override)
 	print("\n".join(r["lines"]))
 	quit(int(r["exit"]))
 
 
-## The whole comparison of [param track]; [param waived] bakes with the story-034 legacy settings. Returns
+## The whole comparison of [param track] under [param settings] (SETTINGS_*, see the header). Returns
 ## {lines, exit, measured: {gate_max_m, route_max_m, s_max_m, lap_length_delta_m, tolerance_m, ...}}.
-static func run(track: String, waived: bool, glb_override: String = "") -> Dictionary:
+static func run(track: String, settings: String, glb_override: String = "") -> Dictionary:
 	var lines: PackedStringArray = PackedStringArray()
 	var measured: Dictionary = {}
 	var glb: String = TRACKS_ROOT.path_join(track).path_join("%s.glb" % track) if glb_override.is_empty() else glb_override
@@ -105,7 +115,7 @@ static func run(track: String, waived: bool, glb_override: String = "") -> Dicti
 	var collision_path: String = SOURCE_DIR.path_join(track + COLLISION_SUFFIX)
 	lines.append("# stamp tool=%s glb=%s source=%s generator_course=%s generator_collision=%s inputs=%s settings=%s" % [lf_sha256(SELF_PATH),
 			raw_sha256(glb), lf_sha256(source_path), raw_sha256(course_path), raw_sha256(collision_path), inputs_sha256(),
-			"waived" if waived else "shipped"])
+			settings])
 	var source: Dictionary = Bake.load_doc(source_path)
 	var gen: CourseData = load(course_path) as CourseData if ResourceLoader.exists(course_path) else null
 	var tol: float = float(Bake.load_doc(TOLERANCE_PATH).get(TOLERANCE_KEY, -1.0))
@@ -113,43 +123,93 @@ static func run(track: String, waived: bool, glb_override: String = "") -> Dicti
 	if source.is_empty() or gen == null or not FileAccess.file_exists(glb) or not (tol > 0.0):
 		lines.append("FAIL input missing: glb %s, blend source %s, generator course %s, tolerance %s (run tools/legacy_blend_source.gd, then legacy_to_blend.py and tools/track_build.sh)"
 				% [FileAccess.file_exists(glb), not source.is_empty(), gen != null, tol])
-		return _finish(lines, measured)
+		return finish(lines, measured)
 	var root: Node = load_glb(glb)
 	if root == null:
 		lines.append("FAIL input GLTFDocument could not read %s" % glb)
-		return _finish(lines, measured)
+		return finish(lines, measured)
 	var ctx: Dictionary = _PostImport.load_context(glb)
-	if waived:
+	if settings == SETTINGS_WAIVED:
 		ctx[_BakeChecks.CTX_BUILD_SETTINGS] = Bake.legacy_settings(track)
-	lines.append("PASS measure settings %s: first_corner_min_m %.3f (MEASUREMENT, no package is written)" % ["waived" if waived else "shipped",
-			(ctx[_BakeChecks.CTX_BUILD_SETTINGS] as CourseBuildSettings).first_corner_min_m])
+	# The bake takes the import's context as is: it applies the waivers itself (TrackBaker.bake).
 	var report: Dictionary = _Baker.new().bake(root, ctx)
 	for line: String in report["lines"]:
 		lines.append("OBSERVE bake.%s" % line)
+	if settings == SETTINGS_ACCEPTED:
+		if not accept_waivers(root, ctx, lines):
+			root.free()
+			return finish(lines, measured)
+		ctx = _Baker.with_waivers(ctx, _Baker.track_id_of(root), _Checks.new_result())
+	lines.append("PASS measure settings %s: first_corner_min_m %.3f (MEASUREMENT, no package is written)" % [settings,
+			(ctx[_BakeChecks.CTX_BUILD_SETTINGS] as CourseBuildSettings).first_corner_min_m])
 	# The baker's own parse, independent of the refusal: what the package would hold.
 	var data: TrackCollisionData = _Baker.parse_collision(root, ctx)
 	var authoring: CourseAuthoring = _Baker.parse_authoring(root)
 	root.free()
 	if data == null or authoring == null:
 		lines.append("FAIL parse TrackBaker.parse_collision / parse_authoring returned null")
-		return _finish(lines, measured)
+		return finish(lines, measured)
 	var probe: Dictionary = _BakeChecks.check_i11_probe(ctx, data, "")
 	var query: CollisionQuery = probe["query"] as CollisionQuery
 	if query == null:
 		lines.append("FAIL parse no CollisionQuery from the baker's I11 probe: %s" % JSON.stringify(probe["result"]))
-		return _finish(lines, measured)
+		return finish(lines, measured)
 	var course: Dictionary = _BakeChecks.check_i15_course(ctx, authoring, query, data.movers, "")
 	query.dispose()
 	var got: CourseData = course["course"] as CourseData
 	if got == null:
 		lines.append("FAIL parse the CourseBuilder built no CourseData from the .glb authoring (see OBSERVE bake.TRACK_IMPORT ... I15 lines)")
-		return _finish(lines, measured)
+		return finish(lines, measured)
 	compare_course(gen, got, tol, lines, measured)
 	compare_collision(source, data, lines, measured)
 	var gen_data: TrackCollisionData = load(collision_path) as TrackCollisionData if ResourceLoader.exists(collision_path) else null
 	compare_collision_vs_generator(gen_data, data, source, lines, measured)
 	mesh_checks(data, got, ctx, lines)
-	return _finish(lines, measured)
+	if settings == SETTINGS_ACCEPTED:
+		package_checks(StringName(track), gen, tol, ctx, lines)
+	return finish(lines, measured)
+
+
+## Checks that the accepted legacy waivers of [param root]'s track apply cleanly to [param ctx]
+## (TrackBaker.with_waivers adds no I2 FAIL or NOT_ASSESSED line). Adds a "PASS|FAIL measure waivers" line.
+static func accept_waivers(root: Node, ctx: Dictionary, lines: PackedStringArray) -> bool:
+	var i2: Dictionary = _Checks.new_result()
+	_Baker.with_waivers(ctx, _Baker.track_id_of(root), i2)
+	var bad: PackedStringArray = (i2[_Checks.FAIL] as PackedStringArray) + (i2[_Checks.NOT_ASSESSED] as PackedStringArray)
+	if not ctx.has(_BakeChecks.CTX_WAIVERS) or not bad.is_empty():
+		lines.append("FAIL measure waivers the accepted legacy waivers do not apply: %s" % ("no %s in the import context" % _BakeChecks.CTX_WAIVERS if bad.is_empty() else "; ".join(bad)))
+		return false
+	lines.append("PASS measure waivers the accepted legacy waivers of %s apply as the import applies them (TrackBaker.with_waivers)" % _Baker.track_id_of(root))
+	return true
+
+
+## The package the import wrote for [param track] (TrackLoader.load_track, the race's own load, unmirrored and
+## mirrored): "package.load" lines, its course against the generator course [param gen] ("compare.package.*", the
+## same checks and tolerance as the .glb parse) and the mesh checks on its own collision and course
+## ("package.<side>.mesh.*").
+static func package_checks(track: StringName, gen: CourseData, tol: float, ctx: Dictionary, lines: PackedStringArray) -> void:
+	var loader: _Loader = _Loader.new()
+	var loaded: _Loaded = _Loaded.new()
+	for mirrored: bool in [false, true]:
+		var side: String = "mirrored" if mirrored else "unmirrored"
+		if loader.load_track(track, mirrored, loaded) != OK:
+			lines.append("FAIL package.load %s %s: %s" % [side, loader.package_path(track), loaded.problem])
+			loaded.dispose()
+			return
+		lines.append("PASS package.load %s %s loads through TrackLoader.load_track: %d ground triangles, %d wall shapes, %d gates, bake_key %s" % [side,
+				loaded.package_path, loaded.collision.ground_triangle_count(), loaded.collision.wall_faces.size(), loaded.course.gate_count(),
+				loaded.package.bake_key.left(16)])
+	var pkg_course: CourseData = loaded.package.course
+	var pkg_collision: TrackCollisionData = loaded.package.collision
+	loaded.dispose()
+	var pkg_lines: PackedStringArray = PackedStringArray()
+	compare_course(gen, pkg_course, tol, pkg_lines, {})
+	for line: String in pkg_lines:
+		lines.append(line.replace(" compare.", " compare.package."))
+	var mesh_lines: PackedStringArray = PackedStringArray()
+	mesh_checks(pkg_collision, pkg_course, ctx, mesh_lines)
+	for line: String in mesh_lines:
+		lines.append(line.replace(" unmirrored.", " package.unmirrored.").replace(" mirrored.", " package.mirrored."))
 
 
 ## The scene of the .glb at [param path] through the runtime GLTFDocument (ADR-0005 section 1: the baker takes a
@@ -595,21 +655,16 @@ static func mesh_checks(collision: TrackCollisionData, course_data: CourseData, 
 		checked.query.dispose()
 
 
-## Adds the RESULT line and the exit code.
-static func _finish(lines: PackedStringArray, measured: Dictionary) -> Dictionary:
+## Adds the RESULT line and the exit code: PASS only when no line FAILs or is NOT_ASSESSED (none is tolerated).
+static func finish(lines: PackedStringArray, measured: Dictionary) -> Dictionary:
 	var fails: int = 0
 	var na: int = 0
-	var tolerated: int = 0
 	for line in lines:
 		if line.begins_with("FAIL "):
 			fails += 1
 		elif line.begins_with("NOT_ASSESSED "):
-			var id: String = line.get_slice(" ", 1)
-			if id.ends_with("." + String(TOLERATED_NA)):
-				tolerated += 1
-			else:
-				na += 1
-	lines.append("RESULT %s: %d fail, %d not assessed (%d tolerated %s line(s), story 035 design)" % ["PASS" if fails + na == 0 else "FAIL", fails, na, tolerated, TOLERATED_NA])
+			na += 1
+	lines.append("RESULT %s: %d fail, %d not assessed" % ["PASS" if fails + na == 0 else "FAIL", fails, na])
 	return {"lines": lines, "exit": EXIT_PASS if fails + na == 0 else EXIT_FAIL, "measured": measured}
 
 

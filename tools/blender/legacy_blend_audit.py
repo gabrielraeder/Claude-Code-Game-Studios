@@ -8,16 +8,18 @@ Run (headless Blender, the .blend opened as the scene; no Godot, so no Godot loc
         -- [--track castle_circuit]
 
 Prints, in this order:
-- "# stamp tool=<sha256 of this script, LF> blend=<sha256 of the .blend bytes> glb=<sha256 of the .glb bytes>"
+- "# stamp tool=<sha256 of this script, LF> blend=<sha256 of the .blend bytes> glb=<sha256 of the .glb bytes>
+  package=<sha256 of the .track.res bytes, or missing>"
   (tests/integration/pipeline/castle_bootstrap_test.gd recomputes it and refuses stale evidence);
 - "OBSERVE inventory.<what> <counts>" lines: what the open .blend holds (AC1), counts only, no verdict;
 - "PASS|FAIL boundary.<file> ..." lines: every forbidden string (FORBIDDEN) searched in the whole .blend file
   (decompressed when Blender saved it zstd-compressed), in every name and string custom property of every ID of
-  the open .blend, in its text datablocks, in the whole .glb (JSON chunk and binary buffer) and in the .glb.import
-  file; plus "OBSERVE boundary.<file> legacy <n>" with up to three contexts of the bare word "legacy";
+  the open .blend, in its text datablocks, in the whole .glb (JSON chunk and binary buffer), in the .glb.import
+  file and in the whole package <track>.track.res (written by a passing tools/track_build.sh; Godot's binary
+  resource format, "RSRC", whose strings and external resource paths are stored uncompressed; a compressed "RSCC"
+  package, or none, is a FAIL line: it cannot be scanned); plus "OBSERVE boundary.<file> legacy <n>" with up to
+  three contexts of the bare word "legacy";
 - "AUDIT RESULT PASS|FAIL: <n> boundary FAIL line(s)" last. Exit 0 on PASS, 1 on FAIL, 2 on bad usage.
-The .track.res package is not scanned here: it is built only by a passing import (tools/track_build.sh); its
-inputs are the .glb and the shared data files.
 """
 import argparse
 import hashlib
@@ -35,6 +37,8 @@ WORD = b"legacy"
 CONTEXTS = 3
 CONTEXT_BYTES = 40
 ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
+# Godot's uncompressed binary resource header (the package the import saves).
+RSRC_MAGIC = b"RSRC"
 
 
 def sha256_bytes(data):
@@ -143,12 +147,15 @@ def main(argv):
     blend = bpy.data.filepath
     glb = os.path.join(ROOT, "assets", "tracks", "core", args.track, args.track + ".glb")
     imp = glb + ".import"
+    package = os.path.join(ROOT, "assets", "tracks", "core", args.track, args.track + ".track.res")
+    package_raw = read_bytes(package) if os.path.isfile(package) else None
     if not blend or not os.path.isfile(glb) or not os.path.isfile(imp):
         print("AUDIT RESULT FAIL: input missing: open .blend %r, glb %s, glb.import %s" % (blend, os.path.isfile(glb), os.path.isfile(imp)), flush=True)
         return 1
     raw = read_bytes(blend)
     glb_raw = read_bytes(glb)
-    lines = ["# stamp tool=%s blend=%s glb=%s" % (lf_sha256(os.path.abspath(__file__)), sha256_bytes(raw), sha256_bytes(glb_raw))]
+    lines = ["# stamp tool=%s blend=%s glb=%s package=%s" % (lf_sha256(os.path.abspath(__file__)), sha256_bytes(raw), sha256_bytes(glb_raw),
+                                                           "missing" if package_raw is None else sha256_bytes(package_raw))]
     lines.append("OBSERVE input blend %s, glb %s" % (os.path.relpath(blend, ROOT).replace("\\", "/"), os.path.relpath(glb, ROOT).replace("\\", "/")))
     inventory(lines)
     data, how = blend_bytes(raw)
@@ -160,6 +167,12 @@ def main(argv):
     fails += scan("blend_ids", "\n".join(id_texts()).encode("utf-8"), lines)
     fails += scan("glb", glb_raw, lines)
     fails += scan("glb_import", read_bytes(imp).replace(b"\r", b""), lines)
+    if package_raw is None or not package_raw.startswith(RSRC_MAGIC):
+        lines.append("FAIL boundary.package %s: %s (run tools/track_build.sh %s)" % (
+            os.path.relpath(package, ROOT).replace("\\", "/"), "no package" if package_raw is None else "not an uncompressed RSRC resource, cannot scan", args.track))
+        fails += 1
+    else:
+        fails += scan("package", package_raw, lines)
     lines.append("AUDIT RESULT %s: %d boundary FAIL line(s)" % ("PASS" if fails == 0 else "FAIL", fails))
     print("\n".join(lines), flush=True)
     return 0 if fails == 0 else 1
