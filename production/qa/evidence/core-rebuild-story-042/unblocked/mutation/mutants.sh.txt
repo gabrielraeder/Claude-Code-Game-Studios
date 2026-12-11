@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Story 042 successor 3: baseline suite + mutants M1-M7. Each Godot run inside the shared lock (this script's own mkdir/rmdir).
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+export PORT=24690
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s042/mut
+LOCK=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+R=production/qa/evidence/core-rebuild-story-042/run_of_record
+T=tools/legacy_blend_compare.gd
+suite() {  # $1 = log name
+	until mkdir "$LOCK" 2>/dev/null; do sleep 5; done
+	"$G" --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/pipeline/castle_bootstrap_test.gd --ignoreHeadlessMode --continue > "$S/$1.log" 2>&1
+	rc=$?
+	rmdir "$LOCK"
+	echo "== $1 rc=$rc" >> "$S/summary.txt"
+	sed 's/\x1b\[[0-9;]*m//g' "$S/$1.log" | grep -E "FAILED|Statistics" | grep -oE "test_[a-z0-9_]+ FAILED|Statistics.*" >> "$S/summary.txt"
+}
+restore() {  # $1 = path, $2 = backup
+	cp "$2" "$1"; if cmp -s "$1" "$2"; then echo "restored $1 (cmp identical)" >> "$S/summary.txt"; else echo "RESTORE MISMATCH $1" >> "$S/summary.txt"; fi
+}
+: > "$S/summary.txt"
+for f in $T $R/compare_accepted.txt $R/audit.txt $R/legacy_to_blend.txt $R/track_build.txt; do cp "$f" "$S/$(basename $f).orig"; done
+sha256sum $T $R/* > "$S/pre_sha.txt"
+
+suite baseline
+
+# M1: accepted mode skips TrackBaker.with_waivers for its own pass
+sed -i 's/^\t\tctx = _Baker.with_waivers(ctx, _Baker.track_id_of(root), _Checks.new_result())$/\t\tpass  # M1/' $T
+grep -c "pass  # M1" $T >> "$S/summary.txt"
+until mkdir "$LOCK" 2>/dev/null; do sleep 5; done
+"$G" --headless --path . -s res://tools/legacy_blend_compare.gd -- --settings=accepted > "$S/m1_compare.txt" 2>&1; echo "m1 tool rc=$?" >> "$S/summary.txt"
+rmdir "$LOCK"
+restore $T "$S/legacy_blend_compare.gd.orig"
+stampline=$(grep -m1 "^# stamp " "$S/compare_accepted.txt.orig")
+awk -v s="$stampline" '/^# stamp /{print s; next} {print}' "$S/m1_compare.txt" > $R/compare_accepted.txt
+suite m1
+restore $R/compare_accepted.txt "$S/compare_accepted.txt.orig"
+
+# M2: finish re-tolerates a mesh.slope NOT_ASSESSED line (the old D9 behaviour = watch-fail of the finish test)
+sed -i 's/^\t\telif line.begins_with("NOT_ASSESSED "):$/\t\telif line.begins_with("NOT_ASSESSED ") and not line.contains(".mesh.slope "):/' $T
+grep -c 'not line.contains(".mesh.slope ")' $T >> "$S/summary.txt"
+suite m2
+restore $T "$S/legacy_blend_compare.gd.orig"
+
+# M3: package.load unmirrored PASS -> FAIL
+sed -i 's/^PASS package.load unmirrored /FAIL package.load unmirrored /' $R/compare_accepted.txt
+grep -c "^FAIL package.load unmirrored " $R/compare_accepted.txt >> "$S/summary.txt"
+suite m3
+restore $R/compare_accepted.txt "$S/compare_accepted.txt.orig"
+
+# M4: audit.txt loses its PASS boundary.package line
+sed -i '/^PASS boundary.package /d' $R/audit.txt
+grep -c "^PASS boundary.package " $R/audit.txt >> "$S/summary.txt"
+suite m4
+restore $R/audit.txt "$S/audit.txt.orig"
+
+# M5: compare.package.gates basis figure changed (compare.gates line untouched)
+sed -i '/^PASS compare.package.gates /s/basis 0.0280 deg/basis 0.0290 deg/' $R/compare_accepted.txt
+grep -c "^PASS compare.package.gates .*basis 0.0290 deg" $R/compare_accepted.txt >> "$S/summary.txt"
+suite m5
+restore $R/compare_accepted.txt "$S/compare_accepted.txt.orig"
+
+# M6: SAVED count changed (routes=4 -> routes=5)
+sed -i '/^LEGACY_TO_BLEND SAVED /s/ routes=4 / routes=5 /' $R/legacy_to_blend.txt
+grep -c " routes=5 " $R/legacy_to_blend.txt >> "$S/summary.txt"
+suite m6
+restore $R/legacy_to_blend.txt "$S/legacy_to_blend.txt.orig"
+
+# M7: the run's exported .glb differs from the committed one (track_build.txt stamp glb, first hex digit 6 -> 7)
+sed -i '1s/ glb=6dcc8892/ glb=7dcc8892/' $R/track_build.txt
+grep -c " glb=7dcc8892" $R/track_build.txt >> "$S/summary.txt"
+suite m7
+restore $R/track_build.txt "$S/track_build.txt.orig"
+
+sha256sum $T $R/* > "$S/post_sha.txt"
+if cmp -s "$S/pre_sha.txt" "$S/post_sha.txt"; then echo "ALL RESTORED (sha lists identical)" >> "$S/summary.txt"; else echo "SHA LIST DIFFERS" >> "$S/summary.txt"; fi
+suite final
+echo MUTANTS DONE >> "$S/summary.txt"

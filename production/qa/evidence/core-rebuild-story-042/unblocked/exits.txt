@@ -1,0 +1,12 @@
+parse rc 0 gdunit  16:01:04
+build_check rc 0 gdunit  16:01:12
+core_greps rc 0 gdunit  16:01:30
+exit_safety rc 0 gdunit  16:01:33
+unit rc 0 gdunit 0 16:03:00
+race rc 0 gdunit 0 16:03:13
+kart rc 0 gdunit 0 16:03:20
+course rc 0 gdunit 0 16:08:03
+networking rc 0 gdunit 0 16:08:40
+drive_test rc 0 gdunit 0 16:16:01
+pipeline rc 0 gdunit 0 16:17:46
+regression rc 1 gdunit  16:44:09

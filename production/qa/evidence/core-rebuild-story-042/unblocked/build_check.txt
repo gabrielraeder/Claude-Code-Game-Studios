@@ -1,0 +1,13 @@
+# HEAD 564f15c916d4c8f898635c22aeb087117f823a87 2026-12-11 16:01:04
+ M tests/integration/pipeline/castle_bootstrap_test.gd
+ M tools/blender/legacy_blend_audit.py
+ M tools/legacy_blend_compare.gd
+ M tools/parity/parity_config.json
+# ---
+SH d316fe9064a5d04b559729ab2e38e5524026482ffb9efae4d29b509edb4db99c
+PASS no bench.lock
+PASS debug (1 marker, sh and fh match)
+PASS release (1 marker, sh and fh match)
+PASS bench (1 marker, sh and fh match)
+CHECK PASS
+rc 0

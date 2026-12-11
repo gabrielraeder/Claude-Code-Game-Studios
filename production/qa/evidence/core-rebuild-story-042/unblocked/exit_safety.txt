@@ -1,0 +1,12 @@
+# HEAD 564f15c916d4c8f898635c22aeb087117f823a87 2026-12-11 16:01:30
+ M tests/integration/pipeline/castle_bootstrap_test.gd
+ M tools/blender/legacy_blend_audit.py
+ M tools/legacy_blend_compare.gd
+ M tools/parity/parity_config.json
+# ---
+PASS native_exit exit_clean (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit exit_rid (exit 0, sentinel seen, no ERROR: line)
+PASS native_exit negative control exit_leak is caught (1 leak line(s) in production/qa/evidence/core-rebuild-story-042/unblocked/out/exit_safety/exit_leak.txt: WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).)
+PASS native_exit collision (exit 0, sentinel seen, no ERROR: line, no leak line; CollisionQuery + QueryCursor + hits held at quit)
+PASS native_exit race_sim (exit 0, sentinel seen, no ERROR: line, no leak line; body-built RaceSim + CollisionQuery held at quit)
+rc 0

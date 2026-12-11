@@ -1,0 +1,51 @@
+== baseline rc=0
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 18ms
+1
+m1 tool rc=1
+restored tools/legacy_blend_compare.gd (cmp identical)
+== m1 rc=100
+test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader FAILED
+test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output FAILED
+test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces FAILED
+Statistics: 11 test cases | 0 errors | 62 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 903ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/compare_accepted.txt (cmp identical)
+1
+== m2 rc=100
+test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader FAILED
+test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output FAILED
+test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces FAILED
+test_ac3_shipped_settings_without_the_waiver_build_no_course FAILED
+test_ac3_compare_result_counts_a_mesh_slope_not_assessed_line_as_a_failure FAILED
+Statistics: 11 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 857ms
+restored tools/legacy_blend_compare.gd (cmp identical)
+1
+== m3 rc=100
+test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader FAILED
+test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output FAILED
+Statistics: 11 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 956ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/compare_accepted.txt (cmp identical)
+0
+== m4 rc=100
+test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package FAILED
+Statistics: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 725ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/audit.txt (cmp identical)
+1
+== m5 rc=100
+test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output FAILED
+Statistics: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 762ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/compare_accepted.txt (cmp identical)
+1
+== m6 rc=100
+test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source FAILED
+Statistics: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 758ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/legacy_to_blend.txt (cmp identical)
+1
+== m7 rc=100
+test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source FAILED
+test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed FAILED
+Statistics: 11 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 746ms
+restored production/qa/evidence/core-rebuild-story-042/run_of_record/track_build.txt (cmp identical)
+ALL RESTORED (sha lists identical)
+== final rc=0
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 742ms
+MUTANTS DONE

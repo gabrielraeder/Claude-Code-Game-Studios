@@ -1,0 +1,6 @@
+Reviewed-Content-Hash: tools/legacy_blend_compare.gd f50feff24975043c5b1c02130b460901ae3a1c7d
+Reviewed-Content-Hash: tools/blender/legacy_blend_audit.py c876de7b16542efd55e3b2201740baa28e802b60
+Reviewed-Content-Hash: tools/legacy_blend_source.gd 55df802dabf46f1ad79199387c5edd8e0e1ff377
+Reviewed-Content-Hash: tools/blender/legacy_to_blend.py a1b7308cdd91e250fdd5fa4915f1b5dd1f620b25
+Reviewed-Content-Hash: tests/integration/pipeline/castle_bootstrap_test.gd 7cde4baa2f1a42561e71fc35b79faedb1587800f
+Reviewed-Content-Hash: tests/unit/pipeline/legacy_blend_source_test.gd 08c72fdd8383fe9af3652e4a0ac353d39d2d3953

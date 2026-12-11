@@ -31,9 +31,9 @@
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
 - [x] **Bootstrap.** `tools/blender/legacy_to_blend.py` builds `art_src/tracks/castle_circuit.blend` from the extractor JSON: ground with surface materials, walls with `wall_<name>` materials, movers, checkpoint, respawn, grid and item-box empties, and routes as curves (ADR-0004 §15).
-- [ ] **Through the pipeline.** `tools/track_build.sh castle_circuit` imports it with no FAIL and no NOT_ASSESSED line, and the package loads (Course Data AC1).
+- [x] **Through the pipeline.** `tools/track_build.sh castle_circuit` imports it with no FAIL and no NOT_ASSESSED line, and the package loads (Course Data AC1).
 - [x] **Matches the generator course.** Gate positions, route samples and surface ids match the story-034 generator course within that story's tolerance, and the mesh `track_check` passes (story 035).
-- [ ] **Boundary.** The `.blend` and package carry no `src/legacy` reference; the script is listed for retirement at A3 (story 065).
+- [x] **Boundary.** The `.blend` and package carry no `src/legacy` reference; the script is listed for retirement at A3 (story 065).
 
 ---
 
@@ -56,12 +56,12 @@
 
 ## Files
 
-*Changed by this story (2026-12-06, revise included).*
+*Changed by this story (2026-12-06, revise included; unblock 2026-12-11).*
 
 - `tools/legacy_blend_source.gd` (+ `.uid`, new): extractor JSON to the blend-source JSON through the story-034 generator-course path; also saves the generator CourseData and TrackCollisionData
 - `tools/blender/legacy_to_blend.py` (new): blend source to `art_src/tracks/castle_circuit.blend`; the SAVED line prints the `.blend` sha256
-- `tools/legacy_blend_compare.gd` (+ `.uid`, new): the exported `.glb` against the generator course, the generator collision and the blend source (AC3); orientation, mover and route attributes; `inputs` stamp
-- `tools/blender/legacy_blend_audit.py` (new): `.blend` inventory and `src/legacy` boundary scan (AC1, AC4)
+- `tools/legacy_blend_compare.gd` (+ `.uid`, new): the exported `.glb` against the generator course, the generator collision and the blend source (AC3); orientation, mover and route attributes; `inputs` stamp. Unblock 2026-12-11: `--settings=accepted` (the accepted legacy waivers applied as the import applies them; the package loaded through `TrackLoader` unmirrored and mirrored, its course compared, the mesh checks run on it); the D9 `mesh.slope` NOT_ASSESSED tolerance removed; `finish` public
+- `tools/blender/legacy_blend_audit.py` (new): `.blend` inventory and `src/legacy` boundary scan (AC1, AC4). Unblock 2026-12-11: scans the package (`boundary.package`), stamp `package=`
 - `tools/core_greps.sh`: `legacy_paths` gains the story-042 tool names
 - `art_src/tracks/castle_circuit.blend` (new; flat path, decision D4)
 - `assets/tracks/core/castle_circuit/castle_circuit.glb`, `castle_circuit.glb.import` (new)
@@ -69,7 +69,7 @@
 - `tests/unit/pipeline/legacy_blend_source_test.gd` (+ `.uid`, new, revise)
 - `docs/architecture/proposals/adr-0004-per-track-first-corner.md`, `adr-0005-i9-wall-route-distance.md`, `adr-0005-i16-shared-edge-miss.md` (new), `docs/architecture/proposals/README.md` (index lines; ADR drift note)
 - `production/epics/core-rebuild/story-065-legacy-retirement.md` ("Retire at A3" list)
-- `production/qa/evidence/core-rebuild-story-042/` (run of record, gates, mutation, diagnosis; `revise/` for the revise)
+- `production/qa/evidence/core-rebuild-story-042/` (run of record, gates, mutation, diagnosis; `revise/` for the revise; `unblocked/` for the 2026-12-11 gates and mutation; `run_of_record/run_of_record.sh` runs the accepted compare; `stamp.txt`)
 
 ## QA Test Cases
 
@@ -81,7 +81,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/pipeline/castle_bootstrap_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-042/`
-**Status**: [x] Created, 9 tests, passing (AC2 asserted as its blocked FAIL); evidence README `production/qa/evidence/core-rebuild-story-042/README.md`
+**Status**: [x] Created, 11 tests, 11 passing at the unblock (2026-12-11): AC2 is the PASS test under the accepted rules plus the package load, AC3 reads the accepted compare on the imported package; mutants M1-M7 each killed (`production/qa/evidence/core-rebuild-story-042/unblocked/mutation/`); gates in `unblocked/`; evidence README `production/qa/evidence/core-rebuild-story-042/README.md` section "Unblocked 2026-12-11"; review stamp `production/qa/evidence/core-rebuild-story-042/stamp.txt`
 
 ---
 
@@ -153,3 +153,13 @@ After the LP, QL and engine reviews (`LP1`-`LP11`, `G1`-`G8`, engine 1-7). Story
 **Open.** D6's drive check (story 050). The engine-programmer measurement story for the `cast_ground` point miss (to be raised by the coordinator).
 
 **Follow-up:** story 069 (pipeline: accepted import rules, unlocks AC2) / story 070 (run-time `cast_ground` measurement on shared deck edges), raised 2026-12-10.
+
+### Unblocked (2026-12-11)
+
+Evidence: `production/qa/evidence/core-rebuild-story-042/README.md` section "Unblocked 2026-12-11". Where this section and the notes above differ, this section is current.
+
+**AC status.** AC1 met (audit inventory; the run's SAVED counts; its exported `.glb` byte-identical to the committed one). AC2 met: the import passes with no FAIL and no NOT_ASSESSED under the accepted rules, and the package loads through `TrackLoader` unmirrored and mirrored. AC3 met on the imported package (owner decision 2026-12-11): `compare_accepted.txt` RESULT PASS, the package's course matches the generator course with the same figures, and the mesh checks pass on the package both sides, `mesh.slope` included; D9's tolerance is gone. The frozen generator bake's own `track_check_mesh.gd` mesh.slope FAIL at main sample 767 stays as regression.sh's tripwire (story 069 D11). AC4 met: the audit scans the `.blend`, `.glb`, `.glb.import` and the package (no `src/legacy`).
+
+**Owner decisions (2026-12-11).** AC1's test no longer compares the SAVED line's `.blend` sha256 with the committed `.blend`: Blender saves are not byte-deterministic. The run's re-saved `.blend` was restored with `git restore` (not committed); `art_src/tracks/castle_circuit.blend1` is left for the owner. AC3's "mesh `track_check` passes" means on the imported package.
+
+**Other calls (own, for review).** See the evidence README section and the hand-off: `compare_waived.txt` kept as an observation; the AC1 `.glb` identity read from `track_build.txt`'s stamp; the AC3 test pins the package's gates, routes and poses figures per line.

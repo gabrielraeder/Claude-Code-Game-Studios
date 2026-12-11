@@ -77,3 +77,73 @@ it trivially), then run the suite. Input mutants change one file the suite reads
 Not mutated: `tools/legacy_blend_source.gd` and `tools/blender/legacy_to_blend.py` (each re-run rewrites the
 gitignored blend source or the `.blend`; their outputs are pinned by the audit inventory and the compare's geometry
 line instead).
+
+## Unblocked 2026-12-11
+
+The three proposals are Accepted (ADR-0004 v3.5, ADR-0005 v3.4) and story 069 is Complete, so AC2-AC4 were
+re-verified at HEAD 564f15c9 plus this change. Where this section and the sections above differ, this section is
+current.
+
+**Tool changes.**
+- `tools/legacy_blend_compare.gd`: `--settings=accepted|shipped|waived`. `accepted` (new) bakes with the import's own
+  context, checks that the accepted legacy waivers apply as the import applies them (`PASS measure waivers`,
+  `TrackBaker.with_waivers`), then builds its course under them (first_corner_min_m 35.000). It also loads the real
+  package through `TrackLoader` unmirrored and mirrored (`package.load` lines), compares the package's own course
+  with the generator course (`compare.package.gates|routes|surface_spans|poses`) and runs the mesh checks on the
+  package (`package.<side>.mesh.*`). The D9 `mesh.slope` NOT_ASSESSED tolerance is removed: `finish` (now public)
+  counts every NOT_ASSESSED line.
+- `tools/blender/legacy_blend_audit.py`: scans the package too (`boundary.package`; a missing package FAILs); the
+  stamp gains `package=`.
+- `run_of_record/run_of_record.sh`: the compare loop runs `accepted shipped waived`.
+
+**Run of record** (`run_of_record/`; exit codes: compare_accepted 0, compare_shipped 1, compare_waived 0, audit 0,
+audit_planted 1). `compare_accepted.txt`: RESULT PASS 0 fail 0 not assessed, `package.load` PASS both sides,
+`compare.package.*` PASS with the same figures as `compare.*`, `package.<side>.mesh.slope` PASS (22.1 deg <= 26.5).
+`audit.txt`: PASS boundary.package (3655332 bytes, RSRC). The package's sha256 was the same before and after the run
+(27ddd9de...d983) and the exported `.glb` is byte-identical to the committed one (6dcc8892...).
+
+**The .blend is not committed.** The full run re-saved `art_src/tracks/castle_circuit.blend` (sha256 82a92426...;
+committed 5dacc704...) with the same SAVED counts and a byte-identical `.glb` export. Blender saves are not
+byte-deterministic, so it was restored with `git restore` and the downstream steps (track_build, the three compares,
+the audit and the planted copy) were re-run so their stamps name the committed `.blend` (`run_info.txt`).
+`legacy_to_blend.txt` keeps the full run's SAVED line, whose hash is the re-saved file's. Owner decision 2026-12-11:
+the AC1 test no longer compares that hash; it checks the SAVED counts and that the run's exported `.glb`
+(`track_build.txt` stamp `glb`) is byte-identical to the committed one. `art_src/tracks/castle_circuit.blend1`
+(untracked, Blender's backup) is left on disk for the owner.
+
+**AC3** is met on the imported package (owner decision 2026-12-11): the mesh checks pass on the package. The frozen
+generator bake's own `tools/track_check_mesh.gd` mesh.slope FAIL at main sample 767 stays as regression.sh's tripwire
+(story 069 D11 moved that face to a wall in the `.blend` and package only).
+
+**Suite** `tests/integration/pipeline/castle_bootstrap_test.gd`: 11 cases, 11 PASS (`unblocked/mutation/baseline.txt`,
+again after every restore in `final.txt`).
+
+**Mutation** (`unblocked/mutation/mutants.sh.txt`, `summary.txt`; every mutant exit 100, every file restored, the
+sha256 lists before and after identical):
+
+| Mutant | Killer |
+|---|---|
+| M1 accepted mode skips `TrackBaker.with_waivers` for its own pass (tool re-run into the run of record with the genuine stamp, tool restored): first_corner_min_m 60, no course | `test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output` (also the AC2 package and collision tests) |
+| M2 `finish` tolerates a `.mesh.slope ` NOT_ASSESSED line again (the old D9 behaviour: the watch-fail) | `test_ac3_compare_result_counts_a_mesh_slope_not_assessed_line_as_a_failure` (exit 0, expected 1) |
+| M3 `package.load unmirrored` PASS -> FAIL | `test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader` |
+| M4 the `PASS boundary.package` line removed from `audit.txt` | `test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package` |
+| M5 the `compare.package.gates` basis 0.0280 -> 0.0290 deg (the `compare.gates` line untouched) | `test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output` (the new per-line pin) |
+| M6 a SAVED count changed (routes=4 -> 5) | `test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source` |
+| M7 the run's exported `.glb` differs from the committed one (`track_build.txt` stamp glb) | `test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source` (also AC2, stale evidence) |
+
+**Gates** (`unblocked/gates.sh`, outputs and `exits.txt` beside it): parse ok (the four story-042 `.gd` files, `bash -n` of gates.sh and
+run_of_record.sh, python ast of the two Blender scripts); build_native --check 0; core_greps 0; native_exit_safety 0;
+unit 1642/1642; integration race 54 (48 run, 6 skipped, 0 fail), kart 9/9, course 55/55, networking 27/27,
+drive_test 9/9, pipeline 157/157.
+
+Regression (`regression.txt`, `out/regression/`): 9/11 PASS, RESULT FAIL, attributed:
+- track_check_mesh castle_circuit: FAIL mesh.slope main sample 767 on the frozen generator bake (9.620 m tall), the
+  deliberate tripwire (story 069 D11). Expected.
+- net_stress_test: 4/4 summaries and places, but one host log line at the race end, `ERROR: Unable to send packet on
+  channel 0, max channels: 0` (`modules/enet/enet_packet_peer.cpp:64`), just before two finished clients leave.
+  Story 042 changed no runtime code (`git status --short src native` empty; only `tools/`, the suite and evidence), so
+  this is not a story-042 regression; not re-run. Reported to the coordinator.
+- trace compare vs golden PASS: golden 49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged.
+  track_check_mesh dungeon_depths and item_net_test PASS this run.
+
+regression.sh was not loosened.

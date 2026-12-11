@@ -1,0 +1,71 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/castle_bootstrap_test.gd
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac1_blend_holds_ground_walls_course_empties_and_route_curves_in_the_fresh_audit STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac1_blend_holds_ground_walls_course_empties_and_route_curves_in_the_fresh_audit PASSED 38ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source FAILED 23ms
+  Report:
+  Expecting:
+ 'LEGACY_TO_BLEND SAVED C:/writechoice/Claude-Code-Game-Studios/art_src/tracks/castle_circuit.blend ground_tris=60147 wall_tris=27204 visual_tris=82 movers=5 gates=253 respawns=229 grid=12 item_boxes=0 routes=5 sha256=82a92426e14e6cb99bed997417db5d7580bd2e458f06e3a7196148d078f3a7aa'
+ do contains
+ ' ground_tris=60147 wall_tris=27204 visual_tris=82 movers=5 gates=253 respawns=229 grid=12 item_boxes=0 routes=4 '	at 'test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source' in res://tests/integration/pipeline/castle_bootstrap_test.gd:201
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed PASSED 45ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader PASSED 126ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac3_accepted_compare_passes_every_compare_mesh_and_package_line_in_fresh_output PASSED 114ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac3_collision_is_the_generator_bake_minus_the_82_vertical_trick_ramp_faces PASSED 143ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac3_shipped_settings_without_the_waiver_build_no_course STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac3_shipped_settings_without_the_waiver_build_no_course PASSED 134ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac3_compare_result_counts_a_mesh_slope_not_assessed_line_as_a_failure STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac3_compare_result_counts_a_mesh_slope_not_assessed_line_as_a_failure PASSED 5ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package PASSED 39ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac4_live_glb_json_chunk_names_no_src_legacy STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac4_live_glb_json_chunk_names_no_src_legacy PASSED 12ms
+
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac4_bootstrap_tools_are_listed_for_retirement_at_a3 STARTED
+  res://tests/integration/pipeline/castle_bootstrap_test.gd > test_ac4_bootstrap_tools_are_listed_for_retirement_at_a3 PASSED 8ms
+
+Statistics: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 758ms
+
+
+Overall Summary: 11 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (11/11)
+Total execution time: 758ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2114/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2114/index.html
+Exit code: 100
+Run dispose test resources
