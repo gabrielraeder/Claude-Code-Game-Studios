@@ -153,7 +153,7 @@ No value change is proposed.
   `track_build.sh` (read one anchored `^TRACK_IMPORT RESULT` line) is in story 039's notes.
 - **L5.** I8 counts the triangles that were winding-tested. Zero tested gives NOT_ASSESSED, and the PASS
   text uses the tested count.
-- **L6.** The grep patterns are now `get_faces` and `src/legacy`.
+- **L6.** The grep patterns are now `get_faces\b` and `src/legacy\b`.
 - **L7.** There is one parser, `parse_mover_keys()`, shared by I7 and story 039's I13.
 - **L8.** The grep tests moved to `tests/integration/pipeline/import_checks_greps_test.gd`. The scratch path
   is per process, and `after_test` removes it.
