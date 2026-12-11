@@ -22,10 +22,14 @@ const SEARCH_BEHIND: int = 2
 ## - turn_ticks: ticks after GO by which the pilot is past the first turn (test_track: the opening straight runs along
 ##   x = 0 for about 100 m; the probe of 2026-12-10 had the kart at x = 20 m 420 ticks after GO)
 ## - race_laps: the race length the lap tests drive (a test setting: no lap count on the new core yet)
-## Only test_track is tuned. Castle Circuit (story 042) gets its own entry when its package imports.
+## castle_circuit (story 069 D10 B1, tests/integration/race/castle_circuit_laps_test.gd): its package imports since story
+## 069; the gains are test_track's (the first Castle run, 2026-12-11, completed 2 laps on them, unmirrored and mirrored,
+## 26 m/s throughout). turn_ticks is test_track's value, not measured on Castle (that suite does not read it).
 const PROFILES: Dictionary = {
 	&"test_track": {"look_ahead": 10, "steer_gain": 2.5, "slow_angle": 0.45, "slow_speed": 14.0, "turn_ticks": 420,
 			"race_laps": 3},
+	&"castle_circuit": {"look_ahead": 10, "steer_gain": 2.5, "slow_angle": 0.45, "slow_speed": 14.0, "turn_ticks": 420,
+			"race_laps": 2},
 }
 ## The keys every PROFILES entry has.
 const PROFILE_KEYS: PackedStringArray = ["look_ahead", "steer_gain", "slow_angle", "slow_speed", "turn_ticks", "race_laps"]

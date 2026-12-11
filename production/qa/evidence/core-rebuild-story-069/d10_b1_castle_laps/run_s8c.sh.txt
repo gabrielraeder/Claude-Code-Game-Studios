@@ -1,0 +1,10 @@
+#!/bin/bash
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+O=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s069/s8
+cd /c/writechoice/Claude-Code-Game-Studios
+until mkdir $L 2>/dev/null; do sleep 5; done
+bash tools/track_build.sh castle_circuit > $O/b1_track_build.txt 2>&1; echo "track_build $?" >> $O/b1_track_build.txt
+"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tests/integration/race/castle_circuit_laps_test.gd res://tests/integration/race/race_autopilot.gd > $O/b1_parse.txt 2>&1; echo "parse $?" >> $O/b1_parse.txt
+"$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration/race/castle_circuit_laps_test.gd --ignoreHeadlessMode --continue > $O/b1_laps.txt 2>&1; echo "gdunit $?" >> $O/b1_laps.txt
+rmdir $L

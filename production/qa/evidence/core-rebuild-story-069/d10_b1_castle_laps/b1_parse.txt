@@ -1,0 +1,5 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/race/castle_circuit_laps_test.gd
+ok: res://tests/integration/race/race_autopilot.gd
+parse 0
