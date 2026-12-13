@@ -1,4 +1,4 @@
-00:01.016  blend            | Read blend: "C:\writechoice\Claude-Code-Game-Studios\build\legacy_tracks\castle_circuit_planted.blend"
+00:01.563  blend            | Read blend: "C:\writechoice\Claude-Code-Game-Studios\build\legacy_tracks\castle_circuit_planted.blend"
 # stamp tool=0bcd1370c8725a2350e1735bdee297f94bc592ef257a0cfad1c77888e3a030d5 blend=8e1d5cb42c099f6979b67c7335b4abe25d4d8cee4781efc11ec9c8d019f282ff glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4 package=7884410e87ac1b98f6fc435d9b744453d5259216e9f9afd384bc29ce8fe7363e
 OBSERVE input blend build/legacy_tracks/castle_circuit_planted.blend, glb assets/tracks/core/castle_circuit/castle_circuit.glb, package build/legacy_tracks/castle_circuit_planted.track.res
 OBSERVE inventory.mesh.ground 60147 triangles: ground_boost_pad[surf_boost_pad]=454 ground_grass[surf_grass]=313 ground_mud[surf_mud]=108 ground_road[surf_road]=58314 ground_shallows[surf_shallows]=467 ground_slick[surf_slick]=171 ground_trick_ramp[surf_trick_ramp]=320

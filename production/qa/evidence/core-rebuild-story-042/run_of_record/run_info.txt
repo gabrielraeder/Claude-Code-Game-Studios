@@ -1,11 +1,31 @@
-# run_of_record 2026-12-11 17:00:21 HEAD 28d2cb5edb3e34efa0048ad15f83a1bf63040822 (whole sequence, one run)
+# run_of_record 2026-12-13 03:15:18 HEAD f239d2db45bff5495dbf6321782e34239fadb8f9 (whole sequence, one run)
 # git status before:
- M tools/blender/legacy_blend_audit.py
- M tools/legacy_blend_compare.gd
+ M tests/integration/pipeline/track_loader_test.gd
  M tools/parity/parity_config.json
+ M tools/track_build.sh
+?? tests/integration/pipeline/track_build_load_test.gd
+?? tests/integration/pipeline/track_build_load_test.gd.uid
+?? tools/track_load_check.gd
+?? tools/track_load_check.gd.uid
 # after restore: blend 5dacc7049818bd47228f9eaddd8bc872939cdd980281a1a560be71c185524125, art_src/tracks/castle_circuit.blend1 absent
 # git status after:
- M tools/blender/legacy_blend_audit.py
- M tools/legacy_blend_compare.gd
+ M native/src/kart/kart_contact_solver.cpp
+ M native/src/kart/kart_contact_solver.h
+ M src/core/kart/kart_physics_config.gd
+ M tests/integration/pipeline/track_loader_test.gd
+ M tests/integration/race/castle_race_tick_order_test.gd
+ M tests/integration/race/race_tick_order_test.gd
+ M tests/unit/kart/kart_contact_local_test.gd
  M tools/parity/parity_config.json
+ M tools/track_build.sh
+?? tests/integration/collision/ground_probe_edge_miss_castle_test.gd
+?? tests/integration/collision/ground_probe_edge_miss_castle_test.gd.uid
+?? tests/integration/pipeline/track_build_load_test.gd
+?? tests/integration/pipeline/track_build_load_test.gd.uid
+?? tests/unit/collision/ground_probe_edge_miss_test.gd
+?? tests/unit/collision/ground_probe_edge_miss_test.gd.uid
+?? tools/probe_edge_sweep.gd
+?? tools/probe_edge_sweep.gd.uid
+?? tools/track_load_check.gd
+?? tools/track_load_check.gd.uid
 # art_src/tracks/castle_circuit.blend1 absent
