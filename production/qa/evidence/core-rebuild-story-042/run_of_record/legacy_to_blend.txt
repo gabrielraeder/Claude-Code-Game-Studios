@@ -1,3 +1,3 @@
 Info: Saved as "castle_circuit.blend"
-LEGACY_TO_BLEND SAVED C:/writechoice/Claude-Code-Game-Studios/art_src/tracks/castle_circuit.blend ground_tris=60147 wall_tris=27204 visual_tris=82 movers=5 gates=253 respawns=229 grid=12 item_boxes=0 routes=4 sha256=42fa495263775ff285b0678cc671e1e7780c32f34a0ce79c3393f0b972b92f3e
+LEGACY_TO_BLEND SAVED C:/writechoice/Claude-Code-Game-Studios/art_src/tracks/castle_circuit.blend ground_tris=60147 wall_tris=27204 visual_tris=82 movers=5 gates=253 respawns=229 grid=12 item_boxes=0 routes=4 sha256=8b8f17855bb52571eca9e897d83e7c4c97e0cd3d775c6a2057346df8b834d42a
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
