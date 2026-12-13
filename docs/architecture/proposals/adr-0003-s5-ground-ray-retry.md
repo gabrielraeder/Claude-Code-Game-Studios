@@ -1,6 +1,6 @@
 # Proposal: ADR-0003 §5, a ground ray that misses is retried at four tiny offsets
 
-**Status:** Proposed. Written by Claude (coordinator), 2026-12-13, from the story 070 AC2 measurement. The owner decides; nothing is applied until then.
+**Status:** Accepted (owner, 2026-12-13). Applied as ADR-0003 v7 by the coordinator. Written by Claude (coordinator), 2026-12-13, from the story 070 AC2 measurement.
 **Amends:** `docs/architecture/adr-0003-kart-physics-model.md`, §5 "Ground rays" and §10 "Tuning data" (the `KartPhysicsConfig` list).
 **Related:** `adr-0005-i16-shared-edge-miss.md` (Accepted 2026-12-10). It fixed the same point miss in the import check I16 with the highest of five casts at 1 mm, and sent the run-time exposure to a measurement. That measurement is story 070.
 **Affects:** story 070 AC3; `native/src/kart/kart_body.cpp` (`cast_rays`); `src/core/kart/kart_physics_config.gd` and `assets/data/core/kart_physics.tres` (one new field).

@@ -1,7 +1,7 @@
 ## Technical Debt Register
 
 Last updated: 2026-12-13
-Total items: 50 | Estimated total effort: not re-summed (2026-12-13; see the Effort column)
+Total items: 51 | Estimated total effort: not re-summed (2026-12-13; see the Effort column)
 
 | ID | Category | Description | Files | Effort | Impact | Priority | Status | Added | Sprint |
 |----|----------|-------------|-------|--------|--------|----------|--------|-------|--------|
@@ -55,3 +55,4 @@ Total items: 50 | Estimated total effort: not re-summed (2026-12-13; see the Eff
 | TD-048 | Test | A voided M1 mutant attempt (story 050 all-pairs, `castle/allpairs/gates/exits.txt`) recorded build EXIT 1 while its log ends in CHECK PASS with every DLL marker matching; the cause is unknown. Find why `build_native.sh` exit and log tail can disagree so a later gate does not false-fail (QL round 2) — from production/epics/core-rebuild/story-050-castle-race-clock-registry-tick.md | tools/build_native.sh | S | Low | — | Open | 2026-12-13 | Backlog |
 | TD-049 | Code Quality | `tools/track_build.sh` runs the `--import` step and the package load step with no time limit, so a hung headless Godot blocks the build forever; wrap both in one timeout (without depending on GNU `timeout`) and name the step in the FAIL line (LP finding 1) — from production/epics/core-rebuild/story-071-track-build-loads-the-package.md | tools/track_build.sh | S | Low | — | Open | 2026-12-13 | Backlog |
 | TD-050 | Test | `LoadedTrack.mirrored` only echoes the `mirrored` argument (`src/pipeline/track_loader.gd:127`), so story 071's load check proves the flag, not mirrored geometry; geometry mirroring is covered by `track_loader_test.gd` and `collision_load_and_mirror_test.gd`. Derive the flag from the loaded data or have the load check sample one mirrored point (QL round 2) — from production/epics/core-rebuild/story-071-track-build-loads-the-package.md | src/pipeline/track_loader.gd, tools/track_load_check.gd | S | Low | — | Open | 2026-12-13 | Backlog |
+| TD-051 | Architecture | Castle Circuit has a ground plane 5 cm under the course (triangle 59187) that a ground ray reads through a welded deck edge at z = 0.015 (triangles 47157/47158, 47206/47214): story 070 measured 6 probe dips of 5-13 cm in a 12-war_bike race, no takeoff. ADR-0003 v7 retries only misses, so remove or lower that plane in the Castle source and re-run story 070's drive runner — from production/epics/core-rebuild/story-070-runtime-ground-probe-shared-edges.md | art_src/tracks/castle_circuit.blend (via the pipeline) | S | Low | — | Open | 2026-12-13 | Backlog |

@@ -23,7 +23,9 @@ This is **v5** (2026-12-10). Every v5 change is Accepted 2026-12-10 (Claude, und
 - §8 frozen mode while sinking or falling (GDD P6): zeroed each tick, a fall keeps falling to `ground_y`, carried by the `sinking` flag, no per-tick hold events;
 - Key Interfaces, `progress()` row: four new `PROG_FLAG_*` bits, and `PROG_LAP` is the ranking lap.
 
-This is **v6** (2026-12-13). §7 now tests all pairs; the course-distance cull is a debug seam only (`proposals/adr-0003-s7-all-pairs-contact.md`; owner decision 2026-12-11, story 050; wording approved by the owner 2026-12-13).
+This is **v7** (2026-12-13). §5 retries a ground ray that misses at four 1 mm offsets (`proposals/adr-0003-s5-ground-ray-retry.md`, story 070; owner approved 2026-12-13).
+
+v6 (2026-12-13). §7 now tests all pairs; the course-distance cull is a debug seam only (`proposals/adr-0003-s7-all-pairs-contact.md`; owner decision 2026-12-11, story 050; wording approved by the owner 2026-12-13).
 
 v4 came after two inputs.
 
@@ -349,6 +351,7 @@ After every simulated kart has stepped:
   - **4 rays at the wheel contact points.** These are a new per-vehicle field `ground_probe_points: PackedVector3Array` in kart-local metres. The default is the 4 wheel positions of `VehicleVisualStats` (±0.75, −0.7 / 0.75).
   - A vehicle may list **2 or 3** (the war bike: 2 on the centre line, plus a centre ray if testing shows rocking).
   - Each ray starts `probe_lift` above the probe point along up and is cast along `−up`, with `max_dist = probe_lift + air_takeoff_gap + ride_snap_margin`.
+  - **Retry on a miss** (amended v7; owner, 2026-12-13; story 070, `proposals/adr-0003-s5-ground-ray-retry.md`). A single ray can pass through a welded triangle edge in a band a few tens of micrometres wide. Story 070 measured war_bike falling through test_track's deck 17 times in a 12-kart race. When a ray gives no usable hit, four more rays are cast, offset by `KartPhysicsConfig.ground_ray_retry_offset_m` (1 mm) along the body's +right, −right, +forward and −forward axes, in that order, with the same direction and length. The highest hit along up is kept, and ties go to the first in that order. If all four miss, the probe misses. A ray that hits is never retried, so a low hit through an edge (Castle's 5 cm floor plane) is a content issue for the pipeline. `cast_ground` itself is unchanged (ADR-0002).
   - From the hits:
     - **contact height** = the mean hit offset along up;
     - **contact normal** = the normalised sum of the hit normals;
@@ -525,7 +528,8 @@ This section ports the frozen owner-authoritative model (`main.gd` `_resolve_kar
   - `wall_skin`, 0.02 m;
   - `max_depenetration_per_tick`, 0.25 m;
   - `broadphase_margin`, 2.0 m (debug cull only since v6, §7);
-  - `bot_push_mult`, 0.35, forked from the frozen `NetConfig`.
+  - `bot_push_mult`, 0.35, forked from the frozen `NetConfig`;
+  - `ground_ray_retry_offset_m`, 0.001 m: the offset of the four retry casts after a ground-ray miss (§5, v7). It is a numeric guard: far above the float32 step at track coordinates and far below a real step.
 - **Rule: `KartPhysicsConfig` holds no per-vehicle feel values.** Anything that could differ between the cart and the bike belongs in `VehicleStats`.
 - `HEADING_EPSILON` (1e-4) is a named `const`: it is a numeric guard, not tuning.
 - The `WallAttrSet` and `SurfaceSet` instances (ADR-0002) live in `assets/data/core/`.
