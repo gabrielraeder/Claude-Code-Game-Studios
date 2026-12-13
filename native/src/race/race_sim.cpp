@@ -1316,7 +1316,7 @@ void RaceSim::hook_laps_and_ranking() {
 					const bool refused = p->is_crossing_rejected();
 					if (refused) {
 						// Exactly one of 16 and 32 (O3): after a wrapped respawn the refusal is by design, not a cheat (story 032 note).
-						flags |= rl::PROG_FLAG_CROSSING_REFUSED;
+						flags |= st.wrapped_pending ? rl::PROG_FLAG_REFUSED_WRAP : rl::PROG_FLAG_CROSSING_REFUSED;
 					}
 					if (refused || new_lap || lap > (int64_t)st.prog[rl::PROG_LAP]) {
 						// The next forward line crossing clears the label (fall-and-respawn.md 3.6 step 9, O13).
