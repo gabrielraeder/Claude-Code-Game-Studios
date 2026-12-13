@@ -1,0 +1,55 @@
+# Story 070 evidence: run-time ground probe on shared deck edges (PARTIAL: AC1 measured; AC2-AC4 open)
+
+Story: `production/epics/core-rebuild/story-070-runtime-ground-probe-shared-edges.md`. Godot 4.8-beta3, dogworks_core debug DLL.
+No file under `src/` or `native/` changed: the simulation is unchanged, so `tools/regression.sh` was not run for this part
+(golden hash 49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 untouched).
+
+## AC1: deterministic sweep (measured)
+Tool `tools/probe_edge_sweep.gd`: single `cast_ground` exactly as `KartBody::cast_rays` (origin `probe_lift` 0.5 m above each
+probe point along up, dir -up, 0.5 + 0.45 + 0.3 = 1.25 m long), war_bike (2 probes) and armored_cart (4), heading along the
+route, up = +Y, laterals -3, -1.5, 0, +1.5, +3 m, 2 points per route span. Reference: highest of five casts, offset
+`i16_cast_offset_m` = 0.001 m (+x, -x, +z, -z). Miss: reference finds ground, single gets no hit or a hit > max_step_up
+(0.5 m) below it. Output `sweep/sweep-run1.txt`; run 2 byte-identical (`sweep/cmp.txt`).
+
+| Track (source) | routes / samples / ground tris | casts | no ground | misses | miss rate | welded-edge misses |
+|---|---|---|---|---|---|---|
+| castle_circuit (package) | 4 / 1423 / 60147 | 85 200 | 3 247 | 4 | 4.88e-5 | 0 |
+| dungeon_depths (story-034 generator bake) | 5 / 2688 / 59687 | 161 040 | 2 335 | 1 | 6.30e-6 | 0 |
+| test_track (package) | 1 / 684 / 1442 | 40 980 | 0 | 0 | 0 | 0 |
+
+All 5 misses lie over ONE ground triangle (no shared edge under them, `edge=none`), so no EDGE_GRID was run on the swept
+positions. Worst (all are no-hit): Castle route 1 sample 410, armored_cart probe 1, origin (125.9387817, 6.5109701, 167.0123596),
+reference 6.51096, triangle 18009. Two Castle misses (route 1 samples 758 and 767, lateral +-3 m, the story 069 D9/D10
+stretch) have the reference hit 1.25 m resp. 0.00001 m below the origin: the ray's end and the ray's start sit on the
+surface (a sweep placement artifact of the fixed lateral offset on a slope, not an edge miss). Observation, not a verdict.
+
+Known Castle point (main sample 971, (-20.1523933, 5.8073907, 77.9405746)):
+- builder cast (2 m up, 12 m long): single -0.05000 (floor below), reference 5.80745: MISS reproduced; 41 x 41 ulp grid: 4 of 1681 miss (story 042: 4 of 1681).
+- kart cast (0.5 m up, 1.25 m long), both vehicles: single 5.80739 = deck, not a miss; 41 x 41 ulp grid: 1 of 1681 miss.
+So the kart's own ray geometry also has an isolated miss point next to this welded edge (1 in 1681 float32 points).
+
+## AC2 driven-tick exposure: OPEN (not run)
+Recorder `diff_probes` is built and unit-tested (planted miss at tick/slot/probe; clean drive 0). The drives are not run:
+reproducing the kart's exact cast origins needs the position after the wall phase and the pre-smoothing pose, which no
+binding exposes (post-tick state differs by the ride spring and up smoothing). See the story's handover.
+Dungeon Depths has no package (story 061), so RaceMain cannot drive it.
+
+## AC3: not decided (depends on AC2). AC4 bench: OPEN (not run).
+
+## Tests
+- `tests/unit/collision/ground_probe_edge_miss_test.gd` (8 cases): flat single-triangle 0 misses; planted miss found at its origin; two sweeps identical; classify NO_GROUND/AGREE; recorder planted tick/slot/probe; recorder clean 0; quantile; ulp steps.
+- `tests/integration/collision/ground_probe_edge_miss_castle_test.gd`: the known sample 971 builder cast is a MISS, reference reads the deck at 5.80739.
+
+## Mutation
+M1 (`mutation/`): classify drops `is_nan(single) or` (a no-hit single is no longer a miss). Killed: test_sweep_finds_a_planted_miss_at_its_origin, test_two_sweeps_give_identical_reports and test_driven_recorder_reports_the_planted_tick_slot_and_probe FAIL (m1_run.txt; its other failure is the stale-DLL guard);
+restored, cmp IDENTICAL, re-run passes (`m0_restored_run.txt`).
+
+## Gates (`gates/`, run 2026-12-13 at HEAD in `gates/head.txt`)
+- parse: exit 0 (3 files). core_greps: exit 0. native_exit_safety: PASS x2, exit 0.
+- **build_native --check: FAIL, stale DLL** (sources hash 69fea17d... vs DLL 04194442...). Not caused by this story (no native
+  file changed here): another agent's uncommitted, unbuilt edits to `native/src/kart/kart_contact_solver.cpp/.h` were in the
+  tree during the run. As a result every gdUnit suite's `before()` native guard reports 1 failure (unit, integration
+  collision/kart/course/race, and m0) - the stale-DLL guard, not a test result. The earlier run on a fresh DLL
+  (same files) passed 8/8 (scratchpad run1). **The gates must be re-run once that native work is built.**
+- unit.txt is trimmed (STARTED and PASSED lines removed, ANSI stripped; summary lines kept) to stay under 1 MB.
+- regression.sh: not run (no src/ or native/ change in this story).

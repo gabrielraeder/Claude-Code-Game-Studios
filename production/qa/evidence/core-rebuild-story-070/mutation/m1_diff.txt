@@ -1,0 +1,4 @@
+90c90
+< 	elif is_nan(single) or single < top - step:
+---
+> 	elif single < top - step:

@@ -68,6 +68,8 @@
 
 *Expected; /dev-story records the actual list.*
 
+Actual (2026-12-13, partial): `tools/probe_edge_sweep.gd` (+ `.uid`, new); `tests/unit/collision/ground_probe_edge_miss_test.gd` (+ `.uid`, new); `tests/integration/collision/ground_probe_edge_miss_castle_test.gd` (+ `.uid`, new; the package-backed known-point check, file I/O so not a unit test); `production/qa/evidence/core-rebuild-story-070/`. No native or src change.
+
 - `tools/probe_edge_sweep.gd` (+ `.uid`, new): the sweep and the driven-tick recorder
 - `tests/unit/collision/ground_probe_edge_miss_test.gd` (+ `.uid`, new)
 - Only if AC3 applies: `native/src/kart/kart_body.cpp` / `.h` or `native/src/collision/collision_query.cpp` / `.h`, and an amendment proposal in `docs/architecture/proposals/`
@@ -86,7 +88,7 @@
 
 **Story Type**: Logic
 **Required evidence**: `tests/unit/collision/ground_probe_edge_miss_test.gd` -- must exist and pass; sweep, drive and bench outputs retained in `production/qa/evidence/core-rebuild-story-070/`
-**Status**: [ ] Not yet created
+**Status**: [x] Created, passing (8 cases); plus `tests/integration/collision/ground_probe_edge_miss_castle_test.gd` (known sample 971). AC1 sweep outputs in `production/qa/evidence/core-rebuild-story-070/sweep/` (two runs byte-identical). AC2 drive and AC4 bench outputs: not yet produced (evidence README)
 
 ---
 

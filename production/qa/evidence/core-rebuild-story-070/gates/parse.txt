@@ -1,0 +1,6 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tools/probe_edge_sweep.gd
+ok: res://tests/unit/collision/ground_probe_edge_miss_test.gd
+ok: res://tests/integration/collision/ground_probe_edge_miss_castle_test.gd
+exit 0

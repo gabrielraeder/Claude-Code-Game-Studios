@@ -1,0 +1,23 @@
+INFO tool=probe_edge_sweep i16_cast_offset_m=0.001 max_step_up=0.5 laterals=[-3.0, -1.5, 0.0, 1.5, 3.0] substeps=2 grid_half=10
+INFO vehicle=war_bike probes=[(0.0, 0.0, -0.7), (0.0, 0.0, 0.75)] lift=0.5 max_dist=1.25
+INFO vehicle=armored_cart probes=[(-0.75, 0.0, -0.7), (0.75, 0.0, -0.7), (-0.75, 0.0, 0.75), (0.75, 0.0, 0.75)] lift=0.5 max_dist=1.25
+INFO track=castle_circuit source=package res://assets/tracks/core/castle_circuit/castle_circuit.track.res routes=CourseData route pos
+INFO track=castle_circuit routes=4 samples=1423 ground_triangles=60147
+SWEEP track=castle_circuit casts=85200 misses=4 no_ground=3247 miss_rate=0.00004881
+MISS track=castle_circuit route=1 sample=410 sub=1 lateral=1.5 vehicle=armored_cart probe=1 origin=(125.9387817, 6.5109701, 167.0123596) single=nohit top=6.51096 drop=nohit tris=[18009] edge=none
+MISS track=castle_circuit route=1 sample=410 sub=1 lateral=3.0 vehicle=armored_cart probe=0 origin=(125.9387741, 6.5109701, 167.0123444) single=nohit top=6.51096 drop=nohit tris=[18009] edge=none
+MISS track=castle_circuit route=1 sample=758 sub=1 lateral=3.0 vehicle=war_bike probe=0 origin=(-99.7312546, 8.5000000, 155.8432312) single=nohit top=7.25011 drop=nohit tris=[30099] edge=none
+MISS track=castle_circuit route=1 sample=767 sub=0 lateral=-3.0 vehicle=war_bike probe=1 origin=(-90.9606094, 8.5000000, 152.9830780) single=nohit top=8.49999 drop=nohit tris=[31172] edge=none
+WORST track=castle_circuit origin=(125.9387817, 6.5109701, 167.0123596) vehicle=armored_cart probe=1 single=nohit top=6.51096 drop=nohit tris=[18009] edge=none
+KNOWN castle_circuit main sample 971 point=(-20.1523933, 5.8073907, 77.9405746) builder_cast single=-0.05000 top=5.80745 miss=true grid=41x41 misses=4
+KNOWN castle_circuit kart_cast vehicle=war_bike origin=(-20.1523933, 6.3073907, 77.9405746) single=5.80739 top=5.80745 miss=false grid=41x41 misses=1
+KNOWN castle_circuit kart_cast vehicle=armored_cart origin=(-20.1523933, 6.3073907, 77.9405746) single=5.80739 top=5.80745 miss=false grid=41x41 misses=1
+INFO track=dungeon_depths source=generator bake (build/legacy_tracks/dungeon_depths.json) routes=authoring densified at 1.0 m
+INFO track=dungeon_depths routes=5 samples=2688 ground_triangles=59687
+SWEEP track=dungeon_depths casts=161040 misses=1 no_ground=2335 miss_rate=0.00000630
+MISS track=dungeon_depths route=0 sample=266 sub=1 lateral=-3.0 vehicle=armored_cart probe=0 origin=(39.9922409, 3.6847835, 135.2618713) single=nohit top=3.68470 drop=nohit tris=[6092] edge=none
+WORST track=dungeon_depths origin=(39.9922409, 3.6847835, 135.2618713) vehicle=armored_cart probe=0 single=nohit top=3.68470 drop=nohit tris=[6092] edge=none
+INFO track=test_track source=package res://assets/tracks/core/test_track/test_track.track.res routes=CourseData route pos
+INFO track=test_track routes=1 samples=684 ground_triangles=1442
+SWEEP track=test_track casts=40980 misses=0 no_ground=0 miss_rate=0.00000000
+END problems=0
