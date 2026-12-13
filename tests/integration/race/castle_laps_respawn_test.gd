@@ -221,7 +221,7 @@ func test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event
 	while tick < LINE_MAX_TICKS and next_lap_at < 0:
 		race.run_tick(tick)
 		var r: Dictionary = _record(race, 0, tick)
-		r["wrapped"] = sim.debug_respawn_state(0)[4]
+		r["wrapped"] = sim.debug_respawn_state(0)[FR_WRAPPED_PENDING]
 		r["safe"] = sim.debug_course_progress(0).get_safe_gate()
 		recs.append(r)
 		if placed_at < 0 and r["max_lap"] == 1 and r["dist"] >= WRAP_AT:
@@ -608,6 +608,8 @@ const SIM_HZ: float = 60.0
 ## Fall & Respawn states (debug_respawn_state()[0]; fall-and-respawn.md 3.1).
 const FR_ACTIVE: int = 0
 const FR_FALLING: int = 1
+## debug_respawn_state() index of wrapped_pending (1 after a gate-0 wrapped respawn until the next line crossing).
+const FR_WRAPPED_PENDING: int = 4
 ## The fall script: full throttle, full left steer from the grid, which leaves the opening straight's left edge.
 const FALL_STEER: float = 1.0
 const FALL_MAX_TICKS: int = 2400
@@ -1022,9 +1024,12 @@ const WRAP_BELOW: float = 5.0
 const EDGE_SAMPLE: int = 745
 const EDGE_LAT: float = 13.0
 const EDGE_RISE: float = 0.5
-## The 9.62 m face at main 767 (edge flags WALL, no DROP): the line leaves main at FACE_FROM, FACE_STEP m on and 1 m left
-## per point for FACE_STEPS points (an open line: the kart drives at its end); watched FACE_WATCH ticks after FACE_FROM.
-const FACE_FROM: int = 764
+## The 9.62 m face at main FACE_AT (edge flags WALL, no DROP): the line leaves main at FACE_FROM (FACE_LEAD samples before
+## it), FACE_STEP m on and 1 m left per point for FACE_STEPS points (an open line: the kart drives at its end); watched
+## FACE_WATCH ticks after FACE_FROM.
+const FACE_AT: int = 767
+const FACE_LEAD: int = 3
+const FACE_FROM: int = FACE_AT - FACE_LEAD
 const FACE_STEP: float = 0.7
 const FACE_STEPS: int = 40
 const FACE_WATCH: int = 900
@@ -1076,6 +1081,8 @@ func _branch_run(mirror: bool, id: StringName) -> Dictionary:
 		pilot.speed_cap.fill(0.0)
 		for i in range(maxi(0, fork - CAP_LEAD), fork + 1 + rt.pos.size()):
 			pilot.speed_cap[i] = cfg["cap"]
+		# LP3: one cap per line sample (race_autopilot.gd indexes it by the nearest line sample).
+		assert_int(pilot.speed_cap.size()).is_equal(line.size())
 	var mid: Vector3 = rt.pos[rt.pos.size() / 2]
 	var apart: float = INF
 	for q in main.pos:
@@ -1192,7 +1199,7 @@ func test_castle_driving_off_the_open_edge_respawns_at_the_last_safe_gate(do_ski
 func test_castle_kart_past_the_open_edge_lip_respawns_at_the_last_safe_gate_with_the_teleport_flag(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
 	# Course Data AC14 on Castle's open edge, with the kart placed past the lip (it cannot be driven over it; see the skip
 	# above). Arrange: autopilot to main EDGE_SAMPLE, then place slot 0 EDGE_LAT m left of the line, over the drop, and
-	# give no input.
+	# give no input (zero rows: RaceMain keeps _driver_rows between ticks, so the last throttle and steer would stay).
 	var race: RaceMain = _race(false, 1, CASTLE)
 	var sim: RaceSim = race.sim
 	var main: CourseRoute = race.loaded.course.main_route()
@@ -1205,6 +1212,8 @@ func test_castle_kart_past_the_open_edge_lip_respawns_at_the_last_safe_gate_with
 	race.input_source = func(t: int, rows: PackedFloat32Array) -> void:
 		if placed["at"] < 0:
 			pilot.fill(t, rows, race)
+		else:
+			rows.fill(0.0)
 	var recs: Array[Dictionary] = []
 	var fall_at: int = -1
 	var respawn_at: int = -1
@@ -1238,12 +1247,12 @@ func test_castle_kart_past_the_open_edge_lip_respawns_at_the_last_safe_gate_with
 
 
 func test_castle_kart_driven_at_the_walled_face_at_main_767_is_held_without_a_fall(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
-	# Coordinator probe, reported in the story: the 9.62 m face at main 767 is flagged WALL (no DROP) in the data; a kart
+	# Coordinator probe, reported in the story: the 9.62 m face at main FACE_AT (767) is flagged WALL (no DROP) in the data; a kart
 	# driven at it is held by the wall: no fall, no respawn, no lap change, no drop below the road.
 	var race: RaceMain = _race(false, 1, CASTLE)
 	var sim: RaceSim = race.sim
 	var main: CourseRoute = race.loaded.course.main_route()
-	var flags: int = main.edge_flags[767] & CourseRoute.EDGE_SIDE_MASK
+	var flags: int = main.edge_flags[FACE_AT] & CourseRoute.EDGE_SIDE_MASK
 	assert_int(flags & (CourseRoute.EDGE_WALL | CourseRoute.EDGE_DROP)).is_equal(CourseRoute.EDGE_WALL)
 	var line := PackedVector3Array()
 	for i in FACE_FROM + 1:
@@ -1286,6 +1295,12 @@ func test_castle_kart_driven_at_the_walled_face_at_main_767_is_held_without_a_fa
 	assert_float(lateral).is_greater(0.5 * main.half_left[n])
 	assert_float(low).is_greater(road_y - FACE_DROP_EPS)
 	assert_float(moved).is_less(FACE_HOLD_EPS)
+
+
+# --- AC5 bots stop driving after their finish (open: story 054) ------------------------------------------------------
+
+func test_bots_stop_driving_after_their_finish(do_skip := true, skip_reason := "OPEN (AC5): no bot drives yet (RaceSim's bot hook produces no driving); the case lands with story 054 (Castle bots on routes)") -> void:
+	fail("waits on story 054: see skip_reason")
 
 
 func test_castle_ranking_orders_the_twelve_karts_every_tick(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_progress_double"), skip_reason := RELEASE_SKIP) -> void:

@@ -120,6 +120,7 @@ func fill(tick: int, rows: PackedFloat32Array, race: RaceMain) -> void:
 			throttle = 0.0
 			brake = 1.0
 		var at_i: int = _nearest[r]
+		assert(speed_cap.is_empty() or speed_cap.size() == _pos.size(), "RaceAutopilot: speed_cap needs one entry per line sample")
 		if not speed_cap.is_empty() and speed_cap[at_i] > 0.0 and snaps[base + RaceLayout.SNAP_SPEED] > speed_cap[at_i]:
 			throttle = 0.0
 		var row: int = r * RaceLayout.DRIVER_STRIDE
