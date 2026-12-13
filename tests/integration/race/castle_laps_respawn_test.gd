@@ -1,16 +1,16 @@
 extends GdUnitTestSuite
 ## Core-rebuild story 051: laps, ranking (and, later, respawn) on the race track through RaceMain and RaceSim stage 7
 ## (Course Data AC10-AC12, AC14-AC16 of design/gdd/course-data.md section 8; ADR-0004 section 5; architecture.md
-## Performance Budgets row "Race logic"). The track is a parameter: TRACK is the committed test track until story 042's
-## Castle package imports (story 050 decision D1); the parts that need Castle features (shortcuts, key groups, a speed-gated
-## jump) or the unbuilt Fall & Respawn module skip themselves visibly and stay OPEN in the story.
+## Performance Budgets row "Race logic"). TRACK is the committed test track (story 050 decision D1); the Castle parts
+## (shortcuts, key groups, the infield cut, the gate-0 wrapped respawn, Castle's open edge and mirror) run on CASTLE
+## explicitly (story 051 Castle parts, 2026-12-13). Castle has no speed-gated jump: that case asserts the absence.
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const _Autopilot = preload("res://tests/integration/race/race_autopilot.gd")
 
-## The track under test (story 050 D1). Set to CASTLE when story 042's package imports.
+## The track of the test-track cases (story 050 D1).
 const TRACK: StringName = &"test_track"
-## Castle Circuit's package id: the Castle-only parts run when TRACK is this.
+## Castle Circuit's package id: the Castle cases race on it.
 const CASTLE: StringName = &"castle_circuit"
 ## Package resource of a core track (TrackLoader's layout), for the cached-CourseData check.
 const PACKAGE_PATH: String = "res://assets/tracks/core/%s/%s.track.res"
@@ -82,11 +82,11 @@ static func _roles(locals: int) -> PackedInt32Array:
 	return r
 
 
-## A 12-kart race on TRACK with [param locals] autopiloted local slots (the rest are bots, idle until story 054).
-func _race(mirror: bool, locals: int) -> RaceMain:
+## A 12-kart race on [param track] with [param locals] autopiloted local slots (the rest are bots, idle until story 054).
+func _race(mirror: bool, locals: int, track: StringName = TRACK) -> RaceMain:
 	var race := RaceMain.new()
 	_races.append(race)
-	assert_str(race.setup_race(TRACK, mirror, _roles(locals), SEED)).is_empty()
+	assert_str(race.setup_race(track, mirror, _roles(locals), SEED)).is_empty()
 	return race
 
 
@@ -97,34 +97,45 @@ func _has_profile() -> bool:
 	return not _profile.is_empty()
 
 
-func _pilot(race: RaceMain) -> RefCounted:
-	var pilot = _Autopilot.new(race.loaded.course, race.registry.slots_with_role(RaceLayout.ROLE_LOCAL), _profile)
+## Autopilots the local slots of [param race] on [param profile] (empty = TRACK's) along [param line] (empty = the main route).
+func _pilot(race: RaceMain, profile: Dictionary = {}, line: PackedVector3Array = PackedVector3Array(), closed: bool = true) -> RefCounted:
+	var pilot = _Autopilot.new(race.loaded.course, race.registry.slots_with_role(RaceLayout.ROLE_LOCAL),
+			_profile if profile.is_empty() else profile, line, closed)
 	race.input_source = pilot.fill.bind(race)
 	_pilots.append(pilot)
 	return pilot
 
 
-## Drives slot 0 for the profile's race_laps laps from the grid. Returns the laps seen in order (each change of PROG_LAP), the largest
-## one-tick drop of PROG_DISTANCE (0 when it never decreased), the ticks run and slot 0's CourseProgress at the end.
-func _lap_run(mirror: bool) -> Dictionary:
-	var race: RaceMain = _race(mirror, 1)
-	_pilot(race)
+## Drives slot 0 on [param track] for [param race_laps] laps (0 = TRACK's profile race_laps) from the grid. Returns the laps
+## seen in order (each change of PROG_LAP), the largest one-tick drop of PROG_DISTANCE from the first line crossing on (0 when
+## it never decreased), the same before that crossing (grid_drop: Castle's grid slopes up about 0.6 degrees, and the kart rolls
+## back a few micrometres a tick after GO before the drive builds; probe 2026-12-13), the ticks run and slot 0's
+## CourseProgress at the end.
+func _lap_run(mirror: bool, track: StringName = TRACK, race_laps: int = 0) -> Dictionary:
+	var race: RaceMain = _race(mirror, 1, track)
+	_pilot(race, _Autopilot.profile(track))
+	var target: int = race_laps if race_laps > 0 else int(_profile["race_laps"])
 	# Tick 0 publishes the grid state (the buffers are zero-filled before it), so the series starts there.
 	race.run_tick(0)
 	var laps: Array[int] = [race.sim.progress_lap(0)]
 	var prev: float = race.sim.progress_distance(0)
 	var drop: float = 0.0
+	var grid_drop: float = 0.0
 	var tick: int = 1
-	while tick < MAX_TICKS and laps[laps.size() - 1] <= int(_profile["race_laps"]):
+	while tick < MAX_TICKS and laps[laps.size() - 1] <= target:
 		race.run_tick(tick)
 		tick += 1
 		var lap: int = race.sim.progress_lap(0)
 		if lap != laps[laps.size() - 1]:
 			laps.append(lap)
 		var d: float = race.sim.progress_distance(0)
-		drop = maxf(drop, prev - d)
+		if race.sim.debug_course_progress(0).get_max_lap() >= 1:
+			drop = maxf(drop, prev - d)
+		else:
+			grid_drop = maxf(grid_drop, prev - d)
 		prev = d
-	return {"laps": laps, "drop": drop, "ticks": tick, "progress": race.sim.debug_course_progress(0), "race": race}
+	return {"laps": laps, "drop": drop, "grid_drop": grid_drop, "ticks": tick, "progress": race.sim.debug_course_progress(0), "race": race, "track": track,
+			"race_laps": target}
 
 
 func _assert_three_laps(run: Dictionary) -> void:
@@ -132,11 +143,14 @@ func _assert_three_laps(run: Dictionary) -> void:
 	# G2: on the test track (key_groups = []) every forward crossing is valid, so the two counters below cannot fail there;
 	# on Castle they are real only if the course has key groups, which this precondition holds.
 	var race: RaceMain = run["race"]
-	assert_bool(TRACK != CASTLE or not race.loaded.course.key_groups.is_empty()).override_failure_message(
+	assert_bool(run["track"] != CASTLE or not race.loaded.course.key_groups.is_empty()).override_failure_message(
 			"Castle without key groups: rejected_crossings / invalid_wraps would be vacuous").is_true()
-	var race_laps: int = _profile["race_laps"]
+	var race_laps: int = run["race_laps"]
 	assert_array(run["laps"]).is_equal([0, 1, 2, 3, race_laps + 1])
 	assert_float(run["drop"]).is_equal(0.0)
+	if run["track"] != CASTLE:
+		# A flat grid (the test track): no roll-back before the line either.
+		assert_float(run["grid_drop"]).is_equal(0.0)
 	var p: CourseProgress = run["progress"]
 	assert_int(p.get_rejected_crossings()).is_equal(0)
 	assert_int(p.get_invalid_wraps()).is_equal(0)
@@ -156,24 +170,95 @@ func test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing
 	_assert_three_laps(run)
 
 
-func test_each_shortcut_driven_by_a_scripted_line_counts_the_lap(do_skip := TRACK != CASTLE, skip_reason := "OPEN (Course Data AC11): the test track has no branch route; needs Castle (story 042)") -> void:
-	# The scripted shortcut lines are authored from Castle's branch routes when its package imports; until then this part
-	# is OPEN and must not pass by default.
-	fail("not written: needs Castle Circuit's branch routes (story 042)")
+func test_each_shortcut_driven_by_a_scripted_line_counts_the_lap(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Course Data AC11 on Castle: each of the three branches, one lap each, on its scripted line.
+	for id: StringName in BRANCH_LINES:
+		_assert_branch_lap(_branch_run(false, id))
 
 
-func test_scripted_infield_cut_earns_no_lap(do_skip := TRACK != CASTLE, skip_reason := "OPEN (Course Data AC12): the test track has no key group (key_groups = []) and a void infield; needs Castle (story 042)") -> void:
-	fail("not written: needs Castle Circuit's key groups and infield (story 042)")
+func test_scripted_infield_cut_earns_no_lap(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Course Data AC12 on Castle.
+	_assert_cut_refused(_cut_run(false))
+
+
+func test_castle_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Course Data AC10 on Castle (key groups present, so rejected_crossings = 0 is not vacuous).
+	var run: Dictionary = _lap_run(false, CASTLE, CASTLE_LAPS)
+	print("RACE051_LAPS track=%s mirrored=false laps=%s ticks=%d drop=%f grid_drop=%f" % [CASTLE, run["laps"], run["ticks"], run["drop"], run["grid_drop"]])
+	_assert_three_laps(run)
 
 
 # --- AC2 Respawn (Course Data AC14, AC15; ADR-0001 section 8) -- OPEN ------------------------------------------------
 
-func test_failed_speed_gated_jump_respawns_on_main(do_skip := true, skip_reason := "OPEN (Course Data AC15): the test track has no speed-gated area and Track Hazards (gate_sink) is not built") -> void:
-	fail("not built: Fall & Respawn and a speed-gated area (story 051 AC2 open)")
+func test_castle_has_no_speed_gated_jump_so_the_failed_jump_case_has_nothing_to_drive() -> void:
+	# Course Data AC15 "where the track has one": Castle has none. A speed-gated jump is a route with min_speed or min_boost
+	# (ADR-0004 routes) or a gate_sink area (Track Hazards); Castle's routes gate on nothing and it has no areas.
+	var course: CourseData = (load(PACKAGE_PATH % [CASTLE, CASTLE]) as Resource).get("course")
+	assert_int(course.route_count()).is_greater(1)
+	for i in course.route_count():
+		var rt: CourseRoute = course.route_at(i)
+		assert_float(rt.min_speed).override_failure_message("route %s has min_speed %f: write its failed-jump case" % [rt.id, rt.min_speed]).is_equal(0.0)
+		assert_float(rt.min_boost).override_failure_message("route %s has min_boost %f: write its failed-jump case" % [rt.id, rt.min_boost]).is_equal(0.0)
+	assert_int(course.area_kind.size()).override_failure_message("Castle has areas now: check for a gate_sink jump").is_equal(0)
+	print("RACE051_SPEEDGATE track=%s routes=%d areas=%d speed_gated=none" % [CASTLE, course.route_count(), course.area_kind.size()])
 
 
-func test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event(do_skip := true, skip_reason := "OPEN (story 032 note): needs key groups; on the test track (key_groups = []) the crossing after the gate-0 wrapped respawn is valid. Native labels it REFUSED_WRAP (story 051 part 2)") -> void:
-	fail("not built: Fall & Respawn and Lap & Position events (story 051 AC2 open)")
+func test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Story 032 note, fall-and-respawn.md 3.6 step 9 (O13), Lap & Position O3. Arrange: Castle (key groups); slot 0 is placed
+	# WRAP_BELOW m under its pose just after lap 1's crossing, in sector 0, so the safe gate is gate 0, whose respawn lies
+	# behind the line (the wrapped respawn).
+	var race: RaceMain = _race(false, 1, CASTLE)
+	var sim: RaceSim = race.sim
+	assert_bool(race.loaded.course.key_groups.is_empty()).is_false()
+	_pilot(race, _Autopilot.profile(CASTLE))
+	var recs: Array[Dictionary] = []
+	var placed_at: int = -1
+	var respawn_at: int = -1
+	var refused_at: int = -1
+	var next_lap_at: int = -1
+	var tick: int = 0
+	# Act: until the lap after the refused crossing counts.
+	while tick < LINE_MAX_TICKS and next_lap_at < 0:
+		race.run_tick(tick)
+		var r: Dictionary = _record(race, 0, tick)
+		r["wrapped"] = sim.debug_respawn_state(0)[4]
+		r["safe"] = sim.debug_course_progress(0).get_safe_gate()
+		recs.append(r)
+		if placed_at < 0 and r["max_lap"] == 1 and r["dist"] >= WRAP_AT:
+			sim.place(0, RaceMain.pose_packed(Transform3D(sim.snapshot_basis(0), sim.snapshot_position(0) - Vector3(0.0, WRAP_BELOW, 0.0))))
+			placed_at = tick
+		elif placed_at >= 0 and respawn_at < 0 and (r["pflags"] & RaceLayout.PROG_FLAG_RESPAWNED) != 0:
+			respawn_at = tick
+		elif respawn_at >= 0 and refused_at < 0 and (r["pflags"] & (RaceLayout.PROG_FLAG_CROSSING_REFUSED | RaceLayout.PROG_FLAG_REFUSED_WRAP)) != 0:
+			refused_at = tick
+		elif refused_at >= 0 and (r["pflags"] & RaceLayout.PROG_FLAG_NEW_LAP) != 0:
+			next_lap_at = tick
+		tick += 1
+	var p: CourseProgress = sim.debug_course_progress(0)
+	print("RACE051_WRAP placed_at=%d safe=%d respawn_at=%d refused_at=%d flags=%d next_lap_at=%d rejected=%d wraps=%d" % [placed_at,
+			recs[placed_at]["safe"] if placed_at >= 0 else -1, respawn_at, refused_at, recs[refused_at]["pflags"] if refused_at >= 0 else -1,
+			next_lap_at, p.get_rejected_crossings(), p.get_invalid_wraps()])
+	assert_int(placed_at).is_greater(0)
+	assert_int(respawn_at).override_failure_message("never respawned").is_greater(placed_at)
+	assert_int(refused_at).override_failure_message("no refused crossing after the respawn").is_greater(respawn_at)
+	assert_int(next_lap_at).override_failure_message("the next lap never counted").is_greater(refused_at)
+	if placed_at <= 0 or respawn_at <= placed_at or refused_at <= respawn_at or next_lap_at <= refused_at:
+		return
+	# Assert: gate 0's wrapped respawn, with the teleport flag; the refusal is labelled 32 (by design), never 16 (a cheat
+	# event), earns no lap and clears the label; the following crossing counts lap 2.
+	assert_int(recs[placed_at]["safe"]).is_equal(0)
+	assert_int(recs[respawn_at]["wrapped"]).is_equal(1)
+	assert_bool(recs[respawn_at]["teleported"]).is_true()
+	assert_int(recs[refused_at]["pflags"] & RaceLayout.PROG_FLAG_REFUSED_WRAP).is_equal(RaceLayout.PROG_FLAG_REFUSED_WRAP)
+	assert_int(recs[refused_at]["pflags"] & RaceLayout.PROG_FLAG_NEW_LAP).is_equal(0)
+	assert_int(recs[refused_at]["wrapped"]).is_equal(0)
+	for i in recs.size():
+		assert_int(recs[i]["pflags"] & RaceLayout.PROG_FLAG_CROSSING_REFUSED).override_failure_message("cheat label at %d" % i).is_equal(0)
+		if i >= placed_at and i < next_lap_at:
+			assert_int(recs[i]["max_lap"]).override_failure_message("max_lap moved at %d" % i).is_equal(1)
+	assert_int(recs[next_lap_at]["max_lap"]).is_equal(2)
+	assert_int(p.get_rejected_crossings()).is_equal(1)
+	assert_int(p.get_invalid_wraps()).is_equal(1)
 
 
 # --- AC3 Mirror (Course Data AC16) -------------------------------------------------------------------------------------
@@ -240,12 +325,43 @@ func test_mirrored_run_really_drives_the_reflected_line(do_skip := not ClassDB.c
 	assert_float(mirror.sim.progress_distance(0)).is_greater(0.0)
 
 
-func test_mirrored_shortcut_counts_the_lap(do_skip := TRACK != CASTLE, skip_reason := "OPEN (Course Data AC16 with AC11): the test track has no branch route; needs Castle (story 042)") -> void:
-	fail("not written: needs Castle Circuit's branch routes, mirrored (story 042)")
+func test_mirrored_shortcut_counts_the_lap(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Course Data AC16 with AC11: each branch on the mirrored Castle; the cached CourseData is unchanged afterwards.
+	var package: Resource = load(PACKAGE_PATH % [CASTLE, CASTLE])
+	var cached: CourseData = package.get("course")
+	var before_bytes: PackedByteArray = _stored_bytes(cached)
+	for id: StringName in BRANCH_LINES:
+		var run: Dictionary = _branch_run(true, id)
+		if run.is_empty():
+			continue
+		assert_bool((run["race"] as RaceMain).sim.is_mirrored()).is_true()
+		_assert_branch_lap(run)
+	assert_bool(_stored_bytes(cached) == before_bytes).is_true()
 
 
-func test_mirrored_infield_cut_earns_no_lap(do_skip := TRACK != CASTLE, skip_reason := "OPEN (Course Data AC16 with AC12): the test track has no key group and a void infield; needs Castle (story 042)") -> void:
-	fail("not written: needs Castle Circuit's key groups and infield, mirrored (story 042)")
+func test_mirrored_infield_cut_earns_no_lap(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Course Data AC16 with AC12: the reflection of the plain cut line, on the mirrored Castle.
+	var run: Dictionary = _cut_run(true)
+	assert_bool((run["race"] as RaceMain).sim.is_mirrored()).is_true()
+	_assert_cut_refused(run)
+
+
+func test_castle_mirrored_three_laps_pass_ac10_and_leave_the_cached_course_byte_for_byte_unchanged(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Arrange: hold the cached package, so the loader's load() returns this same instance, and take its course bytes.
+	var package: Resource = load(PACKAGE_PATH % [CASTLE, CASTLE])
+	var cached: CourseData = package.get("course")
+	var before_bytes: PackedByteArray = _stored_bytes(cached)
+	# Act
+	var run: Dictionary = _lap_run(true, CASTLE, CASTLE_LAPS)
+	print("RACE051_LAPS track=%s mirrored=true laps=%s ticks=%d drop=%f grid_drop=%f" % [CASTLE, run["laps"], run["ticks"], run["drop"], run["grid_drop"]])
+	# Assert: AC10 on the mirrored line; a new mirrored object raced, and the cache holds the same, unchanged one.
+	_assert_three_laps(run)
+	var race: RaceMain = run["race"]
+	assert_bool(race.loaded.course != cached).is_true()
+	assert_bool(race.sim.is_mirrored()).is_true()
+	assert_object(load(PACKAGE_PATH % [CASTLE, CASTLE])).is_same(package)
+	assert_object(package.get("course")).is_same(cached)
+	assert_bool(_stored_bytes(cached) == before_bytes).is_true()
 
 
 # --- AC4 Ranking in race (story 033 KartRanking, architecture.md race-logic budget) -------------------------------------
@@ -285,9 +401,17 @@ static func _published_ranks(sim: RaceSim) -> PackedInt32Array:
 func test_ranking_orders_the_twelve_karts_every_tick(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_progress_double"), skip_reason := RELEASE_SKIP) -> void:
 	if not _has_profile():
 		return
+	_assert_ranking_every_tick(TRACK, true)
+
+
+## AC4 on [param track]: 12 autopiloted karts; the published ranks equal KartRanking's every tick and the lead changes. On the
+## grid: [param pole_first] = grid order exactly (slot 0 ranks 0); false = row order only (each side-by-side row of two keeps
+## its two ranks: Castle's rows differ by about 1 micrometre of distance, slot 1 ahead; probe 2026-12-13, a finding).
+func _assert_ranking_every_tick(track: StringName, pole_first: bool) -> void:
 	# Arrange: 12 autopiloted karts; slot 11 (the back of the grid) launches at GO, the rest LAUNCH_DELAY ticks later.
-	var race: RaceMain = _race(false, GRID)
-	var pilot = _pilot(race)
+	var race: RaceMain = _race(false, GRID, track)
+	var pilot = _pilot(race, _Autopilot.profile(track))
+	print("RACE051_RANKING track=%s" % track)
 	for r in GRID:
 		pilot.launch_tick[r] = race.go_tick + (0 if r == LAUNCH_FIRST else LAUNCH_DELAY)
 	var mismatches: int = 0
@@ -310,7 +434,12 @@ func test_ranking_orders_the_twelve_karts_every_tick(do_skip := not ClassDB.clas
 	# Assert: equal on every tick; grid order on the grid (pole = slot 0 ranks 0); the lead changed (not vacuous).
 	assert_int(not_permutation).is_equal(0)
 	assert_int(mismatches).is_equal(0)
-	assert_array(first_ranks).is_equal(_identity(GRID))
+	if pole_first:
+		assert_array(first_ranks).is_equal(_identity(GRID))
+	else:
+		for slot in GRID:
+			assert_int(first_ranks[slot] / 2).override_failure_message("grid ranks %s" % first_ranks).is_equal(slot / 2)
+	print("RACE051_GRID_RANKS track=%s ranks=%s" % [track, first_ranks])
 	assert_bool(leaders.has(LAUNCH_FIRST)).is_true()
 	assert_int(leaders.size()).is_greater(1)
 
@@ -851,3 +980,314 @@ func test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key() 
 	assert_str(sim.configure_laps(0)).contains("lap_count")
 	assert_str(sim.configure_laps(LONG_LAPS + 1)).contains("lap_count")
 	assert_str(sim.configure_laps(SHORT_LAPS)).is_empty()
+
+
+# --- Castle Circuit (story 051 Castle parts, 2026-12-13; probe notes in the story evidence README) ----------------------
+
+## Laps of the Castle AC10 runs (the story's "3 laps"; castle_circuit's PROFILES race_laps 2 belongs to story 069's suite).
+const CASTLE_LAPS: int = 3
+## Castle's branch routes by id, and how the scripted line through each is driven: look_ahead (route samples) and a speed
+## cap (m/s, 0 = none) from CAP_LEAD line samples before the fork to the merge. Probe 2026-12-13: the secret passage's
+## 4 m wide mouth jams the kart at look-ahead 10 and full speed; look-ahead 5 under 12 m/s drives it.
+const BRANCH_LINES: Dictionary = {
+	&"drawbridge": {"look_ahead": 10, "cap": 0.0},
+	&"secret_passage": {"look_ahead": 5, "cap": 12.0},
+	&"village_lane": {"look_ahead": 10, "cap": 0.0},
+}
+const CAP_LEAD: int = 30
+## Largest one-tick change of PROG_DISTANCE (m) that still counts as continuous: 26 m/s is 0.43 m a tick and a branch maps
+## at most about 1.85 m of main s to a metre driven (secret passage: 95.3 m of main over 51.7 m); a progress snap to a wrong
+## sector is tens of metres. (The drawbridge run moves backwards once when it meets the timed deck raised, so "continuous"
+## is a bound on |delta|, not non-decreasing.)
+const DIST_JUMP: float = 2.0
+## Closest pass (m) to a branch's middle sample that shows the kart drove the branch, and the least distance (m) from that
+## sample to the main route that makes the check mean it (precondition).
+const BRANCH_NEAR: float = 3.0
+const BRANCH_APART: float = 8.0
+## Tick cap of the one-lap Castle line runs (grid to lap 2) and of the wrapped-respawn run.
+const LINE_MAX_TICKS: int = 9000
+## Infield cut line (probe 2026-12-13): main samples 0..CUT_FROM, then straight in CUT_STEPS steps to CUT_SIDE m right of
+## drawbridge sample CUT_TO, the drawbridge to its merge and main to the line. It skips main CUT_FROM..merge and drawbridge
+## 0..CUT_TO, so one key group is never crossed.
+const CUT_FROM: int = 180
+const CUT_TO: int = 64
+const CUT_SIDE: float = 14.0
+const CUT_STEPS: int = 30
+## Wrapped-respawn script: after lap 1's crossing slot 0 is placed WRAP_BELOW m under its pose once its distance reaches
+## WRAP_AT m (before gate 1 at 5 m, so the safe gate is gate 0, whose respawn 0 lies behind the line).
+const WRAP_AT: float = 2.0
+const WRAP_BELOW: float = 5.0
+## Castle's one OPEN_EDGE span is main left 735..758 (edge flags WALL|DROP). The kart is placed EDGE_LAT m left of main
+## sample EDGE_SAMPLE (clear_left is 11 m; the ground beyond is about 8 m lower), EDGE_RISE m above the road height.
+const EDGE_SAMPLE: int = 745
+const EDGE_LAT: float = 13.0
+const EDGE_RISE: float = 0.5
+## The 9.62 m face at main 767 (edge flags WALL, no DROP): the line leaves main at FACE_FROM, FACE_STEP m on and 1 m left
+## per point for FACE_STEPS points (an open line: the kart drives at its end); watched FACE_WATCH ticks after FACE_FROM.
+const FACE_FROM: int = 764
+const FACE_STEP: float = 0.7
+const FACE_STEPS: int = 40
+const FACE_WATCH: int = 900
+## Lowest the kart may get below the road at FACE_FROM while held at the face (m; the left edge is banked up, not down).
+const FACE_DROP_EPS: float = 0.5
+## "Held": over the last FACE_HOLD watched ticks the kart moves less than FACE_HOLD_EPS m (it drives on at the face).
+const FACE_HOLD: int = 60
+const FACE_HOLD_EPS: float = 0.5
+
+
+## The Castle autopilot profile with [param overrides] merged.
+static func _castle_profile(overrides: Dictionary = {}) -> Dictionary:
+	var p: Dictionary = _Autopilot.profile(CASTLE).duplicate()
+	p.merge(overrides, true)
+	return p
+
+
+## Index of the route [param id] of [param course], or -1.
+static func _route_index(course: CourseData, id: StringName) -> int:
+	for i in course.route_count():
+		if course.route_at(i).id == id:
+			return i
+	return -1
+
+
+## Unit left of [param rt] at sample [param i] (up x tangent; Y-up, -Z forward).
+static func _left(rt: CourseRoute, i: int) -> Vector3:
+	return rt.up[i].normalized().cross(rt.tangent[i].normalized()).normalized()
+
+
+## Drives slot 0 of a Castle race (mirrored when [param mirror]) from the grid to lap 2 on the scripted line through branch
+## [param id] (race_autopilot.gd line_through). Returns the laps seen, the largest one-tick |delta PROG_DISTANCE|, the closest
+## pass to the branch's middle sample, that sample's distance to main, and slot 0's CourseProgress.
+func _branch_run(mirror: bool, id: StringName) -> Dictionary:
+	var race: RaceMain = _race(mirror, 1, CASTLE)
+	var course: CourseData = race.loaded.course
+	var b: int = _route_index(course, id)
+	assert_int(b).override_failure_message("Castle has no route %s" % id).is_greater_equal(0)
+	if b < 0:
+		return {}
+	var cfg: Dictionary = BRANCH_LINES[id]
+	var line: PackedVector3Array = _Autopilot.line_through(course, PackedInt32Array([b]))
+	var pilot = _pilot(race, _castle_profile({"look_ahead": cfg["look_ahead"]}), line)
+	var main: CourseRoute = course.main_route()
+	var rt: CourseRoute = course.route_at(b)
+	var fork: int = roundi(rt.fork_along / main.spacing)
+	if cfg["cap"] > 0.0:
+		pilot.speed_cap.resize(line.size())
+		pilot.speed_cap.fill(0.0)
+		for i in range(maxi(0, fork - CAP_LEAD), fork + 1 + rt.pos.size()):
+			pilot.speed_cap[i] = cfg["cap"]
+	var mid: Vector3 = rt.pos[rt.pos.size() / 2]
+	var apart: float = INF
+	for q in main.pos:
+		apart = minf(apart, q.distance_to(mid))
+	race.run_tick(0)
+	var laps: Array[int] = [race.sim.progress_lap(0)]
+	var prev: float = race.sim.progress_distance(0)
+	var jump: float = 0.0
+	var closest: float = INF
+	var tick: int = 1
+	while tick < LINE_MAX_TICKS and laps[laps.size() - 1] < 2:
+		race.run_tick(tick)
+		tick += 1
+		var lap: int = race.sim.progress_lap(0)
+		if lap != laps[laps.size() - 1]:
+			laps.append(lap)
+		var d: float = race.sim.progress_distance(0)
+		jump = maxf(jump, absf(d - prev))
+		prev = d
+		closest = minf(closest, race.sim.snapshot_position(0).distance_to(mid))
+	print("RACE051_BRANCH route=%s mirrored=%s laps=%s ticks=%d max_jump=%f closest_mid=%f mid_to_main=%f" % [id, mirror, laps, tick, jump, closest, apart])
+	return {"race": race, "id": id, "laps": laps, "jump": jump, "closest": closest, "apart": apart,
+			"progress": race.sim.debug_course_progress(0)}
+
+
+## AC11: the branch lap counts (laps 0, 1, 2; no refusal), the distance is continuous, and the kart really drove the branch.
+func _assert_branch_lap(run: Dictionary) -> void:
+	if run.is_empty():
+		return
+	assert_array(run["laps"]).override_failure_message("%s laps %s" % [run["id"], run["laps"]]).is_equal([0, 1, 2])
+	assert_float(run["jump"]).override_failure_message("%s distance jumped %f m" % [run["id"], run["jump"]]).is_less_equal(DIST_JUMP)
+	assert_float(run["apart"]).is_greater(BRANCH_APART)
+	assert_float(run["closest"]).override_failure_message("%s: the kart never drove the branch" % run["id"]).is_less(BRANCH_NEAR)
+	var p: CourseProgress = run["progress"]
+	assert_int(p.get_rejected_crossings()).is_equal(0)
+	assert_int(p.get_invalid_wraps()).is_equal(0)
+	assert_int(p.get_max_lap()).is_equal(2)
+
+
+## The infield cut line on [param course] (see CUT_*), closed.
+static func _cut_line(course: CourseData) -> PackedVector3Array:
+	var m: CourseRoute = course.main_route()
+	var db: CourseRoute = course.route_at(_route_index(course, &"drawbridge"))
+	var out := PackedVector3Array()
+	for i in CUT_FROM + 1:
+		out.append(m.pos[i])
+	var right: Vector3 = (db.pos[CUT_TO] - db.pos[CUT_TO - 1]).normalized().cross(db.up[CUT_TO]).normalized()
+	var to: Vector3 = db.pos[CUT_TO] + right * CUT_SIDE
+	for k in range(1, CUT_STEPS):
+		out.append(m.pos[CUT_FROM].lerp(to, float(k) / CUT_STEPS))
+	for i in range(CUT_TO, db.pos.size()):
+		out.append(db.pos[i])
+	for i in range(roundi(db.merge_along / m.spacing) + 1, m.pos.size()):
+		out.append(m.pos[i])
+	return out
+
+
+## Drives slot 0 of a Castle race on the infield cut line until its first line crossing after lap 1 (mirrored: the
+## CourseData.mirror_pose reflection of the plain line, on the mirrored race). Returns the record of the crossing tick, the
+## distance just before it, the off-course ticks and slot 0's CourseProgress.
+func _cut_run(mirror: bool) -> Dictionary:
+	var race: RaceMain = _race(mirror, 1, CASTLE)
+	var sim: RaceSim = race.sim
+	var plain: CourseData = (load(PACKAGE_PATH % [CASTLE, CASTLE]) as Resource).get("course")
+	var line: PackedVector3Array = _cut_line(plain)
+	if mirror:
+		for i in line.size():
+			line[i] = CourseData.mirror_pose(Transform3D(Basis.IDENTITY, line[i])).origin
+	_pilot(race, _castle_profile(), line)
+	var lap_length: float = race.loaded.course.lap_length
+	race.run_tick(0)
+	var prev: Dictionary = _record(race, 0, 0)
+	var crossing: Dictionary = {}
+	var off_ticks: int = 0
+	var tick: int = 1
+	while tick < LINE_MAX_TICKS and crossing.is_empty():
+		race.run_tick(tick)
+		var r: Dictionary = _record(race, 0, tick)
+		r["rejected_now"] = sim.debug_course_progress(0).is_crossing_rejected()
+		off_ticks += 1 if r["off"] else 0
+		var edge: int = RaceLayout.PROG_FLAG_NEW_LAP | RaceLayout.PROG_FLAG_CROSSING_REFUSED | RaceLayout.PROG_FLAG_REFUSED_WRAP
+		if prev["max_lap"] >= 1 and ((r["pflags"] & edge) != 0 or prev["dist"] - r["dist"] > 0.5 * lap_length):
+			crossing = r
+			crossing["before"] = prev["dist"]
+		prev = r
+		tick += 1
+	print("RACE051_CUT mirrored=%s ticks=%d off_ticks=%d crossing=%s" % [mirror, tick, off_ticks,
+			{} if crossing.is_empty() else {"tick": crossing["tick"], "pflags": crossing["pflags"], "lap": crossing["lap"],
+			"max_lap": crossing["max_lap"], "rejected_now": crossing["rejected_now"], "before": crossing["before"]}])
+	return {"race": race, "crossing": crossing, "off_ticks": off_ticks, "lap_length": lap_length,
+			"progress": sim.debug_course_progress(0)}
+
+
+## AC12: the kart left the corridor, came round to the line, and the crossing was refused (16, not 32; no lap).
+func _assert_cut_refused(run: Dictionary) -> void:
+	var c: Dictionary = run["crossing"]
+	assert_bool(c.is_empty()).override_failure_message("the cut line never reached the line again").is_false()
+	if c.is_empty():
+		return
+	assert_int(run["off_ticks"]).is_greater(0)
+	assert_float(c["before"]).is_greater(0.5 * float(run["lap_length"]))
+	assert_bool(c["rejected_now"]).is_true()
+	assert_int(c["pflags"] & RaceLayout.PROG_FLAG_CROSSING_REFUSED).is_equal(RaceLayout.PROG_FLAG_CROSSING_REFUSED)
+	assert_int(c["pflags"] & (RaceLayout.PROG_FLAG_REFUSED_WRAP | RaceLayout.PROG_FLAG_NEW_LAP)).is_equal(0)
+	assert_int(c["max_lap"]).is_equal(1)
+	assert_int(c["lap"]).is_equal(1)
+	assert_int((run["progress"] as CourseProgress).get_rejected_crossings()).is_equal(1)
+
+
+func test_castle_driving_off_the_open_edge_respawns_at_the_last_safe_gate(do_skip := true, skip_reason := "OPEN (Course Data AC14 on Castle): Castle's only OPEN_EDGE span, main left 735..758, also has a wall (edge flags WALL|DROP: the builder finds no ground at 11 m just before the wall at about 11.07 m); a kart driven at it is held on the lip at y=10.62 (probe 2026-12-13), so it cannot be driven off. Finding for stories 042/069. The respawn from past that edge is the placed case below") -> void:
+	fail("not drivable on Castle: see skip_reason")
+
+
+func test_castle_kart_past_the_open_edge_lip_respawns_at_the_last_safe_gate_with_the_teleport_flag(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Course Data AC14 on Castle's open edge, with the kart placed past the lip (it cannot be driven over it; see the skip
+	# above). Arrange: autopilot to main EDGE_SAMPLE, then place slot 0 EDGE_LAT m left of the line, over the drop, and
+	# give no input.
+	var race: RaceMain = _race(false, 1, CASTLE)
+	var sim: RaceSim = race.sim
+	var main: CourseRoute = race.loaded.course.main_route()
+	var flags: int = main.edge_flags[EDGE_SAMPLE] & CourseRoute.EDGE_SIDE_MASK
+	assert_int(flags & CourseRoute.EDGE_DROP).override_failure_message("main %d left edge flags %d: no DROP" % [EDGE_SAMPLE, flags]).is_equal(CourseRoute.EDGE_DROP)
+	assert_float(main.clear_left[EDGE_SAMPLE]).is_less(EDGE_LAT)
+	var pilot = _pilot(race, _Autopilot.profile(CASTLE))
+	var placed: Dictionary = {"at": -1}
+	var along: float = EDGE_SAMPLE * main.spacing
+	race.input_source = func(t: int, rows: PackedFloat32Array) -> void:
+		if placed["at"] < 0:
+			pilot.fill(t, rows, race)
+	var recs: Array[Dictionary] = []
+	var fall_at: int = -1
+	var respawn_at: int = -1
+	var tick: int = 0
+	# Act
+	while tick < LINE_MAX_TICKS and (respawn_at < 0 or tick <= respawn_at + AFTER_RESPAWN_TICKS):
+		race.run_tick(tick)
+		var r: Dictionary = _record(race, 0, tick)
+		r["safe"] = sim.debug_course_progress(0).get_safe_gate()
+		recs.append(r)
+		if placed["at"] < 0 and r["max_lap"] == 1 and r["dist"] >= along:
+			var at: Vector3 = main.pos[EDGE_SAMPLE] + _left(main, EDGE_SAMPLE) * EDGE_LAT + Vector3(0.0, EDGE_RISE, 0.0)
+			sim.place(0, RaceMain.pose_packed(Transform3D(sim.snapshot_basis(0), at)))
+			placed["at"] = tick
+		if fall_at < 0 and r["fr"] != FR_ACTIVE:
+			fall_at = tick
+		if respawn_at < 0 and (r["pflags"] & RaceLayout.PROG_FLAG_RESPAWNED) != 0:
+			respawn_at = tick
+		tick += 1
+	var safe: int = recs[fall_at]["safe"] if fall_at >= 0 else -1
+	print("RACE051_EDGE placed_at=%d fall_at=%d respawn_at=%d safe_gate=%d safe_s=%f edge_s=%f" % [placed["at"], fall_at, respawn_at,
+			safe, race.loaded.course.gate_s[safe] if safe >= 0 else -1.0, along])
+	# Assert: the fall started after the placing, and the respawn is the safe gate's, at or before the edge.
+	assert_int(fall_at).override_failure_message("the placed kart never fell").is_greater(placed["at"])
+	assert_int(respawn_at).override_failure_message("never respawned").is_greater(fall_at)
+	if fall_at <= placed["at"] or respawn_at <= fall_at:
+		return
+	assert_bool(recs[fall_at]["off"]).is_true()
+	assert_float(race.loaded.course.gate_s[safe]).is_less_equal(along)
+	_assert_respawn_at_safe_gate({"recs": recs, "fall_at": fall_at, "respawn_at": respawn_at})
+
+
+func test_castle_kart_driven_at_the_walled_face_at_main_767_is_held_without_a_fall(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_respawn_state"), skip_reason := RELEASE_SKIP) -> void:
+	# Coordinator probe, reported in the story: the 9.62 m face at main 767 is flagged WALL (no DROP) in the data; a kart
+	# driven at it is held by the wall: no fall, no respawn, no lap change, no drop below the road.
+	var race: RaceMain = _race(false, 1, CASTLE)
+	var sim: RaceSim = race.sim
+	var main: CourseRoute = race.loaded.course.main_route()
+	var flags: int = main.edge_flags[767] & CourseRoute.EDGE_SIDE_MASK
+	assert_int(flags & (CourseRoute.EDGE_WALL | CourseRoute.EDGE_DROP)).is_equal(CourseRoute.EDGE_WALL)
+	var line := PackedVector3Array()
+	for i in FACE_FROM + 1:
+		line.append(main.pos[i])
+	var fwd: Vector3 = main.tangent[FACE_FROM].normalized()
+	for k in range(1, FACE_STEPS):
+		line.append(main.pos[FACE_FROM] + fwd * FACE_STEP * k + _left(main, FACE_FROM) * k)
+	_pilot(race, _castle_profile(), line, false)
+	var along: float = FACE_FROM * main.spacing
+	var road_y: float = main.pos[FACE_FROM].y
+	var reached: int = -1
+	var low: float = INF
+	var tick: int = 0
+	var r: Dictionary = {}
+	var hold_from := Vector3.INF
+	# Act
+	while tick < LINE_MAX_TICKS and (reached < 0 or tick <= reached + FACE_WATCH):
+		race.run_tick(tick)
+		r = _record(race, 0, tick)
+		if reached >= 0 and tick == reached + FACE_WATCH - FACE_HOLD:
+			hold_from = r["pos"]
+		if reached < 0 and r["max_lap"] == 1 and r["dist"] >= along:
+			reached = tick
+		if reached >= 0:
+			low = minf(low, (r["pos"] as Vector3).y)
+			assert_int(r["fr"]).override_failure_message("fall at %d" % tick).is_equal(FR_ACTIVE)
+			assert_int(r["pflags"] & RaceLayout.PROG_FLAG_RESPAWNED).is_equal(0)
+			assert_int(r["max_lap"]).is_equal(1)
+		tick += 1
+	var n: int = 0
+	for i in main.pos.size():
+		if main.pos[i].distance_squared_to(r["pos"]) < main.pos[n].distance_squared_to(r["pos"]):
+			n = i
+	var lateral: float = ((r["pos"] as Vector3) - main.pos[n]).dot(_left(main, n))
+	var moved: float = (r["pos"] as Vector3).distance_to(hold_from)
+	print("RACE051_FACE reached=%d end_pos=%s end_speed=%f moved_last_%d=%f nearest_main=%d lateral=%f half_left=%f lowest_y=%f road_y=%f off=%s" % [
+			reached, r["pos"], r["speed"], FACE_HOLD, moved, n, lateral, main.half_left[n], low, road_y, r["off"]])
+	# Assert: it got there, and is at the left edge (pressed to the face), not below the road.
+	assert_int(reached).is_greater(0)
+	assert_float(lateral).is_greater(0.5 * main.half_left[n])
+	assert_float(low).is_greater(road_y - FACE_DROP_EPS)
+	assert_float(moved).is_less(FACE_HOLD_EPS)
+
+
+func test_castle_ranking_orders_the_twelve_karts_every_tick(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_progress_double"), skip_reason := RELEASE_SKIP) -> void:
+	# AC4 on Castle.
+	_assert_ranking_every_tick(CASTLE, false)

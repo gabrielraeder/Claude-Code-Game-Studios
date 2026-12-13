@@ -40,10 +40,14 @@ var _slow_angle: float
 var _slow_speed: float
 
 var _pos: PackedVector3Array
+var _closed: bool = true
 var _slots: PackedInt32Array
 var _nearest: PackedInt32Array
 ## Ticks before which each listed slot gives no throttle (tests stagger the launch; default 0).
 var launch_tick: PackedInt32Array
+## Optional speed cap (m/s) per sample of the steered line, 0 = none; empty = no cap. Above it the pilot lifts (no brake).
+## Story 051 Castle: the secret passage's 4 m wide mouth is not driven at full speed on look-ahead 5 (probe 2026-12-13).
+var speed_cap: PackedFloat32Array = PackedFloat32Array()
 
 
 ## The PROFILES entry of [param track], or an empty Dictionary when the track has none (no tuned autopilot).
@@ -53,14 +57,19 @@ static func profile(track: StringName) -> Dictionary:
 
 
 ## [param course]: the CourseData the race was built on (mirrored when the race is). [param local_slots]: the RaceMain local
-## slots in slot order (one driver row each). [param gains]: a non-empty `profile(track)`.
-func _init(course: CourseData, local_slots: PackedInt32Array, gains: Dictionary) -> void:
+## slots in slot order (one driver row each). [param gains]: a non-empty `profile(track)`. [param line]: a scripted line
+## to steer along instead of the main route (story 051 Castle: shortcut, cut and drive-off lines; see `line_through`);
+## empty = the main route. [param closed]: whether the look-ahead wraps from the line's end to its start (an open line
+## holds its last point, so the kart drives at it).
+func _init(course: CourseData, local_slots: PackedInt32Array, gains: Dictionary, line: PackedVector3Array = PackedVector3Array(),
+		closed: bool = true) -> void:
 	assert(gains.has_all(Array(PROFILE_KEYS)), "RaceAutopilot: gains must be a PROFILES entry (profile(track))")
 	_look_ahead = gains["look_ahead"]
 	_steer_gain = gains["steer_gain"]
 	_slow_angle = gains["slow_angle"]
 	_slow_speed = gains["slow_speed"]
-	_pos = course.main_route().pos
+	_pos = course.main_route().pos if line.is_empty() else line
+	_closed = closed
 	_slots = local_slots
 	_nearest = PackedInt32Array()
 	_nearest.resize(local_slots.size())
@@ -68,6 +77,30 @@ func _init(course: CourseData, local_slots: PackedInt32Array, gains: Dictionary)
 	launch_tick = PackedInt32Array()
 	launch_tick.resize(local_slots.size())
 	launch_tick.fill(0)
+
+
+## A scripted line along [param course]'s routes (story 051 Castle, Course Data AC11/AC12/AC14): the main route's samples
+## with each [param branches] route spliced in between its fork and merge (route indices into `course.routes`; a branch's
+## main samples between fork_along and merge_along are left out). Closed, from main sample 0, like the main route.
+static func line_through(course: CourseData, branches: PackedInt32Array) -> PackedVector3Array:
+	var main: CourseRoute = course.main_route()
+	var cuts: Array = []
+	for b in branches:
+		var rt: CourseRoute = course.route_at(b)
+		cuts.append([roundi(rt.fork_along / main.spacing), roundi(rt.merge_along / main.spacing), rt.pos])
+	cuts.sort_custom(func(a: Array, c: Array) -> bool: return a[0] < c[0])
+	var out := PackedVector3Array()
+	var i: int = 0
+	for cut in cuts:
+		while i <= int(cut[0]):
+			out.append(main.pos[i])
+			i += 1
+		out.append_array(cut[2])
+		i = int(cut[1]) + 1
+	while i < main.pos.size():
+		out.append(main.pos[i])
+		i += 1
+	return out
 
 
 ## RaceMain `input_source` body: fills one driver row per local slot from the last published snapshot of [param race].
@@ -86,6 +119,9 @@ func fill(tick: int, rows: PackedFloat32Array, race: RaceMain) -> void:
 		if absf(angle) > _slow_angle and snaps[base + RaceLayout.SNAP_SPEED] > _slow_speed:
 			throttle = 0.0
 			brake = 1.0
+		var at_i: int = _nearest[r]
+		if not speed_cap.is_empty() and speed_cap[at_i] > 0.0 and snaps[base + RaceLayout.SNAP_SPEED] > speed_cap[at_i]:
+			throttle = 0.0
 		var row: int = r * RaceLayout.DRIVER_STRIDE
 		rows[row + RaceLayout.DRIVER_STEER] = steer
 		rows[row + RaceLayout.DRIVER_THROTTLE] = throttle
@@ -104,11 +140,11 @@ func _heading_error(r: int, at: Vector3, forward: Vector3) -> float:
 	else:
 		var from: int = best
 		for k in range(-SEARCH_BEHIND, SEARCH_AHEAD + 1):
-			var i: int = posmod(from + k, n)
+			var i: int = posmod(from + k, n) if _closed else clampi(from + k, 0, n - 1)
 			if _pos[i].distance_squared_to(at) < _pos[best].distance_squared_to(at):
 				best = i
 	_nearest[r] = best
-	var to: Vector3 = _pos[(best + _look_ahead) % n] - at
+	var to: Vector3 = _pos[(best + _look_ahead) % n if _closed else mini(best + _look_ahead, n - 1)] - at
 	to.y = 0.0
 	var f := Vector3(forward.x, 0.0, forward.z)
 	if to.length_squared() < 1e-6 or f.length_squared() < 1e-6:

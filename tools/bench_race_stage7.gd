@@ -12,11 +12,13 @@ extends SceneTree
 ## the new core, so it is not measured. With no remote slots, the remote CourseProgress (stage set_remote) does not run.
 ##
 ## Run (one process at a time; the timings depend on it):
-##   godot --headless --path . -s res://tools/bench_race_stage7.gd -- --out=PATH.txt [--ticks=N]
+##   godot --headless --path . -s res://tools/bench_race_stage7.gd -- --out=PATH.txt [--ticks=N] [--track=ID]
+## (--track: a core track package id with a race_autopilot.gd PROFILES entry; default TRACK. Story 051 Castle: castle_circuit.)
 ## Output lines: INFO (machine, engine, loaded dogworks_core DLL), PHASE (p50/p95/max per figure), BUDGET.
 
 const _Autopilot = preload("res://tests/integration/race/race_autopilot.gd")
 
+## Default track; --track= overrides it.
 const TRACK: StringName = &"test_track"
 const KARTS: int = 12
 const SEED: int = 51
@@ -45,6 +47,7 @@ var _series: PackedFloat64Array = PackedFloat64Array()
 var _series_bodies: PackedFloat64Array = PackedFloat64Array()
 var _series_sum: PackedFloat64Array = PackedFloat64Array()
 var _lines: PackedStringArray = PackedStringArray()
+var _track: StringName = TRACK
 
 
 func _initialize() -> void:
@@ -53,19 +56,21 @@ func _initialize() -> void:
 			_ticks = int(a.get_slice("=", 1))
 		elif a.begins_with("--out="):
 			_out = a.get_slice("=", 1)
+		elif a.begins_with("--track="):
+			_track = StringName(a.get_slice("=", 1))
 	var roles := PackedInt32Array()
 	for i in KARTS:
 		roles.append(RaceLayout.ROLE_LOCAL)
 	_race = RaceMain.new()
-	var problem: String = _race.setup_race(TRACK, false, roles, SEED)
+	var problem: String = _race.setup_race(_track, false, roles, SEED)
 	if problem != "":
 		push_error("bench_race_stage7: " + problem)
 		_race.free()
 		quit(1)
 		return
-	var profile: Dictionary = _Autopilot.profile(TRACK)
+	var profile: Dictionary = _Autopilot.profile(_track)
 	if profile.is_empty():
-		push_error("bench_race_stage7: no autopilot profile for %s (race_autopilot.gd PROFILES)" % TRACK)
+		push_error("bench_race_stage7: no autopilot profile for %s (race_autopilot.gd PROFILES)" % _track)
 		_race.dispose_race()
 		_race.free()
 		quit(1)
@@ -75,7 +80,7 @@ func _initialize() -> void:
 	var info: Dictionary = Engine.get_version_info()
 	_lines.append("INFO engine=%s debug_build=%s os=%s cpu=%s cores=%d track=%s karts=%d warmup_after_go=%d ticks=%d" % [
 		info["string"], OS.is_debug_build(), OS.get_name(), OS.get_processor_name().strip_edges(),
-		OS.get_processor_count(), TRACK, KARTS, WARMUP_TICKS, _ticks])
+		OS.get_processor_count(), _track, KARTS, WARMUP_TICKS, _ticks])
 	# G7: which DLL ran (the build marker tools/build_native.sh writes; compare with addons/dogworks_core/bin/build_hash.txt).
 	_lines.append("INFO dll_target=%s dll_build_hash=%s" % [DogworksCore.build_target(), DogworksCore.build_hash()])
 	var hook: Hook = Hook.new()
