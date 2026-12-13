@@ -1,7 +1,7 @@
 # Story 051: Castle: laps, ranking and respawn
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress — unblocked 2026-12-13: story 050 Complete and Castle's package builds; finishing the Castle parts of AC1-AC3
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: M
@@ -34,7 +34,7 @@
 - [x] **Respawn.** *(Reworded 2026-12-13, owner scope change: Castle Circuit has no edge a kart can be driven off. Its only open-edge span, main left 735..758, has a wall lip (F1), and every other edge is walled (F4).)* Driving off each open edge of the test track respawns at the respawn of the last safe gate with `lap` unchanged and `distance` not greater than before; on Castle Circuit, a kart placed past the open-edge lip falls and respawns at the last safe gate the same way; a failed speed-gated jump, where the track has one, respawns on main (Castle has none, and a test asserts it); the respawn sets the teleport flag (Course Data AC14, AC15; ADR-0001 §8). A driven drive-off on Castle waits for a drop that the data marks and the mesh leaves open (F1, stories 042/069).
 - [x] **Mirror.** The mirrored Castle Circuit passes AC10-AC12 on the mirrored line, and the cached `CourseData` is byte-for-byte unchanged afterwards (Course Data AC16).
 - [x] **Ranking in race.** `RaceRanking` (story 033) orders the 12 karts every tick, and the race-logic stage stays inside 0.15 ms p95 (`architecture.md`).
-- [ ] **Finish.** *(Added 2026-12-10, scope change under owner delegation; owner decision Q5: 4 laps, POC-style finish.)* With `configure_laps(4)`, a kart crossing the line to complete lap 4 gets a `finish_tick` in `lap_state()`, its driver input is cleared from the next tick and it coasts to a stop under the normal coast drag; bots stop driving; finished karts rank by finish tick ahead of every unfinished kart, same-tick finishes by slot (Lap & Position GDD; ADR-0004 s5 v3.5; ADR-0007 v2.2). The race-end timer and results screen stay with story 057.
+- [x] **Finish.** *(Added 2026-12-10, scope change under owner delegation; owner decision Q5: 4 laps, POC-style finish.)* *(2026-12-13, owner: "bots stop driving" moved to story 054, whose bots are the first that drive.)* With `configure_laps(4)`, a kart crossing the line to complete lap 4 gets a `finish_tick` in `lap_state()`, its driver input is cleared from the next tick and it coasts to a stop under the normal coast drag; finished karts rank by finish tick ahead of every unfinished kart, same-tick finishes by slot (Lap & Position GDD; ADR-0004 s5 v3.5; ADR-0007 v2.2). The race-end timer and results screen stay with story 057.
 
 ---
 
@@ -120,3 +120,19 @@ Calls beyond the design, part 2 (kept 2026-12-10, Claude under owner delegation;
 - Story 021 carry uses an explicit `resume_carry` on hold release (`begin_tick`) and `set_frozen(false)` instead of a tick-gap heuristic (`native/src/kart/kart_body.cpp`); the hold path is not tested on a moving platform (no mover course for RaceSim tests), the frozen path is.
 - The Resource classes for respawn tuning and race rules live in `src/core/race/`.
 - The GDD own calls (fall-and-respawn.md O1-O13, lap-and-position.md O1-O13) are implemented as written; see those tables.
+
+## Completion Notes
+**Completed**: 2026-12-13
+**Criteria**: 5/5 passing. AC1, AC3, AC4 on the test track and Castle Circuit (plain and mirrored); AC2 as reworded by the owner 2026-12-13 (test-track drive-off, Castle placed-past-lip respawn, Castle has no speed-gated jump, teleport flag); AC5 on the test track ("bots stop driving" moved to story 054 by the owner).
+**Deviations**: AC2 reworded (owner): Castle Circuit has no drivable drop (F1 walled lip at main left 735..758, F4 every other edge walled). F2 grid tie (1 um) goes to story 057 (owner). Castle's distance check starts at the first line crossing (F3 grid roll-back). Advisory items logged as TD-052 to TD-056.
+**Test Evidence**: `production/qa/evidence/core-rebuild-story-051/README.md` (part 2; Castle 2026-12-13; Round 2). Round 2 gates: unit 1666/0; race 68/0 (2 visible skips: the Castle drive-off, F1; AC5 bots, story 054), course 56/0, kart 9/0, networking 27/0, drive_test 9/0; regression: the known main 767 `mesh.slope` tripwire plus core_greps on story 070's uncommitted constant; golden unchanged. Mutants: Castle C1-C4, C5, C5b, C6 killed.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW: CONCERNS, all advisory; LP1-LP4 fixed in round 2) and qa-lead (QL-TEST-COVERAGE: GAPS; gaps 2-5 closed in round 2, gap 1 settled by the owner's AC2 rewording).
+
+## Calls beyond the design (Castle parts)
+- Castle's non-decreasing distance check starts at the first line crossing, because the 0.6 degree grid makes the kart roll back 5 um a tick before GO (F3); the test track stays strict (`tests/integration/race/castle_laps_respawn_test.gd`) · kept 2026-12-13
+- Each Castle shortcut is driven on a scripted line with test-local look-ahead and speed cap (secret_passage: look-ahead 5, under 12 m/s), not in the autopilot PROFILES table (`castle_laps_respawn_test.gd`, `race_autopilot.gd` `line_through`, `speed_cap`) · kept 2026-12-13
+- The Castle respawn case places the kart 13 m left of main 745, past the lip, with zero input; the driven case at the lipped edge stays a visible skip (`castle_laps_respawn_test.gd`) · kept 2026-12-13
+- The wrapped-respawn case places the kart 5 m under the road 2 m after lap 1, so it respawns behind the line and the next refused crossing reads flag 32, not a cheat event (`castle_laps_respawn_test.gd`) · kept 2026-12-13
+- AC5 "bots stop after finish" is a visible skip pointing to story 054 (`test_bots_stop_driving_after_their_finish`) · kept 2026-12-13
+- The stage-7 bench takes `--track=` and reports stage 3 + stage 7 as an upper bound (72.1 us of 150 us on Castle) (`tools/bench_race_stage7.gd`) · kept 2026-12-13
+- Mutants C5 and C6 are applied in `CourseData.pack_native` (GDScript), because races load the cached `.track.res`; C5b in native `course_tables.cpp` (`castle/mutation/mutate_r2.py`) · kept 2026-12-13

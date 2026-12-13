@@ -31,6 +31,7 @@
 - [ ] **Routes only.** CPU Racers in `src/ai/` drive from routes, sample tables and spans and replace every frozen reference listed in ADR-0004 §6; `tools/core_greps.sh` finds no `CollisionQuery` reference under `src/ai/` (ADR-0004).
 - [ ] **Same kart.** Bots produce driver inputs for the same `DriveState` / `KartBody` path as humans, and `bot_push_mult` applies in contact (Kart Physics AC-20).
 - [ ] **Shortcuts.** Over a scripted 11-bot race, bots enter shortcuts only by the span rules: 0 shortcut mis-entries (Course Data AC17, entry part).
+- [ ] **Bots stop at the finish.** *(Added 2026-12-13, owner, moved from story 051 AC5.)* In a 2-bot race with `configure_laps(4)`, each bot's driver row is zero from the tick after its `finish_tick`, and it coasts to a stop under the normal coast drag (Lap & Position GDD; ADR-0004 s5 v3.5). Story 051's visible skip `test_bots_stop_driving_after_their_finish` becomes this test.
 
 ---
 
