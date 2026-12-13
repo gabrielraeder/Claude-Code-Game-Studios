@@ -1,0 +1,3 @@
+# stamp blend=5dacc7049818bd47228f9eaddd8bc872939cdd980281a1a560be71c185524125 glb=6dcc8892f2ba47c73f3407ab4f39dd5890075f4f19e92b988095d7cfbd3383d4 inputs=82d16164528e5a6403858eeaf2efa474648dd547561fc43baef46df701883e55
+TRACK_BUILD RESULT PASS castle_circuit: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 2503 warn; loads unmirrored and mirrored
+exit 0

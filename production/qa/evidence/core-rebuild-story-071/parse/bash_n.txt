@@ -1,0 +1,2 @@
+bash -n tools/track_build.sh exit 0
+bash -n production/qa/evidence/core-rebuild-story-071/gates.sh exit 0

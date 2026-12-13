@@ -24,8 +24,13 @@
 #      needs the package <track_id>.track.res and a --import exit code of 0 (a non-zero exit after PASS, such as
 #      a crash on exit, is a FAIL: the most conservative reading); a FAIL also checks that no package was left.
 #      The --import exit code is appended to the import log ("TRACK_BUILD --import exit code N").
-# Output: exactly one line on stdout, "TRACK_BUILD RESULT PASS <track_id>: <the TRACK_IMPORT RESULT line>" or
-# "TRACK_BUILD RESULT FAIL <track_id>: <reason>" (it names the log). Full logs go to <log dir>/<track_id>.*.log.
+#   5. load (story 071; Course Data AC1, ADR-0005 section 6): after a PASS, tools/track_load_check.gd loads the
+#      package in a separate headless Godot through TrackLoader.load_track, unmirrored and mirrored. The build
+#      passes only when its one anchored "TRACK_LOAD RESULT PASS" line is there and it exits 0; otherwise
+#      "package does not load (<the loader's reason>)". Its output, and its exit code, go to <track_id>.load.log.
+# Output: exactly one line on stdout, "TRACK_BUILD RESULT PASS <track_id>: <the TRACK_IMPORT RESULT line>; loads
+# unmirrored and mirrored" or "TRACK_BUILD RESULT FAIL <track_id>: <reason>" (it names the log). Full logs go to
+# <log dir>/<track_id>.*.log.
 # Exit: 0 pass, 1 fail, 2 bad usage.
 # Environment (defaults in brackets): GODOT [C:/Godot/Godot_v4.8-beta3_win64_console.exe], BLENDER
 # [C:/Program Files/Blender Foundation/Blender 5.3/blender.exe], TRACK_PROJECT [this repository], TRACK_BLEND_DIR
@@ -101,6 +106,28 @@ done
 rc=$?
 echo "TRACK_BUILD --import exit code $rc" >> "$L.import.log"
 
+# 5. load (story 071): a separate headless Godot loads the package the import wrote through TrackLoader.load_track,
+# unmirrored and mirrored (tools/track_load_check.gd); its output goes to $L.load.log. PASS needs exactly one
+# anchored "TRACK_LOAD RESULT PASS" line and exit code 0 (a non-zero exit after PASS is a FAIL, as for --import).
+# load_package <the TRACK_IMPORT RESULT PASS line>: prints the build's one PASS line and exits 0, or fails.
+load_package() {
+	"$GODOT" --headless --path "$PROJECT" -s res://tools/track_load_check.gd -- --track="$ID" > "$L.load.log" 2>&1
+	local lrc=$?
+	echo "TRACK_BUILD load exit code $lrc" >> "$L.load.log"
+	local lres ln
+	lres=$(tr -d '\r' < "$L.load.log" | sed 's/\x1b\[[0-9;]*m//g' | grep -E '^TRACK_LOAD RESULT ')
+	ln=$(printf '%s' "$lres" | grep -c '^TRACK_LOAD RESULT ')
+	[ "$ln" -eq 1 ] || fail "package does not load ($ln TRACK_LOAD RESULT lines, need exactly 1; the load check exited $lrc) (log $L.load.log)"
+	case "$lres" in
+		"TRACK_LOAD RESULT PASS $ID:"*)
+			[ "$lrc" -eq 0 ] || fail "package does not load (the load check exited $lrc after $lres) (log $L.load.log)"
+			echo "TRACK_BUILD RESULT PASS $ID: $1; loads unmirrored and mirrored"; exit 0 ;;
+		"TRACK_LOAD RESULT FAIL "*)
+			fail "package does not load (${lres#TRACK_LOAD RESULT FAIL }) (log $L.load.log)" ;;
+		*) fail "package does not load (unrecognised load result: $lres) (log $L.load.log)" ;;
+	esac
+}
+
 # 4. decision, from the anchored RESULT line only
 clean() { tr -d '\r' < "$L.import.log" | sed 's/\x1b\[[0-9;]*m//g'; }
 total=$(clean | grep -c '^TRACK_IMPORT RESULT ')
@@ -114,7 +141,7 @@ case "$results" in
 	"TRACK_IMPORT RESULT PASS"*)
 		[ -f "$PKG" ] || fail "$results, but no package $PKG (log $L.import.log)"
 		[ "$rc" -eq 0 ] || fail "--import exited $rc after $results (log $L.import.log)"
-		echo "TRACK_BUILD RESULT PASS $ID: $results"; exit 0 ;;
+		load_package "$results" ;;
 	"TRACK_IMPORT RESULT FAIL"*)
 		left=""; [ -f "$PKG" ] && left="; a package is still there: $PKG"
 		fail "$results$left (log $L.import.log)" ;;

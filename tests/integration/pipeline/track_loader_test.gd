@@ -421,7 +421,8 @@ func test_failing_fixture_writes_no_package_and_prints_result_fail() -> void:
 # --- One command: tools/track_build.sh -------------------------------------------------------------------------
 
 ## A scratch project for the script: the stand-in .glb of [param id] (unless [param glb] is false) and a
-## stand-in Godot (a bash script) whose -s runs print "TRACK_PRESET WRITTEN" and whose --import prints
+## stand-in Godot (a bash script) whose -s runs print "TRACK_PRESET WRITTEN" (its tools/track_load_check.gd run, a
+## load PASS: story 071's load step has its own tests in track_build_load_test.gd) and whose --import prints
 ## [param import_out]. Sets the script's environment. Returns the project folder (absolute).
 func _build_project(id: String, import_out: String, glb: bool = true) -> String:
 	_case += 1
@@ -430,7 +431,11 @@ func _build_project(id: String, import_out: String, glb: bool = true) -> String:
 	if glb:
 		_write(project.path_join("assets/tracks/core").path_join(id).path_join(id + ".glb"), TF.GLB_TEXT.to_utf8_buffer())
 	var fake: String = project.path_join("fake_godot.sh")
-	_write(fake, ("#!/usr/bin/env bash\nfor a in \"$@\"; do if [ \"$a\" = \"--import\" ]; then cat \"$%s\"; exit \"${%s:-0}\"; fi; done\necho \"TRACK_PRESET WRITTEN stand-in\"\n" % [FAKE_OUT_ENV, FAKE_RC_ENV]).to_utf8_buffer())
+	# Story 071: its run of tools/track_load_check.gd (the load step after a PASS) prints a load PASS for the track.
+	_write(fake, ("#!/usr/bin/env bash\nfor a in \"$@\"; do if [ \"$a\" = \"--import\" ]; then cat \"$%s\"; exit \"${%s:-0}\"; fi; done\n" % [FAKE_OUT_ENV, FAKE_RC_ENV]
+			+ "for a in \"$@\"; do case \"$a\" in --track=*) t=${a#--track=} ;; esac; done\n"
+			+ "for a in \"$@\"; do if [ \"$a\" = \"res://tools/track_load_check.gd\" ]; then echo \"TRACK_LOAD RESULT PASS $t: loads unmirrored and mirrored\"; exit 0; fi; done\n"
+			+ "echo \"TRACK_PRESET WRITTEN stand-in\"\n").to_utf8_buffer())
 	var canned: String = project.path_join("import_out.txt")
 	_write(canned, import_out.to_utf8_buffer())
 	OS.set_environment("GODOT", fake)

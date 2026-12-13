@@ -1,0 +1,6 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+TRACK_LOAD unmirrored OK res://assets/tracks/core/test_track/test_track.track.res: 1442 ground triangles, 1 wall shapes, 37 gates, bake_key f09a31be34af5e1c
+TRACK_LOAD mirrored OK res://assets/tracks/core/test_track/test_track.track.res: 1442 ground triangles, 1 wall shapes, 37 gates, bake_key f09a31be34af5e1c
+TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored
+TRACK_BUILD load exit code 0

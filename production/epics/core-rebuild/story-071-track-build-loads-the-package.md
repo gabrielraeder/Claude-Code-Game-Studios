@@ -55,12 +55,14 @@
 
 ## Files
 
-*Expected; /dev-story records the actual list.*
+*Actual (2026-12-13).*
 
-- `tools/track_build.sh`
-- `tools/track_load_check.gd` (+ `.uid`, new): loads one package unmirrored and mirrored and prints one result line
+- `tools/track_build.sh`: step 5, the load after an import PASS (`load_package`; output in `<track_id>.load.log`)
+- `tools/track_load_check.gd` (+ `.uid`, new): loads one package unmirrored and mirrored; prints a line per load and one `TRACK_LOAD RESULT` line
 - `tests/integration/pipeline/track_build_load_test.gd` (+ `.uid`, new)
+- `tests/integration/pipeline/track_loader_test.gd`: its stand-in Godot answers the new load step with a load PASS (story 040's track_build tests)
 - `production/qa/evidence/core-rebuild-story-071/`
+- `production/qa/evidence/core-rebuild-story-042/run_of_record/` (re-run: `tools/track_build.sh` is one of its stamped inputs)
 
 ## QA Test Cases
 
@@ -74,7 +76,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/pipeline/track_build_load_test.gd` -- must exist and pass; run outputs retained in `production/qa/evidence/core-rebuild-story-071/`
-**Status**: [ ] Not yet created
+**Status**: [x] Created: `tests/integration/pipeline/track_build_load_test.gd` (8 tests, all pass; the suite-level native guard failed on story 050's unbuilt native work in progress, see the README); real runs, gates and mutant in `production/qa/evidence/core-rebuild-story-071/` (README.md)
 
 ---
 
