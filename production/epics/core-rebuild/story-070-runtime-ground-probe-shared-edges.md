@@ -96,3 +96,7 @@ Actual (2026-12-13, partial): `tools/probe_edge_sweep.gd` (+ `.uid`, new); `test
 
 - Depends on: `production/epics/core-rebuild/story-067-native-collision-query-port.md`; `production/epics/core-rebuild/story-042-castle-blend-bootstrap.md` (the Castle package, built when `production/epics/core-rebuild/story-069-pipeline-accepted-import-rules.md` unlocks its AC2)
 - Unlocks: none named; a fix, if any, feeds stories 050-055 (Castle driving and bots)
+
+## Scope change (owner, 2026-12-13)
+
+AC2 needs the exact origin of each ground probe ray every tick. The owner approved adding a read-only, debug-only native getter for it (for example on KartBody or RaceSim, debug DLL only, like the other `debug_*` seams). It must not change the simulation or any golden or pinned trace hash. The native files it touches are added to `## Files`.
