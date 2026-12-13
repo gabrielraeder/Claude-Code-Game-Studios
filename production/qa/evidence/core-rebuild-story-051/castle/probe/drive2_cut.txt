@@ -1,0 +1,22 @@
+
+CUT t=301 pos=(9.2,0.23,1.2) lap=1 max=1 gate=0 safe=0 key_next=0 off=false fr=0 flags=8 rej=0 wraps=0 crej=false d=0.21 speed=13.1
+CUT trace t=600 pos=(54.7,1.40,73.8) near=121 gate=24 lap=1 d=121.8 v=26.0 off=false air=0
+CUT t=805 pos=(23.4,0.00,128.5) lap=1 max=1 gate=36 safe=36 key_next=1 off=true fr=0 flags=0 rej=0 wraps=0 crej=false d=192.87 speed=14.8
+CUT t=952 pos=(61.4,-0.00,143.9) lap=1 max=1 gate=51 safe=51 key_next=1 off=false fr=0 flags=0 rej=0 wraps=0 crej=false d=193.33 speed=13.2
+CUT trace t=1200 pos=(106.7,0.17,181.4) near=281 gate=63 lap=1 d=333.9 v=26.0 off=false air=0
+CUT trace t=1800 pos=(-20.8,4.50,234.6) near=529 gate=109 lap=1 d=582.5 v=26.0 off=false air=0
+CUT trace t=2400 pos=(-42.3,8.12,198.1) near=780 gate=155 lap=1 d=833.9 v=25.3 off=false air=0
+CUT trace t=3000 pos=(-61.2,1.81,5.0) near=1021 gate=197 lap=1 d=1074.5 v=24.4 off=false air=0
+CUT t=3169 pos=(9.3,0.23,-0.1) lap=1 max=1 gate=0 safe=0 key_next=0 off=false fr=0 flags=16 rej=1 wraps=1 crej=true d=0.34 speed=26.0
+CUT trace t=3600 pos=(14.5,-0.00,117.5) near=181 gate=34 lap=1 d=182.0 v=14.3 off=false air=0
+CUT t=3659 pos=(23.4,0.00,128.6) lap=1 max=1 gate=36 safe=36 key_next=1 off=true fr=0 flags=0 rej=1 wraps=1 crej=false d=192.92 speed=14.7
+CUT t=3800 pos=(60.4,-0.00,143.6) lap=1 max=1 gate=51 safe=51 key_next=1 off=false fr=0 flags=0 rej=1 wraps=1 crej=false d=193.39 speed=13.7
+CUT trace t=4200 pos=(135.2,5.70,172.1) near=348 gate=75 lap=1 d=401.4 v=25.7 off=false air=0
+CUT trace t=4800 pos=(-84.3,6.92,239.9) near=601 gate=121 lap=1 d=654.5 v=25.9 off=false air=0
+CUT trace t=5400 pos=(-11.3,7.33,146.5) near=848 gate=165 lap=1 d=901.3 v=26.0 off=false air=0
+CUT t=5996 pos=(9.1,0.23,-0.1) lap=1 max=1 gate=0 safe=0 key_next=0 off=false fr=0 flags=16 rej=2 wraps=2 crej=true d=0.13 speed=26.0
+CUT trace t=6000 pos=(10.9,0.25,-0.1) near=1 gate=0 lap=1 d=1.9 v=26.0 off=false air=0
+CUT t=6485 pos=(23.5,0.00,128.3) lap=1 max=1 gate=36 safe=36 key_next=1 off=true fr=0 flags=0 rej=2 wraps=2 crej=false d=192.43 speed=15.5
+CUT trace t=6600 pos=(54.5,-0.00,141.6) near=205 gate=36 lap=1 d=192.4 v=15.3 off=true air=0
+CUT t=6632 pos=(61.6,-0.00,144.0) lap=1 max=1 gate=51 safe=51 key_next=1 off=false fr=0 flags=0 rej=2 wraps=2 crej=false d=192.89 speed=13.2
+CUT END maxdrop=1145.4417 maxover=1144.5667 branch_gates=[]

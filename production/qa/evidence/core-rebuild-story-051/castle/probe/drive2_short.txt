@@ -1,0 +1,27 @@
+
+SHORT t=301 pos=(9.2,0.23,1.2) lap=1 max=1 gate=0 safe=0 key_next=0 off=false fr=0 flags=8 rej=0 wraps=0 crej=false d=0.21 speed=13.1
+SHORT trace t=600 pos=(54.7,1.40,73.8) near=121 gate=24 lap=1 d=121.8 v=26.0 off=false air=0
+SHORT trace t=1200 pos=(81.5,-0.04,142.1) near=237 gate=238 lap=1 d=267.2 v=1.1 off=false air=0
+SHORT trace t=1800 pos=(61.1,6.04,193.2) near=438 gate=90 lap=1 d=481.0 v=25.8 off=false air=0
+SHORT trace t=2400 pos=(-96.2,8.00,185.9) near=672 gate=131 lap=1 d=708.3 v=5.7 off=false air=0
+SHORT trace t=3000 pos=(-98.4,7.93,181.6) near=686 gate=132 lap=1 d=713.1 v=0.5 off=false air=0
+SHORT trace t=3600 pos=(-98.6,7.88,181.1) near=687 gate=132 lap=1 d=713.7 v=0.9 off=false air=0
+SHORT trace t=4200 pos=(-98.7,7.86,180.9) near=687 gate=132 lap=1 d=713.8 v=1.0 off=false air=0
+SHORT trace t=4800 pos=(-98.8,7.83,180.7) near=687 gate=132 lap=1 d=714.1 v=1.3 off=false air=0
+SHORT trace t=5400 pos=(-99.2,7.73,180.0) near=687 gate=133 lap=1 d=714.8 v=2.0 off=false air=0
+SHORT trace t=6000 pos=(-99.3,7.67,179.7) near=687 gate=133 lap=1 d=715.2 v=2.2 off=false air=0
+SHORT trace t=6600 pos=(-99.5,7.62,179.3) near=687 gate=133 lap=1 d=715.6 v=2.4 off=false air=0
+SHORT END maxdrop=0.6138 maxover=0.0000 branch_gates=[224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221]
+SHORTM t=301 pos=(-9.2,0.23,1.2) lap=1 max=1 gate=0 safe=0 key_next=0 off=false fr=0 flags=8 rej=0 wraps=0 crej=false d=0.21 speed=13.1
+SHORTM trace t=600 pos=(-54.7,1.40,73.8) near=121 gate=24 lap=1 d=121.8 v=26.0 off=false air=0
+SHORTM trace t=1200 pos=(-81.5,-0.04,142.1) near=237 gate=238 lap=1 d=267.2 v=1.1 off=false air=0
+SHORTM trace t=1800 pos=(-61.1,6.04,193.2) near=438 gate=90 lap=1 d=481.0 v=25.8 off=false air=0
+SHORTM trace t=2400 pos=(96.2,8.00,185.9) near=672 gate=131 lap=1 d=708.3 v=5.7 off=false air=0
+SHORTM trace t=3000 pos=(98.4,7.93,181.6) near=686 gate=132 lap=1 d=713.1 v=0.7 off=false air=0
+SHORTM trace t=3600 pos=(98.5,7.91,181.4) near=686 gate=132 lap=1 d=713.3 v=0.7 off=false air=0
+SHORTM trace t=4200 pos=(98.5,7.90,181.3) near=686 gate=132 lap=1 d=713.4 v=0.8 off=false air=0
+SHORTM trace t=4800 pos=(98.8,7.84,180.8) near=687 gate=132 lap=1 d=714.0 v=1.2 off=false air=0
+SHORTM trace t=5400 pos=(99.6,7.59,179.2) near=687 gate=133 lap=1 d=715.8 v=2.5 off=false air=0
+SHORTM trace t=6000 pos=(99.7,7.55,178.9) near=687 gate=133 lap=1 d=716.1 v=2.7 off=false air=0
+SHORTM trace t=6600 pos=(100.3,7.38,177.9) near=688 gate=133 lap=1 d=717.3 v=1.2 off=false air=0
+SHORTM END maxdrop=0.6138 maxover=0.0000 branch_gates=[224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221]

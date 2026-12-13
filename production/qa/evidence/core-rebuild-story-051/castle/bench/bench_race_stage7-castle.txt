@@ -1,0 +1,7 @@
+INFO engine=4.8-beta3 (official) debug_build=true os=Windows cpu=AMD Ryzen 7 7800X3D 8-Core Processor cores=16 track=castle_circuit karts=12 warmup_after_go=120 ticks=3600
+INFO dll_target=debug dll_build_hash=4a9a7888d089e20b1de70fc0c14bd8574a08501273abbe57d1362aba86282d73
+PHASE stage7_laps_ranking ticks=3600 p50_us=0.60 p95_us=0.80 max_us=11.10
+PHASE stage3_bodies_and_progress ticks=3600 p50_us=55.60 p95_us=71.40 max_us=565.70
+PHASE stage3_plus_stage7_per_tick ticks=3600 p50_us=56.20 p95_us=72.10 max_us=567.30
+BUDGET stage7_only_p95_us=0.80 stage7_only_within=true
+BUDGET upper_bound_p95_us=72.10 (per-tick stage 3 + stage 7; stage 3 includes body physics) budget_us=150 upper_bound_within=true; lap/progress share alone not separated; net send not built

@@ -30,10 +30,10 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Laps.** An autopilot on Castle Circuit for 3 laps gets `lap` 1, 2, 3, 4, `rejected_crossings = 0` and non-decreasing `distance`; each shortcut driven by a scripted line counts the lap with continuous `distance`; a scripted infield cut earns no lap (`crossing_rejected = true`) (Course Data AC10, AC11, AC12).
+- [x] **Laps.** An autopilot on Castle Circuit for 3 laps gets `lap` 1, 2, 3, 4, `rejected_crossings = 0` and non-decreasing `distance`; each shortcut driven by a scripted line counts the lap with continuous `distance`; a scripted infield cut earns no lap (`crossing_rejected = true`) (Course Data AC10, AC11, AC12).
 - [ ] **Respawn.** Driving off each open edge respawns at the respawn of the last safe gate with `lap` unchanged and `distance` not greater than before; a failed speed-gated jump, where the track has one, respawns on main; the respawn sets the teleport flag (Course Data AC14, AC15; ADR-0001 §8).
-- [ ] **Mirror.** The mirrored Castle Circuit passes AC10-AC12 on the mirrored line, and the cached `CourseData` is byte-for-byte unchanged afterwards (Course Data AC16).
-- [ ] **Ranking in race.** `RaceRanking` (story 033) orders the 12 karts every tick, and the race-logic stage stays inside 0.15 ms p95 (`architecture.md`).
+- [x] **Mirror.** The mirrored Castle Circuit passes AC10-AC12 on the mirrored line, and the cached `CourseData` is byte-for-byte unchanged afterwards (Course Data AC16).
+- [x] **Ranking in race.** `RaceRanking` (story 033) orders the 12 karts every tick, and the race-logic stage stays inside 0.15 ms p95 (`architecture.md`).
 - [ ] **Finish.** *(Added 2026-12-10, scope change under owner delegation; owner decision Q5: 4 laps, POC-style finish.)* With `configure_laps(4)`, a kart crossing the line to complete lap 4 gets a `finish_tick` in `lap_state()`, its driver input is cleared from the next tick and it coasts to a stop under the normal coast drag; bots stop driving; finished karts rank by finish tick ahead of every unfinished kart, same-tick finishes by slot (Lap & Position GDD; ADR-0004 s5 v3.5; ADR-0007 v2.2). The race-end timer and results screen stay with story 057.
 
 ---
@@ -67,6 +67,7 @@
 - `tools/bench_race_stage7.gd` (new, stage-7 benchmark)
 - `production/qa/evidence/core-rebuild-story-051/`
 - Part 2 (d690d51c, 70605269): `native/src/race/race_sim.{h,cpp}` (Fall & Respawn and finish in stage 7, `configure_respawn`, `configure_laps`, `lap_state()`), `native/src/race/race_layout.h` (PROG_FLAG bits), `native/src/kart/kart_body.{h,cpp}` (FROZEN, story 021 carry), `native/src/course/course_runtime.{h,cpp}`, `src/core/race/respawn_tuning.gd` + `assets/data/core/respawn_tuning.tres`, `src/core/race/race_rules.gd` + `assets/data/core/race_rules.tres`, `src/core/race_layout.gd`, `src/race_main.gd`; tests: the suite, `tests/unit/kart/kart_body_platform_test.gd`, `tests/unit/race/race_layout_test.gd`, `tests/unit/race/race_sim_factory_test.gd`; evidence `production/qa/evidence/core-rebuild-story-051/part2/`
+- Castle parts (2026-12-13): `tests/integration/race/castle_laps_respawn_test.gd` (Castle cases replace the 6 skips; helpers take a track), `tests/integration/race/race_autopilot.gd` (`line_through`, open lines, per-sample `speed_cap`), `tools/bench_race_stage7.gd` (`--track=`); evidence `production/qa/evidence/core-rebuild-story-051/castle/`
 - Not written (coordinator decision 2): `src/gameplay/race/lap_and_position.gd`, `src/gameplay/respawn/fall_and_respawn.gd`
 
 ## QA Test Cases
@@ -79,7 +80,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/race/castle_laps_respawn_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-051/`
-**Status**: Created: suite `tests/integration/race/castle_laps_respawn_test.gd` (part 2: 25 cases, 19 run and pass on the debug DLL, 6 skip visibly as Castle-only parts) plus `tests/unit/kart/kart_body_platform_test.gd` (story 021 carry); evidence `production/qa/evidence/core-rebuild-story-051/` (README.md, `revise/`, `part2/` with gates, bench, mutation 9/9, stamp)
+**Status**: Created: suite `tests/integration/race/castle_laps_respawn_test.gd` (part 2: 25 cases, 19 run and pass on the debug DLL, 6 skip visibly as Castle-only parts) plus `tests/unit/kart/kart_body_platform_test.gd` (story 021 carry); evidence `production/qa/evidence/core-rebuild-story-051/` (README.md, `revise/`, `part2/` with gates, bench, mutation 9/9, stamp). Castle parts (2026-12-13): the suite has 31 cases, 30 pass on the debug DLL and 1 skips visibly (driving off Castle's open edge: the edge has a wall lip, finding F1); Castle AC1 (3 laps, 3 branch lines, infield cut), AC2 placed-past-the-edge respawn, the gate-0 wrapped refusal, the speed-gate absence and the 767 face, AC3 mirrored Castle with cache bytes, AC4 12-kart Castle ranking and bench; mutation 4/4; evidence `castle/` (README section "Castle (2026-12-13)")
 
 ---
 

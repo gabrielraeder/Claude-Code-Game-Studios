@@ -84,3 +84,41 @@ Commits: 73062847 (fix: native), 81f038f6 (test + autopilot profile + bench), 51
 - Q5 No finish: lap count per race is not Course Data (TrackDef or Race Flow); no finish until it is decided.
 
 Note: `gates/regression/traces/*.csv` (about 14 MB) stay on disk, not committed (story 050 did not commit traces either); `gates/regression.txt` holds the compare result.
+
+## Castle (2026-12-13)
+Story 050 is Complete and Castle's package builds, so the Castle parts now race on `castle_circuit` explicitly (the suite's
+`TRACK` stays the test track; Castle cases pass `CASTLE`). Debug DLL built from the tree (`castle/bench/build_hash.txt`).
+Suite: `castle/suite/castle_laps_respawn_test.txt`, 31 cases, 0 failures, 1 visible skip.
+Commit: 2d12c21c (test). `stamp.txt` re-stamped from the HEAD blobs after it (the same 7 paths; `race_sim.cpp` in the working tree also holds story 070's uncommitted edits, which the stamp leaves out).
+
+| AC | State | Tests (`tests/integration/race/castle_laps_respawn_test.gd`) and figures |
+|---|---|---|
+| AC1 laps (AC10) | PASS on Castle | `test_castle_autopilot_three_laps_...`: laps [0,1,2,3,4], rejected_crossings 0, invalid_wraps 0, key groups present (9), distance drop 0.0 from the first line crossing on; 8589 ticks |
+| AC1 shortcuts (AC11) | PASS on Castle | `test_each_shortcut_driven_by_a_scripted_line_counts_the_lap`: drawbridge, secret_passage, village_lane, one lap each on `RaceAutopilot.line_through`: laps [0,1,2], no refusal, largest one-tick distance change 0.77 / 0.77 / 0.87 m (bound 2.0), closest pass to the branch's middle sample 0.24 / 0.56 / 0.23 m (12.6-22.5 m from main) |
+| AC1 infield cut (AC12) | PASS on Castle | `test_scripted_infield_cut_earns_no_lap`: main 0..180, across to 14 m beside drawbridge sample 64, drawbridge, main; 147 off-course ticks; at the line PROG_FLAG_CROSSING_REFUSED (16), `is_crossing_rejected()` true, lap and max_lap stay 1, rejected_crossings 1 |
+| AC2 drive off the open edge (AC14) | OPEN on Castle, skipped visibly | `test_castle_driving_off_the_open_edge_...` (skip, reason in the test). Castle's only OPEN_EDGE span, main left 735..758, has edge flags WALL\|DROP: `course_builder.gd` `_scan_side` finds no ground at 11 m just before the wall at about 11.07 m, and the mesh has a lip there. A kart driven at it at 26 m/s, at shallow and steep angles, is held on the lip at y=10.62 for 1400+ ticks (`castle/probe/drive2_edge.txt`, `wall.txt`, `ground.txt`, `open.txt`). The only physically open spot found is secret_passage left sample 19 (one sample, 13.4 m drop), which the data does not mark. Finding for stories 042/069 (data, not native) |
+| AC2 respawn from past that edge | PASS on Castle | `test_castle_kart_past_the_open_edge_lip_respawns_...`: placed 13 m left of main 745 (past the lip, over the drop): fall at +51 ticks, respawn after N_delay at the respawn of safe gate 138 (s 743.3 <= 745), lap unchanged, distance not greater, teleported on the respawn tick only, F4 speed |
+| AC2 failed speed-gated jump (AC15) | N/A on Castle, asserted | `test_castle_has_no_speed_gated_jump_...`: 4 routes, every min_speed and min_boost 0, 0 areas: Castle has no speed-gated jump |
+| story 032 note (gate-0 wrapped respawn) | PASS on Castle | `test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event`: placed 5 m under the road at distance 2 m after lap 1 (safe gate 0), respawn behind the line with wrapped_pending 1 and the teleport flag, next crossing flagged REFUSED_WRAP (32) and never 16, no lap, label cleared; the following crossing counts lap 2; rejected_crossings 1, invalid_wraps 1 |
+| 767 face (coordinator probe) | reported, asserted | `test_castle_kart_driven_at_the_walled_face_at_main_767_...`: data flags it WALL (no DROP). A kart driven at it from main 764 sits against the face at (-86.55, 9.14, 150.66), lateral 7.7 of half 8, moving 0.0 m over the last 60 ticks, never below the road, no fall, no respawn, lap unchanged. SNAP_SPEED reads 25.8 m/s while it is pinned (drive speed, not motion). The regression `mesh.slope` FAIL at main 767 is this face |
+| AC3 mirror (AC16) | PASS on Castle | `test_castle_mirrored_three_laps_...` (laps [0,1,2,3,4], cached CourseData byte-for-byte unchanged, same package and course objects), `test_mirrored_shortcut_counts_the_lap` (3 branches, cache bytes unchanged), `test_mirrored_infield_cut_earns_no_lap` (the `CourseData.mirror_pose` reflection of the plain cut line; refused, 16) |
+| AC4 ranking (12 karts) | PASS on Castle | `test_castle_ranking_orders_the_twelve_karts_every_tick`: published ranks equal KartRanking every tick for 900 ticks after GO; lead changes. Grid: row order [1,0,3,2,...] (see findings) |
+| AC4 budget | PASS as an upper bound | `castle/bench/bench_race_stage7-castle.txt` (`--track=castle_circuit`, 12 karts, 3600 ticks): stage 7 p95 0.80 us; stage 3 + stage 7 p95 72.1 us <= 150 us (stage 3 holds body physics) |
+| AC5 bots stop at finish | OPEN | waits on story 054 (bots do not drive yet) |
+
+Findings (for the coordinator; nothing changed for them):
+- F1 Castle open edge: SPAN_OPEN_EDGE is made from any DROP flag, including a drop just beyond a wall (main left 735..758, WALL\|DROP). Either the builder should not mark a walled drop as an open edge, or the lip is unintended. Pipeline/data, stories 042/069.
+- F2 Castle grid: rows are side by side (slots 0 and 1 at z +2.5 / -2.5, same x), and their distances differ by 1 um (-5.997037 vs -5.997036), so slot 1 ranks P1 on the grid. Whether a row ties to slot order (for example a quantised distance in KartRanking) is a ranking design question (story 033 / 057).
+- F3 Castle grid slope: the grid slopes up about 0.6 degrees forward; after GO the kart rolls back about 5 um a tick before the drive builds (`castle/probe/drop.txt`), so PROG_DISTANCE falls by 5 um before the line. The AC10 check is non-decreasing from the first line crossing on; the test track still asserts no drop at all.
+
+Mutation (`castle/mutation/results.txt`, script `run.sh` + `mutate.py`; backups of the current files, restored and checked with cmp, DLL rebuilt from the restored tree and `--check` 0): 4/4 killed.
+- C1 key groups ignored at the line (`course_tables.cpp`): killed by both infield-cut tests and the wrapped test.
+- C2 wrapped refusal labelled 16 (`race_sim.cpp`): killed by the wrapped test.
+- C3 mirror writes the cached poses (`course_data.gd mirror_poses`): killed by both cache-bytes tests, the mirrored shortcut test and the wrapped test.
+- C4 rank written as order (`race_sim.cpp`): killed by both 12-kart ranking tests and the lap-over-distance test.
+
+Gates (`castle/gates/exits.txt`, script `gates.sh`, one lock): parse 0; build_native --check 0; core_greps 0; native_exit_safety 0; unit 1659/0 (golden-hash test PASSED); integration race 67/0 (1 skip: the open-edge drive-off), course 56/0, kart 9/0, networking 27/0, drive_test 9/0, pipeline 167/0; `PORT=24690 tools/regression.sh` 10/11, the one FAIL `track_check_mesh castle_circuit` = `mesh.slope route main sample 767` (expected), trace compare vs golden PASS (49451054...26 unchanged). Logs trimmed (ANSI and STARTED lines removed); full logs and the regression traces stay in the session scratch.
+
+Probes (`castle/probe/`): branch lines (`branch_sp.txt`: secret passage jams at look-ahead 10; look-ahead 5 under 12 m/s drives it), cut (`drive2_cut.txt`), edge drives (`drive2_edge.txt`), grid and roll-back (`drop.txt`), wall, ground and physical-openness surveys.
+
+Files: `tests/integration/race/castle_laps_respawn_test.gd`, `tests/integration/race/race_autopilot.gd` (`line_through`, open lines, per-sample `speed_cap`), `tools/bench_race_stage7.gd` (`--track=`).

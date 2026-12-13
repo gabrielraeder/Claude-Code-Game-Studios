@@ -1,7 +1,7 @@
-Reviewed-Content-Hash: native/src/race/race_sim.cpp 985f78d438b13335d679602bb24a4cdcb3f1d52a
-Reviewed-Content-Hash: native/src/race/race_sim.h b70a1b3838aa7c4834ac5d17812b0e708528606f
-Reviewed-Content-Hash: native/src/race/race_layout.h 2f536dee185844c642b7fb519c02a800e72e4648
-Reviewed-Content-Hash: tests/integration/race/castle_laps_respawn_test.gd 9525e18eab92f632154465f6e9d03dc3a95b8b2e
-Reviewed-Content-Hash: tests/integration/race/race_autopilot.gd ecf7d7efd458822120730779e0bf808d3ee36cd8
-Reviewed-Content-Hash: tests/unit/race/race_sim_factory_test.gd 088f771f1119fc534c5b3c4949ad751dfd9de4bf
-Reviewed-Content-Hash: tools/bench_race_stage7.gd e2da5a9d0afca3885c013ba1754eaf8585661d38
+Reviewed-Content-Hash: native/src/race/race_sim.cpp fa52f9d223b60e98955d8e6240231fae967ed1e9
+Reviewed-Content-Hash: native/src/race/race_sim.h ce1a018570e79181a141f196be10ca22665319d5
+Reviewed-Content-Hash: native/src/race/race_layout.h 7d30d24000b208e51d92e074aba32f0b34ce0837
+Reviewed-Content-Hash: tests/integration/race/castle_laps_respawn_test.gd d3c51df6fc7be1e4c1432d9cd3695bc68c19e13f
+Reviewed-Content-Hash: tests/integration/race/race_autopilot.gd 34cd9f28bb85c372335140bb7b466f35908c15fc
+Reviewed-Content-Hash: tests/unit/race/race_sim_factory_test.gd 823d03f53b3825d043a2c2fa7c1891629354f94f
+Reviewed-Content-Hash: tools/bench_race_stage7.gd 1fd2bc792b2d38781dfe2dafd34d469143c2bd97

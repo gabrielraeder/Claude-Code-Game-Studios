@@ -1,0 +1,34 @@
+applied C1_key_groups_ignored_at_the_line to native/src/course/course_tables.cpp
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance PASSED 260ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_each_shortcut_driven_by_a_scripted_line_counts_the_lap PASSED 772ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_scripted_infield_cut_earns_no_lap FAILED 276ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_castle_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance PASSED 490ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_castle_has_no_speed_gated_jump_so_the_failed_jump_case_has_nothing_to_drive PASSED 13ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_refused_crossing_after_the_gate_0_wrapped_respawn_is_not_a_cheat_event FAILED 559ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged PASSED 235ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_run_really_drives_the_reflected_line PASSED 124ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_shortcut_counts_the_lap PASSED 939ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_infield_cut_earns_no_lap FAILED 296ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_castle_mirrored_three_laps_pass_ac10_and_leave_the_cached_course_byte_for_byte_unchanged PASSED 525ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_ranking_orders_the_twelve_karts_every_tick PASSED 127ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_remote_slot_lap_comes_from_its_drawn_pose_progress_and_ranks_by_it PASSED 59ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_higher_lap_ranks_first_when_its_distance_is_smaller PASSED 24ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_course_race_of_thirteen_slots_is_refused PASSED 57ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_race_logic_stage_p95_stays_under_the_gross_ceiling PASSED 95ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag PASSED 61ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn PASSED 62ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_airtime_off_course_over_fall_respawn_time_starts_the_fall PASSED 63ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_depth_trigger_runs_only_off_course PASSED 45ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport PASSED 63ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_kart_already_below_fall_floor_y_holds_its_height_while_falling PASSED 61ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn PASSED 82ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_prog_flag_bits_are_one_tick_edges PASSED 400ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop PASSED 588ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap PASSED 185ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key PASSED 58ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_castle_driving_off_the_open_edge_respawns_at_the_last_safe_gate PASSED 0ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_castle_kart_past_the_open_edge_lip_respawns_at_the_last_safe_gate_with_the_teleport_flag PASSED 248ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_castle_kart_driven_at_the_walled_face_at_main_767_is_held_without_a_fall PASSED 304ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_castle_ranking_orders_the_twelve_karts_every_tick PASSED 226ms
+Statistics: 31 test cases | 0 errors | 14 failures | 0 flaky | 1 skipped | 0 orphans | FAILED 8s 577ms
+Overall Summary: 31 test cases | 0 errors | 14 failures | 0 flaky | 1 skipped | 0 orphans |
