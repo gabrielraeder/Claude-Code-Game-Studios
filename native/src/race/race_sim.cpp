@@ -2006,11 +2006,15 @@ Dictionary RaceSim::debug_probe_rays(int64_t p_slot) const {
 	PackedVector3Array points;
 	PackedByteArray hit;
 	PackedByteArray valid;
+	PackedByteArray retried;
+	PackedVector3Array used;
 	for (int i = 0; i < r.count; i++) {
 		origins.push_back(r.origin[i]);
 		points.push_back(r.point[i]);
 		hit.push_back(r.hit[i] ? 1 : 0);
 		valid.push_back(r.valid[i] ? 1 : 0);
+		retried.push_back(r.retried[i] ? 1 : 0);
+		used.push_back(r.used[i]);
 	}
 	out["tick"] = r.tick;
 	out["fresh"] = r.tick == body.get_tick();
@@ -2021,6 +2025,8 @@ Dictionary RaceSim::debug_probe_rays(int64_t p_slot) const {
 	out["hit"] = hit;
 	out["valid"] = valid;
 	out["points"] = points;
+	out["retried"] = retried;
+	out["used"] = used;
 #endif
 	return out;
 }

@@ -86,6 +86,8 @@ struct KartConfigParams {
 	double max_depenetration_per_tick = 0.0;
 	double broadphase_margin = 0.0;
 	double bot_push_mult = 0.0;
+	/// Offset (m) of the four retry casts after a ground-ray miss (ADR-0003 v7 sections 5 and 10). Finite and > 0.
+	double ground_ray_retry_offset_m = 0.0;
 };
 
 /// Checks a packed vehicle (VehicleStats.pack_native()): unknown keys, every key and Variant type, finite values and
@@ -98,7 +100,7 @@ struct KartConfigParams {
 godot::String parse_vehicle(const godot::Dictionary &p_packed, VehicleParams *r_out);
 
 /// Checks a packed KartPhysicsConfig the same way (slide_max_sweeps 1 to MAX_SLIDE_SWEEPS, wall_skin > 0,
-/// max_depenetration_per_tick > 0, broadphase_margin >= 0, bot_push_mult in [0, 1]). Load-time only.
+/// max_depenetration_per_tick > 0, broadphase_margin >= 0, bot_push_mult in [0, 1], ground_ray_retry_offset_m finite and > 0). Load-time only.
 godot::String parse_config(const godot::Dictionary &p_packed, KartConfigParams *r_out);
 
 } // namespace kart

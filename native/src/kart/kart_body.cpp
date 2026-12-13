@@ -572,6 +572,12 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
 	const double max_dist = vehicle.probe_lift + vehicle.air_takeoff_gap + vehicle.ride_snap_margin;
 	const Vector3 dir = -up;
 	const int count = (int)vehicle.ground_probe_points.size();
+	// ADR-0003 v7 section 5: the retry offsets after a miss, body +right, -right, +forward, -forward in that order (the pose's
+	// columns are right, up and back).
+	const Vector3 right = p_pose.get_column(0);
+	const Vector3 forward = -p_pose.get_column(2);
+	const real_t retry_offset = (real_t)config.ground_ray_retry_offset_m;
+	const Vector3 retry_offsets[GROUND_RETRY_CASTS] = { right * retry_offset, -right * retry_offset, forward * retry_offset, -forward * retry_offset };
 #ifdef DEBUG_ENABLED
 	// Story 070 (debug DLL only): the write-only ray record for RaceSim.debug_probe_rays; nothing in the step reads it.
 	debug_rays.tick = tick + 1;
@@ -594,12 +600,45 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
 #ifdef DEBUG_ENABLED
 		debug_rays.origin[i] = origin;
 		debug_rays.hit[i] = hit;
-		debug_rays.valid[i] = hit_valid[i];
 		debug_rays.point[i] = hit ? hits[i]->point : Vector3();
+		debug_rays.retried[i] = !hit_valid[i];
+#endif
+		// ADR-0003 v7 section 5 "Retry on a miss": only a ray with no usable hit is retried; a hit is never retried.
+		if (!hit_valid[i]) {
+			hit_valid[i] = retry_ground_ray(p_query, i, origin, dir, max_dist, p_t, retry_offsets);
+		}
+#ifdef DEBUG_ENABLED
+		debug_rays.valid[i] = hit_valid[i];
+		debug_rays.used[i] = hit_valid[i] ? hits[i]->point : Vector3();
 #endif
 		valid += hit_valid[i] ? 1 : 0;
 	}
 	return valid;
+}
+
+bool KartBody::retry_ground_ray(CollisionQuery &p_query, int p_ray, const Vector3 &p_origin, const Vector3 &p_dir, double p_max_dist, double p_t, const Vector3 *p_offsets) {
+	bool found = false;
+	real_t best = 0.0;
+	for (int k = 0; k < GROUND_RETRY_CASTS; k++) {
+		bool hit = false;
+		{
+			CollisionStamp stamp(collision_usec, collision_calls);
+			hit = p_query.cast_ground(cursor, p_origin + p_offsets[k], p_dir, p_max_dist, p_t, retry_hit);
+		}
+		if (!hit || retry_hit->surface_id == dogworks::SURFACE_NONE) {
+			continue;
+		}
+		const real_t height = retry_hit->point.dot(up);
+		// The highest along up; strict greater keeps the earlier offset on a tie.
+		if (!found || height > best) {
+			found = true;
+			best = height;
+			const Ref<GroundHit> previous = hits[p_ray];
+			hits[p_ray] = retry_hit;
+			retry_hit = previous;
+		}
+	}
+	return found;
 }
 
 void KartBody::measure_contact(GroundContact &r_c) const {
@@ -1100,6 +1139,7 @@ Ref<KartBody> KartBody::create(const Dictionary &p_packed) {
 	for (int i = 0; i < dk::MAX_RAYS; i++) {
 		body->hits[i].instantiate();
 	}
+	body->retry_hit.instantiate();
 	body->wall_hit.instantiate();
 	// The wall attribute table, identity (the WallAttr defaults) for every id until set_wall_attrs() fills it.
 	body->wall_scrape_mult.assign((size_t)dogworks::MAX_ID + 1, 1.0);
@@ -1266,6 +1306,7 @@ void KartBody::dispose() {
 		hits[i].unref();
 		hit_valid[i] = false;
 	}
+	retry_hit.unref();
 }
 
 #define KB_GUARD(m_name, m_ret) ERR_FAIL_COND_V_MSG(!built, m_ret, "KartBody." m_name ": the object is not built (use KartBody.create)")

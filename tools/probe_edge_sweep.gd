@@ -157,10 +157,14 @@ static func diff_rays(query: Object, cursor: QueryCursor, hit: GroundHit, tick: 
 	var raw: PackedByteArray = rays["hit"]
 	var valid: PackedByteArray = rays["valid"]
 	var points: PackedVector3Array = rays["points"]
+	# ADR-0003 v7: the hit point the kart uses (a retry's after a first-ray miss); a record without it is a pre-v7 one.
+	var used: PackedVector3Array = rays.get("used", PackedVector3Array())
 	for p in origins.size():
 		var res: PackedFloat64Array = classify(query, cursor, hit, origins[p], dir, max_dist, off, step, t)
 		var raw_h: float = float(points[p].dot(up)) if raw[p] != 0 else NAN
-		var kart: float = raw_h if valid[p] != 0 else NAN
+		var kart: float = NAN
+		if valid[p] != 0:
+			kart = float(used[p].dot(up)) if p < used.size() else raw_h
 		var recast: float = res[0]
 		var top: float = res[1]
 		var entry: Dictionary = {"tick": tick, "slot": slot, "probe": p, "origin": origins[p], "kart": kart, "recast": recast, "top": top}

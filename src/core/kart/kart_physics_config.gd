@@ -23,10 +23,14 @@ const MAX_SLIDE_SWEEPS: int = 3
 ## Push multiplier when the kart is a bot and the other is not: bots push humans less. In [0, 1].
 ## Forked from the frozen NetConfig (assets/data/net/net_config.tres).
 @export var bot_push_mult: float = 0.35
+## Offset (meters) of the four retry rays cast after a ground ray gets no usable hit, along the body's +right, -right,
+## +forward and -forward axes (ADR-0003 v7 sections 5 and 10, story 070). Finite and > 0. A numeric guard, not tuning: far
+## above the float32 step at track coordinates, far below a real step.
+@export var ground_ray_retry_offset_m: float = 0.001
 
 
 ## Plain data for the native core (ADR-0007 section 2): schema_version, slide_max_sweeps (int), then
-## wall_skin, max_depenetration_per_tick, broadphase_margin, bot_push_mult (float), in that order.
+## wall_skin, max_depenetration_per_tick, broadphase_margin, bot_push_mult, ground_ray_retry_offset_m (float), in that order.
 ## The native KartDataCheck.validate_config checks every key and type.
 func pack_native() -> Dictionary:
 	return {
@@ -36,6 +40,7 @@ func pack_native() -> Dictionary:
 		"max_depenetration_per_tick": max_depenetration_per_tick,
 		"broadphase_margin": broadphase_margin,
 		"bot_push_mult": bot_push_mult,
+		"ground_ray_retry_offset_m": ground_ray_retry_offset_m,
 	}
 
 
@@ -52,4 +57,6 @@ func layout_error() -> String:
 		return "broadphase_margin is %s (must be finite and >= 0)" % broadphase_margin
 	if not (bot_push_mult >= 0.0 and bot_push_mult <= 1.0):
 		return "bot_push_mult is %s (must be in [0, 1])" % bot_push_mult
+	if not (is_finite(ground_ray_retry_offset_m) and ground_ray_retry_offset_m > 0.0):
+		return "ground_ray_retry_offset_m is %s (must be finite and > 0)" % ground_ray_retry_offset_m
 	return ""

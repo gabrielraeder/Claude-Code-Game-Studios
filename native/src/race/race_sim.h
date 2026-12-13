@@ -328,7 +328,7 @@ public:
 	/// body tick that step published), "fresh" (bool, that tick is the body's current tick: the last step cast these rays),
 	/// "dir" (Vector3, -up at the cast), "max_dist" (float), "t" (float, the pose time passed to cast_ground), "origins"
 	/// (PackedVector3Array, one per ground probe), "hit" (PackedByteArray, cast_ground's return), "valid" (PackedByteArray,
-	/// the kart's use: a hit with a usable surface), "points" (PackedVector3Array, zero without a hit). Empty Dictionary for a
+	/// the kart's use: a hit with a usable surface), "points" (PackedVector3Array, the first ray's hit point, zero without a hit), "retried" (PackedByteArray, 1 when the four ADR-0003 v7 retry casts ran), "used" (PackedVector3Array, the hit point the kart uses: the first ray's or the highest retry's, zero without a usable hit). Empty Dictionary for a
 	/// slot with no body or before its first cast. Allocates: tests only. Never changes the simulation.
 	/// Example (tests/ only):
 	///     var rays: Dictionary = sim.debug_probe_rays(0)

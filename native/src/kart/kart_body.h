@@ -323,6 +323,10 @@ public:
 		bool hit[dogworks::kart::MAX_RAYS] = { false, false, false, false };
 		bool valid[dogworks::kart::MAX_RAYS] = { false, false, false, false };
 		Vector3 point[dogworks::kart::MAX_RAYS];
+		/// Per ray (ADR-0003 v7 section 5): whether the four retry casts ran (the first ray gave no usable hit), and the hit point
+		/// the kart uses (the first ray's, or the highest retry's; zero when the probe has no usable hit).
+		bool retried[dogworks::kart::MAX_RAYS] = { false, false, false, false };
+		Vector3 used[dogworks::kart::MAX_RAYS];
 	};
 	/// Not bound: read by `RaceSim::debug_probe_rays` (the bound seam). Example (C++, debug DLL):
 	///     const KartBody::DebugRayRecord &r = body->debug_ray_record();  // r.origin[0] is ray 0's cast origin
@@ -510,6 +514,14 @@ private:
 	void land(const GroundContact &p_c);
 	/// Casts the ground rays from the pose `p_pose` into the scratch arrays. Returns the hit count.
 	int cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t);
+	/// Retry casts after a ground-ray miss (ADR-0003 v7 section 5 "Retry on a miss").
+	static constexpr int GROUND_RETRY_CASTS = 4;
+	/// Casts ray `p_ray` again from `p_origin` plus each of the GROUND_RETRY_CASTS `p_offsets` (body +right, -right, +forward,
+	/// -forward times ground_ray_retry_offset_m, in that order) along `p_dir`, `p_max_dist` long at pose time `p_t`, and leaves
+	/// the highest usable hit along up in `hits[p_ray]`; a tie keeps the earlier offset. Returns whether any retry gave a usable
+	/// hit (false leaves the probe without contact, as before v7). Per tick: no allocation, no state but `hits` and `retry_hit`.
+	/// Example (inside cast_rays): `hit_valid[i] = retry_ground_ray(p_query, i, origin, dir, max_dist, p_t, retry_offsets);`
+	bool retry_ground_ray(CollisionQuery &p_query, int p_ray, const Vector3 &p_origin, const Vector3 &p_dir, double p_max_dist, double p_t, const Vector3 *p_offsets);
 	/// Platform carry (story 021; ADR-0003 section 9, GDD 3.1.12). Called at the start of a step of a kart grounded on a mover
 	/// (support_id != 0): with D = mover_pose(support, t) x mover_pose(support, t - SIM_DT)^-1, evaluated in double, it stores
 	/// D x position - position in `carry` (the caller adds it to the swept motion), and turns `r_heading`, `last_heading`,
@@ -529,6 +541,9 @@ private:
 	dogworks::kart::KartConfigParams config;
 	Ref<QueryCursor> cursor;
 	Ref<GroundHit> hits[dogworks::kart::MAX_RAYS];
+	/// Story 070 (ADR-0003 v7 section 5): the scratch hit of the retry casts after a ground-ray miss. Built with `hits`; a retry
+	/// that is the best so far swaps it with the probe's hit (Ref copies, no allocation per tick).
+	Ref<GroundHit> retry_hit;
 	Ref<WallHit> wall_hit;
 	bool hit_valid[dogworks::kart::MAX_RAYS] = { false, false, false, false };
 

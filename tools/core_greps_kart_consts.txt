@@ -38,6 +38,7 @@ INTENT_ROW_STRIDE              # bound intent row width; kart_body.h
 WALL_ATTR_ROW_STRIDE           # wall attribute table row width; kart_body.h
 BUMP_PAIR_SLOTS                # pair memory capacity (static_asserted); story 023
 MAX_RAYS                       # member array size (= MAX_PROBE_POINTS); kart_body.h
+GROUND_RETRY_CASTS             # design rule: the four retry casts after a ground-ray miss (ADR-0003 v7 section 5, story 070); kart_body.h
 CONTACT_MAX_KARTS              # solver capacity; kart_contact_solver.h
 CONTACT_MAX_EVENTS             # one event per pair; story 023
 KART_INTENT_FIELD_COUNT        # KartIntent field count; kart_intent.h

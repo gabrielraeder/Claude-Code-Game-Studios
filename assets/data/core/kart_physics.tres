@@ -9,3 +9,4 @@ wall_skin = 0.02
 max_depenetration_per_tick = 0.25
 broadphase_margin = 2.0
 bot_push_mult = 0.35
+ground_ray_retry_offset_m = 0.001

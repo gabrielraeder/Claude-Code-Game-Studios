@@ -63,7 +63,7 @@ bool is_known_vehicle_key(const String &p_key) {
 }
 
 bool is_known_config_key(const String &p_key) {
-	return p_key == "schema_version" || p_key == "slide_max_sweeps" || p_key == "wall_skin" || p_key == "max_depenetration_per_tick" || p_key == "broadphase_margin" || p_key == "bot_push_mult";
+	return p_key == "schema_version" || p_key == "slide_max_sweeps" || p_key == "wall_skin" || p_key == "max_depenetration_per_tick" || p_key == "broadphase_margin" || p_key == "bot_push_mult" || p_key == "ground_ray_retry_offset_m";
 }
 
 /// Copies a PackedFloat32Array into doubles; returns the message for the first non-finite entry, "" when all are finite.
@@ -305,7 +305,7 @@ String parse_config(const Dictionary &p_packed, KartConfigParams *r_out) {
 	if (!problem.is_empty()) {
 		return problem;
 	}
-	const char *float_keys[] = { "wall_skin", "max_depenetration_per_tick", "broadphase_margin", "bot_push_mult" };
+	const char *float_keys[] = { "wall_skin", "max_depenetration_per_tick", "broadphase_margin", "bot_push_mult", "ground_ray_retry_offset_m" };
 	for (const char *k : float_keys) {
 		problem = check_key(p_packed, where, k, Variant::FLOAT);
 		if (!problem.is_empty()) {
@@ -318,6 +318,7 @@ String parse_config(const Dictionary &p_packed, KartConfigParams *r_out) {
 	out.max_depenetration_per_tick = p_packed["max_depenetration_per_tick"];
 	out.broadphase_margin = p_packed["broadphase_margin"];
 	out.bot_push_mult = p_packed["bot_push_mult"];
+	out.ground_ray_retry_offset_m = p_packed["ground_ray_retry_offset_m"];
 	if (out.slide_max_sweeps < 1 || out.slide_max_sweeps > MAX_SLIDE_SWEEPS) {
 		return where + String(" key 'slide_max_sweeps' is ") + inum(out.slide_max_sweeps) + ", expected 1 to " + inum(MAX_SLIDE_SWEEPS);
 	}
@@ -332,6 +333,9 @@ String parse_config(const Dictionary &p_packed, KartConfigParams *r_out) {
 	}
 	if (!(out.bot_push_mult >= 0.0 && out.bot_push_mult <= 1.0)) {
 		return where + String(" key 'bot_push_mult' is ") + num(out.bot_push_mult) + String(" (must be in [0, 1])");
+	}
+	if (!(out.ground_ray_retry_offset_m > 0.0) || !std::isfinite(out.ground_ray_retry_offset_m)) {
+		return where + String(" key 'ground_ray_retry_offset_m' is ") + num(out.ground_ray_retry_offset_m) + String(" (must be finite and > 0)");
 	}
 	if (r_out != nullptr) {
 		*r_out = out;
