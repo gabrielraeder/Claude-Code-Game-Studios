@@ -166,6 +166,8 @@ func _run_build(project: String) -> Dictionary:
 		fail("TRACK_PROJECT is not the scratch project: the script would run on the repository")
 		return {"code": -1, "lines": PackedStringArray(), "log": ""}
 	assert_str(Tools.console_godot()).is_not_empty()
+	if Tools.console_godot().is_empty():
+		return {"code": -1, "lines": PackedStringArray(), "log": "", "log_path": ""}  # the assert above failed the test
 	var r: Dictionary = Tools.run(Tools.git_bash(), [ProjectSettings.globalize_path(TRACK_BUILD), TF.TRACK_ID, "--skip-export"], SCRIPT_TIMEOUT_MS)
 	assert_bool(r["timed_out"]).override_failure_message(str(r["error"])).is_false()
 	var log_path: String = project.path_join("logs").path_join(TF.TRACK_ID + ".load.log")
@@ -276,6 +278,8 @@ func test_ac2_only_an_anchored_load_result_line_decides() -> void:
 ## Bad usage of the tool itself (a child Godot on this project): exit 2 and one RESULT FAIL line.
 func test_ac2_the_check_exits_2_on_bad_usage() -> void:
 	assert_str(Tools.console_godot()).is_not_empty()
+	if Tools.console_godot().is_empty():
+		return  # no console Godot to run as a child: the assert above already failed the test
 	var base: PackedStringArray = ["--headless", "--path", ProjectSettings.globalize_path("res://"), "-s", "res://tools/track_load_check.gd", "--"]
 	for case_args: Array in [[["--bogus=1"], "TRACK_LOAD RESULT FAIL : unknown argument --bogus=1"], [[], "TRACK_LOAD RESULT FAIL : no track id"]]:
 		var args: PackedStringArray = base.duplicate()

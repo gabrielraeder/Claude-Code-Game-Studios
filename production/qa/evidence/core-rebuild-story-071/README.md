@@ -81,3 +81,23 @@ files and `bash -n` exit 0 for the two .sh files; `track_build_load_test.gd` 10/
 (castle_bootstrap and castle_import_rules pass on the re-run 042 files); unit 1652/1652 exit 0. These replace the
 stale-DLL runs above (`suites/unit.txt`, `suites/pipeline.txt`). The coordinator's `suites/unit_rerun.txt` and
 `suites/pipeline_rerun.txt` are not committed (the latter ran mid-edit and is invalid).
+
+## Review fixes, round 2 (2026-12-13)
+
+LP APPROVE, QL ADEQUATE; three advisories closed.
+
+- **The mtimes of `mutation/m*.txt` and `suites/*_review.txt` (05:15:09-11, alphabetical).** I rewrote them by hand
+  after the runs: a `sed -i 's/\x1b\[[0-9;?]*[A-Za-z]//g; s/\x1b//g'` loop over `mutation/*.txt` and
+  `suites/*_review.txt`. `gates.sh`'s own `strip` removes only `ESC[...m`, so other escape sequences from the gdUnit
+  console were still in the logs. That loop removed ANSI escape bytes and nothing else. `sed -i` rewrites every file it
+  is given, in glob (alphabetical) order, changed or not. The test results in them are unchanged. The `review2` step of
+  `gates.sh` now strips in the same step.
+- **`track_build_load_test.gd`:** `test_ac2_the_check_exits_2_on_bad_usage` returns right after the failed assert
+  when there is no console Godot; `_run_build` does the same (it would also have started the stand-in with an empty
+  `REAL_GODOT`).
+- **`tools/track_load_check.gd`:** the OK line prints `side` (after the guard it always equals the loaded side); the
+  `mirrored=<bool>` field stays the observed `LoadedTrack.mirrored`. The output text is unchanged.
+- `tools/track_load_check.gd` is not in `INPUT_GLOBS` (`tools/legacy_blend_compare.gd`), so story 042's run of record
+  stays current and was not re-run.
+- Under one lock (`gates.sh review2`): parse ok for the three .gd files and `bash -n` exit 0 (`suites/parse_review2.txt`);
+  `track_build_load_test.gd` 10/10 exit 0; pipeline 167/167 exit 0 (`suites/*_review2.txt`).

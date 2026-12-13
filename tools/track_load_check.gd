@@ -10,8 +10,9 @@ extends SceneTree
 ##   "TRACK_LOAD RESULT PASS <track_id>: loads unmirrored and mirrored"
 ##   "TRACK_LOAD RESULT FAIL <track_id>: <side>: <the loader's problem>"
 ## Exit 0 pass, 1 refused, 2 bad usage. The verdict of the build is track_build.sh's (it reads the RESULT line
-## and the exit code). The OK line's side and its mirrored= field are the loaded track's own LoadedTrack.mirrored, not
-## the side asked for; a load that comes back with the other side is a refusal (story 071 review, mutant M4).
+## and the exit code). The OK line's mirrored= field is the loaded track's own LoadedTrack.mirrored (observed, not the
+## side asked for); a load that comes back with the other side is a refusal, so an OK line's side and its mirrored=
+## always agree (story 071 review, mutant M4).
 
 const _Loader = preload("res://src/pipeline/track_loader.gd")
 const _Loaded = preload("res://src/pipeline/loaded_track.gd")
@@ -70,7 +71,7 @@ static func check(track_id: StringName, loader: _Loader) -> PackedStringArray:
 			loaded.dispose()
 			return lines
 		lines.append("TRACK_LOAD %s OK %s: %d ground triangles, %d wall shapes, %d gates, bake_key %s, mirrored=%s" % [
-				"mirrored" if loaded.mirrored else "unmirrored", loaded.package_path, loaded.collision.ground_triangle_count(),
+				side, loaded.package_path, loaded.collision.ground_triangle_count(),
 				loaded.collision.wall_faces.size(), loaded.course.gate_count(), loaded.package.bake_key.left(16), loaded.mirrored])
 	loaded.dispose()
 	lines.append(RESULT_PREFIX + "PASS %s: loads unmirrored and mirrored" % track_id)

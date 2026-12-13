@@ -110,4 +110,20 @@ if [ "$WHAT" = review ]; then
 	unlock
 	for f in "$E"/suites/*_review.txt; do trim "$f"; done
 fi
+# review2 (story 071 review round 2): parse, the story's suite and the pipeline suite under one lock, stripped in the
+# same step (the round-1 logs were stripped afterwards by hand, which is what rewrote their mtimes).
+if [ "$WHAT" = review2 ]; then
+	mkdir -p "$E/suites"
+	lock
+	: > "$E/suites/parse_review2.txt"
+	for f in $CHANGED_GD; do
+		"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- "res://$f" 2>&1 | strip | grep -E "^(ok|ERROR|SCRIPT ERROR|FAIL|PARSE)" >> "$E/suites/parse_review2.txt"
+		echo "parse $f exit ${PIPESTATUS[0]}" >> "$E/suites/parse_review2.txt"
+	done
+	for f in $CHANGED_SH; do bash -n "$f"; echo "bash -n $f exit $?" >> "$E/suites/parse_review2.txt"; done
+	gdunit res://tests/integration/pipeline/track_build_load_test.gd 2>&1 | strip > "$E/suites/track_build_load_review2.txt"; echo "exit ${PIPESTATUS[0]}" >> "$E/suites/track_build_load_review2.txt"
+	gdunit res://tests/integration/pipeline 2>&1 | strip > "$E/suites/pipeline_review2.txt"; echo "exit ${PIPESTATUS[0]}" >> "$E/suites/pipeline_review2.txt"
+	unlock
+	for f in "$E"/suites/*_review2.txt; do sed -i 's/\x1b\[[0-9;?]*[A-Za-z]//g; s/\x1b//g' "$f"; trim "$f"; done
+fi
 echo "GATES DONE $WHAT"
