@@ -1,5 +1,5 @@
-Reviewed-Content-Hash: native/src/race/race_sim.cpp 1c2d373652eb6f2882f8ec84a38a6c0181bd3db7
-Reviewed-Content-Hash: native/src/race/race_sim.h ce1a018570e79181a141f196be10ca22665319d5
+Reviewed-Content-Hash: native/src/race/race_sim.cpp 6026a3f01b63a9e0f2bb6e4ab7d7c343162ec34c
+Reviewed-Content-Hash: native/src/race/race_sim.h 884d2e4a8bd4719c818ced25ac5ff667f35c4730
 Reviewed-Content-Hash: native/src/race/race_layout.h 7d30d24000b208e51d92e074aba32f0b34ce0837
 Reviewed-Content-Hash: tests/integration/race/castle_laps_respawn_test.gd 036a4522a55db08e31577f2cb89d48790b01ef5b
 Reviewed-Content-Hash: tests/integration/race/race_autopilot.gd c10a74bec042a9fb467ee7fd3f4c0ae8bec9e2a6

@@ -145,3 +145,5 @@ Gates (`castle/round2/exits.txt`, script in `run_r2.sh`, one lock hold; HEAD f28
 ## Stamp note (coordinator, 2026-12-13)
 
 Commit 4adf674e captured story 051 mutant C2 (one line in `native/src/race/race_sim.cpp`, the wrapped-respawn refusal flag) from the shared tree while that mutant was applied; the working tree and the built DLL were the restored, correct code throughout the gate and drive runs. Commit 92f58728 put the line back in HEAD, and `stamp.txt` was re-hashed at that commit.
+
+Stamp note 2 (coordinator, 2026-12-13): re-hashed after story 070 AC3 (cc3b205a). That commit changed only the debug seam `debug_probe_rays` in `race_sim.cpp`/`.h` (two new keys, `retried` and `used`, in a DEBUG_ENABLED getter); nothing that story 051 tests reads changed. Story 070's gates on that tree: race 68/0 (2 skips), unit 1666/0.
