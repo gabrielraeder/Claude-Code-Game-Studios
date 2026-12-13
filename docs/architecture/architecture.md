@@ -291,7 +291,7 @@ The rebuild removes the dominant cost: Jolt collision measured 0.06 ms per tick 
 |---|---|
 | Track collision queries (ADR-0002) | 0.3 ms |
 | Kart physics and driving (12 bodies) | 0.3 ms |
-| Kart-vs-kart contact (broadphase on route distance) | 0.2 ms |
+| Kart-vs-kart contact (all pairs, ADR-0003 v6) | 0.2 ms |
 | Hazards and movers (effects; collision part is in the first row) | 0.1 ms |
 | Bots (11) | 0.8 ms |
 | Items | 0.15 ms |

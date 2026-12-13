@@ -7,7 +7,7 @@ Accepted (owner, 2026-11-22)
 2026-11-22
 
 ## Last Verified
-2026-11-22
+2026-12-13
 
 ## Decision Makers
 Drafted by engine-programmer (subagent, orchestrated run) from ADR-0001, ADR-0002 v5, ADR-0004, the amended performance budgets in `architecture.md`, the per-system profile of the frozen tick, and the frozen kart. The frozen sources were read for feel and for the network contact model only, never imported: `src/legacy/vehicle/kart_sim.gd`, `src/legacy/main.gd` (contacts, around lines 540-610).
@@ -16,12 +16,14 @@ This is **v5** (2026-12-10). Every v5 change is Accepted 2026-12-10 (Claude, und
 
 **Folded-in proposals** (the record of each is its file in `docs/architecture/proposals/`):
 - §5 the drivable limit is `TrackImportLimits.ground_max_slope_deg`, 26.5° (`adr-0003-slope-limit.md`, story 039 D5);
-- §7 an off-course, unlocated or relocated kart has no broadphase key and is tested against every kart (`adr-0003-s7-off-course-contact-key.md`, story 050 D5);
+- §7 an off-course, unlocated or relocated kart has no broadphase key (`adr-0003-s7-off-course-contact-key.md`, story 050 D5); since v6 that key feeds only the debug cull (§7, "Which pairs").
 - §7 step 3 states the shipped window, 4.7 m, instead of the stale 2.0 m (noted in `adr-0005-sector-coverage-and-metric.md`).
 
 **New amendments, decided 2026-12-10:**
 - §8 frozen mode while sinking or falling (GDD P6): zeroed each tick, a fall keeps falling to `ground_y`, carried by the `sinking` flag, no per-tick hold events;
 - Key Interfaces, `progress()` row: four new `PROG_FLAG_*` bits, and `PROG_LAP` is the ranking lap.
+
+This is **v6** (2026-12-13). §7 now tests all pairs; the course-distance cull is a debug seam only (`proposals/adr-0003-s7-all-pairs-contact.md`; owner decision 2026-12-11, story 050; wording approved by the owner 2026-12-13).
 
 v4 came after two inputs.
 
@@ -83,7 +85,7 @@ The rebuilt 3D core needs a kart body with these properties:
 This ADR chooses a **custom kinematic `KartBody` (RefCounted)** in Core. Each tick, the Gameplay-layer **`DriveState` control law** gives it a `KartIntent`. The ADR fixes:
 - the body state;
 - the per-tick step order: a wall slide loop capped at 3 sweeps with bounded overlap push-out, then 2 to 4 ground rays, a single damped ride spring, and up from a smoothed normal;
-- kart-vs-kart contact behind a course-distance broadphase, with the snapshot written after contact;
+- kart-vs-kart contact over all pairs (66 for 12 karts), with the snapshot written after contact;
 - moving platforms carried by pose delta;
 - a lap-time parity rule measured above the harness's own noise floor.
 
@@ -107,7 +109,7 @@ This ADR chooses a **custom kinematic `KartBody` (RefCounted)** in Core. Each ti
 | Field | Value |
 |-------|-------|
 | **Depends On** | ADR-0001 (Accepted): axes, `Basis` orientation, per-body gravity, `SIM_DT`, tick time `t = n × SIM_DT`, slot step order, RNG streams, teleport flag, `assets/data/core/` forks. ADR-0002 v5 (Proposed, must be Accepted first): `CollisionQuery`, `GroundHit`, `WallHit` (`started_inside`, `collider_velocity`), `QueryCursor`, `mover_pose`. ADR-0004 (Proposed, must be Accepted first): `CourseProgress.s` / `distance` for the broadphase. ADR-0005 (Proposed): the generator bake path for the parity harness's meshes, and the step-up rule in `track_check` (§5). |
-| **Enables** | ADR-0006 (network snapshot for 3D: encodes the `KartSnapshot` fields defined here and carries `distance` for the remote broadphase). ADR-0009 (anti-gravity and wall-riding: changes only the per-body gravity and the up target). ADR-0010 (ghosts record `KartSnapshot` streams). |
+| **Enables** | ADR-0006 (network snapshot for 3D: encodes the `KartSnapshot` fields defined here and carries `distance` for ranking and the debug contact cull). ADR-0009 (anti-gravity and wall-riding: changes only the per-body gravity and the up target). ADR-0010 (ghosts record `KartSnapshot` streams). |
 | **Blocks** | Story 022 (kart physics on the mesh). The Driving & Drift migration story. Fall & Respawn, Track Features (ramps, cannons) and Track Hazards (mover hits) on the new core. |
 | **Ordering Note** | ADR-0002 hands three choices to this ADR: overlap resolution, the sweep shape and radius, and the slide-loop cap. They are decided in §5 and §6. The per-system budget amendment to `architecture.md` (2026-11-22) has landed: kart physics and driving 0.3 ms, kart-vs-kart contact 0.2 ms, p95 for 12 karts. **Requirement on ADR-0005:** `track_check` must enforce the step-up rule of §5. |
 
@@ -244,7 +246,7 @@ The scalar yaw is derived only (`yaw_derived()`), as ADR-0001 requires.
 | `begin_tick(tick)` | start (native computes `t = tick × SIM_DT`; applies the `hold` mask) |
 | `apply_events(headers, payload)` | 1 |
 | `step_drive(driver_input_packed)` | 2 |
-| `step_bodies()` | 3 to 9, then **course progress for that slot** (step 10's `CourseProgress` update, per slot after each body step). Progress stays before contact because the §7 broadphase sorts by `CourseProgress` distance |
+| `step_bodies()` | 3 to 9, then **course progress for that slot** (step 10's `CourseProgress` update, per slot after each body step). Progress stays before contact: contact reads no progress since v6, but ranking, the wire and the debug cull do (§7) |
 | `set_remote(remote_snaps_packed, contact_eligible_mask)` | inputs of 11 (from `RemoteKartSet.sample_into`) |
 | `step_contact()` | 11 and 12 |
 | `step_progress_items_hazards()` | 13, plus ranking, laps, respawn and items |
@@ -411,24 +413,17 @@ This section ports the frozen owner-authoritative model (`main.gd` `_resolve_kar
   - **The frozen 50/50 display-only push between two remote karts is dropped.** So is the display-only pass that drew a remote kart aside from an own kart pinned against a wall.
     - Neither ever moved simulation state: each owner moves its own kart through the bump message.
     - If the owner sees remote karts overlapping after A1, a display-only offset may be added later in `RemoteKartView` (Presentation). It must never feed back into the simulation.
-- **Broadphase on course distance:**
-  1. The sort key is `distance` modulo the lap length:
-     - for local karts, from their `CourseProgress`, **only while that progress is valid** (step 4); otherwise the kart has no key;
-     - for remote karts, from the `distance` **sampled at the tick, at the drawn pose**: the remote buffer interpolated at `n × SIM_DT − view_delay`, the same sample as the remote pose (ADR-0004 / ADR-0006). The latest received snapshot's `distance` is about 6 m ahead of the drawn pose and would break the 4.7 m window (step 3).
-  - **Contact-eligible mask.** `resolve_all` takes a `contact_eligible` mask, set by the composition root. A kart is excluded (mask 0) when it is:
-    - **STALE** (disconnected);
-    - **EMPTY** (an unfilled slot);
-    - remote and extrapolated past `contact_extrapolation_max` (0.1 s, a `NetConfig` value owned by ADR-0006);
-    - in the body's frozen mode (§8).
-  2. A preallocated slot list is insertion-sorted by that key each tick. The list is nearly sorted from tick to tick, so this is O(n).
-  3. Pairs are candidates when their key difference is at most `2 × max(bump_half_length + bump_radius) + broadphase_margin`. With the shipped data that is 2 × 1.35 (armored_cart 0.5 + 0.85) + 2.0 (`broadphase_margin`, `kart_physics.tres`) = **4.7 m** (`KartContactSolver::configure`; corrected in v5, the text said 2.0 m). The list wraps at the lap end. The window is in metres and the key in units of `s`, so it holds only while `s` advances about one unit per world metre; ADR-0005 I18 checks that at import.
-  4. **Unkeyed karts** (amended v5; Accepted 2026-12-10, Claude, under owner delegation; for owner review; story 050 D5, `proposals/adr-0003-s7-off-course-contact-key.md`). A kart whose `CourseProgress` is `off_course` (ADR-0004 §4 step 3: `s` and `distance` are held, so the held value says nothing about where the kart is), has no located progress yet, or was relocated this tick, is passed to the solver with **no key** (NaN). A remote kart with no sampled `distance` is passed the same way. The solver treats any non-finite key as unkeyed: an unkeyed kart is a candidate against every other kart (the two-remote skip still applies). Flying karts are covered when their progress is held or off course; a grounded kart keeps its key.
-     - Cost: k unkeyed karts add at most k × 11 − k(k − 1)/2 candidate pairs; all 12 off course is all 66 pairs (Alternative 7), which a self-crossing course already pays. The story 022/023 contact benchmark adds a "12 off course" case.
-     - Remote karts: a remote kart is keyed from a `CourseProgress` that `RaceSim` runs on its drawn pose (ADR-0007 §3 stage 5), NaN while that progress is off course. The wire has no `off_course` bit, so the wire `distance` cannot serve as the key.
-     - Rejected: keying an off-course kart by its nearest sector projection (a new per-tick search, still wrong across an infield); all pairs always (Alternative 7). Densifying the gates is a separate data fix (ADR-0005 I18), not a substitute: karts that fly or cut an infield are off course on any course.
-     - **All-pairs fallback:** a course that crosses itself at the same height (a figure-eight) is resolved with all pairs. Two karts at the crossing have far-apart `s`, so the broadphase would miss them. The track flag comes from Course Data. Story 022's brute-force cross-check catches a course that needs the flag and does not have it.
-  5. Candidate pair keys `(i, j)` with i < j are sorted ascending and resolved in that order, for determinism (ADR-0001 §6).
-  6. Karts excluded by the `contact_eligible` mask are skipped. That includes sinking, falling and respawning karts, which are in frozen mode.
+- **All pairs** (v6; owner decision 2026-12-11, `proposals/adr-0003-s7-all-pairs-contact.md`):
+  1. Every pair `(i, j)` with i < j is a candidate each tick: 66 pairs for 12 karts. The two-remote skip above still applies.
+  2. Candidates are resolved in ascending `(i, j)` order, for determinism (ADR-0001 §6).
+  3. Karts excluded by the `contact_eligible` mask are skipped. The mask is set by the composition root. A kart is excluded (mask 0) when it is:
+     - **STALE** (disconnected);
+     - **EMPTY** (an unfilled slot);
+     - remote and extrapolated past `contact_extrapolation_max` (0.1 s, a `NetConfig` value owned by ADR-0006);
+     - in the body's frozen mode (§8), which covers sinking, falling and respawning karts.
+  4. **Why not a course-distance broadphase.** It keyed karts on `distance mod lap` within a window of `2 × max(bump_half_length + bump_radius) + broadphase_margin` (4.7 m). Across the inside of a tight corner, two touching karts are up to 28 m apart in `s`. Castle Circuit missed 78 286 pairs at 12 sites (story 050). A window that held there would be about 30 m, which culls almost nothing. All pairs cost a worst p95 of 6 µs against the 0.2 ms budget.
+  5. **Capacity.** The solver captures up to 32 slots (`CONTACT_MAX_KARTS`): at most 496 pairs, one 64-bit mask per slot. `candidates()` counts every captured pair except remote-remote, 66 for a full 12-kart grid. 32 karts were measured too: 32 karts stacked within 1.1 m, all 496 pairs hitting every tick, p95 at most 34.9 µs over 3 runs (story 050 review fixes, `castle/review/bench/`; RaceSim built directly on flat ground, because RaceMain allows only the course's 12 grid poses).
+  6. **Debug cull.** The old cull stays behind `RaceSim.debug_set_broadphase(true)`, for tests of the key itself: lap wrap, unkeyed karts, `self_crossing`. It is off in every shipped build. The key rules it uses are the v5 text, kept in `proposals/adr-0003-s7-off-course-contact-key.md`. `self_crossing` and `broadphase_margin` have no effect on shipped contact. The debug cull, its key work per tick and these two fields are to be removed when story 050's corner evidence is no longer needed (tech-debt entry at the story 050 close).
 - **Remote pose:**
   - A remote kart is tested at the **interpolated pose that `RemoteKartView` draws, sampled at the tick**: its buffer evaluated at `n × SIM_DT − view_delay`.
   - The composition root writes that sample into a `KartSnapshot` and passes it in. Core never references `src/networking/`.
@@ -529,7 +524,7 @@ This section ports the frozen owner-authoritative model (`main.gd` `_resolve_kar
   - `slide_max_sweeps`, 3, asserted at most 3 at load (ADR-0002 budget);
   - `wall_skin`, 0.02 m;
   - `max_depenetration_per_tick`, 0.25 m;
-  - `broadphase_margin`, 2.0 m;
+  - `broadphase_margin`, 2.0 m (debug cull only since v6, §7);
   - `bot_push_mult`, 0.35, forked from the frozen `NetConfig`.
 - **Rule: `KartPhysicsConfig` holds no per-vehicle feel values.** Anything that could differ between the cart and the bike belongs in `VehicleStats`.
 - `HEADING_EPSILON` (1e-4) is a named `const`: it is a numeric guard, not tuning.
@@ -571,7 +566,7 @@ var drift_state: int; var boost: float; var spin: float; var sinking: bool   # c
 var steer: float; var throttle: float            # throttle − brake in [−1, 1]; renamed from `accel` (VehicleStats.accel is m/s²)
 var air_time: float; var hop_airborne: bool
 var events: int; var land_airtime: float; var land_impact: float; var wall_angle: float; var bump_strength: float
-var distance: float                              # from CourseProgress (local) or the wire (remote), for the broadphase
+var distance: float                              # from CourseProgress (local) or the wire (remote), for ranking and the debug contact cull
 var moved: float                                 # length of this tick's actual displacement (0 on teleport); input to CourseData.progress
 var teleported: bool
 
@@ -586,7 +581,7 @@ func heading() -> Vector3
 func yaw_derived() -> float                                      # HUD / minimap only
 
 class_name KartContactShape extends RefCounted  # half_length, radius, max_height_diff, push_mult (from VehicleStats)
-class_name KartContactSolver extends RefCounted # broadphase + pair resolution; preallocated lists
+class_name KartContactSolver extends RefCounted # all-pairs resolution (debug cull seam, §7); preallocated lists
 func resolve_all(bodies: Array[KartBody], snaps: Array[KartSnapshot], shapes: Array[KartContactShape],
         simulated_here: PackedByteArray, contact_eligible: PackedByteArray, is_bot: PackedByteArray,
         out_events: Array[KartEvent]) -> int   # returns the event count; contact_eligible = 0 for STALE, EMPTY, over-extrapolated, FROZEN
@@ -748,8 +743,8 @@ Each rejection stands on Principle 1, ADR-0001's tick ownership and feel parity.
 ### Alternative 6: Capsule sweep along the heading
 - **Rejection Reason:** deferred. A sphere matches the frozen radial wall clamp and costs the least. A capsule is reconsidered if story 022 shows the nose clipping walls in tight hairpins.
 
-### Alternative 7: All 66 pairs, no broadphase
-- **Rejection Reason:** this stays the fallback. Its worst case is near the frozen 0.28 ms for 132 ordered pairs, which is over the 0.2 ms budget.
+### Alternative 7: All 66 pairs, no broadphase. **Chosen in v6**
+- First rejected on the frozen game's 0.28 ms for 132 ordered pairs. The new solver measures a worst p95 of 6 µs for 66 pairs (story 050, `castle/allpairs/`), and the course-distance broadphase it was rejected for misses contacts on real corners (§7 item 4).
 
 ### Alternative 8: Platform carry by point velocity × dt
 - **Rejection Reason:** it drifts outward by about r(ω dt)²/2 per tick on a rotating platform, and the error compounds. The pose delta is exact (§9).
@@ -775,10 +770,8 @@ Each rejection stands on Principle 1, ADR-0001's tick ownership and feel parity.
 
 ## Risks
 - **Closed: rest-info geometry and `WallHit` content.** The probes verified rest geometry for faces and edges (`probe_adr3_rest.txt`). The ADR-0002 v5 amendment fixes `WallHit` on `started_inside` (§6). Remaining risk: the wall-top guard fires, so the kart is neither pushed nor slowed by that wall. Mitigation: ground or Fall & Respawn takes over, and story 022 counts the `depenetrated` guard events per track.
-- **Broadphase misses.** Course distance can lag at junctions (ADR-0004 smoothing caps how fast `s` changes), parallel branches share values, and a remote kart's wire `distance` is up to one send interval old. Mitigation:
-  - the 2 m margin;
-  - karts with invalid progress are tested against all;
-  - a debug check in story 022 runs brute force alongside the broadphase and counts misses. Zero misses is the gate.
+- **Closed: broadphase misses.** All pairs are tested (v6). The story 022 brute-force cross-check compares the shipped path with all pairs; it keeps a corner case on Castle (story 050).
+- **Contact cost grows with kart count.** 66 pairs at 12 karts is about 6 µs p95. A mode with many more karts would need a spatial broadphase on world position, never on course distance.
 - **Remote pose latency.** A remote kart is tested where it is drawn (`view_delay` in the past), as in the frozen game. Its owner sees the contact at a different moment. The max-merge dedup and the next-tick event keep that from being felt twice. Mitigation: the 4-PC test in story 022 compares bump counts per PC.
 - **Depenetration cap too low for fast movers.** A hammer faster than 15 m/s could stay inside the kart across ticks. Mitigation: the knock shove (§6), and hazards usually spin the kart. Story 022 tests the fastest planned mover.
 - **Up smoothing on loops and sharp crests.** The slerp can lag a fast change of normal and cause a takeoff at a crest. Mitigation: tune `up_smoothing` per vehicle. ADR-0009 revisits loops.
@@ -790,7 +783,7 @@ Each rejection stands on Principle 1, ADR-0001's tick ownership and feel parity.
 
 | GDD System | Requirement | How This ADR Addresses It |
 |------------|-------------|--------------------------|
-| systems-index.md row 6: Kart Physics | Mesh collision; body, contact, kart-vs-kart bumps, variable up vector | Custom kinematic `KartBody` on `CollisionQuery`; wall slide loop and overlap push-out; course-distance broadphase with owner-authoritative contact; up from the smoothed ground normal with an exact-up basis |
+| systems-index.md row 6: Kart Physics | Mesh collision; body, contact, kart-vs-kart bumps, variable up vector | Custom kinematic `KartBody` on `CollisionQuery`; wall slide loop and overlap push-out; all-pairs owner-authoritative contact; up from the smoothed ground normal with an exact-up basis |
 | systems-index.md row 9: Driving & Drift | Control law, drift, boost, surface grip and caps | `DriveState.drive()` owns them all. `KartIntent` (`yaw_rate`, `target_speed`, `grip`, `hop`) is the only boundary. Physics losses reach it through the snapshot refresh |
 | systems-index.md row 13: Track Features | Boost pads via Driving; ramps, jumps, cannons via Physics | Pads are same-tick tests feeding `drive()`. Ramps go through the ground rays, spring, takeoff and landing. Cannons use the `launch` event with teleport |
 | systems-index.md row 14: Track Hazards | Dynamic colliders | Pose-delta carry on platforms, `collider_velocity` on moving walls, `started_inside` push-out with the shove into knock |
@@ -798,7 +791,7 @@ Each rejection stands on Principle 1, ADR-0001's tick ownership and feel parity.
 | systems-index.md row 26: Air Tricks | Air state and landing | Air state, airtime, impact and `hop_airborne` in the snapshot events. The trick boost stays in Driving |
 | systems-index.md row 27: Anti-Gravity & Wall-Riding | Variable up | Per-body gravity and up target only (ADR-0009) |
 | architecture.md Data Flow 1 and 3 | Local hits apply in the same tick, remote events on the next tick; each PC simulates its own karts | §4 steps 1, 11-13; §7 remote contact |
-| architecture.md Performance Budgets (amended 2026-11-22) | Kart physics and driving 0.3 ms; contact 0.2 ms p95 for 12 | Bounded queries, zero-allocation step, broadphase (Performance Implications) |
+| architecture.md Performance Budgets (amended 2026-11-22) | Kart physics and driving 0.3 ms; contact 0.2 ms p95 for 12 | Bounded queries, zero-allocation step, all pairs, measured 6 µs p95 (Performance Implications) |
 
 This table cites `design/gdd/systems-index.md` rows and `architecture.md`. The Kart Physics GDD (`design/gdd/kart-physics.md`) now exists. v4 folds in its Open decisions P1, P2, P4, P5, P6, P8 and P9; P3 and P7 are owned there.
 
@@ -810,7 +803,7 @@ The GDD sync check is **NOT ASSESSED** for v4. This pass read only the GDD's Ope
   - The new step adds the slerp and basis rebuild (measured 0.41 µs per kart, debug) and up to two `mover_pose` calls per kart on a platform.
   - Its queries are charged to ADR-0002's row: about 4 × 0.8 + 3 × 1.6 µs per kart, so ≤ 0.1 ms for 12 in the worst case.
   - Estimate: 0.1-0.2 ms. Unmeasured; story 022's first slice measures it.
-- **CPU, kart-vs-kart contact (budget 0.2 ms p95):** the frozen contacts cost 1.88 ms mean (47% of the tick), of which 1.52 ms was separation passes with wall re-clamps. The new solver has one pass, no re-clamps and under 15 candidate pairs typically. A pair costs about 0.4 µs with the allocation-free helper (debug, probe), so about 6 µs for 15 pairs. Estimate with the broadphase < 0.05 ms.
+- **CPU, kart-vs-kart contact (budget 0.2 ms p95):** the frozen contacts cost 1.88 ms mean (47% of the tick), of which 1.52 ms was separation passes with wall re-clamps. The new solver has one pass and no re-clamps, and it tests all 66 pairs. Measured p95 is 3-6 µs on Castle and the test track, including 12 stacked karts with 66 hits every tick (story 050, debug DLL).
 - **Memory:** about 1 KB per kart. The per-slot pair arrays are 2 × 12 floats. The `KartEvent` pool is preallocated. Nothing is allocated per tick.
 - **Load time:** none beyond loading three `.tres` files.
 - **Network:** bump events use the reliable channel, at the same rate as the frozen `send_bump`. The `KartSnapshot` fields, including `distance`, are encoded by ADR-0006.
@@ -853,7 +846,7 @@ The GDD sync check is **NOT ASSESSED** for v4. This pass read only the GDD's Ope
   - frozen mode: a FROZEN body runs no queries, holds zero speed, is excluded from contact, and drops received bumps;
   - a received bump whose tick is earlier than `last_teleport_tick` is dropped;
   - `contact_eligible` = 0 (STALE, EMPTY, extrapolated > 0.1 s) removes the kart from every pair;
-  - the remote broadphase key is the `distance` sampled at the drawn pose, not the latest snapshot's;
+  - the remote kart is tested at the pose sampled at the drawn time; its sampled `distance` feeds ranking and the debug cull, not shipped contact;
   - on a 30° bank, the basis' up equals the smoothed normal within 1e-4, and `basis` is orthonormal within 1e-5 after 36,000 ticks;
   - on a translating platform the kart is carried with zero relative drift;
   - **on a platform rotating at 1 rad/s, a parked kart 5 m from the axis keeps its radius within 1 mm over 600 ticks (10 s)**, and its heading turns with the platform;
@@ -866,7 +859,7 @@ The GDD sync check is **NOT ASSESSED** for v4. This pass read only the GDD's Ope
     - karts 2 m apart vertically never touch;
   - kart vs remote: the local kart takes the full separation and only its knock share, and one `KartEvent` is produced; a pair of two remote karts is skipped;
   - **max-merge dedup:** the same contact reported locally (magnitude 3) and by event (magnitude 5) adds knock of total magnitude 5, not 8 and not 3;
-  - the broadphase finds the same pairs as brute force over a 12-kart race (zero misses);
+  - shipped contact finds the same pairs as brute force over a 12-kart race and at Castle's worst corner sites (zero misses);
   - **determinism:** two runs with the same inputs give bit-identical `KartSnapshot` streams on one machine. This covers offline runs and host-bot runs, and runs with **recorded remote events** replayed at their recorded ticks.
 - **Parity rule against the frozen kart** (`production/qa/evidence/core-rebuild-story-001/golden/`). This is not bit-identical; it uses stated tolerances.
   - **Setup:**
@@ -898,7 +891,7 @@ The GDD sync check is **NOT ASSESSED** for v4. This pass read only the GDD's Ope
 ## Related
 - ADR-0001 Simulation conventions (depends on: §3 orientation, §5 tick, §6 determinism, §8 teleport and interpolation, §9 data forks)
 - ADR-0002 v5 Collision backend (depends on: `CollisionQuery`, `WallHit.started_inside`, `collider_velocity`, `mover_pose`). This ADR decides the overlap resolution, the sweep shape and radius, and the slide cap that ADR-0002 delegated.
-- ADR-0004 Course data (depends on: `CourseProgress.s` / `distance` for the broadphase; respawn poses)
+- ADR-0004 Course data (depends on: `CourseProgress.s` / `distance` for ranking and the debug contact cull; respawn poses)
 - ADR-0005 Blender track pipeline (depends on: the generator bake path for parity meshes. Requirement on it: `track_check` enforces the step-up contract, §5)
 - ADR-0006 Network snapshot for 3D (enabled: encodes `KartSnapshot` including `distance`; bump `KartEvent` on the reliable channel)
 - ADR-0009 Anti-gravity and wall-riding (enabled: per-body gravity and up target)

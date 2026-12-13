@@ -323,10 +323,10 @@ a bridge over a road, a kart flying over another. Frozen uses the **smaller of t
 - Only pairs with **at least one kart simulated on this PC**. Two remote karts are skipped; the frozen
   50/50 display-only push and the "draw the remote aside" pass (`main.gd:582-595`) are dropped.
 - Sinking or respawning karts are skipped (frozen `main.gd:542, 545`).
-- **Broadphase on course distance:** karts sorted by `distance mod lap length` (remote: from their
-  snapshot); candidates within `2 × max(bump_half_length + bump_radius) + broadphase_margin` (§4.17);
-  wraps at the lap end; karts with invalid progress test against all; a course flagged
-  `self_crossing` (ADR-0004) uses all pairs.
+- **All pairs** (ADR-0003 v6, owner 2026-12-11/13; story 050): every pair is a candidate each tick,
+  66 for 12 karts. The earlier course-distance broadphase missed touching karts across the inside of
+  Castle's tight corners (keys up to 28 m apart); all pairs cost about 6 µs p95. The old cull
+  (§4.17) remains only as a debug seam (`RaceSim.debug_set_broadphase(true)`).
 - Pairs `(i, j)`, i < j, resolved in ascending order against **pre-contact** snapshots only.
 
 **Remote pose.** A remote kart is tested at the interpolated pose `RemoteKartView` draws, sampled at
@@ -407,7 +407,7 @@ end of tick); ADR-0006 owns the wire encoding.
 | `events` + `land_airtime`, `land_impact`, `wall_angle`, `bump_strength` | took-off, landed, wall hit (hard, angle), bumped, depenetrated (with cause), teleported | body |
 | `moved` | length of this tick's actual displacement, 0 on teleport (input to `CourseData.progress`) | body |
 | `teleported` | respawn, launch, resync hold | body |
-| `distance` | course distance (local: `CourseProgress`; remote: wire), for the broadphase | composition root |
+| `distance` | course distance (local: `CourseProgress`; remote: wire), for ranking and the debug contact cull | composition root |
 | `steer`, `throttle` | pass-through from `KartIntent` (`throttle` = throttle − brake in [−1, 1], ADR-0003 v4) | body |
 | `drift_state`, `boost`, `spin`, `sinking` | copied in from `DriveState` | controller |
 
@@ -455,7 +455,7 @@ end of tick); ADR-0006 owns the wire encoding.
 
 **`KartPhysicsConfig`** (`assets/data/core/kart_physics.tres`, global, no per-vehicle feel values):
 `slide_max_sweeps` 3 (asserted ≤ 3 at load), `wall_skin` 0.02 m, `max_depenetration_per_tick` 0.25 m,
-`broadphase_margin` 2.0 m, `bot_push_mult` 0.35.
+`broadphase_margin` 2.0 m (debug contact cull only, ADR-0003 v6), `bot_push_mult` 0.35.
 
 **Named consts (numeric guards, not tuning):** `HEADING_EPSILON` 1e-4, `WALL_NORMAL_MIN` 0.3,
 `CONTACT_POINT_EPSILON` 1e-4 m, `UP_ANTIPARALLEL_DOT` −0.9999.
@@ -645,7 +645,7 @@ Two Carts with closest-point distance 1.5 m (contact at 0.85 + 0.85 = 1.7): over
 cap, `pair_bump_mag[from] = m`, `pair_bump_timer[from] = bump_cooldown`. Example (ADR-0003): the same
 contact reported locally (m = 3) then by event (m = 5) adds 3 then 2 along the impulse — total 5, not 8.
 
-### 4.17 Broadphase window
+### 4.17 Broadphase window (debug cull only since ADR-0003 v6)
 
 `W_bp = 2 × max_k(bump_half_length_k + bump_radius_k) + broadphase_margin`. Cart 0.5 + 0.85 = 1.35;
 Bike 0.65 + 0.6 = 1.25. Any race with a Cart: 2 × 1.35 + 2.0 = **4.7 m**; Bikes only: 4.5 m.
@@ -688,8 +688,8 @@ the acceptance bound is 1 mm over 600 ticks (AC-16).
 | E-24 | Bot vs bot, human vs human | No `bot_push_mult` (only bot against non-bot). |
 | E-25 | Two remote karts overlapping on screen | Skipped; may look overlapped (frozen display push dropped). A display-only offset in `RemoteKartView` may be added after A1; it must never feed the simulation. |
 | E-26 | Bump event received for a sinking or respawning kart | Sinking: skipped by the solver; a received event's knock and speed are cleared by the sink freeze (frozen behaviour, depends on P6). Respawn clears pair memory. |
-| E-27 | Remote kart's `distance` stale or at a junction | 2 m broadphase margin; invalid progress tests against all; story 022 brute-force cross-check requires zero misses. |
-| E-28 | Figure-eight course (self-crossing at the same height) | All-pairs fallback via the ADR-0004 `self_crossing` flag. |
+| E-27 | Remote kart's `distance` stale or at a junction | Closed by ADR-0003 v6: contact tests all pairs and reads no `distance`. |
+| E-28 | Figure-eight course (self-crossing at the same height) | Contact already tests all pairs (ADR-0003 v6); the ADR-0004 `self_crossing` flag affects only the debug cull. |
 | E-29 | Reversing into a wall | Impact and scrape still apply (θ uses velocity); frozen turnback requires `speed > 0`, so none while reversing. |
 | E-30 | Physical hop with the current spring clamp | Resolved by P9 (ADR-0003 v4 §3): the hop is an explicit takeoff and the ride ceiling is bypassed on the hop tick, so the 0.3 m clamp no longer cancels it. Unreachable through parity (`hop_speed = 0`). |
 | E-31 | **Degenerate: ramming** | The Cart loses ≤ 10% speed and pushes 1.5 vs 0.7; the Bike loses up to 40%. A Cart driver can trade 10% to cost a Bike 40%. This is the designed asymmetry ("knocked harder"), but if ramming beats racing the line it becomes a dominant strategy (Sirlin: degenerate, not mastery). Playtest check AC-X3. |
@@ -706,7 +706,7 @@ bidirectional record until then.
 |---|---|---|
 | **Driving & Drift** (row 9, `design/gdd/driving-and-drift.md`) | both | Consumes `KartIntent` (`yaw_rate`, `target_speed` without slope gravity, `grip` without the wall clamp, `hop`, `steer`, `throttle`). Provides `KartSnapshot` (`speed` after losses, `grounded`, `surface_id`, `air_time`, bumped bit). Air events reach Driving only through the controller's step-13 copy into `DriveState`. That document's §6 already lists this one. |
 | **Track Collision & Surface Attributes** (row 5, ADR-0002 v5) | consumes | `CollisionQuery` (`cast_ground`, `sweep_walls`, `mover_pose`, `mover_point_velocity`), `GroundHit`, `WallHit` (`fraction`, `started_inside`, `collider_velocity`), `QueryCursor`, `WallAttrSet` (scrape drag, bounce, opening). Requirement on it: `started_inside` returns at once; touch reported as `fraction = 1.0`. |
-| **Course Data** (ADR-0004) | both | Consumes `CourseProgress.distance` (broadphase) and the `self_crossing` flag. Provides `KartSnapshot.moved` for `CourseData.progress`. |
+| **Course Data** (ADR-0004) | both | Consumes `CourseProgress.distance` and the `self_crossing` flag only for the debug contact cull (ADR-0003 v6: shipped contact tests all pairs). Provides `KartSnapshot.moved` for `CourseData.progress`. |
 | **Blender Track Pipeline** (ADR-0005) | consumed by | Requirement: `track_check` enforces the step-up contract (`probe_lift` 0.5 m) and wall-layer placement. |
 | **Simulation conventions** (ADR-0001) | consumes | `SIM_DT`, tick time `t = n × SIM_DT`, `Basis` orientation, per-body gravity, slot order, teleport flag, `assets/data/core/` forks. |
 | **Network Session & Sync** (ADR-0006) | both | Provides `KartSnapshot` (§3.2) for encoding; consumes bump, respawn, launch and hold `KartEvent`s on the reliable channel. The body never references `src/networking/`. |
@@ -755,7 +755,7 @@ decision. Defaults are the values in §3.2. Category: **F** feel, **C** curve, *
 | `ground_probe_points` | F | stance, rocking | 2-4 points | ADR-0002 budget (4 rays) |
 | `up_smoothing`, `air_up_smoothing` | F | tilt response | > 0; above 60 the per-tick fraction is near 1 | |
 | `hop_speed` | F | physical hop | **0.0 through parity** | D2, P9 |
-| `bump_half_length`, `bump_radius` | F | contact size | > 0; broadphase uses their max | |
+| `bump_half_length`, `bump_radius` | F | contact size | > 0; the debug cull's window uses their max | |
 | `bump_push_mult` | C | who gets pushed | > 0 | 0 divides by the 0.0001 guard |
 | `bump_speed_loss` | C | bump cost | [0, 1] | |
 | `bump_full_impact_speed` | C | strength scaling | > 0 | divisor |
@@ -767,7 +767,7 @@ decision. Defaults are the values in §3.2. Category: **F** feel, **C** curve, *
 | `slide_max_sweeps` | G | wall slide quality vs cost | 1-3 (asserted ≤ 3) | ADR-0002 budget |
 | `wall_skin` | F | wall gap | > 0, ≪ `radius` | |
 | `max_depenetration_per_tick` | F | push-out speed | > 0; ≥ fastest mover speed × `SIM_DT` | E-11 |
-| `broadphase_margin` | G | missed-contact risk | ≥ 0 | zero misses is the gate |
+| `broadphase_margin` | G | debug contact cull only (ADR-0003 v6) | ≥ 0 | no effect on shipped contact |
 | `bot_push_mult` | C | bots bullying humans | [0, 1] | |
 
 All knobs live in data (`assets/data/core/…`), never as literals in `src/core/kart/`
@@ -835,8 +835,9 @@ stated. "± 1 tick" allows float accumulation. These extend ADR-0003's Validatio
   magnitude 5 (not 8, not 3); after `bump_cooldown` (0.3 s) the pair memory is clear.
 - AC-24: Bump ordering: after a local contact and after a received bump event, the next `drive()` reads
   the reduced `speed`, and the `bumped` bit is in the end-of-tick snapshot.
-- AC-25: Broadphase window is 4.7 m with a Cart in the race; it finds the same pairs as brute force
-  over a 12-kart race (zero misses).
+- AC-25: Contact tests every pair (66 for 12 karts) and finds the same pairs as brute force over a
+  12-kart race and at Castle's worst corner sites (zero misses) (ADR-0003 v6; was: a 4.7 m broadphase
+  window).
 
 **Boundary, determinism, budget**
 - AC-26: Two runs with the same inputs (offline, host-bot, and recorded remote events replayed at their

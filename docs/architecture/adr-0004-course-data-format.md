@@ -79,7 +79,7 @@ The frozen game answers every "where" question from one spline (`TrackModel`): d
 
 ### Requirements
 - Lap counting that refuses illegal cuts, allows authored shortcuts and branches, and handles reversing over the line exactly as the frozen `LapCounter` does.
-- A continuous progress value for ranking, the wire, the kart-pair broadphase and HUD positions. It must stay smooth at junctions.
+- A continuous progress value for ranking, the wire, HUD positions and the debug kart-pair cull (ADR-0003 v6: shipped contact tests all pairs). It must stay smooth at junctions.
 - Route tables rich enough to replace every bot reference listed above.
 - Item boxes, respawn poses and a 12-slot grid.
 - `mirrored()` (ADR-0001 §7).
@@ -88,7 +88,7 @@ The frozen game answers every "where" question from one spline (`TrackModel`): d
 
 ## Decision
 
-> **Track flag `self_crossing: bool`** (`@export`, authored as `kk_self_crossing` on the `track` empty, default false): set when the course crosses itself at the same height, so route distance is not a valid contact broadphase key. ADR-0003 then tests all kart pairs on that track. Story 022's brute-force cross-check catches a track that needs the flag and lacks it.
+> **Track flag `self_crossing: bool`** (`@export`, authored as `kk_self_crossing` on the `track` empty, default false): set when the course crosses itself at the same height, so route distance is not a valid contact broadphase key. Since ADR-0003 v6 (2026-12-13) shipped contact tests all kart pairs on every track, so the flag affects only the debug contact cull; it is kept for now and may be retired with that cull (story 050 tech debt).
 
 ### 1. Shape of the data
 `CourseData` is one `Resource` saved as binary **`.res`** inside the `TrackPackage` (ADR-0005). It holds six parts:
@@ -308,7 +308,7 @@ Lap & Position reads these after the call. There are no signals on the per-tick 
 - Ties are broken by `RacerRegistry` slot on every PC.
 - Remote karts are ranked from the wire's `lap` and `distance`. **Wire meaning only, here:** `lap` is a u8, and `distance` is a signed distance that is negative on the grid and continuous across laps (the encoding is ADR-0006's; float32 `distance` resolves about 2 mm at 16 km). Receivers never recompute a remote kart's progress. *(Note 2026-12-10, Claude under owner delegation; for owner review: until the wire carries `lap` (story 056), receivers rank a remote kart on the `lap` and `distance` of a local `CourseProgress` run on its drawn pose, ADR-0007 v2.2 stage 5, as stories 050 (D4) and 051 built; the wire values above replace it then.)*
 
-**Kart-pair broadphase.** Kart Physics' broadphase on route distance uses `distance`.
+**Kart-pair contact.** Since ADR-0003 v6 contact tests all pairs and does not use `distance`; only the debug cull (`RaceSim.debug_set_broadphase(true)`) does.
 
 ### 6. Routes and baked tables
 
@@ -493,7 +493,7 @@ Blender empties + curves ──glTF──▶ ADR-0005 import (parse → CourseAu
   max_lap, new_lap, key_next,
   wrong_way, safe_gate
         ▼
- Lap & Position (times, finish, ranking) ──▶ HUD · wire (lap, distance via ADR-0006) · broadphase
+ Lap & Position (times, finish, ranking) ──▶ HUD · wire (lap, distance via ADR-0006) · debug contact cull
 ```
 
 ### Key Interfaces
@@ -650,7 +650,7 @@ func CourseRuntime.along_for_s(r: int, s: float) -> float
 | systems-index.md row 7: Blender Track Pipeline | A baked schema for the import to target | §2 is the schema ADR-0005 bakes |
 | systems-index.md row 31: Grand Prix & Speed Classes (mirror) | Mirror mode | §11 `mirrored()` |
 | systems-index.md row 27: Anti-Gravity & Wall-Riding | Progress on walls and loops | Gates are 3D planes with up extents, and nothing assumes world up |
-| architecture.md Performance Budgets | 12 karts inside ≤ 3 ms per tick; kart-pair broadphase on route distance | Progress ≪ 0.1 ms per tick (below). `distance` feeds the broadphase |
+| architecture.md Performance Budgets | 12 karts inside ≤ 3 ms per tick; kart-pair contact (all pairs since ADR-0003 v6) | Progress ≪ 0.1 ms per tick (below). `distance` feeds ranking, the wire and the debug contact cull |
 
 No system GDD exists yet. This table cites the systems-index rows and the architecture.
 

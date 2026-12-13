@@ -295,11 +295,11 @@ V3 verified what that means: clients see only peer 1, so every client message go
   - The sim freezes the value once per tick.
 - **Sample time:**
   - presentation: `synced_race_now − view_delay`;
-  - simulation (contact and the remote broadphase, ADR-0003 v4): `n × SIM_DT − view_delay`.
+  - simulation (contact, ADR-0003 v4): `n × SIM_DT − view_delay`.
 
-  The remote broadphase uses the `distance` **sampled at that tick time**, not the newest record's.
+  Ranking uses the `distance` **sampled at that tick time**, not the newest record's. Since ADR-0003 v6 (2026-12-13) contact tests all pairs and reads no `distance`.
 
-  **Amended v2.2 (2026-12-04): all-pairs for remote karts at A2.** The native remote row that `RaceSim.set_remote` takes carries no `distance` (pose, basis, velocity and speed only). Until it does, remote karts use **all-pairs contact** at A2, the ADR-0003 §7 fallback, and the sampled `distance` above is read only for ranking (`RemoteKartSet.sampled(slot)`). The distance-keyed remote broadphase returns when the remote row gains a `distance` field.
+  **Amended v2.2 (2026-12-04): all-pairs for remote karts at A2.** The native remote row that `RaceSim.set_remote` takes carries no `distance` (pose, basis, velocity and speed only). Until it does, remote karts use **all-pairs contact** at A2, the ADR-0003 §7 fallback, and the sampled `distance` above is read only for ranking (`RemoteKartSet.sampled(slot)`). Superseded by ADR-0003 v6 (2026-12-13): contact tests all pairs for every kart, local and remote, so no distance-keyed broadphase returns.
 - **Between records a and b** (a.t ≤ rt ≤ b.t):
   - lerped: position, velocity, `distance`, `speed`, `steer`, `throttle`;
   - slerped (`Quaternion.slerp`): orientation;
@@ -323,7 +323,7 @@ V3 verified what that means: clients see only peer 1, so every client message go
   - **HELD for longer than `contact_extrapolation_max`** (amended v2.2, 2026-12-04, owner decision): a HELD sample (before the oldest record, or holding a until a teleported b) is contact-eligible only while the held record is at most `contact_extrapolation_max` older than the sample time.
 
   The composition root adds FROZEN for its own karts (ADR-0003).
-- **Ranking and broadphase** read the sampled `lap` and `distance` (ADR-0004 §5). Receivers never recompute remote progress.
+- **Ranking** reads the sampled `lap` and `distance` (ADR-0004 §5). Receivers never recompute remote progress.
 
 ### 9. NetMetrics (closes TD-010)
 - **Prediction error.** On each buffered record b after a: `|b.pos − (a.pos + a.vel × (b.t − a.t))|`.
@@ -609,7 +609,7 @@ v2.2: `sample_into` no longer exists; `sample_into_packed` is in the block above
   - Remote karts **must never** run collision queries.
   - Extrapolation **must** stop at `max_extrapolation`.
   - A remote kart **must** be contact-ineligible when STALE, EMPTY, or extrapolated past `contact_extrapolation_max`.
-  - The sim **must** sample remote karts, and their broadphase `distance`, at `n × SIM_DT − view_delay`, with one `view_delay` value (the maximum over source peers) frozen per tick.
+  - The sim **must** sample remote karts, and their ranking `distance`, at `n × SIM_DT − view_delay`, with one `view_delay` value (the maximum over source peers) frozen per tick.
 - **Bumps.**
   - A BUMP **must** carry the pose tick on the victim's timeline.
   - The owner **must** drop it if `tick < last_teleport_tick` (ADR-0003 v4).

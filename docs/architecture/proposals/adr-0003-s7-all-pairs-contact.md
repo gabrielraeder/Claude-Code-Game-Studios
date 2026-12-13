@@ -1,12 +1,12 @@
 # Proposal: ADR-0003 §7, kart-vs-kart contact tests all pairs
 
-**Status:** Proposed. The owner chose the direction on 2026-12-11 ("check all pairs", fixed inside story 050); this text is the wording for the owner to approve. Written by Claude (coordinator), 2026-12-13.
+**Status:** Accepted (owner, 2026-12-13: wording approved; direction chosen 2026-12-11, "check all pairs", fixed inside story 050). Applied as ADR-0003 v6 on 2026-12-13 by the coordinator, with the follow-on wording below.
 **Amends:** `docs/architecture/adr-0003-kart-physics-model.md`:
 - §7 "Kart-vs-kart contact", the list "Broadphase on course distance" (lines 414-430);
 - the v5 header line 19, Summary line 86, §4 table line 247;
 - Alternative 7 (lines 751-752), Risks (lines 778-781), GDD Requirements lines 793 and 801, Performance line 813, Validation lines 856 and 869.
 
-The ADR is not edited by this proposal.
+Line numbers are as of the proposal; the ADR is edited (v6).
 **Supersedes in part:** `adr-0003-s7-off-course-contact-key.md` (Accepted 2026-12-10). Its unkeyed-kart rule becomes moot in shipped play, because every kart is now tested against every kart. The rule still describes the debug cull.
 **Affects:** story 050 (commits 67a1d4b8 and a0c6f716); `native/src/kart/kart_contact_solver.{h,cpp}`; follow-on wording in ADR-0004, ADR-0006, ADR-0007, `architecture.md` and the kart-physics GDD (listed at the end).
 
