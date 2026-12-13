@@ -68,7 +68,7 @@ public:
 	/// Load time: the broadphase window W_bp = 2 x max_k(bump_half_length_k + bump_radius_k) + broadphase_margin (GDD 4.17;
 	/// `p_max_reach` is the max over the race's vehicles) and bot_push_mult (KartPhysicsConfig).
 	void configure(double p_max_reach, double p_broadphase_margin, double p_bot_push_mult);
-	/// The broadphase window (m) set by `configure`.
+	/// The broadphase window (m) set by `configure`; read by the debug cull only (story 050).
 	double window() const;
 	/// Debug seam (story 050, owner 2026-12-11): true re-enables the course-distance window cull, which the shipped solver no
 	/// longer runs (it tests every captured pair). Off by default. Kept so tests can show what the cull would miss.
@@ -137,6 +137,12 @@ private:
 
 	/// Marks the pair of slots `p_a`, `p_b` as a candidate (stored as lower slot -> bit of the higher).
 	void mark(int64_t p_a, int64_t p_b);
+	/// Shipped pairing (story 050): marks every captured pair but two remote karts, without reordering `order`.
+	void mark_all_pairs();
+	/// Debug cull (`set_broadphase(true)`): sorts `order` by (key, slot) and marks the pairs within `window()` or across the lap end.
+	void cull_pairs();
+	/// Resolves the marked pairs in ascending (i, j) slot order; returns the bumped-slot mask.
+	uint64_t narrow_phase(godot::Ref<godot::KartBody> *p_bodies);
 	/// Narrow phase and response for slots `p_i` < `p_j`. True when they touch.
 	bool resolve_pair(int64_t p_i, int64_t p_j, godot::Ref<godot::KartBody> *p_bodies, uint64_t &r_bumped);
 

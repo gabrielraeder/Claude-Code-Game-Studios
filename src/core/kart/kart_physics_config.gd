@@ -17,7 +17,8 @@ const MAX_SLIDE_SWEEPS: int = 3
 @export var wall_skin: float = 0.02
 ## Most a kart is pushed out of an overlap in one tick (meters). > 0; at least the fastest mover speed times the tick.
 @export var max_depenetration_per_tick: float = 0.25
-## Extra course distance (meters) added to the kart-vs-kart broadphase window. >= 0.
+## Extra course distance (meters) added to the kart-vs-kart broadphase window. >= 0. Debug cull only (story 050,
+## 2026-12-11): the shipped contact stage tests every pair, and the window is read only under RaceSim.debug_set_broadphase(true).
 @export var broadphase_margin: float = 2.0
 ## Push multiplier when the kart is a bot and the other is not: bots push humans less. In [0, 1].
 ## Forked from the frozen NetConfig (assets/data/net/net_config.tres).

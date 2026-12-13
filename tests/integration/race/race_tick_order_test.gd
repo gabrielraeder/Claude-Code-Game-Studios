@@ -6,7 +6,7 @@ extends GdUnitTestSuite
 ##   AC3 determinism       test_two_headless_runs_with_same_inputs_and_seed_give_identical_traces
 ##   AC4 start             test_twelve_karts_spawn_on_the_course_grid_poses, test_accelerate_pressed_just_before_go_gives_level_3,
 ##                         test_accelerate_held_through_the_countdown_stalls
-##   story 022 note        test_broadphase_wraps_at_the_course_lap_length, test_broadphase_misses_no_contact_against_all_pairs,
+##   story 022 note        test_broadphase_wraps_at_the_course_lap_length, test_shipped_contact_tests_all_66_pairs,
 ##                         test_self_crossing_course_tests_every_pair
 ##   story 020 note        test_mirrored_race_flips_the_wobble_sign
 
@@ -354,32 +354,46 @@ static func _ram_inputs(_tick: int, rows: PackedFloat32Array) -> void:
 		rows[r * RaceLayout.DRIVER_STRIDE + RaceLayout.DRIVER_THROTTLE] = 1.0 if r >= RAM_FIRST_DRIVER else 0.0
 
 
-func test_broadphase_misses_no_contact_against_all_pairs(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
-	# Arrange: two identical all-local 12-kart races, one told explicitly to test every pair (AC-25 brute force); the rear
-	# karts ram the front ones so the cross-check sees real contacts. Since 2026-12-11 (story 050, owner) the shipped contact
-	# stage culls nothing, so it tests exactly the pairs the brute force tests.
+func test_shipped_contact_tests_all_66_pairs(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:
+	# Arrange: three identical all-local 12-kart races; the rear karts ram the front ones so contacts really occur. Since
+	# 2026-12-11 (story 050, owner) the shipped stage culls nothing and the explicit all-pairs seam (debug_set_broadphase(false))
+	# runs the same code, so equality with it is a sanity check, not the claim. The claim is the count: all 66 pairs on every
+	# tick from GO through GO + RUN_TICKS. The third race runs the old course-distance cull (debug_set_broadphase(true)) as
+	# counter-evidence that the count can come out lower (review LP F4 / QL G4, 2026-12-13).
 	var fast: RaceMain = _race(false, false, GRID)
 	var brute: RaceMain = _race(false, false, GRID)
+	var culled: RaceMain = _race(false, false, GRID)
 	brute.sim.debug_set_broadphase(false)
+	culled.sim.debug_set_broadphase(true)
 	fast.input_source = _ram_inputs
 	brute.input_source = _ram_inputs
+	culled.input_source = _ram_inputs
+	var all_pairs: int = GRID * (GRID - 1) / 2
 	var hits: int = 0
 	var candidates: int = 0
 	var full: int = 0
-	# Act / Assert: tick for tick, the same hits and the same snapshots (zero misses).
-	for tick in fast.go_tick + RUN_TICKS:
+	var cull_candidates: int = 0
+	var cull_hits: int = 0
+	# Act / Assert: tick for tick, the same hits and the same snapshots as the all-pairs seam, GO + RUN_TICKS included.
+	for tick in fast.go_tick + RUN_TICKS + 1:
 		fast.run_tick(tick)
 		brute.run_tick(tick)
+		culled.run_tick(tick)
 		assert_int(fast.sim.debug_contact_candidates()).override_failure_message("tick %d: shipped contact tested %d pairs, all-pairs %d" % [tick, fast.sim.debug_contact_candidates(), brute.sim.debug_contact_candidates()]).is_equal(brute.sim.debug_contact_candidates())
 		assert_int(fast.sim.debug_contact_hits()).override_failure_message("tick %d: shipped contact hits %d, all-pairs hits %d" % [tick, fast.sim.debug_contact_hits(), brute.sim.debug_contact_hits()]).is_equal(brute.sim.debug_contact_hits())
 		assert_bool(fast.sim.snapshots() == brute.sim.snapshots()).override_failure_message("tick %d" % tick).is_true()
 		hits += fast.sim.debug_contact_hits()
 		candidates += fast.sim.debug_contact_candidates()
-		full += 1 if fast.sim.debug_contact_candidates() == GRID * (GRID - 1) / 2 else 0
-	print("RACE050_CONTACT hits=%d candidates=%d ticks_with_all_66_pairs=%d" % [hits, candidates, full])
-	assert_int(candidates).is_greater(0)
+		full += 1 if fast.sim.debug_contact_candidates() == all_pairs else 0
+		cull_candidates += culled.sim.debug_contact_candidates()
+		cull_hits += culled.sim.debug_contact_hits()
+	print("RACE050_CONTACT hits=%d candidates=%d ticks_with_all_66_pairs=%d of %d" % [hits, candidates, full, RUN_TICKS + 1])
+	print("RACE050_CONTACT_DEBUG_CULL candidates=%d hits=%d (counter-evidence: the old course-distance cull on the same inputs; shipped %d)" % [cull_candidates, cull_hits, candidates])
+	# The karts are held (not captured) before GO; from GO on every tick tests all 66 pairs.
+	assert_int(full).override_failure_message("%d of %d ticks tested all %d pairs" % [full, RUN_TICKS + 1, all_pairs]).is_equal(RUN_TICKS + 1)
+	assert_int(candidates).is_equal((RUN_TICKS + 1) * all_pairs)
 	assert_int(hits).is_greater(0)
-	assert_int(full).is_greater(0)
+	assert_int(cull_candidates).is_less(candidates)
 
 
 func test_self_crossing_course_tests_every_pair(do_skip := not ClassDB.class_has_method("RaceSim", "debug_contact_key"), skip_reason := "needs the debug dogworks_core DLL (debug_* RaceSim methods)") -> void:

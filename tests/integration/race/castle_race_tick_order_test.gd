@@ -186,10 +186,18 @@ func _contact_cross_check(mirror: bool) -> void:
 	var hits: int = 0
 	var candidates: int = 0
 	var full_ticks: int = 0
+	# Review LP F4 / QL G4 (2026-12-13): shipped and all-pairs run the same code, so the claim is the count (all 66 pairs every
+	# tick from GO); a third race under the old course-distance cull (debug_set_broadphase(true)) is the counter-evidence.
+	var culled: RaceMain = _race(mirror, GRID)
+	culled.sim.debug_set_broadphase(true)
+	culled.input_source = _ram_inputs
+	var cull_candidates: int = 0
 	# Act / Assert: the same candidates, hits and snapshots every tick (zero misses), GO tick and the last tick included.
 	for tick in shipped.go_tick + RUN_TICKS + 1:
 		shipped.run_tick(tick)
 		all_pairs.run_tick(tick)
+		culled.run_tick(tick)
+		cull_candidates += culled.sim.debug_contact_candidates()
 		var sc: int = shipped.sim.debug_contact_candidates()
 		var ac: int = all_pairs.sim.debug_contact_candidates()
 		var sh: int = shipped.sim.debug_contact_hits()
@@ -201,9 +209,12 @@ func _contact_cross_check(mirror: bool) -> void:
 		candidates += sc
 		full_ticks += 1 if sc == GRID * (GRID - 1) / 2 else 0
 	print("RACE050_CASTLE_CONTACT mirrored=%s hits=%d candidates=%d ticks_with_all_66_pairs=%d" % [mirror, hits, candidates, full_ticks])
-	# A cross-check that sees no contact, or never sees the full grid captured, proves nothing.
+	print("RACE050_CASTLE_CONTACT_DEBUG_CULL mirrored=%s candidates=%d (counter-evidence: the old cull on the same inputs; shipped %d)" % [mirror, cull_candidates, candidates])
+	# A cross-check that sees no contact proves nothing. The karts are held (not captured) before GO; from GO on, every tick
+	# tests all 66 pairs.
 	assert_int(hits).is_greater(0)
-	assert_int(full_ticks).is_greater(0)
+	assert_int(full_ticks).override_failure_message("%d of %d ticks tested all 66 pairs" % [full_ticks, RUN_TICKS + 1]).is_equal(RUN_TICKS + 1)
+	assert_int(cull_candidates).is_less(candidates)
 
 
 func test_castle_contact_tests_every_pair_on_the_grid_stretch(do_skip := not (FileAccess.file_exists(PACKAGE) and ClassDB.class_has_method("RaceSim", "debug_set_broadphase")), skip_reason := CASTLE_DEBUG_SKIP) -> void:
@@ -238,6 +249,14 @@ const RUNTIME_INSET: float = 0.3
 const RUNTIME_TICKS: int = 2
 ## Most miss lines printed (the miss count is always complete).
 const MISS_PRINT_CAP: int = 3000
+## Review QL G2 (2026-12-13): slots a round does not use are parked on sweep points at least this far (xz, m) from each
+## other and from the round's pairs, taken every PARK_STRIDE points (deterministic).
+const PARK_SPACING: float = 15.0
+const PARK_STRIDE: int = 101
+## Review QL G3 (2026-12-13): pinned for the Castle package sha256 27ddd9de6121fb8e (story 042 build): 12 miss sites, 9 placed,
+## 3 with no pair 0.3 m inside reach. A rebuilt package that changes these counts must re-pin them.
+const PLACED_MIN: int = 9
+const UNPLACEABLE_MAX: int = 3
 
 static var _sweep: Dictionary = {}
 
@@ -436,22 +455,49 @@ func test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_to
 	var placed: int = 0
 	var rounds := PackedStringArray()
 	for first in range(0, runs.size(), GRID / 2):
-		var pairs_here: int = 0
-		for k in mini(GRID / 2, runs.size() - first):
+		var pairs_here: int = mini(GRID / 2, runs.size() - first)
+		var used := PackedVector3Array()
+		for k in pairs_here:
 			var run: Vector2i = runs[first + k]
 			race.sim.place(2 * k, RaceMain.pose_packed(_facing(pts[run.x], pts[run.y])))
 			race.sim.place(2 * k + 1, RaceMain.pose_packed(_facing(pts[run.y], pts[run.y] + (pts[run.y] - pts[run.x]))))
-			pairs_here += 1
+			used.append(pts[run.x])
+			used.append(pts[run.y])
+		# QL G2: park the unused slots apart, so no leftover pair from an earlier round can add a hit.
+		var parks: PackedVector3Array = _park_points(pts, used, GRID - 2 * pairs_here)
+		assert_int(parks.size()).is_equal(GRID - 2 * pairs_here)
+		for k in parks.size():
+			race.sim.place(2 * pairs_here + k, RaceMain.pose_packed(_facing(parks[k], parks[k] + Vector3.FORWARD)))
 		race.run_tick(tick)
 		var c: int = race.sim.debug_contact_candidates()
 		var h: int = race.sim.debug_contact_hits()
 		rounds.append("tick %d placed=%d candidates=%d hits=%d" % [tick, pairs_here, c, h])
 		assert_int(c).override_failure_message("tick %d: the contact stage tested %d pairs, all pairs are %d" % [tick, c, GRID * (GRID - 1) / 2]).is_equal(GRID * (GRID - 1) / 2)
-		assert_int(h).override_failure_message("tick %d: %d placed miss-site pairs, contact hits %d" % [tick, pairs_here, h]).is_greater_equal(pairs_here)
+		assert_int(h).override_failure_message("tick %d: %d placed miss-site pairs, contact hits %d" % [tick, pairs_here, h]).is_equal(pairs_here)
 		placed += pairs_here
 		tick += 1
 	print("RACE050_CORNER_PLACED miss_sites=%d placed_pairs=%d no_pair_%.1fm_inside_reach=%d rounds=[%s]" % [sw.miss_runs.size(), placed, RUNTIME_INSET, unplaceable, "; ".join(rounds)])
-	assert_int(placed).override_failure_message("only %d of %d miss sites placed" % [placed, sw.miss_runs.size()]).is_greater_equal(SITES)
+	assert_int(placed).override_failure_message("only %d of %d miss sites placed" % [placed, sw.miss_runs.size()]).is_greater_equal(PLACED_MIN)
+	assert_int(unplaceable).override_failure_message("%d miss sites have no pair inside reach (pinned %d)" % [unplaceable, UNPLACEABLE_MAX]).is_less_equal(UNPLACEABLE_MAX)
+
+
+## QL G2: [param n] sweep points, each more than PARK_SPACING (xz) from every point in [param avoid] and from each other,
+## taken every PARK_STRIDE points of [param pts]. Fewer than [param n] when the course has no room.
+static func _park_points(pts: PackedVector3Array, avoid: PackedVector3Array, n: int) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var taken: PackedVector3Array = avoid.duplicate()
+	var i: int = 0
+	while out.size() < n and i < pts.size():
+		var clear: bool = true
+		for q in taken:
+			if _xz(pts[i], q) <= PARK_SPACING:
+				clear = false
+				break
+		if clear:
+			out.append(pts[i])
+			taken.append(pts[i])
+		i += PARK_STRIDE
+	return out
 
 
 ## Zero inputs after GO: the placed karts only meet.

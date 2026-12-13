@@ -181,21 +181,22 @@ void KartContactSolver::mark(int64_t p_a, int64_t p_b) {
 	pairs[(size_t)lo] |= (uint64_t)1 << hi;
 }
 
-uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
+void KartContactSolver::mark_all_pairs() {
 	// Story 050 (owner 2026-12-11): every captured pair is a candidate; a pair of two remote karts is skipped (story 023). At
-	// most 32 x 31 / 2 bits, set without sorting: the narrow phase below walks the bits in slot order either way.
-	if (!broadphase || self_crossing) {
-		for (int a = 0; a < count; a++) {
-			for (int b = a + 1; b < count; b++) {
-				if (karts[(size_t)order[(size_t)a]].local || karts[(size_t)order[(size_t)b]].local) {
-					mark(order[(size_t)a], order[(size_t)b]);
-				}
+	// most 32 x 31 / 2 bits, set without sorting: the narrow phase walks the bits in slot order either way.
+	for (int a = 0; a < count; a++) {
+		for (int b = a + 1; b < count; b++) {
+			if (karts[(size_t)order[(size_t)a]].local || karts[(size_t)order[(size_t)b]].local) {
+				mark(order[(size_t)a], order[(size_t)b]);
 			}
 		}
 	}
+}
+
+void KartContactSolver::cull_pairs() {
 	// Debug cull only (set_broadphase(true); GDD 3.1.11, 4.17 as before 2026-12-11): insertion sort by (course distance, slot),
 	// then a sweep within the window, plus the wrap at the lap end; a kart with invalid progress tests against all.
-	for (int a = 1; broadphase && !self_crossing && a < count; a++) {
+	for (int a = 1; a < count; a++) {
 		const int64_t s = order[(size_t)a];
 		int b = a - 1;
 		while (b >= 0 && (karts[(size_t)order[(size_t)b]].key > karts[(size_t)s].key || (karts[(size_t)order[(size_t)b]].key == karts[(size_t)s].key && order[(size_t)b] > s))) {
@@ -204,7 +205,7 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
 		}
 		order[(size_t)b + 1] = s;
 	}
-	for (int a = 0; broadphase && !self_crossing && a < count; a++) {
+	for (int a = 0; a < count; a++) {
 		const Kart &ka = karts[(size_t)order[(size_t)a]];
 		for (int b = a + 1; b < count; b++) {
 			const Kart &kb = karts[(size_t)order[(size_t)b]];
@@ -220,7 +221,10 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
 			}
 		}
 	}
-	// Narrow phase in ascending (i, j) slot order, against the captured (pre-contact) values only.
+}
+
+uint64_t KartContactSolver::narrow_phase(Ref<KartBody> *p_bodies) {
+	// Ascending (i, j) slot order, against the captured (pre-contact) values only.
 	uint64_t bumped = 0;
 	for (int64_t i = 0; i < CONTACT_MAX_KARTS; i++) {
 		uint64_t mask = pairs[(size_t)i];
@@ -234,6 +238,17 @@ uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
 		}
 	}
 	return bumped;
+}
+
+uint64_t KartContactSolver::resolve(Ref<KartBody> *p_bodies) {
+	// The debug cull runs only when asked for and the course does not cross itself; otherwise every pair (story 050).
+	const bool cull = broadphase && !self_crossing;
+	if (cull) {
+		cull_pairs();
+	} else {
+		mark_all_pairs();
+	}
+	return narrow_phase(p_bodies);
 }
 
 bool KartContactSolver::resolve_pair(int64_t p_i, int64_t p_j, Ref<KartBody> *p_bodies, uint64_t &r_bumped) {

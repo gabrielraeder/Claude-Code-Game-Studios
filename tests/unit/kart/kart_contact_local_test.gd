@@ -13,8 +13,10 @@ extends "res://tests/unit/race/race_suite_base.gd"
 ##       test_bot_cart_in_the_lower_slot_still_gives_the_human_0_259,
 ##       test_bot_vs_bot_take_half_each, test_karts_1_19_m_apart_along_up_touch, test_karts_1_21_m_apart_along_up_never_touch
 ##   Broadphase (AC-25): test_window_is_4_7_with_a_cart_and_4_5_bikes_only,
-##       test_broadphase_finds_the_same_pairs_as_brute_force_over_12_karts, test_broadphase_wraps_at_the_lap_end,
-##       test_kart_with_invalid_progress_tests_against_all
+##       test_debug_cull_finds_the_same_pairs_as_brute_force_over_12_karts, test_debug_cull_wraps_at_the_lap_end,
+##       test_debug_cull_kart_with_invalid_progress_tests_against_all
+##   Shipped all pairs (story 050 review 2026-12-13, no broadphase call): test_shipped_contact_tests_all_6_pairs_across_the_lap_end,
+##       test_shipped_contact_hits_a_touching_pair_with_invalid_progress
 ##   Pending push is swept next tick, not written: test_pending_push_moves_the_kart_on_the_next_tick_only
 ##   Bump cooldown gates the speed loss, max-merge on local contacts (story 023): test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss
 ##   021 carry-overs: test_closing_speed_adds_support_velocity, test_knock_into_a_wall_is_removed,
@@ -26,7 +28,7 @@ extends "res://tests/unit/race/race_suite_base.gd"
 ##       QL3 test_pending_push_cannot_pass_a_wall; QL4 test_oblique_knock_into_a_wall_keeps_its_along_wall_part,
 ##       test_outward_knock_at_a_wall_is_untouched; QL5 test_vertical_gate_mirror_tall_gate_on_the_higher_slot;
 ##       QL6 test_bike_head_on_knock_caps_at_22, test_two_bumps_exceed_the_cap_only_together; QL7
-##       test_windowed_candidate_count_is_exact, test_permuted_pack_finds_the_same_contacts; QL8
+##       test_debug_cull_windowed_candidate_count_is_exact, test_debug_cull_permuted_pack_finds_the_same_contacts; QL8
 ##       test_knock_counts_in_the_closing_speed, test_airborne_kart_ignores_its_stale_support_velocity; QL10
 ##       test_held_kart_is_skipped, test_separating_pair_is_pushed_but_not_bumped, test_each_kart_uses_its_own_full_impact_speed;
 ##       engine 1 test_bump_ranges_are_refused_with_the_key_name; budget test_contact_stage_p95_for_12_karts_is_within_budget
@@ -76,6 +78,8 @@ const LAP_LENGTH: float = 100.0
 const BEFORE_LINE: float = 99.0
 const AFTER_LINE: float = 1.0
 const FAR_DISTANCE: float = 50.0
+## Pairs of 4 karts (story 050: the shipped stage tests them all).
+const ALL_PAIRS_4: int = 6
 ## Support velocity (m/s) of the carried kart in the closing-speed test.
 const SUPPORT_SPEED: float = 3.0
 ## Knock-into-wall fixture: the x = 0 wall faces +X; the cart (sweep radius 1.0) parks 0.2 m off it; the shover comes in at 8 m/s.
@@ -396,7 +400,7 @@ func _pack_run(broadphase: bool, perm: Array = []) -> Dictionary:
 	return out
 
 
-func test_broadphase_finds_the_same_pairs_as_brute_force_over_12_karts(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase"), skip_reason := NO_SEAMS) -> void:
+func test_debug_cull_finds_the_same_pairs_as_brute_force_over_12_karts(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase"), skip_reason := NO_SEAMS) -> void:
 	# Act
 	var windowed: Dictionary = _pack_run(true)
 	var brute: Dictionary = _pack_run(false)
@@ -412,7 +416,7 @@ func test_broadphase_finds_the_same_pairs_as_brute_force_over_12_karts(do_skip :
 		assert_float(windowed["rows"][slot][2]).is_equal(brute["rows"][slot][2])
 
 
-func test_broadphase_wraps_at_the_lap_end(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_lap_length"), skip_reason := NO_SEAMS) -> void:
+func test_debug_cull_wraps_at_the_lap_end(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_lap_length"), skip_reason := NO_SEAMS) -> void:
 	# Arrange: two touching karts either side of the line (course distances 99 and 1 of a 100 m lap).
 	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
 	sim.debug_set_lap_length(LAP_LENGTH)
@@ -430,7 +434,7 @@ func test_broadphase_wraps_at_the_lap_end(do_skip := not ClassDB.class_has_metho
 	_finish(sim)
 
 
-func test_kart_with_invalid_progress_tests_against_all(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_write_progress"), skip_reason := NO_SEAMS) -> void:
+func test_debug_cull_kart_with_invalid_progress_tests_against_all(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_write_progress"), skip_reason := NO_SEAMS) -> void:
 	# Arrange: touching in the world, far apart on the course, one with a non-finite distance; a third kart far on the course.
 	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
 	sim.debug_set_broadphase(true)  # the debug course-distance cull (story 050: shipped contact tests every pair)
@@ -443,6 +447,45 @@ func test_kart_with_invalid_progress_tests_against_all(do_skip := not ClassDB.cl
 	sim.step_contact()
 	# Assert: slot 0 is tested against both; the 1-2 pair (50 m apart on the course) is not; 0-1 touch.
 	assert_int(sim.debug_contact_candidates()).is_equal(2)
+	assert_int(sim.debug_contact_hits()).is_equal(1)
+	_finish(sim)
+
+
+## Story 050 review (LP F2 / QL G1, 2026-12-13): the shipped default, no broadphase call. Course distances 99, 1 (across the
+## line of a 100 m lap), NaN and 50; slots 0 and 1 touch, the others are far in the world.
+func test_shipped_contact_tests_all_6_pairs_across_the_lap_end(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_lap_length"), skip_reason := NO_SEAMS) -> void:
+	# Arrange
+	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	sim.debug_set_lap_length(LAP_LENGTH)
+	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0), Vector3(0, 0, -FAR_DISTANCE), Vector3(0, 0, -FAR_DISTANCE / 2.0)],
+			[Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD], [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])
+	sim.debug_write_progress(0, RaceLayout.PROG_DISTANCE, BEFORE_LINE)
+	sim.debug_write_progress(1, RaceLayout.PROG_DISTANCE, AFTER_LINE)
+	sim.debug_write_progress(2, RaceLayout.PROG_DISTANCE, NAN)
+	sim.debug_write_progress(3, RaceLayout.PROG_DISTANCE, FAR_DISTANCE)
+	# Act
+	sim.step_contact()
+	# Assert: every pair is a candidate and the pair across the wrap touches (the only one in reach).
+	assert_int(sim.debug_contact_candidates()).is_equal(ALL_PAIRS_4)
+	assert_int(sim.debug_contact_hits()).is_equal(1)
+	assert_float(_body(sim, 1).get_pending_push().length()).is_greater(0.0)
+	_finish(sim)
+
+
+## Story 050 review (LP F2 / QL G1): shipped default; a touching pair, one kart with a non-finite course distance, and a
+## third kart far on the course and in the world.
+func test_shipped_contact_hits_a_touching_pair_with_invalid_progress(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_write_progress"), skip_reason := NO_SEAMS) -> void:
+	# Arrange
+	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
+	_arrange(sim, [Vector3.ZERO, Vector3(SIDE_GAP, 0, 0), Vector3(0, 0, -FAR_DISTANCE)], [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD],
+			[Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])
+	sim.debug_write_progress(0, RaceLayout.PROG_DISTANCE, NAN)
+	sim.debug_write_progress(1, RaceLayout.PROG_DISTANCE, 0.0)
+	sim.debug_write_progress(2, RaceLayout.PROG_DISTANCE, FAR_DISTANCE)
+	# Act
+	sim.step_contact()
+	# Assert: all 3 pairs tested, the touching one hits.
+	assert_int(sim.debug_contact_candidates()).is_equal(3)
 	assert_int(sim.debug_contact_hits()).is_equal(1)
 	_finish(sim)
 
@@ -865,7 +908,7 @@ func test_two_bumps_exceed_the_cap_only_together(do_skip := not ClassDB.class_ha
 	assert_float(twin.length()).is_equal_approx(cap, TOLERANCE)
 
 
-func test_windowed_candidate_count_is_exact(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase"), skip_reason := NO_SEAMS) -> void:
+func test_debug_cull_windowed_candidate_count_is_exact(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase"), skip_reason := NO_SEAMS) -> void:
 	# Arrange: the expected candidates are the pairs within the window on course distance.
 	var expected: int = 0
 	for i in PACK_DISTANCE.size():
@@ -877,7 +920,7 @@ func test_windowed_candidate_count_is_exact(do_skip := not ClassDB.class_has_met
 	assert_int(windowed["candidates"]).is_equal(expected)
 
 
-func test_permuted_pack_finds_the_same_contacts(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase"), skip_reason := NO_SEAMS) -> void:
+func test_debug_cull_permuted_pack_finds_the_same_contacts(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_broadphase"), skip_reason := NO_SEAMS) -> void:
 	# Arrange: slot order reversed against course order.
 	var perm: Array = []
 	for k in PACK_DISTANCE.size():
