@@ -1,12 +1,12 @@
 # Story 051: Castle: laps, ranking and respawn
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Blocked -- respawn (AC2) and finish (AC5) pass on the test track (part 2, 2026-12-10); the Castle parts of AC1-AC3 (shortcut, infield cut, failed jump, wrapped respawn, mirrored Castle) wait on Castle's package (stories 069 and 042)
+> **Status**: In Progress — unblocked 2026-12-13: story 050 Complete and Castle's package builds; finishing the Castle parts of AC1-AC3
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-10
+> **Last Updated**: 2026-12-13
 
 ## Context
 
