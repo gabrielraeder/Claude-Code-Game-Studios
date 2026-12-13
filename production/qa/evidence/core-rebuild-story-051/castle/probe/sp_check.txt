@@ -1,0 +1,36 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+SP19 sample=18 ground_from_6m_at_lat1=8.00 ground_from_2m_at_lat1=8.00 collider_from_6m=0
+SP19 sample=18 sweep_at_road+0.3 blocked=true wall_lat=2.65
+SP19 sample=18 sweep_at_road+0.6 blocked=true wall_lat=2.65
+SP19 sample=18 sweep_at_road+1.5 blocked=true wall_lat=2.65
+SP19 sample=18 sweep_at_road+3.0 blocked=true wall_lat=2.58
+SP19 sample=19 ground_from_6m_at_lat1=13.40 ground_from_2m_at_lat1=8.00 collider_from_6m=2
+SP19 sample=19 sweep_at_road+0.3 blocked=true wall_lat=2.65
+SP19 sample=19 sweep_at_road+0.6 blocked=true wall_lat=2.65
+SP19 sample=19 sweep_at_road+1.5 blocked=true wall_lat=2.65
+SP19 sample=19 sweep_at_road+3.0 blocked=true wall_lat=1.00
+SP19 sample=20 ground_from_6m_at_lat1=8.00 ground_from_2m_at_lat1=8.00 collider_from_6m=0
+SP19 sample=20 sweep_at_road+0.3 blocked=true wall_lat=2.65
+SP19 sample=20 sweep_at_road+0.6 blocked=true wall_lat=2.65
+SP19 sample=20 sweep_at_road+1.5 blocked=true wall_lat=2.65
+SP19 sample=20 sweep_at_road+3.0 blocked=true wall_lat=1.02
+SURVEY2 route=drawbridge side=L physically_open=[]
+SURVEY2 route=drawbridge side=R physically_open=[]
+SURVEY2 route=main side=L physically_open=[]
+SURVEY2 route=main side=R physically_open=[]
+SURVEY2 route=secret_passage side=L physically_open=[]
+SURVEY2 route=secret_passage side=R physically_open=[]
+SURVEY2 route=village_lane side=L physically_open=[]
+SURVEY2 route=village_lane side=R physically_open=[]
+SETUP 
+STRAIGHT t=+0 pos=(-89.15569, 8.5, 186.1106) lat=0.00 fr=0 off=false speed=0.0
+STRAIGHT t=+30 pos=(-89.44976, 8.0, 186.0143) lat=0.31 fr=0 off=false speed=2.5
+STRAIGHT t=+60 pos=(-90.89013, 8.0, 185.4481) lat=1.85 fr=0 off=false speed=1.8
+STRAIGHT t=+90 pos=(-91.13617, 8.0, 186.6083) lat=1.73 fr=0 off=false speed=1.7
+STRAIGHT t=+120 pos=(-91.13617, 8.0, 186.6083) lat=1.73 fr=0 off=false speed=5.5
+STRAIGHT t=+150 pos=(-91.13617, 8.0, 186.6083) lat=1.73 fr=0 off=false speed=7.4
+STRAIGHT t=+180 pos=(-91.13617, 8.0, 186.6083) lat=1.73 fr=0 off=false speed=8.4
+STRAIGHT t=+210 pos=(-91.13617, 8.0, 186.6083) lat=1.73 fr=0 off=false speed=8.8
+STRAIGHT t=+240 pos=(-91.13617, 8.0, 186.6083) lat=1.73 fr=0 off=false speed=13.4
+STRAIGHT t=+270 pos=(-91.13617, 8.0, 186.6083) lat=1.73 fr=0 off=false speed=20.4

@@ -1,0 +1,7 @@
+ native/src/kart/kart_body.cpp      | 43 +++++++++++++++++++++++++++++++++++++-
+ native/src/kart/kart_body.h        | 15 +++++++++++++
+ native/src/kart/vehicle_params.cpp |  8 +++++--
+ native/src/kart/vehicle_params.h   |  4 +++-
+ native/src/race/race_sim.cpp       |  6 ++++++
+ native/src/race/race_sim.h         |  2 +-
+ 6 files changed, 73 insertions(+), 5 deletions(-)

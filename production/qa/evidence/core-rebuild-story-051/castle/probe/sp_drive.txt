@@ -1,0 +1,684 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+GATES n=253 key_groups=[46, 88, 132, 172, 214, 256, 298, 338, 378] main_chain=203 lap_length=1145.87
+GATE 23 main=true group=46 key=1 s=114.56 next=[24]
+GATE 29 main=true group=58 key=0 s=151.31 next=[30, 222]
+GATE 44 main=true group=88 key=1 s=229.10 next=[45]
+GATE 66 main=true group=132 key=1 s=343.62 next=[67]
+GATE 86 main=true group=172 key=1 s=458.44 next=[87]
+GATE 96 main=true group=192 key=0 s=516.35 next=[97, 203]
+GATE 107 main=true group=214 key=1 s=572.99 next=[108]
+GATE 128 main=true group=256 key=1 s=687.61 next=[129]
+GATE 130 main=true group=260 key=0 s=698.32 next=[131, 245]
+GATE 149 main=true group=298 key=1 s=802.14 next=[150]
+GATE 169 main=true group=338 key=1 s=916.68 next=[170]
+GATE 189 main=true group=378 key=1 s=1031.27 next=[190]
+GATE 203 main=false group=195 key=0 s=522.88 next=[204]
+GATE 204 main=false group=197 key=0 s=528.15 next=[205]
+GATE 205 main=false group=199 key=0 s=533.52 next=[206]
+GATE 206 main=false group=201 key=0 s=538.74 next=[207]
+GATE 207 main=false group=203 key=0 s=543.75 next=[208]
+GATE 208 main=false group=205 key=0 s=548.74 next=[209]
+GATE 209 main=false group=207 key=0 s=554.35 next=[210]
+GATE 210 main=false group=209 key=0 s=559.96 next=[211]
+GATE 211 main=false group=211 key=0 s=564.94 next=[212]
+GATE 212 main=false group=213 key=0 s=569.93 next=[213]
+GATE 213 main=false group=214 key=1 s=572.99 next=[214]
+GATE 214 main=false group=217 key=0 s=575.54 next=[215]
+GATE 215 main=false group=219 key=0 s=581.15 next=[216]
+GATE 216 main=false group=219 key=0 s=586.76 next=[217]
+GATE 217 main=false group=221 key=0 s=592.37 next=[218]
+GATE 218 main=false group=223 key=0 s=597.36 next=[219]
+GATE 219 main=false group=225 key=0 s=602.37 next=[220]
+GATE 220 main=false group=227 key=0 s=607.57 next=[221]
+GATE 221 main=false group=229 key=0 s=612.91 next=[117]
+GATE 222 main=false group=61 key=0 s=162.17 next=[223]
+GATE 223 main=false group=65 key=0 s=169.07 next=[224]
+GATE 224 main=false group=67 key=0 s=175.98 next=[225]
+GATE 225 main=false group=69 key=0 s=182.87 next=[226]
+GATE 226 main=false group=73 key=0 s=190.10 next=[227]
+GATE 227 main=false group=75 key=0 s=197.33 next=[228]
+GATE 228 main=false group=79 key=0 s=204.23 next=[229]
+GATE 229 main=false group=81 key=0 s=211.13 next=[230]
+GATE 230 main=false group=83 key=0 s=218.03 next=[231]
+GATE 231 main=false group=87 key=0 s=224.94 next=[232]
+GATE 232 main=false group=88 key=1 s=229.10 next=[233]
+GATE 233 main=false group=89 key=0 s=231.84 next=[234]
+GATE 234 main=false group=91 key=0 s=238.74 next=[235]
+GATE 235 main=false group=95 key=0 s=245.64 next=[236]
+GATE 236 main=false group=97 key=0 s=252.54 next=[237]
+GATE 237 main=false group=101 key=0 s=259.45 next=[238]
+GATE 238 main=false group=103 key=0 s=266.35 next=[239]
+GATE 239 main=false group=105 key=0 s=273.25 next=[240]
+GATE 240 main=false group=109 key=0 s=280.15 next=[241]
+GATE 241 main=false group=111 key=0 s=287.05 next=[242]
+GATE 242 main=false group=113 key=0 s=293.94 next=[243]
+GATE 243 main=false group=115 key=0 s=300.84 next=[244]
+GATE 244 main=false group=119 key=0 s=307.75 next=[61]
+GATE 245 main=false group=263 key=0 s=707.73 next=[246]
+GATE 246 main=false group=267 key=0 s=716.99 next=[247]
+GATE 247 main=false group=271 key=0 s=726.25 next=[248]
+GATE 248 main=false group=273 key=0 s=736.38 next=[249]
+GATE 249 main=false group=279 key=0 s=755.26 next=[250]
+GATE 250 main=false group=283 key=0 s=764.50 next=[251]
+GATE 251 main=false group=287 key=0 s=774.32 next=[252]
+GATE 252 main=false group=289 key=0 s=783.61 next=[147]
+SP n=53 spacing=1.000 fork_along=698.48 merge_along=793.80
+SP 12 pos=(-93.43437, 8.0, 191.5315) s_main=720.60 half_l=30.00 clear_l=30.00 edge=16 road_y=8.00 edge_y=7.50 y+2=7.80 y+4=8.12 y+8=8.97
+SP 13 pos=(-92.70528, 8.0, 190.8471) s_main=722.45 half_l=2.00 clear_l=2.66 edge=17 road_y=8.00 edge_y=8.00 y+2=8.00 y+4=8.00 y+8=8.00
+SP 14 pos=(-91.98283, 8.0, 190.1557) s_main=724.29 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=8.00 y+4=8.00 y+8=8.00
+SP 15 pos=(-91.26699, 8.0, 189.4574) s_main=726.13 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=8.00 y+8=7.99
+SP 16 pos=(-90.59103, 8.0, 188.7212) s_main=727.98 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=7.98
+SP 17 pos=(-89.99996, 8.0, 187.9151) s_main=729.82 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=7.98
+SP 18 pos=(-89.50844, 8.0, 187.0453) s_main=731.67 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=7.99
+SP 19 pos=(-89.15569, 8.0, 186.1106) s_main=733.51 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=13.40 y+2=-0.05 y+4=-0.05 y+8=8.00
+SP 20 pos=(-88.93745, 8.0, 185.1356) s_main=735.35 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=8.00
+SP 21 pos=(-88.86108, 8.0, 184.1395) s_main=737.20 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=8.00
+SP 22 pos=(-88.92458, 8.0, 183.1424) s_main=739.04 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=8.00
+SP 23 pos=(-89.17451, 8.0, 182.1756) s_main=740.89 half_l=2.00 clear_l=2.65 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=8.00
+SP 24 pos=(-89.48029, 8.0, 181.2239) s_main=742.73 half_l=2.00 clear_l=2.64 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=8.00
+SP 25 pos=(-89.05778, 8.0, 181.997) s_main=744.57 half_l=2.00 clear_l=2.75 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=-0.05
+SP 26 pos=(-88.79573, 8.0, 182.4375) s_main=746.42 half_l=2.00 clear_l=2.94 edge=17 road_y=8.00 edge_y=8.00 y+2=-0.05 y+4=-0.05 y+8=8.00
+FINE x=15.00 blocked=true wall_at_lat=2.65 beyond_y=8.00
+FINE x=15.25 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=15.50 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=15.75 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=16.00 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=16.25 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=16.50 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=16.75 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=17.00 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=17.25 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=17.50 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=17.75 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=18.00 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=18.25 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=18.50 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=18.75 blocked=true wall_at_lat=2.66 beyond_y=-0.05
+FINE x=19.00 blocked=false wall_at_lat=-1.00 beyond_y=-0.05
+FINE x=19.25 blocked=false wall_at_lat=-1.00 beyond_y=-0.05
+FINE x=19.50 blocked=false wall_at_lat=-1.00 beyond_y=-0.05
+FINE x=19.75 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=20.00 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=20.25 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=20.50 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=20.75 blocked=true wall_at_lat=2.66 beyond_y=-0.05
+FINE x=21.00 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=21.25 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=21.50 blocked=true wall_at_lat=2.64 beyond_y=-0.05
+FINE x=21.75 blocked=true wall_at_lat=2.66 beyond_y=-0.05
+FINE x=22.00 blocked=true wall_at_lat=2.66 beyond_y=-0.05
+FINE x=22.25 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+FINE x=22.50 blocked=true wall_at_lat=2.66 beyond_y=-0.05
+FINE x=22.75 blocked=true wall_at_lat=2.67 beyond_y=-0.05
+FINE x=23.00 blocked=true wall_at_lat=2.65 beyond_y=-0.05
+SPOFF_d16_lat1.0 reached t=2125 pos=(-91.28593, 8.0, 188.4915) speed=11.9 gate=247 d=706.36
+SPOFF_d16_lat1.0 trace t=2140 pos=(-89.79145, 8.0, 185.9686) v=11.8 off=false air=0 fr=0 gate=247 d=712.58
+SPOFF_d16_lat1.0 trace t=2160 pos=(-89.92202, 8.0, 182.0875) v=11.9 off=false air=0 fr=0 gate=248 d=720.88
+SPOFF_d16_lat1.0 trace t=2180 pos=(-91.06551, 8.0, 178.4846) v=10.6 off=false air=0 fr=0 gate=248 d=729.00
+SPOFF_d16_lat1.0 trace t=2200 pos=(-90.44287, 8.0, 175.5307) v=7.5 off=false air=0 fr=0 gate=249 d=735.50
+SPOFF_d16_lat1.0 trace t=2220 pos=(-89.63094, 8.0, 173.7915) v=4.4 off=false air=0 fr=0 gate=249 d=739.85
+SPOFF_d16_lat1.0 trace t=2240 pos=(-89.00288, 8.0, 172.8343) v=2.7 off=false air=0 fr=0 gate=249 d=742.69
+SPOFF_d16_lat1.0 trace t=2260 pos=(-88.6468, 8.0, 172.3762) v=0.8 off=false air=0 fr=0 gate=249 d=744.42
+SPOFF_d16_lat1.0 trace t=2280 pos=(-88.50616, 8.0, 172.2047) v=0.6 off=false air=0 fr=0 gate=249 d=745.45
+SPOFF_d16_lat1.0 trace t=2300 pos=(-88.42096, 8.0, 172.1067) v=0.3 off=false air=0 fr=0 gate=250 d=746.31
+SPOFF_d16_lat1.0 trace t=2320 pos=(-88.43479, 8.0, 172.122) v=1.1 off=false air=0 fr=0 gate=250 d=747.15
+SPOFF_d16_lat1.0 trace t=2340 pos=(-88.75797, 8.0, 172.5131) v=1.6 off=false air=0 fr=0 gate=249 d=748.74
+SPOFF_d16_lat1.0 trace t=2360 pos=(-89.13, 8.0, 173.01) v=2.0 off=false air=0 fr=0 gate=249 d=750.55
+SPOFF_d16_lat1.0 trace t=2380 pos=(-89.42527, 8.0, 173.4532) v=1.2 off=false air=0 fr=0 gate=249 d=752.19
+SPOFF_d16_lat1.0 trace t=2400 pos=(-89.58597, 8.0, 173.7155) v=0.7 off=false air=0 fr=0 gate=249 d=753.39
+SPOFF_d16_lat1.0 trace t=2420 pos=(-89.42072, 8.0, 173.4439) v=1.8 off=false air=0 fr=0 gate=249 d=754.69
+SPOFF_d16_lat1.0 trace t=2440 pos=(-89.11427, 8.0, 172.9852) v=1.4 off=false air=0 fr=0 gate=249 d=756.37
+SPOFF_d16_lat1.0 trace t=2460 pos=(-88.88052, 8.0, 172.6687) v=1.0 off=false air=0 fr=0 gate=249 d=757.73
+SPOFF_d16_lat1.0 trace t=2480 pos=(-88.76706, 8.0, 172.522) v=0.4 off=false air=0 fr=0 gate=249 d=758.70
+SPOFF_d16_lat1.0 trace t=2500 pos=(-88.69041, 8.0, 172.4278) v=0.6 off=false air=0 fr=0 gate=249 d=759.54
+SPOFF_d16_lat1.0 trace t=2520 pos=(-88.57537, 8.0, 172.2861) v=0.6 off=false air=0 fr=0 gate=249 d=760.49
+SPOFF_d16_lat1.0 trace t=2540 pos=(-88.4649, 8.0, 172.1558) v=0.6 off=false air=0 fr=0 gate=250 d=761.43
+SPOFF_d16_lat1.0 trace t=2560 pos=(-88.50913, 8.0, 172.2079) v=1.5 off=false air=0 fr=0 gate=249 d=762.43
+SPOFF_d16_lat1.0 trace t=2580 pos=(-88.88446, 8.0, 172.6731) v=1.8 off=false air=0 fr=0 gate=249 d=763.45
+SPOFF_d16_lat1.0 trace t=2600 pos=(-89.2514, 8.0, 173.1855) v=1.9 off=false air=0 fr=0 gate=249 d=762.45
+SPOFF_d16_lat1.0 trace t=2620 pos=(-89.51322, 8.0, 173.5908) v=1.0 off=false air=0 fr=0 gate=249 d=761.71
+SPOFF_d16_lat1.0 trace t=2640 pos=(-89.61823, 8.0, 173.7701) v=0.4 off=false air=0 fr=0 gate=249 d=761.39
+SPOFF_d16_lat1.0 trace t=2660 pos=(-89.43073, 8.0, 173.4593) v=1.8 off=false air=0 fr=0 gate=249 d=761.94
+SPOFF_d16_lat1.0 trace t=2680 pos=(-89.11893, 8.0, 172.9923) v=1.4 off=false air=0 fr=0 gate=249 d=762.82
+SPOFF_d16_lat1.0 trace t=2700 pos=(-88.88841, 8.0, 172.6751) v=1.0 off=false air=0 fr=0 gate=249 d=763.44
+SPOFF_d16_lat1.0 trace t=2720 pos=(-88.77042, 8.0, 172.5255) v=0.4 off=false air=0 fr=0 gate=249 d=763.74
+SPOFF_d16_lat1.0 trace t=2740 pos=(-88.81159, 8.0, 172.5764) v=1.4 off=false air=0 fr=0 gate=249 d=763.64
+SPOFF_d16_lat1.0 trace t=2760 pos=(-89.15204, 8.0, 173.0403) v=1.7 off=false air=0 fr=0 gate=249 d=762.73
+SPOFF_d16_lat1.0 trace t=2780 pos=(-89.40633, 8.0, 173.4224) v=1.2 off=false air=0 fr=0 gate=249 d=762.01
+SPOFF_d16_lat1.0 trace t=2800 pos=(-89.56394, 8.0, 173.675) v=0.6 off=false air=0 fr=0 gate=249 d=761.55
+SPOFF_d16_lat1.0 trace t=2820 pos=(-89.63539, 8.0, 173.8005) v=0.4 off=false air=0 fr=0 gate=249 d=761.33
+SPOFF_d16_lat1.0 trace t=2840 pos=(-89.46884, 8.0, 173.519) v=1.7 off=false air=0 fr=0 gate=249 d=761.84
+SPOFF_d16_lat1.0 trace t=2860 pos=(-89.16582, 8.0, 173.056) v=1.6 off=false air=0 fr=0 gate=249 d=762.70
+SPOFF_d16_lat1.0 trace t=2880 pos=(-88.91239, 8.0, 172.7115) v=1.1 off=false air=0 fr=0 gate=249 d=763.37
+SPOFF_d16_lat1.0 trace t=2900 pos=(-88.78274, 8.0, 172.541) v=0.4 off=false air=0 fr=0 gate=249 d=763.71
+SPOFF_d16_lat1.0 trace t=2920 pos=(-88.78392, 8.0, 172.5425) v=1.1 off=false air=0 fr=0 gate=249 d=763.71
+SPOFF_d16_lat1.0 trace t=2940 pos=(-89.10455, 8.0, 172.9712) v=1.7 off=false air=0 fr=0 gate=249 d=762.86
+SPOFF_d16_lat1.0 trace t=2960 pos=(-89.37612, 8.0, 173.3775) v=1.3 off=false air=0 fr=0 gate=249 d=762.10
+SPOFF_d16_lat1.0 trace t=2980 pos=(-89.54876, 8.0, 173.651) v=0.7 off=false air=0 fr=0 gate=249 d=761.60
+SPOFF_d16_lat1.0 trace t=3000 pos=(-89.62275, 8.0, 173.7768) v=0.4 off=false air=0 fr=0 gate=249 d=761.37
+SPOFF_d16_lat1.0 trace t=3020 pos=(-89.47326, 8.0, 173.5278) v=1.6 off=false air=0 fr=0 gate=249 d=761.82
+SPOFF_d16_lat1.0 trace t=3040 pos=(-89.1881, 8.0, 173.0872) v=1.6 off=false air=0 fr=0 gate=249 d=762.64
+SPOFF_d16_lat1.0 trace t=3060 pos=(-88.93194, 8.0, 172.7384) v=1.1 off=false air=0 fr=0 gate=249 d=763.32
+SPOFF_d16_lat1.0 trace t=3080 pos=(-88.79472, 8.0, 172.5554) v=0.5 off=false air=0 fr=0 gate=249 d=763.68
+SPOFF_d16_lat1.0 trace t=3100 pos=(-88.80064, 8.0, 172.5627) v=1.2 off=false air=0 fr=0 gate=249 d=763.67
+SPOFF_d16_lat1.0 trace t=3120 pos=(-89.12366, 8.0, 173.0011) v=1.7 off=false air=0 fr=0 gate=249 d=762.80
+SPOFF_d16_lat1.0 trace t=3140 pos=(-89.38571, 8.0, 173.39) v=1.2 off=false air=0 fr=0 gate=249 d=762.07
+SPOFF_d16_lat1.0 trace t=3160 pos=(-89.5553, 8.0, 173.6599) v=0.7 off=false air=0 fr=0 gate=249 d=761.58
+SPOFF_d16_lat1.0 trace t=3180 pos=(-89.63026, 8.0, 173.7912) v=0.4 off=false air=0 fr=0 gate=249 d=761.35
+SPOFF_d16_lat1.0 trace t=3200 pos=(-89.44907, 8.0, 173.4905) v=1.7 off=false air=0 fr=0 gate=249 d=761.89
+SPOFF_d16_lat1.0 trace t=3220 pos=(-89.1456, 8.0, 173.0292) v=1.5 off=false air=0 fr=0 gate=249 d=762.75
+SPOFF_d16_lat1.0 trace t=3240 pos=(-88.9056, 8.0, 172.7033) v=1.0 off=false air=0 fr=0 gate=249 d=763.39
+SPOFF_d16_lat1.0 trace t=3260 pos=(-88.7825, 8.0, 172.5411) v=0.4 off=false air=0 fr=0 gate=249 d=763.71
+SPOFF_d16_lat1.0 trace t=3280 pos=(-88.71426, 8.0, 172.4571) v=0.5 off=false air=0 fr=0 gate=249 d=763.89
+SPOFF_d16_lat1.0 trace t=3300 pos=(-88.59985, 8.0, 172.3165) v=0.5 off=false air=0 fr=0 gate=249 d=764.18
+SPOFF_d16_lat1.0 trace t=3320 pos=(-88.48184, 8.0, 172.1755) v=0.6 off=false air=0 fr=0 gate=249 d=764.48
+SPOFF_d16_lat1.0 trace t=3340 pos=(-88.51772, 8.0, 172.219) v=1.5 off=false air=0 fr=0 gate=249 d=764.39
+SPOFF_d16_lat1.0 trace t=3360 pos=(-88.88817, 8.0, 172.6785) v=1.8 off=false air=0 fr=0 gate=249 d=763.44
+SPOFF_d16_lat1.0 trace t=3380 pos=(-89.25407, 8.0, 173.1862) v=1.9 off=false air=0 fr=0 gate=249 d=762.45
+SPOFF_d16_lat1.0 trace t=3400 pos=(-89.51683, 8.0, 173.593) v=1.1 off=false air=0 fr=0 gate=249 d=761.70
+SPOFF_d16_lat1.0 trace t=3420 pos=(-89.62151, 8.0, 173.7775) v=0.4 off=false air=0 fr=0 gate=249 d=761.37
+SPOFF_d16_lat1.0 trace t=3440 pos=(-89.42213, 8.0, 173.4471) v=1.8 off=false air=0 fr=0 gate=249 d=761.97
+SPOFF_d16_lat1.0 trace t=3460 pos=(-89.10595, 8.0, 172.9736) v=1.4 off=false air=0 fr=0 gate=249 d=762.86
+SPOFF_d16_lat1.0 trace t=3480 pos=(-88.87279, 8.0, 172.658) v=1.0 off=false air=0 fr=0 gate=249 d=763.48
+SPOFF_d16_lat1.0 trace t=3500 pos=(-88.76382, 8.0, 172.518) v=0.4 off=false air=0 fr=0 gate=249 d=763.76
+SPOFF_d16_lat1.0 trace t=3520 pos=(-88.68559, 8.0, 172.422) v=0.6 off=false air=0 fr=0 gate=249 d=763.96
+SPOFF_d16_lat1.0 trace t=3540 pos=(-88.5565, 8.0, 172.2631) v=0.6 off=false air=0 fr=0 gate=249 d=764.29
+SPOFF_d16_lat1.0 trace t=3560 pos=(-88.44503, 8.0, 172.1323) v=0.5 off=false air=0 fr=0 gate=250 d=764.57
+SPOFF_d16_lat1.0 trace t=3580 pos=(-88.52056, 8.0, 172.2211) v=1.6 off=false air=0 fr=0 gate=249 d=764.38
+SPOFF_d16_lat1.0 trace t=3600 pos=(-88.91432, 8.0, 172.7128) v=1.9 off=false air=0 fr=0 gate=249 d=763.37
+SPOFF_d16_lat1.0 trace t=3620 pos=(-89.27951, 8.0, 173.2284) v=1.9 off=false air=0 fr=0 gate=249 d=762.37
+SPOFF_d16_lat1.0 trace t=3640 pos=(-89.53278, 8.0, 173.6224) v=1.0 off=false air=0 fr=0 gate=249 d=761.65
+SPOFF_d16_lat1.0 trace t=3660 pos=(-89.62307, 8.0, 173.7788) v=0.4 off=false air=0 fr=0 gate=249 d=761.37
+SPOFF_d16_lat1.0 trace t=3680 pos=(-89.43844, 8.0, 173.4726) v=1.8 off=false air=0 fr=0 gate=249 d=761.92
+SPOFF_d16_lat1.0 trace t=3700 pos=(-89.13154, 8.0, 173.0084) v=1.5 off=false air=0 fr=0 gate=249 d=762.79
+SPOFF_d16_lat1.0 trace t=3720 pos=(-88.89622, 8.0, 172.6893) v=1.0 off=false air=0 fr=0 gate=249 d=763.41
+SPOFF_d16_lat1.0 trace t=3740 pos=(-88.77782, 8.0, 172.5343) v=0.4 off=false air=0 fr=0 gate=249 d=763.73
+SPOFF_d16_lat1.0 trace t=3760 pos=(-88.70727, 8.0, 172.4475) v=0.5 off=false air=0 fr=0 gate=249 d=763.91
+SPOFF_d16_lat1.0 trace t=3780 pos=(-88.58544, 8.0, 172.3006) v=0.6 off=false air=0 fr=0 gate=249 d=764.22
+SPOFF_d16_lat1.0 trace t=3800 pos=(-88.47124, 8.0, 172.1621) v=0.6 off=false air=0 fr=0 gate=250 d=764.51
+SPOFF_d16_lat1.0 trace t=3820 pos=(-88.50565, 8.0, 172.2032) v=1.4 off=false air=0 fr=0 gate=249 d=764.42
+SPOFF_d16_lat1.0 trace t=3840 pos=(-88.87154, 8.0, 172.6558) v=1.8 off=false air=0 fr=0 gate=249 d=763.48
+SPOFF_d16_lat1.0 trace t=3860 pos=(-89.23689, 8.0, 173.1633) v=1.9 off=false air=0 fr=0 gate=249 d=762.49
+SPOFF_d16_lat1.0 trace t=3880 pos=(-89.50143, 8.0, 173.5729) v=1.0 off=false air=0 fr=0 gate=249 d=761.74
+SPOFF_d16_lat1.0 trace t=3900 pos=(-89.62138, 8.0, 173.7739) v=0.5 off=false air=0 fr=0 gate=249 d=761.38
+SPOFF_d16_lat1.0 trace t=3920 pos=(-89.42863, 8.0, 173.4571) v=1.9 off=false air=0 fr=0 gate=249 d=761.95
+SPOFF_d16_lat1.0 trace t=3940 pos=(-89.1123, 8.0, 172.9833) v=1.4 off=false air=0 fr=0 gate=249 d=762.84
+SPOFF_d16_lat1.0 trace t=3960 pos=(-88.88102, 8.0, 172.6653) v=1.0 off=false air=0 fr=0 gate=249 d=763.46
+SPOFF_d16_lat1.0 trace t=3980 pos=(-88.76367, 8.0, 172.5186) v=0.4 off=false air=0 fr=0 gate=249 d=763.76
+SPOFF_d16_lat1.0 END reached=2125 fall=-1 resp=-1 low_y=8.00 end=(-88.75483, 8.0, 172.5076)
+SPOFF_d16_lat0.5 reached t=2126 pos=(-91.04112, 8.0, 188.497) speed=11.9 gate=247 d=706.71
+SPOFF_d16_lat0.5 trace t=2140 pos=(-89.49638, 8.0, 186.2294) v=11.9 off=false air=0 fr=0 gate=247 d=712.52
+SPOFF_d16_lat0.5 trace t=2160 pos=(-88.98833, 8.0, 182.3193) v=12.0 off=false air=0 fr=0 gate=248 d=720.87
+SPOFF_d16_lat0.5 trace t=2180 pos=(-89.33513, 8.0, 178.3201) v=12.1 off=false air=0 fr=0 gate=248 d=729.30
+SPOFF_d16_lat0.5 trace t=2200 pos=(-89.46423, 8.0, 174.304) v=12.1 off=false air=0 fr=0 gate=249 d=737.74
+SPOFF_d16_lat0.5 trace t=2220 pos=(-87.68455, 8.0, 171.3446) v=10.2 off=false air=0 fr=0 gate=250 d=745.34
+SPOFF_d16_lat0.5 trace t=2240 pos=(-87.11189, 7.936649, 167.9014) v=11.7 off=false air=0 fr=0 gate=144 d=753.11
+SPOFF_d16_lat0.5 trace t=2260 pos=(-87.95437, 7.878407, 163.9998) v=12.1 off=false air=0 fr=0 gate=143 d=761.50
+SPOFF_d16_lat0.5 trace t=2280 pos=(-88.34091, 8.003983, 160.0063) v=12.1 off=false air=0 fr=0 gate=142 d=769.94
+SPOFF_d16_lat0.5 trace t=2300 pos=(-88.02604, 8.357336, 156.0207) v=12.1 off=false air=0 fr=0 gate=142 d=770.14
+SPOFF_d16_lat0.5 trace t=2320 pos=(-86.52612, 8.887969, 152.4189) v=11.9 off=false air=0 fr=0 gate=142 d=768.82
+SPOFF_d16_lat0.5 trace t=2340 pos=(-86.33937, 9.015416, 151.6208) v=0.2 off=false air=0 fr=0 gate=142 d=768.47
+SPOFF_d16_lat0.5 trace t=2360 pos=(-84.78392, 8.886705, 153.2594) v=10.7 off=false air=0 fr=0 gate=142 d=770.30
+SPOFF_d16_lat0.5 trace t=2380 pos=(-83.56759, 8.528687, 156.8981) v=11.9 off=false air=0 fr=0 gate=142 d=773.25
+SPOFF_d16_lat0.5 trace t=2400 pos=(-84.49905, 8.184299, 160.6448) v=11.8 off=false air=0 fr=0 gate=143 d=775.66
+SPOFF_d16_lat0.5 trace t=2420 pos=(-87.5344, 7.926304, 163.0423) v=11.8 off=false air=0 fr=0 gate=143 d=775.75
+SPOFF_d16_lat0.5 trace t=2440 pos=(-91.39456, 7.615761, 163.0681) v=11.8 off=false air=0 fr=0 gate=143 d=773.44
+SPOFF_d16_lat0.5 trace t=2460 pos=(-94.45338, 7.306963, 160.7149) v=11.8 off=false air=0 fr=0 gate=142 d=768.98
+SPOFF_d16_lat0.5 trace t=2480 pos=(-95.47091, 7.507073, 156.9854) v=11.8 off=false air=0 fr=0 gate=141 d=764.88
+SPOFF_d16_lat0.5 trace t=2500 pos=(-94.02744, 8.200642, 153.4587) v=11.8 off=false air=0 fr=0 gate=141 d=764.43
+SPOFF_d16_lat0.5 trace t=2520 pos=(-90.69023, 8.742686, 151.5701) v=11.8 off=false air=0 fr=0 gate=141 d=766.00
+SPOFF_d16_lat0.5 trace t=2540 pos=(-86.85754, 8.911408, 152.1136) v=11.8 off=false air=0 fr=0 gate=142 d=768.45
+SPOFF_d16_lat0.5 trace t=2560 pos=(-84.14442, 8.7208, 154.8767) v=11.8 off=false air=0 fr=0 gate=142 d=771.64
+SPOFF_d16_lat0.5 trace t=2580 pos=(-83.69546, 8.360117, 158.7076) v=11.8 off=false air=0 fr=0 gate=143 d=774.60
+SPOFF_d16_lat0.5 trace t=2600 pos=(-85.70204, 8.061978, 162.0042) v=11.9 off=false air=0 fr=0 gate=143 d=776.02
+SPOFF_d16_lat0.5 trace t=2620 pos=(-89.31368, 7.797151, 163.3771) v=11.8 off=false air=0 fr=0 gate=143 d=774.95
+SPOFF_d16_lat0.5 trace t=2640 pos=(-93.00157, 7.45224, 162.2372) v=11.8 off=false air=0 fr=0 gate=142 d=771.51
+SPOFF_d16_lat0.5 trace t=2660 pos=(-95.22321, 7.286983, 159.0677) v=11.8 off=false air=0 fr=0 gate=141 d=766.66
+SPOFF_d16_lat0.5 trace t=2680 pos=(-95.10326, 7.815287, 155.2302) v=11.8 off=false air=0 fr=0 gate=141 d=764.30
+SPOFF_d16_lat0.5 trace t=2700 pos=(-92.65182, 8.493758, 152.3082) v=11.8 off=false air=0 fr=0 gate=141 d=765.00
+SPOFF_d16_lat0.5 trace t=2720 pos=(-88.88201, 8.869825, 151.4998) v=11.8 off=false air=0 fr=0 gate=141 d=767.04
+SPOFF_d16_lat0.5 trace t=2740 pos=(-85.38143, 8.866244, 153.1576) v=11.9 off=false air=0 fr=0 gate=142 d=769.91
+SPOFF_d16_lat0.5 trace t=2760 pos=(-83.62092, 8.555824, 156.6006) v=11.9 off=false air=0 fr=0 gate=142 d=773.02
+SPOFF_d16_lat0.5 trace t=2780 pos=(-84.34826, 8.2085, 160.3878) v=11.8 off=false air=0 fr=0 gate=143 d=775.55
+SPOFF_d16_lat0.5 trace t=2800 pos=(-87.25798, 7.945423, 162.9319) v=11.8 off=false air=0 fr=0 gate=143 d=775.83
+SPOFF_d16_lat0.5 trace t=2820 pos=(-91.11042, 7.644485, 163.1533) v=11.8 off=false air=0 fr=0 gate=143 d=773.68
+SPOFF_d16_lat0.5 trace t=2840 pos=(-94.28477, 7.316629, 160.9546) v=11.8 off=false air=0 fr=0 gate=142 d=769.33
+SPOFF_d16_lat0.5 trace t=2860 pos=(-95.48378, 7.462684, 157.2763) v=11.8 off=false air=0 fr=0 gate=141 d=765.05
+SPOFF_d16_lat0.5 trace t=2880 pos=(-94.22217, 8.148243, 153.6805) v=11.8 off=false air=0 fr=0 gate=141 d=764.37
+SPOFF_d16_lat0.5 trace t=2900 pos=(-90.98801, 8.715476, 151.6289) v=11.8 off=false air=0 fr=0 gate=141 d=765.84
+SPOFF_d16_lat0.5 trace t=2920 pos=(-87.13412, 8.919817, 151.983) v=11.8 off=false air=0 fr=0 gate=141 d=768.22
+SPOFF_d16_lat0.5 trace t=2940 pos=(-84.28735, 8.74647, 154.605) v=11.8 off=false air=0 fr=0 gate=142 d=771.39
+SPOFF_d16_lat0.5 trace t=2960 pos=(-83.64558, 8.386147, 158.4137) v=11.8 off=false air=0 fr=0 gate=143 d=774.40
+SPOFF_d16_lat0.5 trace t=2980 pos=(-85.48137, 8.079242, 161.8071) v=11.8 off=false air=0 fr=0 gate=143 d=776.00
+SPOFF_d16_lat0.5 trace t=3000 pos=(-89.02319, 7.818943, 163.3602) v=11.8 off=false air=0 fr=0 gate=143 d=775.11
+SPOFF_d16_lat0.5 trace t=3020 pos=(-92.7608, 7.47635, 162.4083) v=11.9 off=false air=0 fr=0 gate=142 d=771.85
+SPOFF_d16_lat0.5 trace t=3040 pos=(-95.13528, 7.273987, 159.3555) v=11.8 off=false air=0 fr=0 gate=141 d=767.01
+SPOFF_d16_lat0.5 trace t=3060 pos=(-95.20573, 7.760576, 155.5128) v=11.8 off=false air=0 fr=0 gate=141 d=764.34
+SPOFF_d16_lat0.5 trace t=3080 pos=(-92.90804, 8.448695, 152.4721) v=11.8 off=false air=0 fr=0 gate=141 d=764.88
+SPOFF_d16_lat0.5 trace t=3100 pos=(-89.1849, 8.855653, 151.4784) v=11.8 off=false air=0 fr=0 gate=141 d=766.86
+SPOFF_d16_lat0.5 trace t=3120 pos=(-85.60535, 8.885633, 152.9621) v=11.8 off=false air=0 fr=0 gate=142 d=769.67
+SPOFF_d16_lat0.5 trace t=3140 pos=(-83.67793, 8.58447, 156.3072) v=11.9 off=false air=0 fr=0 gate=142 d=772.80
+SPOFF_d16_lat0.5 trace t=3160 pos=(-84.21506, 8.230666, 160.1313) v=11.8 off=false air=0 fr=0 gate=143 d=775.42
+SPOFF_d16_lat0.5 trace t=3180 pos=(-86.99081, 7.964381, 162.8172) v=11.9 off=false air=0 fr=0 gate=143 d=775.90
+SPOFF_d16_lat0.5 trace t=3200 pos=(-90.83118, 7.669171, 163.2331) v=11.8 off=false air=0 fr=0 gate=143 d=773.91
+SPOFF_d16_lat0.5 trace t=3220 pos=(-94.11065, 7.337239, 161.1965) v=11.8 off=false air=0 fr=0 gate=142 d=769.69
+SPOFF_d16_lat0.5 trace t=3240 pos=(-95.48795, 7.423395, 157.5778) v=11.8 off=false air=0 fr=0 gate=141 d=765.23
+SPOFF_d16_lat0.5 trace t=3260 pos=(-94.41084, 8.093131, 153.9207) v=11.8 off=false air=0 fr=0 gate=141 d=764.32
+SPOFF_d16_lat0.5 trace t=3280 pos=(-91.28682, 8.681297, 151.7103) v=11.8 off=false air=0 fr=0 gate=141 d=765.68
+SPOFF_d16_lat0.5 trace t=3300 pos=(-87.42575, 8.918284, 151.8722) v=11.8 off=false air=0 fr=0 gate=141 d=768.01
+SPOFF_d16_lat0.5 trace t=3320 pos=(-84.45184, 8.767732, 154.3479) v=11.8 off=false air=0 fr=0 gate=142 d=771.14
+SPOFF_d16_lat0.5 trace t=3340 pos=(-83.62222, 8.412733, 158.1177) v=11.8 off=false air=0 fr=0 gate=143 d=774.18
+SPOFF_d16_lat0.5 trace t=3360 pos=(-85.28732, 8.097771, 161.6033) v=11.8 off=false air=0 fr=0 gate=143 d=775.95
+SPOFF_d16_lat0.5 trace t=3380 pos=(-88.74496, 7.838861, 163.3302) v=11.8 off=false air=0 fr=0 gate=143 d=775.25
+SPOFF_d16_lat0.5 trace t=3400 pos=(-92.5253, 7.499875, 162.5696) v=11.8 off=false air=0 fr=0 gate=142 d=772.18
+SPOFF_d16_lat0.5 trace t=3420 pos=(-95.04889, 7.270529, 159.6376) v=11.8 off=false air=0 fr=0 gate=141 d=767.38
+SPOFF_d16_lat0.5 trace t=3440 pos=(-95.30836, 7.70517, 155.7973) v=11.8 off=false air=0 fr=0 gate=141 d=764.38
+SPOFF_d16_lat0.5 trace t=3460 pos=(-93.17039, 8.401372, 152.646) v=11.8 off=false air=0 fr=0 gate=141 d=764.76
+SPOFF_d16_lat0.5 trace t=3480 pos=(-89.50407, 8.834996, 151.4694) v=11.8 off=false air=0 fr=0 gate=141 d=766.67
+SPOFF_d16_lat0.5 trace t=3500 pos=(-85.85512, 8.901039, 152.7761) v=11.8 off=false air=0 fr=0 gate=142 d=769.42
+SPOFF_d16_lat0.5 trace t=3520 pos=(-83.76093, 8.611279, 156.0188) v=11.8 off=false air=0 fr=0 gate=142 d=772.57
+SPOFF_d16_lat0.5 trace t=3540 pos=(-84.10629, 8.2534, 159.8676) v=11.9 off=false air=0 fr=0 gate=143 d=775.28
+SPOFF_d16_lat0.5 trace t=3560 pos=(-86.74255, 7.981908, 162.6912) v=11.8 off=false air=0 fr=0 gate=143 d=775.95
+SPOFF_d16_lat0.5 trace t=3580 pos=(-90.55959, 7.693094, 163.2987) v=11.8 off=false air=0 fr=0 gate=143 d=774.13
+SPOFF_d16_lat0.5 trace t=3600 pos=(-93.93436, 7.355127, 161.432) v=11.8 off=false air=0 fr=0 gate=142 d=770.04
+SPOFF_d16_lat0.5 trace t=3620 pos=(-95.48524, 7.3813, 157.8852) v=11.8 off=false air=0 fr=0 gate=141 d=765.45
+SPOFF_d16_lat0.5 trace t=3640 pos=(-94.59212, 8.035109, 154.1735) v=11.8 off=false air=0 fr=0 gate=141 d=764.27
+SPOFF_d16_lat0.5 trace t=3660 pos=(-91.58637, 8.645653, 151.8108) v=11.8 off=false air=0 fr=0 gate=141 d=765.52
+SPOFF_d16_lat0.5 trace t=3680 pos=(-87.72374, 8.906578, 151.7801) v=11.8 off=false air=0 fr=0 gate=141 d=767.81
+SPOFF_d16_lat0.5 trace t=3700 pos=(-84.62785, 8.790109, 154.1095) v=11.8 off=false air=0 fr=0 gate=142 d=770.90
+SPOFF_d16_lat0.5 trace t=3720 pos=(-83.60972, 8.439958, 157.8257) v=11.8 off=false air=0 fr=0 gate=143 d=773.95
+SPOFF_d16_lat0.5 trace t=3740 pos=(-85.1002, 8.119145, 161.3931) v=11.8 off=false air=0 fr=0 gate=143 d=775.90
+SPOFF_d16_lat0.5 trace t=3760 pos=(-88.46423, 7.859416, 163.2912) v=11.8 off=false air=0 fr=0 gate=143 d=775.39
+SPOFF_d16_lat0.5 trace t=3780 pos=(-92.28204, 7.526113, 162.721) v=11.8 off=false air=0 fr=0 gate=142 d=772.50
+SPOFF_d16_lat0.5 trace t=3800 pos=(-94.94428, 7.266669, 159.9196) v=11.8 off=false air=0 fr=0 gate=141 d=767.78
+SPOFF_d16_lat0.5 trace t=3820 pos=(-95.39216, 7.649444, 156.0921) v=11.8 off=false air=0 fr=0 gate=141 d=764.46
+SPOFF_d16_lat0.5 trace t=3840 pos=(-93.41561, 8.351972, 152.8349) v=11.9 off=false air=0 fr=0 gate=141 d=764.65
+SPOFF_d16_lat0.5 trace t=3860 pos=(-89.81583, 8.810259, 151.4769) v=11.8 off=false air=0 fr=0 gate=141 d=766.49
+SPOFF_d16_lat0.5 trace t=3880 pos=(-86.10885, 8.901828, 152.5989) v=11.8 off=false air=0 fr=0 gate=142 d=769.17
+SPOFF_d16_lat0.5 trace t=3900 pos=(-83.85233, 8.635875, 155.7376) v=11.8 off=false air=0 fr=0 gate=142 d=772.34
+SPOFF_d16_lat0.5 trace t=3920 pos=(-84.00332, 8.277592, 159.5876) v=11.9 off=false air=0 fr=0 gate=143 d=775.12
+SPOFF_d16_lat0.5 trace t=3940 pos=(-86.49879, 7.999555, 162.5424) v=11.8 off=false air=0 fr=0 gate=143 d=775.98
+SPOFF_d16_lat0.5 trace t=3960 pos=(-90.27831, 7.719261, 163.3394) v=11.8 off=false air=0 fr=0 gate=143 d=774.33
+SPOFF_d16_lat0.5 trace t=3980 pos=(-93.74303, 7.3756, 161.6459) v=11.8 off=false air=0 fr=0 gate=142 d=770.38
+SPOFF_d16_lat0.5 END reached=2126 fall=-1 resp=-1 low_y=7.27 end=(-95.43362, 7.332104, 158.3713)
+SPOFF_d17_lat1.0 reached t=2131 pos=(-90.37061, 8.0, 187.7809) speed=11.9 gate=247 d=708.77
+SPOFF_d17_lat1.0 trace t=2140 pos=(-89.50397, 8.0, 186.2383) v=11.8 off=false air=0 fr=0 gate=247 d=712.50
+SPOFF_d17_lat1.0 trace t=2160 pos=(-89.36838, 8.0, 182.3673) v=11.8 off=false air=0 fr=0 gate=248 d=720.79
+SPOFF_d17_lat1.0 trace t=2180 pos=(-91.03379, 8.0, 178.9057) v=10.0 off=false air=0 fr=0 gate=248 d=729.01
+SPOFF_d17_lat1.0 trace t=2200 pos=(-90.56812, 8.0, 175.8926) v=7.9 off=false air=0 fr=0 gate=249 d=735.59
+SPOFF_d17_lat1.0 trace t=2220 pos=(-89.83463, 8.0, 174.1547) v=4.0 off=false air=0 fr=0 gate=249 d=739.87
+SPOFF_d17_lat1.0 trace t=2240 pos=(-89.35244, 8.0, 173.3375) v=2.3 off=false air=0 fr=0 gate=249 d=742.32
+SPOFF_d17_lat1.0 trace t=2260 pos=(-89.19563, 8.0, 173.1024) v=0.6 off=false air=0 fr=0 gate=249 d=743.61
+SPOFF_d17_lat1.0 trace t=2280 pos=(-89.38706, 8.0, 173.3928) v=1.8 off=false air=0 fr=0 gate=249 d=744.89
+SPOFF_d17_lat1.0 trace t=2300 pos=(-89.57202, 8.0, 173.6875) v=0.5 off=false air=0 fr=0 gate=249 d=746.16
+SPOFF_d17_lat1.0 trace t=2320 pos=(-89.77374, 8.0, 174.0449) v=1.5 off=false air=0 fr=0 gate=249 d=747.56
+SPOFF_d17_lat1.0 trace t=2340 pos=(-89.96515, 8.0, 174.4166) v=1.0 off=false air=0 fr=0 gate=249 d=748.98
+SPOFF_d17_lat1.0 trace t=2360 pos=(-90.10542, 8.0, 174.7027) v=0.8 off=false air=0 fr=0 gate=249 d=750.20
+SPOFF_d17_lat1.0 trace t=2380 pos=(-90.17055, 8.0, 174.8588) v=0.4 off=false air=0 fr=0 gate=249 d=751.13
+SPOFF_d17_lat1.0 trace t=2400 pos=(-90.19076, 8.0, 174.8995) v=0.9 off=false air=0 fr=0 gate=249 d=751.99
+SPOFF_d17_lat1.0 trace t=2420 pos=(-89.95956, 8.0, 174.4056) v=1.8 off=false air=0 fr=0 gate=249 d=753.65
+SPOFF_d17_lat1.0 trace t=2440 pos=(-89.70296, 8.0, 173.9214) v=1.6 off=false air=0 fr=0 gate=249 d=755.32
+SPOFF_d17_lat1.0 trace t=2460 pos=(-89.46494, 8.0, 173.5161) v=1.1 off=false air=0 fr=0 gate=249 d=756.84
+SPOFF_d17_lat1.0 trace t=2480 pos=(-89.3146, 8.0, 173.2801) v=0.7 off=false air=0 fr=0 gate=249 d=757.98
+SPOFF_d17_lat1.0 trace t=2500 pos=(-89.20902, 8.0, 173.1215) v=0.6 off=false air=0 fr=0 gate=249 d=758.95
+SPOFF_d17_lat1.0 trace t=2520 pos=(-89.21199, 8.0, 173.1223) v=1.3 off=false air=0 fr=0 gate=249 d=759.90
+SPOFF_d17_lat1.0 trace t=2540 pos=(-89.54136, 8.0, 173.637) v=1.9 off=false air=0 fr=0 gate=249 d=761.62
+SPOFF_d17_lat1.0 trace t=2560 pos=(-89.79836, 8.0, 174.0848) v=1.4 off=false air=0 fr=0 gate=249 d=760.83
+SPOFF_d17_lat1.0 trace t=2580 pos=(-89.96939, 8.0, 174.4218) v=1.1 off=false air=0 fr=0 gate=249 d=760.25
+SPOFF_d17_lat1.0 trace t=2600 pos=(-90.11353, 8.0, 174.7202) v=0.9 off=false air=0 fr=0 gate=249 d=759.75
+SPOFF_d17_lat1.0 trace t=2620 pos=(-90.17796, 8.0, 174.8751) v=0.4 off=false air=0 fr=0 gate=249 d=759.49
+SPOFF_d17_lat1.0 trace t=2640 pos=(-90.19673, 8.0, 174.9125) v=0.9 off=false air=0 fr=0 gate=249 d=759.43
+SPOFF_d17_lat1.0 trace t=2660 pos=(-89.96602, 8.0, 174.4137) v=1.8 off=false air=0 fr=0 gate=249 d=760.27
+SPOFF_d17_lat1.0 trace t=2680 pos=(-89.70325, 8.0, 173.9218) v=1.6 off=false air=0 fr=0 gate=249 d=761.12
+SPOFF_d17_lat1.0 trace t=2700 pos=(-89.46354, 8.0, 173.5136) v=1.1 off=false air=0 fr=0 gate=249 d=761.85
+SPOFF_d17_lat1.0 trace t=2720 pos=(-89.31232, 8.0, 173.2762) v=0.7 off=false air=0 fr=0 gate=249 d=762.28
+SPOFF_d17_lat1.0 trace t=2740 pos=(-89.20667, 8.0, 173.1175) v=0.6 off=false air=0 fr=0 gate=249 d=762.58
+SPOFF_d17_lat1.0 trace t=2760 pos=(-89.2104, 8.0, 173.1195) v=1.4 off=false air=0 fr=0 gate=249 d=762.57
+SPOFF_d17_lat1.0 trace t=2780 pos=(-89.54433, 8.0, 173.6413) v=1.9 off=false air=0 fr=0 gate=249 d=761.61
+SPOFF_d17_lat1.0 trace t=2800 pos=(-89.79933, 8.0, 174.0918) v=1.3 off=false air=0 fr=0 gate=249 d=760.82
+SPOFF_d17_lat1.0 trace t=2820 pos=(-89.9661, 8.0, 174.4203) v=1.0 off=false air=0 fr=0 gate=249 d=760.26
+SPOFF_d17_lat1.0 trace t=2840 pos=(-90.10929, 8.0, 174.7123) v=0.9 off=false air=0 fr=0 gate=249 d=759.76
+SPOFF_d17_lat1.0 trace t=2860 pos=(-90.17476, 8.0, 174.8692) v=0.4 off=false air=0 fr=0 gate=249 d=759.51
+SPOFF_d17_lat1.0 trace t=2880 pos=(-90.20017, 8.0, 174.9178) v=0.8 off=false air=0 fr=0 gate=249 d=759.42
+SPOFF_d17_lat1.0 trace t=2900 pos=(-89.97598, 8.0, 174.4366) v=1.8 off=false air=0 fr=0 gate=249 d=760.23
+SPOFF_d17_lat1.0 trace t=2920 pos=(-89.72209, 8.0, 173.9553) v=1.6 off=false air=0 fr=0 gate=249 d=761.06
+SPOFF_d17_lat1.0 trace t=2940 pos=(-89.48448, 8.0, 173.547) v=1.2 off=false air=0 fr=0 gate=249 d=761.79
+SPOFF_d17_lat1.0 trace t=2960 pos=(-89.32752, 8.0, 173.3) v=0.8 off=false air=0 fr=0 gate=249 d=762.24
+SPOFF_d17_lat1.0 trace t=2980 pos=(-89.21807, 8.0, 173.1353) v=0.6 off=false air=0 fr=0 gate=249 d=762.55
+SPOFF_d17_lat1.0 trace t=3000 pos=(-89.21636, 8.0, 173.128) v=1.3 off=false air=0 fr=0 gate=249 d=762.56
+SPOFF_d17_lat1.0 trace t=3020 pos=(-89.54648, 8.0, 173.6443) v=1.9 off=false air=0 fr=0 gate=249 d=761.61
+SPOFF_d17_lat1.0 trace t=3040 pos=(-89.80061, 8.0, 174.0934) v=1.3 off=false air=0 fr=0 gate=249 d=760.82
+SPOFF_d17_lat1.0 trace t=3060 pos=(-89.96705, 8.0, 174.4212) v=1.0 off=false air=0 fr=0 gate=249 d=760.26
+SPOFF_d17_lat1.0 trace t=3080 pos=(-90.10999, 8.0, 174.7127) v=0.9 off=false air=0 fr=0 gate=249 d=759.76
+SPOFF_d17_lat1.0 trace t=3100 pos=(-90.17532, 8.0, 174.8695) v=0.4 off=false air=0 fr=0 gate=249 d=759.50
+SPOFF_d17_lat1.0 trace t=3120 pos=(-90.1948, 8.0, 174.9084) v=0.9 off=false air=0 fr=0 gate=249 d=759.44
+SPOFF_d17_lat1.0 trace t=3140 pos=(-89.96241, 8.0, 174.4109) v=1.8 off=false air=0 fr=0 gate=249 d=760.27
+SPOFF_d17_lat1.0 trace t=3160 pos=(-89.70957, 8.0, 173.9278) v=1.6 off=false air=0 fr=0 gate=249 d=761.11
+SPOFF_d17_lat1.0 trace t=3180 pos=(-89.46965, 8.0, 173.5174) v=1.1 off=false air=0 fr=0 gate=249 d=761.84
+SPOFF_d17_lat1.0 trace t=3200 pos=(-89.31209, 8.0, 173.2773) v=0.7 off=false air=0 fr=0 gate=249 d=762.28
+SPOFF_d17_lat1.0 trace t=3220 pos=(-89.21069, 8.0, 173.1252) v=0.6 off=false air=0 fr=0 gate=249 d=762.57
+SPOFF_d17_lat1.0 trace t=3240 pos=(-89.21208, 8.0, 173.1231) v=1.3 off=false air=0 fr=0 gate=249 d=762.57
+SPOFF_d17_lat1.0 trace t=3260 pos=(-89.54015, 8.0, 173.6358) v=1.9 off=false air=0 fr=0 gate=249 d=761.62
+SPOFF_d17_lat1.0 trace t=3280 pos=(-89.79679, 8.0, 174.0829) v=1.4 off=false air=0 fr=0 gate=249 d=760.83
+SPOFF_d17_lat1.0 trace t=3300 pos=(-89.96734, 8.0, 174.4166) v=1.1 off=false air=0 fr=0 gate=249 d=760.26
+SPOFF_d17_lat1.0 trace t=3320 pos=(-90.11029, 8.0, 174.7128) v=0.9 off=false air=0 fr=0 gate=249 d=759.76
+SPOFF_d17_lat1.0 trace t=3340 pos=(-90.1752, 8.0, 174.8686) v=0.4 off=false air=0 fr=0 gate=249 d=759.51
+SPOFF_d17_lat1.0 trace t=3360 pos=(-90.19463, 8.0, 174.9074) v=0.9 off=false air=0 fr=0 gate=249 d=759.44
+SPOFF_d17_lat1.0 trace t=3380 pos=(-89.96222, 8.0, 174.4108) v=1.8 off=false air=0 fr=0 gate=249 d=760.27
+SPOFF_d17_lat1.0 trace t=3400 pos=(-89.70965, 8.0, 173.9281) v=1.6 off=false air=0 fr=0 gate=249 d=761.11
+SPOFF_d17_lat1.0 trace t=3420 pos=(-89.46899, 8.0, 173.5185) v=1.1 off=false air=0 fr=0 gate=249 d=761.84
+SPOFF_d17_lat1.0 trace t=3440 pos=(-89.31116, 8.0, 173.2745) v=0.8 off=false air=0 fr=0 gate=249 d=762.29
+SPOFF_d17_lat1.0 trace t=3460 pos=(-89.20566, 8.0, 173.1161) v=0.6 off=false air=0 fr=0 gate=249 d=762.58
+SPOFF_d17_lat1.0 trace t=3480 pos=(-89.20988, 8.0, 173.1187) v=1.4 off=false air=0 fr=0 gate=249 d=762.58
+SPOFF_d17_lat1.0 trace t=3500 pos=(-89.54385, 8.0, 173.6406) v=1.9 off=false air=0 fr=0 gate=249 d=761.62
+SPOFF_d17_lat1.0 trace t=3520 pos=(-89.79903, 8.0, 174.0912) v=1.3 off=false air=0 fr=0 gate=249 d=760.82
+SPOFF_d17_lat1.0 trace t=3540 pos=(-89.96588, 8.0, 174.4199) v=1.0 off=false air=0 fr=0 gate=249 d=760.26
+SPOFF_d17_lat1.0 trace t=3560 pos=(-90.10915, 8.0, 174.712) v=0.9 off=false air=0 fr=0 gate=249 d=759.76
+SPOFF_d17_lat1.0 trace t=3580 pos=(-90.17464, 8.0, 174.8691) v=0.4 off=false air=0 fr=0 gate=249 d=759.51
+SPOFF_d17_lat1.0 trace t=3600 pos=(-90.20007, 8.0, 174.9177) v=0.8 off=false air=0 fr=0 gate=249 d=759.42
+SPOFF_d17_lat1.0 trace t=3620 pos=(-89.97587, 8.0, 174.4365) v=1.8 off=false air=0 fr=0 gate=249 d=760.23
+SPOFF_d17_lat1.0 trace t=3640 pos=(-89.72226, 8.0, 173.955) v=1.6 off=false air=0 fr=0 gate=249 d=761.06
+SPOFF_d17_lat1.0 trace t=3660 pos=(-89.48466, 8.0, 173.5468) v=1.2 off=false air=0 fr=0 gate=249 d=761.79
+SPOFF_d17_lat1.0 trace t=3680 pos=(-89.32771, 8.0, 173.2998) v=0.8 off=false air=0 fr=0 gate=249 d=762.24
+SPOFF_d17_lat1.0 trace t=3700 pos=(-89.21825, 8.0, 173.1351) v=0.6 off=false air=0 fr=0 gate=249 d=762.55
+SPOFF_d17_lat1.0 trace t=3720 pos=(-89.21573, 8.0, 173.1284) v=1.3 off=false air=0 fr=0 gate=249 d=762.56
+SPOFF_d17_lat1.0 trace t=3740 pos=(-89.54504, 8.0, 173.6447) v=1.9 off=false air=0 fr=0 gate=249 d=761.61
+SPOFF_d17_lat1.0 trace t=3760 pos=(-89.80101, 8.0, 174.091) v=1.3 off=false air=0 fr=0 gate=249 d=760.82
+SPOFF_d17_lat1.0 trace t=3780 pos=(-89.97054, 8.0, 174.425) v=1.1 off=false air=0 fr=0 gate=249 d=760.25
+SPOFF_d17_lat1.0 trace t=3800 pos=(-90.11412, 8.0, 174.7224) v=0.9 off=false air=0 fr=0 gate=249 d=759.75
+SPOFF_d17_lat1.0 trace t=3820 pos=(-90.17827, 8.0, 174.8765) v=0.4 off=false air=0 fr=0 gate=249 d=759.49
+SPOFF_d17_lat1.0 trace t=3840 pos=(-90.19464, 8.0, 174.9044) v=1.0 off=false air=0 fr=0 gate=249 d=759.44
+SPOFF_d17_lat1.0 trace t=3860 pos=(-89.9549, 8.0, 174.3932) v=1.8 off=false air=0 fr=0 gate=249 d=760.30
+SPOFF_d17_lat1.0 trace t=3880 pos=(-89.69791, 8.0, 173.9123) v=1.6 off=false air=0 fr=0 gate=249 d=761.14
+SPOFF_d17_lat1.0 trace t=3900 pos=(-89.46362, 8.0, 173.5135) v=1.1 off=false air=0 fr=0 gate=249 d=761.85
+SPOFF_d17_lat1.0 trace t=3920 pos=(-89.3145, 8.0, 173.2793) v=0.7 off=false air=0 fr=0 gate=249 d=762.28
+SPOFF_d17_lat1.0 trace t=3940 pos=(-89.2094, 8.0, 173.1214) v=0.6 off=false air=0 fr=0 gate=249 d=762.57
+SPOFF_d17_lat1.0 trace t=3960 pos=(-89.21002, 8.0, 173.119) v=1.4 off=false air=0 fr=0 gate=249 d=762.57
+SPOFF_d17_lat1.0 trace t=3980 pos=(-89.54364, 8.0, 173.6404) v=1.9 off=false air=0 fr=0 gate=249 d=761.62
+SPOFF_d17_lat1.0 END reached=2131 fall=-1 resp=-1 low_y=8.00 end=(-89.78786, 8.0, 174.0719)
+SPOFF_d17_lat0.5 reached t=2131 pos=(-90.27866, 8.0, 187.8896) speed=11.9 gate=247 d=708.75
+SPOFF_d17_lat0.5 trace t=2140 pos=(-89.32936, 8.0, 186.3945) v=11.8 off=false air=0 fr=0 gate=247 d=712.49
+SPOFF_d17_lat0.5 trace t=2160 pos=(-88.84423, 8.0, 182.5134) v=12.0 off=false air=0 fr=0 gate=248 d=720.81
+SPOFF_d17_lat0.5 trace t=2180 pos=(-89.60796, 8.0, 178.5818) v=12.1 off=false air=0 fr=0 gate=248 d=729.22
+SPOFF_d17_lat0.5 trace t=2200 pos=(-90.03642, 8.0, 174.7365) v=10.5 off=false air=0 fr=0 gate=249 d=737.55
+SPOFF_d17_lat0.5 trace t=2220 pos=(-88.25182, 8.0, 171.9203) v=8.7 off=false air=0 fr=0 gate=250 d=744.69
+SPOFF_d17_lat0.5 trace t=2240 pos=(-87.37275, 7.968589, 169.6172) v=10.1 off=false air=0 fr=0 gate=250 d=750.64
+SPOFF_d17_lat0.5 trace t=2260 pos=(-89.10824, 7.794414, 166.2011) v=12.0 off=false air=0 fr=0 gate=143 d=758.73
+SPOFF_d17_lat0.5 trace t=2280 pos=(-90.55667, 7.710797, 162.4761) v=12.0 off=false air=0 fr=0 gate=143 d=767.14
+SPOFF_d17_lat0.5 trace t=2300 pos=(-90.992, 7.869905, 158.5018) v=12.0 off=false air=0 fr=0 gate=142 d=769.92
+SPOFF_d17_lat0.5 trace t=2320 pos=(-90.75538, 8.305867, 154.5161) v=12.1 off=false air=0 fr=0 gate=141 d=767.40
+SPOFF_d17_lat0.5 trace t=2340 pos=(-89.22102, 8.935584, 150.957) v=11.9 off=false air=0 fr=0 gate=141 d=766.61
+SPOFF_d17_lat0.5 trace t=2360 pos=(-87.15464, 9.15623, 150.2638) v=5.3 off=false air=0 fr=0 gate=141 d=767.43
+SPOFF_d17_lat0.5 trace t=2380 pos=(-85.44131, 8.996343, 152.2557) v=10.9 off=false air=0 fr=0 gate=142 d=769.35
+SPOFF_d17_lat0.5 trace t=2400 pos=(-84.1721, 8.607409, 155.8768) v=11.8 off=false air=0 fr=0 gate=142 d=772.26
+SPOFF_d17_lat0.5 trace t=2420 pos=(-85.14607, 8.226242, 159.6111) v=11.9 off=false air=0 fr=0 gate=143 d=774.45
+SPOFF_d17_lat0.5 trace t=2440 pos=(-88.2093, 7.917886, 161.9699) v=11.8 off=false air=0 fr=0 gate=143 d=774.49
+SPOFF_d17_lat0.5 trace t=2460 pos=(-92.06618, 7.569136, 161.9446) v=11.9 off=false air=0 fr=0 gate=142 d=771.95
+SPOFF_d17_lat0.5 trace t=2480 pos=(-95.09518, 7.266721, 159.5496) v=11.8 off=false air=0 fr=0 gate=141 d=767.24
+SPOFF_d17_lat0.5 trace t=2500 pos=(-96.08168, 7.621372, 155.8228) v=11.8 off=false air=0 fr=0 gate=141 d=763.61
+SPOFF_d17_lat0.5 trace t=2520 pos=(-94.59619, 8.364736, 152.3221) v=11.8 off=false air=0 fr=0 gate=141 d=763.53
+SPOFF_d17_lat0.5 trace t=2540 pos=(-91.23474, 8.893531, 150.4738) v=11.8 off=false air=0 fr=0 gate=141 d=765.22
+SPOFF_d17_lat0.5 trace t=2560 pos=(-87.40726, 9.025875, 151.0594) v=11.8 off=false air=0 fr=0 gate=141 d=767.64
+SPOFF_d17_lat0.5 trace t=2580 pos=(-84.7269, 8.819353, 153.8548) v=11.9 off=false air=0 fr=0 gate=142 d=770.69
+SPOFF_d17_lat0.5 trace t=2600 pos=(-84.32434, 8.42154, 157.6865) v=11.8 off=false air=0 fr=0 gate=143 d=773.41
+SPOFF_d17_lat0.5 trace t=2620 pos=(-86.37006, 8.080263, 160.9531) v=11.8 off=false air=0 fr=0 gate=143 d=774.78
+SPOFF_d17_lat0.5 trace t=2640 pos=(-89.99853, 7.765896, 162.2763) v=11.8 off=false air=0 fr=0 gate=143 d=773.65
+SPOFF_d17_lat0.5 trace t=2660 pos=(-93.6693, 7.400848, 161.0844) v=11.8 off=false air=0 fr=0 gate=142 d=769.95
+SPOFF_d17_lat0.5 trace t=2680 pos=(-95.86054, 7.33534, 157.8903) v=11.8 off=false air=0 fr=0 gate=141 d=765.02
+SPOFF_d17_lat0.5 trace t=2700 pos=(-95.69924, 7.963963, 154.0741) v=11.8 off=false air=0 fr=0 gate=141 d=763.23
+SPOFF_d17_lat0.5 trace t=2720 pos=(-93.21206, 8.655431, 151.1911) v=11.8 off=false air=0 fr=0 gate=141 d=764.17
+SPOFF_d17_lat0.5 trace t=2740 pos=(-89.4289, 8.998468, 150.4287) v=11.8 off=false air=0 fr=0 gate=141 d=766.28
+SPOFF_d17_lat0.5 trace t=2760 pos=(-85.94949, 8.96806, 152.128) v=11.8 off=false air=0 fr=0 gate=142 d=768.99
+SPOFF_d17_lat0.5 trace t=2780 pos=(-84.23438, 8.634002, 155.5906) v=11.8 off=false air=0 fr=0 gate=142 d=772.04
+SPOFF_d17_lat0.5 trace t=2800 pos=(-85.01102, 8.251913, 159.3668) v=11.8 off=false air=0 fr=0 gate=143 d=774.34
+SPOFF_d17_lat0.5 trace t=2820 pos=(-87.95, 7.939295, 161.8663) v=11.9 off=false air=0 fr=0 gate=143 d=774.56
+SPOFF_d17_lat0.5 trace t=2840 pos=(-91.8044, 7.596546, 162.0322) v=11.8 off=false air=0 fr=0 gate=142 d=772.22
+SPOFF_d17_lat0.5 trace t=2860 pos=(-94.94839, 7.284194, 159.7853) v=11.8 off=false air=0 fr=0 gate=141 d=767.64
+SPOFF_d17_lat0.5 trace t=2880 pos=(-96.11147, 7.570915, 156.1044) v=11.8 off=false air=0 fr=0 gate=141 d=763.71
+SPOFF_d17_lat0.5 trace t=2900 pos=(-94.80318, 8.311436, 152.5369) v=11.8 off=false air=0 fr=0 gate=141 d=763.43
+SPOFF_d17_lat0.5 trace t=2920 pos=(-91.53808, 8.866459, 150.5293) v=11.8 off=false air=0 fr=0 gate=141 d=765.05
+SPOFF_d17_lat0.5 trace t=2940 pos=(-87.68728, 9.021132, 150.9287) v=11.8 off=false air=0 fr=0 gate=141 d=767.44
+SPOFF_d17_lat0.5 trace t=2960 pos=(-84.87829, 8.843932, 153.5865) v=11.8 off=false air=0 fr=0 gate=142 d=770.45
+SPOFF_d17_lat0.5 trace t=2980 pos=(-84.28876, 8.44941, 157.4011) v=11.9 off=false air=0 fr=0 gate=142 d=773.22
+SPOFF_d17_lat0.5 trace t=3000 pos=(-86.17184, 8.09963, 160.7689) v=11.8 off=false air=0 fr=0 gate=143 d=774.76
+SPOFF_d17_lat0.5 trace t=3020 pos=(-89.73277, 7.78827, 162.2677) v=11.9 off=false air=0 fr=0 gate=143 d=773.81
+SPOFF_d17_lat0.5 trace t=3040 pos=(-93.45398, 7.427899, 161.2619) v=11.8 off=false air=0 fr=0 gate=142 d=770.28
+SPOFF_d17_lat0.5 trace t=3060 pos=(-95.79278, 7.302789, 158.1756) v=11.8 off=false air=0 fr=0 gate=141 d=765.30
+SPOFF_d17_lat0.5 trace t=3080 pos=(-95.81889, 7.904114, 154.3484) v=11.8 off=false air=0 fr=0 gate=141 d=763.22
+SPOFF_d17_lat0.5 trace t=3100 pos=(-93.4784, 8.612386, 151.3459) v=11.8 off=false air=0 fr=0 gate=141 d=764.03
+SPOFF_d17_lat0.5 trace t=3120 pos=(-89.74093, 8.983923, 150.4011) v=11.8 off=false air=0 fr=0 gate=141 d=766.09
+SPOFF_d17_lat0.5 trace t=3140 pos=(-86.18083, 8.974383, 151.9313) v=11.8 off=false air=0 fr=0 gate=142 d=768.74
+SPOFF_d17_lat0.5 trace t=3160 pos=(-84.30092, 8.662452, 155.2978) v=11.8 off=false air=0 fr=0 gate=142 d=771.82
+SPOFF_d17_lat0.5 trace t=3180 pos=(-84.89336, 8.276512, 159.1124) v=11.8 off=false air=0 fr=0 gate=143 d=774.21
+SPOFF_d17_lat0.5 trace t=3200 pos=(-87.70609, 7.960738, 161.7574) v=11.8 off=false air=0 fr=0 gate=143 d=774.62
+SPOFF_d17_lat0.5 trace t=3220 pos=(-91.55133, 7.62136, 162.1119) v=11.8 off=false air=0 fr=0 gate=142 d=772.48
+SPOFF_d17_lat0.5 trace t=3240 pos=(-94.79762, 7.285284, 160.0249) v=11.9 off=false air=0 fr=0 gate=141 d=768.06
+SPOFF_d17_lat0.5 trace t=3260 pos=(-96.13706, 7.519641, 156.3988) v=11.8 off=false air=0 fr=0 gate=141 d=763.83
+SPOFF_d17_lat0.5 trace t=3280 pos=(-95.0084, 8.254691, 152.7677) v=11.8 off=false air=0 fr=0 gate=141 d=763.35
+SPOFF_d17_lat0.5 trace t=3300 pos=(-91.8523, 8.837419, 150.6044) v=11.8 off=false air=0 fr=0 gate=141 d=764.88
+SPOFF_d17_lat0.5 trace t=3320 pos=(-87.99138, 9.020059, 150.8153) v=11.8 off=false air=0 fr=0 gate=141 d=767.23
+SPOFF_d17_lat0.5 trace t=3340 pos=(-85.05054, 8.864569, 153.3373) v=11.8 off=false air=0 fr=0 gate=142 d=770.20
+SPOFF_d17_lat0.5 trace t=3360 pos=(-84.27331, 8.477156, 157.107) v=11.8 off=false air=0 fr=0 gate=142 d=773.03
+SPOFF_d17_lat0.5 trace t=3380 pos=(-85.99155, 8.121048, 160.5653) v=11.9 off=false air=0 fr=0 gate=143 d=774.70
+SPOFF_d17_lat0.5 trace t=3400 pos=(-89.4699, 7.810852, 162.2386) v=11.8 off=false air=0 fr=0 gate=143 d=773.94
+SPOFF_d17_lat0.5 trace t=3420 pos=(-93.24075, 7.44689, 161.4148) v=11.8 off=false air=0 fr=0 gate=142 d=770.59
+SPOFF_d17_lat0.5 trace t=3440 pos=(-95.72175, 7.276312, 158.4479) v=11.8 off=false air=0 fr=0 gate=141 d=765.58
+SPOFF_d17_lat0.5 trace t=3460 pos=(-95.93565, 7.844249, 154.6258) v=11.8 off=false air=0 fr=0 gate=141 d=763.22
+SPOFF_d17_lat0.5 trace t=3480 pos=(-93.74792, 8.566202, 151.5126) v=11.8 off=false air=0 fr=0 gate=141 d=763.89
+SPOFF_d17_lat0.5 trace t=3500 pos=(-90.06368, 8.972116, 150.3875) v=11.8 off=false air=0 fr=0 gate=141 d=765.90
+SPOFF_d17_lat0.5 trace t=3520 pos=(-86.43684, 8.986732, 151.7401) v=11.8 off=false air=0 fr=0 gate=142 d=768.48
+SPOFF_d17_lat0.5 trace t=3540 pos=(-84.39052, 8.69149, 155.0189) v=11.8 off=false air=0 fr=0 gate=142 d=771.59
+SPOFF_d17_lat0.5 trace t=3560 pos=(-84.791, 8.301356, 158.8475) v=11.8 off=false air=0 fr=0 gate=143 d=774.06
+SPOFF_d17_lat0.5 trace t=3580 pos=(-87.47298, 7.980826, 161.6254) v=11.8 off=false air=0 fr=0 gate=143 d=774.66
+SPOFF_d17_lat0.5 trace t=3600 pos=(-91.29066, 7.645607, 162.1694) v=11.8 off=false air=0 fr=0 gate=142 d=772.71
+SPOFF_d17_lat0.5 trace t=3620 pos=(-94.63595, 7.294286, 160.2427) v=11.8 off=false air=0 fr=0 gate=142 d=768.43
+SPOFF_d17_lat0.5 trace t=3640 pos=(-96.14489, 7.474143, 156.6824) v=11.9 off=false air=0 fr=0 gate=141 d=763.97
+SPOFF_d17_lat0.5 trace t=3660 pos=(-95.19824, 8.198944, 152.9974) v=11.8 off=false air=0 fr=0 gate=141 d=763.27
+SPOFF_d17_lat0.5 trace t=3680 pos=(-92.15354, 8.808113, 150.6843) v=11.8 off=false air=0 fr=0 gate=141 d=764.71
+SPOFF_d17_lat0.5 trace t=3700 pos=(-88.284, 9.026755, 150.7095) v=11.8 off=false air=0 fr=0 gate=141 d=767.03
+SPOFF_d17_lat0.5 trace t=3720 pos=(-85.22569, 8.88433, 153.0831) v=11.9 off=false air=0 fr=0 gate=142 d=769.95
+SPOFF_d17_lat0.5 trace t=3740 pos=(-84.26213, 8.505419, 156.82) v=11.8 off=false air=0 fr=0 gate=142 d=772.84
+SPOFF_d17_lat0.5 trace t=3760 pos=(-85.80219, 8.146391, 160.3517) v=11.8 off=false air=0 fr=0 gate=143 d=774.65
+SPOFF_d17_lat0.5 trace t=3780 pos=(-89.19834, 7.834725, 162.1929) v=11.8 off=false air=0 fr=0 gate=143 d=774.07
+SPOFF_d17_lat0.5 trace t=3800 pos=(-93.00104, 7.469742, 161.5563) v=11.9 off=false air=0 fr=0 gate=142 d=770.90
+SPOFF_d17_lat0.5 trace t=3820 pos=(-95.62469, 7.267787, 158.7119) v=11.8 off=false air=0 fr=0 gate=141 d=765.90
+SPOFF_d17_lat0.5 trace t=3840 pos=(-96.02332, 7.788569, 154.8958) v=11.8 off=false air=0 fr=0 gate=141 d=763.25
+SPOFF_d17_lat0.5 trace t=3860 pos=(-93.9963, 8.520768, 151.6802) v=11.8 off=false air=0 fr=0 gate=141 d=763.77
+SPOFF_d17_lat0.5 trace t=3880 pos=(-90.37692, 8.960034, 150.3806) v=11.8 off=false air=0 fr=0 gate=141 d=765.71
+SPOFF_d17_lat0.5 trace t=3900 pos=(-86.68455, 9.007103, 151.5582) v=11.8 off=false air=0 fr=0 gate=141 d=768.24
+SPOFF_d17_lat0.5 trace t=3920 pos=(-84.48141, 8.721592, 154.7312) v=11.9 off=false air=0 fr=0 gate=142 d=771.36
+SPOFF_d17_lat0.5 trace t=3940 pos=(-84.69309, 8.327847, 158.5836) v=11.8 off=false air=0 fr=0 gate=143 d=773.90
+SPOFF_d17_lat0.5 trace t=3960 pos=(-87.23097, 8.00154, 161.4888) v=11.8 off=false air=0 fr=0 gate=143 d=774.69
+SPOFF_d17_lat0.5 trace t=3980 pos=(-91.02473, 7.670552, 162.2217) v=11.8 off=false air=0 fr=0 gate=142 d=772.95
+SPOFF_d17_lat0.5 END reached=2131 fall=-1 resp=-1 low_y=7.25 end=(-94.31863, 7.329853, 160.6044)
+SPOFF_d18_lat1.0 reached t=2136 pos=(-89.65154, 8.0, 187.1473) speed=11.8 gate=247 d=710.82
+SPOFF_d18_lat1.0 trace t=2140 pos=(-89.27351, 8.0, 186.4551) v=11.8 off=false air=0 fr=0 gate=247 d=712.48
+SPOFF_d18_lat1.0 trace t=2160 pos=(-88.86646, 8.0, 182.6032) v=11.8 off=false air=0 fr=0 gate=248 d=720.77
+SPOFF_d18_lat1.0 trace t=2180 pos=(-90.81152, 8.0, 179.2117) v=12.0 off=false air=0 fr=0 gate=248 d=729.08
+SPOFF_d18_lat1.0 trace t=2200 pos=(-90.75899, 8.0, 176.561) v=7.1 off=false air=0 fr=0 gate=249 d=735.16
+SPOFF_d18_lat1.0 trace t=2220 pos=(-90.22398, 8.0, 174.9753) v=3.4 off=false air=0 fr=0 gate=249 d=739.02
+SPOFF_d18_lat1.0 trace t=2240 pos=(-89.87465, 8.0, 174.2344) v=1.5 off=false air=0 fr=0 gate=249 d=741.22
+SPOFF_d18_lat1.0 trace t=2260 pos=(-89.9912, 8.0, 174.4693) v=1.8 off=false air=0 fr=0 gate=249 d=742.57
+SPOFF_d18_lat1.0 trace t=2280 pos=(-90.25113, 8.0, 175.0412) v=1.9 off=false air=0 fr=0 gate=249 d=744.40
+SPOFF_d18_lat1.0 trace t=2300 pos=(-90.45671, 8.0, 175.5659) v=1.3 off=false air=0 fr=0 gate=249 d=746.10
+SPOFF_d18_lat1.0 trace t=2320 pos=(-90.53916, 8.0, 175.8028) v=0.6 off=false air=0 fr=0 gate=249 d=747.19
+SPOFF_d18_lat1.0 trace t=2340 pos=(-90.49323, 8.0, 175.6684) v=1.7 off=false air=0 fr=0 gate=249 d=748.26
+SPOFF_d18_lat1.0 trace t=2360 pos=(-90.2786, 8.0, 175.1051) v=1.7 off=false air=0 fr=0 gate=249 d=750.04
+SPOFF_d18_lat1.0 trace t=2380 pos=(-90.09418, 8.0, 174.6777) v=1.3 off=false air=0 fr=0 gate=249 d=751.55
+SPOFF_d18_lat1.0 trace t=2400 pos=(-89.96991, 8.0, 174.4228) v=0.7 off=false air=0 fr=0 gate=249 d=752.70
+SPOFF_d18_lat1.0 trace t=2420 pos=(-89.90098, 8.0, 174.2861) v=0.4 off=false air=0 fr=0 gate=249 d=753.60
+SPOFF_d18_lat1.0 trace t=2440 pos=(-89.85887, 8.0, 174.2015) v=0.3 off=false air=0 fr=0 gate=249 d=754.39
+SPOFF_d18_lat1.0 trace t=2460 pos=(-89.88164, 8.0, 174.2464) v=1.2 off=false air=0 fr=0 gate=249 d=755.27
+SPOFF_d18_lat1.0 trace t=2480 pos=(-90.11528, 8.0, 174.727) v=1.7 off=false air=0 fr=0 gate=249 d=756.91
+SPOFF_d18_lat1.0 trace t=2500 pos=(-90.33328, 8.0, 175.2402) v=1.6 off=false air=0 fr=0 gate=249 d=758.60
+SPOFF_d18_lat1.0 trace t=2520 pos=(-90.46492, 8.0, 175.5956) v=0.8 off=false air=0 fr=0 gate=249 d=758.31
+SPOFF_d18_lat1.0 trace t=2540 pos=(-90.53161, 8.0, 175.7809) v=0.3 off=false air=0 fr=0 gate=249 d=758.01
+SPOFF_d18_lat1.0 trace t=2560 pos=(-90.38001, 8.0, 175.3651) v=1.8 off=false air=0 fr=0 gate=249 d=758.69
+SPOFF_d18_lat1.0 trace t=2580 pos=(-90.18222, 8.0, 174.876) v=1.4 off=false air=0 fr=0 gate=249 d=759.49
+SPOFF_d18_lat1.0 trace t=2600 pos=(-90.01876, 8.0, 174.5231) v=0.9 off=false air=0 fr=0 gate=249 d=760.08
+SPOFF_d18_lat1.0 trace t=2620 pos=(-89.94476, 8.0, 174.3714) v=0.5 off=false air=0 fr=0 gate=249 d=760.34
+SPOFF_d18_lat1.0 trace t=2640 pos=(-89.89536, 8.0, 174.2728) v=0.5 off=false air=0 fr=0 gate=249 d=760.51
+SPOFF_d18_lat1.0 trace t=2660 pos=(-89.84983, 8.0, 174.1828) v=0.3 off=false air=0 fr=0 gate=249 d=760.66
+SPOFF_d18_lat1.0 trace t=2680 pos=(-90.00385, 8.0, 174.492) v=1.6 off=false air=0 fr=0 gate=249 d=760.14
+SPOFF_d18_lat1.0 trace t=2700 pos=(-90.22958, 8.0, 174.9897) v=1.7 off=false air=0 fr=0 gate=249 d=759.30
+SPOFF_d18_lat1.0 trace t=2720 pos=(-90.41624, 8.0, 175.4622) v=1.2 off=false air=0 fr=0 gate=249 d=758.53
+SPOFF_d18_lat1.0 trace t=2740 pos=(-90.50416, 8.0, 175.7) v=0.7 off=false air=0 fr=0 gate=249 d=758.14
+SPOFF_d18_lat1.0 trace t=2760 pos=(-90.47926, 8.0, 175.6309) v=1.5 off=false air=0 fr=0 gate=249 d=758.25
+SPOFF_d18_lat1.0 trace t=2780 pos=(-90.27422, 8.0, 175.0951) v=1.6 off=false air=0 fr=0 gate=249 d=759.13
+SPOFF_d18_lat1.0 trace t=2800 pos=(-90.09517, 8.0, 174.6806) v=1.2 off=false air=0 fr=0 gate=249 d=759.82
+SPOFF_d18_lat1.0 trace t=2820 pos=(-89.97314, 8.0, 174.4302) v=0.7 off=false air=0 fr=0 gate=249 d=760.24
+SPOFF_d18_lat1.0 trace t=2840 pos=(-89.90409, 8.0, 174.2932) v=0.4 off=false air=0 fr=0 gate=249 d=760.47
+SPOFF_d18_lat1.0 trace t=2860 pos=(-89.86121, 8.0, 174.207) v=0.3 off=false air=0 fr=0 gate=249 d=760.62
+SPOFF_d18_lat1.0 trace t=2880 pos=(-89.8837, 8.0, 174.2513) v=1.2 off=false air=0 fr=0 gate=249 d=760.55
+SPOFF_d18_lat1.0 trace t=2900 pos=(-90.11813, 8.0, 174.73) v=1.7 off=false air=0 fr=0 gate=249 d=759.73
+SPOFF_d18_lat1.0 trace t=2920 pos=(-90.33401, 8.0, 175.2394) v=1.6 off=false air=0 fr=0 gate=249 d=758.89
+SPOFF_d18_lat1.0 trace t=2940 pos=(-90.46526, 8.0, 175.5937) v=0.8 off=false air=0 fr=0 gate=249 d=758.31
+SPOFF_d18_lat1.0 trace t=2960 pos=(-90.53219, 8.0, 175.7797) v=0.3 off=false air=0 fr=0 gate=249 d=758.01
+SPOFF_d18_lat1.0 trace t=2980 pos=(-90.38015, 8.0, 175.3639) v=1.8 off=false air=0 fr=0 gate=249 d=758.69
+SPOFF_d18_lat1.0 trace t=3000 pos=(-90.17963, 8.0, 174.8761) v=1.4 off=false air=0 fr=0 gate=249 d=759.49
+SPOFF_d18_lat1.0 trace t=3020 pos=(-90.01608, 8.0, 174.5164) v=0.9 off=false air=0 fr=0 gate=249 d=760.09
+SPOFF_d18_lat1.0 trace t=3040 pos=(-89.93389, 8.0, 174.3526) v=0.5 off=false air=0 fr=0 gate=249 d=760.37
+SPOFF_d18_lat1.0 trace t=3060 pos=(-89.88435, 8.0, 174.2541) v=0.5 off=false air=0 fr=0 gate=249 d=760.54
+SPOFF_d18_lat1.0 trace t=3080 pos=(-89.83981, 8.0, 174.1647) v=0.3 off=false air=0 fr=0 gate=249 d=760.69
+SPOFF_d18_lat1.0 trace t=3100 pos=(-89.99645, 8.0, 174.4788) v=1.6 off=false air=0 fr=0 gate=249 d=760.16
+SPOFF_d18_lat1.0 trace t=3120 pos=(-90.22781, 8.0, 174.9852) v=1.7 off=false air=0 fr=0 gate=249 d=759.31
+SPOFF_d18_lat1.0 trace t=3140 pos=(-90.41737, 8.0, 175.4648) v=1.2 off=false air=0 fr=0 gate=249 d=758.52
+SPOFF_d18_lat1.0 trace t=3160 pos=(-90.50587, 8.0, 175.7043) v=0.7 off=false air=0 fr=0 gate=249 d=758.13
+SPOFF_d18_lat1.0 trace t=3180 pos=(-90.48074, 8.0, 175.6345) v=1.5 off=false air=0 fr=0 gate=249 d=758.24
+SPOFF_d18_lat1.0 trace t=3200 pos=(-90.27692, 8.0, 175.0957) v=1.6 off=false air=0 fr=0 gate=249 d=759.13
+SPOFF_d18_lat1.0 trace t=3220 pos=(-90.09494, 8.0, 174.6813) v=1.2 off=false air=0 fr=0 gate=249 d=759.82
+SPOFF_d18_lat1.0 trace t=3240 pos=(-89.97891, 8.0, 174.4431) v=0.6 off=false air=0 fr=0 gate=249 d=760.22
+SPOFF_d18_lat1.0 trace t=3260 pos=(-89.91563, 8.0, 174.3134) v=0.4 off=false air=0 fr=0 gate=249 d=760.44
+SPOFF_d18_lat1.0 trace t=3280 pos=(-89.87062, 8.0, 174.224) v=0.3 off=false air=0 fr=0 gate=249 d=760.59
+SPOFF_d18_lat1.0 trace t=3300 pos=(-89.89267, 8.0, 174.2676) v=1.2 off=false air=0 fr=0 gate=249 d=760.52
+SPOFF_d18_lat1.0 trace t=3320 pos=(-90.12056, 8.0, 174.7397) v=1.7 off=false air=0 fr=0 gate=249 d=759.72
+SPOFF_d18_lat1.0 trace t=3340 pos=(-90.33465, 8.0, 175.2433) v=1.6 off=false air=0 fr=0 gate=249 d=758.88
+SPOFF_d18_lat1.0 trace t=3360 pos=(-90.46425, 8.0, 175.5933) v=0.8 off=false air=0 fr=0 gate=249 d=758.31
+SPOFF_d18_lat1.0 trace t=3380 pos=(-90.53056, 8.0, 175.7776) v=0.3 off=false air=0 fr=0 gate=249 d=758.01
+SPOFF_d18_lat1.0 trace t=3400 pos=(-90.37946, 8.0, 175.3636) v=1.8 off=false air=0 fr=0 gate=249 d=758.69
+SPOFF_d18_lat1.0 trace t=3420 pos=(-90.18015, 8.0, 174.8772) v=1.4 off=false air=0 fr=0 gate=249 d=759.49
+SPOFF_d18_lat1.0 trace t=3440 pos=(-90.01689, 8.0, 174.5182) v=0.9 off=false air=0 fr=0 gate=249 d=760.09
+SPOFF_d18_lat1.0 trace t=3460 pos=(-89.93462, 8.0, 174.3542) v=0.5 off=false air=0 fr=0 gate=249 d=760.37
+SPOFF_d18_lat1.0 trace t=3480 pos=(-89.88496, 8.0, 174.2554) v=0.5 off=false air=0 fr=0 gate=249 d=760.54
+SPOFF_d18_lat1.0 trace t=3500 pos=(-89.84033, 8.0, 174.1658) v=0.3 off=false air=0 fr=0 gate=249 d=760.69
+SPOFF_d18_lat1.0 trace t=3520 pos=(-89.99698, 8.0, 174.4799) v=1.6 off=false air=0 fr=0 gate=249 d=760.16
+SPOFF_d18_lat1.0 trace t=3540 pos=(-90.22817, 8.0, 174.9827) v=1.7 off=false air=0 fr=0 gate=249 d=759.31
+SPOFF_d18_lat1.0 trace t=3560 pos=(-90.41678, 8.0, 175.4613) v=1.2 off=false air=0 fr=0 gate=249 d=758.53
+SPOFF_d18_lat1.0 trace t=3580 pos=(-90.50563, 8.0, 175.7016) v=0.7 off=false air=0 fr=0 gate=249 d=758.13
+SPOFF_d18_lat1.0 trace t=3600 pos=(-90.48072, 8.0, 175.6325) v=1.5 off=false air=0 fr=0 gate=249 d=758.25
+SPOFF_d18_lat1.0 trace t=3620 pos=(-90.274, 8.0, 175.0947) v=1.6 off=false air=0 fr=0 gate=249 d=759.13
+SPOFF_d18_lat1.0 trace t=3640 pos=(-90.09451, 8.0, 174.6791) v=1.2 off=false air=0 fr=0 gate=249 d=759.82
+SPOFF_d18_lat1.0 trace t=3660 pos=(-89.97238, 8.0, 174.4286) v=0.7 off=false air=0 fr=0 gate=249 d=760.24
+SPOFF_d18_lat1.0 trace t=3680 pos=(-89.90342, 8.0, 174.2918) v=0.4 off=false air=0 fr=0 gate=249 d=760.48
+SPOFF_d18_lat1.0 trace t=3700 pos=(-89.86064, 8.0, 174.2058) v=0.3 off=false air=0 fr=0 gate=249 d=760.62
+SPOFF_d18_lat1.0 trace t=3720 pos=(-89.88316, 8.0, 174.2503) v=1.2 off=false air=0 fr=0 gate=249 d=760.55
+SPOFF_d18_lat1.0 trace t=3740 pos=(-90.11758, 8.0, 174.729) v=1.7 off=false air=0 fr=0 gate=249 d=759.74
+SPOFF_d18_lat1.0 trace t=3760 pos=(-90.33363, 8.0, 175.2385) v=1.6 off=false air=0 fr=0 gate=249 d=758.89
+SPOFF_d18_lat1.0 trace t=3780 pos=(-90.46529, 8.0, 175.5938) v=0.8 off=false air=0 fr=0 gate=249 d=758.31
+SPOFF_d18_lat1.0 trace t=3800 pos=(-90.53226, 8.0, 175.7799) v=0.3 off=false air=0 fr=0 gate=249 d=758.01
+SPOFF_d18_lat1.0 trace t=3820 pos=(-90.38019, 8.0, 175.3639) v=1.8 off=false air=0 fr=0 gate=249 d=758.69
+SPOFF_d18_lat1.0 trace t=3840 pos=(-90.1796, 8.0, 174.876) v=1.4 off=false air=0 fr=0 gate=249 d=759.49
+SPOFF_d18_lat1.0 trace t=3860 pos=(-90.01604, 8.0, 174.5162) v=0.9 off=false air=0 fr=0 gate=249 d=760.09
+SPOFF_d18_lat1.0 trace t=3880 pos=(-89.93385, 8.0, 174.3525) v=0.5 off=false air=0 fr=0 gate=249 d=760.37
+SPOFF_d18_lat1.0 trace t=3900 pos=(-89.88432, 8.0, 174.2539) v=0.5 off=false air=0 fr=0 gate=249 d=760.54
+SPOFF_d18_lat1.0 trace t=3920 pos=(-89.83979, 8.0, 174.1646) v=0.3 off=false air=0 fr=0 gate=249 d=760.69
+SPOFF_d18_lat1.0 trace t=3940 pos=(-89.99643, 8.0, 174.4787) v=1.6 off=false air=0 fr=0 gate=249 d=760.16
+SPOFF_d18_lat1.0 trace t=3960 pos=(-90.22778, 8.0, 174.9851) v=1.7 off=false air=0 fr=0 gate=249 d=759.31
+SPOFF_d18_lat1.0 trace t=3980 pos=(-90.41737, 8.0, 175.4648) v=1.2 off=false air=0 fr=0 gate=249 d=758.52
+SPOFF_d18_lat1.0 END reached=2136 fall=-1 resp=-1 low_y=8.00 end=(-90.50213, 8.0, 175.694)
+SPOFF_d18_lat0.5 reached t=2136 pos=(-89.60172, 8.0, 187.1948) speed=11.8 gate=247 d=710.82
+SPOFF_d18_lat0.5 trace t=2140 pos=(-89.20609, 8.0, 186.512) v=11.9 off=false air=0 fr=0 gate=247 d=712.48
+SPOFF_d18_lat0.5 trace t=2160 pos=(-88.67569, 8.0, 182.6655) v=11.9 off=false air=0 fr=0 gate=248 d=720.78
+SPOFF_d18_lat0.5 trace t=2180 pos=(-89.89697, 8.0, 178.8735) v=12.1 off=false air=0 fr=0 gate=248 d=729.17
+SPOFF_d18_lat0.5 trace t=2200 pos=(-90.2527, 8.0, 175.4051) v=9.9 off=false air=0 fr=0 gate=249 d=737.06
+SPOFF_d18_lat0.5 trace t=2220 pos=(-88.94918, 8.0, 172.7596) v=7.0 off=false air=0 fr=0 gate=249 d=743.47
+SPOFF_d18_lat0.5 trace t=2240 pos=(-87.95005, 8.0, 171.6061) v=2.9 off=false air=0 fr=0 gate=250 d=747.05
+SPOFF_d18_lat0.5 trace t=2260 pos=(-87.28259, 8.0, 170.9003) v=2.5 off=false air=0 fr=0 gate=250 d=749.56
+SPOFF_d18_lat0.5 trace t=2280 pos=(-88.12694, 7.925226, 168.9747) v=10.6 off=false air=0 fr=0 gate=144 d=754.56
+SPOFF_d18_lat0.5 trace t=2300 pos=(-90.90698, 7.660378, 166.2752) v=12.0 off=false air=0 fr=0 gate=143 d=762.74
+SPOFF_d18_lat0.5 trace t=2320 pos=(-93.2528, 7.404867, 163.0502) v=12.0 off=false air=0 fr=0 gate=142 d=771.16
+SPOFF_d18_lat0.5 trace t=2340 pos=(-94.41447, 7.394772, 159.2351) v=12.0 off=false air=0 fr=0 gate=141 d=767.70
+SPOFF_d18_lat0.5 trace t=2360 pos=(-94.76692, 7.84234, 155.2599) v=12.1 off=false air=0 fr=0 gate=141 d=764.63
+SPOFF_d18_lat0.5 trace t=2380 pos=(-94.2299, 8.56149, 151.395) v=11.9 off=false air=0 fr=0 gate=141 d=763.49
+SPOFF_d18_lat0.5 trace t=2400 pos=(-91.67041, 9.221869, 148.5514) v=11.8 off=false air=0 fr=0 gate=141 d=764.30
+SPOFF_d18_lat0.5 trace t=2420 pos=(-88.92379, 9.32233, 148.632) v=7.5 off=false air=0 fr=0 gate=141 d=765.88
+SPOFF_d18_lat0.5 trace t=2440 pos=(-87.23693, 9.013227, 151.2595) v=11.4 off=false air=0 fr=0 gate=141 d=767.82
+SPOFF_d18_lat0.5 trace t=2460 pos=(-86.70618, 8.556048, 155.0513) v=11.8 off=false air=0 fr=0 gate=142 d=770.31
+SPOFF_d18_lat0.5 trace t=2480 pos=(-88.59315, 8.094689, 158.4131) v=11.8 off=false air=0 fr=0 gate=142 d=771.46
+SPOFF_d18_lat0.5 trace t=2500 pos=(-92.14373, 7.64842, 159.8974) v=11.8 off=false air=0 fr=0 gate=142 d=770.16
+SPOFF_d18_lat0.5 trace t=2520 pos=(-95.85435, 7.208903, 158.8698) v=11.9 off=false air=0 fr=0 gate=141 d=765.75
+SPOFF_d18_lat0.5 trace t=2540 pos=(-98.22267, 7.40796, 155.8105) v=11.8 off=false air=0 fr=0 gate=140 d=761.16
+SPOFF_d18_lat0.5 trace t=2560 pos=(-98.25907, 8.245891, 152.0298) v=11.8 off=false air=0 fr=0 gate=140 d=760.22
+SPOFF_d18_lat0.5 trace t=2580 pos=(-95.91479, 8.982943, 149.0352) v=11.8 off=false air=0 fr=0 gate=140 d=761.55
+SPOFF_d18_lat0.5 trace t=2600 pos=(-92.17271, 9.290549, 148.0803) v=11.8 off=false air=0 fr=0 gate=141 d=763.85
+SPOFF_d18_lat0.5 trace t=2620 pos=(-88.60813, 9.184353, 149.5964) v=11.9 off=false air=0 fr=0 gate=141 d=766.40
+SPOFF_d18_lat0.5 trace t=2640 pos=(-86.72284, 8.810699, 152.9614) v=11.8 off=false air=0 fr=0 gate=142 d=769.02
+SPOFF_d18_lat0.5 trace t=2660 pos=(-87.31039, 8.335406, 156.7561) v=11.8 off=false air=0 fr=0 gate=142 d=771.08
+SPOFF_d18_lat0.5 trace t=2680 pos=(-90.12043, 7.891746, 159.3822) v=11.9 off=false air=0 fr=0 gate=142 d=771.20
+SPOFF_d18_lat0.5 trace t=2700 pos=(-93.9557, 7.42812, 159.7189) v=11.8 off=false air=0 fr=0 gate=142 d=768.58
+SPOFF_d18_lat0.5 trace t=2720 pos=(-97.20267, 7.190961, 157.6272) v=11.8 off=false air=0 fr=0 gate=141 d=763.22
+SPOFF_d18_lat0.5 trace t=2740 pos=(-98.56338, 7.762964, 154.0493) v=11.8 off=false air=0 fr=0 gate=140 d=760.32
+SPOFF_d18_lat0.5 trace t=2760 pos=(-97.43439, 8.63341, 150.4509) v=11.8 off=false air=0 fr=0 gate=140 d=760.64
+SPOFF_d18_lat0.5 trace t=2780 pos=(-94.26925, 9.182142, 148.2839) v=11.8 off=false air=0 fr=0 gate=141 d=762.56
+SPOFF_d18_lat0.5 trace t=2800 pos=(-90.40286, 9.282006, 148.4849) v=11.8 off=false air=0 fr=0 gate=141 d=765.02
+SPOFF_d18_lat0.5 trace t=2820 pos=(-87.46288, 9.033161, 150.9958) v=11.9 off=false air=0 fr=0 gate=141 d=767.59
+SPOFF_d18_lat0.5 trace t=2840 pos=(-86.68587, 8.58948, 154.7719) v=11.9 off=false air=0 fr=0 gate=142 d=770.15
+SPOFF_d18_lat0.5 trace t=2860 pos=(-88.40115, 8.12526, 158.2163) v=11.8 off=false air=0 fr=0 gate=142 d=771.44
+SPOFF_d18_lat0.5 trace t=2880 pos=(-91.87244, 7.681018, 159.8687) v=11.8 off=false air=0 fr=0 gate=142 d=770.34
+SPOFF_d18_lat0.5 trace t=2900 pos=(-95.63371, 7.239473, 159.0243) v=11.8 off=false air=0 fr=0 gate=141 d=766.14
+SPOFF_d18_lat0.5 trace t=2920 pos=(-98.1403, 7.362963, 156.0753) v=11.8 off=false air=0 fr=0 gate=140 d=761.34
+SPOFF_d18_lat0.5 trace t=2940 pos=(-98.36231, 8.178549, 152.2969) v=11.8 off=false air=0 fr=0 gate=140 d=760.17
+SPOFF_d18_lat0.5 trace t=2960 pos=(-96.17041, 8.942723, 149.1981) v=11.8 off=false air=0 fr=0 gate=140 d=761.39
+SPOFF_d18_lat0.5 trace t=2980 pos=(-92.48012, 9.279734, 148.0651) v=11.8 off=false air=0 fr=0 gate=141 d=763.66
+SPOFF_d18_lat0.5 trace t=3000 pos=(-88.84787, 9.195201, 149.4073) v=11.8 off=false air=0 fr=0 gate=141 d=766.20
+SPOFF_d18_lat0.5 trace t=3020 pos=(-86.80508, 8.843559, 152.6741) v=11.8 off=false air=0 fr=0 gate=142 d=768.80
+SPOFF_d18_lat0.5 trace t=3040 pos=(-87.21111, 8.367335, 156.4976) v=11.9 off=false air=0 fr=0 gate=142 d=770.96
+SPOFF_d18_lat0.5 trace t=3060 pos=(-89.89497, 7.920627, 159.2657) v=11.9 off=false air=0 fr=0 gate=142 d=771.26
+SPOFF_d18_lat0.5 trace t=3080 pos=(-93.7039, 7.461211, 159.7893) v=11.8 off=false air=0 fr=0 gate=142 d=768.85
+SPOFF_d18_lat0.5 trace t=3100 pos=(-97.04516, 7.179952, 157.8531) v=11.8 off=false air=0 fr=0 gate=141 d=763.55
+SPOFF_d18_lat0.5 trace t=3120 pos=(-98.5768, 7.69838, 154.3372) v=11.8 off=false air=0 fr=0 gate=140 d=760.37
+SPOFF_d18_lat0.5 trace t=3140 pos=(-97.62709, 8.575176, 150.6846) v=11.8 off=false air=0 fr=0 gate=140 d=760.53
+SPOFF_d18_lat0.5 trace t=3160 pos=(-94.57473, 9.157453, 148.3709) v=11.8 off=false air=0 fr=0 gate=141 d=762.37
+SPOFF_d18_lat0.5 trace t=3180 pos=(-90.705, 9.2856, 148.3851) v=11.8 off=false air=0 fr=0 gate=141 d=764.81
+SPOFF_d18_lat0.5 trace t=3200 pos=(-87.64294, 9.054648, 150.7525) v=11.9 off=false air=0 fr=0 gate=141 d=767.38
+SPOFF_d18_lat0.5 trace t=3220 pos=(-86.6836, 8.625916, 154.4819) v=11.8 off=false air=0 fr=0 gate=142 d=769.97
+SPOFF_d18_lat0.5 trace t=3240 pos=(-88.22603, 8.156945, 157.999) v=11.8 off=false air=0 fr=0 gate=142 d=771.39
+SPOFF_d18_lat0.5 trace t=3260 pos=(-91.61892, 7.71234, 159.8192) v=11.9 off=false air=0 fr=0 gate=142 d=770.49
+SPOFF_d18_lat0.5 trace t=3280 pos=(-95.41089, 7.253887, 159.16) v=11.8 off=false air=0 fr=0 gate=141 d=766.52
+SPOFF_d18_lat0.5 trace t=3300 pos=(-98.05158, 7.318922, 156.3289) v=11.8 off=false air=0 fr=0 gate=140 d=761.54
+SPOFF_d18_lat0.5 trace t=3320 pos=(-98.45885, 8.112086, 152.5603) v=11.8 off=false air=0 fr=0 gate=140 d=760.13
+SPOFF_d18_lat0.5 trace t=3340 pos=(-96.42393, 8.902658, 149.3609) v=11.8 off=false air=0 fr=0 gate=140 d=761.23
+SPOFF_d18_lat0.5 trace t=3360 pos=(-92.79807, 9.275592, 148.0568) v=11.8 off=false air=0 fr=0 gate=141 d=763.46
+SPOFF_d18_lat0.5 trace t=3380 pos=(-89.10352, 9.21209, 149.222) v=11.8 off=false air=0 fr=0 gate=141 d=765.99
+SPOFF_d18_lat0.5 trace t=3400 pos=(-86.90401, 8.875789, 152.3924) v=11.8 off=false air=0 fr=0 gate=142 d=768.58
+SPOFF_d18_lat0.5 trace t=3420 pos=(-87.12038, 8.400918, 156.238) v=11.8 off=false air=0 fr=0 gate=142 d=770.84
+SPOFF_d18_lat0.5 trace t=3440 pos=(-89.66145, 7.951184, 159.1293) v=11.8 off=false air=0 fr=0 gate=142 d=771.31
+SPOFF_d18_lat0.5 trace t=3460 pos=(-93.43817, 7.493004, 159.8362) v=11.9 off=false air=0 fr=0 gate=142 d=769.10
+SPOFF_d18_lat0.5 trace t=3480 pos=(-96.86969, 7.169177, 158.0611) v=11.8 off=false air=0 fr=0 gate=141 d=763.90
+SPOFF_d18_lat0.5 trace t=3500 pos=(-98.57005, 7.637569, 154.6127) v=11.8 off=false air=0 fr=0 gate=140 d=760.44
+SPOFF_d18_lat0.5 trace t=3520 pos=(-97.80399, 8.516673, 150.9207) v=11.9 off=false air=0 fr=0 gate=140 d=760.42
+SPOFF_d18_lat0.5 trace t=3540 pos=(-94.87274, 9.131808, 148.4664) v=11.8 off=false air=0 fr=0 gate=141 d=762.18
+SPOFF_d18_lat0.5 trace t=3560 pos=(-91.00599, 9.29707, 148.2972) v=11.9 off=false air=0 fr=0 gate=141 d=764.61
+SPOFF_d18_lat0.5 trace t=3580 pos=(-87.83171, 9.080134, 150.5112) v=11.8 off=false air=0 fr=0 gate=141 d=767.18
+SPOFF_d18_lat0.5 trace t=3600 pos=(-86.69328, 8.662844, 154.1846) v=11.8 off=false air=0 fr=0 gate=142 d=769.77
+SPOFF_d18_lat0.5 trace t=3620 pos=(-88.06544, 8.188086, 157.7731) v=11.9 off=false air=0 fr=0 gate=142 d=771.33
+SPOFF_d18_lat0.5 trace t=3640 pos=(-91.36801, 7.744358, 159.7607) v=11.9 off=false air=0 fr=0 gate=142 d=770.62
+SPOFF_d18_lat0.5 trace t=3660 pos=(-95.18047, 7.273978, 159.2877) v=11.8 off=false air=0 fr=0 gate=141 d=766.90
+SPOFF_d18_lat0.5 trace t=3680 pos=(-97.94937, 7.278647, 156.5826) v=11.8 off=false air=0 fr=0 gate=140 d=761.76
+SPOFF_d18_lat0.5 trace t=3700 pos=(-98.54053, 8.044369, 152.8334) v=11.8 off=false air=0 fr=0 gate=140 d=760.10
+SPOFF_d18_lat0.5 trace t=3720 pos=(-96.66702, 8.8578, 149.5438) v=11.8 off=false air=0 fr=0 gate=140 d=761.08
+SPOFF_d18_lat0.5 trace t=3740 pos=(-93.10774, 9.269139, 148.0691) v=11.9 off=false air=0 fr=0 gate=141 d=763.27
+SPOFF_d18_lat0.5 trace t=3760 pos=(-89.36342, 9.232926, 149.0556) v=11.8 off=false air=0 fr=0 gate=141 d=765.79
+SPOFF_d18_lat0.5 trace t=3780 pos=(-87.00693, 8.903289, 152.1192) v=11.8 off=false air=0 fr=0 gate=142 d=768.36
+SPOFF_d18_lat0.5 trace t=3800 pos=(-87.03524, 8.435045, 155.9654) v=11.8 off=false air=0 fr=0 gate=142 d=770.71
+SPOFF_d18_lat0.5 trace t=3820 pos=(-89.42876, 7.981951, 158.971) v=11.8 off=false air=0 fr=0 gate=142 d=771.34
+SPOFF_d18_lat0.5 trace t=3840 pos=(-93.1728, 7.524463, 159.8603) v=11.8 off=false air=0 fr=0 gate=142 d=769.33
+SPOFF_d18_lat0.5 trace t=3860 pos=(-96.67979, 7.167922, 158.2538) v=11.8 off=false air=0 fr=0 gate=141 d=764.27
+SPOFF_d18_lat0.5 trace t=3880 pos=(-98.54169, 7.578856, 154.8848) v=11.8 off=false air=0 fr=0 gate=140 d=760.53
+SPOFF_d18_lat0.5 trace t=3900 pos=(-97.95988, 8.456666, 151.16) v=11.8 off=false air=0 fr=0 gate=140 d=760.33
+SPOFF_d18_lat0.5 trace t=3920 pos=(-95.15181, 9.102963, 148.5709) v=11.8 off=false air=0 fr=0 gate=140 d=762.01
+SPOFF_d18_lat0.5 trace t=3940 pos=(-91.29906, 9.309439, 148.2202) v=11.8 off=false air=0 fr=0 gate=141 d=764.42
+SPOFF_d18_lat0.5 trace t=3960 pos=(-88.02509, 9.107035, 150.2757) v=11.8 off=false air=0 fr=0 gate=141 d=766.98
+SPOFF_d18_lat0.5 trace t=3980 pos=(-86.70875, 8.694838, 153.9008) v=11.9 off=false air=0 fr=0 gate=142 d=769.59
+SPOFF_d18_lat0.5 END reached=2136 fall=-1 resp=-1 low_y=7.16 end=(-87.78895, 8.24093, 157.4037)

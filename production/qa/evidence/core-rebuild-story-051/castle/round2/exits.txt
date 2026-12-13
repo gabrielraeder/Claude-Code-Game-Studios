@@ -1,0 +1,13 @@
+head f281f4cc start 15:39:22
+parse_check 0
+build_native_check 0
+core_greps 1
+native_exit_safety 0
+unit 0
+integration_race 0
+integration_course 0
+integration_kart 0
+integration_networking 0
+integration_drive_test 0
+regression 1
+end 16:18:23

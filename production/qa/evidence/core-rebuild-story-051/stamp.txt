@@ -1,7 +1,11 @@
 Reviewed-Content-Hash: native/src/race/race_sim.cpp 1c2d373652eb6f2882f8ec84a38a6c0181bd3db7
 Reviewed-Content-Hash: native/src/race/race_sim.h ce1a018570e79181a141f196be10ca22665319d5
 Reviewed-Content-Hash: native/src/race/race_layout.h 7d30d24000b208e51d92e074aba32f0b34ce0837
-Reviewed-Content-Hash: tests/integration/race/castle_laps_respawn_test.gd d3c51df6fc7be1e4c1432d9cd3695bc68c19e13f
-Reviewed-Content-Hash: tests/integration/race/race_autopilot.gd 34cd9f28bb85c372335140bb7b466f35908c15fc
+Reviewed-Content-Hash: tests/integration/race/castle_laps_respawn_test.gd 036a4522a55db08e31577f2cb89d48790b01ef5b
+Reviewed-Content-Hash: tests/integration/race/race_autopilot.gd c10a74bec042a9fb467ee7fd3f4c0ae8bec9e2a6
 Reviewed-Content-Hash: tests/unit/race/race_sim_factory_test.gd 823d03f53b3825d043a2c2fa7c1891629354f94f
 Reviewed-Content-Hash: tools/bench_race_stage7.gd 1fd2bc792b2d38781dfe2dafd34d469143c2bd97
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-051/castle/probe/probe_sp_drive.gd 3eafb1bdb87e9407f120b989c7cdd0ccfd88c695
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-051/castle/probe/probe_sp_check.gd 3d0267b77f2f215f7d3adf3245683926b9e8d213
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-051/castle/mutation/mutate_r2.py d8483294d6cc738441bae38380e38ccbf062c060
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-051/castle/mutation/run_r2.sh 6160d7dabc8a29b161f0e897ca57f8b9c0885e31
