@@ -1,0 +1,11 @@
+--- /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s050/rv/pre.h	2026-12-13 03:20:50.890012100 -0300
++++ native/src/kart/kart_contact_solver.h	2026-12-13 04:33:06.460092400 -0300
+@@ -155,7 +155,7 @@
+ 	double bot_push_mult = 1.0;
+ 	double lap_length = 0.0;
+ 	/// The debug course-distance cull (`set_broadphase`); false in the shipped solver (owner 2026-12-11).
+-	bool broadphase = false;
++	bool broadphase = true;
+ 	bool self_crossing = false;
+ 	int64_t candidates_ = 0;
+ 	int64_t hits_ = 0;

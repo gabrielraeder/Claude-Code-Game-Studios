@@ -301,3 +301,61 @@ unchanged (no contact in that run's three driving karts differs). No pinned new-
 **Stamp** re-hashed after these runs (30 files): the 28 before plus `tests/unit/kart/kart_contact_local_test.gd` and
 `tests/unit/kart/kart_contact_remote_test.gd`.
 
+
+## Review fixes (2026-12-13)
+
+LP and QL review of the all-pairs fix (67a1d4b8, a0c6f716). Evidence: `castle/review/` (`gates/`, `bench/`, `mutation/`).
+Godot 4.8-beta3, debug dogworks_core DLL, port 24690; every build and the tests after it ran inside the shared Godot lock
+(`gates/exits.txt`). Full, untrimmed logs stay in the scratchpad; the committed ones are ANSI-stripped and under 1 MB.
+
+| Finding | Fix |
+|---|---|
+| LP F1 `resolve()` 54 lines | Split into `mark_all_pairs()` (shipped, 11 lines), `cull_pairs()` (debug, 29), `narrow_phase()` (16); `resolve()` computes `const bool cull = broadphase && !self_crossing;` once and calls one marker, then the narrow phase. Loop bodies moved verbatim: same pairs, same ascending (i, j) bit walk, no allocation (fixed `std::array` members only). Unit 1652/0 and the Castle suite unchanged in result; mutant M2 below. |
+| LP F2 / QL G1 shipped-default unit cases | `kart_contact_local_test.gd`: `test_shipped_contact_tests_all_6_pairs_across_the_lap_end` (keys 99, 1, NaN, 50 on a 100 m lap: candidates 6, the pair across the wrap hits) and `test_shipped_contact_hits_a_touching_pair_with_invalid_progress` (candidates 3, hits 1); neither calls a broadphase seam. The five cull-enabled cases renamed `test_debug_cull_...`. |
+| LP F4 / QL G4 shipped vs all pairs compares a path with itself | `race_tick_order_test.gd`: renamed `test_shipped_contact_tests_all_66_pairs`, loop to GO + 240 inclusive, asserts all 66 pairs on 241 of 241 ticks and candidates = 241 x 66 = 15906. Castle grid stretch (both mirrors) asserts `full_ticks == RUN_TICKS + 1` (241). Counter-evidence: a third race under `debug_set_broadphase(true)` prints the cull's candidates and must test fewer: test track 7990 (hits 1278, equal: the grid ram puts no pair on a corner), Castle 4716 per mirror vs 15906 shipped. |
+| QL G2 round 2 masked by leftover slots | Before each round the slots it does not use are parked on sweep points more than 15 m (xz) from each other and from the round's pairs (`_park_points`, every 101st point); each round asserts hits == pairs placed. Round 2 now 3 hits of 3 placed (was 5 of 3 with leftovers). |
+| QL G3 floor `placed >= 5` | Pinned `PLACED_MIN = 9`, `UNPLACEABLE_MAX = 3` for Castle package sha256 `27ddd9de6121fb8e...` (comment names it). |
+| LP F5 `broadphase_margin` | `KartPhysicsConfig` doc comment: debug cull only; `KartContactSolver::window()` doc likewise. `kart_physics.tres` has no comment line, unchanged; value 2.0 unchanged. |
+| LP F6 32-kart cost | Below. |
+| QL G5 / G6 mutation evidence | Below; `allpairs/mutation/M1-diff.txt` replaced by the pre-mutant vs mutant diff. |
+
+**32 karts, all 496 pairs** (`bench/bench-slots-all.txt`, harness `bench/bench_contact.gd.txt`, `--slots=N`). RaceMain
+refuses more slots than the course's 12 grid poses, so the bench builds the RaceSim directly (`RaceSim.create`, flat fixture
+ground, as `test_contact_stage_p95_for_12_karts_is_within_budget` does), 32 local carts stacked in an 8 x 4 grid within
+1.1 m and re-posed every tick: 496 candidates and 496 hits on every one of 1200 ticks. Shipped default, `stage_usec()`
+contact stage, 3 processes:
+
+| Karts | Pairs | p95 (us), 3 runs | p99 (us) | Max (us) | Budget |
+|---|---|---|---|---|---|
+| 32 | 496 | 34.9 / 34.4 / 28.0 | 50.3 / 46.8 / 32.8 | 388.8 / 96.5 / 132.0 | 200 us p95: met, worst 17% |
+| 12 (same harness) | 66 | 4.9 / 5.0 / 5.0 | 5.3 / 5.2 / 5.2 | 10.7 / 9.6 / 11.8 | |
+
+Cost grows with the pair count (7.5x pairs, about 7x time). The 388.8 us maximum is one tick of 1200 in one process.
+
+**Mutation** (`mutation/`, each restored from a copy, `cmp` equal, rebuilt exit 0):
+
+| Mutant | Change | Killed by (first failure lines in `*-failures.txt`) |
+|---|---|---|
+| M1 | `kart_contact_solver.h` default `broadphase = true` (the key cull shipped again), `M1-diff.txt` | unit: both new shipped-default cases (candidates 3 and 2, not 6 and 3); `test_shipped_contact_tests_all_66_pairs` (0 of 241 ticks with all 66 pairs); Castle: both grid-stretch cases (tick 180: 6 pairs tested, all-pairs 66), the corner sweep and the corner sites. Exits 100 / 100 / 100. |
+| M2 | `mark_all_pairs()` drops the remote-remote skip (`if (true)`), `M2-diff.txt` | `kart_contact_remote_test.gd` `test_pair_of_two_remote_karts_is_skipped` (exit 100); the local suite survives it (no remote karts), as expected. |
+
+After M1: restore build exit 0, `--check` exit 0 (`gates/build-native-check.txt`), sha256 lists of the kart sources equal
+before and after. After M2: `--check` exit 0 (`mutation/M2-after-check.txt`).
+
+**The earlier failed M1 attempt** (`allpairs/gates/exits.txt`: "M1 build EXIT 1", "M1 restore build EXIT 1"). That run's
+build log ends in "CHECK PASS" with every DLL marker matching, so the exit 1 is not explained by its log; the attempt is
+void and none of its results are cited. The M1 kill cited in "All pairs" is the later re-run (`allpairs/mutation/`,
+build exit 0), and this review re-ran it again (above). The gates after the void attempt are valid because
+`build_native.sh --check` exited 0: it recomputes the source hash and matches it against each DLL's marker, so the DLL the
+gates loaded was built from the restored (committed) source, not from the mutant.
+
+**Gates** (`gates/`, HEAD f239d2db plus these edits): parse 0 (4 changed `.gd`); build 0; `build_native.sh --check` 0
+before and, after the mutants, 0; core_greps 0; native_exit_safety 0; unit 1652/1652 (golden test
+`test_scripted_run_matches_the_golden_hash_of_this_machine` PASSED); integration race 61 (55 run, 6 skipped: the OPEN cases
+of `castle_laps_respawn_test.gd`), kart 9/9, course 56/56, networking 27/27, drive_test 9/9, pipeline 165/165 (includes
+another story's uncommitted pipeline tests in the working tree). `PORT=24690 tools/regression.sh` exit 1, 10 of 11: the
+one FAIL is `track_check_mesh castle_circuit` `mesh.slope route main sample 767`, the story 069 D11 tripwire, expected;
+net_stress PASS (no TD-014 line, no re-run needed); trace compare vs golden PASS: golden
+49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged.
+
+**Stamp** re-hashed after these runs (31 files): the 30 before plus `src/core/kart/kart_physics_config.gd`.

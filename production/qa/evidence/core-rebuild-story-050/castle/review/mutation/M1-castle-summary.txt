@@ -1,0 +1,9 @@
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order PASSED 224ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order PASSED 195ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_two_headless_runs_with_same_inputs_and_seed_give_identical_traces PASSED 315ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_contact_tests_every_pair_on_the_grid_stretch FAILED 456ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_contact_tests_every_pair_on_the_grid_stretch FAILED 498ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_touch FAILED 8s 218ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_corner_sites_shipped_contact_matches_all_pairs FAILED 415ms
+Statistics: 7 test cases | 0 errors | 508 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 11s 192ms
+Overall Summary: 7 test cases | 0 errors | 508 failures | 0 flaky | 0 skipped | 0 orphans |

@@ -1,0 +1,34 @@
+  res://tests/unit/kart/kart_contact_local_test.gd > test_shipped_contact_tests_all_6_pairs_across_the_lap_end FAILED 30ms
+  Report:
+  Expecting:
+ 6
+ but was
+ 4	at 'test_shipped_contact_tests_all_6_pairs_across_the_lap_end' in res://tests/unit/kart/kart_contact_local_test.gd:469
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_shipped_contact_hits_a_touching_pair_with_invalid_progress STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_shipped_contact_hits_a_touching_pair_with_invalid_progress FAILED 24ms
+  Report:
+  Expecting:
+ 3
+ but was
+ 2	at 'test_shipped_contact_hits_a_touching_pair_with_invalid_progress' in res://tests/unit/kart/kart_contact_local_test.gd:488
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_pending_push_moves_the_kart_on_the_next_tick_only STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_pending_push_moves_the_kart_on_the_next_tick_only PASSED 22ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss PASSED 27ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_closing_speed_adds_support_velocity STARTED
+Statistics: 42 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 3s 42ms
+Statistics: 42 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 3s 42ms
+
+
+Overall Summary: 42 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (42/42)
+Total execution time: 3s 42ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2190/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2190/index.html
+Exit code: 100
+Run dispose test resources

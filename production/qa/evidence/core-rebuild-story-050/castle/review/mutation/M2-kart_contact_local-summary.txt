@@ -1,0 +1,30 @@
+  res://tests/unit/kart/kart_contact_local_test.gd > test_shipped_contact_hits_a_touching_pair_with_invalid_progress PASSED 26ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_pending_push_moves_the_kart_on_the_next_tick_only PASSED 22ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss PASSED 29ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_closing_speed_adds_support_velocity PASSED 25ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_knock_into_a_wall_is_removed PASSED 22ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_wall_response_uses_world_velocity_while_carried PASSED 11ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_contact_seams_refuse_outside_their_phase PASSED 31ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_unbuilt_body_refuses_the_contact_accessors PASSED 10ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_three_kart_chain_knocks_follow_the_pre_contact_formula PASSED 27ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_permuted_slots_give_the_same_physical_outcome PASSED 112ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_cooldown_blocks_at_tick_17_and_clears_at_tick_18 PASSED 31ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_pending_push_cannot_pass_a_wall PASSED 22ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_oblique_knock_into_a_wall_keeps_its_along_wall_part PASSED 25ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_outward_knock_at_a_wall_is_untouched PASSED 24ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_vertical_gate_mirror_tall_gate_on_the_higher_slot PASSED 20ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bike_head_on_knock_caps_at_22 PASSED 24ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_two_bumps_exceed_the_cap_only_together PASSED 104ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_windowed_candidate_count_is_exact PASSED 126ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_permuted_pack_finds_the_same_contacts PASSED 447ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_knock_counts_in_the_closing_speed PASSED 27ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_airborne_kart_ignores_its_stale_support_velocity PASSED 21ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_held_kart_is_skipped PASSED 21ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_separating_pair_is_pushed_but_not_bumped PASSED 20ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_each_kart_uses_its_own_full_impact_speed PASSED 17ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_crossing_segments_fall_back_to_the_centres_offset PASSED 23ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_coincident_centres_fall_back_to_the_right_axis PASSED 23ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bump_ranges_are_refused_with_the_key_name PASSED 35ms
+  res://tests/unit/kart/kart_contact_local_test.gd > test_contact_stage_p95_for_12_karts_is_within_budget PASSED 176ms
+Statistics: 42 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 5s 988ms
+Overall Summary: 42 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |

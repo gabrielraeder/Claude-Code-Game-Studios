@@ -1,0 +1,30 @@
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_emitted_knock_row_replays_into_apply_events_of_the_owner PASSED 35ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_max_merge_3_locally_then_5_by_event_adds_5_not_8_not_3 PASSED 20ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_event_below_the_pair_memory_adds_no_knock PASSED 19ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_pair_memory_is_clear_after_bump_cooldown PASSED 22ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_local_contact_reduced_speed_is_read_by_the_next_drive_and_bumped_is_in_the_snapshot PASSED 32ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_received_bump_reduced_speed_is_read_by_the_drive_and_bumped_is_in_the_snapshot PASSED 37ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_frozen_body_runs_no_queries_and_holds_zero_speed PASSED 17ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_frozen_kart_is_excluded_from_contact PASSED 20ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_frozen_body_drops_received_bumps PASSED 18ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_received_bump_older_than_last_teleport_tick_is_dropped PASSED 24ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_contact_eligible_zero_removes_the_kart_from_every_pair PASSED 36ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_remote_without_a_contact_shape_takes_no_part PASSED 18ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_remote_broadphase_key_is_the_distance_at_the_drawn_pose PASSED 28ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_remote_without_a_sample_is_tested_against_every_kart PASSED 19ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_apply_events_refuses_malformed_knock_rows PASSED 46ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_story_023_seams_refuse_outside_their_phase_and_slot PASSED 27ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_unbuilt_body_refuses_the_story_023_accessors PASSED 29ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_remote_on_the_lower_slot_gives_the_local_full_separation_and_one_event PASSED 20ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_local_cart_vs_remote_bike_event_uses_the_bikes_own_values PASSED 26ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_equal_magnitude_event_adds_nothing_and_does_not_extend_the_memory PASSED 17ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_zero_impulse_event_leaves_knock_zero_and_finite PASSED 19ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_place_clears_the_pair_memory PASSED 21ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_event_path_memory_and_speed_loss_cooldown_boundaries PASSED 19ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_local_contact_memory_blocks_an_event_until_its_window_ends PASSED 19ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_bump_cooldown_zero_keeps_no_pair_memory PASSED 24ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_held_slot_drops_a_received_bump PASSED 19ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_valid_row_followed_by_a_bad_row_leaves_row_0_unapplied PASSED 22ms
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_emitted_pose_tick_is_clamped_into_the_event_tick_range PASSED 31ms
+Statistics: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 2s 211ms
+Overall Summary: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |

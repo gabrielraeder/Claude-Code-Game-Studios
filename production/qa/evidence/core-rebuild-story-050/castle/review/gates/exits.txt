@@ -1,0 +1,44 @@
+HEAD f239d2db start 2026-12-13T03:20:50-03:00
+lock taken 2026-12-13T03:40:12-03:00
+build EXIT 0
+check(pre) EXIT 0
+bench slots=32 run 1 EXIT 0
+bench slots=12 run 1 EXIT 0
+bench slots=32 run 2 EXIT 0
+bench slots=12 run 2 EXIT 0
+bench slots=32 run 3 EXIT 0
+bench slots=12 run 3 EXIT 0
+parse tests/unit/kart/kart_contact_local_test.gd EXIT 0
+parse tests/integration/race/race_tick_order_test.gd EXIT 0
+parse tests/integration/race/castle_race_tick_order_test.gd EXIT 0
+parse src/core/kart/kart_physics_config.gd EXIT 0
+G res://tests/unit EXIT 0
+G res://tests/integration/race EXIT 0
+G res://tests/integration/kart EXIT 0
+G res://tests/integration/course EXIT 0
+G res://tests/integration/networking EXIT 0
+G res://tests/integration/drive_test EXIT 0
+G res://tests/integration/pipeline EXIT 0
+core_greps EXIT 0
+native_exit_safety EXIT 0
+regression EXIT 1
+lock released 2026-12-13T04:28:53-03:00
+lock taken 2026-12-13T04:28:53-03:00
+M2 build EXIT 0
+M2 res://tests/unit/kart/kart_contact_remote_test.gd EXIT 100
+M2 res://tests/unit/kart/kart_contact_local_test.gd EXIT 0
+M2 restored (cmp equal to the pre-mutant copy)
+M2 restore build EXIT 0
+M2 after --check EXIT 0
+lock released 2026-12-13T04:33:06-03:00
+lock taken 2026-12-13T04:33:06-03:00
+M1 build EXIT 0
+M1 res://tests/unit/kart/kart_contact_local_test.gd EXIT 100
+M1 res://tests/integration/race/race_tick_order_test.gd EXIT 100
+M1 res://tests/integration/race/castle_race_tick_order_test.gd EXIT 100
+M1 restored (cmp equal to the pre-mutant copy)
+M1 restore build EXIT 0
+check(final, after restore) EXIT 0
+M1 sha256 lists before/after equal
+lock released 2026-12-13T04:35:08-03:00
+ALL DONE 2026-12-13T04:35:08-03:00

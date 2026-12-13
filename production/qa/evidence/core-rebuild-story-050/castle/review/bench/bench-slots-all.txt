@@ -1,0 +1,6 @@
+BENCH_SLOTS karts=12 all_pairs=66 ticks=1200 stage_p50_us=3.5 stage_p95_us=4.9 stage_p99_us=5.3 stage_max_us=10.7 wall_p95_us=5.0 hits_min=66 hits_max=66 candidates_max=66 budget_us=200 p95_within_budget=true
+BENCH_SLOTS karts=12 all_pairs=66 ticks=1200 stage_p50_us=3.5 stage_p95_us=5.0 stage_p99_us=5.2 stage_max_us=9.6 wall_p95_us=5.0 hits_min=66 hits_max=66 candidates_max=66 budget_us=200 p95_within_budget=true
+BENCH_SLOTS karts=12 all_pairs=66 ticks=1200 stage_p50_us=4.9 stage_p95_us=5.0 stage_p99_us=5.2 stage_max_us=11.8 wall_p95_us=5.0 hits_min=66 hits_max=66 candidates_max=66 budget_us=200 p95_within_budget=true
+BENCH_SLOTS karts=32 all_pairs=496 ticks=1200 stage_p50_us=32.9 stage_p95_us=34.9 stage_p99_us=50.3 stage_max_us=388.8 wall_p95_us=35.0 hits_min=496 hits_max=496 candidates_max=496 budget_us=200 p95_within_budget=true
+BENCH_SLOTS karts=32 all_pairs=496 ticks=1200 stage_p50_us=24.0 stage_p95_us=34.4 stage_p99_us=46.8 stage_max_us=96.5 wall_p95_us=35.0 hits_min=496 hits_max=496 candidates_max=496 budget_us=200 p95_within_budget=true
+BENCH_SLOTS karts=32 all_pairs=496 ticks=1200 stage_p50_us=23.9 stage_p95_us=28.0 stage_p99_us=32.8 stage_max_us=132.0 wall_p95_us=28.0 hits_min=496 hits_max=496 candidates_max=496 budget_us=200 p95_within_budget=true

@@ -1,0 +1,583 @@
+# trimmed from 16628 lines (full copy: scratchpad/s050/rv); head 60, key lines, tail 120
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/unit
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/collision/collision_load_and_mirror_test.gd
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_sound_fixture_passes STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_sound_fixture_passes PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_with_face_index_setting_off_fails_naming_the_setting STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_with_face_index_setting_off_fails_naming_the_setting PASSED 4ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_ground_casts_hit_mirrored_points_with_same_surface_ids STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_ground_casts_hit_mirrored_points_with_same_surface_ids PASSED 13ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_wall_sweeps_hit_mirrored_points_with_same_wall_attr_ids STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_wall_sweeps_hit_mirrored_points_with_same_wall_attr_ids PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_mover_poses_are_m_b_m STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_mover_poses_are_m_b_m PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_flips_winding_so_faces_keep_their_front STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_flips_winding_so_faces_keep_their_front PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_leaves_source_unchanged STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_leaves_source_unchanged PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_returns_new_objects_and_new_mover_defs STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_returns_new_objects_and_new_mover_defs PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_maps_every_export_field_of_track_collision_data STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_maps_every_export_field_of_track_collision_data PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mover_def_mirrored_maps_every_export_field STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mover_def_mirrored_maps_every_export_field PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_data_passes_the_load_check STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_data_passes_the_load_check PASSED 5ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_of_cached_resource_leaves_the_cache_unmirrored STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_of_cached_resource_leaves_the_cache_unmirrored PASSED 10ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_accepts_registered_ids STARTED
+# --- key lines
+1:ERROR: The remote port number must be between 1 and 65535 (inclusive).
+3:ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+25:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_sound_fixture_passes PASSED 5ms
+28:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_with_face_index_setting_off_fails_naming_the_setting PASSED 4ms
+31:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_ground_casts_hit_mirrored_points_with_same_surface_ids PASSED 13ms
+34:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_wall_sweeps_hit_mirrored_points_with_same_wall_attr_ids PASSED 5ms
+37:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_mover_poses_are_m_b_m PASSED 5ms
+40:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_flips_winding_so_faces_keep_their_front PASSED 5ms
+43:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_leaves_source_unchanged PASSED 5ms
+46:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_returns_new_objects_and_new_mover_defs PASSED 5ms
+49:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_maps_every_export_field_of_track_collision_data PASSED 5ms
+52:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mover_def_mirrored_maps_every_export_field PASSED 5ms
+55:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_data_passes_the_load_check PASSED 5ms
+58:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_of_cached_resource_leaves_the_cache_unmirrored PASSED 10ms
+61:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_accepts_registered_ids PASSED 5ms
+64:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_surface_of_face_id PASSED 5ms
+67:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_surface_none PASSED 5ms
+70:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_wall_attr_id PASSED 4ms
+73:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_repeated_wall_attr_id PASSED 4ms
+76:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_mover_surface_id PASSED 4ms
+79:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_mover_wall_attr_id PASSED 5ms
+82:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_probe_surface_id PASSED 4ms
+85:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_without_registries_fails PASSED 4ms
+88:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_reports_unknown_id PASSED 5ms
+91:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_rejected_layout_builds_no_query_and_names_the_layout PASSED 4ms
+94:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_data_without_geometry_fails_naming_no_geometry PASSED 5ms
+97:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_null_data_fails PASSED 5ms
+100:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_on_wrong_surface_fails_naming_both_ids PASSED 5ms
+103:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_over_nothing_fails PASSED 4ms
+106:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_over_solid_mover_at_t0_fails PASSED 7ms
+109:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_runs_at_t0_not_while_a_mover_passes_later PASSED 4ms
+112:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_has_geometry_by_content_and_a_disposed_query_is_unbuilt PASSED 4ms
+115:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_query_of_only_non_solid_movers_has_geometry_but_fails_the_probe PASSED 4ms
+118:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_checked_query_of_sound_data_returns_the_query PASSED 4ms
+121:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_checked_query_of_failing_data_disposes_and_returns_the_reason PASSED 6ms
+124:ERROR: CollisionBootCheck: boot: physics/common/physics_interpolation is true, pinned to false (ADR-0001 section 5)
+149:SCRIPT ERROR: Assertion failed: CollisionBootCheck: boot: physics/common/physics_interpolation is true, pinned to false (ADR-0001 section 5)
+174:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_assert_boot_settings_with_interpolation_on_fails_naming_it PASSED 9ms
+177:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_current_settings_reads_tick_rate_and_max_steps_from_engine PASSED 5ms
+180:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_of_this_project_pass PASSED 5ms
+183:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_each_wrong_pinned_value_fails_naming_it PASSED 5ms
+186:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_missing_value_fails_naming_it PASSED 4ms
+189:  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_binary_res_round_trip_keeps_typed_arrays_equal PASSED 11ms
+191:Statistics: 39 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 433ms
+196:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_halfway_along_slide_is_at_five_metres PASSED 4ms
+199:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_wraps_at_period PASSED 5ms
+202:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_at_key_times_returns_key_poses PASSED 5ms
+205:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_before_first_key_runs_loop_segment_from_last_key PASSED 4ms
+208:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_slerps_rotation_between_keys PASSED 3ms
+211:  res://tests/unit/collision/collision_movers_test.gd > test_mover_blocks_or_clears_at_t_as_its_curve_says PASSED 5ms
+214:  res://tests/unit/collision/collision_movers_test.gd > test_mover_point_velocity_two_metres_from_spin_axis_is_half_pi_times_two PASSED 5ms
+217:  res://tests/unit/collision/collision_movers_test.gd > test_mover_point_velocity_matches_finite_difference_of_pose PASSED 4ms
+220:  res://tests/unit/collision/collision_movers_test.gd > test_spinner_point_velocity_in_loop_segment_keeps_turning_forward PASSED 5ms
+223:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_hit_on_spinning_mover_reports_point_velocity_at_contact PASSED 5ms
+226:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_on_mover_top_returns_mover_hit_with_point_velocity PASSED 4ms
+229:  res://tests/unit/collision/collision_movers_test.gd > test_mover_moving_into_stationary_kart_sets_started_inside PASSED 4ms
+232:  res://tests/unit/collision/collision_movers_test.gd > test_moving_kart_started_inside_mover_runs_no_sweep PASSED 3ms
+235:  res://tests/unit/collision/collision_movers_test.gd > test_mover_deeper_than_static_wall_wins_overlap PASSED 5ms
+238:  res://tests/unit/collision/collision_movers_test.gd > test_static_wall_deeper_than_mover_wins_overlap PASSED 5ms
+241:  res://tests/unit/collision/collision_movers_test.gd > test_non_solid_mover_never_blocks_sweep_or_ground_cast PASSED 4ms
+244:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_same_t_is_bit_identical_across_calls_and_queries PASSED 5ms
+247:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_beside_mover_returns_static_ground PASSED 4ms
+250:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_static_ground_nearer_than_mover_wins PASSED 5ms
+253:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_hits_mover_with_no_ground_below PASSED 4ms
+256:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_hits_capsule_cap_and_cylinder_top_and_side PASSED 4ms
+259:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_starting_inside_mover_misses_it PASSED 4ms
+262:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_miss_with_movers_leaves_hit_untouched PASSED 4ms
+265:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_into_box_mover_blocks_with_safe_fraction PASSED 4ms
+268:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_past_box_edge_and_cylinder_rim_hits_rounded_contact PASSED 5ms
+271:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_into_capsule_and_cylinder_movers_blocks_with_safe_fraction PASSED 4ms
+274:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_ending_flush_with_mover_is_touch_with_fraction_one PASSED 4ms
+277:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_passing_beside_mover_misses_and_leaves_hit_untouched PASSED 5ms
+280:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_mover_nearer_than_static_wall_wins PASSED 4ms
+283:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_static_wall_nearer_than_mover_wins PASSED 5ms
+286:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_at_non_float32_exact_last_key_time_returns_that_key PASSED 4ms
+289:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_on_translating_mover_hits_moved_position_with_its_velocity PASSED 5ms
+292:  res://tests/unit/collision/collision_movers_test.gd > test_spinner_at_45_degrees_reports_rotated_contact_point_and_normal PASSED 5ms
+295:  res://tests/unit/collision/collision_movers_test.gd > test_mover_hits_report_mover_surface_and_wall_attr_ids PASSED 4ms
+298:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_nearest_of_two_movers_wins_regardless_of_order PASSED 4ms
+301:  res://tests/unit/collision/collision_movers_test.gd > test_deepest_of_two_overlapping_movers_wins PASSED 4ms
+304:  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_static_ground_wins_exact_distance_tie PASSED 5ms
+307:  res://tests/unit/collision/collision_movers_test.gd > test_sweep_static_wall_wins_exact_fraction_tie PASSED 5ms
+310:  res://tests/unit/collision/collision_movers_test.gd > test_static_wall_wins_exact_overlap_depth_tie PASSED 4ms
+313:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_accepts_valid_movers_of_each_shape PASSED 4ms
+316:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_mover_id_below_one PASSED 5ms
+319:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_duplicate_mover_ids PASSED 4ms
+322:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_non_positive_period PASSED 4ms
+325:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_unequal_key_arrays PASSED 4ms
+328:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_fewer_than_two_keys PASSED 4ms
+331:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_key_t_not_ascending PASSED 5ms
+334:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_key_t_outside_period PASSED 5ms
+337:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_invalid_extents_for_shape PASSED 5ms
+340:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_unknown_shape PASSED 4ms
+343:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_non_unit_key_rotation PASSED 4ms
+346:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_null_mover PASSED 4ms
+349:ERROR: CollisionQuery.create: packed key 'movers'[0] key 'id' is 0 (mover ids are >= 1); the query has no geometry
+373:  res://tests/unit/collision/collision_movers_test.gd > test_bad_mover_is_refused_by_validate_packed_and_create_returns_null PASSED 7ms
+376:  res://tests/unit/collision/collision_movers_test.gd > test_mover_queries_create_no_objects_over_1000_queries PASSED 10ms
+379:ERROR: CollisionQuery.mover_pose: no mover with that id
+403:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_of_unknown_id_push_errors_and_returns_identity PASSED 7ms
+406:ERROR: Condition "!built" is true. Returning: Transform3D()
+430:  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_after_dispose_refuses_and_returns_identity PASSED 6ms
+433:ERROR: CollisionQuery.mover_point_velocity: no mover with that id
+457:  res://tests/unit/collision/collision_movers_test.gd > test_mover_point_velocity_of_unknown_id_push_errors_and_returns_zero PASSED 6ms
+460:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_mover_ids_outside_u8 PASSED 4ms
+463:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_non_finite_key_position PASSED 4ms
+466:  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_nearly_unit_key_rotation PASSED 4ms
+468:Statistics: 59 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 617ms
+473:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_mover_sweep_end_penetrating_half_tolerance_is_touch PASSED 4ms
+476:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_mover_sweep_contact_three_to_five_tolerances_short_of_end_blocks_at_clear_fraction PASSED 5ms
+479:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_mover_sweep_graze_with_end_clear_within_tolerance_blocks_not_touch PASSED 5ms
+482:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_one_kilometre_grazing_sweep_past_cylinder_hits PASSED 4ms
+485:ERROR: CollisionQuery: the mover sweep reached its iteration cap against mover 3; reporting a blocking hit at the last safe fraction 0.48286548287924 (reported once per query)
+506:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_mover_sweep_at_newton_cap_fails_closed_with_blocking_hit_at_safe_fraction PASSED 6ms
+509:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_sweep_overlap_on_later_mover_wins_over_sweep_hit_on_earlier_mover PASSED 5ms
+512:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_overlap_on_rotated_mover_reports_world_point_and_normal PASSED 5ms
+515:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_non_solid_mover_listed_before_solid_one_is_skipped PASSED 5ms
+518:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_cast_ground_at_two_times_on_one_query_matches_fresh_queries PASSED 5ms
+521:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_nearer_moving_mover_listed_second_reports_its_own_velocity PASSED 4ms
+524:  res://tests/unit/collision/collision_mover_edge_cases_test.gd > test_exact_mover_sweep_fraction_tie_goes_to_data_order PASSED 5ms
+526:Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 135ms
+532:  res://tests/unit/collision/collision_mover_sweep_equivalence_test.gd > test_new_sweep_agrees_with_old_on_still_box PASSED 12ms
+536:  res://tests/unit/collision/collision_mover_sweep_equivalence_test.gd > test_new_sweep_agrees_with_old_on_still_capsule PASSED 12ms
+540:  res://tests/unit/collision/collision_mover_sweep_equivalence_test.gd > test_new_sweep_agrees_with_old_on_still_cylinder PASSED 13ms
+545:  res://tests/unit/collision/collision_mover_sweep_equivalence_test.gd > test_new_sweep_agrees_with_old_on_tilted_box_and_cylinder PASSED 22ms
+549:  res://tests/unit/collision/collision_mover_sweep_equivalence_test.gd > test_new_sweep_agrees_with_old_on_spinning_box_at_several_times PASSED 40ms
+553:  res://tests/unit/collision/collision_mover_sweep_equivalence_test.gd > test_new_sweep_agrees_with_old_on_tumbling_capsule_at_several_times PASSED 34ms
+556:  res://tests/unit/collision/collision_mover_sweep_equivalence_test.gd > test_new_sweep_same_inputs_give_bit_identical_results PASSED 6ms
+559:  res://tests/unit/collision/collision_mover_sweep_equivalence_test.gd > test_cached_pose_equals_fresh_query_pose_at_each_time PASSED 5ms
+561:Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 208ms
+567:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_on_the_mirror_fixture_with_all_mover_shapes PASSED 50ms
+571:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_on_the_mirrored_mirror_fixture PASSED 54ms
+779:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_on_ground_with_walls PASSED 34ms
+912:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_on_attribute_walls PASSED 29ms
+942:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_on_the_inner_corner PASSED 22ms
+946:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_on_spinners_and_a_slider_over_ground PASSED 67ms
+950:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_on_the_bench_mesh_with_movers_and_walls PASSED 167ms
+953:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_of_the_captured_unsafe_point_retry_sweep PASSED 102ms
+957:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_on_the_touch_boundary_of_a_still_box PASSED 29ms
+960:ERROR: CollisionQuery: the mover sweep reached its iteration cap against mover 3; reporting a blocking hit at the last safe fraction 0.4793593422487 (reported once per query)
+986:  res://tests/unit/collision/collision_native_parity_test.gd > test_parity_at_the_newton_cap_fails_closed_the_same_way PASSED 12ms
+989:  res://tests/unit/collision/collision_native_parity_test.gd > test_a_flip_inside_the_band_is_excluded_and_counted_but_one_outside_fails PASSED 4ms
+992:  res://tests/unit/collision/collision_native_parity_test.gd > test_band_detection_flags_a_sphere_5e_minus_5_from_a_box_and_not_one_1e_minus_3_away PASSED 5ms
+996:  res://tests/unit/collision/collision_native_parity_test.gd > test_mover_local_transform_and_pose_are_compared_bit_for_bit_with_the_oracle PASSED 6ms
+998:Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 674ms
+1003:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_new_object_reports_not_built_and_not_disposed PASSED 5ms
+1006:ERROR: Condition "!built" is true. Returning: false
+1030:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_cast_ground_refuses PASSED 8ms
+1033:ERROR: Condition "!built" is true. Returning: false
+1057:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_sweep_walls_refuses PASSED 7ms
+1060:ERROR: Condition "!built" is true. Returning: Transform3D()
+1084:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_mover_pose_refuses PASSED 7ms
+1087:ERROR: Condition "!built" is true. Returning: Vector3()
+1111:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_mover_point_velocity_refuses PASSED 7ms
+1114:ERROR: Condition "!built" is true. Returning: false
+1138:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_has_geometry_refuses PASSED 8ms
+1141:ERROR: Condition "!built" is true. Returning: rids
+1165:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_owned_rids_refuses PASSED 7ms
+1168:ERROR: Condition "!built" is true. Returning: RID()
+1192:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_space_rid_refuses PASSED 7ms
+1195:ERROR: Condition "!built" is true. Returning: RID()
+1219:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_ground_body_rid_refuses PASSED 6ms
+1222:ERROR: Condition "!built" is true. Returning: RID()
+1246:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_wall_body_rid_refuses PASSED 6ms
+1249:ERROR: Condition "!built" is true.
+1273:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_set_newton_cap_refuses PASSED 7ms
+1276:ERROR: Condition "!built" is true. Returning: false
+1300:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_cap_error_reported_refuses PASSED 6ms
+1303:ERROR: Condition "!built" is true. Returning: 0.0
+1327:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_closest_local_refuses PASSED 6ms
+1330:ERROR: Condition "!built" is true. Returning: Vector3()
+1354:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_closest_point_refuses PASSED 7ms
+1357:ERROR: Condition "!built" is true. Returning: Vector3()
+1381:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_closest_normal_refuses PASSED 6ms
+1384:ERROR: Condition "!built" is true. Returning: String("load probe: the query is not built")
+1408:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_probe_error_refuses_with_a_not_built_sentence PASSED 6ms
+1411:ERROR: Condition "!built" is true. Returning: 0
+1435:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_blocked_fallback_count_refuses PASSED 6ms
+1438:ERROR: Condition "!built" is true.
+1462:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_set_force_rest_miss_refuses PASSED 6ms
+1465:ERROR: Condition "!built" is true. Returning: Vector3()
+1489:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_local_point_refuses PASSED 6ms
+1492:ERROR: set_newton_cap: the cap must be >= 1
+1516:  res://tests/unit/collision/collision_native_surface_test.gd > test_set_newton_cap_below_one_is_rejected PASSED 7ms
+1519:  res://tests/unit/collision/collision_native_surface_test.gd > test_cursor_getters_refuse_after_the_engine_objects_are_released PASSED 5ms
+1522:  res://tests/unit/collision/collision_native_surface_test.gd > test_forced_rest_miss_reports_the_blocked_fallback_and_counts_it PASSED 5ms
+1525:  res://tests/unit/collision/collision_native_surface_test.gd > test_unbuilt_dispose_is_a_silent_no_op PASSED 4ms
+1528:  res://tests/unit/collision/collision_native_surface_test.gd > test_dispose_twice_after_create_is_silent_and_marks_disposed PASSED 4ms
+1531:  res://tests/unit/collision/collision_native_surface_test.gd > test_hit_objects_and_cursor_build_with_new_and_no_arguments PASSED 5ms
+1534:  res://tests/unit/collision/collision_native_surface_test.gd > test_hit_clear_resets_every_field PASSED 4ms
+1537:  res://tests/unit/collision/collision_native_surface_test.gd > test_bound_constants_match_the_oracle PASSED 4ms
+1540:ERROR: Parameter "body" is null.
+1561:ERROR: Parameter "shape" is null.
+1582:ERROR: Parameter "space" is null.
+1603:  res://tests/unit/collision/collision_native_surface_test.gd > test_destructor_frees_server_objects_of_a_query_dropped_without_dispose PASSED 10ms
+1606:  res://tests/unit/collision/collision_native_surface_test.gd > test_live_rid_count_rises_on_create_and_returns_to_baseline_on_dispose_and_on_drop PASSED 5ms
+1609:  res://tests/unit/collision/collision_native_surface_test.gd > test_600_ticks_of_casts_and_sweeps_allocate_nothing PASSED 6ms
+1611:Statistics: 30 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 362ms
+1616:  res://tests/unit/collision/collision_pack_native_test.gd > test_mover_pack_native_pins_keys_order_types_and_units PASSED 6ms
+1619:  res://tests/unit/collision/collision_pack_native_test.gd > test_mover_shape_values_match_the_native_enum PASSED 4ms
+1622:  res://tests/unit/collision/collision_pack_native_test.gd > test_track_pack_native_pins_keys_order_types_and_layout PASSED 5ms
+1625:  res://tests/unit/collision/collision_pack_native_test.gd > test_schema_versions_of_both_resources_equal_the_native_one PASSED 5ms
+1628:  res://tests/unit/collision/collision_pack_native_test.gd > test_pack_native_of_sound_data_validates_and_creates PASSED 5ms
+1631:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_a_missing_top_level_key PASSED 5ms
+1634:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_a_wrong_schema_version_value PASSED 4ms
+1637:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_a_wrong_typed_int_key PASSED 4ms
+1640:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_a_wrong_typed_packed_array_key PASSED 5ms
+1643:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_a_wrong_typed_array_key PASSED 5ms
+1646:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_a_wrong_typed_wall_entry PASSED 5ms
+1649:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_a_wrong_typed_mover_entry PASSED 4ms
+1652:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_every_missing_mover_key PASSED 5ms
+1655:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_every_wrong_typed_mover_key PASSED 6ms
+1658:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_an_int_where_a_float_is_required PASSED 4ms
+1661:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_names_a_mover_layout_problem_by_key PASSED 4ms
+1664:ERROR: CollisionQuery.create: packed key 'movers' is missing; the query has no geometry
+1688:  res://tests/unit/collision/collision_pack_native_test.gd > test_create_with_a_bad_key_returns_null_and_reports_the_validate_message PASSED 6ms
+1691:  res://tests/unit/collision/collision_pack_native_test.gd > test_validate_agrees_with_gdscript_layout_error_on_each_rejected_layout PASSED 5ms
+1694:  res://tests/unit/collision/collision_pack_native_test.gd > test_mover_id_above_int32_max_is_rejected_by_both_validators PASSED 5ms
+1697:  res://tests/unit/collision/collision_pack_native_test.gd > test_duplicated_constants_equal_the_native_ones PASSED 4ms
+1700:  res://tests/unit/collision/collision_pack_native_test.gd > test_every_mover_layout_branch_is_rejected_by_both_validators_and_the_native_names_the_key PASSED 6ms
+1702:Statistics: 21 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 237ms
+1707:  res://tests/unit/collision/collision_query_ground_test.gd > test_project_pins_jolt_face_index_and_main_thread_physics PASSED 5ms
+1710:  res://tests/unit/collision/collision_query_ground_test.gd > test_track_collision_data_is_tool_resource_with_schema_fields PASSED 6ms
+1713:  res://tests/unit/collision/collision_query_ground_test.gd > test_query_owns_inactive_private_space_with_ground_and_wall_bodies PASSED 5ms
+1716:  res://tests/unit/collision/collision_query_ground_test.gd > test_query_shapes_are_one_sided_concave PASSED 5ms
+1719:ERROR: CollisionQuery.create: packed key 'surface_of_face' has 7 entries for 8 ground triangles; the query has no geometry
+1743:  res://tests/unit/collision/collision_query_ground_test.gd > test_broken_layout_is_refused_by_validate_packed_and_create_returns_null PASSED 6ms
+1746:ERROR: CollisionQuery.create: packed key 'schema_version' is missing; the query has no geometry
+1770:  res://tests/unit/collision/collision_query_ground_test.gd > test_empty_packed_data_is_refused_and_create_returns_null PASSED 6ms
+1773:  res://tests/unit/collision/collision_query_ground_test.gd > test_cast_ground_on_each_kind_returns_registered_id_not_index PASSED 6ms
+1776:  res://tests/unit/collision/collision_query_ground_test.gd > test_cast_ground_after_degenerate_triangles_keeps_face_ids_aligned PASSED 5ms
+1779:  res://tests/unit/collision/collision_query_ground_test.gd > test_cast_ground_from_below_misses_back_face PASSED 5ms
+1782:  res://tests/unit/collision/collision_query_ground_test.gd > test_cast_ground_ignores_wall_layer_and_hits_ground PASSED 4ms
+1785:  res://tests/unit/collision/collision_query_ground_test.gd > test_cast_ground_miss_returns_false_and_leaves_hit_untouched PASSED 5ms
+1788:  res://tests/unit/collision/collision_query_ground_test.gd > test_probes_road_grass_grass_grass_give_grass PASSED 5ms
+1791:  res://tests/unit/collision/collision_query_ground_test.gd > test_probes_two_two_tie_gives_kind_nearest_centre_of_mass PASSED 4ms
+1794:  res://tests/unit/collision/collision_query_ground_test.gd > test_bike_one_one_tie_gives_kind_nearest_centre_of_mass PASSED 5ms
+1797:  res://tests/unit/collision/collision_query_ground_test.gd > test_probes_equidistant_tie_gives_lowest_index_probe_kind PASSED 5ms
+1800:  res://tests/unit/collision/collision_query_ground_test.gd > test_ties_resolve_identically_over_1000_repeats PASSED 9ms
+1803:  res://tests/unit/collision/collision_query_ground_test.gd > test_majority_surface_without_hits_keeps_previous_id PASSED 4ms
+1806:  res://tests/unit/collision/collision_query_ground_test.gd > test_majority_surface_majority_beats_nearest_probe PASSED 4ms
+1809:  res://tests/unit/collision/collision_query_ground_test.gd > test_majority_surface_measures_distance_on_up_plane PASSED 5ms
+1812:  res://tests/unit/collision/collision_query_ground_test.gd > test_majority_surface_equal_distance_goes_to_lowest_index PASSED 6ms
+1815:ERROR: Parameter "body" is null.
+1836:ERROR: Parameter "body" is null.
+1857:ERROR: Parameter "shape" is null.
+1878:ERROR: Parameter "shape" is null.
+1899:ERROR: Parameter "shape" is null.
+1920:ERROR: Parameter "space" is null.
+1941:  res://tests/unit/collision/collision_query_ground_test.gd > test_dispose_frees_every_rid_bodies_then_shapes_then_space PASSED 24ms
+1944:  res://tests/unit/collision/collision_query_ground_test.gd > test_dispose_returns_object_count_to_baseline PASSED 21ms
+1947:  res://tests/unit/collision/collision_query_ground_test.gd > test_dispose_twice_is_safe PASSED 5ms
+1950:ERROR: Condition "!built" is true. Returning: false
+1974:  res://tests/unit/collision/collision_query_ground_test.gd > test_cast_ground_after_dispose_refuses_and_leaves_hit_untouched PASSED 8ms
+1977:ERROR: Parameter "body" is null.
+1998:ERROR: Parameter "shape" is null.
+2019:ERROR: Parameter "space" is null.
+2040:  res://tests/unit/collision/collision_query_ground_test.gd > test_query_dropped_without_dispose_frees_rids_silently PASSED 12ms
+2042:Statistics: 25 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 345ms
+2047:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_into_rough_wall_returns_its_non_contiguous_id PASSED 7ms
+2050:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_into_each_wall_shape_returns_that_shapes_wall_attr_id PASSED 6ms
+2053:  res://tests/unit/collision/collision_query_walls_test.gd > test_started_inside_rough_wall_returns_its_non_contiguous_id PASSED 6ms
+2056:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_from_front_face_hits_with_safe_fraction PASSED 6ms
+2059:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_from_back_face_passes_through PASSED 6ms
+2062:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_starting_overlapped_from_back_misses PASSED 6ms
+2065:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_that_would_tunnel_through_wall_is_caught PASSED 7ms
+2068:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_crossing_wall_from_shallow_overlap_is_caught_as_started_inside PASSED 7ms
+2071:  res://tests/unit/collision/collision_query_walls_test.gd > test_move_ending_flush_head_on_is_touch_with_fraction_one PASSED 6ms
+2074:  res://tests/unit/collision/collision_query_walls_test.gd > test_move_ending_flush_obliquely_is_touch_with_fraction_one PASSED 7ms
+2077:  res://tests/unit/collision/collision_query_walls_test.gd > test_move_ending_just_short_of_wall_misses_and_leaves_hit_untouched PASSED 6ms
+2080:  res://tests/unit/collision/collision_query_walls_test.gd > test_move_ending_just_past_flush_is_blocking_hit_below_one PASSED 11ms
+2083:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_starting_inside_wall_returns_started_inside_and_overlap_contact PASSED 7ms
+2086:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_starting_inside_wall_runs_no_cast PASSED 7ms
+2089:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_starting_flush_reports_started_inside PASSED 7ms
+2092:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_from_wall_skin_gap_misses_at_from_and_parallel_slide_misses PASSED 6ms
+2095:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_into_wall_from_wall_skin_gap_returns_near_zero_fraction_not_started_inside PASSED 6ms
+2098:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_at_floor_wall_corner_returns_wall_not_floor PASSED 6ms
+2101:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_overlapping_ground_only_misses PASSED 7ms
+2104:  res://tests/unit/collision/collision_query_walls_test.gd > test_started_inside_inner_corner_returns_deeper_wall PASSED 7ms
+2107:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_into_inner_corner_hits_wall_reached_first PASSED 6ms
+2110:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_zero_motion_away_from_walls_misses PASSED 6ms
+2113:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_radius_change_on_same_cursor_takes_effect PASSED 7ms
+2116:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweeps_create_no_objects PASSED 15ms
+2119:ERROR: Condition "!built" is true. Returning: false
+2143:  res://tests/unit/collision/collision_query_walls_test.gd > test_sweep_walls_after_dispose_refuses_and_misses PASSED 9ms
+2145:Statistics: 25 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 402ms
+2150:  res://tests/unit/collision/collision_unsafe_point_retry_test.gd > test_sweep_whose_unsafe_point_rest_check_misses_reports_the_wall_attr PASSED 127ms
+2152:Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 172ms
+2157:  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_flat_single_triangle_fixture_sweep_has_zero_misses PASSED 26ms
+2160:  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_sweep_finds_a_planted_miss_at_its_origin PASSED 24ms
+2163:  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_two_sweeps_give_identical_reports PASSED 34ms
+2166:  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_classify_counts_a_low_hit_as_a_miss_and_no_reference_as_no_ground PASSED 10ms
+2169:  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_driven_recorder_reports_the_planted_tick_slot_and_probe PASSED 16ms
+2172:  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_driven_recorder_reports_nothing_on_a_clean_drive PASSED 16ms
+2175:  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_bench_quantile_is_nearest_rank PASSED 6ms
+2178:  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_ulp32_matches_the_story_042_grid_steps PASSED 6ms
+2180:Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 273ms
+2185:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_core_surface_set_ids_match_pinned_core_ids PASSED 8ms
+2188:ERROR: SurfaceSet.load_checked: res://tests/unit/collision/fixtures/surface_set_duplicate_id.tres repeats surface id 0 (grass)
+2213:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_duplicate_id_returns_null PASSED 10ms
+2216:ERROR: SurfaceSet.load_checked: res://assets/data/surfaces/surface_set.tres type grass has id -1, outside 0..255
+2241:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_missing_id_returns_null PASSED 10ms
+2244:ERROR: SurfaceSet.load_checked: res://tests/unit/collision/fixtures/surface_set_id_over_max.tres type grass has id 256, outside 0..255
+2269:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_id_over_max_returns_null PASSED 10ms
+2272:ERROR: SurfaceSet.load_checked: res://tests/unit/collision/fixtures/surface_set_null_entry.tres has a null type at index 1
+2297:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_null_entry_returns_null PASSED 11ms
+2300:ERROR: SurfaceSet.load_checked: res://tests/unit/collision/fixtures/surface_set_empty_kind.tres has a type with an empty kind at index 1
+2325:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_empty_kind_returns_null PASSED 9ms
+2328:ERROR: SurfaceSet.load_checked: res://tests/unit/collision/fixtures/surface_set_duplicate_kind.tres repeats kind road
+2353:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_duplicate_kind_returns_null PASSED 9ms
+2356:ERROR: SurfaceSet.load_checked: res://tests/unit/collision/fixtures/surface_set_neutral_with_drag.tres neutral type road has drag = 0.5, not the default 0.0
+2381:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_neutral_with_drag_returns_null PASSED 9ms
+2384:ERROR: SurfaceSet.load_checked: res://tests/unit/collision/fixtures/no_such_set.tres not found
+2409:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_missing_path_reports_not_found PASSED 8ms
+2412:ERROR: SurfaceSet.load_checked: res://assets/data/core/wall_attr_set.tres is not a SurfaceSet
+2437:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_set_load_checked_other_resource_reports_wrong_type PASSED 9ms
+2440:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_core_frozen_kinds_handling_matches_frozen_set PASSED 13ms
+2443:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_core_wall_attr_set_holds_standard_and_rough PASSED 7ms
+2446:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_has_drag_and_bounce_fields_and_no_opening_field PASSED 6ms
+2449:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_of_unknown_name_returns_null PASSED 7ms
+2452:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_of_non_contiguous_id_finds_by_name PASSED 7ms
+2455:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/wall_attr_set_duplicate_id.tres repeats wall-attribute id 0 (rough)
+2480:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_duplicate_id_returns_null PASSED 9ms
+2483:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/wall_attr_set_negative_id.tres attribute rough has id -1, outside 0..255
+2508:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_negative_id_returns_null PASSED 9ms
+2511:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/wall_attr_set_id_over_max.tres attribute rough has id 256, outside 0..255
+2536:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_id_over_max_returns_null PASSED 9ms
+2539:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/wall_attr_set_null_entry.tres has a null attribute at index 1
+2564:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_null_entry_returns_null PASSED 8ms
+2567:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/wall_attr_set_empty_name.tres has an attribute with an empty name at index 1
+2592:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_empty_name_returns_null PASSED 9ms
+2595:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/wall_attr_set_duplicate_name.tres repeats name standard
+2620:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_duplicate_name_returns_null PASSED 9ms
+2623:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_scrape_limit_is_the_gdd_e24_bound PASSED 5ms
+2626:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_accepts_scrape_just_below_the_limit PASSED 7ms
+2629:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/wall_attr_set_scrape_at_limit.tres attribute grinder has scrape_drag_mult 75.0, outside [0, 75.0) (Track Collision E-24: the scrape speed factor would be <= 0)
+2654:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_scrape_at_the_limit_returns_null PASSED 9ms
+2657:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/wall_attr_set_scrape_above_limit.tres attribute grinder has scrape_drag_mult 75.5, outside [0, 75.0) (Track Collision E-24: the scrape speed factor would be <= 0)
+2682:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_scrape_above_the_limit_returns_null PASSED 10ms
+2685:ERROR: WallAttrSet.load_checked: res://tests/unit/collision/fixtures/no_such_set.tres not found
+2710:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_missing_path_reports_not_found PASSED 8ms
+2713:ERROR: WallAttrSet.load_checked: res://assets/data/core/surface_set.tres is not a WallAttrSet
+2738:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_wall_attr_set_load_checked_other_resource_reports_wrong_type PASSED 10ms
+2741:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_surface_type_new_fields_have_defaults PASSED 5ms
+2744:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_registry_scripts_are_tool_scripts PASSED 5ms
+2747:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_core_neutral_kinds_hold_defaults_and_emit_no_puffs PASSED 9ms
+2750:  res://tests/unit/collision/surface_and_wall_registries_test.gd > test_frozen_surface_set_new_fields_stay_default PASSED 8ms
+2752:Statistics: 31 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 466ms
+2757:  res://tests/unit/course/course_builder_gates_test.gd > test_lifted_pose_raises_a_tilted_gate_half_its_height_along_its_up PASSED 7ms
+2760:  res://tests/unit/course/course_builder_gates_test.gd > test_build_lifts_every_gate_and_halves_width_and_height PASSED 240ms
+2763:  res://tests/unit/course/course_builder_gates_test.gd > test_default_next_follows_kk_index_and_wraps_last_to_first PASSED 134ms
+2766:  res://tests/unit/course/course_builder_gates_test.gd > test_authored_next_keeps_order_and_prev_links_are_derived PASSED 191ms
+2769:  res://tests/unit/course/course_builder_gates_test.gd > test_permuted_ring_sorts_by_kk_index_and_matches_the_unreversed_build PASSED 262ms
+2772:  res://tests/unit/course/course_builder_gates_test.gd > test_default_respawn_is_the_nearest_respawn_behind_the_gate PASSED 204ms
+2775:  res://tests/unit/course/course_builder_gates_test.gd > test_respawn_tie_picks_the_lowest_respawn_position PASSED 219ms
+2778:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_is_zero_at_the_line_and_grows_along_main PASSED 218ms
+2781:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_s_wraps_when_main_starts_past_the_line PASSED 408ms
+2784:  res://tests/unit/course/course_builder_gates_test.gd > test_wrap_s_maps_a_result_rounded_to_lap_length_to_zero PASSED 6ms
+2787:  res://tests/unit/course/course_builder_gates_test.gd > test_shortcut_gate_s_is_s_main_on_its_branch_route PASSED 177ms
+2790:  res://tests/unit/course/course_builder_gates_test.gd > test_build_is_deterministic PASSED 444ms
+2793:  res://tests/unit/course/course_builder_gates_test.gd > test_disagreeing_kk_key_in_a_group_fails PASSED 237ms
+2796:  res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_passes_on_the_legal_shortcut_fixture PASSED 245ms
+2799:  res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_with_one_shortcut_gate_key_removed PASSED 204ms
+2802:  res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_when_a_path_crosses_a_key_group_twice PASSED 186ms
+2805:  res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_on_a_direct_line_to_line_link PASSED 250ms
+2808:  res://tests/unit/course/course_builder_gates_test.gd > test_key_coverage_fails_on_a_link_cycle_that_never_reaches_the_line PASSED 253ms
+2811:  res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_keeps_at_most_max_listed_plus_one_sequences PASSED 7ms
+2814:  res://tests/unit/course/course_builder_gates_test.gd > test_key_walk_handles_a_ring_deeper_than_the_call_stack PASSED 761ms
+2817:  res://tests/unit/course/course_builder_gates_test.gd > test_every_line_is_emitted_once_in_check_order PASSED 300ms
+2820:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_zero_width_and_on_a_duplicate_index PASSED 507ms
+2823:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_each_disjunct PASSED 1s 115ms
+2826:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_a_non_conformal_basis PASSED 266ms
+2829:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_a_mirrored_basis PASSED 258ms
+2832:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_fields_fails_on_a_null_gate_and_the_rest_is_not_assessed PASSED 8ms
+2835:  res://tests/unit/course/course_builder_gates_test.gd > test_listed_messages_cap_at_max_listed PASSED 536ms
+2838:  res://tests/unit/course/course_builder_gates_test.gd > test_next_links_fails_on_an_unknown_self_or_repeated_next PASSED 538ms
+2841:  res://tests/unit/course/course_builder_gates_test.gd > test_single_gate_course_fails_next_links PASSED 128ms
+2844:  res://tests/unit/course/course_builder_gates_test.gd > test_respawn_links_fails_on_an_unknown_kk_respawn PASSED 564ms
+2847:  res://tests/unit/course/course_builder_gates_test.gd > test_respawn_links_fails_on_an_unusable_respawn_entry PASSED 613ms
+2850:  res://tests/unit/course/course_builder_gates_test.gd > test_group_order_fails_when_a_link_goes_down_a_group PASSED 199ms
+2853:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_sectors_fails_on_a_reversed_gate PASSED 202ms
+2856:  res://tests/unit/course/course_builder_gates_test.gd > test_gate_sector_tolerance_boundary PASSED 558ms
+2859:  res://tests/unit/course/course_builder_gates_test.gd > test_respawn_default_fails_when_no_respawn_is_behind_a_gate PASSED 280ms
+2862:  res://tests/unit/course/course_builder_gates_test.gd > test_input_settings_fails_on_invalid_settings_and_sectors_are_not_assessed PASSED 8ms
+2865:  res://tests/unit/course/course_builder_gates_test.gd > test_null_authoring_is_not_assessed_everywhere PASSED 7ms
+2868:  res://tests/unit/course/course_builder_gates_test.gd > test_no_gates_is_not_assessed_for_every_gate_line PASSED 7ms
+2871:  res://tests/unit/course/course_builder_gates_test.gd > test_null_query_is_not_assessed_and_refuses_the_course PASSED 9ms
+2874:  res://tests/unit/course/course_builder_gates_test.gd > test_null_settings_is_not_assessed_for_settings_and_sectors PASSED 9ms
+2877:  res://tests/unit/course/course_builder_gates_test.gd > test_no_main_route_or_no_respawn_is_not_assessed_for_respawn_default PASSED 296ms
+2880:  res://tests/unit/course/course_builder_gates_test.gd > test_unusable_main_route_is_not_assessed_for_respawn_default PASSED 14ms
+2883:  res://tests/unit/course/course_builder_gates_test.gd > test_no_group_zero_gate_is_not_assessed_for_key_coverage PASSED 170ms
+2886:  res://tests/unit/course/course_builder_gates_test.gd > test_builder_version_is_a_const_int PASSED 7ms
+2889:  res://tests/unit/course/course_builder_gates_test.gd > test_course_builder_scripts_are_tool_scripts PASSED 7ms
+2891:Statistics: 45 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 11s 651ms
+2896:  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_matches_the_nested_fixture PASSED 7ms
+2899:  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_merges_at_a_line_gate_every_path_reaches PASSED 7ms
+2902:  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_gives_no_merge_and_no_lanes_when_the_roads_end_at_two_line_gates PASSED 6ms
+2905:  res://tests/unit/course/course_builder_lane_key_test.gd > test_fork_lanes_of_the_built_shortcut_is_its_two_lanes PASSED 6ms
+2908:  res://tests/unit/course/course_builder_lane_key_test.gd > test_shortcut_key_gates_pass_lane_key_separation PASSED 177ms
+2911:  res://tests/unit/course/course_builder_lane_key_test.gd > test_branch_key_gate_inside_the_main_corridor_fails_lane_key_separation PASSED 168ms
+# --- tail
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_stages_test.gd > test_hold_refuses_a_remote_or_unknown_slot PASSED 14ms
+
+Statistics: 49 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 859ms
+
+
+Run Test Suite: res://tests/unit/race/race_sim_wall_attrs_test.gd
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_rough_wall_graze_at_26_in_a_race_drags_to_25_307 STARTED
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_rough_wall_graze_at_26_in_a_race_drags_to_25_307 PASSED 19ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_standard_wall_graze_at_26_in_a_race_drags_to_25_653 STARTED
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_standard_wall_graze_at_26_in_a_race_drags_to_25_653 PASSED 21ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_without_walls_is_refused_and_builds_nothing STARTED
+ERROR: setup.walls: missing key (the body keys slot_vehicles, config, surfaces, walls and query come together)
+   at: godot::RaceSim::create (src\race\race_sim.cpp:477)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_wall_attrs_test.gd:162)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_without_walls_is_refused_and_builds_nothing (res://tests/unit/race/race_sim_wall_attrs_test.gd:162)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_without_walls_is_refused_and_builds_nothing PASSED 18ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_walls_of_the_wrong_type_is_refused STARTED
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_walls_of_the_wrong_type_is_refused PASSED 16ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_a_bad_wall_table_is_refused_and_builds_nothing STARTED
+ERROR: setup.walls: KartBody wall attrs: row 0 has scrape_drag_mult 75.0 (must be below 75.0: Track Collision E-24, the scrape speed factor would be <= 0)
+   at: godot::RaceSim::create (src\race\race_sim.cpp:477)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_wall_attrs_test.gd:183)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_with_a_bad_wall_table_is_refused_and_builds_nothing (res://tests/unit/race/race_sim_wall_attrs_test.gd:183)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_a_bad_wall_table_is_refused_and_builds_nothing PASSED 15ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_walls_too_rough_for_one_vehicle_names_the_slot_and_builds_nothing STARTED
+ERROR: setup.slot_vehicles[1]: setup.walls: KartBody wall attrs: row 0 has scrape_drag_mult 40.0, which makes this vehicle's scrape speed factor <= 0 (Track Collision E-24)
+   at: godot::RaceSim::create (src\race\race_sim.cpp:477)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_wall_attrs_test.gd:200)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_with_walls_too_rough_for_one_vehicle_names_the_slot_and_builds_nothing (res://tests/unit/race/race_sim_wall_attrs_test.gd:200)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_walls_too_rough_for_one_vehicle_names_the_slot_and_builds_nothing PASSED 22ms
+
+Statistics: 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 184ms
+
+
+Run Test Suite: res://tests/unit/race/race_sim_wall_timing_test.gd
+  res://tests/unit/race/race_sim_wall_timing_test.gd > test_collision_time_with_walls_is_positive_and_strictly_below_the_body_stage STARTED
+  res://tests/unit/race/race_sim_wall_timing_test.gd > test_collision_time_with_walls_is_positive_and_strictly_below_the_body_stage PASSED 19ms
+
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 57ms
+
+
+Overall Summary: 1652 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (65/65)
+Executed test cases : (1652/1652)
+Total execution time: 1min 48s 45ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2180/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2180/index.html
+Exit code: 0
+Run dispose test resources

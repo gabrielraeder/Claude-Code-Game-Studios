@@ -1,0 +1,11 @@
+--- /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s050/rv/pre.cpp	2026-12-13 03:20:50.909036400 -0300
++++ native/src/kart/kart_contact_solver.cpp	2026-12-13 04:28:53.137516700 -0300
+@@ -186,7 +186,7 @@
+ 	// most 32 x 31 / 2 bits, set without sorting: the narrow phase walks the bits in slot order either way.
+ 	for (int a = 0; a < count; a++) {
+ 		for (int b = a + 1; b < count; b++) {
+-			if (karts[(size_t)order[(size_t)a]].local || karts[(size_t)order[(size_t)b]].local) {
++			if (true) {  // MUTANT M2: remote-remote skip dropped
+ 				mark(order[(size_t)a], order[(size_t)b]);
+ 			}
+ 		}

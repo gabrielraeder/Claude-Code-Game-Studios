@@ -1,0 +1,26 @@
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_pair_of_two_remote_karts_is_skipped FAILED 18ms
+  Report:
+  Expecting:
+ 2
+ but was
+ 3	at 'test_pair_of_two_remote_karts_is_skipped' in res://tests/unit/kart/kart_contact_remote_test.gd:281
+
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_separating_local_vs_remote_pair_is_pushed_but_sends_no_event STARTED
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_separating_local_vs_remote_pair_is_pushed_but_sends_no_event PASSED 16ms
+
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_emitted_knock_row_replays_into_apply_events_of_the_owner STARTED
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_emitted_knock_row_replays_into_apply_events_of_the_owner PASSED 35ms
+
+  res://tests/unit/kart/kart_contact_remote_test.gd > test_max_merge_3_locally_then_5_by_event_adds_5_not_8_not_3 STARTED
+Statistics: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 2s 211ms
+Statistics: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 2s 211ms
+
+
+Overall Summary: 32 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (32/32)
+Total execution time: 2s 211ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2188/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2188/index.html
+Exit code: 100
+Run dispose test resources
