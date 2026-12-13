@@ -148,6 +148,7 @@ const UNBUILT_CASES: Array = [
 	["start_progress", [0, 0]], ["has_course", []], ["mark_resynced", [0, 1]], ["is_mirrored", []], ["course_lap_length", []],
 	["debug_contact_key", [0]], ["debug_set_relocate_fails", [true]],
 	["configure_respawn", [{}]], ["configure_laps", [4]], ["lap_state", []], ["debug_respawn_state", [0]],
+	["debug_probe_rays", [0]],
 ]
 ## Bound methods that do not refuse on an unbuilt object.
 const UNBUILT_EXEMPT: PackedStringArray = ["is_built", "dispose"]

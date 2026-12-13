@@ -2,7 +2,7 @@ extends GdUnitTestSuite
 ## Core-rebuild story 070: the run-time ground probe sweep and driven-tick recorder (tools/probe_edge_sweep.gd) on
 ## code-built fixtures (no file I/O beyond the core registries). AC1: a flat single-triangle fixture gives 0 misses, a
 ## planted miss is found at its origin, two sweeps give identical reports. AC2: the recorder reports a planted miss at its
-## tick, slot and probe, and 0 on a clean drive. AC4: the bench quantile. The Castle known point (package) is
+## tick, slot and probe, and 0 on a clean drive; the ray recorder (diff_rays) on seam-shaped records. AC4: the bench quantile. The Castle known point (package) is
 ## tests/integration/collision/ground_probe_edge_miss_castle_test.gd.
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
@@ -166,6 +166,71 @@ func test_driven_recorder_reports_nothing_on_a_clean_drive() -> void:
 					Vector3.DOWN, spec["max_dist"], OFF, STEP, out)
 	assert_int(out.size()).is_equal(0)
 
+
+
+## One debug_probe_rays-shaped record (the seam's keys) for [param spec]'s probes at [param pos] heading -Z on the flat
+## fixture, each ray cast once on [param q] (every one a hit on the plane), as the kart's step would record it.
+static func _rays(q: CollisionQuery, pos: Vector3, spec: Dictionary) -> Dictionary:
+	var origins: PackedVector3Array = Sweep.probe_origins(pos, Vector3.FORWARD, Vector3.UP, spec)
+	var points := PackedVector3Array()
+	var ones := PackedByteArray()
+	var cursor := QueryCursor.new()
+	var hit := GroundHit.new()
+	for o in origins:
+		var got: bool = q.cast_ground(cursor, o, Vector3.DOWN, spec["max_dist"], 0.0, hit)
+		points.append(hit.point if got else Vector3.ZERO)
+		ones.append(1 if got else 0)
+	return {"tick": 0, "fresh": true, "dir": Vector3.DOWN, "max_dist": spec["max_dist"], "t": 0.0, "origins": origins,
+			"hit": ones, "valid": ones.duplicate(), "points": points}
+
+
+func test_ray_recorder_reports_the_kart_miss_at_its_tick_slot_and_probe() -> void:
+	# Arrange: three ticks, two slots; on tick 2 slot 1's probe PLANT_PROBE got no hit (a stand-in for the kart's own miss).
+	var specs: Array = _specs()
+	var q: CollisionQuery = _flat_query()
+	var cursor := QueryCursor.new()
+	var hit := GroundHit.new()
+	var out: Array = []
+	var checked: int = 0
+	# Act
+	for tick in range(1, 4):
+		for slot in 2:
+			var rays: Dictionary = _rays(q, Vector3(slot * 4.0, 0.0, -tick), specs[1 - slot])
+			if tick == 2 and slot == 1:
+				rays["hit"][PLANT_PROBE] = 0
+				rays["valid"][PLANT_PROBE] = 0
+				rays["points"][PLANT_PROBE] = Vector3.ZERO
+			checked += Sweep.diff_rays(q, cursor, hit, tick, slot, rays, OFF, STEP, 0.01, out)
+	# Assert: the MISS (the reference reads the plane) and the RECAST (re-cast here, the ray hits) at that tick, slot, probe.
+	assert_int(checked).is_equal(3 * ((specs[0]["points"] as PackedVector3Array).size() + (specs[1]["points"] as PackedVector3Array).size()))
+	assert_int(out.size()).is_equal(2)
+	var kinds: PackedStringArray = PackedStringArray()
+	for e: Dictionary in out:
+		assert_int(e["tick"]).is_equal(2)
+		assert_int(e["slot"]).is_equal(1)
+		assert_int(e["probe"]).is_equal(PLANT_PROBE)
+		assert_bool(is_nan(e["kart"])).is_true()
+		assert_float(e["top"]).is_equal_approx(0.0, 1e-6)
+		kinds.append(e["kind"])
+	assert_array(kinds).is_equal(PackedStringArray(["MISS", "RECAST"]))
+
+
+func test_ray_recorder_counts_a_usable_surface_only_and_a_low_hit_as_diff() -> void:
+	# Arrange: probe 0 hit a face with no usable surface (raw hit, not valid): a MISS but not a RECAST. Probe 1 read the
+	# ground 0.1 m low: a DIFF (above diff_eps 0.01, below max_step_up) and a RECAST (re-cast reads the plane).
+	var spec: Dictionary = _specs()[1]
+	var q: CollisionQuery = _flat_query()
+	var rays: Dictionary = _rays(q, Vector3.ZERO, spec)
+	rays["valid"][0] = 0
+	rays["points"][1] = rays["points"][1] - Vector3(0.0, 0.1, 0.0)
+	var out: Array = []
+	# Act
+	Sweep.diff_rays(q, QueryCursor.new(), GroundHit.new(), 7, 0, rays, OFF, STEP, 0.01, out)
+	# Assert
+	var got: PackedStringArray = PackedStringArray()
+	for e: Dictionary in out:
+		got.append("%d %s" % [e["probe"], e["kind"]])
+	assert_array(got).is_equal(PackedStringArray(["0 MISS", "1 DIFF", "1 RECAST"]))
 
 func test_bench_quantile_is_nearest_rank() -> void:
 	var v := PackedInt64Array()

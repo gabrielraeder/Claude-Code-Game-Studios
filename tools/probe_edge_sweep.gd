@@ -19,7 +19,7 @@ extends SceneTree
 ## Run (one process; the package must be built: tools/track_build.sh castle_circuit):
 ##   godot --headless --path . -s res://tools/probe_edge_sweep.gd -- --out=PATH.txt [--tracks=castle_circuit,dungeon_depths,test_track]
 ## Output lines: SWEEP (per track counts), MISS (each miss), WORST, EDGE_GRID, KNOWN (Castle), END.
-## The pure functions (probe_origins, classify, sweep_routes, diff_probes, percentile) are the tested surface
+## The pure functions (probe_origins, classify, sweep_routes, diff_probes, diff_rays, percentile) are the tested surface
 ## (tests/unit/collision/ground_probe_edge_miss_test.gd); `query` is duck-typed (any object with cast_ground).
 
 const _Bake = preload("res://tools/legacy_test_bake.gd")
@@ -67,21 +67,22 @@ static func probe_origins(pos: Vector3, heading: Vector3, up: Vector3, spec: Dic
 	return out
 
 
-## One cast; returns the hit height along [param up] or NAN on no hit.
-static func cast_height(query: Object, cursor: QueryCursor, hit: GroundHit, origin: Vector3, dir: Vector3, max_dist: float, up: Vector3) -> float:
-	if query.cast_ground(cursor, origin, dir, max_dist, CAST_T, hit):
+## One cast at pose time [param t]; returns the hit height along [param up] or NAN on no hit.
+static func cast_height(query: Object, cursor: QueryCursor, hit: GroundHit, origin: Vector3, dir: Vector3, max_dist: float, up: Vector3, t: float = CAST_T) -> float:
+	if query.cast_ground(cursor, origin, dir, max_dist, t, hit):
 		return float(hit.point.dot(up))
 	return NAN
 
 
 ## [single height, reference top height, kind (AGREE / MISS / NO_GROUND)] at [param origin]. The reference is the
 ## highest of five casts: the centre and [param off] along +x, -x, +z, -z (ADR-0005 I16; the centre is the single ray).
-static func classify(query: Object, cursor: QueryCursor, hit: GroundHit, origin: Vector3, dir: Vector3, max_dist: float, off: float, step: float) -> PackedFloat64Array:
+## [param t]: the pose time of the casts (the driven recorder passes the tick's; movers only).
+static func classify(query: Object, cursor: QueryCursor, hit: GroundHit, origin: Vector3, dir: Vector3, max_dist: float, off: float, step: float, t: float = CAST_T) -> PackedFloat64Array:
 	var up: Vector3 = -dir
-	var single: float = cast_height(query, cursor, hit, origin, dir, max_dist, up)
+	var single: float = cast_height(query, cursor, hit, origin, dir, max_dist, up, t)
 	var top: float = single
 	for o: Vector3 in [Vector3(off, 0, 0), Vector3(-off, 0, 0), Vector3(0, 0, off), Vector3(0, 0, -off)]:
-		var h: float = cast_height(query, cursor, hit, origin + o, dir, max_dist, up)
+		var h: float = cast_height(query, cursor, hit, origin + o, dir, max_dist, up, t)
 		if not is_nan(h) and (is_nan(top) or h > top):
 			top = h
 	var kind: int = AGREE
@@ -136,6 +137,47 @@ static func diff_probes(query: Object, cursor: QueryCursor, hit: GroundHit, tick
 		var res: PackedFloat64Array = classify(query, cursor, hit, origins[p], dir, max_dist, off, step)
 		if int(res[2]) == MISS:
 			out.append({"tick": tick, "slot": slot, "probe": p, "origin": origins[p], "single": res[0], "top": res[1]})
+
+
+## Driven-tick check on the rays the kart itself cast (AC2). [param rays] is one ray record of the RaceSim probe-ray test seam
+## (keys origins, dir, max_dist, t, hit, valid, points; the caller under tests/ reads it: tools/ never names a debug seam).
+## For each probe it casts the five-cast reference at the kart's exact origin, direction, length and pose time and compares
+## the kart's OWN result (a hit with a usable surface, as KartBody::measure_contact reads it) with it. It appends one
+## Dictionary per probe that differs to [param out] (tick, slot, probe, kind, origin, kart, recast, top):
+## - "MISS": the reference finds ground and the kart's ray has no usable hit, or one more than [param step] below (AC1 rule);
+## - "DIFF": both hit and the kart's is more than [param diff_eps] below the reference (a smaller height change);
+## - "RECAST": re-casting the kart's ray here gives another raw result than the kart got (the origin is not exact).
+## A probe can give two entries (MISS or DIFF, and RECAST). Returns the probes checked.
+static func diff_rays(query: Object, cursor: QueryCursor, hit: GroundHit, tick: int, slot: int, rays: Dictionary, off: float, step: float, diff_eps: float, out: Array) -> int:
+	var origins: PackedVector3Array = rays["origins"]
+	var dir: Vector3 = rays["dir"]
+	var up: Vector3 = -dir
+	var max_dist: float = rays["max_dist"]
+	var t: float = rays["t"]
+	var raw: PackedByteArray = rays["hit"]
+	var valid: PackedByteArray = rays["valid"]
+	var points: PackedVector3Array = rays["points"]
+	for p in origins.size():
+		var res: PackedFloat64Array = classify(query, cursor, hit, origins[p], dir, max_dist, off, step, t)
+		var raw_h: float = float(points[p].dot(up)) if raw[p] != 0 else NAN
+		var kart: float = raw_h if valid[p] != 0 else NAN
+		var recast: float = res[0]
+		var top: float = res[1]
+		var entry: Dictionary = {"tick": tick, "slot": slot, "probe": p, "origin": origins[p], "kart": kart, "recast": recast, "top": top}
+		if not is_nan(top):
+			if is_nan(kart) or kart < top - step:
+				var m: Dictionary = entry.duplicate()
+				m["kind"] = "MISS"
+				out.append(m)
+			elif top - kart > diff_eps:
+				var d: Dictionary = entry.duplicate()
+				d["kind"] = "DIFF"
+				out.append(d)
+		if is_nan(raw_h) != is_nan(recast) or (not is_nan(raw_h) and raw_h != recast):
+			var r: Dictionary = entry.duplicate()
+			r["kind"] = "RECAST"
+			out.append(r)
+	return origins.size()
 
 
 ## The [param q] quantile (nearest rank) of [param v]; 0 for an empty array.
