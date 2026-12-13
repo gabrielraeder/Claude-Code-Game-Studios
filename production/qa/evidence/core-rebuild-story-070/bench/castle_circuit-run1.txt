@@ -1,0 +1,12 @@
+INFO engine=4.8-beta3 (official) debug_build=true os=Windows cpu=AMD Ryzen 7 7800X3D 8-Core Processor cores=16 track=castle_circuit karts=12 seed=51 vehicle=res://assets/data/core/vehicles/armored_cart.tres warmup_after_go=120 ticks=3600
+INFO dll_target=debug dll_build_hash=b15c54ce9220a966c2c3c9af6888f7e691c047d430549a348d825a4bc2fd49a1
+PHASE stage3_step_bodies ticks=3600 p50_us=66.1 p95_us=99.1 p99_us=158.0 max_us=5239.3
+PHASE collision_share ticks=3600 p50_us=57.4 p95_us=84.6 p99_us=121.1 max_us=5067.4
+PHASE stage3_minus_collision ticks=3600 p50_us=8.9 p95_us=15.5 p99_us=23.9 max_us=622.4
+PHASE stage2_step_drive ticks=3600 p50_us=1.6 p95_us=4.0 p99_us=6.2 max_us=120.8
+PHASE tick_sum_8_stages ticks=3600 p50_us=73.5 p95_us=110.1 p99_us=175.7 max_us=5255.2
+DRIVE grounded_fraction=0.989 mean_speed_mps=25.65 final_tick=3899
+BUDGET collision_p95_us=84.6 budget_us=300 within=true
+BUDGET physics_p95_us=15.5 (stage3 - collision, includes the progress update) budget_us=300 within=true
+BUDGET stage3_p95_us=99.1 budget_us=600 (collision + physics rows) within=true
+exit 0

@@ -1,5 +1,14 @@
-Reviewed-Content-Hash: production/epics/core-rebuild/story-070-runtime-ground-probe-shared-edges.md faa185b10b8daffb4e0c39322e68c9803a8f3d9c
+Reviewed-Content-Hash: production/epics/core-rebuild/story-070-runtime-ground-probe-shared-edges.md 078fdd8dfa53cf7fe26119f28d2e96973c4cc893
 Reviewed-Content-Hash: tools/probe_edge_sweep.gd e0f8bcec721f8dc6c686da4fe74c573500549e1c
 Reviewed-Content-Hash: tests/unit/collision/ground_probe_edge_miss_test.gd 49907b2d5a94e12cd3d369375d9d48f3ff438d36
 Reviewed-Content-Hash: tests/integration/collision/ground_probe_edge_miss_castle_test.gd 05802028e2f6979def8f773499b9b6e9762b1a14
-Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/README.md cf3450e6321b90ad93b3416bc66c76b6a2317582
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/README.md 9e5e2463f41a77c76bddc3cb72098d0ecf501c62
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/bench_probe_budget.gd.txt 55ad2a352a3341913f37588c54da5f9b58c1a1de
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/bench_run.sh f0f60aae1a02d862bdbe73c4aee7a65a35009837
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/test_track-run1.txt f2a0340dd6ed6f4660eb9ea73b7ee48f9525284d
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/test_track-run2.txt ebfc186e7776b7fe4dd47734f281fdf961672feb
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/test_track-run3.txt 2b232cdce4bd65886bc0fb4bf7ece9bf6ba5e66c
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/castle_circuit-run1.txt 2e45311e6283cabe2bb0ed45c898125a21f24a29
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/build_native_check.txt 272f14b30da8cb3ccd99dfaa795643fffb102778
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/dll_sha256.txt 48269eeb7a7de0706162fb7f3dca2a6859b18455
+Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/machine.txt 65578f21519421906df61a9c680d7b7dfcf91830
