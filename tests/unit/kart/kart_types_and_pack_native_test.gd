@@ -7,7 +7,7 @@ extends GdUnitTestSuite
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 
 const CONFIG_KEYS: Array[String] = ["schema_version", "slide_max_sweeps", "wall_skin", "max_depenetration_per_tick",
-		"broadphase_margin", "bot_push_mult"]
+		"broadphase_margin", "bot_push_mult", "ground_ray_retry_offset_m"]
 const ARRAY_KEYS: Array[String] = ["drift_tier_times", "drift_boost_times", "start_boost_times", "hit_slowdown_profiles",
 		"ground_probe_points"]
 ## Float properties of VehicleStats that are deliberately not packed.
@@ -178,9 +178,10 @@ func test_config_pack_native_pins_keys_order_and_types() -> void:
 	# Assert
 	assert_array(packed.keys()).is_equal(CONFIG_KEYS)
 	assert_int(typeof(packed["slide_max_sweeps"])).is_equal(TYPE_INT)
-	for key in ["wall_skin", "max_depenetration_per_tick", "broadphase_margin", "bot_push_mult"]:
+	for key in ["wall_skin", "max_depenetration_per_tick", "broadphase_margin", "bot_push_mult", "ground_ray_retry_offset_m"]:
 		assert_int(typeof(packed[key])).override_failure_message(key).is_equal(TYPE_FLOAT)
 	assert_float(packed["bot_push_mult"]).is_equal(0.35)
+	assert_float(packed["ground_ray_retry_offset_m"]).is_equal(0.001)
 	assert_str(KartDataCheck.validate_config(packed)).is_empty()
 	for key: String in packed.keys():
 		var missing: Dictionary = packed.duplicate()
