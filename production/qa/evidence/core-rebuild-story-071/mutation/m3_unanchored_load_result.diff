@@ -1,0 +1,4 @@
+119c119
+< 	lres=$(tr -d '\r' < "$L.load.log" | sed 's/\x1b\[[0-9;]*m//g' | grep -E '^TRACK_LOAD RESULT ')
+---
+> 	lres=$(tr -d '\r' < "$L.load.log" | sed 's/\x1b\[[0-9;]*m//g' | grep -E 'TRACK_LOAD RESULT ')

@@ -106,8 +106,9 @@ done
 rc=$?
 echo "TRACK_BUILD --import exit code $rc" >> "$L.import.log"
 
-# 5. load (story 071): a separate headless Godot loads the package the import wrote through TrackLoader.load_track,
-# unmirrored and mirrored (tools/track_load_check.gd); its output goes to $L.load.log. PASS needs exactly one
+# Step 5 (load, story 071), defined here because step 4's PASS branch calls it: a separate headless Godot loads the
+# package the import wrote through TrackLoader.load_track, unmirrored and mirrored (tools/track_load_check.gd); its
+# output goes to $L.load.log. PASS needs exactly one
 # anchored "TRACK_LOAD RESULT PASS" line and exit code 0 (a non-zero exit after PASS is a FAIL, as for --import).
 # load_package <the TRACK_IMPORT RESULT PASS line>: prints the build's one PASS line and exits 0, or fails.
 load_package() {
@@ -141,7 +142,7 @@ case "$results" in
 	"TRACK_IMPORT RESULT PASS"*)
 		[ -f "$PKG" ] || fail "$results, but no package $PKG (log $L.import.log)"
 		[ "$rc" -eq 0 ] || fail "--import exited $rc after $results (log $L.import.log)"
-		load_package "$results" ;;
+		load_package "$results" ;;  # 5. load (load_package, defined above step 4)
 	"TRACK_IMPORT RESULT FAIL"*)
 		left=""; [ -f "$PKG" ] && left="; a package is still there: $PKG"
 		fail "$results$left (log $L.import.log)" ;;

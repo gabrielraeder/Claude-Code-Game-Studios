@@ -1,0 +1,2 @@
+124d123
+< 			[ "$lrc" -eq 0 ] || fail "package does not load (the load check exited $lrc after $lres) (log $L.load.log)"

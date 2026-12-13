@@ -9,10 +9,14 @@ extends GdUnitTestSuite
 ##                         test_ac2_a_truncated_package_fails_with_the_loaders_reason (end to end, planted packages),
 ##                         test_ac2_a_mirrored_refusal_fails_the_build,
 ##                         test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build (stand-in load),
-##                         test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line
-##   AC3 Real tracks       test_ac3_real_test_track_and_castle_builds_loaded_both_ways (retained runs of record,
-##                         production/qa/evidence/core-rebuild-story-071/real/); the fresh-clone script is run for
-##                         real by fresh_clone_import_test.gd in this suite.
+##                         test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line,
+##                         test_ac2_only_an_anchored_load_result_line_decides (stand-in load),
+##                         test_ac2_the_check_exits_2_on_bad_usage (a child Godot)
+##   AC3 Real tracks       test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways:
+##                         the retained runs (production/qa/evidence/core-rebuild-story-071/real/) are the real
+##                         export + --import + load; this test binds them to the current tools/track_build.sh (sha256)
+##                         and to the current real packages (bake_key), and loads both packages both ways in process
+##                         now. The fresh-clone script is run for real by fresh_clone_import_test.gd in this suite.
 ##
 ## End to end: track_build.sh runs on a scratch project (TRACK_PROJECT; never this repository, whose import caches
 ## step 3 deletes) with a stand-in Godot (a bash script): its preset run prints "TRACK_PRESET WRITTEN", its
@@ -165,7 +169,8 @@ func _run_build(project: String) -> Dictionary:
 	var r: Dictionary = Tools.run(Tools.git_bash(), [ProjectSettings.globalize_path(TRACK_BUILD), TF.TRACK_ID, "--skip-export"], SCRIPT_TIMEOUT_MS)
 	assert_bool(r["timed_out"]).override_failure_message(str(r["error"])).is_false()
 	var log_path: String = project.path_join("logs").path_join(TF.TRACK_ID + ".load.log")
-	r["log"] = FileAccess.get_file_as_string(log_path) if FileAccess.file_exists(log_path) else ""
+	# CR stripped: Godot's own output in the log is CRLF on Windows.
+	r["log"] = FileAccess.get_file_as_string(log_path).replace("\r", "") if FileAccess.file_exists(log_path) else ""
 	r["log_path"] = log_path
 	return r
 
@@ -192,8 +197,8 @@ func _assert_load_fail(r: Dictionary, reason: String) -> void:
 func test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored() -> void:
 	var lines: PackedStringArray = LoadCheck.check(StringName(TF.TRACK_ID), Loader.new(_baked_root()))
 	assert_int(lines.size()).override_failure_message("\n".join(lines)).is_equal(3)
-	assert_str(lines[0]).starts_with("TRACK_LOAD unmirrored OK ")
-	assert_str(lines[1]).starts_with("TRACK_LOAD mirrored OK ")
+	assert_str(lines[0]).starts_with("TRACK_LOAD unmirrored OK ").ends_with(", mirrored=false")
+	assert_str(lines[1]).starts_with("TRACK_LOAD mirrored OK ").ends_with(", mirrored=true")
 	assert_str(lines[2]).is_equal("TRACK_LOAD RESULT PASS %s: loads unmirrored and mirrored" % TF.TRACK_ID)
 
 
@@ -203,7 +208,9 @@ func test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads() -> void:
 	assert_str(_one_line(r, 0)).is_equal("TRACK_BUILD RESULT PASS %s: %s%s" % [TF.TRACK_ID, PASS_LINE, LOADS_SUFFIX])
 	var load_log: String = r["log"]
 	assert_str(load_log).contains("TRACK_LOAD unmirrored OK ")
+	assert_str(load_log).contains(", mirrored=false\n")
 	assert_str(load_log).contains("TRACK_LOAD mirrored OK ")
+	assert_str(load_log).contains(", mirrored=true\n")
 	assert_str(load_log).contains("TRACK_LOAD RESULT PASS %s: loads unmirrored and mirrored" % TF.TRACK_ID)
 	assert_str(load_log).contains("TRACK_BUILD load exit code 0")
 
@@ -259,12 +266,43 @@ func test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line() -> void:
 	assert_str(lines[1]).contains("lowercase letters, digits and _")
 
 
+## A RESULT text inside another line is no RESULT line: the anchored PASS after it decides (mutant M3).
+func test_ac2_only_an_anchored_load_result_line_decides() -> void:
+	var out: String = "ERROR: x  TRACK_LOAD RESULT FAIL %s: not a result line\nTRACK_LOAD RESULT PASS %s: loads unmirrored and mirrored\n" % [TF.TRACK_ID, TF.TRACK_ID]
+	var r: Dictionary = _run_build(_build_project(_baked_root(), out, 0))
+	assert_str(_one_line(r, 0)).is_equal("TRACK_BUILD RESULT PASS %s: %s%s" % [TF.TRACK_ID, PASS_LINE, LOADS_SUFFIX])
+
+
+## Bad usage of the tool itself (a child Godot on this project): exit 2 and one RESULT FAIL line.
+func test_ac2_the_check_exits_2_on_bad_usage() -> void:
+	assert_str(Tools.console_godot()).is_not_empty()
+	var base: PackedStringArray = ["--headless", "--path", ProjectSettings.globalize_path("res://"), "-s", "res://tools/track_load_check.gd", "--"]
+	for case_args: Array in [[["--bogus=1"], "TRACK_LOAD RESULT FAIL : unknown argument --bogus=1"], [[], "TRACK_LOAD RESULT FAIL : no track id"]]:
+		var args: PackedStringArray = base.duplicate()
+		args.append_array(PackedStringArray(case_args[0]))
+		var r: Dictionary = Tools.run(Tools.console_godot(), args, SCRIPT_TIMEOUT_MS)
+		var lines: PackedStringArray = r["lines"]
+		assert_int(r["code"]).override_failure_message("\n".join(lines)).is_equal(2)
+		var results: Array = Array(lines).filter(func(l: String) -> bool: return l.begins_with("TRACK_LOAD RESULT "))
+		assert_array(results).override_failure_message("\n".join(lines)).has_size(1)
+		assert_str(str(results[0]) if results.size() == 1 else "").starts_with(case_args[1])
+
+
 # --- AC3 -------------------------------------------------------------------------------------------------------
 
-## The retained real runs (README of the story's evidence): tools/track_build.sh test_track and castle_circuit,
-## each with the export and a real --import, printed the PASS line with the load suffix, and its load log shows
-## both loads OK.
-func test_ac3_real_test_track_and_castle_builds_loaded_both_ways() -> void:
+## AC3, honestly labelled: the real runs (Blender export, real --import, the load) are retained evidence, not run
+## here. This test fails when that evidence no longer describes the current code or packages:
+## [br]- the retained runs printed PASS with the load suffix, exit 0, and both loads OK;
+## [br]- they were made with the current tools/track_build.sh (sha256 of its LF text, recorded by gates.sh in
+##   real/track_build_sh.sha256);
+## [br]- each current real package (read with CACHE_MODE_IGNORE) has the bake_key the retained load logged;
+## [br]- loading each real package now, through the same tool code in process, gives the retained OK lines.
+## A missing real package (not imported) is a failure: run tools/track_build.sh <id>.
+func test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways() -> void:
+	var recorded: String = FileAccess.get_file_as_string(REAL_DIR.path_join("track_build_sh.sha256")).left(64)
+	var current: String = FileAccess.get_file_as_string(TRACK_BUILD).replace("\r", "").sha256_text()
+	assert_str(current).override_failure_message("tools/track_build.sh changed since the retained real runs (recorded %s): re-run gates.sh real" % recorded).is_equal(recorded)
+	var key_re: RegEx = RegEx.create_from_string("bake_key ([0-9a-f]{16})")
 	for id: String in ["test_track", "castle_circuit"]:
 		var build: String = FileAccess.get_file_as_string(REAL_DIR.path_join("track_build_%s.txt" % id))
 		assert_str(build).override_failure_message("no retained run for %s" % id).contains("TRACK_BUILD RESULT PASS %s: TRACK_IMPORT RESULT PASS " % id)
@@ -275,3 +313,17 @@ func test_ac3_real_test_track_and_castle_builds_loaded_both_ways() -> void:
 		assert_str(load_log).contains("TRACK_LOAD mirrored OK res://assets/tracks/core/%s/%s.track.res" % [id, id])
 		assert_str(load_log).contains("TRACK_LOAD RESULT PASS %s: loads unmirrored and mirrored" % id)
 		assert_str(load_log).contains("TRACK_BUILD load exit code 0")
+		var pkg_path: String = Loader.new().package_path(StringName(id))
+		assert_bool(ResourceLoader.exists(pkg_path)).override_failure_message("%s is not imported: run tools/track_build.sh %s" % [pkg_path, id]).is_true()
+		if not ResourceLoader.exists(pkg_path):
+			continue
+		var pkg: Package = ResourceLoader.load(pkg_path, "", ResourceLoader.CACHE_MODE_IGNORE) as Package
+		assert_object(pkg).is_not_null()
+		var logged: RegExMatch = key_re.search(load_log)
+		assert_object(logged).override_failure_message("no bake_key in the retained %s load log" % id).is_not_null()
+		if pkg == null or logged == null:
+			continue
+		assert_str(pkg.bake_key.left(16)).override_failure_message("%s: the package's bake_key differs from the retained run's" % id).is_equal(logged.get_string(1))
+		var now: PackedStringArray = LoadCheck.check(StringName(id), Loader.new())
+		var retained: PackedStringArray = PackedStringArray(Array(load_log.replace("\r", "").split("\n")).filter(func(l: String) -> bool: return l.begins_with("TRACK_LOAD ")))
+		assert_array(Array(now)).is_equal(Array(retained))

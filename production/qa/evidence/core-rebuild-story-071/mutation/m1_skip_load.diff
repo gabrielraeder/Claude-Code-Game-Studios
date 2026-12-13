@@ -1,4 +1,4 @@
-144c144
-< 		load_package "$results" ;;
+145c145
+< 		load_package "$results" ;;  # 5. load (load_package, defined above step 4)
 ---
 > 		echo "TRACK_BUILD RESULT PASS $ID: $results"; exit 0 ;;

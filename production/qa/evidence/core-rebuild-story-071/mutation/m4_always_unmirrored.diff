@@ -1,0 +1,4 @@
+60c60
+< 		var err: Error = loader.load_track(track_id, mirrored, loaded)
+---
+> 		var err: Error = loader.load_track(track_id, false, loaded)

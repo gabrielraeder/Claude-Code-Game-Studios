@@ -21,200 +21,221 @@ Session hook 'GdUnitHtmlTestReporter' installed.
 Session hook 'GdUnitXMLTestReporter' installed.
 Run Test Suite: res://tests/integration/pipeline/track_build_load_test.gd
   res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored STARTED
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored PASSED 421ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored PASSED 173ms
 
   res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads STARTED
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads FAILED 1s 273ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads FAILED 1s 184ms
   Report:
   Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored'
  but was
- 'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored'	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:203  Expecting:
+ 'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored'	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:208  Expecting:
  '<empty>'
  do contains
- 'TRACK_LOAD unmirrored OK '	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:205  Expecting:
+ 'TRACK_LOAD unmirrored OK '	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:210  Expecting:
  '<empty>'
  do contains
- 'TRACK_LOAD mirrored OK '	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:206  Expecting:
+ ', mirrored=false
+'	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:211  Expecting:
  '<empty>'
  do contains
- 'TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored'	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:207  Expecting:
+ 'TRACK_LOAD mirrored OK '	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:212  Expecting:
  '<empty>'
  do contains
- 'TRACK_BUILD load exit code 0'	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:208
+ ', mirrored=true
+'	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:213  Expecting:
+ '<empty>'
+ do contains
+ 'TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored'	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:214  Expecting:
+ '<empty>'
+ do contains
+ 'TRACK_BUILD load exit code 0'	at 'test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads' in res://tests/integration/pipeline/track_build_load_test.gd:215
 
   res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason STARTED
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason FAILED 1s 120ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason FAILED 1s 146ms
   Report:
   TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:184
-	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:220  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:189
+	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:227  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to start with
- 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:185
-	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:220  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:190
+	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:227  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- 'test_track: unmirrored: track test_track: stale package '	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:186
-	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:220  Expecting:
+ 'test_track: unmirrored: track test_track: stale package '	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:191
+	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:227  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to end with
- '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_26664/build_5/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:187
-	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:220  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+ '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_1728/build_5/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:192
+	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:227  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:221  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:228  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- 'the bake inputs changed since the import'	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:221  Expecting:
+ 'the bake inputs changed since the import'	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:228  Expecting:
  '<empty>'
  do contains
- 'TRACK_LOAD unmirrored REFUSED '	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:222
+ 'TRACK_LOAD unmirrored REFUSED '	at 'test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:229
 
   res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_truncated_package_fails_with_the_loaders_reason STARTED
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_truncated_package_fails_with_the_loaders_reason FAILED 1s 92ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_truncated_package_fails_with_the_loaders_reason FAILED 1s 235ms
   Report:
   TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:184
-	at 'test_ac2_a_truncated_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:233  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:189
+	at 'test_ac2_a_truncated_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:240  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to start with
- 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:185
-	at 'test_ac2_a_truncated_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:233  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:190
+	at 'test_ac2_a_truncated_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:240  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- 'did not load as a TrackPackage'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:186
-	at 'test_ac2_a_truncated_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:233  Expecting:
+ 'did not load as a TrackPackage'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:191
+	at 'test_ac2_a_truncated_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:240  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to end with
- '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_26664/build_7/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:187
-	at 'test_ac2_a_truncated_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:233
+ '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_1728/build_7/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:192
+	at 'test_ac2_a_truncated_package_fails_with_the_loaders_reason' in res://tests/integration/pipeline/track_build_load_test.gd:240
 
   res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_mirrored_refusal_fails_the_build STARTED
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_mirrored_refusal_fails_the_build FAILED 1s 78ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_mirrored_refusal_fails_the_build FAILED 1s 400ms
   Report:
   TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:184
-	at 'test_ac2_a_mirrored_refusal_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:240  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:189
+	at 'test_ac2_a_mirrored_refusal_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:247  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to start with
- 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:185
-	at 'test_ac2_a_mirrored_refusal_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:240  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:190
+	at 'test_ac2_a_mirrored_refusal_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:247  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- 'package does not load (test_track: mirrored: the mirrored query failed)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:186
-	at 'test_ac2_a_mirrored_refusal_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:240  Expecting:
+ 'package does not load (test_track: mirrored: the mirrored query failed)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:191
+	at 'test_ac2_a_mirrored_refusal_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:247  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to end with
- '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_26664/build_9/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:187
-	at 'test_ac2_a_mirrored_refusal_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:240
+ '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_1728/build_9/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:192
+	at 'test_ac2_a_mirrored_refusal_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:247
 
   res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build STARTED
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build FAILED 5s 360ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build FAILED 5s 317ms
   Report:
   TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:184
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:248  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:189
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:255  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to start with
- 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:185
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:248  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:190
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:255  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- '0 TRACK_LOAD RESULT lines'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:186
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:248  Expecting:
+ '0 TRACK_LOAD RESULT lines'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:191
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:255  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to end with
- '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_26664/build_11/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:187
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:248  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+ '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_1728/build_11/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:192
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:255  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:184
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:249  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:189
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:256  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to start with
- 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:185
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:249  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:190
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:256  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- '0 TRACK_LOAD RESULT lines'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:186
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:249  Expecting:
+ '0 TRACK_LOAD RESULT lines'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:191
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:256  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to end with
- '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_26664/build_12/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:187
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:249  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+ '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_1728/build_12/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:192
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:256  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:184
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:250  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:189
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:257  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to start with
- 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:185
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:250  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:190
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:257  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- '2 TRACK_LOAD RESULT lines'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:186
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:250  Expecting:
+ '2 TRACK_LOAD RESULT lines'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:191
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:257  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to end with
- '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_26664/build_13/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:187
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:250  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+ '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_1728/build_13/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:192
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:257  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:184
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:251  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:189
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:258  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to start with
- 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:185
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:251  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:190
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:258  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- 'the load check exited 3 after TRACK_LOAD RESULT PASS'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:186
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:251  Expecting:
+ 'the load check exited 3 after TRACK_LOAD RESULT PASS'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:191
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:258  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to end with
- '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_26664/build_14/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:187
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:251  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+ '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_1728/build_14/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:192
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:258  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
 --- load log ---
-	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:177
-	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:184
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:252  Expecting:
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:182
+	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:189
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:259  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to start with
- 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:185
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:252  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: package does not load ('	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:190
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:259  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  do contains
- 'unrecognised load result'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:186
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:252  Expecting:
+ 'unrecognised load result'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:191
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:259  Expecting:
  'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn'
  to end with
- '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_26664/build_15/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:187
-	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:252
+ '(log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_1728/build_15/logs/test_track.load.log)'	at '_assert_load_fail' in res://tests/integration/pipeline/track_build_load_test.gd:192
+	at 'test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build' in res://tests/integration/pipeline/track_build_load_test.gd:259
 
   res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line STARTED
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line PASSED 162ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line PASSED 143ms
 
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac3_real_test_track_and_castle_builds_loaded_both_ways STARTED
-  res://tests/integration/pipeline/track_build_load_test.gd > test_ac3_real_test_track_and_castle_builds_loaded_both_ways PASSED 8ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_only_an_anchored_load_result_line_decides STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_only_an_anchored_load_result_line_decides FAILED 1s 493ms
+  Report:
+  Expecting:
+ 'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored'
+ but was
+ 'TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored'	at 'test_ac2_only_an_anchored_load_result_line_decides' in res://tests/integration/pipeline/track_build_load_test.gd:273
 
-Statistics: 8 test cases | 0 errors | 40 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 812ms
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_exits_2_on_bad_usage STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_exits_2_on_bad_usage PASSED 2s 160ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways FAILED 270ms
+  Report:
+  tools/track_build.sh changed since the retained real runs (recorded f4232d8c8803c8961165fe7dbb9b3175929accb017bf6dbd53c65deec2150be5): re-run gates.sh real	at 'test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways' in res://tests/integration/pipeline/track_build_load_test.gd:304
+
+Statistics: 10 test cases | 0 errors | 44 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 14s 871ms
 
 
-Overall Summary: 8 test cases | 0 errors | 40 failures | 0 flaky | 0 skipped | 0 orphans |
+Overall Summary: 10 test cases | 0 errors | 44 failures | 0 flaky | 0 skipped | 0 orphans |
 Executed test suites: (1/1)
-Executed test cases : (8/8)
-Total execution time: 10s 812ms
- Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2193/results.xml
-Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2193/index.html
+Executed test cases : (10/10)
+Total execution time: 14s 871ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2208/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2208/index.html
 Exit code: 100
 Run dispose test resources
 exit 100

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Story 071 gates and real runs, one script (kept as evidence). Every Godot/Blender run is behind the shared lock.
-# Usage: LOCK=<lock dir> bash production/qa/evidence/core-rebuild-story-071/gates.sh [real|suites|mutant|all]
+# Usage: LOCK=<lock dir> bash production/qa/evidence/core-rebuild-story-071/gates.sh [real|suites|mutant|all|review]
+#   review (story 071 review fixes): real, then mutants M1-M4, then one lock for build_native --check, parse and the
+#   suites (suites/*_review.txt).
 cd "$(dirname "$0")/../../../.." || exit 2
 E=production/qa/evidence/core-rebuild-story-071
 G=${GODOT:-C:/Godot/Godot_v4.8-beta3_win64_console.exe}
@@ -15,7 +17,8 @@ gdunit() { "$G" --headless --path . -s -d --remote-debug tcp://127.0.0.1:24690 r
 CHANGED_GD="tools/track_load_check.gd tests/integration/pipeline/track_build_load_test.gd tests/integration/pipeline/track_loader_test.gd"
 CHANGED_SH="tools/track_build.sh $E/gates.sh"
 
-if [ "$WHAT" = all ] || [ "$WHAT" = real ]; then
+# SKIP_REAL=1 with review: the retained real runs stay as they are (a test-only change after them).
+if [ "$WHAT" = all ] || [ "$WHAT" = real ] || { [ "$WHAT" = review ] && [ -z "${SKIP_REAL:-}" ]; }; then
 	mkdir -p "$E/parse" "$E/real"
 	: > "$E/parse/bash_n.txt"
 	for f in $CHANGED_SH; do bash -n "$f"; echo "bash -n $f exit $?" >> "$E/parse/bash_n.txt"; done
@@ -29,6 +32,8 @@ if [ "$WHAT" = all ] || [ "$WHAT" = real ]; then
 	bash tools/track_build.sh test_track > "$E/real/track_build_test_track.txt" 2>&1
 	echo "exit $?" >> "$E/real/track_build_test_track.txt"
 	strip < .godot/track_build/test_track.load.log > "$E/real/test_track.load.txt"
+	# The script these runs were made with (the AC3 test compares it with the current file).
+	echo "$(tr -d '\r' < tools/track_build.sh | sha256sum | cut -c1-64)  tools/track_build.sh (LF text)" > "$E/real/track_build_sh.sha256"
 	unlock
 	# AC3: castle_circuit through story 042's run of record (track_build.sh is one of its stamped inputs, so the
 	# change makes it stale; it re-runs the whole sequence and takes the lock per step itself).
@@ -62,5 +67,47 @@ if [ "$WHAT" = all ] || [ "$WHAT" = mutant ]; then
 	cmp "$E/mutation/track_build.sh.kept" tools/track_build.sh && echo "restored: cmp identical" >> "$E/mutation/m1_skip_load.txt"
 	rm "$E/mutation/track_build.sh.kept"
 	unlock
+fi
+# mutant <name> <file> <sed expression>: applies it, keeps the diff, runs the suite, restores and cmp-checks.
+mutant() {
+	local name=$1 file=$2 expr=$3 kept="$E/mutation/$1.kept"
+	cp "$file" "$kept"
+	sed -i "$expr" "$file"
+	diff "$kept" "$file" > "$E/mutation/$name.diff" || true
+	if [ ! -s "$E/mutation/$name.diff" ]; then echo "MUTANT $name NOT APPLIED (empty diff)" > "$E/mutation/$name.txt"
+	else gdunit res://tests/integration/pipeline/track_build_load_test.gd 2>&1 | strip > "$E/mutation/$name.txt"; echo "exit ${PIPESTATUS[0]}" >> "$E/mutation/$name.txt"; fi
+	cp "$kept" "$file"
+	if cmp "$kept" "$file"; then echo "restored: cmp identical" >> "$E/mutation/$name.txt"; else echo "RESTORE FAILED" >> "$E/mutation/$name.txt"; fi
+	rm "$kept"
+}
+cache_sha() { sha256sum .godot/global_script_class_cache.cfg | cut -c1-64; }
+
+if [ "$WHAT" = review ]; then
+	mkdir -p "$E/mutation" "$E/suites"
+	lock
+	mutant m1_skip_load tools/track_build.sh 's|^\t\tload_package "\$results" ;;.*$|\t\techo "TRACK_BUILD RESULT PASS $ID: $results"; exit 0 ;;|'
+	mutant m2_no_load_exit_check tools/track_build.sh '/\[ "\$lrc" -eq 0 \] || fail/d'
+	mutant m3_unanchored_load_result tools/track_build.sh "s|grep -E '^TRACK_LOAD RESULT '|grep -E 'TRACK_LOAD RESULT '|"
+	mutant m4_always_unmirrored tools/track_load_check.gd 's|loader.load_track(track_id, mirrored, loaded)|loader.load_track(track_id, false, loaded)|'
+	unlock
+	lock
+	o=$E/suites/class_cache_review.txt
+	echo "class cache before a direct load-check run: $(cache_sha)" > "$o"
+	"$G" --headless --path . -s res://tools/track_load_check.gd -- --track=test_track > /dev/null 2>&1
+	echo "after it: $(cache_sha)" >> "$o"
+	bash tools/build_native.sh --check 2>&1 | strip > "$E/suites/build_native_check_review.txt"; echo "exit ${PIPESTATUS[0]}" >> "$E/suites/build_native_check_review.txt"
+	: > "$E/suites/parse_review.txt"
+	for f in $CHANGED_GD; do
+		"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- "res://$f" 2>&1 | strip | grep -E "^(ok|ERROR|SCRIPT ERROR|FAIL|PARSE)" >> "$E/suites/parse_review.txt"
+		echo "parse $f exit ${PIPESTATUS[0]}" >> "$E/suites/parse_review.txt"
+	done
+	for f in $CHANGED_SH; do bash -n "$f"; echo "bash -n $f exit $?" >> "$E/suites/parse_review.txt"; done
+	echo "before the track_build_load suite: $(cache_sha)" >> "$o"
+	gdunit res://tests/integration/pipeline/track_build_load_test.gd 2>&1 | strip > "$E/suites/track_build_load_review.txt"; echo "exit ${PIPESTATUS[0]}" >> "$E/suites/track_build_load_review.txt"
+	echo "after it: $(cache_sha)" >> "$o"
+	gdunit res://tests/integration/pipeline 2>&1 | strip > "$E/suites/pipeline_review.txt"; echo "exit ${PIPESTATUS[0]}" >> "$E/suites/pipeline_review.txt"
+	gdunit res://tests/unit 2>&1 | strip > "$E/suites/unit_review.txt"; echo "exit ${PIPESTATUS[0]}" >> "$E/suites/unit_review.txt"
+	unlock
+	for f in "$E"/suites/*_review.txt; do trim "$f"; done
 fi
 echo "GATES DONE $WHAT"

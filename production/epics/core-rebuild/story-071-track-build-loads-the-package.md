@@ -76,7 +76,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/pipeline/track_build_load_test.gd` -- must exist and pass; run outputs retained in `production/qa/evidence/core-rebuild-story-071/`
-**Status**: [x] Created: `tests/integration/pipeline/track_build_load_test.gd` (8 tests, all pass; the suite-level native guard failed on story 050's unbuilt native work in progress, see the README); real runs, gates and mutant in `production/qa/evidence/core-rebuild-story-071/` (README.md)
+**Status**: [x] Created: `tests/integration/pipeline/track_build_load_test.gd` (10 tests, all pass after the review fixes; pipeline 167/167 and unit 1652/1652, `suites/*_review.txt`); real runs, gates and mutant in `production/qa/evidence/core-rebuild-story-071/` (README.md)
 
 ---
 

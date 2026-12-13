@@ -36,3 +36,48 @@ empty: `art_src/` is clean after the runs.
 - Mutant M1, load step skipped (`mutation/m1_skip_load.diff`: the PASS branch prints PASS without loading, the
   pre-071 line): `track_build_load_test.gd` fails 5 of 8 tests (AC1 end to end on the missing load log; all four
   AC2 build tests) - killed (`mutation/m1_skip_load.txt`). Restored from the kept copy, `cmp` identical.
+
+## Review fixes (2026-12-13)
+
+LP APPROVE with notes, QL GAPS. Fixed, then re-run with `gates.sh review` (real runs, the 042 run of record, mutants
+M1-M4) and `SKIP_REAL=1 gates.sh review` (mutants and suites again after a test-only CRLF fix). Where this section
+and the text above differ, this section is current.
+
+- **QL AC1 / M4.** `tools/track_load_check.gd`: the OK line's side and its new `mirrored=<bool>` field come from
+  `LoadedTrack.mirrored`, not the loop variable; a load that returns the other side is a refusal. The in-process
+  and end-to-end AC1 tests assert `mirrored=false` then `mirrored=true`.
+- **QL AC3 / LP 4.** The AC3 test is now
+  `test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways`, documented as
+  evidence-bound: it compares the sha256 of the current `tools/track_build.sh` (LF text) with the one the real runs
+  recorded (`real/track_build_sh.sha256`), reads each real package with CACHE_MODE_IGNORE and checks its
+  `bake_key.left(16)` against the retained load log, and loads both real packages both ways in process now, expecting
+  the retained OK lines exactly. A missing real package fails it.
+- **LP 2.** `tools/track_build.sh`: the load helper is labelled "Step 5 (load) ... defined here because step 4's PASS
+  branch calls it", and the call site carries "# 5. load".
+- **LP 3.** `String(args["root"])`; `check()` keeps the preloaded `_Loader` type, documented: it is TrackLoader itself,
+  loaded by path per ADR-0005 NV-7 so the tool does not depend on the global class cache.
+- **QL advisory.** `test_ac2_the_check_exits_2_on_bad_usage` (a child Godot: unknown argument, no track id). Also
+  `test_ac2_only_an_anchored_load_result_line_decides` (kills M3).
+- **LP 6, class cache.** `.godot/global_script_class_cache.cfg` was already modified in the working tree by others;
+  its sha256 was the same before and after a direct `track_load_check.gd` run and before and after the
+  `track_build_load_test.gd` suite (`suites/class_cache_review.txt`). Neither rewrote it. Not staged.
+- **Real runs re-made** with the final script: test_track and castle_circuit PASS with both loads OK, `mirrored=` on
+  each OK line (`real/`). The 042 run of record was re-run again (its stamp covers `tools/track_build.sh`) and
+  committed on its own. `art_src/` clean afterwards (`real/art_src_status_after.txt`). The test_track build rewrites
+  `assets/tracks/core/test_track/test_track.glb.import` while it runs (preset step and `--import`); after the run it
+  is identical to the committed file (no diff), so nothing was restored.
+- **Test bug found and fixed:** the end-to-end AC1 test asserted `", mirrored=false\n"` on the raw load log, which is
+  CRLF on Windows; `_run_build` now strips CR. The first review run's AC1 failure was this.
+
+| Mutant | Change (`mutation/<name>.diff`) | Killed by | Restore |
+|---|---|---|---|
+| M1 `m1_skip_load` | PASS branch prints PASS without loading | AC1 end to end, the four AC2 build tests, anchored test, AC3 | cmp identical |
+| M2 `m2_no_load_exit_check` | drops the `lrc` exit-code check after a load PASS | `test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build` (and AC3, script hash) | cmp identical |
+| M3 `m3_unanchored_load_result` | `^TRACK_LOAD RESULT` anchor removed from the result grep | `test_ac2_only_an_anchored_load_result_line_decides` (and AC3, script hash) | cmp identical |
+| M4 `m4_always_unmirrored` | `load_track(track_id, false, loaded)` always | `test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored`, AC1 end to end, AC3 | cmp identical |
+
+Gates under one lock (`suites/*_review.txt`): `build_native.sh --check` exit 0; parse ok for the three changed .gd
+files and `bash -n` exit 0 for the two .sh files; `track_build_load_test.gd` 10/10 exit 0; pipeline 167/167 exit 0
+(castle_bootstrap and castle_import_rules pass on the re-run 042 files); unit 1652/1652 exit 0. These replace the
+stale-DLL runs above (`suites/unit.txt`, `suites/pipeline.txt`). The coordinator's `suites/unit_rerun.txt` and
+`suites/pipeline_rerun.txt` are not committed (the latter ran mid-edit and is invalid).
