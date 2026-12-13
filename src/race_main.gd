@@ -30,8 +30,9 @@ const STAGE_LABELS: PackedStringArray = ["inbox", "snapshot+drive", "step+snapsh
 @export var track_id: StringName = &"test_track"
 ## Mirror mode (ADR-0001 section 7): the track loads reflected and the rubble wobble sign flips.
 @export var mirrored: bool = false
-## The course path crosses itself (a figure eight): contact tests every pair (ADR-0003 section 7 item 4). No course
-## authoring field carries it yet (story 029), so the composition root takes it as a parameter.
+## The course path crosses itself (a figure eight). Shipped contact tests every pair on every course (ADR-0003 v6), so
+## this affects only the debug contact cull. No course authoring field carries it yet (story 029), so the composition
+## root takes it as a parameter.
 @export var self_crossing: bool = false
 
 ## Synced race time source for `_physics_process` (seconds since race time 0). Unset: the root does not tick by itself.

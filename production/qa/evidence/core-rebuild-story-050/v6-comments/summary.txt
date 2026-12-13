@@ -1,0 +1,23 @@
+Comment-only edit for ADR-0003 v6 (2026-12-13, coordinator): race_sim.h, race_sim.cpp, src/race_main.gd. Run inside the shared Godot lock at HEAD 40f7055e plus the uncommitted comment edit.
+build: exit 0
+check: exit 0
+parse: exit 0
+unit: Overall Summary: 1652 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | exit 0
+race: Overall Summary: 61 test cases | 0 errors | 0 failures | 0 flaky | 6 skipped | 0 orphans | exit 0
+regression:
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+FAIL track_check_mesh castle_circuit (exit 1, script errors 0, 1 FAIL lines, 2 WARN lines, 0 'RESULT PASS' lines, builder lines 27 PASS / 0 not PASS, see track_check_mesh_castle_circuit.log)
+PASS track_check_mesh dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT FAIL: 1 check(s) failed (11/11: native_check native_exit native_negative core_greps track_check track_check_mesh bot_race item_net bump net_stress traces) warnings=0 (out=/c/writechoice/Claude-Code-Game-Studios/production/qa/regression/20261213-114322)
+exit 1

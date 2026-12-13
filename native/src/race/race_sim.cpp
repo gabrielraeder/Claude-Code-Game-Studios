@@ -1163,7 +1163,7 @@ void RaceSim::hook_progress_update(int64_t p_slot) {
 	}
 	// Story 050: the CourseProgress cursor update (ADR-0004 section 4) after the slot's body step; the grounded flag is the
 	// "safe" report (respawn rules are story 051). PROG_DISTANCE is the continuous race distance (negative on the grid, lap
-	// length added per lap); the contact broadphase reduces it modulo the lap length. Laps and rank stay with story 051.
+	// length added per lap); the debug contact cull reduces it modulo the lap length (ADR-0003 v6). Laps and rank stay with story 051.
 	SlotState &st = slots[(size_t)p_slot];
 	const Ref<CourseProgress> &p = progress_states[(size_t)p_slot];
 	double moved = st.moved;
@@ -1233,7 +1233,7 @@ void RaceSim::hook_contact() {
 		return;
 	}
 	// Story 022: local and bot karts stepped this tick (held karts sit out). The pre-contact snapshot is the body state after
-	// stage 4; the broadphase key is the CourseProgress distance of record. Story 023: FROZEN bodies sit out too, and every
+	// stage 4; the debug-cull key is the CourseProgress distance of record (shipped contact ignores it, ADR-0003 v6). Story 023: FROZEN bodies sit out too, and every
 	// contact-eligible remote kart with a contact shape is captured at its sampled pose, keyed by the distance at that pose.
 	contact.begin();
 	for (int64_t s = 0; s < slot_count_; s++) {
@@ -1295,7 +1295,7 @@ void RaceSim::hook_laps_and_ranking() {
 	// drawn pose (remote_progress_update, story 050 D4), the same as a local kart. An untracked or off-course remote keeps its
 	// last lap and distance. Story 056 may replace this with the lap and distance received on the wire.
 	// Stale distance (LP5): a local or bot slot with progress_lost (no cursor after place()) keeps its last PROG_DISTANCE and
-	// ranks on it until the search finds the kart again; the contact broadphase treats the same slot as unkeyed (NaN).
+	// ranks on it until the search finds the kart again; the debug contact cull treats the same slot as unkeyed (NaN).
 	rl::RankKey keys[rl::MAX_RANKED];
 	int32_t order[rl::MAX_RANKED];
 	for (int64_t s = 0; s < slot_count_; s++) {

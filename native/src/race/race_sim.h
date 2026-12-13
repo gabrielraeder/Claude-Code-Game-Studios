@@ -121,8 +121,8 @@ public:
 	/// Stage 5. One row of REMOTE_STRIDE floats per REMOTE slot in slot order, copied into native structs (the array is not kept).
 	/// Bit i of the mask makes slot i contact-eligible; a bit for a slot that is not remote refuses the call. Story 050 (deviation D4):
 	/// with a course, each contact-eligible remote slot runs its own CourseProgress on the drawn pose (relocated by full search
-	/// on its first eligible tick and when bit s of `teleported_mask` is set, RemoteKartView.teleported), and its broadphase key
-	/// is that progress's distance, NaN while off course (as `broadphase_key`). The wire `distance` is not used: an off-course
+	/// on its first eligible tick and when bit s of `teleported_mask` is set, RemoteKartView.teleported), and its debug-cull key
+	/// (shipped contact tests all pairs, ADR-0003 v6) is that progress's distance, NaN while off course (as `broadphase_key`). The wire `distance` is not used: an off-course
 	/// owner sends a held distance and the wire has no off-course bit. Without a course every remote key is NaN. A teleported
 	/// bit for a slot that is not remote refuses the call. REMOTE_STRIDE and the row layout are unchanged (ADR-0003).
 	/// Example:
@@ -173,7 +173,7 @@ public:
 	void mark_resynced(int64_t p_slot_mask, int64_t p_next_tick);
 	/// GDScript: `is_mirrored() -> bool`. The setup's `mirror` key (false when absent).
 	bool is_mirrored() const;
-	/// GDScript: `course_lap_length() -> float`. The course lap length the contact broadphase wraps at (0 without a course).
+	/// GDScript: `course_lap_length() -> float`. The course lap length the debug contact cull wraps at (0 without a course).
 	double course_lap_length() const;
 	/// GDScript: `configure_respawn(packed: Dictionary) -> String`. Between ticks only (ADR-0007 v2.2 section 3; story 051 part 2).
 	/// Fall & Respawn tuning from `RespawnTuning.pack_native()`: `schema_version` (int, RESPAWN_SCHEMA_VERSION) and the float keys
@@ -291,7 +291,7 @@ public:
 	void debug_set_contact_state(int64_t p_slot, const Vector3 &p_position, const Vector3 &p_velocity, double p_speed, const Vector3 &p_support_velocity);
 	/// GDScript: `debug_set_remote_sample(slot: int, distance: float, pose_tick: int) -> void`. Between `set_remote` and
 	/// `step_contact` only, for a remote slot: the stand-in for story 046's RemoteKartView sample. `distance` is the course
-	/// distance at the drawn pose (the broadphase key; ADR-0003 section 7) and `pose_tick` the sampled record's tick (carried into
+	/// distance at the drawn pose (the debug-cull key; ADR-0003 v6 section 7) and `pose_tick` the sampled record's tick (carried into
 	/// the slot's bump events). Without it a remote slot's key is NaN (tested against every kart) and its pose tick is the
 	/// current tick; `set_remote` resets both each tick.
 	void debug_set_remote_sample(int64_t p_slot, double p_distance, int64_t p_pose_tick);
@@ -358,7 +358,7 @@ private:
 		/// the next eligible sample) and the pose it was last stepped at.
 		bool remote_tracked = false;
 		Vector3 remote_prev_position;
-		/// The broadphase key the last contact stage captured this slot with (NaN: unkeyed or not captured). Story 050. Debug-only
+		/// The debug-cull key the last contact stage captured this slot with (NaN: unkeyed or not captured). Story 050. Debug-only
 		/// state: written by the contact stage (one double store) but read only by the debug seam `debug_contact_key`.
 		double contact_key = 0.0;
 		/// Story 050 (LP3): place() could not relocate the slot's CourseProgress by search, so its cursor is stale. While set,
@@ -424,7 +424,8 @@ private:
 	/// when no sector is usable at `p_position` (or `debug_set_relocate_fails(true)` on the debug DLL). Needs a course. Per tick.
 	bool relocate_quiet(int64_t p_slot, const Vector3 &p_position);
 	void hook_contact();
-	/// Stage 6 (story 050, deviation D5): the broadphase key of local or bot slot `p_slot`. Without a course: PROG_DISTANCE (stories
+	/// Stage 6 (story 050, deviation D5): the debug-cull key of local or bot slot `p_slot` (shipped contact tests all pairs and
+	/// ignores it, ADR-0003 v6). Without a course: PROG_DISTANCE (stories
 	/// 022-023 behaviour). With a course: NaN (tested against every kart) when the slot has no CourseProgress or it is off course,
 	/// because off course holds s and distance (ADR-0004 section 4) and a held key can sit far from the kart's real position;
 	/// else PROG_DISTANCE. Per tick, allocation-free.

@@ -2,11 +2,11 @@ Reviewed-Content-Hash: native/src/drive/drive_state.h 7cc3f97011cb44b5844b766c33
 Reviewed-Content-Hash: native/src/drive/drive_state.cpp 10266c0e7c3c9f46f2629f9faef1cc75b6b762ff
 Reviewed-Content-Hash: native/src/kart/kart_contact_solver.h 9f89161942f44baafa80ed353aec589e6277b281
 Reviewed-Content-Hash: native/src/kart/kart_contact_solver.cpp 7628fd9c9c5864c3030a05a45fcc0f27ea55502b
-Reviewed-Content-Hash: native/src/race/race_sim.h 9df1011e60b14d104c0cb5e4193aead4fd91835e
-Reviewed-Content-Hash: native/src/race/race_sim.cpp eabfdc8076620c3dfbad0bcab9261adbae7e630a
+Reviewed-Content-Hash: native/src/race/race_sim.h 64877a15a6ac4623a1302b94cb4bb127720ce2f1
+Reviewed-Content-Hash: native/src/race/race_sim.cpp af8375122fb9e33a7e2e3cf23de5b4171bf250f3
 Reviewed-Content-Hash: native/src/course/course_runtime.h cd7efcf155ffb4817edef57ca3257336cbd7fc00
 Reviewed-Content-Hash: native/src/course/course_runtime.cpp f9234459c6aa85972d788212aab4291d4cc5b500
-Reviewed-Content-Hash: src/race_main.gd 67a6e885a196b790f7134643ebfa85f3259925a9
+Reviewed-Content-Hash: src/race_main.gd 98c6786eb1fc3ede4bc9c1e671d16c17f2214423
 Reviewed-Content-Hash: src/race_main.tscn 9baf0c858b1c9a4d4066a2d848b22f3d326a746c
 Reviewed-Content-Hash: src/networking/remote_kart_set.gd 99daf51b8404a5cca81a8bea88efd0dfc13cca61
 Reviewed-Content-Hash: src/core/race/race_clock.gd 59991886e3ce8f251c358cdcf7982e129abab831
