@@ -32,6 +32,7 @@ Cost, measured in story 050 (`castle/allpairs/`, debug DLL; `step_contact()` tim
 | Castle ram on the grid | 4-5 µs | 3 µs |
 | Castle, all 12 stacked, 66 hits every tick | 4-6 µs | 5-6 µs |
 | Test track, all cases | 3-5 µs | 2-5 µs |
+| 32 karts stacked on flat ground, 496 hits every tick (2026-12-13, `castle/review/bench/`) | 28-35 µs | not run |
 
 - The worst p95 is **6 µs against the 0.2 ms (200 µs) budget**; p99 is at most 9 µs.
 - Alternative 7 was rejected on the frozen game's 0.28 ms for 132 ordered pairs. That figure no longer applies: the new solver resolves each pair once, in one pass, with no wall re-clamps.
@@ -67,7 +68,7 @@ The resolution order does not change: pairs are walked in ascending `(i, j)` slo
 >      - remote and extrapolated past `contact_extrapolation_max` (0.1 s, a `NetConfig` value owned by ADR-0006);
 >      - in the body's frozen mode (§8), which covers sinking, falling and respawning karts.
 >   4. **Why not a course-distance broadphase.** It keyed karts on `distance mod lap` within a window of `2 × max(bump_half_length + bump_radius) + broadphase_margin` (4.7 m). Across the inside of a tight corner, two touching karts are up to 28 m apart in `s`. Castle Circuit missed 78 286 pairs at 12 sites (story 050). A window that held there would be about 30 m, which culls almost nothing. All pairs cost a worst p95 of 6 µs against the 0.2 ms budget.
->   5. **Capacity.** The solver captures up to 32 slots (`CONTACT_MAX_KARTS`): at most 496 pairs, one 64-bit mask per slot. `candidates()` counts every captured pair except remote-remote, 66 for a full 12-kart grid. Only 12 karts are measured; 32 is an extrapolation (about 45 µs if linear) until a 32-kart row is measured.
+>   5. **Capacity.** The solver captures up to 32 slots (`CONTACT_MAX_KARTS`): at most 496 pairs, one 64-bit mask per slot. `candidates()` counts every captured pair except remote-remote, 66 for a full 12-kart grid. 32 karts were measured too: 32 karts stacked within 1.1 m, all 496 pairs hitting every tick, p95 at most 34.9 µs over 3 runs (story 050 review fixes, `castle/review/bench/`; RaceSim built directly on flat ground, because RaceMain allows only the course's 12 grid poses).
 >   6. **Debug cull.** The old cull stays behind `RaceSim.debug_set_broadphase(true)`, for tests of the key itself: lap wrap, unkeyed karts, `self_crossing`. It is off in every shipped build. The key rules it uses are the v5 text, kept in `proposals/adr-0003-s7-off-course-contact-key.md`. `self_crossing` and `broadphase_margin` have no effect on shipped contact. The debug cull, its key work per tick and these two fields are to be removed when story 050's corner evidence is no longer needed (tech-debt entry at the story 050 close).
 
 **Lines 751-752** (Alternative 7), retitled and replaced:
