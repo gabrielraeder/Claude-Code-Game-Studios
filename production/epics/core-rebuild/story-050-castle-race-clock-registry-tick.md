@@ -1,12 +1,12 @@
 # Story 050: Castle: race clock, kart registry and tick order
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress — unblocked 2026-12-11: story 042 Complete, Castle package imports; finishing AC1's Castle half
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-11
+> **Last Updated**: 2026-12-13
 
 ## Context
 
@@ -128,4 +128,21 @@ Each kept 2026-12-10 (Claude, under owner delegation; for owner review).
 - `RaceClock` clamps catch_up to at least 1 and resync to at least 0; `start(first_tick)` resets every counter.
 - RaceMain exports `self_crossing` (no authoring field yet, story 029) and seams `remotes` / `remote_view_delay = 0.0` (story 056 owns the value); EVENT_CAPACITY 64, DEFAULT_SEED 50 named constants.
 - Test track gate fan: a bisector gate per corner plus turned gates 4 m apart (cos ratio >= 0.92), widths 2*7/cos(a) + 0.2 m, a respawn 15 m behind each gate (`tools/blender/make_test_track.py`).
-- 34 MB of mutation logs retained in the evidence (owner may trim).
+- 34 MB of mutation logs retained in the evidence (owner may trim). Trimmed 2026-12-13 on the owner's yes (see Completion Notes).
+
+Kept by the owner 2026-12-13 (calls since the 2026-12-10 list):
+- The Castle suite skips, with a build hint, on a machine without the gitignored Castle package (`tests/integration/race/castle_race_tick_order_test.gd`) · kept 2026-12-13
+- Castle tick-order run: 3 local driving karts and 9 bots to GO + 240; each driver must gain at least 18 m, idle bots at most 0.5 m (same file) · kept 2026-12-13
+- The old course-distance cull stays as the debug seam `RaceSim.debug_set_broadphase(true)`, to be retired later (TD-045) (`native/src/kart/kart_contact_solver.{h,cpp}`) · kept 2026-12-13
+- `broadphase_margin` 2.0 stays in the config, documented as debug cull only (`src/core/kart/kart_physics_config.gd`) · kept 2026-12-13
+- Pairs of two remote karts are still never tested (`KartContactSolver::mark_all_pairs`) · kept 2026-12-13
+- The Castle corner test pins 9 placeable and 3 unplaceable sites for today's package; unused slots parked at least 15 m apart (`castle_race_tick_order_test.gd`; TD-047) · kept 2026-12-13
+- The 32-kart cost was measured with RaceSim built directly on flat fixture ground, since RaceMain allows only the course's 12 grid poses (`castle/review/bench/`) · kept 2026-12-13
+- The tests also run a race under the old cull and assert it tests fewer pairs than the shipped stage (`race_tick_order_test.gd`, `castle_race_tick_order_test.gd`) · kept 2026-12-13
+
+## Completion Notes
+**Completed**: 2026-12-13
+**Criteria**: 4/4 passing (AC1 on the test track and Castle, unmirrored and mirrored; AC2-AC4). Story notes: 022 (contact finds every touching pair, now all pairs, on Castle including the corner sites), 023 (D4), 020 (mirrored wobble) met.
+**Deviations**: D1-D7 (above). Owner decisions during the Castle half: contact tests all pairs (2026-12-11), ADR-0003 v6 wording approved and applied with the follow-on wording (40f7055e, 2026-12-13); the old cull's stale code comments updated. Advisory items logged as TD-045 to TD-048.
+**Test Evidence**: `production/qa/evidence/core-rebuild-story-050/README.md` (gates, revise, Castle, All pairs, Review fixes). Final gates on 83af7b0d: unit 1652/0, race 61 (6 skips owned by story 051), kart 9/0, course 56/0, networking 27/0, drive_test 9/0, pipeline 165/0, regression 10/11 (only the story 069 D11 Castle mesh.slope tripwire), golden unchanged. After the comment-only edit: rebuild 0, `--check` 0, unit 1652/0, race 61/0. Logs over 1 MB trimmed 2026-12-13 (owner yes): `mutation/M08.txt`, `gates/suite-unit.txt`, `revise/gates/suite-unit.txt`, `castle/gates/suite-unit.txt`; full copies kept outside the repo. Run result: N/A, RaceMain is not the main scene and has no visual surface (story 063 owes the screenshot).
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW round 2: APPROVE) and qa-lead (QL-TEST-COVERAGE round 2: ADEQUATE)

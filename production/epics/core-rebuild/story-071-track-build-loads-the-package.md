@@ -1,7 +1,7 @@
 # Story 071: Pipeline: track_build.sh loads the package it builds
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
@@ -30,9 +30,9 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Load after PASS.** After an attributed `TRACK_IMPORT RESULT PASS`, `tools/track_build.sh <track_id>` loads `<track_id>.track.res` through `TrackLoader.load_track`, unmirrored and mirrored. It prints `TRACK_BUILD RESULT PASS` only when both loads return `OK` (Course Data AC1; ADR-0005 §6).
-- [ ] **Load failure is a FAIL.** A package that imports but does not load (stale `bake_key`, wrong `collision_format_version`, malformed course) gives `TRACK_BUILD RESULT FAIL <track_id>: package does not load (<loader's reason>)`, naming the log, with exit 1 (ADR-0005 §4 "any failure names the reason").
-- [ ] **Real tracks.** `test_track` and `castle_circuit` build and load with the new step; the fresh-clone CI (`tools/ci/fresh_clone_import.sh`, story 041) still passes; story 042's run of record is re-run if its inputs change.
+- [x] **Load after PASS.** After an attributed `TRACK_IMPORT RESULT PASS`, `tools/track_build.sh <track_id>` loads `<track_id>.track.res` through `TrackLoader.load_track`, unmirrored and mirrored. It prints `TRACK_BUILD RESULT PASS` only when both loads return `OK` (Course Data AC1; ADR-0005 §6).
+- [x] **Load failure is a FAIL.** A package that imports but does not load (stale `bake_key`, wrong `collision_format_version`, malformed course) gives `TRACK_BUILD RESULT FAIL <track_id>: package does not load (<loader's reason>)`, naming the log, with exit 1 (ADR-0005 §4 "any failure names the reason").
+- [x] **Real tracks.** `test_track` and `castle_circuit` build and load with the new step; the fresh-clone CI (`tools/ci/fresh_clone_import.sh`, story 041) still passes; story 042's run of record is re-run if its inputs change.
 
 ---
 
@@ -84,3 +84,22 @@
 
 - Depends on: `production/epics/core-rebuild/story-040-track-loader-and-build-script.md`, `production/epics/core-rebuild/story-042-castle-blend-bootstrap.md`
 - Unlocks: none named
+
+## Completion Notes
+**Completed**: 2026-12-13
+**Criteria**: 3/3 passing. AC2's "wrong `collision_format_version`, malformed course" cases are relayed from the loader's own refusal; story 071 plants a stale `bake_key` and a truncated package end to end, and story 040's loader tests cover the other refusals.
+**Deviations**: None against the GDD or ADR-0005. Story 040's suite stand-in edited to answer the new load step; story 042's run of record re-run and committed whenever `tools/track_build.sh` changed (25dd457b, 16c4a539). Advisory items logged as TD-049 and TD-050.
+**Test Evidence**: `tests/integration/pipeline/track_build_load_test.gd` (10 tests); `production/qa/evidence/core-rebuild-story-071/README.md` (real runs of test_track and castle_circuit, mutants M1-M4 killed, review rounds 1 and 2). Gates: pipeline 167/0, track_build_load 10/0, unit 1652/0, `build_native --check` 0. Run result: N/A, a build-script step with no player-visible surface; its output is the retained real-run logs.
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW round 2: APPROVE) and qa-lead (QL-TEST-COVERAGE round 2: ADEQUATE)
+
+## Calls beyond the design
+- A build passes only on exactly one anchored `TRACK_LOAD RESULT PASS <id>:` line and load exit 0; a crash after PASS is a FAIL (`tools/track_build.sh`) · kept 2026-12-13
+- The load stops at the first refusal; the mirrored load is not tried after an unmirrored refusal (`tools/track_load_check.gd`) · kept 2026-12-13
+- No time limit around the load step, as for the import step (`tools/track_build.sh`; TD-049) · kept 2026-12-13
+- The PASS line gains the suffix `; loads unmirrored and mirrored` (`tools/track_build.sh`) · kept 2026-12-13
+- A `--root=<dir>` test seam on the load tool (`tools/track_load_check.gd`) · kept 2026-12-13
+- A load that comes back as the other side counts as a refusal (`tools/track_load_check.gd`) · kept 2026-12-13
+- The AC3 test checks the retained real runs against the current `track_build.sh` hash and the real packages' bake keys and reloads both packages both ways, without re-running Blender (`tests/integration/pipeline/track_build_load_test.gd`) · kept 2026-12-13
+- Story 040's test stand-in answers the load step with PASS (`tests/integration/pipeline/track_loader_test.gd`) · kept 2026-12-13
+- Story 042's run of record is re-run and committed whenever `track_build.sh` changes · kept 2026-12-13
+- Retained load logs are named `.load.txt` because `*.log` is gitignored (`production/qa/evidence/core-rebuild-story-071/real/`) · kept 2026-12-13

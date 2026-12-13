@@ -70,7 +70,7 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 50 | 047 | NetMetrics (TD-010) and NetConfig fork | Logic | Complete | ADR-0006 |
 | 51 | 048 | NetLink, events channel and host aggregation | Integration | Complete | ADR-0006 |
 | 52 | 049 | Version coexistence and track-package mismatch | Integration | Complete | ADR-0006 |
-| 53 | 050 | Castle: race clock, kart registry and tick order | Integration | In Progress | ADR-0001, ADR-0003, ADR-0004 |
+| 53 | 050 | Castle: race clock, kart registry and tick order | Integration | Complete | ADR-0001, ADR-0003, ADR-0004 |
 | 54 | 051 | Castle: laps, ranking and respawn | Integration | Blocked | ADR-0004, ADR-0001 |
 | 55 | 052 | Castle: track features and hazards | Integration | Ready | ADR-0002, ADR-0004 |
 | 56 | 053 | Castle: items | Integration | Ready | ADR-0004, ADR-0006 |
@@ -88,4 +88,4 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 68 | 065 | Retire the frozen 2.5D modules (owner-approved deletion) | Integration | Blocked | ADR-0001, ADR-0004 |
 | 69 | 069 | Pipeline: accepted import rules (legacy waivers, I16 five casts, slope limit, I18 sector coverage, lane separation) | Integration | Complete | ADR-0005, ADR-0004, ADR-0003 |
 | 70 | 070 | Engine: run-time ground probe on shared deck edges (cast_ground measurement) | Logic | In Progress | ADR-0002, ADR-0003, ADR-0007, ADR-0005 |
-| 71 | 071 | Pipeline: track_build.sh loads the package it builds | Integration | In Progress | ADR-0005 |
+| 71 | 071 | Pipeline: track_build.sh loads the package it builds | Integration | Complete | ADR-0005 |
