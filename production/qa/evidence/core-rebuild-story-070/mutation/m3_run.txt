@@ -1,0 +1,6 @@
+  res://tests/unit/race/race_sim_probe_rays_test.gd > test_probe_rays_are_the_placed_pose_probe_origins_on_the_first_tick FAILED 13ms
+  res://tests/unit/race/race_sim_probe_rays_test.gd > test_recast_from_the_recorded_rays_reproduces_every_kart_hit_while_driving FAILED 50ms
+  res://tests/unit/race/race_sim_probe_rays_test.gd > test_a_frozen_step_leaves_the_record_stale PASSED 12ms
+  res://tests/unit/race/race_sim_probe_rays_test.gd > test_probe_rays_refuse_a_slot_out_of_range PASSED 13ms
+Statistics: 4 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 192ms
+exit 100

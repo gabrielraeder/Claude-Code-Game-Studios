@@ -1,0 +1,11 @@
+1a7c4a8d93e170eae400ce8d36a9aaf01d2245e8
+ M native/src/kart/kart_body.cpp
+ M native/src/kart/kart_body.h
+ M native/src/race/race_sim.cpp
+ M native/src/race/race_sim.h
+ M tests/integration/race/race_autopilot.gd
+ M tests/unit/collision/ground_probe_edge_miss_test.gd
+ M tools/parity/parity_config.json
+ M tools/probe_edge_sweep.gd
+?? tests/integration/collision/ground_probe_drive_record.gd
+?? tests/unit/race/race_sim_probe_rays_test.gd

@@ -1,0 +1,4 @@
+163c163
+< 		var kart: float = raw_h if valid[p] != 0 else NAN
+---
+> 		var kart: float = res[0]

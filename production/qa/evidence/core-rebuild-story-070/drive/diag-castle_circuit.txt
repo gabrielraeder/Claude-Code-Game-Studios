@@ -1,0 +1,31 @@
+DIAG track=castle_circuit ground_tris=60147
+ORIGIN (-18.8651142, 0.5000091, 0.0149206) single=-0.05000 top=-0.00000 tris=[47157, 47158, 59187]
+  TRI 47157 (-19.7679996, 0.0000000, 0.0150003) (-18.5169525, 0.0000000, -2.0879993) (-18.5169525, 0.0000000, 0.0150003)
+  TRI 47158 (-19.7679996, 0.0000000, 0.0150003) (-18.5169525, 0.0000000, 0.0150003) (-19.7679996, 0.0000000, 2.1180010)
+  TRI 59187 (-207.8576508, -0.0500000, -91.5622253) (230.9560089, -0.0500000, -91.5622253) (230.9560089, -0.0500000, 344.1124573)
+  SHARED 47157 47158 [(-19.768, 0.0, 0.015), (-18.51695, 0.0, 0.015)]
+  SHARED 47157 59187 []
+  SHARED 47158 59187 []
+  ULP_SCAN axis=x step=0.00000190734863 k=-40..40 misses=0 ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+  ULP_SCAN axis=z step=0.00000000093132 k=-40..40 misses=0 ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+  UM_SCAN axis=x step=5e-6 k=-20..20 ddddddddddddddddddddddddddddddddddddddddd
+  UM_SCAN axis=z step=5e-6 k=-20..20 ................dddddddddddddddddddd.....
+ORIGIN (-0.7331417, 0.5777220, -0.0000422) single=-0.05000 top=0.07706 tris=[47435, 59187]
+  TRI 47435 (-1.0006956, 0.0740781, 0.0000000) (0.2500000, 0.0880000, -2.1059999) (0.2500000, 0.0880000, 0.0000000)
+  TRI 59187 (-207.8576508, -0.0500000, -91.5622253) (230.9560089, -0.0500000, -91.5622253) (230.9560089, -0.0500000, 344.1124573)
+  SHARED 47435 59187 []
+  ULP_SCAN axis=x step=0.00000005960464 k=-40..40 misses=0 ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+  ULP_SCAN axis=z step=0.00000000000364 k=-40..40 misses=0 ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+  UM_SCAN axis=x step=5e-6 k=-20..20 ddddddddddddddddddddddddddddddddddddddddd
+  UM_SCAN axis=z step=5e-6 k=-20..20 ..................ddddddddddd............
+ORIGIN (-27.2523899, 0.4957141, 0.0149815) single=-0.05000 top=-0.00000 tris=[47206, 47214, 59187]
+  TRI 47206 (-27.2755623, 0.0000000, 0.0150003) (-26.0242729, 0.0000000, -2.0879993) (-26.0242729, 0.0000000, 0.0150003)
+  TRI 47214 (-27.2755623, 0.0000000, 0.0150003) (-26.0242729, 0.0000000, 0.0150003) (-27.2755623, 0.0000000, 2.1180010)
+  TRI 59187 (-207.8576508, -0.0500000, -91.5622253) (230.9560089, -0.0500000, -91.5622253) (230.9560089, -0.0500000, 344.1124573)
+  SHARED 47206 47214 [(-27.27556, 0.0, 0.015), (-26.02427, 0.0, 0.015)]
+  SHARED 47206 59187 []
+  SHARED 47214 59187 []
+  ULP_SCAN axis=x step=0.00000190734863 k=-40..40 misses=0 ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+  ULP_SCAN axis=z step=0.00000000093132 k=-40..40 misses=0 ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+  UM_SCAN axis=x step=5e-6 k=-20..20 ddddddddddddddddddddddddddddddddddddddddd
+  UM_SCAN axis=z step=5e-6 k=-20..20 ....dddddddddddddddddddd.................

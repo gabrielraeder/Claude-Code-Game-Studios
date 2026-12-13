@@ -1,0 +1,17 @@
+  res://tests/unit/race/race_sim_probe_rays_test.gd > test_probe_rays_are_the_placed_pose_probe_origins_on_the_first_tick PASSED 15ms
+  res://tests/unit/race/race_sim_probe_rays_test.gd > test_recast_from_the_recorded_rays_reproduces_every_kart_hit_while_driving PASSED 44ms
+  res://tests/unit/race/race_sim_probe_rays_test.gd > test_a_frozen_step_leaves_the_record_stale PASSED 11ms
+  res://tests/unit/race/race_sim_probe_rays_test.gd > test_probe_rays_refuse_a_slot_out_of_range PASSED 13ms
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 176ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_flat_single_triangle_fixture_sweep_has_zero_misses PASSED 16ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_sweep_finds_a_planted_miss_at_its_origin PASSED 15ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_two_sweeps_give_identical_reports PASSED 23ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_classify_counts_a_low_hit_as_a_miss_and_no_reference_as_no_ground PASSED 7ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_driven_recorder_reports_the_planted_tick_slot_and_probe PASSED 10ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_driven_recorder_reports_nothing_on_a_clean_drive PASSED 14ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_ray_recorder_reports_the_kart_miss_at_its_tick_slot_and_probe PASSED 22ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_ray_recorder_counts_a_usable_surface_only_and_a_low_hit_as_diff PASSED 21ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_bench_quantile_is_nearest_rank PASSED 5ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_ulp32_matches_the_story_042_grid_steps PASSED 4ms
+Statistics: 10 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 214ms
+exit 0

@@ -1,0 +1,12 @@
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_flat_single_triangle_fixture_sweep_has_zero_misses PASSED 18ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_sweep_finds_a_planted_miss_at_its_origin PASSED 16ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_two_sweeps_give_identical_reports PASSED 22ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_classify_counts_a_low_hit_as_a_miss_and_no_reference_as_no_ground PASSED 7ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_driven_recorder_reports_the_planted_tick_slot_and_probe PASSED 9ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_driven_recorder_reports_nothing_on_a_clean_drive PASSED 10ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_ray_recorder_reports_the_kart_miss_at_its_tick_slot_and_probe FAILED 10ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_ray_recorder_counts_a_usable_surface_only_and_a_low_hit_as_diff FAILED 9ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_bench_quantile_is_nearest_rank PASSED 5ms
+  res://tests/unit/collision/ground_probe_edge_miss_test.gd > test_ulp32_matches_the_story_042_grid_steps PASSED 4ms
+Statistics: 10 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 193ms
+exit 100

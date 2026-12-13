@@ -1,0 +1,1 @@
+IDENTICAL SIMHASH lines: recorded run1 vs --record=0 (12 runs)

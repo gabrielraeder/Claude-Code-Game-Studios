@@ -1,0 +1,82 @@
+extends SceneTree
+## Story 070 AC2 diagnosis (scratch): for given single-ray miss origins on a package track, names the ground triangles
+## under each origin, their shared (welded) vertices, and scans float32 x steps across the origin for the miss band.
+## Args: --track=ID --origins=x,y,z;x,y,z --dist=1.25 --out=PATH
+
+const Sweep = preload("res://tools/probe_edge_sweep.gd")
+const _Loader = preload("res://src/pipeline/track_loader.gd")
+
+var _lines := PackedStringArray()
+
+func _say(s: String) -> void:
+	_lines.append(s)
+	print(s)
+
+func _initialize() -> void:
+	var track := "test_track"
+	var origins := PackedVector3Array()
+	var dist := 1.25
+	var out_path := ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--track="):
+			track = a.substr(8)
+		elif a.begins_with("--dist="):
+			dist = float(a.substr(7))
+		elif a.begins_with("--out="):
+			out_path = a.substr(6)
+		elif a.begins_with("--origins="):
+			for o in a.substr(10).split(";"):
+				var c := o.split(",")
+				origins.append(Vector3(float(c[0]), float(c[1]), float(c[2])))
+	var lt := LoadedTrack.new()
+	var err := _Loader.new().load_track(StringName(track), false, lt)
+	if err != OK:
+		_say("problem load %d" % err)
+		quit(1)
+		return
+	var faces: PackedVector3Array = lt.collision.ground_faces
+	var idx := Sweep.tri_index(faces)
+	var cursor := QueryCursor.new()
+	var hit := GroundHit.new()
+	_say("DIAG track=%s ground_tris=%d" % [track, faces.size() / 3])
+	for o in origins:
+		var res := Sweep.classify(lt.query, cursor, hit, o, Vector3.DOWN, dist, 0.001, 0.5)
+		# The tool's XZ cell index files a triangle only under the cells its box covers, so an origin micrometres outside a
+		# cell boundary (x = 0 or z = 0 here) would not see the neighbour across it: look 20 um to each side as well.
+		var tris := PackedInt32Array()
+		for d: Vector3 in [Vector3.ZERO, Vector3(2e-5, 0, 0), Vector3(-2e-5, 0, 0), Vector3(0, 0, 2e-5), Vector3(0, 0, -2e-5)]:
+			for t in Sweep.tris_at(faces, idx, o + d, NAN):
+				if not tris.has(t):
+					tris.append(t)
+		tris.sort()
+		_say("ORIGIN %s single=%s top=%s tris=%s" % [Sweep.fmt(o), Sweep.fmt_h(res[0]), Sweep.fmt_h(res[1]), tris])
+		for t in tris:
+			_say("  TRI %d %s %s %s" % [t, Sweep.fmt(faces[3 * t]), Sweep.fmt(faces[3 * t + 1]), Sweep.fmt(faces[3 * t + 2])])
+		for i in tris.size():
+			for j in range(i + 1, tris.size()):
+				_say("  SHARED %d %d %s" % [tris[i], tris[j], Sweep.shared_vertices(faces, tris[i], tris[j])])
+		for axis in 2:
+			var c0: float = o.x if axis == 0 else o.z
+			var u := Sweep.ulp32(c0 if c0 != 0.0 else 1e-6)
+			var marks := ""
+			var misses := 0
+			for k in range(-40, 41):
+				var p := Vector3(o.x + (k * u if axis == 0 else 0.0), o.y, o.z + (k * u if axis == 1 else 0.0))
+				var r := Sweep.classify(lt.query, cursor, hit, p, Vector3.DOWN, dist, 0.001, 0.5)
+				var m := "M" if int(r[2]) == Sweep.MISS else ("d" if r[1] - r[0] > 0.01 else ".")
+				misses += 1 if m == "M" else 0
+				marks += m
+			_say("  ULP_SCAN axis=%s step=%s k=-40..40 misses=%d %s" % ["x" if axis == 0 else "z", str(u), misses, marks])
+		for axis in 2:
+			var marks := ""
+			for k in range(-20, 21):
+				var p := Vector3(o.x + (k * 5e-6 if axis == 0 else 0.0), o.y, o.z + (k * 5e-6 if axis == 1 else 0.0))
+				var r := Sweep.classify(lt.query, cursor, hit, p, Vector3.DOWN, dist, 0.001, 0.5)
+				marks += "M" if int(r[2]) == Sweep.MISS else ("d" if r[1] - r[0] > 0.01 else ".")
+			_say("  UM_SCAN axis=%s step=5e-6 k=-20..20 %s" % ["x" if axis == 0 else "z", marks])
+	lt.dispose()
+	if not out_path.is_empty():
+		var f := FileAccess.open(out_path, FileAccess.WRITE)
+		f.store_string("\n".join(_lines) + "\n")
+		f.close()
+	quit(0)

@@ -1,0 +1,4 @@
+595c595
+< 		debug_rays.origin[i] = origin;
+---
+> 		debug_rays.origin[i] = point;
