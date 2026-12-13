@@ -1,0 +1,56 @@
+INFO runner=ground_probe_drive_record record=true seed=70 laps=3 max_ticks=30000 grid=12 launch_stagger=30 i16_cast_offset_m=0.001 max_step_up=0.5 diff_eps=0.01
+RUN track=castle_circuit vehicle=war_bike slots=1 source=package gains=castle_circuit ticks=8562 laps_reached=[4] all_laps=true ray_records=8382 probes_checked=16764 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=castle_circuit vehicle=war_bike slots=1 ticks=8562 sha256=35c9863891eee5095b538cf27f205b43d1f4d57ddd926f707fff426dadfc3307
+FIRST_CHANGED track=castle_circuit vehicle=war_bike slots=1 none
+FIRST_TAKEOFF track=castle_circuit vehicle=war_bike slots=1 none
+HIT track=castle_circuit vehicle=war_bike slots=12 tick=601 slot=11 probe=1 kind=DIFF origin=(-18.8651142, 0.5000091, 0.0149206) kart=-0.05015 recast=-0.05015 top=-0.00015 drop=0.05000 grounded=1->1 took_off=false respawns=0->0 ray_hits=2 fr_state=0 lap=0
+HIT track=castle_circuit vehicle=war_bike slots=12 tick=3171 slot=4 probe=1 kind=DIFF origin=(-0.7331417, 0.5777220, -0.0000422) kart=-0.04248 recast=-0.04248 top=0.08464 drop=0.12712 grounded=1->1 took_off=false respawns=0->0 ray_hits=2 fr_state=0 lap=1
+HIT track=castle_circuit vehicle=war_bike slots=12 tick=3201 slot=5 probe=1 kind=DIFF origin=(-0.7332600, 0.5777206, -0.0000386) kart=-0.04248 recast=-0.04248 top=0.08464 drop=0.12712 grounded=1->1 took_off=false respawns=0->0 ray_hits=2 fr_state=0 lap=1
+HIT track=castle_circuit vehicle=war_bike slots=12 tick=3213 slot=7 probe=0 kind=DIFF origin=(-27.2523899, 0.4957141, 0.0149815) kart=-0.25332 recast=-0.25332 top=-0.20332 drop=0.05000 grounded=1->1 took_off=false respawns=0->0 ray_hits=2 fr_state=0 lap=1
+HIT track=castle_circuit vehicle=war_bike slots=12 tick=8850 slot=8 probe=0 kind=DIFF origin=(-27.2523708, 0.4957141, 0.0149844) kart=-0.25332 recast=-0.25332 top=-0.20332 drop=0.05000 grounded=1->1 took_off=false respawns=0->0 ray_hits=2 fr_state=0 lap=3
+HIT track=castle_circuit vehicle=war_bike slots=12 tick=8880 slot=9 probe=0 kind=DIFF origin=(-27.2523708, 0.4957141, 0.0149844) kart=-0.25332 recast=-0.25332 top=-0.20332 drop=0.05000 grounded=1->1 took_off=false respawns=0->0 ray_hits=2 fr_state=0 lap=3
+RUN track=castle_circuit vehicle=war_bike slots=12 source=package gains=castle_circuit ticks=9049 laps_reached=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] all_laps=true ray_records=106428 probes_checked=212856 miss=0 diff=6 recast=0 respawns=0 lines_printed=6
+SIMHASH track=castle_circuit vehicle=war_bike slots=12 ticks=9049 sha256=9dbabfd3932900164b9239989b77f58e7fad4ab18bae0253a261a4b185baee52
+FIRST_CHANGED track=castle_circuit vehicle=war_bike slots=12 HIT track=castle_circuit vehicle=war_bike slots=12 tick=601 slot=11 probe=1 kind=DIFF origin=(-18.8651142, 0.5000091, 0.0149206) kart=-0.05015 recast=-0.05015 top=-0.00015 drop=0.05000 grounded=1->1 took_off=false respawns=0->0 ray_hits=2 fr_state=0 lap=0
+FIRST_TAKEOFF track=castle_circuit vehicle=war_bike slots=12 none
+RUN track=castle_circuit vehicle=armored_cart slots=1 source=package gains=castle_circuit ticks=8462 laps_reached=[4] all_laps=true ray_records=8282 probes_checked=33128 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=castle_circuit vehicle=armored_cart slots=1 ticks=8462 sha256=b7dbbbbb63b2dcef85d58d38fea5eabb57f8278b8dc1f95f19882cc7c25eda52
+FIRST_CHANGED track=castle_circuit vehicle=armored_cart slots=1 none
+FIRST_TAKEOFF track=castle_circuit vehicle=armored_cart slots=1 none
+RUN track=castle_circuit vehicle=armored_cart slots=12 source=package gains=castle_circuit ticks=8948 laps_reached=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] all_laps=true ray_records=105216 probes_checked=420864 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=castle_circuit vehicle=armored_cart slots=12 ticks=8948 sha256=97aae96672b98fa03a05ac083b6bad65a02a1c4f3f337334e4795d8a1ee50493
+FIRST_CHANGED track=castle_circuit vehicle=armored_cart slots=12 none
+FIRST_TAKEOFF track=castle_circuit vehicle=armored_cart slots=12 none
+RUN track=dungeon_depths vehicle=war_bike slots=1 source=generator bake gains=test_track ticks=8155 laps_reached=[4] all_laps=true ray_records=7975 probes_checked=15950 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=dungeon_depths vehicle=war_bike slots=1 ticks=8155 sha256=18ca43416e6d16a4d51a32c879e4b8d5a30ecc4233da4998644411c1adf03f9f
+FIRST_CHANGED track=dungeon_depths vehicle=war_bike slots=1 none
+FIRST_TAKEOFF track=dungeon_depths vehicle=war_bike slots=1 none
+RUN track=dungeon_depths vehicle=war_bike slots=12 source=generator bake gains=test_track ticks=8644 laps_reached=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] all_laps=true ray_records=101568 probes_checked=203136 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=dungeon_depths vehicle=war_bike slots=12 ticks=8644 sha256=a7c05f4e52052ee25767ae2c813cc66630923b49640d987106891b9eaa72b463
+FIRST_CHANGED track=dungeon_depths vehicle=war_bike slots=12 none
+FIRST_TAKEOFF track=dungeon_depths vehicle=war_bike slots=12 none
+RUN track=dungeon_depths vehicle=armored_cart slots=1 source=generator bake gains=test_track ticks=8046 laps_reached=[4] all_laps=true ray_records=7866 probes_checked=31464 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=dungeon_depths vehicle=armored_cart slots=1 ticks=8046 sha256=ad08c61bb7d6d138823a6a655588dd561a1a5d7ef14df5066c5a9bbd3b907d43
+FIRST_CHANGED track=dungeon_depths vehicle=armored_cart slots=1 none
+FIRST_TAKEOFF track=dungeon_depths vehicle=armored_cart slots=1 none
+RUN track=dungeon_depths vehicle=armored_cart slots=12 source=generator bake gains=test_track ticks=8535 laps_reached=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] all_laps=true ray_records=100260 probes_checked=401040 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=dungeon_depths vehicle=armored_cart slots=12 ticks=8535 sha256=f3f0319dc63a172e1b98314bc910fc964cd8a2e12763f373fc6000de4a48b081
+FIRST_CHANGED track=dungeon_depths vehicle=armored_cart slots=12 none
+FIRST_TAKEOFF track=dungeon_depths vehicle=armored_cart slots=12 none
+RUN track=test_track vehicle=war_bike slots=1 source=package gains=test_track ticks=5160 laps_reached=[4] all_laps=true ray_records=4980 probes_checked=9960 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=test_track vehicle=war_bike slots=1 ticks=5160 sha256=d8a43d4c5df0e89d82b0a83533ce70279e0f30c0483e97ea4d754a2a791d9b32
+FIRST_CHANGED track=test_track vehicle=war_bike slots=1 none
+FIRST_TAKEOFF track=test_track vehicle=war_bike slots=1 none
+RUN track=test_track vehicle=war_bike slots=12 source=package gains=test_track ticks=5602 laps_reached=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] all_laps=true ray_records=65064 probes_checked=130128 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=test_track vehicle=war_bike slots=12 ticks=5602 sha256=38fc226edf3f885f73e39d0c0ff0132c99f854ec035e15d72543107cb6717f4e
+FIRST_CHANGED track=test_track vehicle=war_bike slots=12 none
+FIRST_TAKEOFF track=test_track vehicle=war_bike slots=12 none
+RUN track=test_track vehicle=armored_cart slots=1 source=package gains=test_track ticks=5165 laps_reached=[4] all_laps=true ray_records=4985 probes_checked=19940 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=test_track vehicle=armored_cart slots=1 ticks=5165 sha256=ab5d0bae522ad704a497f28c5b48e541f6625c84d458c199200f03e2f63ad701
+FIRST_CHANGED track=test_track vehicle=armored_cart slots=1 none
+FIRST_TAKEOFF track=test_track vehicle=armored_cart slots=1 none
+RUN track=test_track vehicle=armored_cart slots=12 source=package gains=test_track ticks=5610 laps_reached=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] all_laps=true ray_records=65160 probes_checked=260640 miss=0 diff=0 recast=0 respawns=0 lines_printed=0
+SIMHASH track=test_track vehicle=armored_cart slots=12 ticks=5610 sha256=dfd1b763f2f39824230e7fb06b3f01052f8a70a1fb162caa26370cef8f204636
+FIRST_CHANGED track=test_track vehicle=armored_cart slots=12 none
+FIRST_TAKEOFF track=test_track vehicle=armored_cart slots=12 none
+END problems=0

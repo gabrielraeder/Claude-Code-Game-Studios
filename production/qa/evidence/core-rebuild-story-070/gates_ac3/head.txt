@@ -1,0 +1,43 @@
+676d9f1825fb887922102fe8e9ab33650928ea01
+ M .godot/global_script_class_cache.cfg
+ M assets/data/core/kart_physics.tres
+ M native/src/kart/kart_body.cpp
+ M native/src/kart/kart_body.h
+ M native/src/kart/vehicle_params.cpp
+ M native/src/kart/vehicle_params.h
+ M native/src/race/race_sim.cpp
+ M native/src/race/race_sim.h
+ M src/core/kart/kart_physics_config.gd
+ M tests/unit/kart/kart_types_and_pack_native_test.gd
+ M tools/core_greps_kart_consts.txt
+ M tools/parity/parity_config.json
+ M tools/probe_edge_sweep.gd
+?? production/qa/evidence/core-rebuild-story-070/bench/after-castle_circuit-run1.txt
+?? production/qa/evidence/core-rebuild-story-070/bench/after-test_track-run1.txt
+?? production/qa/evidence/core-rebuild-story-070/bench/after-test_track-run2.txt
+?? production/qa/evidence/core-rebuild-story-070/bench/after-test_track-run3.txt
+?? production/qa/evidence/core-rebuild-story-070/bench/after-test_track-war_bike-run1.txt
+?? production/qa/evidence/core-rebuild-story-070/bench/after-test_track-war_bike-run2.txt
+?? production/qa/evidence/core-rebuild-story-070/bench/bench_probe_budget_after.gd.txt
+?? production/qa/evidence/core-rebuild-story-070/bench/build_native_check-after.txt
+?? production/qa/evidence/core-rebuild-story-070/bench/dll_sha256-after.txt
+?? production/qa/evidence/core-rebuild-story-070/drive/build_native_check-after.txt
+?? production/qa/evidence/core-rebuild-story-070/drive/cmp-after.txt
+?? production/qa/evidence/core-rebuild-story-070/drive/drive-after-norecord.txt
+?? production/qa/evidence/core-rebuild-story-070/drive/drive-after-run1.txt
+?? production/qa/evidence/core-rebuild-story-070/drive/drive-after-run2.txt
+?? production/qa/evidence/core-rebuild-story-070/drive/head-after.txt
+?? production/qa/evidence/core-rebuild-story-070/drive/simhash_cmp-after.txt
+?? production/qa/evidence/core-rebuild-story-070/gates_ac3/
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_ma_diff.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_ma_restore.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_ma_run.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_mb_diff.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_mb_restore.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_mb_run.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_mc_diff.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_mc_restore.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_mc_run.txt
+?? production/qa/evidence/core-rebuild-story-070/mutation/ac3_restored_run.txt
+?? tests/unit/kart/kart_body_ground_ray_retry_test.gd
+?? tests/unit/kart/kart_body_ground_ray_retry_test.gd.uid

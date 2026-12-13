@@ -1,0 +1,102 @@
+import sys, pathlib
+R = pathlib.Path(sys.argv[1])
+def rep(path, old, new, count=1):
+    p = R / path
+    s = p.read_text(encoding="utf-8")
+    n = s.count(old)
+    if n != count:
+        sys.exit(f"PATCH FAIL {path}: anchor found {n} times: {old[:60]!r}")
+    p.write_text(s.replace(old, new), encoding="utf-8", newline="")
+    print("patched", path)
+
+H = "native/src/kart/kart_body.h"
+rep(H, "\tRef<GroundHit> hits[dogworks::kart::MAX_RAYS];\n",
+"\tRef<GroundHit> hits[dogworks::kart::MAX_RAYS];\n"
+"\t/// Story 070 (ADR-0003 v7 section 5): the scratch hit of the retry casts after a ground-ray miss. Built with `hits`; a retry\n"
+"\t/// that is the best so far swaps it with the probe's hit (Ref copies, no allocation per tick).\n"
+"\tRef<GroundHit> retry_hit;\n")
+rep(H, "\t\tVector3 point[dogworks::kart::MAX_RAYS];\n\t};",
+"\t\tVector3 point[dogworks::kart::MAX_RAYS];\n"
+"\t\t/// Per ray (ADR-0003 v7 section 5): whether the four retry casts ran (the first ray gave no usable hit), and the hit point\n"
+"\t\t/// the kart uses (the first ray's, or the highest retry's; zero when the probe has no usable hit).\n"
+"\t\tbool retried[dogworks::kart::MAX_RAYS] = { false, false, false, false };\n"
+"\t\tVector3 used[dogworks::kart::MAX_RAYS];\n\t};")
+rep(H, "\tint cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t);\n",
+"\tint cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t);\n"
+"\t/// Retry casts after a ground-ray miss (ADR-0003 v7 section 5 \"Retry on a miss\").\n"
+"\tstatic constexpr int GROUND_RETRY_CASTS = 4;\n"
+"\t/// Casts ray `p_ray` again from `p_origin` plus each of the GROUND_RETRY_CASTS `p_offsets` (body +right, -right, +forward,\n"
+"\t/// -forward times ground_ray_retry_offset_m, in that order) along `p_dir`, `p_max_dist` long at pose time `p_t`, and leaves\n"
+"\t/// the highest usable hit along up in `hits[p_ray]`; a tie keeps the earlier offset. Returns whether any retry gave a usable\n"
+"\t/// hit (false leaves the probe without contact, as before v7). Per tick: no allocation, no state but `hits` and `retry_hit`.\n"
+"\t/// Example (inside cast_rays): `hit_valid[i] = retry_ground_ray(p_query, i, origin, dir, max_dist, p_t, retry_offsets);`\n"
+"\tbool retry_ground_ray(CollisionQuery &p_query, int p_ray, const Vector3 &p_origin, const Vector3 &p_dir, double p_max_dist, double p_t, const Vector3 *p_offsets);\n")
+
+C = "native/src/kart/kart_body.cpp"
+rep(C, "\tconst int count = (int)vehicle.ground_probe_points.size();\n#ifdef DEBUG_ENABLED\n\t// Story 070 (debug DLL only)",
+"\tconst int count = (int)vehicle.ground_probe_points.size();\n"
+"\t// ADR-0003 v7 section 5: the retry offsets after a miss, body +right, -right, +forward, -forward in that order (the pose's\n"
+"\t// columns are right, up and back).\n"
+"\tconst Vector3 right = p_pose.get_column(0);\n"
+"\tconst Vector3 forward = -p_pose.get_column(2);\n"
+"\tconst real_t retry_offset = (real_t)config.ground_ray_retry_offset_m;\n"
+"\tconst Vector3 retry_offsets[GROUND_RETRY_CASTS] = { right * retry_offset, -right * retry_offset, forward * retry_offset, -forward * retry_offset };\n"
+"#ifdef DEBUG_ENABLED\n\t// Story 070 (debug DLL only)")
+rep(C, "\t\thit_valid[i] = hit && hits[i]->surface_id != dogworks::SURFACE_NONE;\n#ifdef DEBUG_ENABLED\n\t\tdebug_rays.origin[i] = origin;\n\t\tdebug_rays.hit[i] = hit;\n\t\tdebug_rays.valid[i] = hit_valid[i];\n\t\tdebug_rays.point[i] = hit ? hits[i]->point : Vector3();\n#endif\n",
+"\t\thit_valid[i] = hit && hits[i]->surface_id != dogworks::SURFACE_NONE;\n#ifdef DEBUG_ENABLED\n\t\tdebug_rays.origin[i] = origin;\n\t\tdebug_rays.hit[i] = hit;\n\t\tdebug_rays.point[i] = hit ? hits[i]->point : Vector3();\n\t\tdebug_rays.retried[i] = !hit_valid[i];\n#endif\n"
+"\t\t// ADR-0003 v7 section 5 \"Retry on a miss\": only a ray with no usable hit is retried; a hit is never retried.\n"
+"\t\tif (!hit_valid[i]) {\n\t\t\thit_valid[i] = retry_ground_ray(p_query, i, origin, dir, max_dist, p_t, retry_offsets);\n\t\t}\n"
+"#ifdef DEBUG_ENABLED\n\t\tdebug_rays.valid[i] = hit_valid[i];\n\t\tdebug_rays.used[i] = hit_valid[i] ? hits[i]->point : Vector3();\n#endif\n")
+rep(C, "\t\tvalid += hit_valid[i] ? 1 : 0;\n\t}\n\treturn valid;\n}\n",
+"\t\tvalid += hit_valid[i] ? 1 : 0;\n\t}\n\treturn valid;\n}\n\n"
+"bool KartBody::retry_ground_ray(CollisionQuery &p_query, int p_ray, const Vector3 &p_origin, const Vector3 &p_dir, double p_max_dist, double p_t, const Vector3 *p_offsets) {\n"
+"\tbool found = false;\n\treal_t best = 0.0;\n"
+"\tfor (int k = 0; k < GROUND_RETRY_CASTS; k++) {\n\t\tbool hit = false;\n\t\t{\n"
+"\t\t\tCollisionStamp stamp(collision_usec, collision_calls);\n"
+"\t\t\thit = p_query.cast_ground(cursor, p_origin + p_offsets[k], p_dir, p_max_dist, p_t, retry_hit);\n\t\t}\n"
+"\t\tif (!hit || retry_hit->surface_id == dogworks::SURFACE_NONE) {\n\t\t\tcontinue;\n\t\t}\n"
+"\t\tconst real_t height = retry_hit->point.dot(up);\n"
+"\t\t// The highest along up; strict greater keeps the earlier offset on a tie.\n"
+"\t\tif (!found || height > best) {\n\t\t\tfound = true;\n\t\t\tbest = height;\n"
+"\t\t\tconst Ref<GroundHit> previous = hits[p_ray];\n\t\t\thits[p_ray] = retry_hit;\n\t\t\tretry_hit = previous;\n\t\t}\n\t}\n\treturn found;\n}\n")
+rep(C, "\t\tbody->hits[i].instantiate();\n\t}\n", "\t\tbody->hits[i].instantiate();\n\t}\n\tbody->retry_hit.instantiate();\n")
+rep(C, "\t\thits[i].unref();\n\t\thit_valid[i] = false;\n\t}\n", "\t\thits[i].unref();\n\t\thit_valid[i] = false;\n\t}\n\tretry_hit.unref();\n")
+
+VH = "native/src/kart/vehicle_params.h"
+rep(VH, "\tdouble bot_push_mult = 0.0;\n};",
+"\tdouble bot_push_mult = 0.0;\n\t/// Offset (m) of the four retry casts after a ground-ray miss (ADR-0003 v7 sections 5 and 10). Finite and > 0.\n\tdouble ground_ray_retry_offset_m = 0.0;\n};")
+rep(VH, "broadphase_margin >= 0, bot_push_mult in [0, 1]). Load-time only.\ngodot::String parse_config",
+"broadphase_margin >= 0, bot_push_mult in [0, 1], ground_ray_retry_offset_m finite and > 0). Load-time only.\ngodot::String parse_config")
+VC = "native/src/kart/vehicle_params.cpp"
+rep(VC, '|| p_key == "bot_push_mult";\n}', '|| p_key == "bot_push_mult" || p_key == "ground_ray_retry_offset_m";\n}')
+rep(VC, '"broadphase_margin", "bot_push_mult" };', '"broadphase_margin", "bot_push_mult", "ground_ray_retry_offset_m" };')
+rep(VC, '\tout.bot_push_mult = p_packed["bot_push_mult"];\n', '\tout.bot_push_mult = p_packed["bot_push_mult"];\n\tout.ground_ray_retry_offset_m = p_packed["ground_ray_retry_offset_m"];\n')
+rep(VC, '" (must be in [0, 1])");\n\t}\n\tif (r_out != nullptr) {',
+'" (must be in [0, 1])");\n\t}\n\tif (!(out.ground_ray_retry_offset_m > 0.0) || !std::isfinite(out.ground_ray_retry_offset_m)) {\n\t\treturn where + String(" key \'ground_ray_retry_offset_m\' is ") + num(out.ground_ray_retry_offset_m) + String(" (must be finite and > 0)");\n\t}\n\tif (r_out != nullptr) {')
+
+RC = "native/src/race/race_sim.cpp"
+rep(RC, "\tPackedByteArray valid;\n\tfor (int i = 0; i < r.count; i++) {\n\t\torigins.push_back(r.origin[i]);\n\t\tpoints.push_back(r.point[i]);\n\t\thit.push_back(r.hit[i] ? 1 : 0);\n\t\tvalid.push_back(r.valid[i] ? 1 : 0);\n\t}\n",
+"\tPackedByteArray valid;\n\tPackedByteArray retried;\n\tPackedVector3Array used;\n\tfor (int i = 0; i < r.count; i++) {\n\t\torigins.push_back(r.origin[i]);\n\t\tpoints.push_back(r.point[i]);\n\t\thit.push_back(r.hit[i] ? 1 : 0);\n\t\tvalid.push_back(r.valid[i] ? 1 : 0);\n\t\tretried.push_back(r.retried[i] ? 1 : 0);\n\t\tused.push_back(r.used[i]);\n\t}\n")
+rep(RC, '\tout["points"] = points;\n', '\tout["points"] = points;\n\tout["retried"] = retried;\n\tout["used"] = used;\n')
+RH = "native/src/race/race_sim.h"
+rep(RH, '"points" (PackedVector3Array, zero without a hit).',
+'"points" (PackedVector3Array, the first ray\'s hit point, zero without a hit), "retried" (PackedByteArray, 1 when the four ADR-0003 v7 retry casts ran), "used" (PackedVector3Array, the hit point the kart uses: the first ray\'s or the highest retry\'s, zero without a usable hit).')
+
+G = "src/core/kart/kart_physics_config.gd"
+rep(G, "@export var bot_push_mult: float = 0.35\n",
+"@export var bot_push_mult: float = 0.35\n## Offset (meters) of the four retry rays cast after a ground ray gets no usable hit, along the body's +right, -right,\n"
+"## +forward and -forward axes (ADR-0003 v7 sections 5 and 10, story 070). Finite and > 0. A numeric guard, not tuning: far\n"
+"## above the float32 step at track coordinates, far below a real step.\n@export var ground_ray_retry_offset_m: float = 0.001\n")
+rep(G, "## wall_skin, max_depenetration_per_tick, broadphase_margin, bot_push_mult (float), in that order.",
+"## wall_skin, max_depenetration_per_tick, broadphase_margin, bot_push_mult, ground_ray_retry_offset_m (float), in that order.")
+rep(G, '\t\t"bot_push_mult": bot_push_mult,\n', '\t\t"bot_push_mult": bot_push_mult,\n\t\t"ground_ray_retry_offset_m": ground_ray_retry_offset_m,\n')
+rep(G, '\t\treturn "bot_push_mult is %s (must be in [0, 1])" % bot_push_mult\n',
+'\t\treturn "bot_push_mult is %s (must be in [0, 1])" % bot_push_mult\n\tif not (is_finite(ground_ray_retry_offset_m) and ground_ray_retry_offset_m > 0.0):\n\t\treturn "ground_ray_retry_offset_m is %s (must be finite and > 0)" % ground_ray_retry_offset_m\n')
+rep("assets/data/core/kart_physics.tres", "bot_push_mult = 0.35", "bot_push_mult = 0.35\nground_ray_retry_offset_m = 0.001")
+KT = "tests/unit/kart/kart_types_and_pack_native_test.gd"
+rep(KT, '"broadphase_margin", "bot_push_mult"]\nconst ARRAY_KEYS', '"broadphase_margin", "bot_push_mult", "ground_ray_retry_offset_m"]\nconst ARRAY_KEYS')
+rep(KT, '\tfor key in ["wall_skin", "max_depenetration_per_tick", "broadphase_margin", "bot_push_mult"]:\n\t\tassert_int(typeof(packed[key])).override_failure_message(key).is_equal(TYPE_FLOAT)\n\tassert_float(packed["bot_push_mult"]).is_equal(0.35)\n',
+'\tfor key in ["wall_skin", "max_depenetration_per_tick", "broadphase_margin", "bot_push_mult", "ground_ray_retry_offset_m"]:\n\t\tassert_int(typeof(packed[key])).override_failure_message(key).is_equal(TYPE_FLOAT)\n\tassert_float(packed["bot_push_mult"]).is_equal(0.35)\n\tassert_float(packed["ground_ray_retry_offset_m"]).is_equal(0.001)\n')
+SW = "tools/probe_edge_sweep.gd"
+rep(SW, '\tvar points: PackedVector3Array = rays["points"]\n', '\tvar points: PackedVector3Array = rays["points"]\n\t# ADR-0003 v7: the hit point the kart uses (a retry\'s after a first-ray miss); a record without it is a pre-v7 one.\n\tvar used: PackedVector3Array = rays.get("used", PackedVector3Array())\n')
+rep(SW, '\t\tvar kart: float = raw_h if valid[p] != 0 else NAN\n', '\t\tvar kart: float = NAN\n\t\tif valid[p] != 0:\n\t\t\tkart = float(used[p].dot(up)) if p < used.size() else raw_h\n')

@@ -1,0 +1,108 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/integration/collision
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/collision/generator_bake_test.gd
+  res://tests/integration/collision/generator_bake_test.gd > test_fixture_bakes_with_valid_layout_and_core_ids STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_fixture_bakes_with_valid_layout_and_core_ids PASSED 3s 999ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_surface_ids_are_road_pad_slick_and_ramp STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_surface_ids_are_road_pad_slick_and_ramp PASSED 4s 15ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_walls_are_one_standard_shape STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_walls_are_one_standard_shape PASSED 4s 129ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_barrel_becomes_a_non_solid_cylinder_mover STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_barrel_becomes_a_non_solid_cylinder_mover PASSED 4s 125ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_checked_query_passes_and_casts_find_the_baked_surfaces STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_checked_query_passes_and_casts_find_the_baked_surfaces PASSED 4s 33ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_wall_sweep_finds_the_wall_at_the_frozen_offset STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_wall_sweep_finds_the_wall_at_the_frozen_offset PASSED 4s 12ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_cast_exactly_on_a_shared_deck_vertex_hits_the_deck STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_cast_exactly_on_a_shared_deck_vertex_hits_the_deck PASSED 3s 988ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_deck_grid_is_watertight STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_deck_grid_is_watertight PASSED 4s 19ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_two_road_seam_has_no_hole_and_each_side_has_its_owner_height STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_two_road_seam_has_no_hole_and_each_side_has_its_owner_height PASSED 4s 835ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_two_road_seam_bake_checks_pass STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_two_road_seam_bake_checks_pass PASSED 4s 773ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_wrong_format_version_is_refused STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_wrong_format_version_is_refused PASSED 5ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_bake_is_deterministic_on_every_fixture_movers_included STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_bake_is_deterministic_on_every_fixture_movers_included PASSED 34s 89ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_portcullis_becomes_a_solid_box_lifted_by_lift_height_when_open STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_portcullis_becomes_a_solid_box_lifted_by_lift_height_when_open PASSED 3s 958ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_drawbridge_becomes_a_solid_deck_box_turned_by_the_raised_angle STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_drawbridge_becomes_a_solid_deck_box_turned_by_the_raised_angle PASSED 3s 923ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_cart_and_burst_become_their_shapes_with_their_solid_flags STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_cart_and_burst_become_their_shapes_with_their_solid_flags PASSED 4s 6ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_wall_opening_moves_the_wall_out_to_the_widened_offset STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_wall_opening_moves_the_wall_out_to_the_widened_offset PASSED 4s 50ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_pad_and_slick_surfaces_cover_their_outlines_where_they_are STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_pad_and_slick_surfaces_cover_their_outlines_where_they_are PASSED 4s 24ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_two_levels_each_hold_a_cast_from_just_above_them STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_two_levels_each_hold_a_cast_from_just_above_them PASSED 4s 381ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_ramp_on_a_banked_deck_rises_over_the_banked_surface STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_ramp_on_a_banked_deck_rises_over_the_banked_surface PASSED 4s 430ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_footprint_sweep_and_wall_closure_pass_on_every_fixture STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_footprint_sweep_and_wall_closure_pass_on_every_fixture PASSED 14s 470ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_footprint_sweep_finds_a_removed_deck_patch STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_footprint_sweep_finds_a_removed_deck_patch PASSED 4s 405ms
+
+  res://tests/integration/collision/generator_bake_test.gd > test_wall_closure_finds_a_removed_wall_piece STARTED
+  res://tests/integration/collision/generator_bake_test.gd > test_wall_closure_finds_a_removed_wall_piece PASSED 4s 40ms
+
+Statistics: 22 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2min 7s 860ms
+
+
+Run Test Suite: res://tests/integration/collision/ground_probe_edge_miss_castle_test.gd
+  res://tests/integration/collision/ground_probe_edge_miss_castle_test.gd > test_castle_known_sample_971_builder_cast_misses_and_the_reference_reads_the_deck STARTED
+  res://tests/integration/collision/ground_probe_edge_miss_castle_test.gd > test_castle_known_sample_971_builder_cast_misses_and_the_reference_reads_the_deck PASSED 150ms
+
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 176ms
+
+
+Overall Summary: 23 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (2/2)
+Executed test cases : (23/23)
+Total execution time: 2min 8s 36ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2266/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2266/index.html
+Exit code: 0
+Run dispose test resources
+exit 0

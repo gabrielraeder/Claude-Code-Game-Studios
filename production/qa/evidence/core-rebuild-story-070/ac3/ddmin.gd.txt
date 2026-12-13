@@ -1,0 +1,80 @@
+extends SceneTree
+## Story 070 AC3 scratch: the smallest subset of test_track's ground triangles (700 and 1431 always kept) under which
+## the single straight-down ray still misses at the known origin and at war_bike's two probe origins on the x = 0 edge.
+const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
+const _Loader = preload("res://src/pipeline/track_loader.gd")
+var faces: PackedVector3Array
+var origins: Array[Vector3] = []
+var c := QueryCursor.new()
+var h := GroundHit.new()
+var builds := 0
+
+func mkq(tris: PackedInt32Array) -> Object:
+	var f := PackedVector3Array()
+	var ids := PackedInt32Array()
+	for t in tris:
+		f.append_array([faces[3*t], faces[3*t+1], faces[3*t+2]])
+		ids.append(Fixtures.ROAD_ID)
+	var data: TrackCollisionData = Fixtures._data(f, ids)
+	data.probe_point = Vector3(1.0, 1.0, 25.0)
+	var checked = CollisionBootCheck.checked_query(data, SurfaceSet.load_checked(SurfaceSet.CORE_PATH), WallAttrSet.load_checked(WallAttrSet.CORE_PATH), Fixtures.PROBE_MAX_DROP)
+	builds += 1
+	return checked.query
+
+func misses_all(tris: PackedInt32Array) -> bool:
+	var q = mkq(tris)
+	if q == null:
+		return false
+	var ok := true
+	for o in origins:
+		if q.cast_ground(c, o, Vector3.DOWN, 1.25, 0.0, h):
+			ok = false
+			break
+	q.dispose()
+	return ok
+
+func _initialize() -> void:
+	var lt := LoadedTrack.new()
+	_Loader.new().load_track(&"test_track", false, lt)
+	faces = lt.collision.ground_faces
+	var bike: VehicleStats = KartDataLoader.load_vehicle(KartDataLoader.BIKE_PATH)
+	var pp: PackedVector3Array = bike.ground_probe_points
+	print("bike probes ", pp, " probe_lift ", bike.probe_lift)
+	origins.append(Vector3(-0.0000089, 0.5000001, 22.6078949))
+	for y in [0.5, 0.48]:
+		for p in pp:
+			origins.append(Vector3(-0.00001, y + p.y, 25.4 + p.z))
+	var keep := PackedInt32Array([700, 1431])
+	var rest := PackedInt32Array()
+	for t in faces.size() / 3:
+		if t != 700 and t != 1431:
+			rest.append(t)
+	var all := keep.duplicate(); all.append_array(rest)
+	print("full set misses_all: ", misses_all(all))
+	var n := 2
+	while rest.size() >= 1:
+		var size := int(ceil(float(rest.size()) / n))
+		var removed := false
+		var i := 0
+		while i < rest.size():
+			var trial := keep.duplicate()
+			trial.append_array(rest.slice(0, i))
+			trial.append_array(rest.slice(i + size))
+			if misses_all(trial):
+				rest = rest.slice(0, i) + rest.slice(i + size)
+				removed = true
+			else:
+				i += size
+		if removed:
+			n = max(n - 1, 2)
+		elif size == 1:
+			break
+		else:
+			n = min(n * 2, rest.size())
+	var final := keep.duplicate(); final.append_array(rest)
+	final.sort()
+	print("MIN tris %d builds %d misses_all %s" % [final.size(), builds, misses_all(final)])
+	print("MIN_INDEX ", final)
+	for t in final:
+		print("FACE %d Vector3(%.10f, %.10f, %.10f), Vector3(%.10f, %.10f, %.10f), Vector3(%.10f, %.10f, %.10f)," % [t, faces[3*t].x, faces[3*t].y, faces[3*t].z, faces[3*t+1].x, faces[3*t+1].y, faces[3*t+1].z, faces[3*t+2].x, faces[3*t+2].y, faces[3*t+2].z])
+	quit(0)

@@ -1,0 +1,172 @@
+extends SceneTree
+## Story 070 AC4 probe budget bench (scratch bench, run from the scratchpad; retained as bench_probe_budget.gd.txt in
+## production/qa/evidence/core-rebuild-story-070/bench/). Same method as tools/bench_race_stage7.gd (story 051): a running
+## tree, one RaceMain.run_tick per _physics_process, WARMUP_TICKS after GO untimed, then --ticks timed ticks.
+## 12 slots, every one ROLE_LOCAL driven by the story 051 autopilot (tests/integration/race/race_autopilot.gd), default
+## vehicle (KartDataLoader.CART_PATH). Per tick, from the native timers (no GDScript clock):
+## - stage3 = RaceSim.stage_usec()[STAGE_STEP_BODIES] (body step of 12 karts + their CourseProgress update);
+## - collision = RaceSim.collision_usec() (all CollisionQuery calls of step_bodies: the single-ray cast_ground of every
+##   probe AND the wall sweeps; the ground-cast part alone is not separable without native instrumentation);
+## - physics = stage3 - collision (kart physics and driving, plus the progress update: an upper bound);
+## - stage2 = stage_usec()[STAGE_STEP_DRIVE] (drive intent), reported for information;
+## - tick_sum = sum of the 8 native stage timers.
+## Budgets (architecture.md Performance Budgets): track collision 0.3 ms p95, kart physics and driving 0.3 ms p95.
+## Percentiles: nearest rank, the rule of Sweep.percentile in tools/probe_edge_sweep.gd, on floats.
+## Run (one process at a time, inside godot.lock):
+##   godot --headless --path . -s <this file> -- --track=test_track --out=PATH.txt [--ticks=N] [--csv=PATH.csv]
+
+const _Autopilot = preload("res://tests/integration/race/race_autopilot.gd")
+
+const KARTS: int = 12
+const SEED: int = 51
+const DEFAULT_TICKS: int = 3600
+const WARMUP_TICKS: int = 120
+const BUDGET_COLLISION_US: float = 300.0
+const BUDGET_PHYSICS_US: float = 300.0
+
+
+class Hook:
+	extends Node
+	var tool_ref: WeakRef
+
+	func _physics_process(_delta: float) -> void:
+		var t: Object = tool_ref.get_ref()
+		if t != null:
+			t.call("_tick")
+
+
+var _race: RaceMain = null
+## Story 070 AC4 after: --vehicle=PATH (default armored_cart, the baseline).
+var _vehicle: String = KartDataLoader.CART_PATH
+var _pilot: RefCounted = null
+var _track: StringName = &"test_track"
+var _ticks: int = DEFAULT_TICKS
+var _out: String = ""
+var _csv: String = ""
+var _t: int = 0
+var _stage3 := PackedFloat64Array()
+var _coll := PackedFloat64Array()
+var _phys := PackedFloat64Array()
+var _stage2 := PackedFloat64Array()
+var _sum := PackedFloat64Array()
+var _grounded_sum: int = 0
+var _speed_sum: float = 0.0
+var _csv_lines := PackedStringArray()
+var _lines := PackedStringArray()
+
+
+func _initialize() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--ticks="):
+			_ticks = int(a.get_slice("=", 1))
+		elif a.begins_with("--out="):
+			_out = a.get_slice("=", 1)
+		elif a.begins_with("--csv="):
+			_csv = a.get_slice("=", 1)
+		elif a.begins_with("--vehicle="):
+			_vehicle = a.get_slice("=", 1)
+		elif a.begins_with("--track="):
+			_track = StringName(a.get_slice("=", 1))
+	var roles := PackedInt32Array()
+	for i in KARTS:
+		roles.append(RaceLayout.ROLE_LOCAL)
+	_race = RaceMain.new()
+	var problem: String = _race.setup_race(_track, false, roles, SEED, _vehicle)
+	if problem != "":
+		push_error("bench_probe_budget: " + problem)
+		_race.free()
+		quit(1)
+		return
+	var profile: Dictionary = _Autopilot.profile(_track)
+	if profile.is_empty():
+		push_error("bench_probe_budget: no autopilot profile for %s" % _track)
+		_race.dispose_race()
+		_race.free()
+		quit(1)
+		return
+	_pilot = _Autopilot.new(_race.loaded.course, _race.registry.slots_with_role(RaceLayout.ROLE_LOCAL), profile)
+	_race.input_source = _pilot.fill.bind(_race)
+	var info: Dictionary = Engine.get_version_info()
+	_lines.append("INFO engine=%s debug_build=%s os=%s cpu=%s cores=%d track=%s karts=%d seed=%d vehicle=%s warmup_after_go=%d ticks=%d" % [
+		info["string"], OS.is_debug_build(), OS.get_name(), OS.get_processor_name().strip_edges(),
+		OS.get_processor_count(), _track, KARTS, SEED, _vehicle, WARMUP_TICKS, _ticks])
+	_lines.append("INFO dll_target=%s dll_build_hash=%s" % [DogworksCore.build_target(), DogworksCore.build_hash()])
+	if _csv != "":
+		_csv_lines.append("tick,stage3_us,collision_us,physics_us,stage2_us,tick_sum_us")
+	var hook: Hook = Hook.new()
+	hook.tool_ref = weakref(self)
+	root.add_child(hook)
+
+
+func _tick() -> void:
+	if _race == null:
+		return
+	_race.run_tick(_t)
+	_t += 1
+	if _t <= _race.go_tick + WARMUP_TICKS:
+		return
+	var st: PackedFloat64Array = _race.sim.stage_usec()
+	var c: float = _race.sim.collision_usec()
+	var s3: float = st[RaceLayout.STAGE_STEP_BODIES]
+	var total: float = 0.0
+	for v in st:
+		total += v
+	_stage3.append(s3)
+	_coll.append(c)
+	_phys.append(s3 - c)
+	_stage2.append(st[RaceLayout.STAGE_STEP_DRIVE])
+	_sum.append(total)
+	for s in KARTS:
+		_grounded_sum += 1 if _race.sim.slot_grounded(s) else 0
+		_speed_sum += _race.sim.snapshot_speed(s)
+	if _csv != "":
+		_csv_lines.append("%d,%.1f,%.1f,%.1f,%.1f,%.1f" % [_t - 1, s3, c, s3 - c, st[RaceLayout.STAGE_STEP_DRIVE], total])
+	if _stage3.size() >= _ticks:
+		_finish()
+
+
+## Nearest rank (Sweep.percentile's rule) on floats.
+static func _pct(series: PackedFloat64Array, q: float) -> float:
+	var s: PackedFloat64Array = series.duplicate()
+	s.sort()
+	return s[clampi(int(ceil(q * s.size())) - 1, 0, s.size() - 1)]
+
+
+func _phase(label: String, series: PackedFloat64Array) -> float:
+	var p95: float = _pct(series, 0.95)
+	_lines.append("PHASE %s ticks=%d p50_us=%.1f p95_us=%.1f p99_us=%.1f max_us=%.1f" % [label, series.size(),
+			_pct(series, 0.5), p95, _pct(series, 0.99), _pct(series, 1.0)])
+	return p95
+
+
+func _finish() -> void:
+	var p3: float = _phase("stage3_step_bodies", _stage3)
+	var pc: float = _phase("collision_share", _coll)
+	var pp: float = _phase("stage3_minus_collision", _phys)
+	_phase("stage2_step_drive", _stage2)
+	_phase("tick_sum_8_stages", _sum)
+	var n: int = _stage3.size() * KARTS
+	_lines.append("DRIVE grounded_fraction=%.3f mean_speed_mps=%.2f final_tick=%d" % [float(_grounded_sum) / n, _speed_sum / n, _t - 1])
+	_lines.append("BUDGET collision_p95_us=%.1f budget_us=%.0f within=%s" % [pc, BUDGET_COLLISION_US, pc <= BUDGET_COLLISION_US])
+	_lines.append("BUDGET physics_p95_us=%.1f (stage3 - collision, includes the progress update) budget_us=%.0f within=%s" % [pp,
+			BUDGET_PHYSICS_US, pp <= BUDGET_PHYSICS_US])
+	_lines.append("BUDGET stage3_p95_us=%.1f budget_us=%.0f (collision + physics rows) within=%s" % [p3,
+			BUDGET_COLLISION_US + BUDGET_PHYSICS_US, p3 <= BUDGET_COLLISION_US + BUDGET_PHYSICS_US])
+	_race.input_source = Callable()
+	_race.dispose_race()
+	_race.free()
+	_race = null
+	_pilot = null
+	for l in _lines:
+		print(l)
+	if _out != "":
+		var f: FileAccess = FileAccess.open(_out, FileAccess.WRITE)
+		if f != null:
+			f.store_string("\n".join(_lines) + "\n")
+			f.close()
+	if _csv != "":
+		var g: FileAccess = FileAccess.open(_csv, FileAccess.WRITE)
+		if g != null:
+			g.store_string("\n".join(_csv_lines) + "\n")
+			g.close()
+	quit(0)

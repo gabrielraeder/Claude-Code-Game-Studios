@@ -1,0 +1,289 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/kart/kart_body_ground_ray_retry_test.gd
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_welded_edge_fixture_single_ray_misses_and_one_millimetre_right_hits STARTED
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_welded_edge_fixture_single_ray_misses_and_one_millimetre_right_hits PASSED 7ms
+
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck STARTED
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck FAILED 22ms
+  Report:
+  tick 0: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 0: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 1: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 1: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 2: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 2: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 3: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 3: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 4: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 4: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 5: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 5: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 6: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 6: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 7: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 7: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 8: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 8: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 9: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 9: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 10: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 10: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 11: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 11: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 12: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 12: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 13: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 13: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 14: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 14: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 15: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 15: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 16: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 16: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 17: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 17: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 18: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 18: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 19: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 19: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 20: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 20: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 21: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 21: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 22: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 22: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 23: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 23: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 24: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 24: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 25: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 25: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 26: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 26: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 27: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 27: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 28: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 28: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  tick 29: 0 of 2 probes have ground	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:189  tick 29: airborne	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:190  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  Expecting:
+ 1
+ but was
+ 0	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:192  fell to -2.41666698455811	at 'test_war_bike_on_the_welded_edge_keeps_both_probes_on_the_deck' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:197
+
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_a_ray_that_hits_is_not_retried STARTED
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_a_ray_that_hits_is_not_retried PASSED 12ms
+
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_retry_tie_across_the_heading_goes_to_plus_right STARTED
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_retry_tie_across_the_heading_goes_to_plus_right FAILED 11ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_retry_tie_across_the_heading_goes_to_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:219  Expecting:
+ 0.000000
+ in range between
+ 0.000990 <> 0.001010	at 'test_retry_tie_across_the_heading_goes_to_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:223  Expecting:
+ 1
+ but was
+ 0	at 'test_retry_tie_across_the_heading_goes_to_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:219  Expecting:
+ 0.000000
+ in range between
+ 0.000990 <> 0.001010	at 'test_retry_tie_across_the_heading_goes_to_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:223
+
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_retry_keeps_the_highest_hit_minus_right_above_plus_right STARTED
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_retry_keeps_the_highest_hit_minus_right_above_plus_right FAILED 12ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_retry_keeps_the_highest_hit_minus_right_above_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:232  Expecting:
+ 0.000000
+ in range between
+ -0.001010 <> -0.000990	at 'test_retry_keeps_the_highest_hit_minus_right_above_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:236  Expecting:
+ 0.000000
+ in range between
+ 0.019990 <> 0.020010	at 'test_retry_keeps_the_highest_hit_minus_right_above_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:237  Expecting:
+ 1
+ but was
+ 0	at 'test_retry_keeps_the_highest_hit_minus_right_above_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:232  Expecting:
+ 0.000000
+ in range between
+ -0.001010 <> -0.000990	at 'test_retry_keeps_the_highest_hit_minus_right_above_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:236  Expecting:
+ 0.000000
+ in range between
+ 0.019990 <> 0.020010	at 'test_retry_keeps_the_highest_hit_minus_right_above_plus_right' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:237
+
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_retry_tie_along_the_heading_goes_to_plus_forward STARTED
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_retry_tie_along_the_heading_goes_to_plus_forward FAILED 12ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_retry_tie_along_the_heading_goes_to_plus_forward' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:246  Expecting:
+ 0.000000
+ in range between
+ -0.001010 <> -0.000990	at 'test_retry_tie_along_the_heading_goes_to_plus_forward' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:250
+
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_retry_keeps_the_highest_hit_minus_forward_above_plus_forward STARTED
+  res://tests/unit/kart/kart_body_ground_ray_retry_test.gd > test_retry_keeps_the_highest_hit_minus_forward_above_plus_forward FAILED 11ms
+  Report:
+  Expecting:
+ 1
+ but was
+ 0	at 'test_retry_keeps_the_highest_hit_minus_forward_above_plus_forward' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:257  Expecting:
+ 0.000000
+ in range between
+ 0.000990 <> 0.001010	at 'test_retry_keeps_the_highest_hit_minus_forward_above_plus_forward' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:261  Expecting:
+ 0.000000
+ in range between
+ 0.019990 <> 0.020010	at 'test_retry_keeps_the_highest_hit_minus_forward_above_plus_forward' in res://tests/unit/kart/kart_body_ground_ray_retry_test.gd:262
+
+Statistics: 7 test cases | 0 errors | 136 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 376ms
+
+
+Overall Summary: 7 test cases | 0 errors | 136 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (7/7)
+Total execution time: 376ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2262/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2262/index.html
+Exit code: 100
+Run dispose test resources

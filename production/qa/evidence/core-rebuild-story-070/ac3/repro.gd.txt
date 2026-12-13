@@ -1,0 +1,60 @@
+extends SceneTree
+## Story 070 AC3 scratch: does a code-built fixture with test_track's exact triangles reproduce the single-ray miss?
+const Sweep = preload("res://tools/probe_edge_sweep.gd")
+const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
+const _Loader = preload("res://src/pipeline/track_loader.gd")
+const ORIGINS := [Vector3(-0.0000089, 0.5000001, 22.6078949), Vector3(-0.0000039, 0.5000001, -86.3837738), Vector3(-0.0000013, 0.5000001, -84.9337769)]
+
+func f(v: Vector3) -> String:
+	return "Vector3(%.10f, %.10f, %.10f)" % [v.x, v.y, v.z]
+
+func cast(q: Object, o: Vector3) -> bool:
+	var c := QueryCursor.new()
+	var h := GroundHit.new()
+	return q.cast_ground(c, o, Vector3.DOWN, 1.25, 0.0, h)
+
+func scan(q: Object, o: Vector3) -> String:
+	var s := ""
+	for k in range(-6, 7):
+		s += "." if cast(q, o + Vector3(k * 5e-6, 0, 0)) else "M"
+	return s
+
+func report(name: String, q: Object) -> void:
+	for o: Vector3 in ORIGINS:
+		print("%s origin %s single=%s xscan(5um,-6..6)=%s" % [name, f(o), "hit" if cast(q, o) else "MISS", scan(q, o)])
+
+func mkq(faces: PackedVector3Array) -> Object:
+	var ids := PackedInt32Array()
+	for i in faces.size() / 3:
+		ids.append(Fixtures.ROAD_ID)
+	var data: TrackCollisionData = Fixtures._data(faces, ids)
+	data.probe_point = Vector3(1.0, 1.0, 25.0)
+	var checked = CollisionBootCheck.checked_query(data, SurfaceSet.load_checked(SurfaceSet.CORE_PATH), WallAttrSet.load_checked(WallAttrSet.CORE_PATH), Fixtures.PROBE_MAX_DROP)
+	if checked.problem != "":
+		print("PROBLEM ", checked.problem)
+	return checked.query
+
+func _initialize() -> void:
+	var lt := LoadedTrack.new()
+	var err := _Loader.new().load_track(&"test_track", false, lt)
+	if err != OK:
+		print("load err ", err); quit(1); return
+	var faces: PackedVector3Array = lt.collision.ground_faces
+	var lo := faces[0]
+	var hi := faces[0]
+	for v in faces:
+		lo = lo.min(v); hi = hi.max(v)
+	print("ground tris %d aabb lo %s hi %s walls %d" % [faces.size() / 3, f(lo), f(hi), lt.collision.wall_faces.size()])
+	for t in [700, 1431, 624, 1355]:
+		print("TRI %d %s %s %s sid %d" % [t, f(faces[3*t]), f(faces[3*t+1]), f(faces[3*t+2]), lt.collision.surface_of_face[t]])
+	report("PACKAGE", lt.query)
+	var two := PackedVector3Array()
+	for t in [700, 1431, 624, 1355]:
+		two.append_array([faces[3*t], faces[3*t+1], faces[3*t+2]])
+	report("FOUR_TRIS", mkq(two))
+	var withbox := two.duplicate()
+	withbox.append_array([lo, lo + Vector3(1, 0, 0), lo + Vector3(0, 0, 1)])
+	withbox.append_array([hi, hi - Vector3(0, 0, 1), hi - Vector3(1, 0, 0)])
+	report("FOUR_PLUS_AABB", mkq(withbox))
+	report("ALL_FACES_CODE", mkq(faces))
+	quit(0)

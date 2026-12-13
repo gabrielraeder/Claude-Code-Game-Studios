@@ -1,4 +1,4 @@
-# Story 070 evidence: run-time ground probe on shared deck edges (AC1 and AC2 measured, AC4 baseline recorded; AC3 open: a driven tick changes, the fix waits for an ADR amendment proposal)
+# Story 070 evidence: run-time ground probe on shared deck edges (AC1 and AC2 measured; AC3 fixed under ADR-0003 v7, the ground-ray retry; AC4 before and after recorded)
 
 Story: `production/epics/core-rebuild/story-070-runtime-ground-probe-shared-edges.md`. Godot 4.8-beta3, dogworks_core debug DLL.
 AC1 and AC4 changed no file under `src/` or `native/`. AC2 added the owner-approved read-only test seam
@@ -121,11 +121,66 @@ record stale (`fresh` false); an out-of-range slot gives {}. `tests/unit/collisi
   IDENTICAL (`m3_restore.txt`), rebuilt (build exit 0, CHECK PASS).
 - Both suites pass on the restored files and the rebuilt DLL: 4/0 and 10/0 (`m23_restored_run.txt`).
 
-## AC3: applies (a driven tick changes); not fixed here
-The fix needs an ADR amendment proposal first (coordinator). The plan is in the story agent's report to the coordinator:
-the fix family of I16 in `KartBody::cast_rays` (ADR-0003 s5), cast only after a static miss or a low hit, keeping
-`cast_ground` (ADR-0002), the oracle and CourseBuilder unchanged. Until then the war_bike falls through the test track's
-centre-line edge under the autopilot.
+## AC3: fixed (ADR-0003 v7 section 5, "Retry on a miss"; proposal `docs/architecture/proposals/adr-0003-s5-ground-ray-retry.md`, Accepted)
+**Rule as built** (`native/src/kart/kart_body.cpp`, `KartBody::cast_rays` and the new `retry_ground_ray`): a probe whose first
+ray gives no usable hit (no hit, or a SURFACE_NONE hit) casts four more `cast_ground` rays, same dir, length and pose time, from
+the origin offset by `KartPhysicsConfig.ground_ray_retry_offset_m` (0.001 m) along the pose basis' +right (column 0), -right,
++forward (-column 2), -forward, in that order; the highest usable hit along up is kept (strict greater: a tie keeps the earlier
+offset); none usable leaves the probe without contact, as before. A first ray that hits is never retried (no extra casts).
+Per tick: no allocation (one scratch `Ref<GroundHit> retry_hit`, built with `hits` and swapped by Ref copy), no state beyond the
+body. `cast_ground`, the oracle and CourseBuilder are unchanged. The retry casts are inside the same `CollisionStamp` timer.
+Config: `ground_ray_retry_offset_m = 0.001` in `src/core/kart/kart_physics_config.gd` (export, doc comment, `pack_native`
+key, `layout_error` finite and > 0) and `assets/data/core/kart_physics.tres`; native `KartConfigParams` + `parse_config`
+(known key, FLOAT type, finite and > 0). `CONFIG_SCHEMA_VERSION` stays 1. `GROUND_RETRY_CASTS = 4` is listed in
+`tools/core_greps_kart_consts.txt`. Debug seam: `DebugRayRecord` gains `retried[]` and `used[]` (the hit point the kart uses);
+`RaceSim.debug_probe_rays` returns them as "retried" and "used"; `tools/probe_edge_sweep.gd` `diff_rays` reads "used" for the
+kart's own height when present (a pre-v7 record falls back to the first ray's point).
+
+**Reproduction** (`ac3/repro.gd.txt`, `ac3/repro_result.txt`): the known origin (-0.0000089, 0.5000001, 22.6078949) and the two
+other recorded origins miss on the package and on ALL 1442 ground faces built in code; triangles 700/1431 and 624/1355 alone,
+and the same four plus two triangles at the package's AABB corners, do NOT miss (the miss depends on more of the mesh, as in
+story 007). A removal search (`ac3/ddmin.gd.txt`, `ac3/ddmin_result.txt`, 105 builds) kept 13 triangles (448, 700, 706, 707,
+711, 713, 714, 716, 717, 718, 719, 720, 1431) under which the single ray still misses at the known origin and at war_bike's
+two probe origins at x = -10 um, z = 25.4 -0.7 / +0.75 (y 0.5 and 0.48). Those 13 float32 triangles are the code-built
+fixture of the unit test (no file I/O).
+
+**Test** `tests/unit/kart/kart_body_ground_ray_retry_test.gd` (7 cases): the fixture's single ray misses and 1 mm right hits
+(precondition; `cast_ground` is unchanged so it passes before and after); war_bike standing on the welded edge for 30 ticks
+keeps 2 of 2 probes and stays grounded, its first rays miss and the kart uses y = 0; a ray that hits is not retried (flat
+ground); on a 0.4 mm gap fixture: a level tie across the heading goes to +right, a 2 cm higher -right beats +right, a level
+tie along the heading goes to +forward, a higher -forward beats +forward.
+- **FAIL before** (unfixed DLL, CHECK PASS, `ac3/fail_before_*.txt`): 7 cases, 196 failures, exit 100; the war_bike case
+  "tick 0: 0 of 2 probes have ground", "airborne" on every tick (case 1 failed there only on an exact 0.0 compare of the hit
+  height, since changed to a 1e-5 tolerance).
+- **PASS after** (`ac3/pass_after_run.txt`): 7/0. tests/unit/kart 277/0, race_sim_probe_rays 4/0, ground_probe_edge_miss
+  10/0 in the same lock hold.
+
+**Mutants** (`mutation/ac3_*`, each in its own lock hold, kart_body.cpp restored from the fixed copy, `cmp` IDENTICAL and
+rebuilt CHECK PASS before the lock was released; `ac3/pipeline.sh`, `ac3/pipeline_status.txt`):
+- ac3_ma, the retry dropped (`if (false && !hit_valid[i])`): KILLED, 5 cases fail (war_bike on the edge, all four gap cases), exit 100.
+- ac3_mb, tie to the last (`height >= best`): KILLED by test_retry_tie_across_the_heading_goes_to_plus_right (2 failures).
+  The along-heading tie case survives it: the +forward and -forward hit heights are not bit-equal there (float32 hit
+  points), so that case reads the forward axis sign, not the tie rule.
+- ac3_mc, first usable retry kept (`if (!found)`): KILLED by both "highest" cases (6 failures).
+- Restored: 7/0 (`mutation/ac3_restored_run.txt`).
+
+**Drive after** (same runner and arguments as AC2, `drive/drive-after-run1.txt`, run 2 byte-identical `drive/cmp-after.txt`
+sha256 798d51c1..., SIMHASH lines equal with `--record=0` `drive/simhash_cmp-after.txt`, CHECK PASS `drive/build_native_check-after.txt`):
+
+| Track | vehicle, slots | ticks before -> after | MISS before -> after | DIFF | respawns before -> after |
+|---|---|---|---|---|---|
+| test_track | war_bike, 1 | 3 851 -> 5 160 | 66 -> **0** | 0 | 1 -> **0** |
+| test_track | war_bike, 12 | 5 552 -> 5 602 | 892 -> **0** | 0 | 17 -> **0** |
+| castle_circuit | war_bike, 12 | 9 049 -> 9 049 | 0 -> 0 | 6 -> 6 | 0 -> 0 |
+| every other row (castle 1 bike, both carts; dungeon_depths all four; test_track both carts) | | unchanged | 0 -> 0 | 0 | 0 -> 0 |
+
+(test_track war_bike solo now takes 5 160 ticks to lap 4: before, the run included a fall and a respawn; "ticks" is when
+every slot reached lap 4.) Castle's 6 DIFFs are the same low hits through the deck edge onto the floor plane at y = -0.05 (a
+first ray that hits is not retried, by the ADR); they stay a content issue (TD-051 Castle floor plane).
+
+**Determinism and golden:** the drive's two runs are byte-identical (12 SIMHASH lines each); `race_sim_drive_wiring_test`
+test_scripted_run_matches_the_golden_hash_of_this_machine PASSED (golden 49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226
+unchanged); `tools/regression.sh` trace capture (6 runs) PASS and **trace compare vs golden PASS**: no pinned trace moved.
 
 ## Probe budget baseline (AC4)
 No fix (AC2 and AC3 open): this is today's single-ray `cast_ground` cost, the "before" figure. If AC3 applies a fix, the
@@ -165,6 +220,30 @@ Observations, not verdicts:
   ticks, so they are not a place on the track; run 3 is also the noisiest at p99. The PC is shared with other agents'
   work; a debug DLL is an upper bound (no release export templates for 4.8-beta3).
 - The per-tick CSVs (`bench/*.csv`) are gitignored (`.gitignore` line 178); they stay on the local disk only.
+
+### AC4 after (fixed DLL)
+Same harness (`bench/bench_probe_budget_after.gd.txt` = the baseline bench plus a `--vehicle=` argument, default
+armored_cart as before), same machine (Ryzen 7 7800X3D, Windows, headless), **debug DLL**, sha256
+`79f7c13b35554f692194aa8f02183cddc406527196e1ce08fa73b7e5538dbacd`, fh `cf3dad7e3447fc0e2a9e59a79454adab5a34b821fe18a58f1eb029cec9454def`,
+CHECK PASS (`bench/dll_sha256-after.txt`, `bench/build_native_check-after.txt`). 3 600 timed ticks per run.
+
+| Run | stage 3 p95 (us) | collision p95 (us) | stage 3 - collision p95 (us) | before: collision / stage 3 - collision p95 |
+|---|---|---|---|---|
+| test_track armored_cart x12, run 1 | 59.4 | 50.0 | 10.2 | 83.0 / 19.2 |
+| test_track armored_cart x12, run 2 | 61.2 | 51.0 | 10.2 | 78.8 / 18.1 |
+| test_track armored_cart x12, run 3 | 59.6 | 50.4 | 10.3 | 101.6 / 22.2 |
+| castle_circuit armored_cart x12 | 69.9 | 61.0 | 10.5 | 84.6 / 15.5 |
+| test_track **war_bike** x12, run 1 | 47.3 | 39.3 | 9.1 | (no before run) |
+| test_track **war_bike** x12, run 2 | 47.5 | 39.6 | 8.9 | (no before run) |
+
+**Budget:** collision <= 300 us p95: worst after 61.0 us, PASS; stage 3 - collision <= 300 us: worst 10.5 us, PASS.
+Observations, not verdicts: the after runs are lower than the baseline on the same drive (same DRIVE line, grounded 0.998)
+although the armored_cart drive casts no retry there (its probes never missed): the difference is machine load (the
+baseline ran while other agents worked; these ran with no other Godot process), not the fix. The war_bike case is the
+one that used to miss on the x = 0 edge (grounded fraction 1.000 now); it was not run on the unfixed DLL, so its before
+column is empty. The bench does not count retries; with 2 probes per kart its collision share is lower than the cart's 4.
+A "jump-heavy" case in the strict sense (long airborne stretches) does not exist on test_track: the autopilot keeps war_bike
+grounded; the retry cost while airborne is bounded by 5 casts per probe per tick.
 
 ## Tests
 - `tests/unit/collision/ground_probe_edge_miss_test.gd` (8 cases): flat single-triangle 0 misses; planted miss found at its origin; two sweeps identical; classify NO_GROUND/AGREE; recorder planted tick/slot/probe; recorder clean 0; quantile; ulp steps.
@@ -208,3 +287,13 @@ uncommitted AC2 files and story 051's uncommitted test edits in the shared tree 
 ## Stamp note (coordinator, 2026-12-13)
 
 Commit 4adf674e captured story 051 mutant C2 (one line in `native/src/race/race_sim.cpp`, the wrapped-respawn refusal flag) from the shared tree while that mutant was applied; the working tree and the built DLL were the restored, correct code throughout the gate and drive runs. Commit 92f58728 put the line back in HEAD, and `stamp.txt` was re-hashed at that commit.
+
+## Gates (AC3 run, 2026-12-13 16:53-17:27, `gates_ac3/`, one lock hold at the end of `ac3/pipeline.sh`, fixed DLL)
+- parse (4 changed or new .gd files) exit 0; build_native --check CHECK PASS exit 0; core_greps exit 0 (GROUND_RETRY_CASTS listed);
+  native_exit_safety exit 0.
+- integration collision 23/0, kart 9/0, course 56/0, race 68 (66 run, 2 skipped), every suite exit 0.
+- unit **1666/0, exit 0** (`gates_ac3/unit.txt`, trimmed under 1 MB: first 60 lines, every result line and statistics, last
+  80 lines; full log kept outside the repo).
+- `PORT=24690 tools/regression.sh` (`gates_ac3/regression.txt`): native_check, native_exit, native_negative, core_greps,
+  track_check x2, track_check_mesh dungeon_depths, bot_race, item_net, bump, net_stress PASS, trace capture PASS, **trace compare
+  vs golden PASS**; the one FAIL is the expected `track_check_mesh castle_circuit` mesh.slope route main sample 767 (exit 1).

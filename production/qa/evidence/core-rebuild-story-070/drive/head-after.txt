@@ -1,0 +1,15 @@
+676d9f1825fb887922102fe8e9ab33650928ea01
+ M assets/data/core/kart_physics.tres
+ M native/src/kart/kart_body.cpp
+ M native/src/kart/kart_body.h
+ M native/src/kart/vehicle_params.cpp
+ M native/src/kart/vehicle_params.h
+ M native/src/race/race_sim.cpp
+ M native/src/race/race_sim.h
+ M src/core/kart/kart_physics_config.gd
+ M tests/unit/kart/kart_types_and_pack_native_test.gd
+ M tools/core_greps_kart_consts.txt
+ M tools/parity/parity_config.json
+ M tools/probe_edge_sweep.gd
+?? tests/unit/kart/kart_body_ground_ray_retry_test.gd
+?? tests/unit/kart/kart_body_ground_ray_retry_test.gd.uid
