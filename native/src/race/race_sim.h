@@ -323,6 +323,17 @@ public:
 	/// GDScript: `debug_respawn_state(slot: int) -> PackedInt32Array`. Fall & Respawn state of a slot (story 051 part 2): state
 	/// (0 ACTIVE, 1 FALLING, 2 SINKING), out_ticks, immunity_ticks, air_ticks, wrapped_respawn_pending, respawn_count, repeat_sink.
 	PackedInt32Array debug_respawn_state(int64_t p_slot) const;
+	/// GDScript: `debug_probe_rays(slot: int) -> Dictionary`. Story 070 (AC2; owner scope change 2026-12-13): the ground rays the
+	/// slot's body cast in its last ray-casting step, read-only, exactly as KartBody::cast_rays cast them. Keys: "tick" (int, the
+	/// body tick that step published), "fresh" (bool, that tick is the body's current tick: the last step cast these rays),
+	/// "dir" (Vector3, -up at the cast), "max_dist" (float), "t" (float, the pose time passed to cast_ground), "origins"
+	/// (PackedVector3Array, one per ground probe), "hit" (PackedByteArray, cast_ground's return), "valid" (PackedByteArray,
+	/// the kart's use: a hit with a usable surface), "points" (PackedVector3Array, zero without a hit). Empty Dictionary for a
+	/// slot with no body or before its first cast. Allocates: tests only. Never changes the simulation.
+	/// Example (tests/ only):
+	///     var rays: Dictionary = sim.debug_probe_rays(0)
+	///     if rays.get("fresh", false): print(rays["origins"][0], rays["valid"][0])
+	Dictionary debug_probe_rays(int64_t p_slot) const;
 
 	RaceSim() = default;
 	~RaceSim();

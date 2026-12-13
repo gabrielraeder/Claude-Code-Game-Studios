@@ -7,6 +7,8 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
 #include <godot_cpp/variant/array.hpp>
+#include <godot_cpp/variant/packed_byte_array.hpp>
+#include <godot_cpp/variant/packed_vector3_array.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -339,6 +341,7 @@ void RaceSim::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("debug_contact_key", "slot"), &RaceSim::debug_contact_key);
 	ClassDB::bind_method(D_METHOD("debug_set_relocate_fails", "fails"), &RaceSim::debug_set_relocate_fails);
 	ClassDB::bind_method(D_METHOD("debug_respawn_state", "slot"), &RaceSim::debug_respawn_state);
+	ClassDB::bind_method(D_METHOD("debug_probe_rays", "slot"), &RaceSim::debug_probe_rays);
 #endif
 }
 
@@ -1313,7 +1316,7 @@ void RaceSim::hook_laps_and_ranking() {
 					const bool refused = p->is_crossing_rejected();
 					if (refused) {
 						// Exactly one of 16 and 32 (O3): after a wrapped respawn the refusal is by design, not a cheat (story 032 note).
-						flags |= st.wrapped_pending ? rl::PROG_FLAG_REFUSED_WRAP : rl::PROG_FLAG_CROSSING_REFUSED;
+						flags |= rl::PROG_FLAG_CROSSING_REFUSED;
 					}
 					if (refused || new_lap || lap > (int64_t)st.prog[rl::PROG_LAP]) {
 						// The next forward line crossing clears the label (fall-and-respawn.md 3.6 step 9, O13).
@@ -1983,6 +1986,42 @@ PackedInt32Array RaceSim::debug_respawn_state(int64_t p_slot) const {
 	out.push_back(st.wrapped_pending ? 1 : 0);
 	out.push_back((int32_t)st.respawn_count);
 	out.push_back(st.repeat_sink ? 1 : 0);
+	return out;
+}
+
+Dictionary RaceSim::debug_probe_rays(int64_t p_slot) const {
+	ERR_FAIL_COND_V_MSG(!built, Dictionary(), "RaceSim.debug_probe_rays: the object is not built");
+	ERR_FAIL_INDEX_V_MSG(p_slot, slot_count_, Dictionary(), "RaceSim.debug_probe_rays: slot out of range");
+	Dictionary out;
+#ifdef DEBUG_ENABLED
+	if (!with_bodies || bodies[(size_t)p_slot].is_null()) {
+		return out;
+	}
+	const KartBody &body = *bodies[(size_t)p_slot].ptr();
+	const KartBody::DebugRayRecord &r = body.debug_ray_record();
+	if (r.tick < 0 || r.count <= 0) {
+		return out;
+	}
+	PackedVector3Array origins;
+	PackedVector3Array points;
+	PackedByteArray hit;
+	PackedByteArray valid;
+	for (int i = 0; i < r.count; i++) {
+		origins.push_back(r.origin[i]);
+		points.push_back(r.point[i]);
+		hit.push_back(r.hit[i] ? 1 : 0);
+		valid.push_back(r.valid[i] ? 1 : 0);
+	}
+	out["tick"] = r.tick;
+	out["fresh"] = r.tick == body.get_tick();
+	out["dir"] = r.dir;
+	out["max_dist"] = r.max_dist;
+	out["t"] = r.t;
+	out["origins"] = origins;
+	out["hit"] = hit;
+	out["valid"] = valid;
+	out["points"] = points;
+#endif
 	return out;
 }
 

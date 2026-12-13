@@ -306,6 +306,28 @@ public:
 	void clear_events();
 	/// Rays that hit last tick.
 	int64_t get_ray_hit_count() const;
+#ifdef DEBUG_ENABLED
+	/// Story 070 (AC2; owner scope change 2026-12-13): the ground rays the last `cast_rays` cast, exactly as it cast them.
+	/// Debug DLL only. `cast_rays` writes it and nothing in the simulation reads it (a write-only record: no branch, no
+	/// allocation, fixed arrays). `tick` is the tick the casting step publishes (`get_tick()` right after that step); a step
+	/// that casts no rays (FROZEN) leaves the record as it was, so `tick` then trails `get_tick()`.
+	struct DebugRayRecord {
+		int64_t tick = -1;
+		int count = 0;
+		Vector3 dir;
+		double max_dist = 0.0;
+		double t = 0.0;
+		/// Per ray: the cast origin, the raw cast_ground result, the kart's own use of it (hit and a usable surface), the hit point
+		/// (zero without a hit).
+		Vector3 origin[dogworks::kart::MAX_RAYS];
+		bool hit[dogworks::kart::MAX_RAYS] = { false, false, false, false };
+		bool valid[dogworks::kart::MAX_RAYS] = { false, false, false, false };
+		Vector3 point[dogworks::kart::MAX_RAYS];
+	};
+	/// Not bound: read by `RaceSim::debug_probe_rays` (the bound seam). Example (C++, debug DLL):
+	///     const KartBody::DebugRayRecord &r = body->debug_ray_record();  // r.origin[0] is ray 0's cast origin
+	const DebugRayRecord &debug_ray_record() const { return debug_rays; }
+#endif
 	/// Microseconds spent inside the CollisionQuery calls since the last call of this method, then resets the sum to 0.
 	/// Not bound. RaceSim reads it once per body step to report collision as its own stage (story 012). Allocation-free.
 	double take_collision_usec() {
@@ -569,6 +591,10 @@ private:
 	int64_t events = 0;
 	int64_t tick = -1;
 	int ray_hits = 0;
+#ifdef DEBUG_ENABLED
+	/// Story 070: the write-only record of the last cast_rays (debug DLL only; see DebugRayRecord).
+	DebugRayRecord debug_rays;
+#endif
 	int wall_sweeps = 0;
 	int64_t wall_cap_hits = 0;
 	int64_t push_budget_stops = 0;

@@ -572,6 +572,14 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
 	const double max_dist = vehicle.probe_lift + vehicle.air_takeoff_gap + vehicle.ride_snap_margin;
 	const Vector3 dir = -up;
 	const int count = (int)vehicle.ground_probe_points.size();
+#ifdef DEBUG_ENABLED
+	// Story 070 (debug DLL only): the write-only ray record for RaceSim.debug_probe_rays; nothing in the step reads it.
+	debug_rays.tick = tick + 1;
+	debug_rays.count = count;
+	debug_rays.dir = dir;
+	debug_rays.max_dist = max_dist;
+	debug_rays.t = p_t;
+#endif
 	int valid = 0;
 	for (int i = 0; i < count; i++) {
 		const Vector3 point = position + p_pose.xform(vehicle.ground_probe_points[i]);
@@ -583,6 +591,12 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
 			hit = p_query.cast_ground(cursor, origin, dir, max_dist, p_t, hits[i]);
 		}
 		hit_valid[i] = hit && hits[i]->surface_id != dogworks::SURFACE_NONE;
+#ifdef DEBUG_ENABLED
+		debug_rays.origin[i] = origin;
+		debug_rays.hit[i] = hit;
+		debug_rays.valid[i] = hit_valid[i];
+		debug_rays.point[i] = hit ? hits[i]->point : Vector3();
+#endif
 		valid += hit_valid[i] ? 1 : 0;
 	}
 	return valid;
