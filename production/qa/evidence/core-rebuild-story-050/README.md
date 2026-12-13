@@ -336,7 +336,7 @@ Cost grows with the pair count (7.5x pairs, about 7x time). The 388.8 us maximum
 
 | Mutant | Change | Killed by (first failure lines in `*-failures.txt`) |
 |---|---|---|
-| M1 | `kart_contact_solver.h` default `broadphase = true` (the key cull shipped again), `M1-diff.txt` | unit: both new shipped-default cases (candidates 3 and 2, not 6 and 3); `test_shipped_contact_tests_all_66_pairs` (0 of 241 ticks with all 66 pairs); Castle: both grid-stretch cases (tick 180: 6 pairs tested, all-pairs 66), the corner sweep and the corner sites. Exits 100 / 100 / 100. |
+| M1 | `kart_contact_solver.h` default `broadphase = true` (the key cull shipped again), `M1-diff.txt` | unit: both new shipped-default cases (candidates 4 and 2, not 6 and 3); `test_shipped_contact_tests_all_66_pairs` (0 of 241 ticks with all 66 pairs); Castle: both grid-stretch cases (tick 180: 6 pairs tested, all-pairs 66), the corner sweep and the corner sites. Exits 100 / 100 / 100. |
 | M2 | `mark_all_pairs()` drops the remote-remote skip (`if (true)`), `M2-diff.txt` | `kart_contact_remote_test.gd` `test_pair_of_two_remote_karts_is_skipped` (exit 100); the local suite survives it (no remote karts), as expected. |
 
 After M1: restore build exit 0, `--check` exit 0 (`gates/build-native-check.txt`), sha256 lists of the kart sources equal
