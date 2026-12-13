@@ -1,4 +1,4 @@
-Reviewed-Content-Hash: native/src/race/race_sim.cpp fa52f9d223b60e98955d8e6240231fae967ed1e9
+Reviewed-Content-Hash: native/src/race/race_sim.cpp 1c2d373652eb6f2882f8ec84a38a6c0181bd3db7
 Reviewed-Content-Hash: native/src/race/race_sim.h ce1a018570e79181a141f196be10ca22665319d5
 Reviewed-Content-Hash: native/src/race/race_layout.h 7d30d24000b208e51d92e074aba32f0b34ce0837
 Reviewed-Content-Hash: tests/integration/race/castle_laps_respawn_test.gd d3c51df6fc7be1e4c1432d9cd3695bc68c19e13f

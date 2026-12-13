@@ -122,3 +122,7 @@ Gates (`castle/gates/exits.txt`, script `gates.sh`, one lock): parse 0; build_na
 Probes (`castle/probe/`): branch lines (`branch_sp.txt`: secret passage jams at look-ahead 10; look-ahead 5 under 12 m/s drives it), cut (`drive2_cut.txt`), edge drives (`drive2_edge.txt`), grid and roll-back (`drop.txt`), wall, ground and physical-openness surveys.
 
 Files: `tests/integration/race/castle_laps_respawn_test.gd`, `tests/integration/race/race_autopilot.gd` (`line_through`, open lines, per-sample `speed_cap`), `tools/bench_race_stage7.gd` (`--track=`).
+
+## Stamp note (coordinator, 2026-12-13)
+
+Commit 4adf674e captured story 051 mutant C2 (one line in `native/src/race/race_sim.cpp`, the wrapped-respawn refusal flag) from the shared tree while that mutant was applied; the working tree and the built DLL were the restored, correct code throughout the gate and drive runs. Commit 92f58728 put the line back in HEAD, and `stamp.txt` was re-hashed at that commit.

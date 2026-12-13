@@ -15,7 +15,7 @@ Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/bench/machi
 Reviewed-Content-Hash: native/src/kart/kart_body.h 1d239cbc8460b3955821cabcc43e008a7aaa56a8
 Reviewed-Content-Hash: native/src/kart/kart_body.cpp 248d9c9c8e1a48794117b961d5b25416c5d33db4
 Reviewed-Content-Hash: native/src/race/race_sim.h ce1a018570e79181a141f196be10ca22665319d5
-Reviewed-Content-Hash: native/src/race/race_sim.cpp fa52f9d223b60e98955d8e6240231fae967ed1e9
+Reviewed-Content-Hash: native/src/race/race_sim.cpp 1c2d373652eb6f2882f8ec84a38a6c0181bd3db7
 Reviewed-Content-Hash: tests/unit/race/race_sim_probe_rays_test.gd f5d6aaf5c55ad1489827a9863fd6c5c8d67f89ca
 Reviewed-Content-Hash: tests/unit/race/race_sim_factory_test.gd 823d03f53b3825d043a2c2fa7c1891629354f94f
 Reviewed-Content-Hash: tests/integration/collision/ground_probe_drive_record.gd 41db4eb7ac761edf35a1fc3ff424122b3e8e4b25

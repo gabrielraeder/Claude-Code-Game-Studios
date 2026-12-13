@@ -204,3 +204,7 @@ uncommitted AC2 files and story 051's uncommitted test edits in the shared tree 
 - `PORT=24690 tools/regression.sh` (`gates/regression.txt`): 10 PASS, trace capture (6 runs) PASS, **trace compare vs golden
   PASS** (the story-001 golden traces); the one FAIL is the expected Castle `track_check_mesh` mesh.slope route main
   sample 767 (exit 1). RESULT FAIL on that check only.
+
+## Stamp note (coordinator, 2026-12-13)
+
+Commit 4adf674e captured story 051 mutant C2 (one line in `native/src/race/race_sim.cpp`, the wrapped-respawn refusal flag) from the shared tree while that mutant was applied; the working tree and the built DLL were the restored, correct code throughout the gate and drive runs. Commit 92f58728 put the line back in HEAD, and `stamp.txt` was re-hashed at that commit.
