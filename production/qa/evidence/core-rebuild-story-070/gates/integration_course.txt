@@ -22,20 +22,16 @@ Session hook 'GdUnitHtmlTestReporter' installed.
 Session hook 'GdUnitXMLTestReporter' installed.
 Run Test Suite: res://tests/integration/course/course_progress_bench_test.gd
   res://tests/integration/course/course_progress_bench_test.gd > test_two_runs_give_identical_progress_traces STARTED
-  res://tests/integration/course/course_progress_bench_test.gd > test_two_runs_give_identical_progress_traces PASSED 76ms
+  res://tests/integration/course/course_progress_bench_test.gd > test_two_runs_give_identical_progress_traces PASSED 78ms
 
   res://tests/integration/course/course_progress_bench_test.gd > test_bench_in_a_running_tree_staggers_full_searches_under_a_gross_ceiling STARTED
-  res://tests/integration/course/course_progress_bench_test.gd > test_bench_in_a_running_tree_staggers_full_searches_under_a_gross_ceiling PASSED 9s 910ms
+  res://tests/integration/course/course_progress_bench_test.gd > test_bench_in_a_running_tree_staggers_full_searches_under_a_gross_ceiling PASSED 9s 897ms
 
   res://tests/integration/course/course_progress_bench_test.gd > test_fork_case_lane_reassignment_stays_under_the_gross_ceiling STARTED
-story 034 fork case: p95 24 us per tick (12 karts, 76-sector other lane)
-  res://tests/integration/course/course_progress_bench_test.gd > test_fork_case_lane_reassignment_stays_under_the_gross_ceiling PASSED 16ms
+story 034 fork case: p95 21 us per tick (12 karts, 76-sector other lane)
+  res://tests/integration/course/course_progress_bench_test.gd > test_fork_case_lane_reassignment_stays_under_the_gross_ceiling PASSED 14ms
 
-  course_progress_bench_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/course/course_progress_bench_test.gd:28
-Statistics: 3 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 45ms
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 10s 30ms
 
 
 Run Test Suite: res://tests/integration/course/course_sector_coverage_test.gd
@@ -146,7 +142,7 @@ TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender)
 TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
 TRACK_SECTOR RESULT PASS test_track 4636 samples; main metric 0.9342..1.0618 (bounds 0.9..1.1, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a); 322 main steps skipped in 4 sharp-corner windows (turn over 45.0 deg)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
 
-  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric PASSED 910ms
+  res://tests/integration/course/course_sector_coverage_test.gd > test_test_track_sectors_cover_the_road_and_course_distance_is_near_metric PASSED 819ms
 
   res://tests/integration/course/course_sector_coverage_test.gd > test_castle_circuit_sectors_cover_the_road_and_course_distance_is_near_metric STARTED
 track_sector_check --track=castle_circuit -> exit 0
@@ -568,7 +564,7 @@ TRACK_SECTOR I18 WARN route main line right at (-48.728, -8.954, 1.322) (Blender
 TRACK_SECTOR I18 WARN route main line right at (-48.232, -8.942, 1.266) (Blender): sector 200>201 edge ratio 1.7127 (over sector_edge_metric_warn 1.7)
 TRACK_SECTOR RESULT PASS castle_circuit 9387 samples; main metric 0.9847..1.0293 (bounds 0.9..1.1, along the authored line; 9 main samples located in main's lane at a fork); outside max 10.4785 m (max 10.5 m, legacy waiver; 52 edge samples off the road not tested for (a); 0 main steps skipped in 0 sharp-corner windows (turn over 45.0 deg)), grid 0.0000 m (max 0.5 m); main edge ratio max 45.7150 (warn over 1.7)
 
-  res://tests/integration/course/course_sector_coverage_test.gd > test_castle_circuit_sectors_cover_the_road_and_course_distance_is_near_metric PASSED 1s 281ms
+  res://tests/integration/course/course_sector_coverage_test.gd > test_castle_circuit_sectors_cover_the_road_and_course_distance_is_near_metric PASSED 1s 198ms
 
   res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet STARTED
 track_sector_check --track=test_track --limits=user://course_sector_coverage_control_limits.tres -> exit 1
@@ -712,7 +708,7 @@ TRACK_SECTOR I18 WARN route main line right at (7.000, -51.215, 0.500) (Blender)
 TRACK_SECTOR I18 WARN route main line right at (7.000, -50.715, 0.500) (Blender): sector 36>0 edge ratio 1.9993 (over sector_edge_metric_warn 1.7)
 TRACK_SECTOR RESULT FAIL test_track 4636 samples; main metric 0.9342..1.0618 (bounds 0.9999..1.0001, along the authored line; 0 main samples located in main's lane at a fork); outside max 0.0000 m (max 0.5 m; 146 edge samples off the road not tested for (a); 322 main steps skipped in 4 sharp-corner windows (turn over 45.0 deg)), grid 0.0000 m (max 0.5 m); main edge ratio max 4.0874 (warn over 1.7)
 
-  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet PASSED 816ms
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_fails_a_band_the_track_cannot_meet PASSED 830ms
 
   res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_refuses_limits_that_do_not_validate STARTED
 track_sector_check --track=test_track --limits=user://course_sector_coverage_control_limits.tres -> exit 2
@@ -720,64 +716,60 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
 TRACK_SECTOR RESULT FAIL usage: --limits user://course_sector_coverage_control_limits.tres does not validate: TrackImportLimits.sector_metric_min 1.0001 and sector_metric_max 1.1 must bracket 1
 
-  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_refuses_limits_that_do_not_validate PASSED 724ms
+  res://tests/integration/course/course_sector_coverage_test.gd > test_track_sector_check_refuses_limits_that_do_not_validate PASSED 730ms
 
-Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 3s 783ms
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 3s 630ms
 
 
 Run Test Suite: res://tests/integration/course/generator_course_equivalence_test.gd
   res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_builds_with_no_fail_or_not_assessed STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_builds_with_no_fail_or_not_assessed PASSED 11s 502ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_builds_with_no_fail_or_not_assessed PASSED 11s 334ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_key_gate_shares_the_main_key_group STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_key_gate_shares_the_main_key_group PASSED 11s 508ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_key_gate_shares_the_main_key_group PASSED 11s 363ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_gate_s_matches_the_frozen_linear_mapping STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_gate_s_matches_the_frozen_linear_mapping PASSED 11s 449ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_gate_s_matches_the_frozen_linear_mapping PASSED 11s 122ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_main_line_drive_follows_frozen_s STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_main_line_drive_follows_frozen_s PASSED 11s 528ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_main_line_drive_follows_frozen_s PASSED 16s 489ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s STARTED
 D5 merge sector: 29 ticks, metric [0.900, 1.100], linear branch r 0.8941 /m, worst excess -0.0139 m at tick 233 (46.67, 64.72): s 246.995, expected s 246.926, distance -201.467, gate 81 link 0, off course false, error 0.068 m, entry error 0.000 m, travelled 0.400 m, allowed 0.082 m; past the merge 32 ticks, worst 0.0000 m
 D3 branch drive: switch at tick 67 (101.34, 66.06): s 193.681, expected s 193.681, distance -255.094, gate 69 link 0, off course false, main outside 0.0615 m; overlap ticks 67
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s PASSED 11s 370ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_branch_drive_stays_on_main_in_the_overlap_then_follows_the_linear_branch_s PASSED 15s 719ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_native_fork_lanes_match_the_shared_fixture STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_native_fork_lanes_match_the_shared_fixture PASSED 18s 508ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_native_fork_lanes_match_the_shared_fixture PASSED 21s 765ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_build_with_no_fail_or_not_assessed STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_build_with_no_fail_or_not_assessed PASSED 40ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_build_with_no_fail_or_not_assessed PASSED 83ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override PASSED 20ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_at_head_dungeon_builds_with_lane_key_separation_passing_under_the_d14_override PASSED 21ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason STARTED
   res://tests/integration/course/generator_course_equivalence_test.gd > test_d14_checkpoint_override_row_lists_only_dungeon_indices_1_and_8_with_a_reason PASSED 10ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track PASSED 22s 625ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_fixture_course_is_byte_identical_with_and_without_the_checkpoint_override_for_an_unlisted_track PASSED 31s 465ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_solo_traces_within_the_recorded_tolerance STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_solo_traces_within_the_recorded_tolerance PASSED 34ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_solo_traces_within_the_recorded_tolerance PASSED 66ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_native_fork_lanes_match_the_shared_fixture STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_native_fork_lanes_match_the_shared_fixture PASSED 31ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_native_fork_lanes_match_the_shared_fixture PASSED 38ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_lap_counts_match_exactly STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_lap_counts_match_exactly PASSED 43ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_lap_counts_match_exactly PASSED 60ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged PASSED 9ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_first_corner_waiver_applies_only_to_the_listed_legacy_tracks_and_the_builder_default_is_unchanged PASSED 12ms
 
   res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_three_main_line_laps_give_laps_one_to_four STARTED
-  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_three_main_line_laps_give_laps_one_to_four PASSED 32ms
+  res://tests/integration/course/generator_course_equivalence_test.gd > test_real_tracks_three_main_line_laps_give_laps_one_to_four PASSED 49ms
 
-  generator_course_equivalence_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/course/generator_course_equivalence_test.gd:60
-Statistics: 15 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1min 38s 845ms
+Statistics: 15 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1min 59s 732ms
 
 
 Run Test Suite: res://tests/integration/course/mesh_track_check_cli_test.gd
@@ -825,7 +817,7 @@ WARN mesh.main_gate_gap gates 68 -> 0 50.0 m apart; the proposal asks for at mos
 PASS mesh.main_gate_turn 69 main gates, consecutive gates turn at most 11.4 deg (limit 45.0 deg)
 RESULT PASS: track_check_mesh cli_fixture, 36 PASS, 1 WARN, 0 NOT_ASSESSED, 0 FAIL
 
-  res://tests/integration/course/mesh_track_check_cli_test.gd > test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass PASSED 23s 192ms
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_clean_fixture_run_exits_0_with_a_stamp_and_result_pass PASSED 21s 263ms
 
   res://tests/integration/course/mesh_track_check_cli_test.gd > test_broken_copies_exit_1_with_result_fail STARTED
 track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --remove-gate=2 -> exit 1
@@ -915,7 +907,7 @@ WARN mesh.main_gate_gap gates 68 -> 0 50.0 m apart; the proposal asks for at mos
 PASS mesh.main_gate_turn 69 main gates, consecutive gates turn at most 11.4 deg (limit 45.0 deg)
 RESULT FAIL: track_check_mesh cli_fixture (copy: ledge main:10:0.6), 34 PASS, 2 WARN, 0 NOT_ASSESSED, 1 FAIL
 
-  res://tests/integration/course/mesh_track_check_cli_test.gd > test_broken_copies_exit_1_with_result_fail PASSED 32s 112ms
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_broken_copies_exit_1_with_result_fail PASSED 28s 495ms
 
   res://tests/integration/course/mesh_track_check_cli_test.gd > test_a_gate_the_track_lacks_exits_1 STARTED
 track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli --track=cli_fixture --remove-gate=999 -> exit 1
@@ -925,7 +917,7 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 FAIL input --remove-gate=999 names no gate
 RESULT FAIL: track_check_mesh cli_fixture (copy: gate 999 removed), 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
 
-  res://tests/integration/course/mesh_track_check_cli_test.gd > test_a_gate_the_track_lacks_exits_1 PASSED 12s 626ms
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_a_gate_the_track_lacks_exits_1 PASSED 11s 785ms
 
   res://tests/integration/course/mesh_track_check_cli_test.gd > test_bad_command_lines_exit_2_without_baking STARTED
 track_check_mesh --in=C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/track_check_mesh_cli -> exit 2
@@ -956,115 +948,111 @@ Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 FAIL input --ledge=main:ten:0.6: 'ten' is not a number (usage: -- --track=ID [--in=DIR] [--remove-gate=KK | --remove-gate-stripped=KK] [--ledge=ROUTE:ALONG:HEIGHT[:LENGTH]])
 RESULT FAIL: track_check_mesh cli_fixture, 0 PASS, 0 WARN, 0 NOT_ASSESSED, 1 FAIL
 
-  res://tests/integration/course/mesh_track_check_cli_test.gd > test_bad_command_lines_exit_2_without_baking PASSED 2s 157ms
+  res://tests/integration/course/mesh_track_check_cli_test.gd > test_bad_command_lines_exit_2_without_baking PASSED 2s 135ms
 
-Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1min 10s 128ms
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1min 3s 716ms
 
 
 Run Test Suite: res://tests/integration/course/mesh_track_check_test.gd
   res://tests/integration/course/mesh_track_check_test.gd > test_fixture_track_passes_with_builder_and_mesh_lines STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_track_passes_with_builder_and_mesh_lines PASSED 20s 474ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_track_passes_with_builder_and_mesh_lines PASSED 11s 343ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_step_up_rise_over_probe_lift_fails_and_names_the_sample STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_rise_over_probe_lift_fails_and_names_the_sample PASSED 10ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_rise_over_probe_lift_fails_and_names_the_sample PASSED 8ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_step_up_of_exactly_probe_lift_passes STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_of_exactly_probe_lift_passes PASSED 8ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_of_exactly_probe_lift_passes PASSED 6ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_step_up_road_verdict_is_the_config_key STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_road_verdict_is_the_config_key PASSED 13ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_road_verdict_is_the_config_key PASSED 8ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_step_up_limit_is_the_smallest_vehicle_probe_lift STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_limit_is_the_smallest_vehicle_probe_lift PASSED 13ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_step_up_limit_is_the_smallest_vehicle_probe_lift PASSED 9ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_not_assessed_without_a_slope_field STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_not_assessed_without_a_slope_field PASSED 12ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_not_assessed_without_a_slope_field PASSED 8ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_shipped_slope_field_is_picked_up_from_the_core_limits STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_shipped_slope_field_is_picked_up_from_the_core_limits PASSED 16ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_shipped_slope_field_is_picked_up_from_the_core_limits PASSED 9ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_slope_field_in_data_is_picked_up_and_checked STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_slope_field_in_data_is_picked_up_and_checked PASSED 20ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_field_in_data_is_picked_up_and_checked PASSED 12ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_measured_against_the_route_up STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_measured_against_the_route_up PASSED 21ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_slope_is_measured_against_the_route_up PASSED 12ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_steep_kerb_no_taller_than_probe_lift_passes_slope STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_steep_kerb_no_taller_than_probe_lift_passes_slope PASSED 7ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_steep_kerb_no_taller_than_probe_lift_passes_slope PASSED 6ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_steep_face_taller_than_probe_lift_fails_slope STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_steep_face_taller_than_probe_lift_fails_slope PASSED 7ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_steep_face_taller_than_probe_lift_fails_slope PASSED 5ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_parse_args_refuses_bad_values_and_unknown_flags STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_parse_args_refuses_bad_values_and_unknown_flags PASSED 6ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_parse_args_refuses_bad_values_and_unknown_flags PASSED 4ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_mover_hits_and_off_road_lanes_are_not_ground_samples STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_mover_hits_and_off_road_lanes_are_not_ground_samples PASSED 9ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_mover_hits_and_off_road_lanes_are_not_ground_samples PASSED 6ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_load_check_fails_on_gate_0_out_of_group_0 STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_load_check_fails_on_gate_0_out_of_group_0 PASSED 45s 137ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_load_check_fails_on_gate_0_out_of_group_0 PASSED 22s 26ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_span_next_and_hint_arrays_fail_on_inconsistent_tables STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_span_next_and_hint_arrays_fail_on_inconsistent_tables PASSED 22s 578ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_span_next_and_hint_arrays_fail_on_inconsistent_tables PASSED 11s 288ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_route_tables_fail_on_a_short_table STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_route_tables_fail_on_a_short_table PASSED 39s 341ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_route_tables_fail_on_a_short_table PASSED 23s 591ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_key_groups_warns_below_three_and_passes_at_three STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_key_groups_warns_below_three_and_passes_at_three PASSED 6ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_key_groups_warns_below_three_and_passes_at_three PASSED 4ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_warns_over_25_m STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_warns_over_25_m PASSED 8ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_warns_over_25_m PASSED 5ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_of_exactly_25_m_passes STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_of_exactly_25_m_passes PASSED 8ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_gap_of_exactly_25_m_passes PASSED 5ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_at_the_limit_passes_and_just_over_warns STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_at_the_limit_passes_and_just_over_warns PASSED 6ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_at_the_limit_passes_and_just_over_warns PASSED 5ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_warns_over_45_deg STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_warns_over_45_deg PASSED 6ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_turn_warns_over_45_deg PASSED 5ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_follows_main_at_a_fork STARTED
   res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_follows_main_at_a_fork PASSED 5ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_moves_forward_and_warns_when_short STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_moves_forward_and_warns_when_short PASSED 7ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_main_gate_chain_moves_forward_and_warns_when_short PASSED 5ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_fixture_removed_gate_copy_fails STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_removed_gate_copy_fails PASSED 12s 41ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_removed_gate_copy_fails PASSED 11s 611ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_fixture_stripped_gate_copy_passes_the_builder STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_stripped_gate_copy_passes_the_builder PASSED 11s 651ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_stripped_gate_copy_passes_the_builder PASSED 17s 119ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes PASSED 30s 824ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_fixture_ledge_copy_fails_step_up_and_a_low_ledge_passes PASSED 36s 496ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_castle_passes_every_builder_line_and_fails_only_the_drop_face_slope_in_fresh_retained_output STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_castle_passes_every_builder_line_and_fails_only_the_drop_face_slope_in_fresh_retained_output PASSED 15ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_castle_passes_every_builder_line_and_fails_only_the_drop_face_slope_in_fresh_retained_output PASSED 32ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output PASSED 13ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_dungeon_passes_every_builder_and_mesh_line_under_the_d14_checkpoint_override_in_fresh_retained_output PASSED 25ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs PASSED 31ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_real_track_broken_copies_fail_on_the_named_line_in_fresh_retained_outputs PASSED 69ms
 
   res://tests/integration/course/mesh_track_check_test.gd > test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines STARTED
-  res://tests/integration/course/mesh_track_check_test.gd > test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines PASSED 4ms
+  res://tests/integration/course/mesh_track_check_test.gd > test_regression_sh_runs_the_mesh_track_check_per_track_and_gates_builder_lines PASSED 5ms
 
-  mesh_track_check_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/course/mesh_track_check_test.gd:161
-Statistics: 30 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 3min 2s 520ms
+Statistics: 30 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2min 13s 923ms
 
 
-Overall Summary: 56 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+Overall Summary: 56 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
 Executed test suites: (5/5)
 Executed test cases : (56/56)
-Total execution time: 6min 5s 321ms
- Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2175/results.xml
-Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2175/index.html
-Exit code: 100
+Total execution time: 5min 31s 31ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2198/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2198/index.html
+Exit code: 0
 Run dispose test resources
-exit 100
+exit 0

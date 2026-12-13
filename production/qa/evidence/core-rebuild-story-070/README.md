@@ -44,12 +44,15 @@ Dungeon Depths has no package (story 061), so RaceMain cannot drive it.
 M1 (`mutation/`): classify drops `is_nan(single) or` (a no-hit single is no longer a miss). Killed: test_sweep_finds_a_planted_miss_at_its_origin, test_two_sweeps_give_identical_reports and test_driven_recorder_reports_the_planted_tick_slot_and_probe FAIL (m1_run.txt; its other failure is the stale-DLL guard);
 restored, cmp IDENTICAL, re-run passes (`m0_restored_run.txt`).
 
-## Gates (`gates/`, run 2026-12-13 at HEAD in `gates/head.txt`)
-- parse: exit 0 (3 files). core_greps: exit 0. native_exit_safety: PASS x2, exit 0.
-- **build_native --check: FAIL, stale DLL** (sources hash 69fea17d... vs DLL 04194442...). Not caused by this story (no native
-  file changed here): another agent's uncommitted, unbuilt edits to `native/src/kart/kart_contact_solver.cpp/.h` were in the
-  tree during the run. As a result every gdUnit suite's `before()` native guard reports 1 failure (unit, integration
-  collision/kart/course/race, and m0) - the stale-DLL guard, not a test result. The earlier run on a fresh DLL
-  (same files) passed 8/8 (scratchpad run1). **The gates must be re-run once that native work is built.**
-- unit.txt is trimmed (STARTED and PASSED lines removed, ANSI stripped; summary lines kept) to stay under 1 MB.
+## Gates (`gates/`, re-run 2026-12-13 04:38-04:52 by the coordinator at HEAD 25dd457b in `gates/head.txt`)
+The first gate run (03:3x) was invalid: story 050's unbuilt native edits were in the tree, so the stale-DLL guard failed in
+every suite. Those edits were built and committed (83af7b0d) and the gates below were re-run on the rebuilt DLL
+(`scratchpad/s070/gates2.sh`, inside the shared Godot lock). The tool and tests of this story are unchanged since b6359668.
+- parse: exit 0 (3 files, first run; files unchanged). build_native --check: exit 0. core_greps: exit 0. native_exit_safety: exit 0.
+- integration collision 23/0, kart 9/0, course 56/0, race 61 (55 run, 6 skipped: the OPEN cases of
+  `castle_laps_respawn_test.gd`, story 051's); unit 1652/0. Every suite exit 0.
+- unit.txt is trimmed to stay under 1 MB: first 60 lines, every test result line and suite statistics, last 80 lines
+  (full copy kept outside the repo).
+- Mutation M1 (above) ran in the first run: its kills are real (three named cases fail on the classify change); its
+  extra failure there was the stale-DLL guard.
 - regression.sh: not run (no src/ or native/ change in this story).

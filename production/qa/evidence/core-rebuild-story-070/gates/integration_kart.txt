@@ -23,53 +23,45 @@ Session hook 'GdUnitXMLTestReporter' installed.
 Run Test Suite: res://tests/integration/kart/kart_determinism_test.gd
   res://tests/integration/kart/kart_determinism_test.gd > test_offline_runs_are_bit_identical STARTED
 OFFLINE_STREAM_SHA256 4bc780125d2b43f49f3b0806a3729242f0d1ef5c05caa3d4ccb4ad99c14f5af6 bytes=518400
-  res://tests/integration/kart/kart_determinism_test.gd > test_offline_runs_are_bit_identical PASSED 183ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_runs_are_bit_identical PASSED 182ms
 
   res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_exercises_every_feature STARTED
-  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_exercises_every_feature PASSED 88ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_exercises_every_feature PASSED 85ms
 
   res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_rides_the_platform_and_drifts STARTED
-  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_rides_the_platform_and_drifts PASSED 97ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_offline_run_rides_the_platform_and_drifts PASSED 85ms
 
   res://tests/integration/kart/kart_determinism_test.gd > test_a_run_in_between_does_not_change_a_rerun STARTED
-  res://tests/integration/kart/kart_determinism_test.gd > test_a_run_in_between_does_not_change_a_rerun PASSED 328ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_a_run_in_between_does_not_change_a_rerun PASSED 331ms
 
   res://tests/integration/kart/kart_determinism_test.gd > test_host_with_bots_runs_are_bit_identical STARTED
   res://tests/integration/kart/kart_determinism_test.gd > test_host_with_bots_runs_are_bit_identical PASSED 170ms
 
   res://tests/integration/kart/kart_determinism_test.gd > test_host_with_a_remote_kart_runs_are_bit_identical STARTED
-  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_a_remote_kart_runs_are_bit_identical PASSED 186ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_host_with_a_remote_kart_runs_are_bit_identical PASSED 179ms
 
   res://tests/integration/kart/kart_determinism_test.gd > test_client_replaying_recorded_remote_events_is_bit_identical STARTED
-  res://tests/integration/kart/kart_determinism_test.gd > test_client_replaying_recorded_remote_events_is_bit_identical PASSED 248ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_client_replaying_recorded_remote_events_is_bit_identical PASSED 258ms
 
   res://tests/integration/kart/kart_determinism_test.gd > test_replayed_events_change_the_client_stream STARTED
-  res://tests/integration/kart/kart_determinism_test.gd > test_replayed_events_change_the_client_stream PASSED 260ms
+  res://tests/integration/kart/kart_determinism_test.gd > test_replayed_events_change_the_client_stream PASSED 252ms
 
-  kart_determinism_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/kart/kart_determinism_test.gd:127
-Statistics: 8 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 688ms
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 670ms
 
 
 Run Test Suite: res://tests/integration/kart/race_sim_air_surface_carry_test.gd
   res://tests/integration/kart/race_sim_air_surface_carry_test.gd > test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing STARTED
-  res://tests/integration/kart/race_sim_air_surface_carry_test.gd > test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing PASSED 16ms
+  res://tests/integration/kart/race_sim_air_surface_carry_test.gd > test_slick_tail_survives_a_jump_and_runs_its_road_ticks_after_landing PASSED 12ms
 
-  race_sim_air_surface_carry_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/kart/race_sim_air_surface_carry_test.gd:31
-Statistics: 1 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 58ms
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 49ms
 
 
-Overall Summary: 9 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+Overall Summary: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
 Executed test suites: (2/2)
 Executed test cases : (9/9)
-Total execution time: 1s 746ms
- Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2174/results.xml
-Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2174/index.html
-Exit code: 100
+Total execution time: 1s 719ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2197/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2197/index.html
+Exit code: 0
 Run dispose test resources
-exit 100
+exit 0

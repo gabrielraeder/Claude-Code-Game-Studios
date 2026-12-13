@@ -22,7 +22,7 @@ Session hook 'GdUnitHtmlTestReporter' installed.
 Session hook 'GdUnitXMLTestReporter' installed.
 Run Test Suite: res://tests/integration/race/castle_circuit_laps_test.gd
   res://tests/integration/race/castle_circuit_laps_test.gd > test_castle_profile_and_the_main_stretch_exist STARTED
-  res://tests/integration/race/castle_circuit_laps_test.gd > test_castle_profile_and_the_main_stretch_exist PASSED 171ms
+  res://tests/integration/race/castle_circuit_laps_test.gd > test_castle_profile_and_the_main_stretch_exist PASSED 205ms
 
   res://tests/integration/race/castle_circuit_laps_test.gd > test_autopiloted_karts_complete_castle_laps_through_the_moved_slope_stretch STARTED
 CASTLE069_TRACE tick=600 slot 0 at (54.89, 1.40, 73.57) main sample 121 speed 26.00 lap 1; slot 1 at (56.80, 1.45, 71.58) main sample 118 speed 26.00 lap 1
@@ -35,7 +35,7 @@ CASTLE069_TRACE tick=4200 slot 0 at (72.77, 6.41, 183.87) main sample 466 speed 
 CASTLE069_TRACE tick=4800 slot 0 at (-112.30, 8.00, 179.52) main sample 721 speed 26.00 lap 2; slot 1 at (-113.86, 7.99, 176.22) main sample 724 speed 26.00 lap 2
 CASTLE069_TRACE tick=5400 slot 0 at (-20.33, 5.91, 81.15) main sample 967 speed 26.00 lap 2; slot 1 at (-20.15, 5.82, 78.40) main sample 970 speed 26.00 lap 2
 CASTLE069_END mirrored=false ticks=5842 laps=[[0, 1, 2, 3], [0, 1, 2, 3]] stretch_laps=[{ 1: true, 2: true }, { 1: true, 2: true }] drop=[0.00000524520874, 0.00000524520874] slot 0 at (12.02, 0.27, -0.08) main sample 3 speed 26.00 lap 3; slot 1 at (9.31, 0.23, -0.07) main sample 1146 speed 26.00 lap 3
-  res://tests/integration/race/castle_circuit_laps_test.gd > test_autopiloted_karts_complete_castle_laps_through_the_moved_slope_stretch PASSED 402ms
+  res://tests/integration/race/castle_circuit_laps_test.gd > test_autopiloted_karts_complete_castle_laps_through_the_moved_slope_stretch PASSED 494ms
 
   res://tests/integration/race/castle_circuit_laps_test.gd > test_mirrored_autopiloted_karts_complete_castle_laps STARTED
 CASTLE069_TRACE tick=600 slot 0 at (-54.89, 1.40, 73.57) main sample 121 speed 26.00 lap 1; slot 1 at (-56.80, 1.45, 71.58) main sample 118 speed 26.00 lap 1
@@ -48,19 +48,15 @@ CASTLE069_TRACE tick=4200 slot 0 at (-72.77, 6.41, 183.87) main sample 466 speed
 CASTLE069_TRACE tick=4800 slot 0 at (112.30, 8.00, 179.52) main sample 721 speed 26.00 lap 2; slot 1 at (113.86, 7.99, 176.22) main sample 724 speed 26.00 lap 2
 CASTLE069_TRACE tick=5400 slot 0 at (20.33, 5.91, 81.16) main sample 967 speed 26.00 lap 2; slot 1 at (20.15, 5.82, 78.38) main sample 970 speed 26.00 lap 2
 CASTLE069_END mirrored=true ticks=5841 laps=[[0, 1, 2, 3], [0, 1, 2, 3]] stretch_laps=[{ 1: true, 2: true }, { 1: true, 2: true }] drop=[0.00000524520874, 0.00000524520874] slot 0 at (-11.93, 0.27, -0.04) main sample 3 speed 26.00 lap 3; slot 1 at (-9.07, 0.23, -0.09) main sample 1146 speed 26.00 lap 3
-  res://tests/integration/race/castle_circuit_laps_test.gd > test_mirrored_autopiloted_karts_complete_castle_laps PASSED 433ms
+  res://tests/integration/race/castle_circuit_laps_test.gd > test_mirrored_autopiloted_karts_complete_castle_laps PASSED 506ms
 
-  castle_circuit_laps_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/race/castle_circuit_laps_test.gd:38
-Statistics: 3 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 1s 101ms
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 425ms
 
 
 Run Test Suite: res://tests/integration/race/castle_laps_respawn_test.gd
   res://tests/integration/race/castle_laps_respawn_test.gd > test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance STARTED
 RACE051_LAPS track=test_track mirrored=false laps=[0, 1, 2, 3, 4] ticks=5301 drop=0.000000
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance PASSED 237ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_autopilot_three_laps_gives_laps_1_to_4_no_rejection_and_non_decreasing_distance PASSED 255ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_each_shortcut_driven_by_a_scripted_line_counts_the_lap STARTED
   res://tests/integration/race/castle_laps_respawn_test.gd > test_each_shortcut_driven_by_a_scripted_line_counts_the_lap PASSED 0ms
@@ -92,10 +88,10 @@ RACE051_LAPS track=test_track mirrored=false laps=[0, 1, 2, 3, 4] ticks=5301 dro
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged STARTED
 RACE051_LAPS track=test_track mirrored=true laps=[0, 1, 2, 3, 4] ticks=5301 drop=0.000000
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged PASSED 233ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_autopilot_passes_ac10_and_leaves_the_cached_course_byte_for_byte_unchanged PASSED 459ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_run_really_drives_the_reflected_line STARTED
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_run_really_drives_the_reflected_line PASSED 108ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_run_really_drives_the_reflected_line PASSED 236ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_shortcut_counts_the_lap STARTED
   res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_shortcut_counts_the_lap PASSED 0ms
@@ -112,63 +108,63 @@ RACE051_LAPS track=test_track mirrored=true laps=[0, 1, 2, 3, 4] ticks=5301 drop
 
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_ranking_orders_the_twelve_karts_every_tick STARTED
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_ranking_orders_the_twelve_karts_every_tick PASSED 117ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_ranking_orders_the_twelve_karts_every_tick PASSED 240ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_remote_slot_lap_comes_from_its_drawn_pose_progress_and_ranks_by_it STARTED
 RACE051_REMOTE track=test_track remote_laps=[0, 1, 2] ticks=1208 remote_distance=718.836609 local_lap=1 local_distance=376.639496
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_remote_slot_lap_comes_from_its_drawn_pose_progress_and_ranks_by_it PASSED 56ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_remote_slot_lap_comes_from_its_drawn_pose_progress_and_ranks_by_it PASSED 103ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_higher_lap_ranks_first_when_its_distance_is_smaller STARTED
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_higher_lap_ranks_first_when_its_distance_is_smaller PASSED 24ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_higher_lap_ranks_first_when_its_distance_is_smaller PASSED 36ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_course_race_of_thirteen_slots_is_refused STARTED
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_course_race_of_thirteen_slots_is_refused PASSED 58ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_course_race_of_thirteen_slots_is_refused PASSED 138ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_race_logic_stage_p95_stays_under_the_gross_ceiling STARTED
 RACE051_STAGE7 ticks=600 p95_us=0.80
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_race_logic_stage_p95_stays_under_the_gross_ceiling PASSED 120ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_race_logic_stage_p95_stays_under_the_gross_ceiling PASSED 242ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag STARTED
 RACE051_FALL mirror=false override={  } fall_at=366 respawn_at=414
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag PASSED 65ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_off_each_open_edge_respawns_at_the_last_safe_gate_with_the_teleport_flag PASSED 151ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn STARTED
 RACE051_FALL mirror=true override={  } fall_at=352 respawn_at=400
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn PASSED 62ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_mirrored_off_edge_respawns_at_the_mirrored_safe_gate_respawn PASSED 174ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_airtime_off_course_over_fall_respawn_time_starts_the_fall STARTED
 RACE051_FALL mirror=false override={ "fall_respawn_depth": 1000.0 } fall_at=408 respawn_at=456
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_airtime_off_course_over_fall_respawn_time_starts_the_fall PASSED 64ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_airtime_off_course_over_fall_respawn_time_starts_the_fall PASSED 166ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_depth_trigger_runs_only_off_course STARTED
 RACE051_DEPTH placed_at=210 fall_at=241 deep_on_course_ticks=30
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_depth_trigger_runs_only_off_course PASSED 45ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_depth_trigger_runs_only_off_course PASSED 111ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport STARTED
 RACE051_FALL mirror=false override={ "fall_floor_y": -1000.0 } fall_at=366 respawn_at=414
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport PASSED 62ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_falling_kart_is_frozen_with_zero_motion_and_drops_without_teleport PASSED 161ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_kart_already_below_fall_floor_y_holds_its_height_while_falling STARTED
 RACE051_FALL mirror=false override={  } fall_at=366 respawn_at=414
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_kart_already_below_fall_floor_y_holds_its_height_while_falling PASSED 58ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_kart_already_below_fall_floor_y_holds_its_height_while_falling PASSED 174ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn STARTED
 RACE051_FALL mirror=false override={  } fall_at=366 respawn_at=414
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn PASSED 61ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_immunity_counts_down_from_respawn_immunity_time_after_a_respawn PASSED 168ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_prog_flag_bits_are_one_tick_edges STARTED
 RACE051_FALL mirror=false override={  } fall_at=366 respawn_at=414
 RACE051_FINISH laps=1 finish_at=1977 ticks=4978 end_speed=0.000000
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_prog_flag_bits_are_one_tick_edges PASSED 391ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_prog_flag_bits_are_one_tick_edges PASSED 907ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop STARTED
 RACE051_FINISH laps=0 finish_at=6962 ticks=9963 end_speed=0.000000
 RACE051_COAST finish_at=6962 stopped_at=7274
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop PASSED 605ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_four_lap_finish_sets_finish_tick_clears_input_and_coasts_to_a_stop PASSED 1s 545ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap STARTED
 RACE051_RANK ticks=3770 laps=2/3 finish=1976/-1 ranks=0/1
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap PASSED 183ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_finished_kart_ranks_by_finish_tick_ahead_of_an_unfinished_kart_on_a_higher_lap PASSED 555ms
 
   res://tests/integration/race/castle_laps_respawn_test.gd > test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key STARTED
 ERROR: RaceSim.configure_respawn: missing key 'fall_respawn_time'
@@ -381,37 +377,33 @@ ERROR: RaceSim.configure_laps: 'lap_count' is 255, must be 1..254
        [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
        [16] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
        [17] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
-  res://tests/integration/race/castle_laps_respawn_test.gd > test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key PASSED 60ms
+  res://tests/integration/race/castle_laps_respawn_test.gd > test_bad_configure_respawn_and_configure_laps_are_refused_naming_the_key PASSED 193ms
 
-  castle_laps_respawn_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/race/castle_laps_respawn_test.gd:64
-Statistics: 25 test cases | 0 errors | 1 failures | 0 flaky | 6 skipped | 0 orphans | FAILED 3s 564ms
+Statistics: 25 test cases | 0 errors | 0 failures | 0 flaky | 6 skipped | 0 orphans | PASSED 7s 337ms
 
 
 Run Test Suite: res://tests/integration/race/castle_race_tick_order_test.gd
   res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order STARTED
 RACE050_CASTLE_ORDER mirrored=false ticks=421 go_tick=180 lap_length=1145.875 gained=[48.2423372268677, 46.0486755371094, 49.756628036499] idle_gained=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.00002288818359, -0.00002288818359]
-  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order PASSED 170ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order PASSED 512ms
 
   res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order STARTED
 RACE050_CASTLE_ORDER mirrored=true ticks=421 go_tick=180 lap_length=1145.875 gained=[52.9829912185669, 50.2467346191406, 53.9083232879639] idle_gained=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.00002288818359, -0.00002288818359]
-  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order PASSED 174ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_twelve_kart_race_runs_every_tick_in_the_adr_0003_v4_stage_order PASSED 358ms
 
   res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_two_headless_runs_with_same_inputs_and_seed_give_identical_traces STARTED
 RACE050_CASTLE_TRACE_SHA256 1059fe95ae86bb4265a4588ba6e11f1d2584b07e6eeb51e42109fdd2d291e5c7
-  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_two_headless_runs_with_same_inputs_and_seed_give_identical_traces PASSED 316ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_two_headless_runs_with_same_inputs_and_seed_give_identical_traces PASSED 757ms
 
   res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_contact_tests_every_pair_on_the_grid_stretch STARTED
 RACE050_CASTLE_CONTACT mirrored=false hits=614 candidates=15906 ticks_with_all_66_pairs=241
 RACE050_CASTLE_CONTACT_DEBUG_CULL mirrored=false candidates=4716 (counter-evidence: the old cull on the same inputs; shipped 15906)
-  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_contact_tests_every_pair_on_the_grid_stretch PASSED 436ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_contact_tests_every_pair_on_the_grid_stretch PASSED 1s 196ms
 
   res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_contact_tests_every_pair_on_the_grid_stretch STARTED
 RACE050_CASTLE_CONTACT mirrored=true hits=614 candidates=15906 ticks_with_all_66_pairs=241
 RACE050_CASTLE_CONTACT_DEBUG_CULL mirrored=true candidates=4716 (counter-evidence: the old cull on the same inputs; shipped 15906)
-  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_contact_tests_every_pair_on_the_grid_stretch PASSED 478ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_mirrored_contact_tests_every_pair_on_the_grid_stretch PASSED 1s 58ms
 
   res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_touch STARTED
 RACE050_CORNER_SWEEP points=104412 off_course=2921 pairs=6359837 misses=78286 miss_points=5383 miss_sites=12 max_dkey=28.248 window=4.700 reach=2.700 max_dy=1.200 lap=1145.875 along=0.50 lateral=0.50 lift=0.50
@@ -3433,7 +3425,7 @@ RACE050_CORNER_MISS rank=2997 gate=32/224 a=(22.440, 0.500, 113.555) key_a=173.4
 RACE050_CORNER_MISS rank=2998 gate=137/138 a=(-106.855, 6.022, 166.147) key_a=737.975 b=(-105.128, 5.892, 164.114) key_b=745.279 dist=2.668 dkey=7.304 window=4.700
 RACE050_CORNER_MISS rank=2999 gate=139/138 a=(-102.659, 5.893, 162.682) key_a=753.497 b=(-104.558, 5.763, 164.253) key_b=746.199 dist=2.465 dkey=7.298 window=4.700
 RACE050_CORNER_PLACED miss_sites=12 placed_pairs=9 no_pair_0.3m_inside_reach=3 rounds=[tick 181 placed=6 candidates=66 hits=6; tick 182 placed=3 candidates=66 hits=3]
-  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_touch PASSED 8s 236ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_touch PASSED 17s 85ms
 
   res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_corner_sites_shipped_contact_matches_all_pairs STARTED
 RACE050_CORNER_RUNTIME site=0 gate=234 a=(63.141, 0.559, 141.104) b=(65.156, 0.555, 142.378) dist=2.384 sweep_dkey=28.158 runtime_dkey=28.475 window=4.700 shipped_hits=2 all_pairs_hits=2 old_cull_hits=0 ticks(shipped/all_pairs/old_cull)=181:1/1/0,182:1/1/0
@@ -3441,111 +3433,103 @@ RACE050_CORNER_RUNTIME site=1 gate=131 a=(-92.749, 8.500, 188.372) b=(-91.904, 8
 RACE050_CORNER_RUNTIME site=2 gate=249 a=(-86.249, 8.500, 176.289) b=(-85.006, 8.500, 174.549) dist=2.138 sweep_dkey=24.672 runtime_dkey=24.271 window=4.700 shipped_hits=2 all_pairs_hits=2 old_cull_hits=0 ticks(shipped/all_pairs/old_cull)=185:1/1/0,186:1/1/0
 RACE050_CORNER_RUNTIME site=3 gate=53 a=(71.478, 0.545, 142.575) b=(69.116, 0.549, 142.239) dist=2.386 sweep_dkey=25.896 runtime_dkey=26.251 window=4.700 shipped_hits=1 all_pairs_hits=1 old_cull_hits=0 ticks(shipped/all_pairs/old_cull)=187:1/1/0,188:0/0/0
 RACE050_CORNER_RUNTIME site=4 gate=31 a=(28.144, 0.500, 111.395) b=(28.451, 0.500, 113.760) dist=2.385 sweep_dkey=14.136 runtime_dkey=13.549 window=4.700 shipped_hits=2 all_pairs_hits=2 old_cull_hits=0 ticks(shipped/all_pairs/old_cull)=189:1/1/0,190:1/1/0
-  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_corner_sites_shipped_contact_matches_all_pairs PASSED 464ms
+  res://tests/integration/race/castle_race_tick_order_test.gd > test_castle_corner_sites_shipped_contact_matches_all_pairs PASSED 927ms
 
-  castle_race_tick_order_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/race/castle_race_tick_order_test.gd:52
-Statistics: 7 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 10s 549ms
+Statistics: 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 22s 562ms
 
 
 Run Test Suite: res://tests/integration/race/race_tick_order_test.gd
   res://tests/integration/race/race_tick_order_test.gd > test_one_tick_runs_the_adr_0003_v4_stage_order STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_one_tick_runs_the_adr_0003_v4_stage_order PASSED 42ms
+  res://tests/integration/race/race_tick_order_test.gd > test_one_tick_runs_the_adr_0003_v4_stage_order PASSED 111ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_on_the_course_grid_poses STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_on_the_course_grid_poses PASSED 48ms
+  res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_on_the_course_grid_poses PASSED 89ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_accelerate_pressed_just_before_go_gives_level_3 STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_pressed_just_before_go_gives_level_3 PASSED 46ms
+  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_pressed_just_before_go_gives_level_3 PASSED 45ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_press_at_the_perfect_window_edge_gives_level_3_and_one_tick_earlier_level_2 STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_press_at_the_perfect_window_edge_gives_level_3_and_one_tick_earlier_level_2 PASSED 90ms
+  res://tests/integration/race/race_tick_order_test.gd > test_press_at_the_perfect_window_edge_gives_level_3_and_one_tick_earlier_level_2 PASSED 112ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_accelerate_held_through_the_countdown_stalls STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_held_through_the_countdown_stalls PASSED 45ms
+  res://tests/integration/race/race_tick_order_test.gd > test_accelerate_held_through_the_countdown_stalls PASSED 58ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_two_headless_runs_with_same_inputs_and_seed_give_identical_traces STARTED
 RACE050_TRACE_SHA256 6840f9b854073e9776bbd5102c39450e86a819decd61e617ba1bc9328cd6fbe6
-  res://tests/integration/race/race_tick_order_test.gd > test_two_headless_runs_with_same_inputs_and_seed_give_identical_traces PASSED 105ms
+  res://tests/integration/race/race_tick_order_test.gd > test_two_headless_runs_with_same_inputs_and_seed_give_identical_traces PASSED 143ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_half_second_hitch_catches_up_on_synced_time STARTED
 RACE050_HITCH_0_5S frames_to_level=15
-  res://tests/integration/race/race_tick_order_test.gd > test_half_second_hitch_catches_up_on_synced_time PASSED 53ms
+  res://tests/integration/race/race_tick_order_test.gd > test_half_second_hitch_catches_up_on_synced_time PASSED 51ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_hitch_beyond_resync_jumps_with_the_teleport_flag STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_hitch_beyond_resync_jumps_with_the_teleport_flag PASSED 48ms
+  res://tests/integration/race/race_tick_order_test.gd > test_hitch_beyond_resync_jumps_with_the_teleport_flag PASSED 49ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_progress_runs_before_contact_and_feeds_its_key STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_progress_runs_before_contact_and_feeds_its_key PASSED 48ms
+  res://tests/integration/race/race_tick_order_test.gd > test_progress_runs_before_contact_and_feeds_its_key PASSED 50ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_broadphase_wraps_at_the_course_lap_length STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_broadphase_wraps_at_the_course_lap_length PASSED 46ms
+  res://tests/integration/race/race_tick_order_test.gd > test_broadphase_wraps_at_the_course_lap_length PASSED 43ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_shipped_contact_tests_all_66_pairs STARTED
 RACE050_CONTACT hits=1278 candidates=15906 ticks_with_all_66_pairs=241 of 241
 RACE050_CONTACT_DEBUG_CULL candidates=7990 hits=1278 (counter-evidence: the old course-distance cull on the same inputs; shipped 15906)
-  res://tests/integration/race/race_tick_order_test.gd > test_shipped_contact_tests_all_66_pairs PASSED 186ms
+  res://tests/integration/race/race_tick_order_test.gd > test_shipped_contact_tests_all_66_pairs PASSED 225ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_self_crossing_course_tests_every_pair STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_self_crossing_course_tests_every_pair PASSED 114ms
+  res://tests/integration/race/race_tick_order_test.gd > test_self_crossing_course_tests_every_pair PASSED 197ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_flips_the_wobble_sign STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_flips_the_wobble_sign PASSED 131ms
+  res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_flips_the_wobble_sign PASSED 93ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_drive_state_carries_the_flipped_wobble_sign STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_drive_state_carries_the_flipped_wobble_sign PASSED 97ms
+  res://tests/integration/race/race_tick_order_test.gd > test_mirrored_race_drive_state_carries_the_flipped_wobble_sign PASSED 80ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance PASSED 62ms
+  res://tests/integration/race/race_tick_order_test.gd > test_off_course_slot_is_unkeyed_and_on_course_slot_keeps_its_distance PASSED 55ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_remote_broadphase_key_is_the_drawn_pose_course_distance STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_remote_broadphase_key_is_the_drawn_pose_course_distance PASSED 52ms
+  res://tests/integration/race/race_tick_order_test.gd > test_remote_broadphase_key_is_the_drawn_pose_course_distance PASSED 57ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_off_course_remote_is_unkeyed STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_off_course_remote_is_unkeyed PASSED 51ms
+  res://tests/integration/race/race_tick_order_test.gd > test_off_course_remote_is_unkeyed PASSED 50ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_remote_teleport_relocates_its_progress STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_remote_teleport_relocates_its_progress PASSED 51ms
+  res://tests/integration/race/race_tick_order_test.gd > test_remote_teleport_relocates_its_progress PASSED 48ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_start_level_at_each_window_edge STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_start_level_at_each_window_edge PASSED 224ms
+  res://tests/integration/race/race_tick_order_test.gd > test_start_level_at_each_window_edge PASSED 221ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_press_released_before_go_gives_level_0 STARTED
   res://tests/integration/race/race_tick_order_test.gd > test_press_released_before_go_gives_level_0 PASSED 46ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_last_press_counts STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_last_press_counts PASSED 44ms
+  res://tests/integration/race/race_tick_order_test.gd > test_last_press_counts PASSED 52ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_no_kart_moves_before_go_with_throttle_and_steer_held STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_no_kart_moves_before_go_with_throttle_and_steer_held PASSED 81ms
+  res://tests/integration/race/race_tick_order_test.gd > test_no_kart_moves_before_go_with_throttle_and_steer_held PASSED 48ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_with_the_grid_heading STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_with_the_grid_heading PASSED 94ms
+  res://tests/integration/race/race_tick_order_test.gd > test_twelve_karts_spawn_with_the_grid_heading PASSED 46ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_contact_key_is_this_ticks_progress_distance_while_moving STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_contact_key_is_this_ticks_progress_distance_while_moving PASSED 122ms
+  res://tests/integration/race/race_tick_order_test.gd > test_contact_key_is_this_ticks_progress_distance_while_moving PASSED 51ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_resync_drop_window_starts_after_the_skipped_ticks STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_resync_drop_window_starts_after_the_skipped_ticks PASSED 247ms
+  res://tests/integration/race/race_tick_order_test.gd > test_resync_drop_window_starts_after_the_skipped_ticks PASSED 106ms
 
   res://tests/integration/race/race_tick_order_test.gd > test_failed_relocate_in_place_leaves_the_slot_unkeyed_until_a_search_succeeds STARTED
-  res://tests/integration/race/race_tick_order_test.gd > test_failed_relocate_in_place_leaves_the_slot_unkeyed_until_a_search_succeeds PASSED 83ms
+  res://tests/integration/race/race_tick_order_test.gd > test_failed_relocate_in_place_leaves_the_slot_unkeyed_until_a_search_succeeds PASSED 53ms
 
-  race_tick_order_test > finalize()  Report:
-  Expecting:
- must be empty but was
- 'stale native DLL: sources hash 69fea17d407f3027bc737b48ab70e23f5e28f8bac2e724df111e46c3bacc4ef8 but the loaded DLL says 04194442d86ad1fa7d9bc7d5896003f2e752c4777e1290988fee5843a6b84210; run tools/build_native.sh'	at 'before' in res://tests/integration/race/race_tick_order_test.gd:93
-Statistics: 26 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 2s 901ms
+Statistics: 26 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 3s 263ms
 
 
-Overall Summary: 61 test cases | 0 errors | 4 failures | 0 flaky | 6 skipped | 0 orphans |
+Overall Summary: 61 test cases | 0 errors | 0 failures | 0 flaky | 6 skipped | 0 orphans |
 Executed test suites: (4/4)
 Executed test cases : (55/61), 6 skipped
-Total execution time: 18s 115ms
- Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2176/results.xml
-Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2176/index.html
-Exit code: 100
+Total execution time: 34s 587ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2199/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2199/index.html
+Exit code: 0
 Run dispose test resources
-exit 100
+exit 0
