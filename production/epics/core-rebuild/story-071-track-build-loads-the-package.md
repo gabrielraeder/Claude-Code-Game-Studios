@@ -1,12 +1,12 @@
 # Story 071: Pipeline: track_build.sh loads the package it builds
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-11
+> **Last Updated**: 2026-12-13
 
 ## Context
 

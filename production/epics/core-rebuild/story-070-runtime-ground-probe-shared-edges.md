@@ -1,12 +1,12 @@
 # Story 070: Engine: run-time ground probe on shared deck edges (cast_ground measurement)
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-10
+> **Last Updated**: 2026-12-13
 
 ## Context
 
