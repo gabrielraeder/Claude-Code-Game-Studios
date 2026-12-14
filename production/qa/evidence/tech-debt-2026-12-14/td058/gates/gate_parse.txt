@@ -1,0 +1,5 @@
+bash -n tools/track_build.sh exit 0
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://tests/integration/pipeline/track_build_load_test.gd
+parse tests/integration/pipeline/track_build_load_test.gd exit 0

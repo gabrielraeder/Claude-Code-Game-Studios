@@ -1,0 +1,6 @@
+lock taken 09:02:39
+done 09:14:59
+restored originals: cmp identical
+ M .godot/global_script_class_cache.cfg
+ M tools/parity/parity_config.json
+lock released 09:15:00

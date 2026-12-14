@@ -1,0 +1,6 @@
+121,122c121,122
+< 	run_limited export "$L.export.log" "$BLENDER" --background --factory-startup --python-exit-code 1 "$BLEND" --python "$PROJECT/tools/blender/export_track.py" -- --out "$GLB"
+< 	rc=$STEP_RC
+---
+> 	"$BLENDER" --background --factory-startup --python-exit-code 1 "$BLEND" --python "$PROJECT/tools/blender/export_track.py" -- --out "$GLB" > "$L.export.log" 2>&1
+> 	rc=$?

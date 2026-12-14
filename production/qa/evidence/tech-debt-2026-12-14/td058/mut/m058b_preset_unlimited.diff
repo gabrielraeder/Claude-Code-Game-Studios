@@ -1,0 +1,4 @@
+131c131
+< run_limited preset "$L.preset.log" "$GODOT" --headless --path "$PROJECT" -s res://tools/track_import_preset.gd -- --track="$ID"
+---
+> "$GODOT" --headless --path "$PROJECT" -s res://tools/track_import_preset.gd -- --track="$ID" > "$L.preset.log" 2>&1

@@ -1,0 +1,118 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+== track_check: Dungeon Depths (dungeon_depths) ==
+PASS (1) loop closure and length (950-1100 m): length 1095.6 m, closure gap 0.010 m, 876 samples, 9 checkpoints
+PASS (1) no wall fold (bend radius minus inner wall offset > 0 everywhere): smallest margin 2.7 m at s 414
+PASS (1) branch hall_left sane: s 214..294 (80 m of main), branch 87 m, progress ratio 0.92, half width 3.40..3.40 m
+PASS (1) branch hall_right sane: s 214..294 (80 m of main), branch 82 m, progress ratio 0.98, half width 3.40..3.40 m
+PASS (1) branch mine_rail sane: s 486..623 (137 m of main), branch 82 m, progress ratio 1.67, half width 3.25..3.25 m
+PASS (1) branch lava_gap sane: s 819..1014 (195 m of main), branch 168 m, progress ratio 1.16, half width 3.50..3.50 m
+PASS (9) grid zone >= 18 m wide: narrowest grid width 18.0 m over the last 52 m and the line
+PASS (9) pinches present (<= 10 m) and plazas wide: narrowest main road 6.8 m at s 214, widest 24.0 m at s 334
+PASS (9) no width jump (half width changes <= 0.35 m per m): steepest 0.302 m/m at s 444 (wall fold covered by (1))
+PASS (2) start straight (grid run-up >= last row + 10 m, >= 15 m ahead): 143 m straight behind the line, 16 m ahead, half width at the line 9.0 m
+PASS (2) 12 grid slots fit with margin and no overlap: 12 slots, min wall margin 6.55 m, min body gap 3.30 m, last row 46 m behind the line
+     (3) main line wall-hit hot spots (20 m buckets, >= 8 hits): s120:11 s0:10
+     (3) main line: finished=true lap times [39.07, 38.40, 38.35], wall hits 30 (hard 3), max_speed 35.1, max jump ratio 2.02, pads 9, sinks 0
+PASS (3) main line completes 3 laps within the walls: laps [39.07, 38.40, 38.35], max excess over a wall -1.000 m, sinks 0
+     (4) hall_left wall-hit hot spots (20 m buckets, >= 8 hits): s120:9 s200:23 s580:10 s0:10 s180:10 s560:10
+     (4) hall_left: finished=true lap times [39.30, 38.50, 38.50], wall hits 80 (hard 5), max_speed 35.1, max jump ratio 2.02, pads 9, sinks 0
+PASS (10) lane split hall_left: autopilot completes 3 laps in the other lane, one lap each: ticks in the lane 581, refused line crossings 0, laps started 3
+PASS (10) lane split hall_left: progress monotonic (no jump), no shortcut (lap within 0.5 s of main): largest ds/moved 2.02, violations 0, lane flying lap 38.50 s vs main lane 38.37 s
+     (4) hall_right wall-hit hot spots (20 m buckets, >= 8 hits): s120:11 s580:10 s0:9
+     (4) hall_right: finished=true lap times [39.30, 38.55, 38.55], wall hits 36 (hard 6), max_speed 35.1, max jump ratio 2.03, pads 9, sinks 0
+PASS (10) lane split hall_right: autopilot completes 3 laps in the other lane, one lap each: ticks in the lane 536, refused line crossings 0, laps started 3
+PASS (10) lane split hall_right: progress monotonic (no jump), no shortcut (lap within 0.5 s of main): largest ds/moved 2.03, violations 0, lane flying lap 38.55 s vs main lane 38.37 s
+     (4) mine_rail wall-hit hot spots (20 m buckets, >= 8 hits): s120:11 s740:30 s0:10
+     (4) mine_rail: finished=true lap times [37.73, 37.10, 37.10], wall hits 53 (hard 2), max_speed 35.1, max jump ratio 2.04, pads 9, sinks 0
+     (info) careful no-drift line via mine_rail: finished=true flying lap 38.52 s, wall hits 0, hard 0, sinks 0
+PASS (4) mine_rail: 3 laps, exactly one lap each, branch driven, never in the water: ticks on branch 486, rejected line crossings 0, sinks 0
+PASS (4) mine_rail faster than main line when driven well: best line drift: flying lap 37.10 s vs main 38.37 s, saving 1.27 s
+PASS (5) sloppy driver (full throttle, no drift, straight at the entrance) via mine_rail does not beat the main line: sloppy flying lap 38.52 s vs main 38.37 s (good run 37.10 s), wall hits 0, hard hits 0, sinks 0
+     (4) lava_gap wall-hit hot spots (20 m buckets, >= 8 hits): s120:9 s0:10
+     (4) lava_gap: finished=true lap times [37.72, 37.13, 37.08], wall hits 24 (hard 5), max_speed 35.1, max jump ratio 2.02, pads 9, sinks 0
+     (info) careful no-drift line via lava_gap: finished=true flying lap 37.80 s, wall hits 15, hard 0, sinks 0
+PASS (4) lava_gap: 3 laps, exactly one lap each, branch driven, never in the water: ticks on branch 843, rejected line crossings 0, sinks 0
+PASS (4) lava_gap faster than main line when driven well: best line drift: flying lap 37.11 s vs main 38.37 s, saving 1.27 s
+PASS (5) sloppy driver (full throttle, no drift, straight at the entrance) via lava_gap does not beat the main line: sloppy flying lap 39.81 s vs main 38.37 s (good run 37.11 s), wall hits 28, hard hits 3, sinks 0
+PASS (6) track_s never jumps more than 2x the distance moved (incl. branch entry/exit): 5 runs (main + each branch), largest ds/moved 2.04, violations 0
+PASS (7) 200 infield starts, straight at random headings for 10 s: no lap, never outside the corridors: laps gained 0, escapes 0, worst excess over wall -1.000 m, refused line crossings 71
+PASS (8) reversing over the line gives no extra lap: lap after crossing 1, after reversing 0, after crossing again 1, lap_started events [1], completed laps 0
+PASS (8) crossing the line without the checkpoints is not a lap: lap 1, refused crossings 1, checkpoints passed 0 of 9
+PASS (8) a full lap counts exactly once: lap 2, completed laps 1, refused crossings 0
+PASS (11) open edges: every reachable off-road point there is water: 1859 sample points, 0 dry (last at (0.0, 0.0))
+PASS (11) kart steered off the moat edge sinks, respawns after 1.0 s on the road (not in a wall, not in water): sinks 1, respawns 1, sink durations [1.00], bad respawn points 0, first respawn at s 374.6
+PASS (11) no respawn loop, no lap gained, race still finishes: re-sinks within 3 s of a respawn 0, laps [41.95, 38.35, 38.42], total 118.72 s vs clean 115.82 s, refused crossings 0
+[bot] PLAN kart=1 name=Careful lap=-1 seed=0 take=hall_left
+[bot] PLAN kart=1 name=Careful lap=0 seed=0 take=hall_right,mine_rail
+[bot] BRANCH kart=1 name=Careful lap=0 id=hall_right ev=enter planned=1
+[bot] BRANCH kart=1 name=Careful lap=0 id=mine_rail ev=enter planned=1
+[bot] LAP kart=1 name=Careful lap=1 time=41.57 t=42.60
+[bot] PLAN kart=1 name=Careful lap=1 seed=0 take=hall_left,mine_rail
+[bot] BRANCH kart=1 name=Careful lap=1 id=hall_left ev=enter planned=1
+[bot] BRANCH kart=1 name=Careful lap=1 id=mine_rail ev=enter planned=1
+[bot] LAP kart=1 name=Careful lap=2 time=40.73 t=83.33
+[bot] PLAN kart=1 name=Careful lap=2 seed=0 take=mine_rail
+[bot] BRANCH kart=1 name=Careful lap=2 id=mine_rail ev=enter planned=1
+PASS (11) main-line autopilot and BotDriver never fall in over 3 laps: autopilot sinks 0, BotDriver sinks 0 (laps [41.57, 40.73, 40.97])
+PASS (15) speed gate 24.0 m/s on lava_gap: at 27.0 m/s crosses; at 23.5 and 18.0 m/s sinks: fast: sinks 0, crossed true; 23.5 m/s: sinks 1; 18.0 m/s: sinks 1
+PASS (15) after sinking in the gap the kart respawns on the main road, safe, once, with immunity: sinks 1, respawns 1, safe true, road -1 (main = -1), immune true, sink time 1.00 s
+PASS (12) boost pads trigger on the main line and the lap is faster with them: pads hit 9 over 3 laps (3 pads, 0.8 s boost each), flying lap 38.37 s with pads vs 41.69 s without (3.32 s gained)
+PASS (13) corner count 14-16 (doc ~15): 15 corners (17 arcs): 90 R 91 deg R18 @12; S/chicane LR @53; S/chicane LR @124; sweeper L 43 deg R26 @185; kink R 17 deg R106 @236; sweeper L 60 deg R62 @323; hairpin R 170 deg R16 @408; kink L 10 deg R84 @466; 90 R 91 deg R15 @491; hairpin L 169 deg R13 @533; 90 R 91 deg R15 @586; sweeper R 44 deg R33 @626; kink L 39 deg R20 @706; kink R 38 deg R21 @752; 90 R 91 deg R20 @916
+INFO (13) autopilot flying lap vs doc target 45-50 s: 38.37 s over 1096 m (average 28.5 m/s; doc assumed 20-23 m/s)
+PASS (14) mine_rail driven well saves roughly the doc's time (1.0-3.0 s): saving 1.27 s per lap; sloppy run loses 0.14 s (sinks 0)
+PASS (14) lava_gap driven well saves roughly the doc's time (1.0-3.0 s): saving 1.27 s per lap; sloppy run loses 1.43 s (sinks 0)
+PASS (16) grounded karts never below the road surface (min clearance >= -0.05 m): 15 runs, min clearance -0.035 m (autopilot main s=532.3 road -1)
+PASS (16) every jump lands on the road: 9 landings over those runs, 0 off the road or in a hazard
+PASS (16) progress continuous and checkpoints in order on every run (levels never mixed): track_s jumps 0, refused line crossings 0
+PASS (16) grades within 12 % and banks within 15 degrees: max grade 6.7 % (road -1 at 718 m), max bank -12.0 deg (road -1 at 25 m)
+PASS (16) a query at a road's own height finds that level (stacked roads never mixed): 2277 samples, 0 found another level
+PASS (16) no road deck cuts through another (overlaps are junctions at one level or crossovers): 2277 samples, 0 cuts, 0 samples over a road below (crossovers)
+PASS (17) mover burst_shore_a: schedule consistent: 
+     (17) burst_shore_a: blocked 23.7 % of the time (scan 24.0 %), longest closed 1.80 s, longest open 5.70 s, period 7.5 s
+PASS (17) burst_shore_a never blocks the main road: 0 of 450 samples with a gate blocking the main road
+PASS (17) mover burst_shore_b: schedule consistent: 
+     (17) burst_shore_b: blocked 23.7 % of the time (scan 24.0 %), longest closed 1.80 s, longest open 5.70 s, period 7.5 s
+PASS (17) burst_shore_b never blocks the main road: 0 of 450 samples with a gate blocking the main road
+PASS (17) mover burst_bridge: schedule consistent: 
+     (17) burst_bridge: blocked 23.7 % of the time (scan 24.0 %), longest closed 1.80 s, longest open 5.70 s, period 7.5 s
+PASS (17) burst_bridge never blocks the main road: 0 of 450 samples with a gate blocking the main road
+PASS (17) mover mine_cart: schedule consistent: 
+     (17) mine_cart: blocked 100.0 % of the time (scan 100.0 %), longest closed 0.00 s, longest open 0.00 s, period 14.0 s
+PASS (17) mine_cart never blocks the main road: 0 of 841 samples with a gate blocking the main road
+PASS (17) mine_cart rolls on its road, its body inside the road surface: run 32.1..49.9 of 82.0 m, body out by 0.00 m
+PASS (17) mine_cart never reaches the main road: hit circle 1.27 m clear of the main road
+     (17) mine_cart: hit circle at least 1.27 m clear of the main road's curb
+     (17) rolling bodies: 841 cross-sections, narrowest free gap 3.30 m (t=0.00 mine_cart at 32.1 m)
+PASS (17) rolling bodies always leave a free lane (gap >= min_free_gap): 0 of 841 cross-sections narrower
+     (17) burst_shore_a: on main s 341.4..349.4, covers up to 4.20 m of the road, blocked 23.7 % of the time
+PASS (17) burst_shore_a reaches onto the road but not across it: covers 4.20 m
+     (17) burst_shore_b: on main s 370.9..378.9, covers up to 4.30 m of the road, blocked 23.7 % of the time
+PASS (17) burst_shore_b reaches onto the road but not across it: covers 4.30 m
+     (17) burst_bridge: on main s 679.9..685.9, covers up to 3.40 m of the road, blocked 23.7 % of the time
+PASS (17) burst_bridge reaches onto the road but not across it: covers 3.40 m
+     (17) lava bursts: at most 1 up at once, narrowest free gap 6.70 m (t=5.60 at s 681.9)
+PASS (17) lava bursts always leave a free lane (gap >= min_free_gap): 0 sets of bursts up together leave a narrower gap
+PASS (18) cave_rubble_in (rubble) lies off every road deck (no zone blocks a road): 126 samples, 0 on a road deck
+PASS (18) cave_rubble_in touches the road only where the road has a wall opening: 9 open edges, 0 not at an opening, 5 fence edges
+PASS (18) cave_rubble_in: the fences close the rest (40 starts inside, full throttle, random heading, 6 s): back on the road 38, escapes 0, sinks 0
+PASS (18) cave_rubble_out (rubble) lies off every road deck (no zone blocks a road): 63 samples, 0 on a road deck
+PASS (18) cave_rubble_out touches the road only where the road has a wall opening: 7 open edges, 0 not at an opening, 4 fence edges
+PASS (18) cave_rubble_out: the fences close the rest (40 starts inside, full throttle, random heading, 6 s): back on the road 40, escapes 0, sinks 0
+PASS (18) cinder_cut (sand) lies off every road deck (no zone blocks a road): 463 samples, 0 on a road deck
+PASS (18) cinder_cut touches the road only where the road has a wall opening: 25 open edges, 0 not at an opening, 1 fence edges
+PASS (18) cinder_cut: the fences close the rest (40 starts inside, full throttle, random heading, 6 s): back on the road 38, escapes 0, sinks 0
+PASS (18) cistern_slime (slick) lies on the road: 65 samples, 0 off the road
+PASS (18) cistern_slime leaves a clean line (>= 3.0 m of road, or the other lane of a split): s 51.4..67.5, narrowest free road 6.3 m, 0 samples beside another lane
+[auto] CUT start s=897.3 lat=0.5 goal_s=977.8
+[auto] CUT done s=970.9 lat=4.1
+[auto] CUT start s=897.3 lat=0.5 goal_s=977.8
+[auto] CUT done s=970.9 lat=3.2
+     (18) cinder_cut boost-cut s 897.2->977.8: lap 1 road 41.30 / cut 42.10 unboosted (no boost from 10 m before); road 40.75 / cut 40.50 with a 1.6 s boost; zone ticks 117 / 47, max speed in the zone 24.4 / 33.0 m/s
+PASS (18) cinder_cut: the cut is driven and never sinks: ticks in the zone 117 / 47, sinks 0 / 0
+PASS (18) cinder_cut pays only with a boost (unboosted cut >= road, boosted cut < boosted road): unboosted +0.80 s, boosted -0.25 s (cut minus road)
+== ALL PASS ==
+WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

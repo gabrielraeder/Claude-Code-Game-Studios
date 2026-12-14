@@ -1,0 +1,116 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+== track_check: Castle Circuit (castle_circuit) ==
+PASS (1) loop closure and length (1000-1200 m): length 1145.3 m, closure gap 0.010 m, 916 samples, 9 checkpoints
+PASS (1) no wall fold (bend radius minus inner wall offset > 0 everywhere): smallest margin 1.9 m at s 1081
+PASS (1) branch village_lane sane: s 517..620 (102 m of main), branch 102 m, progress ratio 1.00, half width 3.40..5.50 m
+PASS (1) branch drawbridge sane: s 155..317 (161 m of main), branch 117 m, progress ratio 1.38, half width 2.50..2.50 m
+PASS (1) branch secret_passage sane: s 698..793 (95 m of main), branch 52 m, progress ratio 1.84, half width 2.25..2.25 m
+PASS (9) grid zone >= 18 m wide: narrowest grid width 19.0 m over the last 52 m and the line
+PASS (9) pinches present (<= 10 m) and plazas wide: narrowest main road 6.8 m at s 546, widest 23.0 m at s 672
+PASS (9) no width jump (half width changes <= 0.35 m per m): steepest 0.302 m/m at s 762 (wall fold covered by (1))
+PASS (2) start straight (grid run-up >= last row + 10 m, >= 15 m ahead): 59 m straight behind the line, 23 m ahead, half width at the line 9.5 m
+PASS (2) 12 grid slots fit with margin and no overlap: 12 slots, min wall margin 7.15 m, min body gap 3.30 m, last row 46 m behind the line
+     (3) main line wall-hit hot spots (20 m buckets, >= 8 hits): s280:15 s460:16 s760:50
+     (3) main line: finished=true lap times [40.90, 40.38, 40.38], wall hits 93 (hard 9), max_speed 35.1, max jump ratio 2.02, pads 3, sinks 0
+PASS (3) main line completes 3 laps within the walls: laps [40.90, 40.38, 40.38], max excess over a wall -1.000 m, sinks 0
+     (4) village_lane wall-hit hot spots (20 m buckets, >= 8 hits): s280:15 s460:16 s760:49
+     (4) village_lane: finished=true lap times [40.40, 39.88, 39.88], wall hits 89 (hard 6), max_speed 35.1, max jump ratio 2.02, pads 3, sinks 0
+PASS (10) lane split village_lane: autopilot completes 3 laps in the other lane, one lap each: ticks in the lane 627, refused line crossings 0, laps started 3
+PASS (10) lane split village_lane: progress monotonic (no jump), no shortcut (lap within 0.5 s of main): largest ds/moved 2.02, violations 0, lane flying lap 39.88 s vs main lane 40.38 s
+     (4) drawbridge wall-hit hot spots (20 m buckets, >= 8 hits): s460:12 s760:50
+     (4) drawbridge: finished=true lap times [39.82, 39.37, 39.37], wall hits 82 (hard 6), max_speed 35.1, max jump ratio 2.03, pads 6, sinks 0
+     (info) careful no-drift line via drawbridge: finished=true flying lap 39.93 s, wall hits 16, hard 0, sinks 0
+PASS (4) drawbridge: 3 laps, exactly one lap each, branch driven, never in the water: ticks on branch 720, rejected line crossings 0, sinks 0
+PASS (4) drawbridge faster than main line when driven well: best line drift: flying lap 39.37 s vs main 40.38 s, saving 1.02 s
+PASS (5) sloppy driver (full throttle, no drift, straight at the entrance) via drawbridge does not beat the main line: sloppy flying lap 41.42 s vs main 40.38 s (good run 39.37 s), wall hits 3, hard hits 0, sinks 0
+     (4) secret_passage wall-hit hot spots (20 m buckets, >= 8 hits): s280:15 s460:16 s720:18
+     (4) secret_passage: finished=true lap times [39.50, 38.90, 38.80], wall hits 75 (hard 16), max_speed 35.1, max jump ratio 2.05, pads 6, sinks 0
+     (info) careful no-drift line via secret_passage: finished=true flying lap 40.07 s, wall hits 71, hard 3, sinks 0
+PASS (4) secret_passage: 3 laps, exactly one lap each, branch driven, never in the water: ticks on branch 226, rejected line crossings 0, sinks 0
+PASS (4) secret_passage faster than main line when driven well: best line drift: flying lap 38.85 s vs main 40.38 s, saving 1.53 s
+PASS (5) sloppy driver (full throttle, no drift, straight at the entrance) via secret_passage does not beat the main line: sloppy flying lap 42.06 s vs main 40.38 s (good run 38.85 s), wall hits 113, hard hits 0, sinks 0
+PASS (6) track_s never jumps more than 2x the distance moved (incl. branch entry/exit): 4 runs (main + each branch), largest ds/moved 2.05, violations 0
+PASS (7) 200 infield starts, straight at random headings for 10 s: no lap, never outside the corridors: laps gained 0, escapes 0, worst excess over wall -0.999 m, refused line crossings 57
+PASS (8) reversing over the line gives no extra lap: lap after crossing 1, after reversing 0, after crossing again 1, lap_started events [1], completed laps 0
+PASS (8) crossing the line without the checkpoints is not a lap: lap 1, refused crossings 1, checkpoints passed 0 of 9
+PASS (8) a full lap counts exactly once: lap 2, completed laps 1, refused crossings 0
+PASS (11) open edges: every reachable off-road point there is water: 4195 sample points, 0 dry (last at (0.0, 0.0))
+PASS (11) kart steered off the moat edge sinks, respawns after 1.0 s on the road (not in a wall, not in water): sinks 1, respawns 1, sink durations [1.00], bad respawn points 0, first respawn at s 224.2
+PASS (11) no respawn loop, no lap gained, race still finishes: re-sinks within 3 s of a respawn 0, laps [43.05, 40.38, 40.38], total 123.82 s vs clean 121.67 s, refused crossings 0
+[bot] PLAN kart=1 name=Careful lap=-1 seed=0 take=village_lane
+[bot] PLAN kart=1 name=Careful lap=0 seed=0 take=village_lane,secret_passage
+[bot] BRANCH kart=1 name=Careful lap=0 id=village_lane ev=enter planned=1
+[bot] BRANCH kart=1 name=Careful lap=0 id=secret_passage ev=miss
+[bot] LAP kart=1 name=Careful lap=1 time=44.25 t=45.28
+[bot] PLAN kart=1 name=Careful lap=1 seed=0 take=village_lane,secret_passage
+[bot] BRANCH kart=1 name=Careful lap=1 id=village_lane ev=enter planned=1
+[bot] BRANCH kart=1 name=Careful lap=1 id=secret_passage ev=miss
+[bot] LAP kart=1 name=Careful lap=2 time=44.28 t=89.57
+[bot] PLAN kart=1 name=Careful lap=2 seed=0 take=
+PASS (11) main-line autopilot and BotDriver never fall in over 3 laps: autopilot sinks 0, BotDriver sinks 0 (laps [44.25, 44.28, 43.25])
+PASS (12) boost pads trigger on the main line and the lap is faster with them: pads hit 3 over 3 laps (4 pads, 1.1 s boost each), flying lap 40.38 s with pads vs 43.75 s without (3.37 s gained)
+PASS (13) corner count 12-15 (doc ~13): 13 corners (15 arcs): sweeper R 130 deg R37 @18; kink R 9 deg R139 @133; sweeper L 156 deg R30 @166; 90 R 100 deg R15 @286; spiral L 278 deg R15 @339; S/chicane LR @461; 90 R 77 deg R19 @625; hairpin R 168 deg R14 @726; S/chicane LR @778; 90 L 157 deg R15 @819; kink R 19 deg R159 @920; 90 L 87 deg R18 @994; hairpin R 169 deg R13 @1045
+INFO-OUTSIDE-TARGET (13) autopilot flying lap vs doc target 45-50 s: 40.38 s over 1145 m (average 28.4 m/s; doc assumed 20-23 m/s)
+PASS (14) drawbridge driven well saves roughly the doc's time (1.0-3.0 s): saving 1.02 s per lap; sloppy run loses 1.04 s (sinks 0)
+PASS (14) secret_passage driven well saves roughly the doc's time (1.0-3.0 s): saving 1.53 s per lap; sloppy run loses 1.67 s (sinks 0)
+PASS (16) grounded karts never below the road surface (min clearance >= -0.05 m): 13 runs, min clearance -0.042 m (autopilot secret_passage s=725.8 road -1)
+PASS (16) every jump lands on the road: 39 landings over those runs, 0 off the road or in a hazard
+PASS (16) progress continuous and checkpoints in order on every run (levels never mixed): track_s jumps 0, refused line crossings 0
+PASS (16) grades within 12 % and banks within 15 degrees: max grade 8.7 % (road -1 at 359 m), max bank 15.0 deg (road -1 at 375 m)
+PASS (16) a query at a road's own height finds that level (stacked roads never mixed): 2130 samples, 0 found another level
+PASS (16) no road deck cuts through another (overlaps are junctions at one level or crossovers): 2130 samples, 0 cuts, 16 samples over a road below (crossovers)
+PASS (16) the Barbican Spiral crossover exists (samples over a road below > 0, none mixed): 16 samples over a road below, 0 mixed
+PASS (17) mover drawbridge_deck: schedule consistent: 
+     (17) drawbridge_deck: blocked 43.0 % of the time (scan 43.0 %), longest closed 8.65 s, longest open 11.40 s, period 20.0 s
+PASS (17) drawbridge_deck never blocks the main road: 0 of 1201 samples with a gate blocking the main road
+PASS (17) drawbridge_deck open at least 40 % and closed at least 20 % of the time: open 57.0 %, closed 43.0 %
+PASS (17) drawbridge_deck deck lies on its branch and inside it: deck 65.1..83.1 of 117.1 m
+PASS (17) mover portcullis: schedule consistent: 
+     (17) portcullis: blocked 29.5 % of the time (scan 29.4 %), longest closed 5.90 s, longest open 14.15 s, period 20.0 s
+PASS (17) portcullis never blocks the main road: 0 of 1201 samples with a gate blocking the main road
+PASS (17) portcullis open at least 40 % and closed at least 20 % of the time: open 70.5 %, closed 29.5 %
+PASS (17) portcullis deck lies on its branch and inside it: deck 19.1..19.7 of 51.7 m
+     (17) portcullis vs drawbridge_deck: closed together 0.00 s, shortest time between one closing and the other 2.75 s
+PASS (17) portcullis and drawbridge_deck are never closed at the same time: 0 samples with both closed
+PASS (17) mover barrel_0: schedule consistent: 
+     (17) barrel_0: blocked 83.2 % of the time (scan 83.3 %), longest closed 8.35 s, longest open 1.70 s, period 10.0 s
+PASS (17) barrel_0 never blocks the main road: 0 of 600 samples with a gate blocking the main road
+PASS (17) barrel_0 rolls on its road, its body inside the road surface: run 446.4..514.5 of 1145.3 m, body out by 0.00 m
+PASS (17) mover barrel_1: schedule consistent: 
+     (17) barrel_1: blocked 83.2 % of the time (scan 83.0 %), longest closed 8.30 s, longest open 1.70 s, period 10.0 s
+PASS (17) barrel_1 never blocks the main road: 0 of 600 samples with a gate blocking the main road
+PASS (17) barrel_1 rolls on its road, its body inside the road surface: run 446.4..514.5 of 1145.3 m, body out by 0.00 m
+PASS (17) mover barrel_2: schedule consistent: 
+     (17) barrel_2: blocked 83.2 % of the time (scan 83.5 %), longest closed 8.35 s, longest open 1.65 s, period 10.0 s
+PASS (17) barrel_2 never blocks the main road: 0 of 600 samples with a gate blocking the main road
+PASS (17) barrel_2 rolls on its road, its body inside the road surface: run 446.4..514.5 of 1145.3 m, body out by 0.00 m
+     (17) rolling bodies: 1499 cross-sections, narrowest free gap 4.10 m (t=0.00 barrel_2 at 506.4 m)
+PASS (17) rolling bodies always leave a free lane (gap >= min_free_gap): 0 of 1499 cross-sections narrower
+PASS (18) tourney_turf (grass) lies off every road deck (no zone blocks a road): 466 samples, 0 on a road deck
+PASS (18) tourney_turf touches the road only where the road has a wall opening: 27 open edges, 0 not at an opening, 1 fence edges
+PASS (18) tourney_turf: the fences close the rest (40 starts inside, full throttle, random heading, 6 s): back on the road 39, escapes 0, sinks 0
+PASS (18) kennel_yard (mud) lies off every road deck (no zone blocks a road): 202 samples, 0 on a road deck
+PASS (18) kennel_yard touches the road only where the road has a wall opening: 10 open edges, 0 not at an opening, 8 fence edges
+PASS (18) kennel_yard: the fences close the rest (40 starts inside, full throttle, random heading, 6 s): back on the road 33, escapes 0, sinks 0
+PASS (18) moat_shallows (shallows) lies off every road deck (no zone blocks a road): 270 samples, 0 on a road deck
+PASS (18) moat_shallows touches the road only where the road has a wall opening: 41 open edges, 0 not at an opening, 267 fence edges
+PASS (18) moat_shallows: the fences close the rest (40 starts inside, full throttle, random heading, 6 s): back on the road 40, escapes 0, sinks 0
+PASS (18) ale_spill (slick) lies on the road: 35 samples, 0 off the road
+PASS (18) ale_spill leaves a clean line (>= 3.0 m of road, or the other lane of a split): s 575.7..584.7, narrowest free road -1.0 m, 10 samples beside another lane
+[auto] CUT start s=24.5 lat=5.9 goal_s=110.4
+[auto] CUT done s=105.3 lat=6.2
+[auto] CUT start s=24.7 lat=5.9 goal_s=110.4
+[auto] CUT done s=104.3 lat=5.5
+     (18) tourney_turf boost-cut s 24.5->110.4: lap 1 road 44.40 / cut 45.05 unboosted (no boost from 10 m before); road 43.38 / cut 43.00 with a 1.6 s boost; zone ticks 197 / 83, max speed in the zone 24.4 / 33.0 m/s
+PASS (18) tourney_turf: the cut is driven and never sinks: ticks in the zone 197 / 83, sinks 0 / 0
+PASS (18) tourney_turf pays only with a boost (unboosted cut >= road, boosted cut < boosted road): unboosted +0.65 s, boosted -0.38 s (cut minus road)
+[auto] CUT start s=171.5 lat=-5.7 goal_s=290.6
+[auto] CUT done s=283.5 lat=-2.5
+     (18) moat_shallows route s 171.3->290.6 (drawbridge held up): lap 1 44.28 s vs road 43.67 s, zone ticks 193, max speed in the zone 33.0 m/s, sinks 0
+PASS (18) moat_shallows is passable with the drawbridge up (driven across, no sink): finished true, sinks 0, ticks in the zone 193
+== ALL PASS ==
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
