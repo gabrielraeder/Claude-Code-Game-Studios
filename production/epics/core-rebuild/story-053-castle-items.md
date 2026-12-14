@@ -30,7 +30,7 @@
 
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
-- [ ] **Boxes and routes.** Items run in `src/gameplay/items/` on `CourseData` item-box poses and item routes, with no `src/legacy` reference (ADR-0004 Migration Plan step 3).
+- [ ] **Boxes and routes.** Items run natively (`native/src/items/`, ADR-0007 §1, §3 `configure_items` v2.3) on `CourseData` box poses and item routes; `src/gameplay/items/` keeps only the pickup roll; no `src/legacy` reference (ADR-0004 Migration Plan step 3). (Reworded by the owner, 2026-12-14.)
 - [x] **Events.** Item event kinds 5 and up are defined with their `owner_slot` rule and round-trip in `NetEventCodec` (ADR-0006 follow-up).
 - [ ] **Behaviour kept.** A new-core equivalent of `item_net_test.sh` passes on Castle Circuit, and an item hit calls `DriveState.hit()` (Driving & Drift AC-14).
 - [ ] **Budget.** Items <= 0.15 ms p95 per tick, 12 karts (`architecture.md` Performance Budgets).
@@ -87,3 +87,14 @@ ADR-0007 section 1 (items per tick are native).
 
 - Depends on: `production/epics/core-rebuild/story-044-net-event-codec-and-race-config.md`, `production/epics/core-rebuild/story-051-castle-laps-ranking-respawn.md`
 - Unlocks: `production/epics/core-rebuild/story-055-castle-bot-race-and-budget.md`
+
+## Scope change (owner, 2026-12-14)
+
+The owner accepted `docs/architecture/proposals/adr-0007-s3-native-items.md` and `adr-0006-s4-item-kinds-version.md` (applied as ADR-0007 v2.3 and ADR-0006 v2.5):
+- AC1 reworded: items run natively, `src/gameplay/items/` keeps only the pickup roll; the planned GDScript `item_manager.gd` is withdrawn.
+- Hits apply the same tick in stage 7; a client's box take is decided by the host's native sim from `box_request` rows.
+- This story may change `CourseBuilder` (copy `box_pose`, bake `box_route`/`box_along` main first) and re-bake Castle and Dungeon.
+- One course schema bump 2 -> 3 (the full route pack of story 054 Part A, `route_kind`, `box_*`), landed whole by whichever of 053 or 054 goes first.
+- `SnapshotCodec.VERSION` 10 -> 11 in its own small commit, and the `HostAggregator` routing (BOX_TAKE host only, tick-skew drop), both in this story.
+- New `ItemSet` fields `max_active_items` (64) and `max_catchup` (3.0 s), with the catch-up spike benched.
+- Bot item decisions move to story 055: in this story bots take boxes and hold the item but do not fire.

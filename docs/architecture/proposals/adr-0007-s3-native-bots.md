@@ -1,6 +1,6 @@
 # Proposal: ADR-0007 §1/§3 — native CPU racers: Part A, route tables on `CourseRuntime`; Part B, `RaceSim.configure_bots`
 
-Status: proposed (story 054; coordinator decision 2026-12-14 "Option A, follow the ADR"; TD-ADR review 2026-12-14 CONCERNS,
+Status: ACCEPTED by the owner 2026-12-14 (all open decisions answered as recommended; branch_factor: copy the frozen map). Was: proposed (story 054; coordinator decision 2026-12-14 "Option A, follow the ADR"; TD-ADR review 2026-12-14 CONCERNS,
 findings 1-8 applied, see Review), for owner review. Two parts, two commits:
 
 - **Part A** carries out ADR-0007 §1 ("Course runtime" row): the route tables join the packed course (`CourseData.pack_native()`,

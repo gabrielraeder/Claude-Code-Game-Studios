@@ -8,7 +8,7 @@ Accepted (owner, 2026-11-22)
 
 ## Last Verified
 2026-11-22. v2 checks this ADR against ADR-0003 v4 and the godot-specialist probes on 4.8-beta3 (V1, V2, V3 and V5 verified; V4 still open).
-2026-12-04 (v2.2): Key Interfaces checked against the built `src/networking/` classes (stories 043-046). 2026-12-04 (v2.3): `NetMetrics` and `ClockSync.from_config` checked against the built classes (story 047). 2026-12-05 (v2.4): the exclusion path (`NetLink._exclude`: reason sent, then the peer dropped) and LOAD_FAILED's missing sender checked against `src/networking/net_link.gd`.
+2026-12-04 (v2.2): Key Interfaces checked against the built `src/networking/` classes (stories 043-046). 2026-12-04 (v2.3): `NetMetrics` and `ClockSync.from_config` checked against the built classes (story 047). 2026-12-05 (v2.4): the exclusion path (`NetLink._exclude`: reason sent, then the peer dropped) and LOAD_FAILED's missing sender checked against `src/networking/net_link.gd`. 2026-12-14 (v2.5): owner accepted the item kinds 5-7, VERSION 11 and the HostAggregator routing, all landing in story 053 (`proposals/adr-0006-s4-item-kinds-version.md`); not yet checked against code.
 
 ## Decision Makers
 - **v1:** drafted by Claude (network-programmer subagent).
@@ -99,19 +99,20 @@ Checkpoint A2 (Castle Circuit online with bots) cannot be reached without:
 ## Decision
 
 ### 1. Protocol version and coexistence
-- **Version.** `SnapshotCodec.VERSION = 10` is the single protocol version for the whole RPC set, as `KartWire.VERSION` was. Bump it when any message layout or meaning changes, or when the RPC set changes. That includes renumbering any of the ADR-0003 v4 §8 event bits 0-7.
+- **Version.** `SnapshotCodec.VERSION = 11` (v2.5, owner accepted 2026-12-14; story 053: item event kinds 5-7) is the single protocol version for the whole RPC set, as `KartWire.VERSION` was. Bump it when any message layout or meaning changes, or when the RPC set changes. That includes renumbering any of the ADR-0003 v4 §8 event bits 0-7.
 - **Auth handshake (`HandshakeCodec`).** It keeps the frozen 8-byte layout: 4 ASCII bytes `DWKR`, then the version as an s32 LE. Longer packets stay accepted, so later versions may append.
   - The host answers with its own version and calls `complete_auth` only on an exact match.
   - On a mismatch it answers, then drops the peer once the answer is delivered (the frozen `_refuse` pattern).
 - **Coexistence.** There is **no interop, by design** (architecture API Boundaries). Both games may use the same port; the refusal is the guard. V4 is still to be run.
   - A v9 frozen host reads `10`, logs "it runs version 10, this host 9" and refuses.
   - A v10 host refuses a v9 client the same way.
+  - A VERSION 11 host refuses a VERSION 10 peer, and a VERSION 11 client facing a VERSION 10 host gets `handshake_failed(10)`, the same way.
   - A v10 client facing a v9 host gets `handshake_failed(9)` and shows "different game version".
 - **Per-packet version byte.** Every snapshot packet starts with `VERSION & 0xFF`.
   - After the handshake it can only differ through a bug: the packet is dropped and an anomaly is logged.
   - It exists so stored snapshot streams (ghosts, ADR-0010; traces) are self-describing.
 
-### 2. Snapshot record (VERSION 10)
+### 2. Snapshot record (VERSION 10 layout, unchanged at 11)
 
 There is one record per kart: **41 bytes**, little-endian. `SnapshotCodec` writes it from a `KartSnapshot` plus the kart's lap (from `CourseProgress`, ADR-0004 §4). It is the only place a snapshot is serialised (architecture API Boundaries).
 
@@ -171,7 +172,7 @@ V3 verified what that means: clients see only peer 1, so every client message go
 
 | Tier | Traffic | Mode / channel | Rate |
 |---|---|---|---|
-| P0 events | bump, item hit, hazard hit, finish | `reliable`, **channel 2** | bursts |
+| P0 events | bump, item use, item hit, hazard hit, box take, box taken, finish | `reliable`, **channel 2** | bursts |
 | P0 control | race config, ready, go, results, lobby, peer left | `reliable`, channel 0 | rare |
 | P1 state | snapshot packets | `unreliable_ordered`, **channel 1** | `send_hz` 30 |
 | P2 clock | ping / pong | `unreliable`, channel 0 | 1 / `ping_interval` (2 Hz) |
@@ -186,13 +187,16 @@ V3 verified what that means: clients see only peer 1, so every client message go
 | 2 ITEM_HIT | seq u32, victim u8, blocked u8, tick u32, item_kind u8 | 12 B | victim's PC (victim-confirmed) → host → all | **`victim`** | Items owns the meaning of the payload; the network only transports it |
 | 3 HAZARD_HIT | slot u8, collider_id u32, outcome u8, tick u32 | 11 B | victim's PC (the victim decides, architecture Hazards) → host → all | **`slot`** | for presentation, audio and spectate. The effect already ran on the victim's PC that tick, and the snapshot carries spin and sinking |
 | 4 FINISH | slot u8, finish_time f64 (race seconds) | 10 B | owner (the host for bots) → host → all | **`slot`** | Lap & Position orders finished karts by `finish_time`, ties by slot (ADR-0004 §5) |
+| 5 ITEM_USE | seq u32 (owner slot x 65536 + that slot's use counter), owner u8, item_kind u8, tick u32, target u8 (255 none), position 3 x f32, direction 3 x f16 | 30 B | firer's PC -> host -> all | **`owner`** | spawned and caught up from `tick` (at most `max_catchup`); dropped on tick skew; dropped and counted when the receiver's item pool is full. Items in flight need not agree across PCs: the victim's PC decides hits on that victim |
+| 6 BOX_TAKE | slot u8, box u16, wants_item u8, tick u32 | 9 B | client -> **host only** | **`slot`** | dropped on tick skew; otherwise the host puts it into its sim as a `box_request` row, and the sim decides: the host's local touches first, then requests in arrival order; a request for a box no longer free is refused and counted |
+| 7 BOX_TAKEN | box u16, slot u8, item_kind u8 (255 none), tick u32 | 9 B | host -> all | host only (`OWNER_HOST`, a client-sent one is dropped) | box taken until `tick + box_respawn`; the taker's PC sends `pickup` to its sim |
 
 **Snapshot records** are checked on **`slot`**. Events the host raises for its own bots are local and not checked.
 
 **BUMP tick.** It is the **tick of the record whose pose was sampled** for the victim (record a while lerping or holding, the newest record while extrapolating), which `RemoteKartView` returns as the sampled `KartSnapshot.tick`. It is never later than `floor((n × SIM_DT − view_delay) / SIM_DT)`, so legitimate bumps are unaffected, and it closes the hold window: when the victim respawns at tick T on an off-send tick, a sample in [T·dt, (T+1)·dt) still draws pre-teleport record a and reports a's tick (< T), so the bump is dropped. The same holds while a pre-teleport record is extrapolated because the teleported packet is late or lost. Validation 4 covers the hold window.
 
 **Other rules:**
-- Item spawn and box-take messages (frozen `rpc_item_spawn`, `rpc_box_take`, `rpc_box_taken`) move into this envelope as kinds 5 and up when the Items story defines them. Adding a kind bumps VERSION.
+- Item spawn and box-take messages (frozen `rpc_item_spawn`, `rpc_box_take`, `rpc_box_taken`) moved into this envelope as kinds 5-7 (story 053, VERSION 11; owner accepted 2026-12-14, `proposals/adr-0006-s4-item-kinds-version.md`). `HostAggregator` routes BOX_TAKE to the host only and drops ITEM_USE and BOX_TAKE on tick skew (story 053). Adding a kind bumps VERSION.
 - An unknown kind is dropped and logged as an anomaly (rate-limited).
 - Impulses are in the world frame of the loaded, possibly mirrored track (ADR-0001 §7), so no conversion is needed.
 - Every reliable event costs one 38 B on-wire ACK (V5).

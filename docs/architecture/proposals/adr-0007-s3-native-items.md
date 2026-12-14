@@ -1,6 +1,6 @@
 # Proposal: ADR-0007 §1/§3 — native items: `RaceSim.configure_items`, the item stage, box tables on `CourseRuntime`
 
-Status: proposed (story 053, 2026-12-14; TD-ADR review 2026-12-14 CONCERNS, findings 1-10 applied, see Review), for owner
+Status: ACCEPTED by the owner 2026-12-14 (all open decisions answered as recommended; branch_factor: copy the frozen map). Was: proposed (story 053, 2026-12-14; TD-ADR review 2026-12-14 CONCERNS, findings 1-10 applied, see Review), for owner
 review. Amends ADR-0007 §3 (race flow calls, stages 2, 3 and 7) and, through ADR-0007 §1, the packed course schema
 (`CourseData.pack_native()`, `NATIVE_SCHEMA_VERSION`), in the **same single bump 2 -> 3** that `adr-0007-s3-native-bots.md`
 (story 054) proposes. The protocol side (VERSION 10 -> 11 for kinds 5-7, `HostAggregator` routing) is a separate proposal,

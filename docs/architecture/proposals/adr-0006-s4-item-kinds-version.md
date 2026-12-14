@@ -1,6 +1,6 @@
 # Proposal: ADR-0006 §1/§4 — item event kinds 5-7: protocol VERSION 10 -> 11 and `HostAggregator` routing
 
-Status: proposed (story 053, 2026-12-14), for owner review. It carries out ADR-0006 §4 ("Adding a kind bumps VERSION") for
+Status: ACCEPTED by the owner 2026-12-14 (all open decisions answered as recommended; branch_factor: copy the frozen map). Was: proposed (story 053, 2026-12-14), for owner review. It carries out ADR-0006 §4 ("Adding a kind bumps VERSION") for
 the kinds story 053 pass 1 added (commit 33b6c518). Split from `adr-0007-s3-native-items.md` (its former parts C and D,
 TD-ADR review 2026-12-14 finding 10). It does not depend on the native item stage and can land first. Nothing here is
 implemented yet.

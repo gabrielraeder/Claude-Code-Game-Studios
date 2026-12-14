@@ -15,6 +15,8 @@ v2.1, 2026-11-22: second review round applied. `SIM_DT` binding, bench build, ha
 
 v2.2, 2026-12-10: Accepted 2026-12-10 (Claude, under owner delegation; for owner review); status unchanged, still Accepted. §3 stage 5 `set_remote` gains `teleported_mask: int = 0` (proposal `docs/architecture/proposals/adr-0007-s3-set-remote-teleported-mask.md`, story 050 D4). New amendment decided 2026-12-10: respawn tuning reaches `RaceSim` through the bound race-flow call `configure_respawn(packed)`, fed from `assets/data/core/respawn_tuning.tres`; `SETUP_SCHEMA_VERSION` stays 1 (§3 Race flow calls, Key Interfaces). No numbers re-measured.
 
+v2.3, 2026-12-14: owner accepted two §3 amendments (story 054 and 053 proposals, TD-ADR reviewed 2026-12-14). New race-flow calls `configure_bots(packed)` (native CPU racers in stage 3; bots parked without it) and `configure_items(packed)` (native item stage: stage 2 events, stage 3 use, stage 7 flight, same-tick hits and box touches). Course pack `NATIVE_SCHEMA_VERSION` 2 -> 3 carries every per-route table (carries out §1, no text change) plus `route_kind` and the `box_*` tables, in one bump landed by whichever story goes first. `SETUP_SCHEMA_VERSION` stays 1. No numbers re-measured.
+
 ## Decision Makers
 Owner (scope: "C++ já", 2026-11-22; "tudo agora", and DLLs built rather than committed, 2026-11-22; boundary, items and numbering, 2026-11-22); main session (draft); godot-specialist and technical-director (review).
 
@@ -198,6 +200,130 @@ Native code **never reads a GDScript script property**. With `Object::get("field
   - Rationale: respawn tuning is race configuration that Fall & Respawn reads in stage 7. A separate configure call keeps it out of the setup schema, so existing setups and their tests stay valid.
   - Rejected: new keys in the `create()` setup dictionary (a `SETUP_SCHEMA_VERSION` bump, and the setup refuses unknown keys); literals in native code (`tuning-values.md`).
 - **`configure_laps(lap_count: int)`** and the read-only **`lap_state()`** per-slot int buffer (`max_lap`, `finish_tick`, `lap_start_tick`) (amended 2026-12-10, Claude under owner delegation; for owner review; Lap & Position GDD O2, O11). Finish is detected natively in stage 7, so the lap count (race setup, default 4 in `assets/data/core/race_rules.tres`) is configured like respawn tuning, after `create()` and before the first tick; the setup schema is unchanged. `lap_state()` is published after `end_tick` like `progress()`, so the progress stride stays 4.
+- **`configure_bots(packed: Dictionary) -> String`** (amended v2.3; owner accepted 2026-12-14; story 054, `proposals/adr-0007-s3-native-bots.md`). Bot tuning and the per-bot personality values
+  reach `RaceSim` through this bound call.
+  - **When.** Callable **once**, after `create()` and after the course is wired, before the first `begin_tick`. A second
+    call is refused and changes nothing.
+  - **Refusals** (the message names the key or the reason): `!has_course()`; any key missing or of the wrong type;
+    `route_factor.size()` != the course's route count; any per-slot array size != `slot_count`.
+  - **Packed form.** From `BotTuning.pack_native(routes, personalities_per_slot)` (`src/ai/bot_tuning.gd`,
+    `assets/data/core/bot_tuning.tres`): a fixed-key Dictionary with its own `schema_version`. Keys: the gains
+    (`look_ahead_m`, `steer_gain`, `slow_angle`, `slow_speed`, `brake_look_m`, `turn_angle`, `locate_window_m`, float);
+    `route_factor` (PackedFloat64Array, one per route: `branch_factor[branch_type]`, 1.0 when absent, resolved here so no
+    string reaches native code); per slot (`slot_count` entries, 0 for non-bot slots) `shortcut_chance`,
+    `start_press_before_go`, `start_press_spread` (PackedFloat64Array). No `go_tick`.
+  - The setup schema is unchanged: `SETUP_SCHEMA_VERSION` stays 1.
+  - **Parked by default.** A race with bot slots and no `configure_bots` keeps today's behaviour: a bot slot's row is all
+    zeros. Unit tests rely on it, and every existing scripted run, determinism trace and golden is unchanged until a caller
+    configures bots. The composition root calls `configure_bots` for every race with a bot slot; a test pins that check.
+  - **What a bot reads.** The previous tick's published snapshot (positions, speeds, progress) and the course tables;
+    never state stepped earlier in the same tick, so slot order does not change what a bot sees.
+  - **Stage 3** per bot slot, in slot order: the bot fills its own driver row from its route cursor (same `DriverRow`
+    layout as a local row), then the row takes the local path unchanged: held -> start logic (`hook_start_logic`); first
+    unheld tick -> `track_start_input` + `decide_start`; `finish_tick >= 0` -> the all-zero row; else `hook_drive`.
+  - **Start press.** At GO (the first unheld tick) the bot computes
+    `press_tick = GO - round(press_s x SIM_HZ)` from its drawn `press_s` (rounding half away from zero, pinned by a test)
+    and feeds it to `track_start_input` / `decide_start` as a local slot's press. A drawn `press_s <= 0` (a press at or
+    after GO) gives start level 0; it is never clamped to GO. A level-3 start at GO follows the same rule as a local slot.
+  - **Randomness (§4).** The bot draws only from its slot's `bot` stream: `KartRegistry.rng(slot, KartRegistry.SYSTEMS.find(&"bot"))`
+    (system 0, consumer slot x SYSTEM_COUNT + 0). Fixed draw order:
+    1. At `configure_bots`, one draw: `press_s = start_press_before_go + rng.randf_range(-start_press_spread, start_press_spread)`.
+    2. The plan: a **branch route** is a route with `fork_route >= 0` and `merge_route >= 0` (cut routes included; open
+       cpu and item routes are not). At GO, and each time the slot's native `max_lap` increments (not when the cursor
+       wraps), one `rng.randf()` per branch route in route index order; the bot takes branch `b` on that lap when
+       `draw < shortcut_chance x route_factor[b]`.
+  - **Respawn.** After a stage-7 respawn or a `place()`, the bot's cursor is invalidated; its next stage 3 runs a full
+    locate over every route (not the `locate_window_m` window), then the windowed locate resumes.
+  - **MOVER.** A `MOVER` span refuses entry until Track Hazards gives native mover timing (no timing function exists yet).
+    Until then bots never take Castle's mover branches.
+  - **Allocation.** Cursors, plan bits (slot x route) and the branch-route list are sized in `configure_bots`; stage 3
+    allocates nothing.
+  - **Budget.** 11 bots <= 0.8 ms per tick (`architecture.md` Performance Budgets), measured in story 055.
+  - Rationale: bot tuning is race configuration read in stage 3. A separate configure call keeps it out of the setup schema.
+  - Rejected: new keys in the `create()` setup dictionary (a `SETUP_SCHEMA_VERSION` bump); a GDScript row seam
+    `set_bot_rows(rows)` (contradicts §1: CPU-racer per-tick code is native); a `go_tick` key (a second source for GO,
+    which the sim already knows as the first unheld tick).
+  - **Oracle (§5).** The GDScript bot (`src/ai/bot_driver.gd`) moves to `tests/oracle/ai/bot_driver.gd` in the same change, frozen, drawing from `KartRegistry.rng(slot, KartRegistry.SYSTEMS.find(&"bot"))` in the draw order above; `src/ai/bot_tuning.gd` stays (it owns `pack_native`). `BotTuning.branch_factor` copies the frozen map from `assets/data/ai/bot_set.tres` (owner, 2026-12-14); story 055 tunes it.
+- **`configure_items(packed: Dictionary) -> String`** (amended v2.3; owner accepted 2026-12-14; story 053, `proposals/adr-0007-s3-native-items.md`). Item tuning reaches `RaceSim` through this
+  bound call, made after `create()` and after the course is wired, before the first tick, like `configure_respawn`.
+  - The packed form comes from `ItemSet.pack_native()` (`src/data/item_set.gd`, `assets/data/items/item_set.tres`): a
+    fixed-key Dictionary with its own `schema_version` (1); every key and type checked, a refusal names the key.
+    - Per item (`item_count` entries, `ItemSet.items` order, which is the wire `item_kind`): `item_behaviour`
+      (PackedInt32Array: 0 boost, 1 straight shot, 2 dropped hazard, 3 homing, 4 shield, resolved from `ItemDef.id` at
+      pack time); `item_duration`, `item_speed`, `item_radius`, `item_lifetime`, `item_arm_time`, `item_spawn_offset`,
+      `item_turn_rate`, `item_lose_range`, `item_pass_miss` (PackedFloat64Array); `item_max_bounces` (PackedInt32Array).
+    - Scalars: `box_respawn`, `roulette_time`, `box_pickup_radius`, `box_height_tolerance`, `kart_hit_radius`,
+      `hit_height_tolerance`, `max_catchup` (float, s or m); `hit_slowdown_profile`, `max_active_items` (int).
+    - Not packed: `odds` (the GDScript roll), `roulette_tick` (HUD), `box_ask_retry` (the client's GDScript resend),
+      `color`, `accent`, `display_name` (presentation).
+    - Times become ticks at configure (`round(s x SIM_HZ)`), as `configure_respawn` does.
+  - **Refusals** (each names the key or rule; a refused call leaves the race without items): no course wired, or a course
+    pack below schema 3; `hit_slowdown_profile` outside 0..`HIT_PROFILE_COUNT` - 1; `item_count` outside 1..254 (255 is
+    the wire's "none"); more than 65535 boxes (the wire's u16 box); a nonzero time that rounds to 0 ticks; an `ItemDef.id`
+    with no behaviour; `event_capacity < slot_count x 3 + max_active_items`; a call after tick 0. `ItemSet.items` order is
+    part of the protocol (it is the wire `item_kind`); the handshake does not check it yet (story 056).
+  - The setup schema is unchanged: `SETUP_SCHEMA_VERSION` stays 1.
+  - A race with no `configure_items` keeps today's behaviour: no boxes are tested, the item column is ignored, item events
+    in `apply_events` are refused with a counter. So every existing scripted run, determinism trace and golden is unchanged
+    until a caller configures items.
+  - **State** (native, `native/src/items/`, owned by `RaceSim`, sized at configure, no growth): per slot `held`, `granted`
+    and its ready tick, `shield_until`, the previous item-button value, a use counter; per box `free_at_tick`; an item pool
+    of `max_active_items` entries (`seq`, item, owner, target, position, direction, up, route, along, lateral, age, bounces);
+    on the host a box-request queue of `slot_count` entries.
+  - **Item identity.** `seq` = owner slot x 65536 + that slot's use counter; a use past 65535 is refused; the pool is keyed
+    by `seq`. (The event payload is float32, exact only to 2^24; the largest `seq`, 11 x 65536 + 65535, is inside it. ITEM_HIT
+    carries `seq` but no owner, so the owner is read from `seq`.)
+  - **Stage 2** (`hook_apply_event`): `pickup` (slot, box, item) sets `granted` with ready tick `tick + roulette_ticks`
+    when the slot holds nothing, and marks the box taken until `tick + box_respawn_ticks`; `box_taken` (a client: the
+    host's grant) marks the box; `item_use` from another PC spawns the item and steps it `clamp(tick - use_tick, 0,
+    max_catchup_ticks)` times, and a remote ITEM_USE that finds the pool full is dropped and counted; `item_hit` from
+    another PC ends that `seq` and drops the victim's shield when `blocked`, and an ITEM_HIT for an unknown or ended `seq`
+    only drops the shield. On the host, `box_request` (slot, box, wants), the host's row for a client's BOX_TAKE, joins the
+    box-request queue in arrival order; a second request from one slot in one tick, or a `box_request` on a client, is
+    refused and counted.
+  - **Stage 3** (`step_drive`), per owned slot (local; bot when the bot stage fills the column), in slot order: a rising
+    edge on the driver row's item column with `held >= 0` uses it. Boost: `DriveState` boost max-merged to `duration`.
+    Shield: `shield_until`. Shot, hazard and homing: a pool entry, keyed by the new `seq`, at `spawn_offset` ahead of
+    (behind, for the hazard) the kart along its ground-projected forward; homing targets the slot one place ahead in last
+    tick's ranking. Emits `item_use` into the event pair. A full pool refuses the use, keeps the item and counts it.
+  - **Stage 7** (`step_progress_items_hazards`), after respawn: (a) items in flight step in pool order: lifetime; the shot
+    follows the ground with `CollisionQuery.cast_ground` and reflects off `sweep_walls` normals, ending after
+    `max_bounces`; the homing item follows its item route (the first `item` route holding it at spawn, else `main`) by
+    along and lateral, the target's along from `along_for_s`. (b) Hit tests, owned victims only (the victim's PC decides,
+    ADR-0006 §4), in pool then slot order: reach `radius + kart_hit_radius`, separation along the item's up within
+    `hit_height_tolerance`, the frozen exclusions (owner until the hazard is armed, homing hits only its target, a
+    spinning, immune or sinking kart). A shield blocks and drops; otherwise `DriveState.hit()`, the hit slowdown profile
+    and hit immunity apply **the same tick**. Emits `item_hit`. (c) Box touch. Local touches first: owned slots not
+    finished or sinking, in slot order, free boxes in box order: in the box's ground plane within `box_pickup_radius`,
+    along its Y within `box_height_tolerance`. On the host, then the box-request queue in arrival order: a request for a
+    box still free wins it, otherwise it is refused and counted. On the host every winner marks the box taken at once and
+    emits `box_touch` (slot, box, wants: holds nothing and nothing granted for a local touch, the request's `wants` for a
+    request). On a client a local touch emits `box_touch` and the box stays up until BOX_TAKEN.
+  - **Event rows.** `configure_items` refuses when `event_capacity < slot_count x 3 + max_active_items`. Stage 7 emits
+    `item_hit` before `box_touch`.
+  - **Items in flight across PCs.** Items in flight need not agree across PCs. The copy on the victim's PC decides hits on
+    that victim. An ITEM_HIT for an unknown or ended `seq` only drops the shield. A remote ITEM_USE that finds the pool
+    full is dropped and counted.
+  - **After `end_tick` (GDScript):** host: GDScript rolls only for `box_touch` rows: each -> `ItemPickupRoll.roll` when
+    `wants`, BOX_TAKEN to all, and a `pickup` into the taker's next tick's `apply_events` (the §1 one-tick pickup latency;
+    on the taker's PC, the host for its own karts and bots). Client: a `box_touch` -> BOX_TAKE to the host (no roll),
+    resent after `box_ask_retry`; a received BOX_TAKE on the host -> a `box_request` row. `item_use` -> ITEM_USE,
+    `item_hit` -> ITEM_HIT.
+  - **Randomness (§4):** the item stage draws nothing; homing targets come from ranking. Any later native item draw (bot
+    item decisions) uses only its slot's `items` stream (`KartRegistry.SYSTEMS[1]`, consumer slot x SYSTEM_COUNT + 1), so
+    the `bot` stream's fixed draw order in the bots proposal is untouched. The odds roll stays GDScript (`hash([race_seed,
+    box, take])`, host only; the result travels on the wire).
+  - **Allocation:** none per tick; pool, box arrays, the box-request queue and event rows are sized at configure and course
+    wire.
+  - **Budget:** items <= 0.15 ms p95 per tick, 12 karts (`architecture.md`). `stage_usec()` keeps one element per stage,
+    so the bench measures the items-on minus items-off delta of stages 2 + 3 + 7 on Castle with a full pool, and reports
+    the worst single catch-up tick separately: stage 2 can step a remote item up to `max_catchup` x `SIM_HZ` = 180 times
+    (3 s), each step a ground cast and a wall sweep.
+  - Rejected: keys in the `create()` setup dictionary (a `SETUP_SCHEMA_VERSION` bump); a GDScript `ItemManager` stepping per
+    tick (contradicts §1; the story's planned `src/gameplay/items/item_manager.gd` is withdrawn); hits applied the next tick
+    through `apply_events` (one tick later than the frozen game's `_victim_hit`, and §3 stage 7 already names same-tick
+    local effects); a free-running u32 `seq` (not exact in the float32 payload, and ITEM_HIT has no owner); the host
+    granting a client's box take in GDScript (the sim would not order it against the host's own touches).
 
 **Outputs are double-buffered in C++.** Packed arrays are copy-on-write: a returned array is a reference-counted alias, not a live view. If GDScript still holds it when C++ writes through `ptrw()`, the buffer detaches, which detaches it: the holder keeps an intact copy of the old data (never corrupted), and native pays a full copy (godot-specialist review). So:
 - `snapshots()` returns `KartSnapshot` fields per slot, `progress()` the progress values and `stage_usec()` the stage timers. The events come as a pair (below).
@@ -439,6 +565,8 @@ var usec: PackedFloat64Array = sim.stage_usec()                  # last tick, pe
 sim.place(slot, pose_packed)                                     # start grid and debug only
 sim.hold(slot_mask)                                              # countdown and resync hold
 sim.configure_respawn(respawn_tuning.pack_native())             # v2.2: after create(), before the first tick
+sim.configure_bots(bot_tuning.pack_native(routes, personalities))  # v2.3: once, after the course is wired
+sim.configure_items(item_set.pack_native())                     # v2.3: once, after the course is wired
 
 # Runtime course queries (camera, HUD, tools, native code): one implementation.
 var course: CourseRuntime = CourseRuntime.create(course_data.pack_native())

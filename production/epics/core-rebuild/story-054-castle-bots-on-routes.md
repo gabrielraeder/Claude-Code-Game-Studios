@@ -79,3 +79,12 @@
 
 - Depends on: `production/epics/core-rebuild/story-051-castle-laps-ranking-respawn.md`
 - Unlocks: `production/epics/core-rebuild/story-055-castle-bot-race-and-budget.md`
+
+## Owner decisions (2026-12-14)
+
+The owner accepted the coordinator's Option A (bots native, per ADR-0007) and `docs/architecture/proposals/adr-0007-s3-native-bots.md` (applied as ADR-0007 v2.3):
+- Part A: the full route pack joins `CourseRuntime` in the one course schema bump 2 -> 3 shared with story 053 (landed whole by whichever goes first), in its own commit with its schema tests, before Part B.
+- Part B: `RaceSim.configure_bots`; the start press is computed at GO from the drawn offset, no `go_tick`, a press at or after GO gives level 0; the legacy `bot_set.tres` press data is kept (story 055 tunes it).
+- `src/ai/bot_driver.gd` moves to `tests/oracle/ai/` as a frozen oracle drawing from `KartRegistry.rng`.
+- Bot slots stay parked without `configure_bots`; a test pins that the composition root calls it.
+- `BotTuning.branch_factor` copies the frozen map from `assets/data/ai/bot_set.tres`.
