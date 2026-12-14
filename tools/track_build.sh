@@ -28,13 +28,19 @@
 #      package in a separate headless Godot through TrackLoader.load_track, unmirrored and mirrored. The build
 #      passes only when its one anchored "TRACK_LOAD RESULT PASS" line is there and it exits 0; otherwise
 #      "package does not load (<the loader's reason>)". Its output, and its exit code, go to <track_id>.load.log.
+#   Time limit (TD-049): steps 3 (--import) and 5 (load) share one limit, TRACK_BUILD_TIMEOUT seconds from the start
+#      of the --import (no GNU timeout: Git Bash on Windows may not have it; run_limited polls the child and stops it,
+#      its whole Windows process tree through taskkill where there is one). A step still running at the limit fails
+#      the build: "the <--import|load> step hit the time limit of N s (TRACK_BUILD_TIMEOUT; log ...)", and its log
+#      ends with "TRACK_BUILD <step> stopped at the time limit of N s".
 # Output: exactly one line on stdout, "TRACK_BUILD RESULT PASS <track_id>: <the TRACK_IMPORT RESULT line>; loads
 # unmirrored and mirrored" or "TRACK_BUILD RESULT FAIL <track_id>: <reason>" (it names the log). Full logs go to
 # <log dir>/<track_id>.*.log.
 # Exit: 0 pass, 1 fail, 2 bad usage.
 # Environment (defaults in brackets): GODOT [C:/Godot/Godot_v4.8-beta3_win64_console.exe], BLENDER
 # [C:/Program Files/Blender Foundation/Blender 5.3/blender.exe], TRACK_PROJECT [this repository], TRACK_BLEND_DIR
-# [<project>/art_src/tracks], TRACK_BUILD_LOGS [<project>/.godot/track_build].
+# [<project>/art_src/tracks], TRACK_BUILD_LOGS [<project>/.godot/track_build], TRACK_BUILD_TIMEOUT [1200] (seconds
+# for --import and load together; a whole number above 0, else exit 2).
 # The mesh track_check (ADR-0005 section 7, story 023) is not run yet: it does not exist.
 set -u
 
@@ -58,6 +64,43 @@ if [ -z "$ID" ]; then echo "TRACK_BUILD RESULT FAIL : no track id (usage: tools/
 if ! [[ "$ID" =~ ^[a-z0-9_]+$ ]]; then echo "TRACK_BUILD RESULT FAIL $ID: a track id is lowercase letters, digits and _"; exit 2; fi
 
 fail() { echo "TRACK_BUILD RESULT FAIL $ID: $1"; exit 1; }
+
+# The --import and load steps' shared time limit in seconds (TD-049): a tool default, not game tuning. Castle's whole
+# build (Blender aside) takes minutes; the limit only has to end a hang.
+DEFAULT_TIMEOUT_S=1200
+LIMIT_S=${TRACK_BUILD_TIMEOUT:-$DEFAULT_TIMEOUT_S}
+if ! [[ "$LIMIT_S" =~ ^[0-9]+$ ]] || [ "$LIMIT_S" -eq 0 ]; then
+	echo "TRACK_BUILD RESULT FAIL $ID: TRACK_BUILD_TIMEOUT is '$LIMIT_S', need a whole number of seconds above 0"; exit 2
+fi
+DEADLINE=""  # SECONDS value after which a step is stopped; set when the --import starts
+# Poll interval of run_limited, seconds.
+POLL_S=0.25
+# kill_tree <pid>: stops a child this script started, with its Windows process tree when it has one (the console
+# Godot is a wrapper that starts the real editor binary).
+kill_tree() {
+	local winpid=""
+	[ -r "/proc/$1/winpid" ] && winpid=$(cat "/proc/$1/winpid" 2>/dev/null)
+	if [ -n "$winpid" ] && command -v taskkill > /dev/null 2>&1; then taskkill //F //T //PID "$winpid" > /dev/null 2>&1; fi
+	kill -KILL "$1" 2> /dev/null
+	wait "$1" 2> /dev/null
+}
+# run_limited <step> <log> <command...>: runs the command with stdout and stderr to <log> until it exits (STEP_RC is
+# its exit code) or SECONDS passes DEADLINE, which stops it and fails the build naming <step>.
+run_limited() {
+	local step=$1 log=$2; shift 2
+	"$@" > "$log" 2>&1 &
+	local pid=$!
+	while kill -0 "$pid" 2> /dev/null; do
+		if [ "$SECONDS" -gt "$DEADLINE" ]; then
+			kill_tree "$pid"
+			echo "TRACK_BUILD $step stopped at the time limit of $LIMIT_S s" >> "$log"
+			fail "the $step step hit the time limit of $LIMIT_S s (TRACK_BUILD_TIMEOUT; log $log)"
+		fi
+		sleep "$POLL_S"
+	done
+	wait "$pid"
+	STEP_RC=$?
+}
 
 GLB_RES=$TRACKS_RES/$ID/$ID.glb
 GLB=$PROJECT/${GLB_RES#res://}
@@ -102,8 +145,9 @@ for c in "$PROJECT"/.godot/editor/filesystem_cache*; do
 	force_rm "$c" >> "$L.force.log" 2>&1 || fail "could not delete $c (log $L.force.log)"
 done
 [ "$caches" -gt 0 ] || echo "absent $PROJECT/.godot/editor/filesystem_cache*" >> "$L.force.log"
-"$GODOT" --headless --path "$PROJECT" --import > "$L.import.log" 2>&1
-rc=$?
+DEADLINE=$((SECONDS + LIMIT_S))
+run_limited --import "$L.import.log" "$GODOT" --headless --path "$PROJECT" --import
+rc=$STEP_RC
 echo "TRACK_BUILD --import exit code $rc" >> "$L.import.log"
 
 # Step 5 (load, story 071), defined here because step 4's PASS branch calls it: a separate headless Godot loads the
@@ -112,8 +156,8 @@ echo "TRACK_BUILD --import exit code $rc" >> "$L.import.log"
 # anchored "TRACK_LOAD RESULT PASS" line and exit code 0 (a non-zero exit after PASS is a FAIL, as for --import).
 # load_package <the TRACK_IMPORT RESULT PASS line>: prints the build's one PASS line and exits 0, or fails.
 load_package() {
-	"$GODOT" --headless --path "$PROJECT" -s res://tools/track_load_check.gd -- --track="$ID" > "$L.load.log" 2>&1
-	local lrc=$?
+	run_limited load "$L.load.log" "$GODOT" --headless --path "$PROJECT" -s res://tools/track_load_check.gd -- --track="$ID"
+	local lrc=$STEP_RC
 	echo "TRACK_BUILD load exit code $lrc" >> "$L.load.log"
 	local lres ln
 	lres=$(tr -d '\r' < "$L.load.log" | sed 's/\x1b\[[0-9;]*m//g' | grep -E '^TRACK_LOAD RESULT ')

@@ -4,7 +4,8 @@ extends GdUnitTestSuite
 ##
 ## AC -> tests:
 ##   AC1 Bootstrap: test_ac1_blend_holds_ground_walls_course_empties_and_route_curves_in_the_fresh_audit,
-##       test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source
+##       test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source,
+##       test_ac1_resave_check_refuses_absent_hashes_that_compare_equal (TD-042)
 ##   AC2 Through the pipeline (story 069 AC9): test_ac2_import_passes_under_the_accepted_rules_with_no_fail_or_not_assessed,
 ##       test_ac2_package_loads_unmirrored_and_mirrored_through_track_loader
 ##   AC3 Matches the generator course (on the imported package, owner decision 2026-12-11):
@@ -106,6 +107,10 @@ const RETIRED_TOOLS: Array[String] = ["tools/legacy_blend_source.gd", "tools/ble
 		"tools/legacy_blend_compare.gd", "tools/blender/legacy_blend_audit.py",
 		"tests/integration/pipeline/castle_bootstrap_test.gd"]
 const FORBIDDEN: String = "src/legacy"
+## What _resave_field (and the SAVED-line parse) returns for an absent field (TD-042).
+const NO_FIELD: String = "none"
+## What Compare.raw_sha256 returns for an absent file, and run_of_record.sh writes as resave_glb for a failed export.
+const NO_FILE: String = "missing"
 
 
 func _read(path: String) -> String:
@@ -216,20 +221,59 @@ func test_ac1_bootstrap_runs_of_record_saved_the_blend_from_the_blend_source() -
 	# .blend. What the save must reproduce is its content: the SAVED counts above, and the .glb exported from THAT
 	# freshly saved .blend before the run restores the committed one (resave_export.txt), which must be byte-identical
 	# to the committed .glb.
-	var saved_sha: String = saved_lines[0].get_slice(" sha256=", 1).get_slice(" ", 0) if saved_lines.size() == 1 else "none"
-	assert_str(_resave_field("resave_blend")).override_failure_message(
-			"resave_export.txt did not export the .blend legacy_to_blend.py saved (SAVED sha256=%s)" % saved_sha).is_equal(saved_sha)
-	assert_str(_resave_field("resave_glb")).override_failure_message(
-			"the .glb exported from the freshly saved .blend differs from the committed %s" % GLB).is_equal(Compare.raw_sha256(GLB))
+	var saved_sha: String = saved_lines[0].get_slice(" sha256=", 1).get_slice(" ", 0) if saved_lines.size() == 1 else NO_FIELD
+	assert_str(resave_problem(saved_sha, _resave_field("resave_blend"), _resave_field("resave_glb"), Compare.raw_sha256(GLB))).is_empty()
 	assert_str(_exit_code("blend_source")).is_equal("0")
 	assert_str(_exit_code("legacy_to_blend")).is_equal("0")
 	assert_str(_exit_code("resave_export")).is_equal("0")
 	assert_str(_exit_code("restore_blend")).is_equal("0")
+	# TD-044: Blender's backup of the re-save was removed (0) or never written (absent); a failed rm is neither.
+	var blend1: String = _exit_code("remove_blend1")
+	assert_bool(blend1 in ["0", "absent"]).override_failure_message(
+			"remove_blend1 is '%s' in exit_codes.txt, not 0 or absent: Blender's backup of the re-save may be left in art_src/tracks/" % blend1).is_true()
 	# After the restore, track_build and the audit read the committed .blend (not the one the bootstrap saved): the
 	# same .blend in both stamps, and track_build's export of it is the committed .glb too.
 	assert_str(_stamp_of(_read(RUN_DIR.path_join("audit.txt"))).get("blend", "none")).is_equal(str(build_stamp.get("blend", "x")))
 	assert_str(str(build_stamp.get("glb", "none"))).override_failure_message(
 			"track_build's export of the restored .blend differs from the committed %s" % GLB).is_equal(Compare.raw_sha256(GLB))
+
+
+## TD-042: absent values compare equal to each other ("none" for a missing SAVED line or resave field, "missing" for
+## an absent .glb or a failed export), so the re-save check must refuse them before it compares.
+func test_ac1_resave_check_refuses_absent_hashes_that_compare_equal() -> void:
+	# Arrange
+	var sha: String = "ab".repeat(32)
+	var other: String = "cd".repeat(32)
+	var cases: Array = [
+		[NO_FIELD, NO_FIELD, sha, sha, "no single SAVED line"],
+		[sha, sha, NO_FILE, NO_FILE, "no committed "],
+		[sha, sha, NO_FILE, sha, "the export of the freshly saved .blend failed"],
+		[sha, other, sha, sha, "did not export the .blend legacy_to_blend.py saved"],
+		[sha, sha, other, sha, "differs from the committed"],
+	]
+	for c: Array in cases:
+		# Act
+		var problem: String = resave_problem(c[0], c[1], c[2], c[3])
+		# Assert
+		assert_str(problem).override_failure_message("case %s: got '%s'" % [str(c), problem]).contains(c[4])
+	assert_str(resave_problem(sha, sha, sha, sha)).is_empty()
+
+
+## The AC1 re-save check: "" when resave_export.txt exported the .blend legacy_to_blend.py saved ([param saved_sha]
+## from its SAVED line, [param resave_blend]) and that export ([param resave_glb]) is byte-identical to the committed
+## .glb ([param committed_glb]); otherwise the problem. NO_FIELD and NO_FILE never count as a match (TD-042).
+static func resave_problem(saved_sha: String, resave_blend: String, resave_glb: String, committed_glb: String) -> String:
+	if saved_sha == NO_FIELD:
+		return "legacy_to_blend.txt has no single SAVED line, so there is no saved .blend sha256 to compare"
+	if resave_blend != saved_sha:
+		return "resave_export.txt did not export the .blend legacy_to_blend.py saved (SAVED sha256=%s, exported %s)" % [saved_sha, resave_blend]
+	if committed_glb == NO_FILE:
+		return "no committed %s to compare the re-save's export with" % GLB
+	if resave_glb == NO_FILE or resave_glb == NO_FIELD:
+		return "the export of the freshly saved .blend failed (resave_glb=%s in resave_export.txt)" % resave_glb
+	if resave_glb != committed_glb:
+		return "the .glb exported from the freshly saved .blend differs from the committed %s" % GLB
+	return ""
 
 
 # --- AC2: through the pipeline (story 069 AC9) ---------------------------------------------------------------
@@ -353,17 +397,28 @@ func test_ac4_audit_finds_no_src_legacy_in_the_blend_glb_import_file_and_package
 	assert_str(_exit_code("planted_package")).is_equal("0")
 	assert_str(planted).contains("FAIL boundary.blend_file_zstd ")
 	assert_str(planted).contains("FAIL boundary.blend_ids ")
-	assert_int(_lines_starting(planted, "FAIL boundary.package ").size()).override_failure_message(
+	var planted_package: PackedStringArray = _lines_starting(planted, "FAIL boundary.package ")
+	assert_int(planted_package.size()).override_failure_message(
 			"the planted package copy was not seen failing: audit_planted.txt has no FAIL boundary.package line").is_equal(1)
+	# TD-044: the FAIL is the planted src/legacy hit itself, not another package failure (an unreadable copy).
+	assert_str(planted_package[0] if planted_package.size() == 1 else "").override_failure_message(
+			"audit_planted.txt's FAIL boundary.package line does not name the planted %s hit" % FORBIDDEN).contains(" hold '%s' x" % FORBIDDEN)
 	assert_str(planted).contains("AUDIT RESULT FAIL")
 	assert_str(_exit_code("audit_planted")).is_equal("1")
 	# A package that does not start with RSRC (a compressed RSCC resource) cannot be scanned: FAIL, not PASS.
 	var rscc: String = _read(RUN_DIR.path_join("audit_rscc.txt"))
 	assert_str(_exit_code("rscc_package")).is_equal("0")
-	assert_int(_lines_starting(rscc, "FAIL boundary.package ").size()).is_equal(1)
+	assert_int(_lines_starting(rscc, "FAIL boundary.package ").size()).override_failure_message(
+			"the RSCC package copy was not seen failing: audit_rscc.txt has no single FAIL boundary.package line").is_equal(1)
 	assert_str(rscc).contains(" not an uncompressed RSRC resource, cannot scan ")
 	assert_str(rscc).contains("\nAUDIT RESULT FAIL: 1 boundary FAIL line(s)")
 	assert_str(_exit_code("audit_rscc")).is_equal("1")
+	# TD-044: both negatives ran the audit tool audit.txt ran (whose freshness _audit() checked above).
+	var audit_tool: String = str(_stamp_of(out).get("tool", NO_FIELD))
+	assert_str(audit_tool).override_failure_message("audit.txt has no tool= stamp").is_not_equal(NO_FIELD)
+	for label: String in ["audit_planted.txt", "audit_rscc.txt"]:
+		assert_str(str(_stamp_of(_read(RUN_DIR.path_join(label))).get("tool", NO_FIELD))).override_failure_message(
+				"%s was not made with audit.txt's audit tool (tool=%s): re-run run_of_record.sh" % [label, audit_tool]).is_equal(audit_tool)
 
 
 func test_ac4_live_glb_json_chunk_names_no_src_legacy() -> void:

@@ -1,11 +1,16 @@
-# run_of_record 2026-12-13 04:52:35 HEAD 80bbcd0be2f8af93753d43858e3829509acbf31a (whole sequence, one run)
+# run_of_record 2026-12-14 04:38:41 HEAD 2e6e8dca01da1c86a0974fe0cb61ccfb58460fc7 (whole sequence, one run)
 # git status before:
+ M tests/integration/pipeline/castle_bootstrap_test.gd
  M tests/integration/pipeline/track_build_load_test.gd
+ M tests/integration/race/castle_race_tick_order_test.gd
+ M tests/unit/kart/kart_contact_local_test.gd
+ M tests/unit/pipeline/import_check_i18_test.gd
  M tools/parity/parity_config.json
  M tools/track_build.sh
  M tools/track_load_check.gd
 # after restore: blend 5dacc7049818bd47228f9eaddd8bc872939cdd980281a1a560be71c185524125, art_src/tracks/castle_circuit.blend1 absent
 # git status after:
+ M tests/integration/pipeline/castle_bootstrap_test.gd
  M tests/integration/pipeline/track_build_load_test.gd
  M tools/parity/parity_config.json
  M tools/track_build.sh

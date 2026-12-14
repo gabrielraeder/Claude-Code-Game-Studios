@@ -12,6 +12,11 @@ extends GdUnitTestSuite
 ##                         test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line,
 ##                         test_ac2_only_an_anchored_load_result_line_decides (stand-in load),
 ##                         test_ac2_the_check_exits_2_on_bad_usage (a child Godot)
+##   TD-049 time limit     test_td049_a_hung_import_hits_the_time_limit_and_names_the_step,
+##                         test_td049_a_hung_load_hits_the_time_limit_and_names_the_step,
+##                         test_td049_a_bad_time_limit_is_bad_usage (stand-in Godot that sleeps)
+##   TD-050 mirror sample  test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry (in process; the
+##                         good-package AC1 test checks the sampled vertex on the mirrored OK line)
 ##   AC3 Real tracks       test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways:
 ##                         the retained runs (production/qa/evidence/core-rebuild-story-071/real/) are the real
 ##                         export + --import + load; this test binds them to the current tools/track_build.sh (sha256)
@@ -44,21 +49,27 @@ const PASS_LINE: String = "TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 wa
 const LOADS_SUFFIX: String = "; loads unmirrored and mirrored"
 ## Environment the stand-in Godot reads (beside the script's own: GODOT, TRACK_PROJECT, TRACK_BUILD_LOGS).
 const ENVS: PackedStringArray = ["GODOT", "TRACK_PROJECT", "TRACK_BLEND_DIR", "TRACK_BUILD_LOGS", "FAKE_IMPORT_OUT",
-		"FAKE_LOAD_OUT", "FAKE_LOAD_RC", "FAKE_LOAD_ROOT", "REAL_GODOT", "REAL_PROJECT"]
+		"FAKE_LOAD_OUT", "FAKE_LOAD_RC", "FAKE_LOAD_ROOT", "REAL_GODOT", "REAL_PROJECT", "FAKE_HANG", "FAKE_HANG_S",
+		"TRACK_BUILD_TIMEOUT"]
+## TD-049: the stand-in's hang (s) and the build's time limit (s) in the hang tests; the build must return well
+## before the hang would have ended.
+const HANG_S: int = 60
+const LIMIT_S: int = 2
 const REAL_DIR: String = "res://production/qa/evidence/core-rebuild-story-071/real"
 ## The stand-in Godot. --import: the canned import output. A run of tools/track_load_check.gd: the canned load
 ## output and code when FAKE_LOAD_OUT is set, else this Godot on this project with --root=FAKE_LOAD_ROOT. Any
-## other run is the preset step.
+## other run is the preset step. FAKE_HANG=import|load: that run first sleeps FAKE_HANG_S seconds (TD-049).
 const FAKE_GODOT: String = """#!/usr/bin/env bash
 t=""; load=0
 for a in "$@"; do
 	case "$a" in
-		--import) cat "$FAKE_IMPORT_OUT"; exit 0 ;;
+		--import) if [ "${FAKE_HANG:-}" = import ]; then sleep "$FAKE_HANG_S"; fi; cat "$FAKE_IMPORT_OUT"; exit 0 ;;
 		--track=*) t=${a#--track=} ;;
 		res://tools/track_load_check.gd) load=1 ;;
 	esac
 done
 if [ "$load" -eq 0 ]; then echo "TRACK_PRESET WRITTEN stand-in"; exit 0; fi
+if [ "${FAKE_HANG:-}" = load ]; then sleep "$FAKE_HANG_S"; fi
 if [ -n "${FAKE_LOAD_OUT:-}" ]; then cat "$FAKE_LOAD_OUT"; exit "${FAKE_LOAD_RC:-0}"; fi
 exec "$REAL_GODOT" --headless --path "$REAL_PROJECT" -s res://tools/track_load_check.gd -- --track="$t" --root="$FAKE_LOAD_ROOT"
 """
@@ -201,6 +212,7 @@ func test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored() -> void:
 	assert_int(lines.size()).override_failure_message("\n".join(lines)).is_equal(3)
 	assert_str(lines[0]).starts_with("TRACK_LOAD unmirrored OK ").ends_with(", mirrored=false")
 	assert_str(lines[1]).starts_with("TRACK_LOAD mirrored OK ").ends_with(", mirrored=true")
+	assert_str(lines[1]).contains(", ground vertex ")  # TD-050: the sampled vertex is mirrored geometry
 	assert_str(lines[2]).is_equal("TRACK_LOAD RESULT PASS %s: loads unmirrored and mirrored" % TF.TRACK_ID)
 
 
@@ -290,6 +302,71 @@ func test_ac2_the_check_exits_2_on_bad_usage() -> void:
 		var results: Array = Array(lines).filter(func(l: String) -> bool: return l.begins_with("TRACK_LOAD RESULT "))
 		assert_array(results).override_failure_message("\n".join(lines)).has_size(1)
 		assert_str(str(results[0]) if results.size() == 1 else "").starts_with(case_args[1])
+
+
+# --- TD-049: the time limit ------------------------------------------------------------------------------------
+
+## TD-049: a hung --import is stopped at TRACK_BUILD_TIMEOUT; the FAIL line names the step and the build returns
+## long before the stand-in's hang ends.
+func test_td049_a_hung_import_hits_the_time_limit_and_names_the_step() -> void:
+	_assert_hang_stopped("import", "--import")
+
+
+## TD-049: the load step shares the limit and is stopped the same way.
+func test_td049_a_hung_load_hits_the_time_limit_and_names_the_step() -> void:
+	_assert_hang_stopped("load", "load")
+
+
+## TD-049: a time limit that is not a whole number of seconds above 0 is bad usage (exit 2), before any step runs.
+func test_td049_a_bad_time_limit_is_bad_usage() -> void:
+	for bad: String in ["abc", "0", "-5"]:
+		_build_project(_scratch, "TRACK_LOAD RESULT PASS %s: loads unmirrored and mirrored\n" % TF.TRACK_ID)
+		OS.set_environment("TRACK_BUILD_TIMEOUT", bad)
+		var line: String = _one_line(_run_build(OS.get_environment("TRACK_PROJECT")), 2)
+		assert_str(line).is_equal("TRACK_BUILD RESULT FAIL %s: TRACK_BUILD_TIMEOUT is '%s', need a whole number of seconds above 0" % [TF.TRACK_ID, bad])
+
+
+## A build whose [param hang] run (import or load) sleeps HANG_S under a LIMIT_S limit fails naming [param step].
+func _assert_hang_stopped(hang: String, step: String) -> void:
+	# Arrange: a canned load PASS (the hang, not the load, must decide), the stand-in hanging in one step
+	var project: String = _build_project(_scratch, "TRACK_LOAD RESULT PASS %s: loads unmirrored and mirrored\n" % TF.TRACK_ID)
+	OS.set_environment("FAKE_HANG", hang)
+	OS.set_environment("FAKE_HANG_S", str(HANG_S))
+	OS.set_environment("TRACK_BUILD_TIMEOUT", str(LIMIT_S))
+	# Act
+	var started_ms: int = Time.get_ticks_msec()
+	var r: Dictionary = _run_build(project)
+	var elapsed_ms: int = Time.get_ticks_msec() - started_ms
+	# Assert
+	var log_path: String = project.path_join("logs").path_join(TF.TRACK_ID + (".import.log" if hang == "import" else ".load.log"))
+	var line: String = _one_line(r, 1)
+	assert_str(line).is_equal("TRACK_BUILD RESULT FAIL %s: the %s step hit the time limit of %d s (TRACK_BUILD_TIMEOUT; log %s)" % [TF.TRACK_ID, step, LIMIT_S, log_path])
+	assert_int(elapsed_ms).override_failure_message("the build took %d ms: the hung step was not stopped at the limit" % elapsed_ms).is_less(HANG_S * 500)
+	assert_str(FileAccess.get_file_as_string(log_path)).contains("TRACK_BUILD %s stopped at the time limit of %d s" % [step, LIMIT_S])
+
+
+# --- TD-050: the mirror sample ---------------------------------------------------------------------------------
+
+## TD-050's flag-only loader: the real load, always unmirrored, with the asked-for flag written over it (the shape
+## of a mirrored load that only echoes the argument).
+class FlagOnlyLoader extends "res://src/pipeline/track_loader.gd":
+	func load_track(track_id: StringName, mirrored: bool, out: LoadedTrack) -> Error:
+		var err: Error = super(track_id, false, out)
+		out.mirrored = mirrored
+		return err
+
+
+## TD-050: the mirrored flag over unmirrored geometry is refused, naming the sampled ground vertex.
+func test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry() -> void:
+	# Arrange
+	var loader: FlagOnlyLoader = FlagOnlyLoader.new(_baked_root())
+	# Act
+	var lines: PackedStringArray = LoadCheck.check(StringName(TF.TRACK_ID), loader)
+	# Assert
+	assert_int(lines.size()).override_failure_message("\n".join(lines)).is_equal(3)
+	assert_str(lines[0]).starts_with("TRACK_LOAD unmirrored OK ")
+	assert_str(lines[1] if lines.size() > 1 else "").starts_with("TRACK_LOAD mirrored REFUSED ").contains(", not its mirror ")
+	assert_str(lines[lines.size() - 1]).starts_with("TRACK_LOAD RESULT FAIL %s: mirrored: ground vertex " % TF.TRACK_ID)
 
 
 # --- AC3 -------------------------------------------------------------------------------------------------------

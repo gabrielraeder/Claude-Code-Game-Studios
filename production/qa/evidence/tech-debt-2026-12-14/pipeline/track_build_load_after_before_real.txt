@@ -1,0 +1,90 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/track_build_load_test.gd
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored PASSED 206ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads PASSED 2s 404ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason PASSED 2s 561ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_truncated_package_fails_with_the_loaders_reason STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_truncated_package_fails_with_the_loaders_reason PASSED 2s 228ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_mirrored_refusal_fails_the_build STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_mirrored_refusal_fails_the_build PASSED 2s 166ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build PASSED 8s 75ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line PASSED 176ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_only_an_anchored_load_result_line_decides STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_only_an_anchored_load_result_line_decides PASSED 1s 893ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_exits_2_on_bad_usage STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_exits_2_on_bad_usage PASSED 2s 690ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_hung_import_hits_the_time_limit_and_names_the_step STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_hung_import_hits_the_time_limit_and_names_the_step PASSED 5s 198ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_hung_load_hits_the_time_limit_and_names_the_step STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_hung_load_hits_the_time_limit_and_names_the_step PASSED 3s 973ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_bad_time_limit_is_bad_usage STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_bad_time_limit_is_bad_usage PASSED 1s 808ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry PASSED 216ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways FAILED 380ms
+  Report:
+  tools/track_build.sh changed since the retained real runs (recorded f4232d8c8803c8961165fe7dbb9b3175929accb017bf6dbd53c65deec2150be5): re-run gates.sh real	at 'test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways' in res://tests/integration/pipeline/track_build_load_test.gd:385  Expecting:
+ '[TRACK_LOAD unmirrored OK res://assets/tracks/core/test_track/test_track.track.res: 1442 ground triangles, 1 wall shapes, 37 gates, bake_key f09a31be34af5e1c, mirrored=false,                                                               TRACK_LOAD mirrored OK res://assets/tracks/core/test_track/test_track.track.res: 1442 ground triangles, 1 wall shapes, 37 gates, bake_key f09a31be34af5e1c, mirrored=true, TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored]'
+ but was
+ '[TRACK_LOAD unmirrored OK res://assets/tracks/core/test_track/test_track.track.res: 1442 ground triangles, 1 wall shapes, 37 gates, bake_key f09a31be34af5e1c, mirrored=false, TRACK_LOAD mirrored OK res://assets/tracks/core/test_track/test_track.track.res: 1442 ground triangles, 1 wall shapes, 37 gates, bake_key f09a31be34af5e1c, ground vertex 0 (12.0, 0.0, 20.0) mirrors (-12.0, 0.0, 20.0), mirrored=true, TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored]'
+
+Differences found:
+[table=3][cell][right]Index[/right]	[/cell][cell][right]Current[/right]	[/cell][cell][right]Expected[/right]	[/cell][cell][right]1[/right]	[/cell][cell][right]TRACK_LOAD mirrored OK res://assets/tracks/core/test_track/test_track.track.res: 1442 ground triangles, 1 wall shapes, 37 gates, bake_key f09a31be34af5e1c, ground vertex 0 (12.0, 0.0, 20.0) mirrors (-12.0, 0.0, 20.0), mirrored=true[/right]	[/cell][cell][right]TRACK_LOAD mirrored OK res://assets/tracks/core/test_track/test_track.track.res: 1442 ground triangles, 1 wall shapes, 37 gates, bake_key f09a31be34af5e1c, mirrored=true[/right]	[/cell][/table]	at 'test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways' in res://tests/integration/pipeline/track_build_load_test.gd:410  Expecting:
+ '[TRACK_LOAD unmirrored OK res://assets/tracks/core/castle_circuit/castle_circuit.track.res: 60147 ground triangles, 2 wall shapes, 253 gates, bake_key d25fb85ca61e5bc0, mirrored=false,                                                                               TRACK_LOAD mirrored OK res://assets/tracks/core/castle_circuit/castle_circuit.track.res: 60147 ground triangles, 2 wall shapes, 253 gates, bake_key d25fb85ca61e5bc0, mirrored=true, TRACK_LOAD RESULT PASS castle_circuit: loads unmirrored and mirrored]'
+ but was
+ '[TRACK_LOAD unmirrored OK res://assets/tracks/core/castle_circuit/castle_circuit.track.res: 60147 ground triangles, 2 wall shapes, 253 gates, bake_key d25fb85ca61e5bc0, mirrored=false, TRACK_LOAD mirrored OK res://assets/tracks/core/castle_circuit/castle_circuit.track.res: 60147 ground triangles, 2 wall shapes, 253 gates, bake_key d25fb85ca61e5bc0, ground vertex 0 (-98.76682, 0.0, 149.5163) mirrors (98.76682, 0.0, 149.5163), mirrored=true, TRACK_LOAD RESULT PASS castle_circuit: loads unmirrored and mirrored]'
+
+Differences found:
+[table=3][cell][right]Index[/right]	[/cell][cell][right]Current[/right]	[/cell][cell][right]Expected[/right]	[/cell][cell][right]1[/right]	[/cell][cell][right]TRACK_LOAD mirrored OK res://assets/tracks/core/castle_circuit/castle_circuit.track.res: 60147 ground triangles, 2 wall shapes, 253 gates, bake_key d25fb85ca61e5bc0, ground vertex 0 (-98.76682, 0.0, 149.5163) mirrors (98.76682, 0.0, 149.5163), mirrored=true[/right]	[/cell][cell][right]TRACK_LOAD mirrored OK res://assets/tracks/core/castle_circuit/castle_circuit.track.res: 60147 ground triangles, 2 wall shapes, 253 gates, bake_key d25fb85ca61e5bc0, mirrored=true[/right]	[/cell][/table]	at 'test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways' in res://tests/integration/pipeline/track_build_load_test.gd:410
+
+Statistics: 14 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 34s 282ms
+
+
+Overall Summary: 14 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (14/14)
+Total execution time: 34s 282ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2323/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2323/index.html
+Exit code: 100
+Run dispose test resources
+exit 100

@@ -13,6 +13,10 @@ extends SceneTree
 ## and the exit code). The OK line's mirrored= field is the loaded track's own LoadedTrack.mirrored (observed, not the
 ## side asked for); a load that comes back with the other side is a refusal, so an OK line's side and its mirrored=
 ## always agree (story 071 review, mutant M4).
+## TD-050: the flag alone does not prove mirrored geometry (LoadedTrack.mirrored echoes the argument), so the check
+## samples one ground vertex: the unmirrored load's first triangle-start vertex off the plane x = 0
+## (mirror_sample_index), which the mirrored load must hold as exactly (-x, y, z) at the same index. The mirrored OK
+## line names it ("ground vertex <i> <mirrored> mirrors <unmirrored>"); a mismatch is a refusal.
 
 const _Loader = preload("res://src/pipeline/track_loader.gd")
 const _Loaded = preload("res://src/pipeline/loaded_track.gd")
@@ -56,23 +60,56 @@ func _finish(code: int, lines: PackedStringArray) -> void:
 static func check(track_id: StringName, loader: _Loader) -> PackedStringArray:
 	var lines: PackedStringArray = PackedStringArray()
 	var loaded: _Loaded = _Loaded.new()
+	var sample_index: int = -1
+	var sample: Vector3 = Vector3.ZERO
 	for mirrored: bool in [false, true]:
 		var side: String = "mirrored" if mirrored else "unmirrored"
 		var err: Error = loader.load_track(track_id, mirrored, loaded)
 		if err != OK:
 			lines.append("TRACK_LOAD %s REFUSED %s %s: %s" % [side, loader.package_path(track_id), error_string(err), loaded.problem])
-			lines.append(RESULT_PREFIX + "FAIL %s: %s: %s" % [track_id, side, loaded.problem])
-			loaded.dispose()
-			return lines
+			return _refused(lines, track_id, side, loaded.problem, loaded)
+		var problem: String = ""
+		var sampled: String = ""
+		var faces: PackedVector3Array = loaded.collision.ground_faces
 		if loaded.mirrored != mirrored:
-			var problem: String = "asked for a %s load, the loader returned mirrored=%s" % [side, loaded.mirrored]
+			problem = "asked for a %s load, the loader returned mirrored=%s" % [side, loaded.mirrored]
+		elif not mirrored:
+			sample_index = mirror_sample_index(faces)
+			if sample_index < 0:
+				problem = "no ground vertex off the mirror plane x = 0, so a mirrored load cannot be told from this one"
+			else:
+				sample = faces[sample_index]
+		elif sample_index >= faces.size():
+			problem = "ground vertex %d is not there (%d ground vertices, the unmirrored load had it)" % [sample_index, faces.size()]
+		else:
+			var want: Vector3 = Vector3(-sample.x, sample.y, sample.z)
+			if faces[sample_index] != want:
+				problem = "ground vertex %d is %s, not its mirror %s of the unmirrored %s (x -> -x)" % [sample_index, faces[sample_index], want, sample]
+			else:
+				sampled = ", ground vertex %d %s mirrors %s" % [sample_index, want, sample]
+		if not problem.is_empty():
 			lines.append("TRACK_LOAD %s REFUSED %s: %s" % [side, loader.package_path(track_id), problem])
-			lines.append(RESULT_PREFIX + "FAIL %s: %s: %s" % [track_id, side, problem])
-			loaded.dispose()
-			return lines
-		lines.append("TRACK_LOAD %s OK %s: %d ground triangles, %d wall shapes, %d gates, bake_key %s, mirrored=%s" % [
-				side, loaded.package_path, loaded.collision.ground_triangle_count(),
-				loaded.collision.wall_faces.size(), loaded.course.gate_count(), loaded.package.bake_key.left(16), loaded.mirrored])
+			return _refused(lines, track_id, side, problem, loaded)
+		lines.append("TRACK_LOAD %s OK %s: %d ground triangles, %d wall shapes, %d gates, bake_key %s%s, mirrored=%s" % [
+				side, loaded.package_path, loaded.collision.ground_triangle_count(), loaded.collision.wall_faces.size(),
+				loaded.course.gate_count(), loaded.package.bake_key.left(16), sampled, loaded.mirrored])
 	loaded.dispose()
 	lines.append(RESULT_PREFIX + "PASS %s: loads unmirrored and mirrored" % track_id)
+	return lines
+
+
+## The index of the first ground vertex that starts a triangle (index % 3 == 0) and is off the mirror plane x = 0, or
+## -1 when there is none. TrackCollisionData.mirrored() writes triangle (a, b, c) as (a', c', b'), so a triangle's
+## first vertex keeps its index and a mirrored load holds exactly (-x, y, z) there (TD-050).
+static func mirror_sample_index(faces: PackedVector3Array) -> int:
+	for i: int in range(0, faces.size() - faces.size() % 3, 3):
+		if faces[i].x != 0.0:
+			return i
+	return -1
+
+
+## Appends the FAIL result line for [param side], disposes [param loaded] and returns [param lines].
+static func _refused(lines: PackedStringArray, track_id: StringName, side: String, problem: String, loaded: _Loaded) -> PackedStringArray:
+	lines.append(RESULT_PREFIX + "FAIL %s: %s: %s" % [track_id, side, problem])
+	loaded.dispose()
 	return lines

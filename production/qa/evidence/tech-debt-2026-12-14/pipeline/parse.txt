@@ -1,0 +1,7 @@
+bash -n tools/track_build.sh exit 0
+ok: res://tools/track_load_check.gd
+parse tools/track_load_check.gd exit 0
+ok: res://tests/integration/pipeline/castle_bootstrap_test.gd
+parse tests/integration/pipeline/castle_bootstrap_test.gd exit 0
+ok: res://tests/integration/pipeline/track_build_load_test.gd
+parse tests/integration/pipeline/track_build_load_test.gd exit 0

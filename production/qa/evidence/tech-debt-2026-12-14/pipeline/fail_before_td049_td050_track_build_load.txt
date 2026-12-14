@@ -1,0 +1,157 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/pipeline/track_build_load_test.gd
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored FAILED 197ms
+  Report:
+  Expecting:
+ 'TRACK_LOAD mirrored OK user://story071_14148/root_1/test_track/test_track.track.res: 2 ground triangles, 1 wall shapes, 8 gates, bake_key e88e484ca6788f76, mirrored=true'
+ do contains
+ ', ground vertex '	at 'test_ac1_the_check_loads_a_good_package_unmirrored_then_mirrored' in res://tests/integration/pipeline/track_build_load_test.gd:215
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac1_a_build_whose_package_loads_passes_and_logs_both_loads PASSED 2s 28ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_stale_bake_key_package_fails_with_the_loaders_reason PASSED 2s 30ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_truncated_package_fails_with_the_loaders_reason STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_truncated_package_fails_with_the_loaders_reason PASSED 2s 33ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_mirrored_refusal_fails_the_build STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_a_mirrored_refusal_fails_the_build PASSED 1s 367ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_no_load_result_line_or_a_load_crash_after_pass_fails_the_build PASSED 6s 292ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_refuses_an_invalid_track_id_as_a_fail_line PASSED 138ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_only_an_anchored_load_result_line_decides STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_only_an_anchored_load_result_line_decides PASSED 1s 377ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_exits_2_on_bad_usage STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac2_the_check_exits_2_on_bad_usage PASSED 2s 151ms
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_hung_import_hits_the_time_limit_and_names_the_step STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_hung_import_hits_the_time_limit_and_names_the_step FAILED 1min 1s 387ms
+  Report:
+  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored
+--- load log ---
+TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored
+TRACK_BUILD load exit code 0
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:195
+	at '_assert_hang_stopped' in res://tests/integration/pipeline/track_build_load_test.gd:342
+	at 'test_td049_a_hung_import_hits_the_time_limit_and_names_the_step' in res://tests/integration/pipeline/track_build_load_test.gd:312  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: the --import step hit the time limit of 2 s (TRACK_BUILD_TIMEOUT; log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_14148/build_19/logs/test_track.import.log)'
+ but was
+ 'TRACK_BUILD RESULT FPAILSS test_track: the --import step hit the time limit of 2 s (TRACK_BUILD_MPORTIM REOSULT; PASS log0 C:/Users/gfabri/AppData/Roamil, 0 ng/Godot/ app_ussesserdat, 0 wa/Dogworksn; Rloacing-ds Keunnmirroreld Kiangdo m/stoiry071_14148/build_19/logs/test_track.import.log)ed'	at '_assert_hang_stopped' in res://tests/integration/pipeline/track_build_load_test.gd:343
+	at 'test_td049_a_hung_import_hits_the_time_limit_and_names_the_step' in res://tests/integration/pipeline/track_build_load_test.gd:312  the build took 61361 ms: the hung step was not stopped at the limit	at '_assert_hang_stopped' in res://tests/integration/pipeline/track_build_load_test.gd:344
+	at 'test_td049_a_hung_import_hits_the_time_limit_and_names_the_step' in res://tests/integration/pipeline/track_build_load_test.gd:312  Expecting:
+ '[  33% ] reimport | test_track.glb
+TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn
+TRACK_BUILD --import exit code 0
+'
+ do contains
+ 'TRACK_BUILD --import stopped at the time limit of 2 s'	at '_assert_hang_stopped' in res://tests/integration/pipeline/track_build_load_test.gd:345
+	at 'test_td049_a_hung_import_hits_the_time_limit_and_names_the_step' in res://tests/integration/pipeline/track_build_load_test.gd:312
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_hung_load_hits_the_time_limit_and_names_the_step STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_hung_load_hits_the_time_limit_and_names_the_step FAILED 1min 1s 595ms
+  Report:
+  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored
+--- load log ---
+TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored
+TRACK_BUILD load exit code 0
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:195
+	at '_assert_hang_stopped' in res://tests/integration/pipeline/track_build_load_test.gd:342
+	at 'test_td049_a_hung_load_hits_the_time_limit_and_names_the_step' in res://tests/integration/pipeline/track_build_load_test.gd:317  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: the load step hit the time limit of 2 s (TRACK_BUILD_TIMEOUT; log C:/Users/gabri/AppData/Roaming/Godot/app_userdata/Dogworks Racing- Kennel Kingdom/story071_14148/build_20/logs/test_track.load.log)'
+ but was
+ 'TRACK_BUILD RESULT FPAILSS test_track: the load step hit the time limit of 2 s (TRACK_BUILD_MPORTIM REOSULT; PASS log0 C:/Users/gfabri/AppData/Roamil, 0 ng/Godot/ app_ussesserd, 0 wata/Dogworksn; Rloacing-ds Keunnmirroreld Kiangdo m/stirrory071_14148/build_20/logs/test_track.load.log)'	at '_assert_hang_stopped' in res://tests/integration/pipeline/track_build_load_test.gd:343
+	at 'test_td049_a_hung_load_hits_the_time_limit_and_names_the_step' in res://tests/integration/pipeline/track_build_load_test.gd:317  the build took 61575 ms: the hung step was not stopped at the limit	at '_assert_hang_stopped' in res://tests/integration/pipeline/track_build_load_test.gd:344
+	at 'test_td049_a_hung_load_hits_the_time_limit_and_names_the_step' in res://tests/integration/pipeline/track_build_load_test.gd:317  Expecting:
+ 'TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored
+TRACK_BUILD load exit code 0
+'
+ do contains
+ 'TRACK_BUILD load stopped at the time limit of 2 s'	at '_assert_hang_stopped' in res://tests/integration/pipeline/track_build_load_test.gd:345
+	at 'test_td049_a_hung_load_hits_the_time_limit_and_names_the_step' in res://tests/integration/pipeline/track_build_load_test.gd:317
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_bad_time_limit_is_bad_usage STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td049_a_bad_time_limit_is_bad_usage FAILED 3s 141ms
+  Report:
+  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored
+--- load log ---
+TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored
+TRACK_BUILD load exit code 0
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:195
+	at 'test_td049_a_bad_time_limit_is_bad_usage' in res://tests/integration/pipeline/track_build_load_test.gd:325  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: TRACK_BUILD_TIMEOUT is 'abc', need a whole number of seconds above 0'
+ but was
+ 'TRACK_BUILD RESULT FPAILSS test_track: TRACK_BUILD_MPORTIM REOSULT isPASS 0 'fabc'il, 0 not assessed, 0 warn; whloleads unumbeirr ofred secoands abmirrovre 0d'	at 'test_td049_a_bad_time_limit_is_bad_usage' in res://tests/integration/pipeline/track_build_load_test.gd:326  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored
+--- load log ---
+TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored
+TRACK_BUILD load exit code 0
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:195
+	at 'test_td049_a_bad_time_limit_is_bad_usage' in res://tests/integration/pipeline/track_build_load_test.gd:325  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: TRACK_BUILD_TIMEOUT is '0', need a whole number of seconds above 0'
+ but was
+ 'TRACK_BUILD RESULT FPAILSS test_track: TRACK_BUILD_MPORTIM REOSULT PASS 0 faisl, '0', not assessed, 0 warn; whloleads unumbeirr ofred secoands abmirrovre 0d'	at 'test_td049_a_bad_time_limit_is_bad_usage' in res://tests/integration/pipeline/track_build_load_test.gd:326  TRACK_BUILD RESULT PASS test_track: TRACK_IMPORT RESULT PASS 0 fail, 0 not assessed, 0 warn; loads unmirrored and mirrored
+--- load log ---
+TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored
+TRACK_BUILD load exit code 0
+	at '_one_line' in res://tests/integration/pipeline/track_build_load_test.gd:195
+	at 'test_td049_a_bad_time_limit_is_bad_usage' in res://tests/integration/pipeline/track_build_load_test.gd:325  Expecting:
+ 'TRACK_BUILD RESULT FAIL test_track: TRACK_BUILD_TIMEOUT is '-5', need a whole number of seconds above 0'
+ but was
+ 'TRACK_BUILD RESULT FPAILSS test_track: TRACK_BUILD_MPORTIM REOSULT PASS 0 faisl, '-5',0 not assessed, 0 warn; whloleads unumbeirr ofred secoands abmirrovre 0d'	at 'test_td049_a_bad_time_limit_is_bad_usage' in res://tests/integration/pipeline/track_build_load_test.gd:326
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry FAILED 163ms
+  Report:
+  Expecting:
+ 'TRACK_LOAD mirrored OK user://story071_14148/root_24/test_track/test_track.track.res: 2 ground triangles, 1 wall shapes, 8 gates, bake_key e88e484ca6788f76, mirrored=true'
+ to start with
+ 'TRACK_LOAD mirrored REFUSED '	at 'test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry' in res://tests/integration/pipeline/track_build_load_test.gd:368  Expecting:
+ 'TRACK_LOAD mirrored OK user://story071_14148/root_24/test_track/test_track.track.res: 2 ground triangles, 1 wall shapes, 8 gates, bake_key e88e484ca6788f76, mirrored=true'
+ do contains
+ ', not its mirror '	at 'test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry' in res://tests/integration/pipeline/track_build_load_test.gd:368  Expecting:
+ 'TRACK_LOAD RESULT PASS test_track: loads unmirrored and mirrored'
+ to start with
+ 'TRACK_LOAD RESULT FAIL test_track: mirrored: ground vertex '	at 'test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry' in res://tests/integration/pipeline/track_build_load_test.gd:369
+
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways STARTED
+  res://tests/integration/pipeline/track_build_load_test.gd > test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways PASSED 292ms
+
+Statistics: 14 test cases | 0 errors | 18 failures | 0 flaky | 0 skipped | 0 orphans | FAILED 2min 24s 518ms
+
+
+Overall Summary: 14 test cases | 0 errors | 18 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (14/14)
+Total execution time: 2min 24s 518ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2324/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2324/index.html
+Exit code: 100
+Run dispose test resources
+exit 100
