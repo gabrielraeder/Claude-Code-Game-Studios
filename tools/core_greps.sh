@@ -588,17 +588,34 @@ rule_absent "no get_faces() in src/pipeline/ (ADR-0005 Validation Criteria, stor
 rule_absent "no src/legacy/ reference in src/pipeline/ (ADR-0005 Validation Criteria, story 038)" 'src/legacy\b' "" src/pipeline
 
 # Story 038 note (c) (ADR-0005 section 2, "the schema is single-sourced in src/pipeline/track_schema.json"): no
-# kk_* key list and no schema enum is restated outside the two schema readers. The unit is a bracket literal:
-# a [...] or {...} span of a .gd file under src/pipeline/ or tools/, followed across lines, read outside
-# strings and comments ('#' starts a comment outside a string, so a trailing comment is never read). A span
+# kk_* key list and no schema enum is restated outside the two schema readers (src/pipeline/track_schema.gd and
+# tools/blender/track_schema.py). The unit is a bracket literal: a [...] or {...} span (in a .py file a (...)
+# span too: a Python tuple) of a .gd file under src/pipeline/, src/core/course/ or tools/, or of a
+# tools/blender/*.py file, followed across lines, read outside strings and comments ('#' starts a comment outside
+# a string in both languages, so a trailing comment is never read; a Python docstring is a string). A span
 # FAILs when it holds two or more distinct quoted kk_* names, or two or more distinct quoted values of one enum
 # (or of "layers") of track_schema.json. The enum lists are read from that file, never typed here, and the
 # rule is NOT RUN (a FAIL) when an enum there is not a one-line array it can read. One name per span, or two
 # names in separate expressions (a == "kk_a" or b == "kk_b"), are allowed: a rule names the key it reads.
-# Allowed in: src/pipeline/track_schema.gd. Not scanned (tech-debt register TD-028): tools/blender/*.py
-# (export_track.py) and src/core/course/course_builder.gd AREA_KIND_NAMES.
+# TD-028 (2026-12-14): tools/blender/*.py and src/core/course/ are scanned. Not scanned (kk_writers): the
+# Blender scripts that author .blend content and set kk_* values on each empty they make, one property dict
+# per empty (legacy_to_blend.py, make_fixtures.py, make_fixture_cases.py, make_test_track.py), as the GDScript
+# fixtures under tests/ (not scanned) do. Allowed by kk_allow, each entry a file, the sorted names of the span
+# and an exact count (a further span of those names in that file FAILs; an entry of a scanned file that matches
+# fewer spans FAILs, so the entry goes when its restatement goes): the known restatements of TD-028, kept until
+# the owner decides with the ADR-0004 owner whether they read the schema (export_track.py: the layer map
+# KNOWN_COLLECTIONS, the MATERIAL_PREFIX keys and the three ("ground", "walls") loops, the route-key tuple;
+# course_builder.gd AREA_KIND_NAMES, the kk_area enum), and one false positive (legacy_blend_audit.py: two
+# separate key reads in one % tuple).
 kk_rule="no kk_* key list or schema enum restated outside the two schema readers (story 038 note (c))"
 kk_json="src/pipeline/track_schema.json"
+kk_readers="src/pipeline/track_schema.gd tools/blender/track_schema.py"
+kk_writers="tools/blender/legacy_to_blend.py tools/blender/make_fixtures.py tools/blender/make_fixture_cases.py tools/blender/make_test_track.py"
+kk_allow="tools/blender/export_track.py|course,ground,visual,walls|1
+tools/blender/export_track.py|ground,walls|4
+tools/blender/export_track.py|kk_route,kk_route_kind,kk_type|1
+tools/blender/legacy_blend_audit.py|kk_route,kk_route_kind|1
+src/core/course/course_builder.gd|cannon_trigger,fall_boundary,hazard_speed_gated,hazard_static|1"
 if [ ! -f "$kk_json" ]; then
 	echo "FAIL $kk_rule (NOT RUN: $kk_json is missing, so the enum lists are unknown)"; fails=$((fails + 1))
 else
@@ -610,35 +627,55 @@ else
 	if [ "$kk_starts" = 0 ] || [ "$kk_read" != "$kk_starts" ]; then
 		echo "FAIL $kk_rule (NOT RUN: $kk_json has $kk_starts enum lists, $kk_read read as one-line arrays)"; fails=$((fails + 1))
 	else
-		kk_dirs=""; for d in src/pipeline tools; do [ -d "$d" ] && kk_dirs="$kk_dirs $d"; done
-		kk_files=$(find $kk_dirs -name '*.gd' -type f 2>/dev/null | grep -v '^src/pipeline/track_schema\.gd$' | sort)
-		hits=""
+		kk_dirs=""; for d in src/pipeline src/core/course tools; do [ -d "$d" ] && kk_dirs="$kk_dirs $d"; done
+		kk_skip="^($(printf '%s\n' $kk_readers $kk_writers | sed 's/\./\\./g' | paste -sd '|'))\$"
+		kk_files=$( { [ -n "$kk_dirs" ] && find $kk_dirs -name '*.gd' -type f 2>/dev/null
+			[ -d tools/blender ] && find tools/blender -maxdepth 1 -name '*.py' -type f 2>/dev/null; } | grep -vE "$kk_skip" | sort)
+		hits=""; kk_allowed=""
 		if [ -n "$kk_files" ]; then
-			hits=$(KK_ENUMS="$kk_enums" awk '
+			kk_raw=$(KK_ENUMS="$kk_enums" KK_ALLOW="$(printf '%s' "$kk_allow" | tr '\n' ';')" awk '
 				BEGIN { n = split(ENVIRON["KK_ENUMS"], defs, ";"); ne = 0
 					for (i = 1; i <= n; i++) { if (defs[i] == "") continue; ne++; split(defs[i], kv, "="); ename[ne] = kv[1]
-						m = split(kv[2], vals, ","); for (j = 1; j <= m; j++) inenum[ne, vals[j]] = 1 } }
-				FNR == 1 { depth = 0; q = "" }
-				function close_span(   key, i, nk, ec, out) {
+						m = split(kv[2], vals, ","); for (j = 1; j <= m; j++) inenum[ne, vals[j]] = 1 }
+					n = split(ENVIRON["KK_ALLOW"], defs, ";")
+					for (i = 1; i <= n; i++) { if (defs[i] == "") continue; split(defs[i], kv, "|"); allow[kv[1] "|" kv[2]] = kv[3] + 0 } }
+				FNR == 1 { depth = 0; q = ""; py = FILENAME ~ /\.py$/; seen[FILENAME] = 1 }
+				function counted(key,   i) { if (key ~ /^kk_[a-z0-9_]+$/) return 1
+					for (i = 1; i <= ne; i++) if ((i, key) in inenum) return 1
+					return 0 }
+				function signature(   key, ns, a, i, j, t, sig) { ns = 0
+					for (key in names) if (counted(key)) a[++ns] = key
+					for (i = 2; i <= ns; i++) { t = a[i]; for (j = i - 1; j >= 1 && a[j] > t; j--) a[j + 1] = a[j]; a[j + 1] = t }
+					sig = ""; for (i = 1; i <= ns; i++) sig = sig (i > 1 ? "," : "") a[i]
+					return sig }
+				function close_span(   key, i, nk, ec, out, k) {
 					nk = 0; for (key in names) if (key ~ /^kk_[a-z0-9_]+$/) nk++
 					out = ""
 					if (nk >= 2) out = nk " kk_* names"
 					for (i = 1; i <= ne; i++) { ec = 0; for (key in names) if ((i, key) in inenum) ec++
 						if (ec >= 2) out = out (out == "" ? "" : ", ") ec " values of " ename[i] }
-					if (out != "") print FILENAME ":" start ": " out " in one literal"
+					if (out != "") { k = FILENAME "|" signature()
+						if ((k in allow) && used[k] < allow[k]) { used[k]++; print "ALLOWED " FILENAME ":" start }
+						else print FILENAME ":" start ": " out " in one literal" }
 					delete names }
 				{ line = $0; L = length(line)
 					for (c = 1; c <= L; c++) { ch = substr(line, c, 1)
 						if (q != "") { if (ch == "\\") { c++; continue } if (ch == q) { if (depth > 0) names[str] = 1; q = "" } else str = str ch; continue }
 						if (ch == "#") break
 						if (ch == "\"" || ch == "\047") { q = ch; str = ""; continue }
-						if (ch == "[" || ch == "{") { if (depth == 0) { start = FNR; delete names } depth++ }
-						else if ((ch == "]" || ch == "}") && depth > 0) { depth--; if (depth == 0) close_span() } } }
+						if (ch == "[" || ch == "{" || (py && ch == "(")) { if (depth == 0) { start = FNR; delete names } depth++ }
+						else if ((ch == "]" || ch == "}" || (py && ch == ")")) && depth > 0) { depth--; if (depth == 0) close_span() } } }
+				END { for (k in allow) { split(k, kv, "|")
+					if ((kv[1] in seen) && used[k] + 0 != allow[k])
+						print kv[1] ": allow-list entry {" kv[2] "} x " allow[k] " (TD-028) matched " used[k] + 0 " spans" } }
 			' $kk_files 2>&1); kk_rc=$?
-			if [ $kk_rc != 0 ]; then hits="awk failed (exit $kk_rc): $hits"; fi
+			hits=$(printf '%s\n' "$kk_raw" | grep -v '^ALLOWED ' | grep .)
+			kk_allowed=$(printf '%s\n' "$kk_raw" | sed -n 's/^ALLOWED //p' | paste -sd ' ')
+			if [ $kk_rc != 0 ]; then hits="awk failed (exit $kk_rc): $kk_raw"; fi
 		fi
-		kk_note="scanned:$kk_dirs ($(printf '%s\n' "$kk_files" | grep -c .) files); $kk_read enum lists; allowed in: src/pipeline/track_schema.gd"
-		if [ -z "$kk_dirs" ]; then echo "FAIL $kk_rule (none of the dirs exist: src/pipeline tools)"; fails=$((fails + 1))
+		kk_note="scanned:$kk_dirs .gd, tools/blender .py ($(printf '%s\n' "$kk_files" | grep -c .) files); $kk_read enum lists; allowed in: $kk_readers; not scanned (Blender authoring writers): $kk_writers"
+		[ -n "$kk_allowed" ] && kk_note="$kk_note; allowed by TD-028: $kk_allowed"
+		if [ -z "$kk_dirs" ]; then echo "FAIL $kk_rule (none of the dirs exist: src/pipeline src/core/course tools)"; fails=$((fails + 1))
 		elif [ -z "$hits" ]; then echo "PASS $kk_rule ($kk_note)"
 		else echo "FAIL $kk_rule ($(printf '%s\n' "$hits" | wc -l | tr -d ' ') lines; $kk_note)"; printf '%s\n' "$hits" | sed 's/^/  /'; fails=$((fails + 1)); fi
 	fi
