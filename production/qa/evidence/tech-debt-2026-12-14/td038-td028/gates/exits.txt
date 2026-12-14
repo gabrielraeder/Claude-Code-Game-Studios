@@ -1,0 +1,4 @@
+start 08:21:27
+unit exit=0 08:23:17
+regression exit=1 08:57:40
+end 08:57:40

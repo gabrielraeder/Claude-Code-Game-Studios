@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# TD-038 run 1 (one godot.lock hold): parse check and the i18 suite (measures the skipped-step pin).
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad; L=$S/godot.lock; O=$S/td038/out
+GODOT=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+until mkdir $L 2>/dev/null; do sleep 5; done
+trap 'rmdir $L 2>/dev/null' EXIT
+"$GODOT" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tests/unit/pipeline/import_check_i18_test.gd > $O/parse1.txt 2>&1; echo "parse exit=$?" > $O/exits1.txt
+timeout 900 "$GODOT" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit/pipeline/import_check_i18_test.gd --continue --ignoreHeadlessMode > $O/i18_run1.txt 2>&1; echo "i18 exit=$?" >> $O/exits1.txt

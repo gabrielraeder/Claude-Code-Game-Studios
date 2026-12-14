@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# TD-038 + TD-028 run 2 (one godot.lock hold): install the extended restatement rule, parse check, the greps
+# integration suite and its mutants K1..K5, the i18 suite and its mutants B1, G1, S1, S2, core_greps on the repo.
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad; L=$S/godot.lock; D=$S/td038; O=$D/out2; mkdir -p $O
+GODOT=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+BAKE=src/pipeline/track_checks_bake.gd; GREPS=tools/core_greps.sh
+I18=tests/unit/pipeline/import_check_i18_test.gd; GT=tests/integration/pipeline/import_checks_greps_test.gd
+suite() { timeout 900 "$GODOT" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://$1 --continue --ignoreHeadlessMode > $O/$2.txt 2>&1; echo "$2 exit=$? $(grep -m1 '^Statistics' $O/$2.txt) $(date +%T)" >> $O/exits.txt; }
+until mkdir $L 2>/dev/null; do sleep 5; done
+git show HEAD:$BAKE > $O/bake.orig
+cmp -s $O/bake.orig $BAKE || { echo "bake differs from HEAD before the run: stop" > $O/exits.txt; rmdir $L; exit 3; }
+cp $D/core_greps.new $GREPS
+trap 'cp $O/bake.orig $BAKE; cp $D/core_greps.new $GREPS; rmdir $L 2>/dev/null' EXIT
+: > $O/exits.txt
+"$GODOT" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://$I18 res://$GT > $O/parse_check.txt 2>&1; echo "parse_check exit=$?" >> $O/exits.txt
+suite $GT greps_pass
+for m in K1_no_python_files K2_no_python_tuples K3_allow_count_unbounded K4_no_unused_entry_check K5_no_core_course_dir; do
+	python $D/mut.py $GREPS $m >> $O/exits.txt; suite $GT greps_mut_$m
+	cp $D/core_greps.new $GREPS; cmp -s $D/core_greps.new $GREPS && echo "greps restored cmp OK" >> $O/exits.txt
+done
+suite $I18 i18_pass
+for m in B1_branch_measured G1_grid_godot_coords S1_skip_counted_twice S2_skip_end_sample_only; do
+	python $D/mut.py $BAKE $m >> $O/exits.txt; suite $I18 i18_mut_$m
+	cp $O/bake.orig $BAKE; cmp -s $O/bake.orig $BAKE && echo "bake restored cmp OK" >> $O/exits.txt
+done
+git diff --quiet -- $BAKE && echo "bake == HEAD (git diff quiet)" >> $O/exits.txt
+bash $GREPS > $O/core_greps.txt 2>&1; echo "core_greps exit=$?" >> $O/exits.txt
+echo "end $(date +%T)" >> $O/exits.txt

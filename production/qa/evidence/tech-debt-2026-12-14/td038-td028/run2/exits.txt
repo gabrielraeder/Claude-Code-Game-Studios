@@ -1,0 +1,33 @@
+parse_check exit=0
+greps_pass exit=0  07:58:03
+applied K1_no_python_files to tools/core_greps.sh
+greps_mut_K1_no_python_files exit=100  07:58:39
+greps restored cmp OK
+applied K2_no_python_tuples to tools/core_greps.sh
+greps_mut_K2_no_python_tuples exit=100  07:59:20
+greps restored cmp OK
+applied K3_allow_count_unbounded to tools/core_greps.sh
+greps_mut_K3_allow_count_unbounded exit=100  08:00:12
+greps restored cmp OK
+applied K4_no_unused_entry_check to tools/core_greps.sh
+greps_mut_K4_no_unused_entry_check exit=100  08:00:48
+greps restored cmp OK
+applied K5_no_core_course_dir to tools/core_greps.sh
+greps_mut_K5_no_core_course_dir exit=100  08:01:32
+greps restored cmp OK
+i18_pass exit=0  08:01:55
+applied B1_branch_measured to src/pipeline/track_checks_bake.gd
+i18_mut_B1_branch_measured exit=100  08:02:11
+bake restored cmp OK
+applied G1_grid_godot_coords to src/pipeline/track_checks_bake.gd
+i18_mut_G1_grid_godot_coords exit=100  08:02:27
+bake restored cmp OK
+applied S1_skip_counted_twice to src/pipeline/track_checks_bake.gd
+i18_mut_S1_skip_counted_twice exit=100  08:02:44
+bake restored cmp OK
+applied S2_skip_end_sample_only to src/pipeline/track_checks_bake.gd
+i18_mut_S2_skip_end_sample_only exit=100  08:03:00
+bake restored cmp OK
+bake == HEAD (git diff quiet)
+core_greps exit=0
+end 08:03:10

@@ -661,3 +661,88 @@ func test_turns_of_51_and_60_deg_still_fail_the_metric_with_the_corner_window() 
 				near = minf(near, Vector2(p.x - c.x, p.z - c.z).length())
 			print("I18 TD038 sides %d metric FAIL %.3f m from the nearest corner: %s" % [sides, near, m])
 			assert_float(near).override_failure_message("%d sides: metric FAIL %.3f m from every corner: %s" % [sides, near, m]).is_less_equal(CORNER_FAIL_NEAR)
+
+
+## Steps of the 10 m legs + bisector square's main centre line the shipped corner window skips (story 069 AC6; measured
+## 2026-12-14, TD-038). The test also recounts them from the sampled line, so a change to either is seen.
+const SQUARE_SKIPPED_STEPS: int = 488
+
+
+## A branch longer than main between the fork and the merge does not FAIL the metric (story 069 AC6 PASS case; branch
+## routes are exempt, ADR-0005 I18): _fork()'s detour runs more than 1 / sector_metric_min times main's span, so on
+## main's s scale its centre would read under the bound, yet no metric FAIL names the branch's centre (neither a ratio
+## nor "outside every sector of main's lanes", the metric's own FAIL) and no metric FAIL is left at all. The fixture's
+## coverage (a) FAILs (detour samples up to 1.3 m outside sector 3>5, edges without a road test) are not the metric
+## and are left as test_fork_main_samples_are_measured_in_main_lane leaves them.
+func test_branch_longer_than_main_does_not_fail_the_metric() -> void:
+	# Arrange
+	var a: CourseAuthoring = _fork()
+	var course: CourseData = _build(a)
+	assert_object(course).is_not_null()
+	if course == null:
+		return
+	var limits: Limits = _ctx()[Checks.CTX_LIMITS] as Limits
+	var branch_len: float = 0.0
+	for route: CourseAuthoring.Route in a.routes:
+		if route.id == BRANCH_ID:
+			branch_len = Bake.i18_length(route.points, false)
+	var main_span: float = 2.0 * FORK_STEP
+	# Act
+	var r: Dictionary = _check(a, course)
+	_show("td038 long branch", r)
+	print("I18 TD038 branch %.3f m over main %.3f m (ratio %.4f)" % [branch_len, main_span, main_span / branch_len])
+	# Assert: the fixture is a branch longer than main by more than the metric allows, and nothing FAILs on it.
+	assert_float(main_span / branch_len).is_less(limits.sector_metric_min)
+	var branch_metric: Array = (r[Checks.FAIL] as Array).filter(func(m: String) -> bool:
+		return m.contains("route %s line centre" % BRANCH_ID) and (m.contains("metric") or m.contains("main's lanes")))
+	assert_array(branch_metric).is_empty()
+	assert_int(_count(r, Checks.FAIL, "metric")).override_failure_message(str(r[Checks.FAIL])).is_equal(0)
+
+
+## An I18 (c) grid FAIL line names the pose's Blender position ((x, -z, y) of the Godot origin, Checks.blender()),
+## right after the slot: "grid slot 0 at (x, y, z) (Blender): ...".
+func test_grid_fail_line_names_the_blender_position_of_the_pose() -> void:
+	# Arrange
+	var a: CourseAuthoring = _stadium(DENSE_ARC_STEP)
+	var course: CourseData = _build(a)
+	course.grid_pose[0].origin.x += GRID_SHIFT
+	var gp: Vector3 = course.grid_pose[0].origin
+	var godot_text: String = "(%.3f, %.3f, %.3f)" % [gp.x, gp.y, gp.z]
+	# Act
+	var r: Dictionary = _check(a, course)
+	# Assert: the Godot and Blender forms differ for this pose, and the line carries the Blender one.
+	assert_str(Checks.blender(gp)).is_not_equal(godot_text)
+	assert_bool(_has(r, Checks.FAIL, ["grid slot 0 at %s (Blender): " % Checks.blender(gp), "outside its baked sector"])) \
+			.override_failure_message(str(r[Checks.FAIL])).is_true()
+
+
+## The skipped-step count in the I18 line is the number of main centre steps with either end in a corner window:
+## recounted here from the sampled line (i18_resample of the authored main, lifted, and the closing step) and
+## pinned to SQUARE_SKIPPED_STEPS for the 10 m legs + bisector square under the shipped window.
+func test_skipped_step_count_is_the_steps_with_an_end_in_a_corner_window() -> void:
+	# Arrange
+	var a: CourseAuthoring = _square(10.0, true)
+	var course: CourseData = _build(a)
+	var q: CollisionQuery = _queries[_queries.size() - 1]
+	var limits: Limits = _ctx()[Checks.CTX_LIMITS] as Limits
+	var main_line: PackedVector3Array = Bake.i18_distinct(a.routes[0].points, true)
+	var windows: PackedVector3Array = Bake.i18_corner_windows(main_line, course.routes[0], limits.sector_corner_turn_deg)
+	var step: float = limits.sector_sample_step_m
+	var samples: PackedVector3Array = Bake.i18_resample(main_line, step, true)
+	var n: int = samples.size()
+	var total: float = Bake.i18_length(main_line, true)
+	var lift: Vector3 = Vector3.UP * limits.sector_sample_lift_m
+	var expected: int = 0
+	for i in range(1, n + 1):
+		var dw: float = step if i < n else total - step * (n - 1)
+		var inside: bool = Bake.i18_in_corner_window(windows, samples[i % n] + lift) \
+				or Bake.i18_in_corner_window(windows, samples[i - 1] + lift)
+		expected += 1 if dw > Bake.I18_MIN_PIECE_M and inside else 0
+	# Act
+	var r: Dictionary = Bake.check_i18_sector_metric(_with_turn(_road_ctx(), limits.sector_corner_turn_deg), a, course, "", q)
+	var text: String = String(r[Checks.FAIL][0]) if not (r[Checks.FAIL] as Array).is_empty() else String(r[Checks.PASS])
+	print("I18 TD038 skipped steps expected %d (pinned %d); %s" % [expected, SQUARE_SKIPPED_STEPS, text])
+	# Assert
+	assert_int(windows.size()).is_equal(4)
+	assert_int(expected).is_equal(SQUARE_SKIPPED_STEPS)
+	assert_str(text).contains("; %d main steps skipped in 4 sharp-corner windows (turn over %s deg)" % [expected, limits.sector_corner_turn_deg])

@@ -1,0 +1,20 @@
+# Apply one named mutant: mut.py <file> <name>. Exactly one occurrence of each anchor must exist.
+import sys
+f, name = sys.argv[1], sys.argv[2]
+M = {
+ 'B1_branch_measured': [('"centre", line, is_main, is_main)', '"centre", line, is_main, true)')],
+ 'G1_grid_godot_coords': [('slot, _Checks.blender(gp), go,', 'slot, "(%.3f, %.3f, %.3f)" % [gp.x, gp.y, gp.z], go,')],
+ 'S1_skip_counted_twice': [('stats["corner_skipped"] += 1', 'stats["corner_skipped"] += 2')],
+ 'S2_skip_end_sample_only': [('\n\t\t\tor i18_in_corner_window(stats["corners"], walk["prev_p"]))', ')')],
+ 'K1_no_python_files': [('[ -d tools/blender ] && find tools/blender', 'false && find tools/blender')],
+ 'K2_no_python_tuples': [('(py && ch == "(")', '(0 && ch == "(")'), ('(py && ch == ")")', '(0 && ch == ")")')],
+ 'K3_allow_count_unbounded': [('(k in allow) && used[k] < allow[k]', '(k in allow)')],
+ 'K4_no_unused_entry_check': [('if ((kv[1] in seen) && used[k] + 0 != allow[k])', 'if (0)')],
+ 'K5_no_core_course_dir': [('for d in src/pipeline src/core/course tools;', 'for d in src/pipeline tools;')],
+}
+s = open(f, 'rb').read().decode('utf-8')
+for a, b in M[name]:
+    assert s.count(a) == 1, (name, a, s.count(a))
+    s = s.replace(a, b)
+open(f, 'wb').write(s.encode('utf-8'))
+print('applied', name, 'to', f)

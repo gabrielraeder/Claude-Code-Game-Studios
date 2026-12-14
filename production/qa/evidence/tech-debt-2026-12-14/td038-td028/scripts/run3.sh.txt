@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# TD-038/TD-028 gates (one godot.lock hold): tests/unit --continue, then tools/regression.sh.
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad; L=$S/godot.lock; O=$S/td038/out3; mkdir -p $O
+GODOT=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+until mkdir $L 2>/dev/null; do sleep 5; done
+trap 'rmdir $L 2>/dev/null' EXIT
+: > $O/exits.txt; echo "start $(date +%T)" >> $O/exits.txt
+timeout 3600 "$GODOT" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit --continue --ignoreHeadlessMode > $O/unit.txt 2>&1; echo "unit exit=$? $(date +%T)" >> $O/exits.txt
+bash tools/regression.sh $S/td038/regr > $O/regression.txt 2>&1; echo "regression exit=$? $(date +%T)" >> $O/exits.txt
+echo "end $(date +%T)" >> $O/exits.txt

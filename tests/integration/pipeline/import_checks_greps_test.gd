@@ -11,6 +11,11 @@ extends GdUnitTestSuite
 ##                                 test_grep_restatement_allows_single_names_comments_and_separate_expressions,
 ##                                 test_grep_restatement_rule_is_not_run_without_the_schema,
 ##                                 test_grep_restatement_rule_is_not_run_when_an_enum_spans_lines
+##   TD-028 (Blender .py, src/core/course, the allow-list)
+##                                 test_grep_restatement_scans_blender_python_and_the_course_builder,
+##                                 test_grep_restatement_allows_exactly_the_known_restatements,
+##                                 test_grep_restatement_fails_a_further_span_of_an_allowed_restatement,
+##                                 test_grep_restatement_fails_an_allow_entry_that_matches_fewer_spans
 
 const Tools = preload("res://tests/integration/pipeline/pipeline_test_tools.gd")
 
@@ -128,3 +133,93 @@ func test_grep_restatement_rule_is_not_run_when_an_enum_spans_lines() -> void:
 	_write("src/pipeline/ok.gd", "var x = 1\n")
 	var lines: PackedStringArray = _run_scratch()
 	assert_str(_line_of(lines, RULE_RESTATE)).override_failure_message("\n".join(lines)).contains("(NOT RUN: src/pipeline/track_schema.json has 6 enum lists, 5 read")
+
+
+# --- TD-028: the restatement rule over tools/blender/*.py and src/core/course/ ---------------------------------
+
+## Planted restatements a Python file and the course builder's folder can hold: a tuple of two layers and a tuple of
+## two kk_* names in a new tools/blender script, and two kk_area values in a src/core/course script, FAIL; a
+## docstring, a comment, a one-name tuple and a read with a default do not; the exporter-side schema reader and an
+## authoring writer (make_fixtures.py) are not scanned.
+func test_grep_restatement_scans_blender_python_and_the_course_builder() -> void:
+	# Arrange
+	_write_schema()
+	_write("tools/blender/new_tool.py", "\n".join(PackedStringArray([
+		'"""Docstring naming (\'kk_index\', \'kk_group\') and [\'ground\', \'walls\']."""',
+		'# ("kk_index", "kk_group") in a comment',
+		'LAYERS = ("ground", "walls")',
+		'for k in ("kk_type", "kk_route"):',
+		'    pass',
+		'ONE = ("kk_index",)',
+		'x = d.get("kk_index", "main")',
+	])) + "\n")
+	_write("tools/blender/track_schema.py", 'KEYS = ["kk_index", "kk_group"]\n')
+	_write("tools/blender/make_fixtures.py", 'e = {"kk_type": "checkpoint", "kk_index": 0}\n')
+	_write("src/core/course/area_kinds.gd", 'const KINDS = [&"hazard_static", &"fall_boundary"]\n')
+	# Act
+	var lines: PackedStringArray = _run_scratch()
+	var all: String = "\n".join(lines)
+	# Assert
+	assert_str(_line_of(lines, RULE_RESTATE)).override_failure_message(all).starts_with("FAIL " + RULE_RESTATE + " (3 lines")
+	assert_bool(all.contains("tools/blender/new_tool.py:3: 2 values of layers in one literal")).override_failure_message(all).is_true()
+	assert_bool(all.contains("tools/blender/new_tool.py:4: 2 kk_* names in one literal")).override_failure_message(all).is_true()
+	assert_bool(all.contains("src/core/course/area_kinds.gd:1: 2 values of kk_area in one literal")).override_failure_message(all).is_true()
+	for absent: String in ["new_tool.py:1:", "new_tool.py:2:", "new_tool.py:6:", "new_tool.py:7:", "track_schema.py:1:", "make_fixtures.py:1:"]:
+		assert_bool(all.contains(absent)).override_failure_message(absent + " in\n" + all).is_false()
+
+
+## The known TD-028 restatements as the scratch tree's export_track.py, course_builder.gd and legacy_blend_audit.py:
+## the layer map, the MATERIAL_PREFIX keys, the route-key tuple, [param loops] ("ground", "walls") loops (the repo
+## has 3), AREA_KIND_NAMES and the audit's % tuple.
+func _write_known(loops: int) -> void:
+	var py: PackedStringArray = PackedStringArray([
+		'KNOWN_COLLECTIONS = {"Ground": "ground", "Walls": "walls", "Visual": "visual", "Course": "course"}',
+		'MATERIAL_PREFIX = {"ground": "surf_", "walls": "wall_"}',
+		'props = {k: head[k] for k in ("kk_type", "kk_route_kind", "kk_route")}',
+	])
+	for i in loops:
+		py.append('for layer in ("ground", "walls"):')
+		py.append('    pass')
+	_write("tools/blender/export_track.py", "\n".join(py) + "\n")
+	_write("tools/blender/legacy_blend_audit.py", 'routes.append("%s(%s)" % (o["kk_route"], o.get("kk_route_kind", "?")))\n')
+	_write("src/core/course/course_builder.gd",
+			'const AREA_KIND_NAMES: Array[StringName] = [&"hazard_static", &"hazard_speed_gated", &"cannon_trigger", &"fall_boundary"]\n')
+
+
+func test_grep_restatement_allows_exactly_the_known_restatements() -> void:
+	# Arrange
+	_write_schema()
+	_write_known(3)
+	# Act
+	var lines: PackedStringArray = _run_scratch()
+	var line: String = _line_of(lines, RULE_RESTATE)
+	# Assert: a PASS that names every allowed span.
+	assert_str(line).override_failure_message("\n".join(lines)).starts_with("PASS ")
+	assert_str(line).contains("; allowed by TD-028: src/core/course/course_builder.gd:1 tools/blender/export_track.py:1 "
+			+ "tools/blender/export_track.py:2 tools/blender/export_track.py:3 tools/blender/export_track.py:4 "
+			+ "tools/blender/export_track.py:6 tools/blender/export_track.py:8 tools/blender/legacy_blend_audit.py:1)")
+
+
+func test_grep_restatement_fails_a_further_span_of_an_allowed_restatement() -> void:
+	# Arrange: a fourth ("ground", "walls") loop, the fifth span of those names (line 10).
+	_write_schema()
+	_write_known(4)
+	# Act
+	var lines: PackedStringArray = _run_scratch()
+	var all: String = "\n".join(lines)
+	# Assert
+	assert_str(_line_of(lines, RULE_RESTATE)).override_failure_message(all).starts_with("FAIL " + RULE_RESTATE + " (1 lines")
+	assert_bool(all.contains("tools/blender/export_track.py:10: 2 values of layers in one literal")).override_failure_message(all).is_true()
+
+
+func test_grep_restatement_fails_an_allow_entry_that_matches_fewer_spans() -> void:
+	# Arrange: one ("ground", "walls") loop gone (the entry counts 4 spans: MATERIAL_PREFIX and three loops).
+	_write_schema()
+	_write_known(2)
+	# Act
+	var lines: PackedStringArray = _run_scratch()
+	var all: String = "\n".join(lines)
+	# Assert
+	assert_str(_line_of(lines, RULE_RESTATE)).override_failure_message(all).starts_with("FAIL " + RULE_RESTATE + " (1 lines")
+	assert_bool(all.contains("tools/blender/export_track.py: allow-list entry {ground,walls} x 4 (TD-028) matched 3 spans")) \
+			.override_failure_message(all).is_true()
