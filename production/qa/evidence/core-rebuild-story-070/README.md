@@ -160,7 +160,10 @@ rebuilt CHECK PASS before the lock was released; `ac3/pipeline.sh`, `ac3/pipelin
 - ac3_ma, the retry dropped (`if (false && !hit_valid[i])`): KILLED, 5 cases fail (war_bike on the edge, all four gap cases), exit 100.
 - ac3_mb, tie to the last (`height >= best`): KILLED by test_retry_tie_across_the_heading_goes_to_plus_right (2 failures).
   The along-heading tie case survives it: the +forward and -forward hit heights are not bit-equal there (float32 hit
-  points), so that case reads the forward axis sign, not the tie rule.
+  points). **Corrected in round 2:** that case does not read the forward axis sign either: it survives the forward-sign
+  mutant r2_md too, so it reads only which side's float32 hit is higher (the -Z one). It is renamed
+  `test_retry_along_the_heading_on_a_level_gap_across_it_uses_the_minus_z_hit`; the genuine along-heading tie is the new
+  round-2 case below.
 - ac3_mc, first usable retry kept (`if (!found)`): KILLED by both "highest" cases (6 failures).
 - Restored: 7/0 (`mutation/ac3_restored_run.txt`).
 
@@ -245,8 +248,90 @@ column is empty. The bench does not count retries; with 2 probes per kart its co
 A "jump-heavy" case in the strict sense (long airborne stretches) does not exist on test_track: the autopilot keeps war_bike
 grounded; the retry cost while airborne is bounded by 5 casts per probe per tick.
 
+## AC3 and AC4 review round 2 (2026-12-14, `r2/`, `gates_r2/`)
+Tests and evidence only: no simulation, validation, schema or ADR change; no native file changed (every native mutant
+and the temporary "before" build were applied, built, run, restored and rebuilt inside one godot.lock hold each, then
+`cmp` IDENTICAL and `build_native.sh --check` CHECK PASS: `r2/mutation/*_restore.txt`, `r2/bench/before_restore.txt`;
+pipeline `r2/stepB.sh.txt`).
+
+**New cases** (`tests/unit/kart/kart_body_ground_ray_retry_test.gd` now 10 cases, `kart_types_and_pack_native_test.gd` 11):
+- LP3 `test_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native`: 0, -0.001, NaN, +inf and -inf
+  are refused by `KartPhysicsConfig.layout_error()` and by native `parse_config` (through `KartDataCheck.validate_config`,
+  the entry the existing config cases use), each naming the key; the defaults pass both.
+- LP1/QL3 `test_a_first_ray_on_a_surface_none_face_is_retried_onto_the_road`: a 0.4 mm SURFACE_NONE strip between two
+  road quads (`strip_ground`); the first rays hit the strip (hit 1), are retried (retried 1), the kart uses a road hit 1 mm
+  to a side, 2 of 2 probes, surface ROAD.
+- LP1/QL3 `test_a_retry_hit_on_a_surface_none_face_is_not_used`: the 0.4 mm gap with the +right side SURFACE_NONE and 2 cm
+  higher (`gap_ground_ids`): usable, it would win by height and by order; the kart uses the -right road hit at y = 0.
+  Both surface fixtures build the query with `CollisionQuery.create(pack_native())` (no id check, which refuses -1), the
+  way `kart_body_ground_test.gd` test_a_surface_none_hit_counts_as_a_miss does. The existing fixtures are all ROAD_ID.
+- QL1 `test_retry_tie_along_the_heading_goes_to_plus_forward` (new; the old case of that name is renamed, see above):
+  war_bike heading +X on the level gap along z (`gap_ground(true, 0.0)`), probe 0 in the gap; precondition asserted in the
+  case: the +X and -X `cast_ground` hit heights at the record's origin are bit-equal (it holds); the tie goes to +forward.
+
+**Mutants** (each killed; `r2/mutation/<name>_diff.txt`, `_run.txt`, `_restore.txt`; restored runs 10/0 and 11/0 in
+`r2_restored_*_run.txt`):
+
+| Mutant | Change | Result |
+|---|---|---|
+| r2_cfg_gd | `layout_error`: `> 0.0` dropped (is_finite only) | KILLED: the LP3 case (2 failures: 0 and -0.001) |
+| r2_cfg_native | `parse_config`: `> 0.0` dropped (isfinite only) | KILLED: the LP3 case (2 failures) |
+| r2_sn_first | first ray: `hit_valid = hit` (SURFACE_NONE filter dropped) | KILLED: test_a_first_ray_on_a_surface_none_face_is_retried_onto_the_road |
+| r2_sn_retry | retry: `if (!hit)` (SURFACE_NONE filter dropped) | KILLED: test_a_retry_hit_on_a_surface_none_face_is_not_used |
+| r2_md | `forward = +column(2)` | KILLED: the new along-heading tie only (the renamed old case survives) |
+| r2_mb | tie to the last, `height >= best` | KILLED: both tie cases (across and the new along) |
+| r2_always (QL2) | `if (true)` around the retry call | KILLED: test_a_ray_that_hits_is_not_retried (its `used == points` check; the `retried` flag is written before the call, so it stays 0 under this mutant) |
+
+**Retry count and probe budget** (QL4/LP5). Harness `r2/bench/bench_probe_budget_r2.gd.txt` = the AC4 after bench plus a
+RETRY line (per timed tick, every slot's `RaceSim.debug_probe_rays` record, read outside the native timers: "retried" =
+probe-ticks whose first ray had no usable hit) and `--airborne=H` (every slot placed H m above its end-of-warm-up pose
+before every tick, so every ray misses and every probe pays 1 + 4 casts). test_track, 12 x war_bike, seed 51, debug DLL,
+Ryzen 7 7800X3D, Windows, headless; other agents' Godot runs were queued on the same lock but their editors/CPU load were
+not controlled, so each case ran 3 times.
+
+| Case | DLL (sha256, fh) | ticks | stage 3 p95 (us) runs 1/2/3 | collision p95 (us) runs 1/2/3 | probe-ticks | retried (resolved) | grounded |
+|---|---|---|---|---|---|---|---|
+| (a) after, fixed | 82c8d101..., fh cf3dad7e... | 3 600 | 67.9 / 65.2 / 97.5 | 54.1 / 53.2 / 75.8 | 86 400 | 194 (194), 776 retry casts | 1.000 |
+| (b) before, retry dropped (ac3_ma) | b75e5b8e..., fh 006c7036... | 3 600 | 68.7 / 79.9 / 87.3 | 56.1 / 63.6 / 68.1 | 86 286 | 322 misses, none retried | 0.995 |
+| (c) airborne 2 m, fixed | 82c8d101..., fh cf3dad7e... | 600 | 164.3 / 60.9 / 49.8 | 107.4 / 45.4 / 37.3 | 14 400 | 14 400 (0), 57 600 retry casts | 0.000 |
+
+(Full hashes: `r2/bench/dll_sha256-after-r2.txt`, `dll_sha256-before-ma.txt`; both CHECK PASS at bench time, the before
+one against the tree with the mutant applied, `before_ma_diff.txt`. The after DLL's file hash fh cf3dad7e... equals the
+round-1 after bench; its sha256 differs from round 1's 79f7c13b... because the DLL was rebuilt by the mutant restores; the
+sources are the same.) The RETRY counts are identical in all three runs of each case (deterministic); the p95 spread is
+machine load (run 3 of (a) has a 21 ms max tick, run 1 of (c) a p99 of 1.06 ms).
+
+**Budget:** collision <= 300 us p95: worst of all nine runs 107.4 us (airborne run 1), PASS; stage 3 <= 600 us p95 (the
+collision + physics rows): worst 164.3 us, PASS. Observations, not verdicts: with retries 0.22 % of probe-ticks in the
+driven race, (a) and (b) are within run-to-run noise of each other; (b) has 114 fewer probe-ticks because 57 slot-ticks
+were spent frozen in a fall or respawn (no rays cast, `stale_slot_records=57`). The forced-airborne case pays 5 casts on
+every probe every tick and its quiet runs (2, 3) are lower than the driven race: a ray 2 m above a flat track misses
+Jolt's broadphase cheaply, and no wall sweeps run while held still. It is a bound on the retry's cast count, not on the
+cost of a miss beside geometry; a miss beside a welded edge costs 4 near-geometry casts, and the driven runs above include
+194 of those.
+
+**Coverage note:** `ac3/pass_after_run.txt` is the suite-level run in the AC3 fix's lock hold (retry suite 7/0, tests/unit/kart
+277/0, race_sim_probe_rays 4/0, ground_probe_edge_miss 10/0); `gates_ac3/` is the full gate (unit 1666/0, integration
+collision, kart, course and race). Neither contains the round-2 cases; `r2/mutation/r2_restored_*_run.txt` and `gates_r2/`
+do.
+
+**Gates round 2** (`gates_r2/`, one lock hold, `scratchpad/s070/r2/stepC.sh`; other agents' uncommitted work (stories 053
+items and 054 bots: `src/ai/`, `src/gameplay/`, `src/networking/`, `tests/unit/ai/`, `tests/unit/items/`, `tools/core_greps.sh`)
+was in the shared tree during the gates, recorded in `gates_r2/head_and_status.txt` and `status_after.txt`):
+2026-12-14 04:00:52-04:32:41, HEAD a291e6e0 (the tree also held uncommitted edits of another agent's tech-debt work under
+`tests/integration/pipeline/`, `tests/integration/race/`, `tests/unit/kart/kart_contact_local_test.gd`,
+`tests/unit/pipeline/`, `tools/track_build.sh`, `tools/track_load_check.gd`; listed in `head_and_status.txt`).
+- parse (the 2 changed .gd files) exit 0; build_native --check CHECK PASS exit 0; core_greps PASS exit 0;
+  native_exit_safety PASS exit 0.
+- integration collision 23/0, kart 9/0, exit 0 each.
+- unit **1697/0, exit 0** (`unit.txt`, trimmed under 1 MB: first 60 lines, every result line and statistics, last 80
+  lines); race_sim_drive_wiring_test test_scripted_run_matches_the_golden_hash_of_this_machine PASSED (golden
+  49451054b9eb8ce1e683984bdd8916f4ef2b5f54fb8022c187bc5cf16ee39226 unchanged).
+- `PORT=24690 tools/regression.sh` (`regression.txt`): every check PASS including trace capture and **trace compare vs
+  golden**; the sole FAIL is the expected `track_check_mesh castle_circuit` mesh.slope route main sample 767 (exit 1).
+
 ## Tests
-- `tests/unit/collision/ground_probe_edge_miss_test.gd` (8 cases): flat single-triangle 0 misses; planted miss found at its origin; two sweeps identical; classify NO_GROUND/AGREE; recorder planted tick/slot/probe; recorder clean 0; quantile; ulp steps.
+- `tests/unit/collision/ground_probe_edge_miss_test.gd` (10 cases: the 8 AC1 cases below and 2 AC2 `diff_rays` cases): flat single-triangle 0 misses; planted miss found at its origin; two sweeps identical; classify NO_GROUND/AGREE; recorder planted tick/slot/probe; recorder clean 0; quantile; ulp steps.
 - `tests/integration/collision/ground_probe_edge_miss_castle_test.gd`: the known sample 971 builder cast is a MISS, reference reads the deck at 5.80739.
 
 ## Mutation

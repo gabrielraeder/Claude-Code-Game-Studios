@@ -1,0 +1,13 @@
+INFO engine=4.8-beta3 (official) debug_build=true os=Windows cpu=AMD Ryzen 7 7800X3D 8-Core Processor cores=16 track=test_track karts=12 seed=51 vehicle=res://assets/data/core/vehicles/war_bike.tres warmup_after_go=120 ticks=3600 airborne_m=0.00
+INFO dll_target=debug dll_build_hash=006c7036a1e3c26e9e841efae0b830b0220573edbf4174a6871278e1b5d52b31
+PHASE stage3_step_bodies ticks=3600 p50_us=43.8 p95_us=68.7 p99_us=86.2 max_us=204.1
+PHASE collision_share ticks=3600 p50_us=35.6 p95_us=56.1 p99_us=70.0 max_us=193.3
+PHASE stage3_minus_collision ticks=3600 p50_us=8.3 p95_us=13.4 p99_us=19.0 max_us=121.2
+PHASE stage2_step_drive ticks=3600 p50_us=1.4 p95_us=3.1 p99_us=5.0 max_us=23.1
+PHASE tick_sum_8_stages ticks=3600 p50_us=52.1 p95_us=80.2 p99_us=98.9 max_us=213.6
+DRIVE grounded_fraction=0.995 mean_speed_mps=24.23 final_tick=3899
+RETRY probe_ticks=86286 first_ray_hit=85964 retried=322 retried_then_usable=0 retried_unresolved=322 retry_casts=1288 stale_slot_records=57
+BUDGET collision_p95_us=56.1 budget_us=300 within=true
+BUDGET physics_p95_us=13.4 (stage3 - collision, includes the progress update) budget_us=300 within=true
+BUDGET stage3_p95_us=68.7 budget_us=600 (collision + physics rows) within=true
+exit 0

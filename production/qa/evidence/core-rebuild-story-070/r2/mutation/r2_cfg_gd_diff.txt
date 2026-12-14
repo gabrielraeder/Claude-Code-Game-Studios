@@ -1,0 +1,12 @@
+diff --git a/src/core/kart/kart_physics_config.gd b/src/core/kart/kart_physics_config.gd
+index 1810471f..004d22ed 100644
+--- a/src/core/kart/kart_physics_config.gd
++++ b/src/core/kart/kart_physics_config.gd
+@@ -57,6 +57,6 @@ func layout_error() -> String:
+ 		return "broadphase_margin is %s (must be finite and >= 0)" % broadphase_margin
+ 	if not (bot_push_mult >= 0.0 and bot_push_mult <= 1.0):
+ 		return "bot_push_mult is %s (must be in [0, 1])" % bot_push_mult
+-	if not (is_finite(ground_ray_retry_offset_m) and ground_ray_retry_offset_m > 0.0):
++	if not (is_finite(ground_ray_retry_offset_m)):
+ 		return "ground_ray_retry_offset_m is %s (must be finite and > 0)" % ground_ray_retry_offset_m
+ 	return ""

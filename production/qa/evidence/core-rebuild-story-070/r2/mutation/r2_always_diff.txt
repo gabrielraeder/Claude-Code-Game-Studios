@@ -1,0 +1,13 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index 48d5a8ec..d1009cbe 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -604,7 +604,7 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
+ 		debug_rays.retried[i] = !hit_valid[i];
+ #endif
+ 		// ADR-0003 v7 section 5 "Retry on a miss": only a ray with no usable hit is retried; a hit is never retried.
+-		if (!hit_valid[i]) {
++		if (true) {
+ 			hit_valid[i] = retry_ground_ray(p_query, i, origin, dir, max_dist, p_t, retry_offsets);
+ 		}
+ #ifdef DEBUG_ENABLED

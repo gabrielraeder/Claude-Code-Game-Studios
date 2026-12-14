@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Story 070 round 2: mutants (each in its own godot.lock hold: copy, apply, build, run, restore, rebuild, cmp, --check),
+# the "before" bench on a temporary retry-dropped build (one hold), the after and airborne benches.
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad
+P=$S/s070/r2
+GODOT=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+R=/c/writechoice/Claude-Code-Game-Studios
+cd $R || exit 2
+EV=$R/production/qa/evidence/core-rebuild-story-070/r2
+EVW=C:/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-070/r2
+mkdir -p $EV/mutation $EV/bench
+ST=$P/stepB.status
+DLL=addons/dogworks_core/bin/dogworks_core.windows.template_debug.x86_64.dll
+lock() { until mkdir $S/godot.lock 2>/dev/null; do sleep 5; done; echo "lock $1 $(date)" >> $ST; }
+unlock() { rmdir $S/godot.lock; echo "unlock $1 $(date)" >> $ST; }
+gd() { timeout 1800 "$GODOT" --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a "$1" --ignoreHeadlessMode --continue; }
+apply() { python -I -c "import sys;p=sys.argv[1];s=open(p,encoding='utf-8').read();a=sys.argv[2].encode().decode('unicode_escape');b=sys.argv[3].encode().decode('unicode_escape');assert s.count(a)==1,'anchor';open(p,'w',encoding='utf-8',newline='').write(s.replace(a,b))" "$1" "$2" "$3"; }
+dllhash() { sha256sum $DLL; grep -F "template_debug" addons/dogworks_core/bin/build_hash.txt; }
+mutant() { # name, file, old, new, test, native(1/0)
+  local n=$1 f=$2 t=$5 nat=$6
+  lock "mutant $n"
+  cp $f $P/$n.orig
+  apply $f "$3" "$4" > $P/${n}_apply.txt 2>&1; echo "$n apply $?" >> $ST
+  git diff -- $f > $EV/mutation/${n}_diff.txt
+  if [ "$nat" = 1 ]; then bash tools/build_native.sh > $P/${n}_build.txt 2>&1; echo "$n build $?" >> $ST; fi
+  gd $t > $EV/mutation/${n}_run.txt 2>&1; echo "$n run exit $?" >> $ST
+  cp $P/$n.orig $f
+  if [ "$nat" = 1 ]; then bash tools/build_native.sh > $P/${n}_rebuild.txt 2>&1; echo "$n restore rebuild $?" >> $ST; fi
+  { cmp $f $P/$n.orig && echo "IDENTICAL restored $f"; git diff --stat -- $f; bash tools/build_native.sh --check | tail -1; } > $EV/mutation/${n}_restore.txt 2>&1
+  unlock "$n"
+}
+KB=native/src/kart/kart_body.cpp
+VP=native/src/kart/vehicle_params.cpp
+RT=res://tests/unit/kart/kart_body_ground_ray_retry_test.gd
+PT=res://tests/unit/kart/kart_types_and_pack_native_test.gd
+echo "start $(date)" > $ST
+mutant r2_cfg_gd src/core/kart/kart_physics_config.gd 'if not (is_finite(ground_ray_retry_offset_m) and ground_ray_retry_offset_m > 0.0):' 'if not (is_finite(ground_ray_retry_offset_m)):' $PT 0
+mutant r2_cfg_native $VP 'if (!(out.ground_ray_retry_offset_m > 0.0) || !std::isfinite(out.ground_ray_retry_offset_m)) {' 'if (!std::isfinite(out.ground_ray_retry_offset_m)) {' $PT 1
+mutant r2_sn_first $KB 'hit_valid[i] = hit && hits[i]->surface_id != dogworks::SURFACE_NONE;' 'hit_valid[i] = hit;' $RT 1
+mutant r2_sn_retry $KB 'if (!hit || retry_hit->surface_id == dogworks::SURFACE_NONE) {' 'if (!hit) {' $RT 1
+mutant r2_md $KB 'const Vector3 forward = -p_pose.get_column(2);' 'const Vector3 forward = p_pose.get_column(2);' $RT 1
+mutant r2_mb $KB 'if (!found || height > best) {' 'if (!found || height >= best) {' $RT 1
+mutant r2_always $KB '\t\tif (!hit_valid[i]) {\n\t\t\thit_valid[i] = retry_ground_ray(' '\t\tif (true) {\n\t\t\thit_valid[i] = retry_ground_ray(' $RT 1
+lock restored_run
+gd $RT > $EV/mutation/r2_restored_retry_run.txt 2>&1; echo "restored retry exit $?" >> $ST
+gd $PT > $EV/mutation/r2_restored_pack_run.txt 2>&1; echo "restored pack exit $?" >> $ST
+unlock restored_run
+B="$GODOT --headless --path . -s $P/bench_r2.gd -- --track=test_track --vehicle=res://assets/data/core/vehicles/war_bike.tres"
+# (b) before: temporary build with the retry dropped (mutant ac3_ma), benched, restored, rebuilt, checked, in ONE hold.
+lock before_bench
+cp $KB $P/before.orig
+apply $KB '\t\tif (!hit_valid[i]) {\n\t\t\thit_valid[i] = retry_ground_ray(' '\t\tif (false && !hit_valid[i]) {\n\t\t\thit_valid[i] = retry_ground_ray(' > $P/before_apply.txt 2>&1; echo "before apply $?" >> $ST
+git diff -- $KB > $EV/bench/before_ma_diff.txt
+bash tools/build_native.sh > $P/before_build.txt 2>&1; echo "before build $?" >> $ST
+{ echo "HEAD $(git rev-parse HEAD) + mutant ac3_ma (before_ma_diff.txt)"; date -Iseconds; bash tools/build_native.sh --check | tail -1; dllhash; } > $EV/bench/dll_sha256-before-ma.txt 2>&1
+for i in 1 2 3; do
+  timeout 900 $B --out=$EVW/bench/before-war_bike-x12-run$i.txt > $P/bench_before$i.log 2>&1; echo "exit $?" >> $EV/bench/before-war_bike-x12-run$i.txt
+done
+cp $P/before.orig $KB
+bash tools/build_native.sh > $P/before_rebuild.txt 2>&1; echo "before restore rebuild $?" >> $ST
+{ cmp $KB $P/before.orig && echo "IDENTICAL restored $KB"; git diff --stat -- $KB; bash tools/build_native.sh --check | tail -1; } > $EV/bench/before_restore.txt 2>&1
+unlock before_bench
+# (a) after and (c) airborne, on the fixed DLL.
+lock after_bench
+{ echo "HEAD $(git rev-parse HEAD)"; date -Iseconds; bash tools/build_native.sh --check | tail -1; dllhash; git status --short; } > $EV/bench/dll_sha256-after-r2.txt 2>&1
+for i in 1 2 3; do
+  timeout 900 $B --out=$EVW/bench/after-war_bike-x12-run$i.txt > $P/bench_after$i.log 2>&1; echo "exit $?" >> $EV/bench/after-war_bike-x12-run$i.txt
+done
+for i in 1 2 3; do
+  timeout 900 $B --ticks=600 --airborne=2.0 --out=$EVW/bench/airborne-war_bike-x12-run$i.txt > $P/bench_air$i.log 2>&1; echo "exit $?" >> $EV/bench/airborne-war_bike-x12-run$i.txt
+done
+unlock after_bench
+cp $P/bench_r2.gd $EV/bench/bench_probe_budget_r2.gd.txt
+cp $P/stepB.sh $EV/stepB.sh.txt
+echo "STEPB DONE $(date)" >> $ST

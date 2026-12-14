@@ -1,0 +1,10 @@
+HEAD a291e6e056393d08e5b8b16565c85f4f51dc1b48
+2026-12-14T03:55:17-03:00
+CHECK PASS
+82c8d1013496a60c4d759ea22a87ef6e1687140afce622fc90c4d4e8fa16a04c *addons/dogworks_core/bin/dogworks_core.windows.template_debug.x86_64.dll
+dogworks_core.windows.template_debug.x86_64.dll target=debug sh=71b8fcf0db66c950aaa88c72cac76eee74331664f5baa1fd18a8fb5057eae7d3 fh=cf3dad7e3447fc0e2a9e59a79454adab5a34b821fe18a58f1eb029cec9454def
+ M .godot/global_script_class_cache.cfg
+ M tests/unit/kart/kart_body_ground_ray_retry_test.gd
+ M tests/unit/kart/kart_types_and_pack_native_test.gd
+ M tools/parity/parity_config.json
+?? production/qa/evidence/core-rebuild-story-070/r2/

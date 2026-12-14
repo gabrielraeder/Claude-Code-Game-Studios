@@ -1,0 +1,13 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index 48d5a8ec..b00e4494 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -630,7 +630,7 @@ bool KartBody::retry_ground_ray(CollisionQuery &p_query, int p_ray, const Vector
+ 		}
+ 		const real_t height = retry_hit->point.dot(up);
+ 		// The highest along up; strict greater keeps the earlier offset on a tie.
+-		if (!found || height > best) {
++		if (!found || height >= best) {
+ 			found = true;
+ 			best = height;
+ 			const Ref<GroundHit> previous = hits[p_ray];

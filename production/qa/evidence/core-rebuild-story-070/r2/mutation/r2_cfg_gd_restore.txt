@@ -1,0 +1,2 @@
+IDENTICAL restored src/core/kart/kart_physics_config.gd
+CHECK PASS

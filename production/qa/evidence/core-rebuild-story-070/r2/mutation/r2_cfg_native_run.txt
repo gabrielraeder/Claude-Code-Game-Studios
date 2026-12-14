@@ -1,0 +1,68 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+   at: connect_to_host (core/io/stream_peer_tcp.cpp:66)
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:247)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kart_intent_is_a_native_struct_with_the_adr_fields[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kart_intent_is_a_native_struct_with_the_adr_fields[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snapshot_layout_constants_are_the_story_068_row_plus_the_amended_fields[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_snapshot_layout_constants_are_the_story_068_row_plus_the_amended_fields[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kart_intent_header_documents_every_field_and_holds_no_engine_type[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kart_intent_header_documents_every_field_and_holds_no_engine_type[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_null_hit_profile_packs_to_nan_and_native_names_the_key[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_null_hit_profile_packs_to_nan_and_native_names_the_key[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_native_refuses_a_string_name_key[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_native_refuses_a_string_name_key[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_vehicle_pack_native_pins_keys_order_and_types[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_vehicle_pack_native_pins_keys_order_and_types[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_native_float_key_list_covers_every_float_property_and_matches_native[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_native_float_key_list_covers_every_float_property_and_matches_native[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_schema_constants_match_native[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_schema_constants_match_native[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_native_validation_names_every_missing_wrong_typed_and_unknown_key[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_native_validation_names_every_missing_wrong_typed_and_unknown_key[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 55ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_config_pack_native_pins_keys_order_and_types[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_config_pack_native_pins_keys_order_and_types[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/unit/kart/kart_types_and_pack_native_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 6ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128mnative validate_config accepts 0.0[0m[38;2;173;216;230m	at 'test_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native' in res://tests/unit/kart/kart_types_and_pack_native_test.gd:209[0m  [38;2;128;128;128mnative validate_config accepts -0.001[0m[38;2;173;216;230m	at 'test_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native' in res://tests/unit/kart/kart_types_and_pack_native_test.gd:209[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 11 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 219ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 11 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (11/11)[0m
+[38;2;233;150;122mTotal execution time: 219ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2305/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2305/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

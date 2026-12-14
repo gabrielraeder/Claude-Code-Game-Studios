@@ -1,0 +1,5 @@
+HEAD 266b47b00fac3b7c81bcf502feddf29dd05049bc + mutant ac3_ma (before_ma_diff.txt)
+2026-12-14T03:50:47-03:00
+CHECK PASS
+b75e5b8ebd04ff9f9617e6397389e7dd3edf1e560912c474766da384201aaa7d *addons/dogworks_core/bin/dogworks_core.windows.template_debug.x86_64.dll
+dogworks_core.windows.template_debug.x86_64.dll target=debug sh=5b30d1be41aea86248d5e7a15f458ad002ecbb1aef97c30f55b455040b7c1ed2 fh=006c7036a1e3c26e9e841efae0b830b0220573edbf4174a6871278e1b5d52b31

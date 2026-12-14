@@ -1,0 +1,13 @@
+diff --git a/native/src/kart/vehicle_params.cpp b/native/src/kart/vehicle_params.cpp
+index 22361347..c98282b3 100644
+--- a/native/src/kart/vehicle_params.cpp
++++ b/native/src/kart/vehicle_params.cpp
+@@ -334,7 +334,7 @@ String parse_config(const Dictionary &p_packed, KartConfigParams *r_out) {
+ 	if (!(out.bot_push_mult >= 0.0 && out.bot_push_mult <= 1.0)) {
+ 		return where + String(" key 'bot_push_mult' is ") + num(out.bot_push_mult) + String(" (must be in [0, 1])");
+ 	}
+-	if (!(out.ground_ray_retry_offset_m > 0.0) || !std::isfinite(out.ground_ray_retry_offset_m)) {
++	if (!std::isfinite(out.ground_ray_retry_offset_m)) {
+ 		return where + String(" key 'ground_ray_retry_offset_m' is ") + num(out.ground_ray_retry_offset_m) + String(" (must be finite and > 0)");
+ 	}
+ 	if (r_out != nullptr) {

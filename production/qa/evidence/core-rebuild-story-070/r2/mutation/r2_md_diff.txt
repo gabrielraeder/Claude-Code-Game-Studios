@@ -1,0 +1,13 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index 48d5a8ec..91cab630 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -575,7 +575,7 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
+ 	// ADR-0003 v7 section 5: the retry offsets after a miss, body +right, -right, +forward, -forward in that order (the pose's
+ 	// columns are right, up and back).
+ 	const Vector3 right = p_pose.get_column(0);
+-	const Vector3 forward = -p_pose.get_column(2);
++	const Vector3 forward = p_pose.get_column(2);
+ 	const real_t retry_offset = (real_t)config.ground_ray_retry_offset_m;
+ 	const Vector3 retry_offsets[GROUND_RETRY_CASTS] = { right * retry_offset, -right * retry_offset, forward * retry_offset, -forward * retry_offset };
+ #ifdef DEBUG_ENABLED

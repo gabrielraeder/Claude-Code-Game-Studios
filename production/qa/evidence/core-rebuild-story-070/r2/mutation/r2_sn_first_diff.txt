@@ -1,0 +1,13 @@
+diff --git a/native/src/kart/kart_body.cpp b/native/src/kart/kart_body.cpp
+index 48d5a8ec..a2ea7a53 100644
+--- a/native/src/kart/kart_body.cpp
++++ b/native/src/kart/kart_body.cpp
+@@ -596,7 +596,7 @@ int KartBody::cast_rays(CollisionQuery &p_query, const Basis &p_pose, double p_t
+ 			CollisionStamp stamp(collision_usec, collision_calls);
+ 			hit = p_query.cast_ground(cursor, origin, dir, max_dist, p_t, hits[i]);
+ 		}
+-		hit_valid[i] = hit && hits[i]->surface_id != dogworks::SURFACE_NONE;
++		hit_valid[i] = hit;
+ #ifdef DEBUG_ENABLED
+ 		debug_rays.origin[i] = origin;
+ 		debug_rays.hit[i] = hit;

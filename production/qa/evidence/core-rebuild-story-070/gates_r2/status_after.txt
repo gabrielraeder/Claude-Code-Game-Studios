@@ -1,0 +1,17 @@
+2026-12-14T04:32:41-03:00
+ M .godot/global_script_class_cache.cfg
+ M production/epics/core-rebuild/story-070-runtime-ground-probe-shared-edges.md
+ M production/qa/evidence/core-rebuild-story-070/README.md
+ M tests/integration/pipeline/castle_bootstrap_test.gd
+ M tests/integration/pipeline/track_build_load_test.gd
+ M tests/integration/race/castle_race_tick_order_test.gd
+ M tests/unit/kart/kart_body_ground_ray_retry_test.gd
+ M tests/unit/kart/kart_contact_local_test.gd
+ M tests/unit/kart/kart_types_and_pack_native_test.gd
+ M tests/unit/pipeline/import_check_i18_test.gd
+ M tools/parity/parity_config.json
+ M tools/track_build.sh
+ M tools/track_load_check.gd
+?? production/qa/evidence/core-rebuild-story-070/gates_r2/
+?? production/qa/evidence/core-rebuild-story-070/r2/
+?? production/qa/evidence/tech-debt-2026-12-14/
