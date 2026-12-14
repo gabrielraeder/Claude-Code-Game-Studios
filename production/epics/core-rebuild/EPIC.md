@@ -73,8 +73,8 @@ Phase A Sequencing in `docs/architecture/architecture.md`: freeze and oracle →
 | 53 | 050 | Castle: race clock, kart registry and tick order | Integration | Complete | ADR-0001, ADR-0003, ADR-0004 |
 | 54 | 051 | Castle: laps, ranking and respawn | Integration | Complete | ADR-0004, ADR-0001 |
 | 55 | 052 | Castle: track features and hazards | Integration | Ready | ADR-0002, ADR-0004 |
-| 56 | 053 | Castle: items | Integration | Ready | ADR-0004, ADR-0006 |
-| 57 | 054 | Castle: CPU racers on routes and spans | Integration | Ready | ADR-0004 |
+| 56 | 053 | Castle: items | Integration | In Progress | ADR-0004, ADR-0006 |
+| 57 | 054 | Castle: CPU racers on routes and spans | Integration | In Progress | ADR-0004 |
 | 58 | 055 | Castle: bot race bar and tick budget | Integration | Ready | ADR-0004 |
 | 59 | 056 | Castle: network switch to VERSION 10 | Integration | Ready | ADR-0006 |
 | 60 | 057 | Castle: HUD, minimap and race flow port | UI | Ready | ADR-0004 |
