@@ -1,0 +1,6 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/ai/bot_driver.gd
+ok: res://src/ai/bot_tuning.gd
+ok: res://tests/unit/ai/bot_route_following_test.gd
+parse exit 0

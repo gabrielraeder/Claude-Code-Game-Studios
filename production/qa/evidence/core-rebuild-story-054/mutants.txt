@@ -1,0 +1,22 @@
+MUTANT M1_steer_sign exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_right_of_the_route_steers_left_with_full_throttle FAILED 7ms
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_left_of_the_route_steers_right FAILED 8ms
+MUTANT M2_no_turn_brake exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_fast_before_a_sharp_turn_brakes FAILED 6ms
+MUTANT M3_no_min_speed exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_below_the_shortcut_min_speed_is_refused_entry FAILED 10ms
+MUTANT M4_plan_ignored exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_without_a_plan_skips_the_shortcut FAILED 4ms
+MUTANT M5_mover_open exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_on_a_branch_with_a_mover_and_no_timing_is_refused_entry FAILED 8ms
+MUTANT M6_no_merge exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_at_the_end_of_a_branch_rejoins_main_at_the_merge FAILED 6ms
+MUTANT M7_seed_unused exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_different_race_seed_changes_the_shortcut_plan FAILED 8ms
+MUTANT M8_never_switch exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_with_a_planned_shortcut_enters_it_at_the_fork FAILED 8ms
+MUTANT M9_always_brake exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_right_of_the_route_steers_left_with_full_throttle FAILED 6ms
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_slow_before_a_sharp_turn_keeps_the_throttle FAILED 8ms
+MUTANT M10_unseeded exit 100
+  res://tests/unit/ai/bot_route_following_test.gd > test_same_seed_gives_the_same_plan_and_rows FAILED 9ms
