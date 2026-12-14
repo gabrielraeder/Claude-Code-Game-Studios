@@ -1,0 +1,13 @@
+R1_verdict_trusts_ok|src/networking/race_ready_tracker.gd|if code == RaceConfig.ReadyCode.OK and bake_key == host_bake_key:|if code == RaceConfig.ReadyCode.OK:|race_ready_tracker_test.gd
+R2_deadline_strict|src/networking/race_ready_tracker.gd|now_usec >= _deadline_usec|now_usec > _deadline_usec|race_ready_tracker_test.gd
+R3_open_keeps_pending|src/networking/race_ready_tracker.gd|<TAB>_pending.clear()<NL><TAB>_ok = PackedInt32Array()|<TAB>_ok = PackedInt32Array()|race_ready_tracker_test.gd
+R4_exclude_not_marked|src/networking/race_ready_tracker.gd|<TAB>_pending.erase(peer)<NL><TAB>_excluded[peer] = true|<TAB>_pending.erase(peer)|race_ready_tracker_test.gd
+R5_bad_code_no_suffix|src/networking/race_ready_tracker.gd|text += " %d" % code|text += ""|race_ready_tracker_test.gd
+R6_rtt_unsanitized|src/networking/race_ready_tracker.gd|rtt_max if is_finite(rtt_max) and rtt_max >= 0.0 else 0.0|rtt_max|race_ready_tracker_test.gd
+R7_short_key_no_hex_check|src/networking/race_ready_tracker.gd|<TAB><TAB><TAB>return "invalid"|<TAB><TAB><TAB>pass|race_ready_tracker_test.gd
+C1_answer_twice|src/networking/net_link_connection.gd|<TAB>if _answered.has(id):<NL><TAB><TAB>return Answer.NONE|<TAB>pass|net_link_connection_test.gd
+C2_auth_timeout_strict|src/networking/net_link_connection.gd|waited >= auth_timeout_s|waited > auth_timeout_s|net_link_connection_test.gd
+C3_disconnect_announces_refused|src/networking/net_link_connection.gd|_answered.get(id, false)|_answered.has(id)|net_link_connection_test.gd
+C4_fail_repeats|src/networking/net_link_connection.gd|<TAB>if _handshake_failed:<NL><TAB><TAB>return false|<TAB>pass|net_link_connection_test.gd
+C5_live_duplicates|src/networking/net_link_connection.gd|if not _live.has(id):|if true:|net_link_connection_test.gd
+C6_connect_keeps_check|src/networking/net_link_connection.gd|<TAB>if as_host:<NL><TAB><TAB>_auth_started.erase(id)|<TAB>pass|net_link_connection_test.gd

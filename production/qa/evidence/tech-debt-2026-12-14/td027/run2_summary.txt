@@ -1,0 +1,22 @@
+gates_unit exit 0 Overall Summary: 1723 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | Executed test suites: (72/72) Executed test cases : (1723/1723) 
+gates_int_networking exit 0 Overall Summary: 27 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | Executed test suites: (2/2) Executed test cases : (27/27) 
+gates_int_drive_test exit 0 Overall Summary: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | Executed test suites: (2/2) Executed test cases : (9/9) 
+gates_int_race exit 0 Overall Summary: 68 test cases | 0 errors | 0 failures | 0 flaky | 2 skipped | 0 orphans | Executed test suites: (4/4) Executed test cases : (66/68), 2 skipped 
+core_greps exit 0
+regression exit 1
+PASS native_check (tools/build_native.sh --check)
+PASS native_exit (exit safety and leak control)
+PASS native_negative (the guards fail on what they guard)
+PASS core_greps (boundary greps)
+PASS track_check castle_circuit
+PASS track_check dungeon_depths
+FAIL track_check_mesh castle_circuit (exit 1, script errors 0, 1 FAIL lines, 2 WARN lines, 0 'RESULT PASS' lines, builder lines 27 PASS / 0 not PASS, see track_check_mesh_castle_circuit.log)
+PASS track_check_mesh dungeon_depths
+PASS bot_race_test (11 bots, 1 lap)
+PASS item_net_test (host + 2 clients, 1 lap)
+PASS bump_test (park vs ram, 30 s)
+PASS net_stress_test (4 racers, 1 lap)
+PASS trace capture (6 runs)
+PASS trace compare vs golden
+RESULT FAIL: 1 check(s) failed (11/11: native_check native_exit native_negative core_greps track_check track_check_mesh bot_race item_net bump net_stress traces) warnings=0 (out=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/td/td027/regression-072652)
+regdir /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/td/td027/regression-072652
