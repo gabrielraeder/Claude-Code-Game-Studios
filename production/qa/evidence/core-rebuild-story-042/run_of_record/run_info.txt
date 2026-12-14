@@ -1,11 +1,11 @@
-# run_of_record 2026-12-14 12:52:54 HEAD 38ebea041c47d654c189d2c390d2bacb71b7ce7c (whole sequence, one run)
+# run_of_record 2026-12-14 17:50:32 HEAD d113220d243238ae43a91556f0026ce0ce28db3f (whole sequence, one run)
 # git status before:
- M tests/integration/pipeline/track_build_load_test.gd
  M tools/parity/parity_config.json
- M tools/track_build.sh
+?? tests/unit/course/course_route_pack_test.gd.uid
+?? tests/unit/course/route_pack_fixtures.gd.uid
 # after restore: blend 5dacc7049818bd47228f9eaddd8bc872939cdd980281a1a560be71c185524125, art_src/tracks/castle_circuit.blend1 absent
 # git status after:
- M tests/integration/pipeline/track_build_load_test.gd
  M tools/parity/parity_config.json
- M tools/track_build.sh
+?? tests/unit/course/course_route_pack_test.gd.uid
+?? tests/unit/course/route_pack_fixtures.gd.uid
 # art_src/tracks/castle_circuit.blend1 absent
