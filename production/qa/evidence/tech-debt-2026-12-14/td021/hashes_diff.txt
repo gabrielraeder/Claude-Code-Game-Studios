@@ -1,0 +1,3 @@
+IDENTICAL hashes_before.txt hashes_after.txt (27 lines)
+IDENTICAL drive SIMHASH
+IDENTICAL drive_norecord_before.txt drive_norecord_after.txt (whole file: RUN, RESPAWN, SIMHASH)

@@ -1,0 +1,1337 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/unit
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:20)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:20)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "NetLinkConnection" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:22)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "NetLinkConnection" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:23)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "NetLinkConnection" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:24)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "NetLinkConnection" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:25)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:27)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:28)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:29)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:30)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:35)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:35)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:59)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:59)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:69)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:69)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:76)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:81)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:81)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:106)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:106)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:119)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:119)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/net_link_connection_test.gd:128)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+ERROR: Failed to load script "res://tests/unit/networking/net_link_connection_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:122)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Assigned value for constant "EXCLUDED_NO_REPLY" isn't a constant expression.
+   at: GDScript::reload (res://src/networking/net_link.gd:122)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:125)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Assigned value for constant "EXCLUDED_BAD_CODE" isn't a constant expression.
+   at: GDScript::reload (res://src/networking/net_link.gd:125)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:134)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Assigned value for constant "HEX_DIGITS" isn't a constant expression.
+   at: GDScript::reload (res://src/networking/net_link.gd:134)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:136)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Assigned value for constant "BAKE_KEY_SHOWN" isn't a constant expression.
+   at: GDScript::reload (res://src/networking/net_link.gd:136)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "NetLinkConnection" in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:187)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:187)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:190)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:190)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:571)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:579)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:599)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "NetLinkConnection" in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:635)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:636)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:639)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:644)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:821)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://src/networking/net_link.gd:827)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://tests/unit/networking/net_link_parts_test.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+ERROR: Failed to load script "res://tests/unit/networking/net_link_parts_test.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:22)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:23)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "t" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:23)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:36)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:43)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:67)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:81)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:95)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:103)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:114)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:115)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:130)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:145)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:162)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:163)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:168)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:170)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:172)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:172)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:173)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:173)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:185)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:186)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:188)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:190)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:191)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:192)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:196)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:196)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:201)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:202)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:203)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:204)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+SCRIPT ERROR: Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+   at: GDScript::reload (res://tests/unit/networking/race_ready_tracker_test.gd:205)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+ERROR: Failed to load script "res://tests/unit/networking/race_ready_tracker_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+   GDScript backtrace (most recent call first):
+       [0] load_with_disabled_warnings (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:225)
+       [1] _load_is_test_suite (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:129)
+       [2] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:95)
+       [3] _scan_test_suites_scripts (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:92)
+       [4] scan_directory (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:69)
+       [5] scan (res://addons/gdUnit4/src/core/GdUnitTestSuiteScanner.gd:54)
+       [6] discover_tests (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:407)
+       [7] init_gd_unit (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:382)
+       [8] init_runner (res://addons/gdUnit4/src/core/runners/GdUnitTestCIRunner.gd:117)
+       [9] _process (res://addons/gdUnit4/src/core/runners/GdUnitTestSessionRunner.gd:120)
+Script errors were detected during test discovery!
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:20
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:20
+  Parse Error: Could not find type "NetLinkConnection" in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:22
+  Parse Error: Could not find type "NetLinkConnection" in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:23
+  Parse Error: Could not find type "NetLinkConnection" in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:24
+  Parse Error: Could not find type "NetLinkConnection" in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:25
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:27
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:28
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:29
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:30
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:35
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:35
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:49
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:49
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:59
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:59
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:69
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:69
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:76
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:81
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:81
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:92
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:92
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:106
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:106
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:119
+  Parse Error: Cannot infer the type of "c" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/net_link_connection_test.gd:119
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://tests/unit/networking/net_link_connection_test.gd:128
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:122
+  Parse Error: Assigned value for constant "EXCLUDED_NO_REPLY" isn't a constant expression.
+	at res://src/networking/net_link.gd:122
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:125
+  Parse Error: Assigned value for constant "EXCLUDED_BAD_CODE" isn't a constant expression.
+	at res://src/networking/net_link.gd:125
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:134
+  Parse Error: Assigned value for constant "HEX_DIGITS" isn't a constant expression.
+	at res://src/networking/net_link.gd:134
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:136
+  Parse Error: Assigned value for constant "BAKE_KEY_SHOWN" isn't a constant expression.
+	at res://src/networking/net_link.gd:136
+  Parse Error: Could not find type "NetLinkConnection" in the current scope.
+	at res://src/networking/net_link.gd:187
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://src/networking/net_link.gd:187
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://src/networking/net_link.gd:190
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:190
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:571
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:579
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://src/networking/net_link.gd:599
+  Parse Error: Could not find type "NetLinkConnection" in the current scope.
+	at res://src/networking/net_link.gd:635
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://src/networking/net_link.gd:636
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://src/networking/net_link.gd:639
+  Parse Error: Identifier "NetLinkConnection" not declared in the current scope.
+	at res://src/networking/net_link.gd:644
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:821
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://src/networking/net_link.gd:827
+  Compile Error: Failed to compile depended scripts.
+	at res://tests/unit/networking/net_link_parts_test.gd:0
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:22
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:23
+  Parse Error: Cannot infer the type of "t" variable because the value doesn't have a set type.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:23
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:36
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:43
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:54
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:67
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:81
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:95
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:103
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:114
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:115
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:130
+  Parse Error: Could not find type "RaceReadyTracker" in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:145
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:162
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:163
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:168
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:170
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:172
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:172
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:173
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:173
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:185
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:186
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:188
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:190
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:191
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:192
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:196
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:196
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:201
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:202
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:203
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:204
+  Parse Error: Identifier "RaceReadyTracker" not declared in the current scope.
+	at res://tests/unit/networking/race_ready_tracker_test.gd:205
+Abnormal exit with 105
+Run dispose test resources
+exit 105

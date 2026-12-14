@@ -872,36 +872,27 @@ void KartBody::add_knock(const Vector3 &p_shove) {
 	}
 }
 
-// The guards in step_intent are preconditions: RaceSim validates the query, the cursor and the finite intent at setup, so in a
-// correct run they never fire. They are not debug-only (the same input behaves the same in every build).
-void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQuery> &p_query, double p_t) {
-	ERR_FAIL_COND_MSG(!built, "KartBody.step: the object is not built (use KartBody.create)");
-	ERR_FAIL_COND_MSG(p_query.is_null() || !p_query->is_built(), "KartBody.step: the query is not built");
-	ERR_FAIL_COND_MSG(cursor.is_null() || !cursor->is_built(), "KartBody.step: the query cursor is not built");
-	constexpr double dt = DogworksCore::SIM_DT;
-	collision_calls = 0;
-	// FROZEN (ADR-0003 section 8, story 023): no integration and no queries; speed, velocity, knock and pending_push are held at
-	// zero and the tick still counts, so the snapshot is written as usual.
-	if (frozen) {
-		speed = 0.0;
-		velocity = Vector3();
-		knock = Vector3();
-		pending_push = Vector3();
-		// Fall & Respawn F3 (story 051 part 2; ADR-0003 v5 section 8): a fall is this FROZEN step's own motion, no teleport.
-		if (falling) {
-			fall_speed += vehicle.air_gravity * dt;
-			if ((double)position.y > fall_floor_y) {
-				position.y = (float)std::max(fall_floor_y, (double)position.y - fall_speed * dt);
-			}
-		}
-		tick += 1;
-		return;
-	}
-	CollisionQuery &query = *p_query.ptr();
-	const V3d up_d = to_d(up);
+/// The tick's heading in double (TD-021): step 3.1 sets it, the turnback may replace it and step 7 carries it with up.
+struct KartBody::StepHeading {
+	V3d d;
+};
 
-	// Step 3.4 carry first (story 021, ADR-0003 section 9): on a mover the pose delta turns the heading and the velocity before
-	// the yaw and the grip use them, so both stay fixed relative to the platform.
+void KartBody::step_frozen(double p_dt) {
+	speed = 0.0;
+	velocity = Vector3();
+	knock = Vector3();
+	pending_push = Vector3();
+	// Fall & Respawn F3 (story 051 part 2; ADR-0003 v5 section 8): a fall is this FROZEN step's own motion, no teleport.
+	if (falling) {
+		fall_speed += vehicle.air_gravity * p_dt;
+		if ((double)position.y > fall_floor_y) {
+			position.y = (float)std::max(fall_floor_y, (double)position.y - fall_speed * p_dt);
+		}
+	}
+	tick += 1;
+}
+
+Vector3 KartBody::begin_carry(CollisionQuery &p_query, double p_t) {
 	Vector3 start_heading = -basis.get_column(2);
 	carry = Vector3();
 	carried_id = grounded ? support_id : 0;
@@ -915,55 +906,64 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	carry_resume = false;
 	carry_from_t = p_t;
 	if (carried_id != 0 && p_t >= DogworksCore::SIM_DT) {
-		carry_on_platform(query, p_t, carry_from, start_heading);
+		carry_on_platform(p_query, p_t, carry_from, start_heading);
 	}
-	// Step 3.1: rotate the heading about up by yaw_rate x dt.
-	V3d heading_d = project_unit(to_d(start_heading), up_d, to_d(last_heading));
-	heading_d = rotate_d(heading_d, up_d, p_intent.yaw_rate * dt);
+	return start_heading;
+}
+
+Vector3 KartBody::turn_heading(const Vector3 &p_start_heading, double p_yaw_rate, double p_dt, StepHeading &r_heading) {
+	const V3d up_d = to_d(up);
+	V3d heading_d = project_unit(to_d(p_start_heading), up_d, to_d(last_heading));
+	heading_d = rotate_d(heading_d, up_d, p_yaw_rate * p_dt);
 	heading_d = project_unit(heading_d, up_d, to_d(last_heading));
+	r_heading.d = heading_d;
 	const Vector3 heading = to_f(heading_d);
 	last_heading = heading;
-	Basis pose(up.cross(-heading), up, -heading);
+	return heading;
+}
 
-	// Step 3.2 and 3.3: integrate.
+Basis KartBody::pose_for(const Vector3 &p_heading) const {
+	return Basis(up.cross(-p_heading), up, -p_heading);
+}
+
+void KartBody::integrate(const dk::KartIntent &p_intent, const Vector3 &p_heading, double p_dt) {
 	if (grounded) {
 		const Vector3 gravity_dir = gravity.length_squared() > 0.0 ? gravity.normalized() : Vector3();
-		speed = p_intent.target_speed + vehicle.slope_gravity * (double)gravity_dir.dot(heading) * dt;
+		speed = p_intent.target_speed + vehicle.slope_gravity * (double)gravity_dir.dot(p_heading) * p_dt;
 		// GDD 4.2: while the post-impact slide runs, the grip is clamped to wall_slide_grip (wall physics, ADR-0003 section 3).
 		const double grip = wall_slide_time > 0.0 ? std::min(p_intent.grip, vehicle.wall_slide_grip) : p_intent.grip;
 		applied_grip = grip;
-		const double blend = std::max(0.0, std::min(1.0, grip * dt));
-		velocity = velocity + (heading * (real_t)speed - velocity) * (real_t)blend;
+		const double blend = std::max(0.0, std::min(1.0, grip * p_dt));
+		velocity = velocity + (p_heading * (real_t)speed - velocity) * (real_t)blend;
 		velocity -= up * velocity.dot(up);
 	} else {
-		velocity += gravity * (real_t)dt;
-		air_time += dt;
+		velocity += gravity * (real_t)p_dt;
+		air_time += p_dt;
 		applied_grip = 0.0;
 	}
-	// Step 8 wall timers, aged here (between the grip clamp that read them and the wall phase that may set them): an impact's
-	// 0.25 s then clamps exactly the 15 following integrations (GDD 4.2) and a 0.5 s cooldown is clear for a hit 30 ticks
-	// later (AC-4), and the values an impact sets are what the end-of-tick snapshot reads (AC-2).
-	age_wall_timers(dt);
+}
+
+void KartBody::age_bump_timers(double p_dt) {
 	// Story 022: the bump cooldown ages with the wall timers. A numeric guard snaps the float remainder of 18 x (1/60) to zero.
 	if (bump_timer > 0.0) {
-		bump_timer = bump_timer - dt > dk::BUMP_TIMER_EPSILON ? bump_timer - dt : 0.0;
+		bump_timer = bump_timer - p_dt > dk::BUMP_TIMER_EPSILON ? bump_timer - p_dt : 0.0;
 	}
 	// Story 023: the max-merge pair memory ages with it; an entry whose bump_cooldown window has run out is clear (GDD 4.16).
 	for (int k = 0; k < dk::BUMP_PAIR_SLOTS; k++) {
 		if (pair_bump_timer[(size_t)k] > 0.0) {
-			const double left = pair_bump_timer[(size_t)k] - dt;
+			const double left = pair_bump_timer[(size_t)k] - p_dt;
 			pair_bump_timer[(size_t)k] = left > dk::BUMP_TIMER_EPSILON ? left : 0.0;
 			if (pair_bump_timer[(size_t)k] == 0.0) {
 				pair_bump_mag[(size_t)k] = 0.0;
 			}
 		}
 	}
-	// Step 3.4: the proposed motion (velocity + knock) x dt + pending_push + carry (pending_push is story 022). Knock and carry
-	// are added only when present, so a run without them computes exactly what it did before (signed zeros included).
-	// Step 4: the wall slide loop moves the kart by it (story 013) and runs the wall response on the first real contact (014).
-	Vector3 motion = velocity * (real_t)dt;
+}
+
+Vector3 KartBody::propose_motion(double p_dt) {
+	Vector3 motion = velocity * (real_t)p_dt;
 	if (knock != Vector3()) {
-		motion += knock * (real_t)dt;
+		motion += knock * (real_t)p_dt;
 	}
 	// Story 022: the separation from last tick's contact is swept with this motion (never written to position), then cleared.
 	if (pending_push != Vector3()) {
@@ -973,84 +973,134 @@ void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQu
 	if (carry != Vector3()) {
 		motion += carry;
 	}
-	run_wall_phase(query, motion, dt, p_t);
-	// Turnback (ADR-0003 section 5 step 3, GDD P2): the heading turns toward the wall tangent; the rays use the turned pose.
-	Vector3 turned = heading;
-	if (apply_turnback(up, dt, turned)) {
-		heading_d = to_d(turned);
-		last_heading = turned;
-		pose = Basis(up.cross(-turned), up, -turned);
-	}
+	return motion;
+}
 
-	// Step 5: ground rays at the moved point (cast while airborne too: the landing test reads them).
-	ray_hits = cast_rays(query, pose, p_t);
-	Vector3 target_up = up;
-	double up_rate = vehicle.up_smoothing;
+void KartBody::turn_back(const Vector3 &p_heading, double p_dt, StepHeading &r_heading, Basis &r_pose) {
+	Vector3 turned = p_heading;
+	if (apply_turnback(up, p_dt, turned)) {
+		r_heading.d = to_d(turned);
+		last_heading = turned;
+		r_pose = pose_for(turned);
+	}
+}
+
+void KartBody::ride_or_take_off(const GroundContact &p_c, bool p_hop, CollisionQuery &p_query, double p_dt, double p_t) {
+	if (p_c.gap > vehicle.air_takeoff_gap) {
+		take_off(p_query, p_t);
+	} else if (p_hop && vehicle.hop_speed > 0.0) {
+		hop_take_off(p_c, p_dt, p_query, p_t);
+	} else {
+		ride_spring(p_c, p_dt);
+	}
+}
+
+bool KartBody::contact_phase(bool p_hop, CollisionQuery &p_query, double p_dt, double p_t, Vector3 &r_target_up) {
+	GroundContact contact;
+	measure_contact(contact);
+	if (grounded) {
+		commit_contact(contact);
+		r_target_up = ground_normal;
+		// A grounded support switch away from the carried mover (story 021 revise F3; GDD E-18): its velocity is folded in once,
+		// so a kart whose support passes to the ground below an edge before the takeoff keeps the platform's motion.
+		if (support_id != carried_id) {
+			leave_support(p_query, p_t);
+		}
+		// Step 6: the takeoff test on the gap above the contact plane, then the hop (an explicit takeoff, ADR-0003 section 3,
+		// GDD P9), otherwise the damped spring along up. A takeoff by gap wins over a hop pressed on the same tick.
+		ride_or_take_off(contact, p_hop, p_query, p_dt, p_t);
+		return false;
+	}
+	if (contact.gap <= dk::LANDING_GAP_EPSILON) {
+		// Landing (ADR-0003 section 5): airborne and the gap reached 0 or less (within LANDING_GAP_EPSILON). The contact (surface,
+		// support, normal) is taken on this tick, so a landing on mud reads mud at once (Track Collision AC-5).
+		commit_contact(contact);
+		r_target_up = ground_normal;
+		land(contact);
+		return true;
+	}
+	// Airborne with the gap still above 0: surface, support and ground normal are kept (the surface of the last ground).
+	return false;
+}
+
+bool KartBody::ground_phase(bool p_hop, CollisionQuery &p_query, const Basis &p_pose, double p_dt, double p_t, Vector3 &r_target_up, double &r_up_rate) {
+	r_target_up = up;
+	r_up_rate = vehicle.up_smoothing;
+	ray_hits = cast_rays(p_query, p_pose, p_t);
 	bool landed_now = false;
 	if (ray_hits > 0) {
-		GroundContact contact;
-		measure_contact(contact);
-		if (grounded) {
-			commit_contact(contact);
-			target_up = ground_normal;
-			// A grounded support switch away from the carried mover (story 021 revise F3; GDD E-18): its velocity is folded in once,
-			// so a kart whose support passes to the ground below an edge before the takeoff keeps the platform's motion.
-			if (support_id != carried_id) {
-				leave_support(query, p_t);
-			}
-			// Step 6: the takeoff test on the gap above the contact plane, then the hop (an explicit takeoff, ADR-0003 section 3,
-			// GDD P9), otherwise the damped spring along up. A takeoff by gap wins over a hop pressed on the same tick.
-			if (contact.gap > vehicle.air_takeoff_gap) {
-				take_off(query, p_t);
-			} else if (p_intent.hop && vehicle.hop_speed > 0.0) {
-				hop_take_off(contact, dt, query, p_t);
-			} else {
-				ride_spring(contact, dt);
-			}
-		} else if (contact.gap <= dk::LANDING_GAP_EPSILON) {
-			// Landing (ADR-0003 section 5): airborne and the gap reached 0 or less (within LANDING_GAP_EPSILON). The contact (surface, support, normal) is taken
-			// on this tick, so a landing on mud reads mud at once (Track Collision AC-5).
-			commit_contact(contact);
-			target_up = ground_normal;
-			land(contact);
-			landed_now = true;
-		}
-		// Airborne with the gap still above 0: surface, support and ground normal are kept (the surface of the last ground).
+		landed_now = contact_phase(p_hop, p_query, p_dt, p_t, r_target_up);
 	} else if (grounded) {
 		// No ray hits (GDD E-13): a grounded kart takes off. A hop pressed on this tick does nothing more.
-		take_off(query, p_t);
+		take_off(p_query, p_t);
 	}
 	if (!grounded) {
 		// Airborne (from before this tick or taking off now): up eases toward -gravity at the air rate; surface, support and
 		// ground normal stay as they were. No gravity means no target: up stays.
-		up_rate = vehicle.air_up_smoothing;
-		target_up = gravity.length_squared() > 0.0 ? -gravity.normalized() : up;
+		r_up_rate = vehicle.air_up_smoothing;
+		r_target_up = gravity.length_squared() > 0.0 ? -gravity.normalized() : up;
 	}
+	return landed_now;
+}
 
-	// Step 7: up smoothing (antiparallel guard inside smooth_rotation) carries the heading with up, then the basis is rebuilt.
-	const double alpha = 1.0 - std::exp(-up_rate * dt);
+Vector3 KartBody::smooth_pose(const Vector3 &p_target_up, double p_up_rate, const StepHeading &p_heading, double p_dt) {
+	const double alpha = 1.0 - std::exp(-p_up_rate * p_dt);
 	V3d smoothed_up_d;
 	V3d carried_heading_d;
-	smooth_rotation(to_d(up), to_d(target_up), heading_d, alpha, smoothed_up_d, carried_heading_d);
+	smooth_rotation(to_d(up), to_d(p_target_up), p_heading.d, alpha, smoothed_up_d, carried_heading_d);
 	up = to_f(unit_d(smoothed_up_d, dk::UP_PARALLEL_EPSILON, to_d(up)));
 	const Vector3 flat_heading = to_f(project_unit(carried_heading_d, to_d(up), to_d(last_heading)));
 	last_heading = flat_heading;
-	basis = Basis(up.cross(-flat_heading), up, -flat_heading);
+	basis = pose_for(flat_heading);
+	return flat_heading;
+}
+
+void KartBody::decay_knock(double p_dt) {
+	if (knock != Vector3()) {
+		knock *= (real_t)std::exp(-vehicle.bump_knock_decay * p_dt);
+		if ((double)knock.length() < dk::KNOCK_SNAP_SPEED) {
+			knock = Vector3();
+		}
+	}
+}
+
+// The guards in step_intent are preconditions: RaceSim validates the query, the cursor and the finite intent at setup, so in a
+// correct run they never fire. They are not debug-only (the same input behaves the same in every build).
+// TD-021: each step phase is a named helper below, called in the order of ADR-0003 section 5 (the step numbers are its).
+void KartBody::step_intent(const dk::KartIntent &p_intent, const Ref<CollisionQuery> &p_query, double p_t) {
+	ERR_FAIL_COND_MSG(!built, "KartBody.step: the object is not built (use KartBody.create)");
+	ERR_FAIL_COND_MSG(p_query.is_null() || !p_query->is_built(), "KartBody.step: the query is not built");
+	ERR_FAIL_COND_MSG(cursor.is_null() || !cursor->is_built(), "KartBody.step: the query cursor is not built");
+	constexpr double dt = DogworksCore::SIM_DT;
+	collision_calls = 0;
+	if (frozen) {
+		step_frozen(dt); // ADR-0003 section 8: no integration and no queries; the tick still counts.
+		return;
+	}
+	CollisionQuery &query = *p_query.ptr();
+	// Step 3.4 carry first (story 021): the mover's pose delta turns the heading and the velocity before the yaw and grip use them.
+	const Vector3 start_heading = begin_carry(query, p_t);
+	StepHeading heading_d; // Step 3.1: the heading turned about up by yaw_rate x dt.
+	const Vector3 heading = turn_heading(start_heading, p_intent.yaw_rate, dt, heading_d);
+	Basis pose = pose_for(heading);
+	integrate(p_intent, heading, dt); // Steps 3.2 and 3.3.
+	// Step 8 timers, aged between the grip clamp that read them and the wall phase that may set them (GDD 4.2, AC-2, AC-4).
+	age_wall_timers(dt);
+	age_bump_timers(dt);
+	// Step 4: the wall slide loop moves the kart by the step 3.4 motion (story 013), then the turnback turns the rays' pose.
+	run_wall_phase(query, propose_motion(dt), dt, p_t);
+	turn_back(heading, dt, heading_d, pose);
+	Vector3 target_up; // Steps 5 and 6: rays, contact, takeoff, hop, spring or landing; the target up of step 7.
+	double up_rate = 0.0;
+	const bool landed_now = ground_phase(p_intent.hop, query, pose, dt, p_t, target_up, up_rate);
+	const Vector3 flat_heading = smooth_pose(target_up, up_rate, heading_d, dt); // Step 7.
 	if (landed_now) {
 		// Landing, last part: `speed` is taken after the along-up removal (land()), from the heading the tick publishes, so the
 		// snapshot's speed equals velocity . heading exactly (Kart Physics AC-11).
 		speed = (double)velocity.dot(flat_heading);
 	}
-
-	// Step 8: knock decay (GDD 4.13; the wall timers aged after the integration), then the snap to exactly zero below
-	// KNOCK_SNAP_SPEED (owner decision 2026-12-04, story 021 follow-up). Step 9: the tick counter.
-	if (knock != Vector3()) {
-		knock *= (real_t)std::exp(-vehicle.bump_knock_decay * dt);
-		if ((double)knock.length() < dk::KNOCK_SNAP_SPEED) {
-			knock = Vector3();
-		}
-	}
-	tick += 1;
+	decay_knock(dt); // Step 8: knock decay and snap (GDD 4.13).
+	tick += 1; // Step 9.
 }
 
 void KartBody::write_row(float *p_row) const {

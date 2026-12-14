@@ -1,0 +1,18 @@
+# rough cyclomatic count: 1 + if/for/while/case + ? + && + || + ERR_FAIL_COND guards (scratchpad cc.awk, copied as cc.awk here)
+## before (HEAD 8b07c10a)
+step_intent lines=178 cc=40
+## after
+step_intent lines=35 cc=8
+step_frozen lines=14 cc=3
+begin_carry lines=18 cc=6
+turn_heading lines=10 cc=1
+pose_for lines=3 cc=1
+integrate lines=16 cc=4
+age_bump_timers lines=16 cc=7
+propose_motion lines=15 cc=4
+turn_back lines=8 cc=2
+ride_or_take_off lines=9 cc=4
+contact_phase lines=27 cc=4
+ground_phase lines=19 cc=5
+smooth_pose lines=11 cc=1
+decay_knock lines=8 cc=3

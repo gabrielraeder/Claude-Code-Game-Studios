@@ -1,0 +1,8 @@
+TD-021 gate index (HEAD before: 8b07c10a; outputs in this folder; full logs over 1 MB in scratchpad/td/td021/full)
+identity     hashes_diff.txt: hashes_before.txt == hashes_after.txt (12 drive SIMHASH x2 sources, OFFLINE_STREAM_SHA256, RACE050_TRACE_SHA256, RACE050_CASTLE_TRACE_SHA256); drive_norecord_before.txt == drive_norecord_after.txt byte for byte
+build        build_native_after.txt exit 0; build_native_check_after.txt CHECK PASS; build_native_check_final.txt CHECK PASS
+suites       integration kart 9/0 fail, integration race 68/0 fail (2 skipped, as before), integration collision 23/0 fail, unit race 264/0 fail (golden 49451054 test PASSED), unit kart 281/0 fail
+unit         gate_unit_no_networking.txt 1492/0 fail (every tests/unit dir but networking); gate_unit_full_aborted_networking.txt: the full run stopped (exit 105) on parse errors in the td027 agent's uncommitted networking files (NetLinkConnection, RaceReadyTracker), not this change
+greps        gate_core_greps.txt exit 0; gate_native_exit_safety.txt exit 0
+regression   gate_regression.txt: 9/11 PASS incl. trace compare vs golden, item_net, net_stress; FAIL track_check_mesh castle_circuit (expected: mesh.slope route main sample 767); FAIL native_negative build_refused_while_dll_held (the 12 s hold Godot was gone before the build probe, so the build ran and debug_dll_restored_identical followed); rerun gate_regression_rerun_native_negative.txt: native_check PASS, native_negative PASS
+complexity   complexity.txt (cc.awk)

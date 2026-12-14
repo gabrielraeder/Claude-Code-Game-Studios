@@ -1,0 +1,5 @@
+regression: out=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/td/td021/regression_rerun_negative port=24690 golden=/c/writechoice/Claude-Code-Game-Studios/production/qa/evidence/core-rebuild-story-001/golden checks=native_check native_negative
+PASS native_check (tools/build_native.sh --check)
+PASS native_negative (the guards fail on what they guard)
+RESULT PARTIAL PASS (2/11: native_check native_negative) warnings=0 (out=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/td/td021/regression_rerun_negative)
+exit 0

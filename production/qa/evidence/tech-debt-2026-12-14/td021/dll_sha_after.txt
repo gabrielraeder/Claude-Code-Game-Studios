@@ -1,0 +1,3 @@
+7fabac6e269a012f5826a24f667b5a936e1092de4070a41c49bdd24ff8dc9240 *addons/dogworks_core/bin/dogworks_core.windows.bench.x86_64.dll
+16ed77d439b7a5ce223de962fcec3f5a6715b520011687d71f4e4947e25813ba *addons/dogworks_core/bin/dogworks_core.windows.template_debug.x86_64.dll
+f78afa8a54a2c1265ffe7cdc51d756b638c27b784fdd310280b18f110f8a887d *addons/dogworks_core/bin/dogworks_core.windows.template_release.x86_64.dll

@@ -1,0 +1,801 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Scanning for test suites in: res://tests/unit/ai
+Scanning for test suites in: res://tests/unit/collision
+Scanning for test suites in: res://tests/unit/course
+Scanning for test suites in: res://tests/unit/data
+Scanning for test suites in: res://tests/unit/drive
+Scanning for test suites in: res://tests/unit/items
+Scanning for test suites in: res://tests/unit/kart
+Scanning for test suites in: res://tests/unit/native
+Scanning for test suites in: res://tests/unit/pipeline
+Scanning for test suites in: res://tests/unit/race
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/ai/bot_route_following_test.gd
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_right_of_the_route_steers_left_with_full_throttle STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_right_of_the_route_steers_left_with_full_throttle PASSED 9ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_left_of_the_route_steers_right STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_left_of_the_route_steers_right PASSED 9ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_fast_before_a_sharp_turn_brakes STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_fast_before_a_sharp_turn_brakes PASSED 7ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_slow_before_a_sharp_turn_keeps_the_throttle STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_slow_before_a_sharp_turn_keeps_the_throttle PASSED 10ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_with_a_planned_shortcut_enters_it_at_the_fork STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_with_a_planned_shortcut_enters_it_at_the_fork PASSED 9ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_without_a_plan_skips_the_shortcut STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_without_a_plan_skips_the_shortcut PASSED 9ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_below_the_shortcut_min_speed_is_refused_entry STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_below_the_shortcut_min_speed_is_refused_entry PASSED 7ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_on_a_branch_with_a_mover_and_no_timing_is_refused_entry STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_on_a_branch_with_a_mover_and_no_timing_is_refused_entry PASSED 9ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_at_the_end_of_a_branch_rejoins_main_at_the_merge STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_bot_at_the_end_of_a_branch_rejoins_main_at_the_merge PASSED 9ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_same_seed_gives_the_same_plan_and_rows STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_same_seed_gives_the_same_plan_and_rows PASSED 11ms
+
+  res://tests/unit/ai/bot_route_following_test.gd > test_different_race_seed_changes_the_shortcut_plan STARTED
+  res://tests/unit/ai/bot_route_following_test.gd > test_different_race_seed_changes_the_shortcut_plan PASSED 9ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 218ms
+
+
+Run Test Suite: res://tests/unit/collision/collision_load_and_mirror_test.gd
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_sound_fixture_passes STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_sound_fixture_passes PASSED 10ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_with_face_index_setting_off_fails_naming_the_setting STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_with_face_index_setting_off_fails_naming_the_setting PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_ground_casts_hit_mirrored_points_with_same_surface_ids STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_ground_casts_hit_mirrored_points_with_same_surface_ids PASSED 20ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_wall_sweeps_hit_mirrored_points_with_same_wall_attr_ids STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_wall_sweeps_hit_mirrored_points_with_same_wall_attr_ids PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_mover_poses_are_m_b_m STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_mover_poses_are_m_b_m PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_flips_winding_so_faces_keep_their_front STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_flips_winding_so_faces_keep_their_front PASSED 10ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_leaves_source_unchanged STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_leaves_source_unchanged PASSED 10ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_returns_new_objects_and_new_mover_defs STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_returns_new_objects_and_new_mover_defs PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_maps_every_export_field_of_track_collision_data STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_maps_every_export_field_of_track_collision_data PASSED 11ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mover_def_mirrored_maps_every_export_field STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mover_def_mirrored_maps_every_export_field PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_data_passes_the_load_check STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_data_passes_the_load_check PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_of_cached_resource_leaves_the_cache_unmirrored STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_mirrored_of_cached_resource_leaves_the_cache_unmirrored PASSED 19ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_accepts_registered_ids STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_accepts_registered_ids PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_surface_of_face_id STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_surface_of_face_id PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_surface_none STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_surface_none PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_wall_attr_id STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_wall_attr_id PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_repeated_wall_attr_id STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_repeated_wall_attr_id PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_mover_surface_id STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_mover_surface_id PASSED 7ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_mover_wall_attr_id STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_mover_wall_attr_id PASSED 10ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_probe_surface_id STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_rejects_unknown_probe_surface_id PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_without_registries_fails STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_id_check_without_registries_fails PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_reports_unknown_id STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_reports_unknown_id PASSED 10ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_rejected_layout_builds_no_query_and_names_the_layout STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_rejected_layout_builds_no_query_and_names_the_layout PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_data_without_geometry_fails_naming_no_geometry STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_data_without_geometry_fails_naming_no_geometry PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_null_data_fails STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_check_on_null_data_fails PASSED 7ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_on_wrong_surface_fails_naming_both_ids STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_on_wrong_surface_fails_naming_both_ids PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_over_nothing_fails STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_over_nothing_fails PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_over_solid_mover_at_t0_fails STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_over_solid_mover_at_t0_fails PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_runs_at_t0_not_while_a_mover_passes_later STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_load_probe_runs_at_t0_not_while_a_mover_passes_later PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_has_geometry_by_content_and_a_disposed_query_is_unbuilt STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_has_geometry_by_content_and_a_disposed_query_is_unbuilt PASSED 11ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_query_of_only_non_solid_movers_has_geometry_but_fails_the_probe STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_query_of_only_non_solid_movers_has_geometry_but_fails_the_probe PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_checked_query_of_sound_data_returns_the_query STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_checked_query_of_sound_data_returns_the_query PASSED 10ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_checked_query_of_failing_data_disposes_and_returns_the_reason STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_checked_query_of_failing_data_disposes_and_returns_the_reason PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_assert_boot_settings_with_interpolation_on_fails_naming_it STARTED
+ERROR: CollisionBootCheck: boot: physics/common/physics_interpolation is true, pinned to false (ADR-0001 section 5)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] assert_boot_settings (res://src/core/collision/collision_boot_check.gd:124)
+       [1] <anonymous lambda> (res://tests/unit/collision/collision_load_and_mirror_test.gd:788)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_runtime_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:105)
+       [4] test_assert_boot_settings_with_interpolation_on_fails_naming_it (res://tests/unit/collision/collision_load_and_mirror_test.gd:788)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+SCRIPT ERROR: Assertion failed: CollisionBootCheck: boot: physics/common/physics_interpolation is true, pinned to false (ADR-0001 section 5)
+   at: CollisionBootCheck.assert_boot_settings (res://src/core/collision/collision_boot_check.gd:125)
+   GDScript backtrace (most recent call first):
+       [0] assert_boot_settings (res://src/core/collision/collision_boot_check.gd:125)
+       [1] <anonymous lambda> (res://tests/unit/collision/collision_load_and_mirror_test.gd:788)
+       [2] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [3] is_runtime_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:105)
+       [4] test_assert_boot_settings_with_interpolation_on_fails_naming_it (res://tests/unit/collision/collision_load_and_mirror_test.gd:788)
+       [5] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_assert_boot_settings_with_interpolation_on_fails_naming_it PASSED 14ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_current_settings_reads_tick_rate_and_max_steps_from_engine STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_current_settings_reads_tick_rate_and_max_steps_from_engine PASSED 8ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_of_this_project_pass STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_of_this_project_pass PASSED 12ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_each_wrong_pinned_value_fails_naming_it STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_each_wrong_pinned_value_fails_naming_it PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_missing_value_fails_naming_it STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_boot_settings_missing_value_fails_naming_it PASSED 9ms
+
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_binary_res_round_trip_keeps_typed_arrays_equal STARTED
+  res://tests/unit/collision/collision_load_and_mirror_test.gd > test_binary_res_round_trip_keeps_typed_arrays_equal PASSED 17ms
+
+Statistics: 39 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 801ms
+
+
+Run Test Suite: res://tests/unit/collision/collision_movers_test.gd
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_halfway_along_slide_is_at_five_metres STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_halfway_along_slide_is_at_five_metres PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_wraps_at_period STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_wraps_at_period PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_at_key_times_returns_key_poses STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_at_key_times_returns_key_poses PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_before_first_key_runs_loop_segment_from_last_key STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_before_first_key_runs_loop_segment_from_last_key PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_slerps_rotation_between_keys STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_slerps_rotation_between_keys PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_blocks_or_clears_at_t_as_its_curve_says STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_blocks_or_clears_at_t_as_its_curve_says PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_point_velocity_two_metres_from_spin_axis_is_half_pi_times_two STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_point_velocity_two_metres_from_spin_axis_is_half_pi_times_two PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_point_velocity_matches_finite_difference_of_pose STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_point_velocity_matches_finite_difference_of_pose PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_spinner_point_velocity_in_loop_segment_keeps_turning_forward STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_spinner_point_velocity_in_loop_segment_keeps_turning_forward PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_hit_on_spinning_mover_reports_point_velocity_at_contact STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_hit_on_spinning_mover_reports_point_velocity_at_contact PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_on_mover_top_returns_mover_hit_with_point_velocity STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_on_mover_top_returns_mover_hit_with_point_velocity PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_moving_into_stationary_kart_sets_started_inside STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_moving_into_stationary_kart_sets_started_inside PASSED 11ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_moving_kart_started_inside_mover_runs_no_sweep STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_moving_kart_started_inside_mover_runs_no_sweep PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_deeper_than_static_wall_wins_overlap STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_deeper_than_static_wall_wins_overlap PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_static_wall_deeper_than_mover_wins_overlap STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_static_wall_deeper_than_mover_wins_overlap PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_non_solid_mover_never_blocks_sweep_or_ground_cast STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_non_solid_mover_never_blocks_sweep_or_ground_cast PASSED 7ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_same_t_is_bit_identical_across_calls_and_queries STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_same_t_is_bit_identical_across_calls_and_queries PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_beside_mover_returns_static_ground STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_beside_mover_returns_static_ground PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_static_ground_nearer_than_mover_wins STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_static_ground_nearer_than_mover_wins PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_hits_mover_with_no_ground_below STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_hits_mover_with_no_ground_below PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_hits_capsule_cap_and_cylinder_top_and_side STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_hits_capsule_cap_and_cylinder_top_and_side PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_starting_inside_mover_misses_it STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_starting_inside_mover_misses_it PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_miss_with_movers_leaves_hit_untouched STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_miss_with_movers_leaves_hit_untouched PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_into_box_mover_blocks_with_safe_fraction STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_into_box_mover_blocks_with_safe_fraction PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_past_box_edge_and_cylinder_rim_hits_rounded_contact STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_past_box_edge_and_cylinder_rim_hits_rounded_contact PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_into_capsule_and_cylinder_movers_blocks_with_safe_fraction STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_into_capsule_and_cylinder_movers_blocks_with_safe_fraction PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_ending_flush_with_mover_is_touch_with_fraction_one STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_ending_flush_with_mover_is_touch_with_fraction_one PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_passing_beside_mover_misses_and_leaves_hit_untouched STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_passing_beside_mover_misses_and_leaves_hit_untouched PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_mover_nearer_than_static_wall_wins STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_mover_nearer_than_static_wall_wins PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_static_wall_nearer_than_mover_wins STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_static_wall_nearer_than_mover_wins PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_at_non_float32_exact_last_key_time_returns_that_key STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_pose_at_non_float32_exact_last_key_time_returns_that_key PASSED 11ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_on_translating_mover_hits_moved_position_with_its_velocity STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_on_translating_mover_hits_moved_position_with_its_velocity PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_spinner_at_45_degrees_reports_rotated_contact_point_and_normal STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_spinner_at_45_degrees_reports_rotated_contact_point_and_normal PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_hits_report_mover_surface_and_wall_attr_ids STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_mover_hits_report_mover_surface_and_wall_attr_ids PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_nearest_of_two_movers_wins_regardless_of_order STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_nearest_of_two_movers_wins_regardless_of_order PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_deepest_of_two_overlapping_movers_wins STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_deepest_of_two_overlapping_movers_wins PASSED 7ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_static_ground_wins_exact_distance_tie STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_cast_ground_static_ground_wins_exact_distance_tie PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_static_wall_wins_exact_fraction_tie STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_sweep_static_wall_wins_exact_fraction_tie PASSED 11ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_static_wall_wins_exact_overlap_depth_tie STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_static_wall_wins_exact_overlap_depth_tie PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_accepts_valid_movers_of_each_shape STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_accepts_valid_movers_of_each_shape PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_mover_id_below_one STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_mover_id_below_one PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_duplicate_mover_ids STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_duplicate_mover_ids PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_non_positive_period STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_non_positive_period PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_unequal_key_arrays STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_unequal_key_arrays PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_fewer_than_two_keys STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_fewer_than_two_keys PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_key_t_not_ascending STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_key_t_not_ascending PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_key_t_outside_period STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_key_t_outside_period PASSED 8ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_invalid_extents_for_shape STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_invalid_extents_for_shape PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_unknown_shape STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_unknown_shape PASSED 9ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_non_unit_key_rotation STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_non_unit_key_rotation PASSED 10ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_null_mover STARTED
+  res://tests/unit/collision/collision_movers_test.gd > test_layout_error_rejects_null_mover PASSED 12ms
+
+  res://tests/unit/collision/collision_movers_test.gd > test_bad_mover_is_refused_by_validate_packed_and_create_returns_null STARTED
+ERROR: CollisionQuery.create: packed key 'movers'[0] key 'id' is 0 (mover ids are >= 1); the query has no geometry
+   at: godot::CollisionQuery::create (src\collision\collision_query.cpp:313)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/collision/collision_movers_test.gd:1128)
+       [1] _execute (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:23)
+       [2] is_push_error (res://addons/gdUnit4/src/asserts/GdUnitGodotErrorAssertImpl.gd:139)
+... [14997 lines trimmed; full copy /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/td/td021/full/gate_unit_no_networking.txt] ...
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_and_hold_are_refused_at_every_position_inside_a_tick:4 (4) PASSED 19ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_and_hold_are_refused_at_every_position_inside_a_tick:5 (5) STARTED
+ERROR: RaceSim.place: allowed only between end_tick and the next begin_tick
+   at: godot::RaceSim::place (src\race\race_sim.cpp:1473)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:338)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_and_hold_are_refused_at_every_position_inside_a_tick (res://tests/unit/race/race_sim_stages_test.gd:338)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute_parameterized (res://addons/gdUnit4/src/core/_TestCase.gd:52)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:35)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.hold: allowed only between end_tick and the next begin_tick
+   at: godot::RaceSim::hold (src\race\race_sim.cpp:1675)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:339)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_and_hold_are_refused_at_every_position_inside_a_tick (res://tests/unit/race/race_sim_stages_test.gd:339)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute_parameterized (res://addons/gdUnit4/src/core/_TestCase.gd:52)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:35)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_and_hold_are_refused_at_every_position_inside_a_tick:5 (5) PASSED 15ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_and_hold_are_refused_at_every_position_inside_a_tick:6 (6) STARTED
+ERROR: RaceSim.place: allowed only between end_tick and the next begin_tick
+   at: godot::RaceSim::place (src\race\race_sim.cpp:1473)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:338)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_and_hold_are_refused_at_every_position_inside_a_tick (res://tests/unit/race/race_sim_stages_test.gd:338)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute_parameterized (res://addons/gdUnit4/src/core/_TestCase.gd:52)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:35)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.hold: allowed only between end_tick and the next begin_tick
+   at: godot::RaceSim::hold (src\race\race_sim.cpp:1675)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:339)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_and_hold_are_refused_at_every_position_inside_a_tick (res://tests/unit/race/race_sim_stages_test.gd:339)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute_parameterized (res://addons/gdUnit4/src/core/_TestCase.gd:52)
+       [6] execute (res://addons/gdUnit4/src/core/_TestCase.gd:35)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [18] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [19] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [20] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [21] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_and_hold_are_refused_at_every_position_inside_a_tick:6 (6) PASSED 16ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_marks_the_snapshot_teleported_for_one_tick STARTED
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_marks_the_snapshot_teleported_for_one_tick PASSED 12ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_writes_the_published_snapshot_row_between_ticks STARTED
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_writes_the_published_snapshot_row_between_ticks PASSED 9ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_before_the_first_tick_shows_in_the_snapshot_and_survives_the_first_tick STARTED
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_before_the_first_tick_shows_in_the_snapshot_and_survives_the_first_tick PASSED 11ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_refuses_a_bad_slot_pose_size_or_non_finite_pose STARTED
+ERROR: RaceSim.place: slot out of range
+   at: godot::RaceSim::place (src\race\race_sim.cpp:1474)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:391)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_refuses_a_bad_slot_pose_size_or_non_finite_pose (res://tests/unit/race/race_sim_stages_test.gd:391)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.place: the pose is PLACE_STRIDE floats (position, basis columns)
+   at: godot::RaceSim::place (src\race\race_sim.cpp:1476)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:392)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_refuses_a_bad_slot_pose_size_or_non_finite_pose (res://tests/unit/race/race_sim_stages_test.gd:392)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.place: the pose holds a non-finite value
+   at: godot::RaceSim::place (src\race\race_sim.cpp:1478)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:395)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_place_refuses_a_bad_slot_pose_size_or_non_finite_pose (res://tests/unit/race/race_sim_stages_test.gd:395)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_stages_test.gd > test_place_refuses_a_bad_slot_pose_size_or_non_finite_pose PASSED 20ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_hold_is_applied_at_the_next_begin_tick_and_skips_integration STARTED
+  res://tests/unit/race/race_sim_stages_test.gd > test_hold_is_applied_at_the_next_begin_tick_and_skips_integration PASSED 11ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_a_held_slot_is_not_frozen STARTED
+  res://tests/unit/race/race_sim_stages_test.gd > test_a_held_slot_is_not_frozen PASSED 11ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_held_slot_driver_rows_still_reach_the_start_logic_hook STARTED
+  res://tests/unit/race/race_sim_stages_test.gd > test_held_slot_driver_rows_still_reach_the_start_logic_hook PASSED 11ms
+
+  res://tests/unit/race/race_sim_stages_test.gd > test_hold_refuses_a_remote_or_unknown_slot STARTED
+ERROR: RaceSim.hold: a remote slot has no body to hold
+   at: godot::RaceSim::hold (src\race\race_sim.cpp:1678)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:445)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_hold_refuses_a_remote_or_unknown_slot (res://tests/unit/race/race_sim_stages_test.gd:445)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.hold: the mask names a slot out of range
+   at: godot::RaceSim::hold (src\race\race_sim.cpp:1676)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:446)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_hold_refuses_a_remote_or_unknown_slot (res://tests/unit/race/race_sim_stages_test.gd:446)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.hold: the mask names a slot out of range
+   at: godot::RaceSim::hold (src\race\race_sim.cpp:1676)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_stages_test.gd:447)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] refuses_unchanged (res://tests/unit/race/race_suite_base.gd:64)
+       [3] test_hold_refuses_a_remote_or_unknown_slot (res://tests/unit/race/race_sim_stages_test.gd:447)
+       [4] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [5] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [17] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [18] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [19] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [20] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_stages_test.gd > test_hold_refuses_a_remote_or_unknown_slot PASSED 21ms
+
+Statistics: 49 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 306ms
+
+
+Run Test Suite: res://tests/unit/race/race_sim_wall_attrs_test.gd
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_rough_wall_graze_at_26_in_a_race_drags_to_25_307 STARTED
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_rough_wall_graze_at_26_in_a_race_drags_to_25_307 PASSED 22ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_standard_wall_graze_at_26_in_a_race_drags_to_25_653 STARTED
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_standard_wall_graze_at_26_in_a_race_drags_to_25_653 PASSED 19ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_without_walls_is_refused_and_builds_nothing STARTED
+ERROR: setup.walls: missing key (the body keys slot_vehicles, config, surfaces, walls and query come together)
+   at: godot::RaceSim::create (src\race\race_sim.cpp:480)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_wall_attrs_test.gd:162)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_without_walls_is_refused_and_builds_nothing (res://tests/unit/race/race_sim_wall_attrs_test.gd:162)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_without_walls_is_refused_and_builds_nothing PASSED 18ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_walls_of_the_wrong_type_is_refused STARTED
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_walls_of_the_wrong_type_is_refused PASSED 19ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_a_bad_wall_table_is_refused_and_builds_nothing STARTED
+ERROR: setup.walls: KartBody wall attrs: row 0 has scrape_drag_mult 75.0 (must be below 75.0: Track Collision E-24, the scrape speed factor would be <= 0)
+   at: godot::RaceSim::create (src\race\race_sim.cpp:480)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_wall_attrs_test.gd:183)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_with_a_bad_wall_table_is_refused_and_builds_nothing (res://tests/unit/race/race_sim_wall_attrs_test.gd:183)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_a_bad_wall_table_is_refused_and_builds_nothing PASSED 17ms
+
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_walls_too_rough_for_one_vehicle_names_the_slot_and_builds_nothing STARTED
+ERROR: setup.slot_vehicles[1]: setup.walls: KartBody wall attrs: row 0 has scrape_drag_mult 40.0, which makes this vehicle's scrape speed factor <= 0 (Track Collision E-24)
+   at: godot::RaceSim::create (src\race\race_sim.cpp:480)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/race/race_sim_wall_attrs_test.gd:200)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_setup_with_walls_too_rough_for_one_vehicle_names_the_slot_and_builds_nothing (res://tests/unit/race/race_sim_wall_attrs_test.gd:200)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/race/race_sim_wall_attrs_test.gd > test_setup_with_walls_too_rough_for_one_vehicle_names_the_slot_and_builds_nothing PASSED 25ms
+
+Statistics: 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 227ms
+
+
+Run Test Suite: res://tests/unit/race/race_sim_wall_timing_test.gd
+  res://tests/unit/race/race_sim_wall_timing_test.gd > test_collision_time_with_walls_is_positive_and_strictly_below_the_body_stage STARTED
+  res://tests/unit/race/race_sim_wall_timing_test.gd > test_collision_time_with_walls_is_positive_and_strictly_below_the_body_stage PASSED 19ms
+
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 57ms
+
+
+Overall Summary: 1492 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (61/61)
+Executed test cases : (1492/1492)
+Total execution time: 2min 15s 615ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2368/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2368/index.html
+Exit code: 0
+Run dispose test resources
+exit 0

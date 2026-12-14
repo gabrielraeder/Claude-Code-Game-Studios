@@ -529,6 +529,59 @@ private:
 	/// ride spring reads the plane's motion relative to the carried kart). Precondition: `support_id` is a mover of `p_query`
 	/// (it came from that query's ground hit).
 	void carry_on_platform(CollisionQuery &p_query, double p_t, double p_from_t, Vector3 &r_heading);
+	/// The tick's heading in double (step 3.1, the turnback, step 7). Defined in kart_body.cpp next to its double maths.
+	struct StepHeading;
+	/// The step phases of `step_intent` (TD-021), called once per tick in this order. Per tick: no allocation, no print.
+	/// FROZEN step (ADR-0003 section 8, story 023): speed, velocity, knock and pending_push held at zero, no integration and
+	/// no queries; a fall (story 051 part 2, F3) moves down at fall_speed to fall_floor_y. The tick still counts.
+	/// Example (inside step_intent): `if (frozen) { step_frozen(dt); return; }`
+	void step_frozen(double p_dt);
+	/// Step 3.4 carry first (story 021, ADR-0003 section 9): clears `carry`, takes the carried support and the carry window
+	/// (p_t - SIM_DT, or the last evaluated pose time after a release) and runs `carry_on_platform` on a mover from t >= SIM_DT.
+	/// Returns the start heading, turned by the mover. Example: `const Vector3 start_heading = begin_carry(query, p_t);`
+	Vector3 begin_carry(CollisionQuery &p_query, double p_t);
+	/// Step 3.1: turns `p_start_heading` about up by p_yaw_rate x p_dt in double, projected on the up plane; stores the double
+	/// heading in `r_heading`, sets `last_heading` and returns the float heading.
+	/// Example: `const Vector3 heading = turn_heading(start_heading, p_intent.yaw_rate, dt, heading_d);`
+	Vector3 turn_heading(const Vector3 &p_start_heading, double p_yaw_rate, double p_dt, StepHeading &r_heading);
+	/// The kart pose for `p_heading` on the current `up`: Basis(up x -heading, up, -heading). Example: `basis = pose_for(h);`
+	Basis pose_for(const Vector3 &p_heading) const;
+	/// Steps 3.2 and 3.3: grounded, speed from the intent plus slope gravity and the velocity blended toward heading x speed at
+	/// the grip (clamped to wall_slide_grip while the slide runs), along-up part removed; airborne, gravity and air time.
+	/// Example: `integrate(p_intent, heading, dt);`
+	void integrate(const dogworks::kart::KartIntent &p_intent, const Vector3 &p_heading, double p_dt);
+	/// Step 8 bump timers, aged with the wall timers: bump_timer (story 022; snapped to 0 at BUMP_TIMER_EPSILON, the float
+	/// remainder of 18 x 1/60) and the max-merge pair memory (story 023, GDD 4.16; an entry that runs out is cleared).
+	/// Example: `age_wall_timers(dt); age_bump_timers(dt);`
+	void age_bump_timers(double p_dt);
+	/// Step 3.4: the proposed motion (velocity + knock) x dt + pending_push + carry. Knock and carry are added only when present
+	/// (a run without them computes what it did before, signed zeros included); pending_push (story 022) is consumed here.
+	/// Example: `run_wall_phase(query, propose_motion(dt), dt, p_t);`
+	Vector3 propose_motion(double p_dt);
+	/// Turnback (ADR-0003 section 5 step 3, GDD P2) after the wall phase: when `apply_turnback` turns `p_heading`, the turned
+	/// heading replaces `r_heading`, `last_heading` and `r_pose` (the rays use the turned pose).
+	/// Example: `turn_back(heading, dt, heading_d, pose);`
+	void turn_back(const Vector3 &p_heading, double p_dt, StepHeading &r_heading, Basis &r_pose);
+	/// Step 6 grounded: the takeoff by gap, else the hop when pressed and hop_speed > 0 (ADR-0003 section 3, GDD P9), else the
+	/// ride spring. A takeoff by gap wins over a hop pressed on the same tick.
+	/// Example: `ride_or_take_off(contact, p_hop, p_query, p_dt, p_t);`
+	void ride_or_take_off(const GroundContact &p_c, bool p_hop, CollisionQuery &p_query, double p_dt, double p_t);
+	/// Step 5 with hits: measures the contact; grounded, commits it (target up = ground normal), folds a support switch away
+	/// from the carried mover (story 021 F3) and runs step 6; airborne with gap <= LANDING_GAP_EPSILON, commits and lands.
+	/// Returns true on a landing. Example: `landed_now = contact_phase(p_hop, p_query, p_dt, p_t, r_target_up);`
+	bool contact_phase(bool p_hop, CollisionQuery &p_query, double p_dt, double p_t, Vector3 &r_target_up);
+	/// Steps 5 and 6: the target up starts at up with up_smoothing, the ground rays are cast from `p_pose` (airborne too),
+	/// `contact_phase` runs on hits, a grounded kart without hits takes off (GDD E-13); airborne, the target is -gravity (up
+	/// without gravity) at air_up_smoothing. Returns true on a landing.
+	/// Example: `const bool landed_now = ground_phase(p_intent.hop, query, pose, dt, p_t, target_up, up_rate);`
+	bool ground_phase(bool p_hop, CollisionQuery &p_query, const Basis &p_pose, double p_dt, double p_t, Vector3 &r_target_up, double &r_up_rate);
+	/// Step 7: up eases toward `p_target_up` by 1 - exp(-rate x dt) (antiparallel guard in smooth_rotation), carrying the double
+	/// heading; the basis is rebuilt and the published (flattened) heading returned.
+	/// Example: `const Vector3 flat_heading = smooth_pose(target_up, up_rate, heading_d, dt);`
+	Vector3 smooth_pose(const Vector3 &p_target_up, double p_up_rate, const StepHeading &p_heading, double p_dt);
+	/// Step 8 knock decay (GDD 4.13): knock x exp(-bump_knock_decay x dt), snapped to exactly zero below KNOCK_SNAP_SPEED.
+	/// Example: `decay_knock(dt);`
+	void decay_knock(double p_dt);
 	/// Adds `p_shove` to `knock` and caps its length at bump_knock_max (GDD 3.1.7, 4.13).
 	void add_knock(const Vector3 &p_shove);
 	/// The velocity in the frame walls and karts see (story 022 review LP6): while grounded, `velocity` is relative to the support,
@@ -566,7 +619,7 @@ private:
 	/// Seconds left of bump_cooldown (story 022): the speed loss and the bumped bit wait for it to reach 0.
 	double bump_timer = 0.0;
 	/// Max-merge pair memory (story 023, GDD 4.16): per other slot, the largest knock magnitude felt from it and the seconds left
-	/// of its bump_cooldown window. Aged in `step_intent` with bump_timer; an entry whose timer runs out is cleared to 0. `place`
+	/// of its bump_cooldown window. Aged in `age_bump_timers` with bump_timer; an entry whose timer runs out is cleared to 0. `place`
 	/// clears all of them.
 	std::array<double, dogworks::kart::BUMP_PAIR_SLOTS> pair_bump_mag{};
 	std::array<double, dogworks::kart::BUMP_PAIR_SLOTS> pair_bump_timer{};
