@@ -11,3 +11,8 @@ git status --short src tests tools native assets/data/core:
  M tools/parity/parity_config.json
 ?? tests/integration/pipeline/castle_i9_wide_mesh_test.gd
 ?? tests/unit/course/legacy_checkpoint_override_test.gd
+
+Re-recorded 2026-12-14T20:33:10Z for core-rebuild story 054 Part A (course pack schema 3; the stamps hash native/src/course
+and src/core/course): oracle (both tracks) and three_laps (both), same commands. Main checkout HEAD 16e38b535ff784c3044578ae31a651368d731c64.
+git status --short src tests tools native assets/data/core:
+ M tools/parity/parity_config.json
