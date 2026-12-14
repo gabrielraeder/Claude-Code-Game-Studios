@@ -1,0 +1,67 @@
+# Story 054 Part A mutants (each applied inside one godot.lock hold, restored before rmdir; native ones rebuilt)
+# Suites: tests/unit/course/course_route_pack_test.gd, course_progress_test.gd, course_laps_respawn_test.gd (77 cases)
+# Run mut (14:18-14:33): N1-N14 native. Run mut2 (14:34-16:42): baseline + G1-G4. Run gates2 (16:42-17:25): G3 and G4 re-run.
+
+  restored src/core/course/course_data.gd
+  restored src/core/course/course_data.gd
+  restored src/core/course/course_route.gd
+  restored src/core/course/course_data.gd
+MUTANT N1_csr_start_check_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N2_one_main_check_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 5 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N3_box_length_check_removed (native/src/course/course_tables.cpp) exit 139
+  restored native/src/course/course_tables.cpp
+MUTANT N4_clear_left_from_clear_right (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 10 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N5_lane_count_check_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N6_span_next_check_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N7_junction_ref_check_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N8_along_upper_bound_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 3 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N9_box_route_range_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 4 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N10_hint_count_check_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N11_main_index_wrong (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N12_span_slice_from_route0 (native/src/course/course_runtime.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 65 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_runtime.cpp
+MUTANT N13_fork_none_along_not_checked (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+MUTANT N14_route_kind_range_removed (native/src/course/course_tables.cpp) exit 100
+Overall Summary: 77 test cases | 0 errors | 2 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored native/src/course/course_tables.cpp
+
+baseline (unmutated) exit 0
+Overall Summary: 77 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+MUTANT G1_half_left_from_half_right (src/core/course/course_data.gd) exit 100
+Overall Summary: 77 test cases | 0 errors | 12 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored src/core/course/course_data.gd
+MUTANT G2_box_x_from_box_y (src/core/course/course_data.gd) exit 100
+Overall Summary: 77 test cases | 0 errors | 6 failures | 0 flaky | 0 skipped | 0 orphans |
+  restored src/core/course/course_data.gd
+
+MUTANT G1-G4 in run 'mut' are INVALID (ran against the HEAD DLL before the base build; parse error on CourseRuntime.ROUTE_KIND_*); re-run in mut2.
+MUTANT G3_kind_main_as_branch (mut2): KILLED by a hang. Every fixture course was refused (0 main routes) and course_progress_test.step() aborted on the null runtime before advancing _tick, so its 'while _tick % T_INTERVAL == 0' loops spun 2 h until the coordinator stopped that Godot. Test-only: CourseRuntime.create refused cleanly ('route_kind' has 0 routes of kind 0). Fixed: step() advances the tick first.
+MUTANT G4_cap_start_from_hints (mut2): SURVIVED (the fixture had equal hint and cap counts per route). Fixture fixed: the item route has speed caps and no hints.
+MUTANT G3_kind_main_as_branch exit 100 after 231 s: Overall Summary: 77 test cases | 39420 errors | 126 failures | 0 flaky | 0 skipped | 0 orphans |
+  G3_kind_main_as_branch restored src/core/course/course_route.gd
+MUTANT G4_cap_start_from_hints exit 100 after 232 s: Overall Summary: 77 test cases | 39425 errors | 109 failures | 0 flaky | 0 skipped | 0 orphans |
+  G4_cap_start_from_hints restored src/core/course/course_data.gd
+restored to HEAD
