@@ -1,6 +1,7 @@
 #include "course/course_tables.h"
 
 #include <godot_cpp/variant/packed_float32_array.hpp>
+#include <godot_cpp/variant/packed_float64_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
 #include <godot_cpp/variant/packed_vector2_array.hpp>
 #include <godot_cpp/variant/packed_vector3_array.hpp>
@@ -146,6 +147,51 @@ const CourseKey COURSE_KEYS[] = {
 	{ "grid_origin", Variant::PACKED_VECTOR3_ARRAY },
 	{ "grid_sector_gate", Variant::PACKED_INT32_ARRAY },
 	{ "grid_sector_link", Variant::PACKED_INT32_ARRAY },
+	// Schema 3 (story 054 Part A): the routes, CSR over routes, floats widened to double.
+	{ "route_closed", Variant::PACKED_INT32_ARRAY },
+	{ "route_length", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_spacing", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_fork", Variant::PACKED_INT32_ARRAY },
+	{ "route_merge", Variant::PACKED_INT32_ARRAY },
+	{ "route_fork_along", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_merge_along", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_min_speed", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_min_boost", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_lane_count", Variant::PACKED_INT32_ARRAY },
+	{ "route_sample_start", Variant::PACKED_INT32_ARRAY },
+	{ "route_pos", Variant::PACKED_VECTOR3_ARRAY },
+	{ "route_tangent", Variant::PACKED_VECTOR3_ARRAY },
+	{ "route_up", Variant::PACKED_VECTOR3_ARRAY },
+	{ "route_half_left", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_half_right", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_clear_left", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_clear_right", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_edge_flags", Variant::PACKED_INT32_ARRAY },
+	{ "route_s_main", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_span_next", Variant::PACKED_INT32_ARRAY },
+	{ "route_lane_start", Variant::PACKED_INT32_ARRAY },
+	{ "route_lane_offset", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_hint_start", Variant::PACKED_INT32_ARRAY },
+	{ "route_hint_flags", Variant::PACKED_INT32_ARRAY },
+	{ "route_cap_start", Variant::PACKED_INT32_ARRAY },
+	{ "route_speed_cap", Variant::PACKED_FLOAT64_ARRAY },
+	{ "route_span_start", Variant::PACKED_INT32_ARRAY },
+	{ "span_from", Variant::PACKED_FLOAT64_ARRAY },
+	{ "span_to", Variant::PACKED_FLOAT64_ARRAY },
+	{ "span_lat_lo", Variant::PACKED_FLOAT64_ARRAY },
+	{ "span_lat_hi", Variant::PACKED_FLOAT64_ARRAY },
+	{ "span_value", Variant::PACKED_FLOAT64_ARRAY },
+	{ "span_kind", Variant::PACKED_INT32_ARRAY },
+	{ "span_ref", Variant::PACKED_INT32_ARRAY },
+	{ "span_side", Variant::PACKED_INT32_ARRAY },
+	// Schema 3 (story 053's keys, landed whole here): the route kind and the item boxes.
+	{ "route_kind", Variant::PACKED_INT32_ARRAY },
+	{ "box_origin", Variant::PACKED_VECTOR3_ARRAY },
+	{ "box_x", Variant::PACKED_VECTOR3_ARRAY },
+	{ "box_y", Variant::PACKED_VECTOR3_ARRAY },
+	{ "box_z", Variant::PACKED_VECTOR3_ARRAY },
+	{ "box_route", Variant::PACKED_INT32_ARRAY },
+	{ "box_along", Variant::PACKED_FLOAT64_ARRAY },
 };
 
 /// The key and Variant type checks, the schema version and lap_length.
@@ -359,6 +405,256 @@ String grid_tables_problem(const Dictionary &p_packed, int64_t p_gates) {
 	return String();
 }
 
+/// One packed key's name and entry count, for the equal-size checks.
+struct KeySize {
+	const char *name;
+	int64_t size;
+};
+
+/// "" when every entry of `p_sizes` has `p_expected` entries; else the first that does not, naming its key and `p_what`.
+template <size_t N>
+String sizes_problem(const KeySize (&p_sizes)[N], int64_t p_expected, const char *p_what) {
+	for (const KeySize &entry : p_sizes) {
+		if (entry.size != p_expected) {
+			return String("packed key '") + entry.name + "' has " + inum(entry.size) + " entries for " + inum(p_expected) + " " + p_what;
+		}
+	}
+	return String();
+}
+
+/// "" when `p_start` is a CSR start array over `p_routes` routes for a data array of `p_data_size` entries: routes + 1
+/// entries, starting at 0, non-decreasing, ending at the data size (schema 3).
+String route_csr_problem(const PackedInt32Array &p_start, int64_t p_routes, int64_t p_data_size, const char *p_start_key, const char *p_data_key) {
+	const String key = String(p_start_key);
+	if (p_start.size() != p_routes + 1) {
+		return String("packed key '") + key + "' has " + inum(p_start.size()) + " entries, expected " + inum(p_routes + 1) + " (routes + 1)";
+	}
+	if (p_start[0] != 0) {
+		return String("packed key '") + key + "' does not begin at 0";
+	}
+	for (int64_t r = 0; r < p_routes; ++r) {
+		if (p_start[r + 1] < p_start[r]) {
+			return String("packed key '") + key + "' decreases at route " + inum(r);
+		}
+	}
+	if (p_start[p_routes] != p_data_size) {
+		return String("packed key '") + key + "' ends at " + inum(p_start[p_routes]) + " but '" + p_data_key + "' has " + inum(p_data_size) + " entries";
+	}
+	return String();
+}
+
+/// "" when route `p_index` (NO_ROUTE or a route) and its along agree: -1.0 with NO_ROUTE, else in [0, length of that route]
+/// with the float32 slack s_tolerance. `p_route_key` and `p_along_key` name the keys.
+String junction_problem(int64_t p_r, int32_t p_index, double p_along, const PackedFloat64Array &p_length, const char *p_route_key, const char *p_along_key) {
+	const int64_t routes = p_length.size();
+	if (p_index == NO_ROUTE) {
+		return p_along == -1.0 ? String() : String("packed key '") + p_along_key + "'[" + inum(p_r) + "] is " + String::num(p_along) + ", expected -1.0 (no route)";
+	}
+	if (p_index < 0 || p_index >= routes) {
+		return String("packed key '") + p_route_key + "'[" + inum(p_r) + "] is " + inum(p_index) + ", expected -1 or a route in [0, " + inum(routes) + ")";
+	}
+	const double len = p_length[p_index];
+	if (!std::isfinite(p_along) || p_along < 0.0 || p_along > len + s_tolerance(len)) {
+		return String("packed key '") + p_along_key + "'[" + inum(p_r) + "] is " + String::num(p_along) + ", outside [0, length] of route " + inum(p_index);
+	}
+	return String();
+}
+
+/// The per-route header keys (schema 3): one entry per route (route_kind's size is the route count), every kind in
+/// [0, ROUTE_KIND_COUNT), exactly one main (ADR-0004 section 2), lane counts >= 0, forks and merges with their along.
+/// Writes the route count.
+String route_header_problem(const Dictionary &p_packed, int64_t &r_routes) {
+	const PackedInt32Array kind = p_packed["route_kind"];
+	const PackedInt32Array closed = p_packed["route_closed"];
+	const PackedFloat64Array length = p_packed["route_length"];
+	const PackedFloat64Array spacing = p_packed["route_spacing"];
+	const PackedInt32Array fork = p_packed["route_fork"];
+	const PackedInt32Array merge = p_packed["route_merge"];
+	const PackedFloat64Array fork_along = p_packed["route_fork_along"];
+	const PackedFloat64Array merge_along = p_packed["route_merge_along"];
+	const PackedFloat64Array min_speed = p_packed["route_min_speed"];
+	const PackedFloat64Array min_boost = p_packed["route_min_boost"];
+	const PackedInt32Array lane_count = p_packed["route_lane_count"];
+	r_routes = kind.size();
+	const KeySize sizes[] = { { "route_closed", closed.size() }, { "route_length", length.size() }, { "route_spacing", spacing.size() }, { "route_fork", fork.size() }, { "route_merge", merge.size() }, { "route_fork_along", fork_along.size() }, { "route_merge_along", merge_along.size() }, { "route_min_speed", min_speed.size() }, { "route_min_boost", min_boost.size() }, { "route_lane_count", lane_count.size() } };
+	String problem = sizes_problem(sizes, r_routes, "routes (the size of 'route_kind')");
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	int64_t mains = 0;
+	for (int64_t r = 0; r < r_routes; ++r) {
+		if (kind[r] < 0 || kind[r] >= ROUTE_KIND_COUNT) {
+			return String("packed key 'route_kind'[") + inum(r) + "] is " + inum(kind[r]) + ", outside [0, " + inum(ROUTE_KIND_COUNT) + ")";
+		}
+		mains += kind[r] == ROUTE_KIND_MAIN ? 1 : 0;
+		if (lane_count[r] < 0) {
+			return String("packed key 'route_lane_count'[") + inum(r) + "] is negative";
+		}
+	}
+	if (mains != 1) {
+		return String("packed key 'route_kind' has ") + inum(mains) + " routes of kind 0 (main), expected exactly 1";
+	}
+	for (int64_t r = 0; r < r_routes; ++r) {
+		problem = junction_problem(r, fork[r], fork_along[r], length, "route_fork", "route_fork_along");
+		if (problem.is_empty()) {
+			problem = junction_problem(r, merge[r], merge_along[r], length, "route_merge", "route_merge_along");
+		}
+		if (!problem.is_empty()) {
+			return problem;
+		}
+	}
+	return String();
+}
+
+/// The per-sample keys (schema 3): route_sample_start is CSR over route_pos, and every per-sample key has route_pos's size.
+String route_samples_problem(const Dictionary &p_packed, int64_t p_routes) {
+	const PackedInt32Array start = p_packed["route_sample_start"];
+	const PackedVector3Array pos = p_packed["route_pos"];
+	String problem = route_csr_problem(start, p_routes, pos.size(), "route_sample_start", "route_pos");
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	const KeySize sizes[] = {
+		{ "route_tangent", ((PackedVector3Array)p_packed["route_tangent"]).size() },
+		{ "route_up", ((PackedVector3Array)p_packed["route_up"]).size() },
+		{ "route_half_left", ((PackedFloat64Array)p_packed["route_half_left"]).size() },
+		{ "route_half_right", ((PackedFloat64Array)p_packed["route_half_right"]).size() },
+		{ "route_clear_left", ((PackedFloat64Array)p_packed["route_clear_left"]).size() },
+		{ "route_clear_right", ((PackedFloat64Array)p_packed["route_clear_right"]).size() },
+		{ "route_edge_flags", ((PackedInt32Array)p_packed["route_edge_flags"]).size() },
+		{ "route_s_main", ((PackedFloat64Array)p_packed["route_s_main"]).size() },
+		{ "route_span_next", ((PackedInt32Array)p_packed["route_span_next"]).size() },
+	};
+	return sizes_problem(sizes, pos.size(), "samples (the size of 'route_pos')");
+}
+
+/// The lane, hint and cap tables (schema 3): CSR over routes; route r holds lane_count[r] x samples(r) lane offsets, and 0 or
+/// samples(r) hint and cap entries. Sample CSR checked already.
+String route_lanes_problem(const Dictionary &p_packed, int64_t p_routes) {
+	const PackedInt32Array samples = p_packed["route_sample_start"];
+	const PackedInt32Array lane_count = p_packed["route_lane_count"];
+	const PackedInt32Array lane_start = p_packed["route_lane_start"];
+	const PackedInt32Array hint_start = p_packed["route_hint_start"];
+	const PackedInt32Array cap_start = p_packed["route_cap_start"];
+	String problem = route_csr_problem(lane_start, p_routes, ((PackedFloat64Array)p_packed["route_lane_offset"]).size(), "route_lane_start", "route_lane_offset");
+	if (problem.is_empty()) {
+		problem = route_csr_problem(hint_start, p_routes, ((PackedInt32Array)p_packed["route_hint_flags"]).size(), "route_hint_start", "route_hint_flags");
+	}
+	if (problem.is_empty()) {
+		problem = route_csr_problem(cap_start, p_routes, ((PackedFloat64Array)p_packed["route_speed_cap"]).size(), "route_cap_start", "route_speed_cap");
+	}
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	for (int64_t r = 0; r < p_routes; ++r) {
+		const int64_t n = (int64_t)samples[r + 1] - (int64_t)samples[r];
+		const int64_t lanes = (int64_t)lane_start[r + 1] - (int64_t)lane_start[r];
+		if (lanes != (int64_t)lane_count[r] * n) {
+			return String("packed key 'route_lane_start' gives route ") + inum(r) + " " + inum(lanes) + " lane offsets, expected route_lane_count " + inum(lane_count[r]) + " x " + inum(n) + " samples";
+		}
+		const int64_t hints = (int64_t)hint_start[r + 1] - (int64_t)hint_start[r];
+		if (hints != 0 && hints != n) {
+			return String("packed key 'route_hint_start' gives route ") + inum(r) + " " + inum(hints) + " hint entries, expected 0 or " + inum(n);
+		}
+		const int64_t caps = (int64_t)cap_start[r + 1] - (int64_t)cap_start[r];
+		if (caps != 0 && caps != n) {
+			return String("packed key 'route_cap_start' gives route ") + inum(r) + " " + inum(caps) + " speed caps, expected 0 or " + inum(n);
+		}
+	}
+	return String();
+}
+
+/// The span tables (schema 3): route_span_start is CSR over span_from, every per-span key has span_from's size, every
+/// route_span_next is in [0, spans(r)] of its route, and a JUNCTION span's span_ref is a route index.
+String route_spans_problem(const Dictionary &p_packed, int64_t p_routes) {
+	const PackedInt32Array samples = p_packed["route_sample_start"];
+	const PackedInt32Array span_start = p_packed["route_span_start"];
+	const PackedInt32Array span_next = p_packed["route_span_next"];
+	const PackedFloat64Array from = p_packed["span_from"];
+	const PackedInt32Array kind = p_packed["span_kind"];
+	const PackedInt32Array ref = p_packed["span_ref"];
+	String problem = route_csr_problem(span_start, p_routes, from.size(), "route_span_start", "span_from");
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	const KeySize sizes[] = {
+		{ "span_to", ((PackedFloat64Array)p_packed["span_to"]).size() },
+		{ "span_lat_lo", ((PackedFloat64Array)p_packed["span_lat_lo"]).size() },
+		{ "span_lat_hi", ((PackedFloat64Array)p_packed["span_lat_hi"]).size() },
+		{ "span_value", ((PackedFloat64Array)p_packed["span_value"]).size() },
+		{ "span_kind", kind.size() },
+		{ "span_ref", ref.size() },
+		{ "span_side", ((PackedInt32Array)p_packed["span_side"]).size() },
+	};
+	problem = sizes_problem(sizes, from.size(), "spans (the size of 'span_from')");
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	for (int64_t r = 0; r < p_routes; ++r) {
+		const int64_t spans = (int64_t)span_start[r + 1] - (int64_t)span_start[r];
+		for (int64_t i = samples[r]; i < samples[r + 1]; ++i) {
+			if (span_next[i] < 0 || span_next[i] > spans) {
+				return String("packed key 'route_span_next'[") + inum(i) + "] is " + inum(span_next[i]) + ", outside [0, " + inum(spans) + "] for route " + inum(r);
+			}
+		}
+	}
+	for (int64_t k = 0; k < kind.size(); ++k) {
+		if (kind[k] == SPAN_JUNCTION && (ref[k] < 0 || ref[k] >= p_routes)) {
+			return String("packed key 'span_ref'[") + inum(k) + "] is " + inum(ref[k]) + " on a JUNCTION span, expected a route in [0, " + inum(p_routes) + ")";
+		}
+	}
+	return String();
+}
+
+/// The item-box tables (schema 3, story 053's keys): every box_* key of one length, each box_route a route index.
+String box_tables_problem(const Dictionary &p_packed, int64_t p_routes) {
+	const PackedVector3Array origin = p_packed["box_origin"];
+	const PackedInt32Array route = p_packed["box_route"];
+	const KeySize sizes[] = {
+		{ "box_x", ((PackedVector3Array)p_packed["box_x"]).size() },
+		{ "box_y", ((PackedVector3Array)p_packed["box_y"]).size() },
+		{ "box_z", ((PackedVector3Array)p_packed["box_z"]).size() },
+		{ "box_route", route.size() },
+		{ "box_along", ((PackedFloat64Array)p_packed["box_along"]).size() },
+	};
+	const String problem = sizes_problem(sizes, origin.size(), "boxes (the size of 'box_origin')");
+	if (!problem.is_empty()) {
+		return problem;
+	}
+	for (int64_t b = 0; b < route.size(); ++b) {
+		if (route[b] < 0 || route[b] >= p_routes) {
+			return String("packed key 'box_route'[") + inum(b) + "] is " + inum(route[b]) + ", outside [0, " + inum(p_routes) + ")";
+		}
+	}
+	return String();
+}
+
+/// Every route and box check of schema 3, in order (route_header_problem first: the others need the route count).
+String routes_problem(const Dictionary &p_packed) {
+	int64_t routes = 0;
+	String problem = route_header_problem(p_packed, routes);
+	if (problem.is_empty()) {
+		problem = route_samples_problem(p_packed, routes);
+	}
+	if (problem.is_empty()) {
+		problem = route_lanes_problem(p_packed, routes);
+	}
+	if (problem.is_empty()) {
+		problem = route_spans_problem(p_packed, routes);
+	}
+	if (problem.is_empty()) {
+		problem = box_tables_problem(p_packed, routes);
+	}
+	return problem;
+}
+
+void copy_f64(const PackedFloat64Array &p_src, std::vector<double> &r_dst) {
+	r_dst.assign((size_t)p_src.size(), 0.0);
+	for (int64_t i = 0; i < p_src.size(); ++i) {
+		r_dst[(size_t)i] = p_src[i];
+	}
+}
+
 void copy_vec3(const PackedVector3Array &p_src, std::vector<double> &r_dst) {
 	r_dst.assign((size_t)p_src.size() * 3, 0.0);
 	for (int64_t i = 0; i < p_src.size(); ++i) {
@@ -373,6 +669,65 @@ void copy_int(const PackedInt32Array &p_src, std::vector<int32_t> &r_dst) {
 	for (int64_t i = 0; i < p_src.size(); ++i) {
 		r_dst[(size_t)i] = p_src[i];
 	}
+}
+
+/// Copies the validated schema-3 route and box keys into `r_tables` (load_course; load time, allocates). main_route is the one
+/// route of kind ROUTE_KIND_MAIN.
+void load_routes(const Dictionary &p_packed, CourseTables &r_tables) {
+	copy_int(p_packed["route_kind"], r_tables.route_kind);
+	r_tables.route_count = (int64_t)r_tables.route_kind.size();
+	r_tables.main_route = -1;
+	for (int64_t r = 0; r < r_tables.route_count; ++r) {
+		if (r_tables.route_kind[(size_t)r] == ROUTE_KIND_MAIN) {
+			r_tables.main_route = r;
+		}
+	}
+	copy_int(p_packed["route_closed"], r_tables.route_closed);
+	copy_f64(p_packed["route_length"], r_tables.route_length);
+	copy_f64(p_packed["route_spacing"], r_tables.route_spacing);
+	copy_int(p_packed["route_fork"], r_tables.route_fork);
+	copy_int(p_packed["route_merge"], r_tables.route_merge);
+	copy_f64(p_packed["route_fork_along"], r_tables.route_fork_along);
+	copy_f64(p_packed["route_merge_along"], r_tables.route_merge_along);
+	copy_f64(p_packed["route_min_speed"], r_tables.route_min_speed);
+	copy_f64(p_packed["route_min_boost"], r_tables.route_min_boost);
+	copy_int(p_packed["route_lane_count"], r_tables.route_lane_count);
+	copy_int(p_packed["route_sample_start"], r_tables.route_sample_start);
+	copy_vec3(p_packed["route_pos"], r_tables.route_pos);
+	copy_vec3(p_packed["route_tangent"], r_tables.route_tangent);
+	copy_vec3(p_packed["route_up"], r_tables.route_up);
+	copy_f64(p_packed["route_half_left"], r_tables.route_half_left);
+	copy_f64(p_packed["route_half_right"], r_tables.route_half_right);
+	copy_f64(p_packed["route_clear_left"], r_tables.route_clear_left);
+	copy_f64(p_packed["route_clear_right"], r_tables.route_clear_right);
+	copy_int(p_packed["route_edge_flags"], r_tables.route_edge_flags);
+	copy_f64(p_packed["route_s_main"], r_tables.route_s_main);
+	copy_int(p_packed["route_span_next"], r_tables.route_span_next);
+	copy_int(p_packed["route_lane_start"], r_tables.route_lane_start);
+	copy_f64(p_packed["route_lane_offset"], r_tables.route_lane_offset);
+	copy_int(p_packed["route_hint_start"], r_tables.route_hint_start);
+	copy_int(p_packed["route_hint_flags"], r_tables.route_hint_flags);
+	copy_int(p_packed["route_cap_start"], r_tables.route_cap_start);
+	copy_f64(p_packed["route_speed_cap"], r_tables.route_speed_cap);
+	copy_int(p_packed["route_span_start"], r_tables.route_span_start);
+	copy_f64(p_packed["span_from"], r_tables.span_from);
+	copy_f64(p_packed["span_to"], r_tables.span_to);
+	copy_f64(p_packed["span_lat_lo"], r_tables.span_lat_lo);
+	copy_f64(p_packed["span_lat_hi"], r_tables.span_lat_hi);
+	copy_f64(p_packed["span_value"], r_tables.span_value);
+	copy_int(p_packed["span_kind"], r_tables.span_kind);
+	copy_int(p_packed["span_ref"], r_tables.span_ref);
+	copy_int(p_packed["span_side"], r_tables.span_side);
+	const PackedVector3Array b_origin = p_packed["box_origin"];
+	const PackedVector3Array b_x = p_packed["box_x"];
+	const PackedVector3Array b_y = p_packed["box_y"];
+	const PackedVector3Array b_z = p_packed["box_z"];
+	r_tables.box_pose.assign((size_t)b_origin.size(), Transform3D());
+	for (int64_t b = 0; b < b_origin.size(); ++b) {
+		r_tables.box_pose[(size_t)b] = Transform3D(Basis(b_x[b], b_y[b], b_z[b]), b_origin[b]);
+	}
+	copy_int(p_packed["box_route"], r_tables.box_route);
+	copy_f64(p_packed["box_along"], r_tables.box_along);
 }
 
 } // namespace
@@ -410,6 +765,9 @@ String validate_course(const Dictionary &p_packed) {
 	}
 	if (problem.is_empty()) {
 		problem = grid_tables_problem(p_packed, gates);
+	}
+	if (problem.is_empty()) {
+		problem = routes_problem(p_packed);
 	}
 	if (!problem.is_empty()) {
 		return problem;
@@ -463,6 +821,7 @@ void load_course(const Dictionary &p_packed, CourseTables &r_tables) {
 	}
 	copy_int(p_packed["grid_sector_gate"], r_tables.grid_sector_gate);
 	copy_int(p_packed["grid_sector_link"], r_tables.grid_sector_link);
+	load_routes(p_packed, r_tables);
 	derive_lanes(r_tables);
 }
 

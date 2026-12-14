@@ -3,8 +3,8 @@
 /// amended by ADR-0007, ADR-0007 section 1 "Course runtime"). Built with the bound static `create(CourseData.pack_native())`;
 /// the progress tuning comes from `reload_config(CourseTuning.pack_native())` (ADR-0007 section 2). Story 031 covers the gate
 /// tables and the progress rule (sector cursor, smoothing, wrong way, off course, relocate); story 032 adds the lap rule's
-/// max_lap, the respawn tables and respawn, relocate by search and grid setup. Routes and item-box poses are added by the
-/// stories that need them. `progress` and `relocate` are bound for unit tests; in the race they run inside RaceSim.
+/// max_lap, the respawn tables and respawn, relocate by search and grid setup. Story 054 Part A (course schema 3) adds every
+/// route table, the route kind and the item-box tables; route queries take a route index (ADR-0007 section 2). `progress` and `relocate` are bound for unit tests; in the race they run inside RaceSim.
 /// `.new()` gives an unbuilt runtime whose bound methods refuse. No server objects, so no RID registry.
 
 #include "course/course_progress.h"
@@ -105,6 +105,29 @@ public:
 	/// reached before group 0) and `lanes` (one Array per next link, each the lane's sectors as Vector2i(gate, link) ascending;
 	/// empty when merge is -1). An empty Array (refused) when unbuilt. Allocates: not for per-tick callers.
 	Array fork_lanes() const;
+	/// GDScript: `route_count() -> int`. Number of routes (schema 3, story 054 Part A). -1 (refused) when unbuilt.
+	int64_t route_count() const;
+	/// GDScript: `main_route() -> int`. Index of the one route of kind 0 (main). -1 (refused) when unbuilt.
+	int64_t main_route() const;
+	/// GDScript: `route_field(route: int, key: String) -> Variant`. Tools and tests (story 054 Part A): route `route`'s part of
+	/// packed key `key` as CourseTables holds it. A per-route key (`route_kind`, `route_closed`, `route_fork`, `route_merge`,
+	/// `route_lane_count`: int; `route_length`, `route_spacing`, `route_fork_along`, `route_merge_along`, `route_min_speed`,
+	/// `route_min_boost`: float) gives the value; a per-sample, lane, hint, cap or span key gives the route's CSR slice
+	/// (PackedVector3Array, PackedFloat64Array or PackedInt32Array, as packed). The `*_start` keys are not fields. null
+	/// (refused) when unbuilt, on a route out of range or an unknown key. Allocates: not for per-tick callers.
+	/// [codeblock]
+	/// var pos: PackedVector3Array = runtime.route_field(runtime.main_route(), "route_pos")  # == course.main_route().pos
+	/// [/codeblock]
+	Variant route_field(int64_t p_route, const String &p_key) const;
+	/// GDScript: `box_count() -> int`. Number of item boxes (schema 3). -1 (refused) when unbuilt.
+	int64_t box_count() const;
+	/// GDScript: `box_field(box: int, key: String) -> Variant`. Tools and tests: box `box`'s value of packed key `key`
+	/// (`box_origin`, `box_x`, `box_y`, `box_z`: Vector3; `box_route`: int; `box_along`: float). null (refused) when unbuilt,
+	/// on a box out of range or an unknown key.
+	/// [codeblock]
+	/// var along: float = runtime.box_field(0, "box_along")  # == course.box_along[0]
+	/// [/codeblock]
+	Variant box_field(int64_t p_box, const String &p_key) const;
 
 protected:
 	static void _bind_methods();

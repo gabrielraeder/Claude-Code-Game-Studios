@@ -26,6 +26,20 @@ const KIND_ITEM: StringName = &"item"
 ## Route kind of an off-road boost-cut line.
 const KIND_CUT: StringName = &"cut"
 
+## route_kind code of KIND_MAIN in CourseData.pack_native() (schema 3; the native CourseRuntime.ROUTE_KIND_MAIN). The codes
+## are format values: main 0, branch 1, cpu 2, item 3, cut 4, so no StringName reaches native code.
+const KIND_CODE_MAIN: int = 0
+## route_kind code of KIND_BRANCH.
+const KIND_CODE_BRANCH: int = 1
+## route_kind code of KIND_CPU.
+const KIND_CODE_CPU: int = 2
+## route_kind code of KIND_ITEM.
+const KIND_CODE_ITEM: int = 3
+## route_kind code of KIND_CUT.
+const KIND_CODE_CUT: int = 4
+## route_kind code of a kind that is none of the five (the native loader refuses it).
+const KIND_CODE_UNKNOWN: int = -1
+
 ## Value of fork_route / merge_route (and, as -1.0, fork_along / merge_along) when the route has no
 ## fork or merge: closed routes and open cpu / item routes (ADR-0004 section 2).
 const NO_ROUTE: int = -1
@@ -149,6 +163,25 @@ const HINT_LANE_HOLD_RIGHT: int = 8
 @export var span_ref: PackedInt32Array = PackedInt32Array()
 ## Per span: SIDE_LEFT, SIDE_NONE or SIDE_RIGHT.
 @export var span_side: PackedInt32Array = PackedInt32Array()
+
+
+## The route_kind code (KIND_CODE_*) of [param route_kind]; KIND_CODE_UNKNOWN for any other value.
+## [codeblock]
+## CourseRoute.kind_code_of(CourseRoute.KIND_CUT)  # 4
+## [/codeblock]
+static func kind_code_of(route_kind: StringName) -> int:
+	match route_kind:
+		KIND_MAIN:
+			return KIND_CODE_MAIN
+		KIND_BRANCH:
+			return KIND_CODE_BRANCH
+		KIND_CPU:
+			return KIND_CODE_CPU
+		KIND_ITEM:
+			return KIND_CODE_ITEM
+		KIND_CUT:
+			return KIND_CODE_CUT
+	return KIND_CODE_UNKNOWN
 
 
 ## Number of samples (the size of pos).

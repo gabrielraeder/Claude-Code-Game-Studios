@@ -20,8 +20,17 @@ namespace dogworks {
 namespace course {
 
 /// Schema version of `CourseData.pack_native()`; both sides assert it (ADR-0007 section 2).
-/// Version 2 (story 032): the respawn and grid tables join the gate tables.
-constexpr int64_t COURSE_SCHEMA_VERSION = 2;
+/// Version 2 (story 032): the respawn and grid tables join the gate tables. Version 3 (story 054 Part A, the one bump shared
+/// with story 053): every route table, route_kind and the item-box tables.
+constexpr int64_t COURSE_SCHEMA_VERSION = 3;
+/// route_kind codes (CourseRoute.KIND_CODE_*): 0 main, 1 branch, 2 cpu, 3 item, 4 cut. A format value.
+constexpr int32_t ROUTE_KIND_MAIN = 0;
+/// Number of route_kind codes; a packed kind is in [0, ROUTE_KIND_COUNT).
+constexpr int32_t ROUTE_KIND_COUNT = 5;
+/// span_kind of a fork or merge mouth (CourseRoute.SPAN_JUNCTION); its span_ref is a route index.
+constexpr int32_t SPAN_JUNCTION = 7;
+/// route_fork / route_merge (and, as -1.0, their along) when the route has none (CourseRoute.NO_ROUTE).
+constexpr int32_t NO_ROUTE = -1;
 /// Schema version of `CourseTuning.pack_native()`.
 constexpr int64_t TUNING_SCHEMA_VERSION = 1;
 /// Most gate crossings one progress update walks (ADR-0004 section 4 step 2; GDD E15). A safety bound, not tuning.
@@ -106,6 +115,62 @@ struct CourseTables {
 	/// Per sector id: every lane that contains it, ascending (CSR, sector_count + 1 starts). Empty for a sector on no lane.
 	std::vector<int32_t> sector_lane_start;
 	std::vector<int32_t> sector_lane;
+	/// Routes (schema 3, story 054 Part A; ADR-0004 section 2 "CourseRoute", ADR-0007 section 1), copied from the route_* and
+	/// span_* keys in CourseData.routes order. Each field below has the name of its packed key. Floats are doubles (the pack
+	/// widens float32 exactly); vectors are three doubles per entry. Route queries take a route index.
+	int64_t route_count = 0;
+	/// The one route with route_kind ROUTE_KIND_MAIN (load_course; validate_course refuses anything but exactly one).
+	int64_t main_route = -1;
+	/// Per route: kind code, closed (0/1), fork and merge route (NO_ROUTE none), lane count.
+	std::vector<int32_t> route_kind;
+	std::vector<int32_t> route_closed;
+	std::vector<int32_t> route_fork;
+	std::vector<int32_t> route_merge;
+	std::vector<int32_t> route_lane_count;
+	/// Per route: length and sample spacing (m), fork and merge along (m, -1.0 none), entry minimum speed (m/s) and boost.
+	std::vector<double> route_length;
+	std::vector<double> route_spacing;
+	std::vector<double> route_fork_along;
+	std::vector<double> route_merge_along;
+	std::vector<double> route_min_speed;
+	std::vector<double> route_min_boost;
+	/// CSR over samples (route_count + 1 starts): route r owns samples [route_sample_start[r], route_sample_start[r + 1]).
+	std::vector<int32_t> route_sample_start;
+	/// Per sample (all routes): position, unit tangent and unit up, three doubles each.
+	std::vector<double> route_pos;
+	std::vector<double> route_tangent;
+	std::vector<double> route_up;
+	/// Per sample: road and clearance widths (m), edge flags, lap-reference s (m), first span (local to the route).
+	std::vector<double> route_half_left;
+	std::vector<double> route_half_right;
+	std::vector<double> route_clear_left;
+	std::vector<double> route_clear_right;
+	std::vector<int32_t> route_edge_flags;
+	std::vector<double> route_s_main;
+	std::vector<int32_t> route_span_next;
+	/// CSR over lane offsets (route_count + 1 starts; lane_count x samples each), sample-major, left to right.
+	std::vector<int32_t> route_lane_start;
+	std::vector<double> route_lane_offset;
+	/// CSR over CPU hints and speed caps (route_count + 1 starts; 0 or samples(r) entries each).
+	std::vector<int32_t> route_hint_start;
+	std::vector<int32_t> route_hint_flags;
+	std::vector<int32_t> route_cap_start;
+	std::vector<double> route_speed_cap;
+	/// CSR over spans (route_count + 1 starts), then per span (all routes): along range, lateral range, value (doubles) and
+	/// kind, ref, side.
+	std::vector<int32_t> route_span_start;
+	std::vector<double> span_from;
+	std::vector<double> span_to;
+	std::vector<double> span_lat_lo;
+	std::vector<double> span_lat_hi;
+	std::vector<double> span_value;
+	std::vector<int32_t> span_kind;
+	std::vector<int32_t> span_ref;
+	std::vector<int32_t> span_side;
+	/// Per item box (schema 3, story 053's keys): pose (box_origin, basis box_x, box_y, box_z as stored), route index, along (m).
+	std::vector<godot::Transform3D> box_pose;
+	std::vector<int32_t> box_route;
+	std::vector<double> box_along;
 };
 
 /// The CourseTuning values (GDD section 7), copied at load or reload_config.

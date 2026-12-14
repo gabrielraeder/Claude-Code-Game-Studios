@@ -3,6 +3,10 @@
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
+#include <godot_cpp/variant/packed_float64_array.hpp>
+#include <godot_cpp/variant/packed_int32_array.hpp>
+#include <godot_cpp/variant/packed_vector3_array.hpp>
+#include <godot_cpp/variant/variant.hpp>
 
 #include <cmath>
 
@@ -33,11 +37,18 @@ void CourseRuntime::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("sector_fraction", "gate", "link", "position"), &CourseRuntime::sector_fraction);
 	ClassDB::bind_method(D_METHOD("sector_outside", "gate", "link", "position"), &CourseRuntime::sector_outside);
 	ClassDB::bind_method(D_METHOD("fork_lanes"), &CourseRuntime::fork_lanes);
+	ClassDB::bind_method(D_METHOD("route_count"), &CourseRuntime::route_count);
+	ClassDB::bind_method(D_METHOD("main_route"), &CourseRuntime::main_route);
+	ClassDB::bind_method(D_METHOD("route_field", "route", "key"), &CourseRuntime::route_field);
+	ClassDB::bind_method(D_METHOD("box_count"), &CourseRuntime::box_count);
+	ClassDB::bind_method(D_METHOD("box_field", "box", "key"), &CourseRuntime::box_field);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "COURSE_SCHEMA_VERSION", dc::COURSE_SCHEMA_VERSION);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "TUNING_SCHEMA_VERSION", dc::TUNING_SCHEMA_VERSION);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "MAX_SECTOR_STEPS", dc::MAX_SECTOR_STEPS);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "LOCAL_SEARCH_LINKS", dc::LOCAL_SEARCH_LINKS);
 	ClassDB::bind_integer_constant(get_class_static(), StringName(), "GRID_SLOTS", dc::GRID_SLOTS);
+	ClassDB::bind_integer_constant(get_class_static(), StringName(), "ROUTE_KIND_MAIN", dc::ROUTE_KIND_MAIN);
+	ClassDB::bind_integer_constant(get_class_static(), StringName(), "ROUTE_KIND_COUNT", dc::ROUTE_KIND_COUNT);
 }
 
 String CourseRuntime::validate_packed(const Dictionary &p_packed) {
@@ -251,4 +262,188 @@ Array CourseRuntime::fork_lanes() const {
 		out.push_back(d);
 	}
 	return out;
+}
+
+namespace {
+
+/// Entries [p_from, p_to) of a double table as a PackedFloat64Array (tools and tests; allocates).
+PackedFloat64Array f64_slice(const std::vector<double> &p_src, int64_t p_from, int64_t p_to) {
+	PackedFloat64Array out;
+	out.resize(p_to - p_from);
+	for (int64_t i = p_from; i < p_to; ++i) {
+		out.set(i - p_from, p_src[(size_t)i]);
+	}
+	return out;
+}
+
+/// Entries [p_from, p_to) of an int table as a PackedInt32Array.
+PackedInt32Array i32_slice(const std::vector<int32_t> &p_src, int64_t p_from, int64_t p_to) {
+	PackedInt32Array out;
+	out.resize(p_to - p_from);
+	for (int64_t i = p_from; i < p_to; ++i) {
+		out.set(i - p_from, p_src[(size_t)i]);
+	}
+	return out;
+}
+
+/// Vectors [p_from, p_to) of a three-doubles-per-entry table as a PackedVector3Array.
+PackedVector3Array vec3_slice(const std::vector<double> &p_src, int64_t p_from, int64_t p_to) {
+	PackedVector3Array out;
+	out.resize(p_to - p_from);
+	for (int64_t i = p_from; i < p_to; ++i) {
+		const size_t k = (size_t)(3 * i);
+		out.set(i - p_from, Vector3((real_t)p_src[k], (real_t)p_src[k + 1], (real_t)p_src[k + 2]));
+	}
+	return out;
+}
+
+} // namespace
+
+int64_t CourseRuntime::route_count() const {
+	ERR_FAIL_COND_V_MSG(!built, -1, "CourseRuntime.route_count: the runtime is not built (use CourseRuntime.create)");
+	return tables.route_count;
+}
+
+int64_t CourseRuntime::main_route() const {
+	ERR_FAIL_COND_V_MSG(!built, -1, "CourseRuntime.main_route: the runtime is not built (use CourseRuntime.create)");
+	return tables.main_route;
+}
+
+Variant CourseRuntime::route_field(int64_t p_route, const String &p_key) const {
+	ERR_FAIL_COND_V_MSG(!built, Variant(), "CourseRuntime.route_field: the runtime is not built (use CourseRuntime.create)");
+	ERR_FAIL_COND_V_MSG(p_route < 0 || p_route >= tables.route_count, Variant(), String("CourseRuntime.route_field: route ") + String::num_int64(p_route) + " is out of range");
+	const dc::CourseTables &c = tables;
+	const size_t r = (size_t)p_route;
+	if (p_key == "route_kind") {
+		return (int64_t)c.route_kind[r];
+	}
+	if (p_key == "route_closed") {
+		return (int64_t)c.route_closed[r];
+	}
+	if (p_key == "route_fork") {
+		return (int64_t)c.route_fork[r];
+	}
+	if (p_key == "route_merge") {
+		return (int64_t)c.route_merge[r];
+	}
+	if (p_key == "route_lane_count") {
+		return (int64_t)c.route_lane_count[r];
+	}
+	if (p_key == "route_length") {
+		return c.route_length[r];
+	}
+	if (p_key == "route_spacing") {
+		return c.route_spacing[r];
+	}
+	if (p_key == "route_fork_along") {
+		return c.route_fork_along[r];
+	}
+	if (p_key == "route_merge_along") {
+		return c.route_merge_along[r];
+	}
+	if (p_key == "route_min_speed") {
+		return c.route_min_speed[r];
+	}
+	if (p_key == "route_min_boost") {
+		return c.route_min_boost[r];
+	}
+	const int64_t s0 = c.route_sample_start[r];
+	const int64_t s1 = c.route_sample_start[r + 1];
+	if (p_key == "route_pos") {
+		return vec3_slice(c.route_pos, s0, s1);
+	}
+	if (p_key == "route_tangent") {
+		return vec3_slice(c.route_tangent, s0, s1);
+	}
+	if (p_key == "route_up") {
+		return vec3_slice(c.route_up, s0, s1);
+	}
+	if (p_key == "route_half_left") {
+		return f64_slice(c.route_half_left, s0, s1);
+	}
+	if (p_key == "route_half_right") {
+		return f64_slice(c.route_half_right, s0, s1);
+	}
+	if (p_key == "route_clear_left") {
+		return f64_slice(c.route_clear_left, s0, s1);
+	}
+	if (p_key == "route_clear_right") {
+		return f64_slice(c.route_clear_right, s0, s1);
+	}
+	if (p_key == "route_edge_flags") {
+		return i32_slice(c.route_edge_flags, s0, s1);
+	}
+	if (p_key == "route_s_main") {
+		return f64_slice(c.route_s_main, s0, s1);
+	}
+	if (p_key == "route_span_next") {
+		return i32_slice(c.route_span_next, s0, s1);
+	}
+	if (p_key == "route_lane_offset") {
+		return f64_slice(c.route_lane_offset, c.route_lane_start[r], c.route_lane_start[r + 1]);
+	}
+	if (p_key == "route_hint_flags") {
+		return i32_slice(c.route_hint_flags, c.route_hint_start[r], c.route_hint_start[r + 1]);
+	}
+	if (p_key == "route_speed_cap") {
+		return f64_slice(c.route_speed_cap, c.route_cap_start[r], c.route_cap_start[r + 1]);
+	}
+	const int64_t k0 = c.route_span_start[r];
+	const int64_t k1 = c.route_span_start[r + 1];
+	if (p_key == "span_from") {
+		return f64_slice(c.span_from, k0, k1);
+	}
+	if (p_key == "span_to") {
+		return f64_slice(c.span_to, k0, k1);
+	}
+	if (p_key == "span_lat_lo") {
+		return f64_slice(c.span_lat_lo, k0, k1);
+	}
+	if (p_key == "span_lat_hi") {
+		return f64_slice(c.span_lat_hi, k0, k1);
+	}
+	if (p_key == "span_value") {
+		return f64_slice(c.span_value, k0, k1);
+	}
+	if (p_key == "span_kind") {
+		return i32_slice(c.span_kind, k0, k1);
+	}
+	if (p_key == "span_ref") {
+		return i32_slice(c.span_ref, k0, k1);
+	}
+	if (p_key == "span_side") {
+		return i32_slice(c.span_side, k0, k1);
+	}
+	ERR_FAIL_V_MSG(Variant(), String("CourseRuntime.route_field: '") + p_key + "' is not a route field key");
+}
+
+int64_t CourseRuntime::box_count() const {
+	ERR_FAIL_COND_V_MSG(!built, -1, "CourseRuntime.box_count: the runtime is not built (use CourseRuntime.create)");
+	return (int64_t)tables.box_pose.size();
+}
+
+Variant CourseRuntime::box_field(int64_t p_box, const String &p_key) const {
+	ERR_FAIL_COND_V_MSG(!built, Variant(), "CourseRuntime.box_field: the runtime is not built (use CourseRuntime.create)");
+	ERR_FAIL_COND_V_MSG(p_box < 0 || p_box >= (int64_t)tables.box_pose.size(), Variant(), String("CourseRuntime.box_field: box ") + String::num_int64(p_box) + " is out of range");
+	const size_t b = (size_t)p_box;
+	const Transform3D &pose = tables.box_pose[b];
+	if (p_key == "box_origin") {
+		return pose.origin;
+	}
+	if (p_key == "box_x") {
+		return pose.basis.get_column(0);
+	}
+	if (p_key == "box_y") {
+		return pose.basis.get_column(1);
+	}
+	if (p_key == "box_z") {
+		return pose.basis.get_column(2);
+	}
+	if (p_key == "box_route") {
+		return (int64_t)tables.box_route[b];
+	}
+	if (p_key == "box_along") {
+		return tables.box_along[b];
+	}
+	ERR_FAIL_V_MSG(Variant(), String("CourseRuntime.box_field: '") + p_key + "' is not a box field key");
 }

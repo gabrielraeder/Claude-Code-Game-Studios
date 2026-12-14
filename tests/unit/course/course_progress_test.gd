@@ -6,6 +6,7 @@ extends GdUnitTestSuite
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const FL = preload("res://tests/unit/course/fork_lane_fixtures.gd")
+const RP = preload("res://tests/unit/course/route_pack_fixtures.gd")
 
 # Ring fixture: gate i at angle i x TAU / 8 on radius RING_R; group i; keys on groups 2, 4 and 6; branch gate 8 (group 3) on
 # the chord from gate 2 to gate 4.
@@ -58,13 +59,45 @@ const GRID_LATERAL_M: float = 2.5
 const EXPECTED_COURSE_KEYS: Array[String] = ["schema_version", "lap_length", "gate_origin", "gate_right", "gate_up", "gate_fwd",
 	"gate_half", "gate_s", "gate_group", "gate_next_start", "gate_next", "gate_prev_start", "gate_prev", "key_groups",
 	"gate_respawn", "respawn_origin", "respawn_x", "respawn_y", "respawn_z", "respawn_sector_gate", "respawn_sector_link",
-	"respawn_fallback", "grid_origin", "grid_sector_gate", "grid_sector_link"]
+	"respawn_fallback", "grid_origin", "grid_sector_gate", "grid_sector_link", "route_closed", "route_length", "route_spacing",
+	"route_fork", "route_merge", "route_fork_along", "route_merge_along", "route_min_speed", "route_min_boost",
+	"route_lane_count", "route_sample_start", "route_pos", "route_tangent", "route_up", "route_half_left", "route_half_right",
+	"route_clear_left", "route_clear_right", "route_edge_flags", "route_s_main", "route_span_next", "route_lane_start",
+	"route_lane_offset", "route_hint_start", "route_hint_flags", "route_cap_start", "route_speed_cap", "route_span_start",
+	"span_from", "span_to", "span_lat_lo", "span_lat_hi", "span_value", "span_kind", "span_ref", "span_side", "route_kind",
+	"box_origin", "box_x", "box_y", "box_z", "box_route", "box_along"]
+## The keys schema 3 added (story 054 Part A): every one is refused when missing or of the wrong type.
+const SCHEMA3_KEYS: Array[String] = ["route_closed", "route_length", "route_spacing", "route_fork", "route_merge",
+	"route_fork_along", "route_merge_along", "route_min_speed", "route_min_boost", "route_lane_count", "route_sample_start",
+	"route_pos", "route_tangent", "route_up", "route_half_left", "route_half_right", "route_clear_left", "route_clear_right",
+	"route_edge_flags", "route_s_main", "route_span_next", "route_lane_start", "route_lane_offset", "route_hint_start",
+	"route_hint_flags", "route_cap_start", "route_speed_cap", "route_span_start", "span_from", "span_to", "span_lat_lo",
+	"span_lat_hi", "span_value", "span_kind", "span_ref", "span_side", "route_kind", "box_origin", "box_x", "box_y", "box_z",
+	"box_route", "box_along"]
 const EXPECTED_COURSE_TYPES: Array[int] = [TYPE_INT, TYPE_FLOAT, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY,
 	TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR2_ARRAY, TYPE_PACKED_FLOAT32_ARRAY,
 	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY,
 	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY,
 	TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY,
-	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY]
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY,
+	# schema 3: route_closed .. route_lane_count
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_INT32_ARRAY,
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY,
+	TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_INT32_ARRAY,
+	# route_sample_start .. route_span_next
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY,
+	TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY,
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_INT32_ARRAY,
+	# route_lane_start .. route_span_start
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY,
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_INT32_ARRAY,
+	# span_from .. span_side, route_kind
+	TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_FLOAT64_ARRAY,
+	TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT32_ARRAY,
+	TYPE_PACKED_INT32_ARRAY,
+	# box_origin .. box_along
+	TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR3_ARRAY,
+	TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY]
 const EXPECTED_TUNING_KEYS: Array[String] = ["schema_version", "progress_rate_cap", "progress_slack",
 	"offcourse_search_interval_ticks", "wrong_way_distance", "wrong_way_clear", "lost_distance", "locate_window_m"]
 const EXPECTED_TUNING_TYPES: Array[int] = [TYPE_INT, TYPE_FLOAT, TYPE_FLOAT, TYPE_INT, TYPE_FLOAT, TYPE_FLOAT, TYPE_FLOAT,
@@ -146,6 +179,7 @@ static func ring_course() -> CourseData:
 	c.gate_prev = prv[1]
 	c.key_groups = PackedInt32Array(RING_KEYS)
 	add_respawns_and_grid(c)
+	RP.attach(c)
 	return c
 
 
@@ -175,6 +209,7 @@ static func straight_course() -> CourseData:
 	c.gate_prev_start = p[0]
 	c.gate_prev = p[1]
 	add_respawns_and_grid(c)
+	RP.attach(c)
 	return c
 
 
@@ -236,17 +271,20 @@ func allow(moved: float) -> float:
 	return T_RATE_CAP * moved + T_SLACK
 
 
-## One progress call at the running tick.
+## One progress call at the running tick. The tick advances before the call, so a refused runtime (null rt: a script
+## error aborts this function) still ends the callers' "while _tick % T_INTERVAL" loops instead of spinning forever
+## (story 054 Part A: a mutant that refuses every fixture course hung those loops for two hours).
 func step(rt: CourseRuntime, p: CourseProgress, pos: Vector3, moved: float, slot: int = 0, safe: bool = true) -> Dictionary:
+	var tick: int = _tick
+	_tick += 1
 	var before_d: float = p.get_distance()
 	var before_s: float = p.get_s()
-	rt.progress(p, pos, moved, safe, _tick, slot)
-	var rec: Dictionary = {"tick": _tick, "moved": moved, "d": p.get_distance(), "dd": p.get_distance() - before_d,
+	rt.progress(p, pos, moved, safe, tick, slot)
+	var rec: Dictionary = {"tick": tick, "moved": moved, "d": p.get_distance(), "dd": p.get_distance() - before_d,
 		"s": p.get_s(), "ds": p.get_s() - before_s, "gate": p.get_gate(), "link": p.get_link(), "lap": p.get_lap(),
 		"key": p.get_key_next(), "snap": p.was_snapped(), "off": p.is_off_course(), "line": p.get_line_crossed(),
 		"rejected": p.is_crossing_rejected(), "full": p.was_full_searched(), "safe_gate": p.get_safe_gate(),
 		"ww": p.is_wrong_way(), "back": p.get_back_run(), "fwd": p.get_forward_run()}
-	_tick += 1
 	return rec
 
 
@@ -328,6 +366,7 @@ func test_course_pack_native_pins_keys_types_order_and_units() -> void:
 		assert_vector(packed["gate_up"][g]).is_equal_approx(c.gate_xform[g].basis.y, Vector3.ONE * TOL)
 	assert_array(packed["gate_next"]).is_equal(c.gate_next)
 	assert_array(packed["key_groups"]).is_equal(c.key_groups)
+	assert_array(CourseData.NATIVE_ROUTE_KEYS).is_equal(SCHEMA3_KEYS.slice(0, CourseData.NATIVE_ROUTE_KEYS.size()))
 	assert_str(CourseRuntime.validate_packed(packed)).is_empty()
 
 
@@ -369,6 +408,16 @@ func test_validation_refuses_a_missing_key_a_wrong_type_and_a_wrong_version() ->
 	assert_str(CourseRuntime.validate_packed(wrong_version)).contains("schema_version")
 	assert_str(CourseRuntime.validate_packed(bad_prev)).contains("gate_prev")
 	assert_object(CourseRuntime.create(missing)).is_null()
+	# Schema 3 (story 054 Part A): every new key, missing or of the wrong type, is refused by name.
+	for key: String in SCHEMA3_KEYS:
+		var gone: Dictionary = ring_course().pack_native()
+		gone.erase(key)
+		var msg: String = CourseRuntime.validate_packed(gone)
+		assert_str(msg).override_failure_message("missing %s gave '%s'" % [key, msg]).contains("packed key '%s' is missing" % key)
+		var typed: Dictionary = ring_course().pack_native()
+		typed[key] = 1
+		msg = CourseRuntime.validate_packed(typed)
+		assert_str(msg).override_failure_message("wrong type %s gave '%s'" % [key, msg]).contains("packed key '%s' has type int" % key)
 	assert_str(CourseRuntime.validate_config(bad_tuning)).contains("lost_distance")
 	assert_str(CourseRuntime.validate_config(bad_interval)).contains("offcourse_search_interval_ticks")
 	var rt: CourseRuntime = runtime(ring_course())

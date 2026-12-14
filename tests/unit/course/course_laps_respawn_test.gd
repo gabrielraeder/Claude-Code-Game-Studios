@@ -152,8 +152,8 @@ func test_pack_native_v2_carries_the_respawn_and_grid_tables() -> void:
 	var c: CourseData = laps_course()
 	# Act
 	var packed: Dictionary = c.pack_native()
-	# Assert: schema 2 on both sides; the tables equal CourseData's, poses split into origin and basis columns.
-	assert_int(CourseData.NATIVE_SCHEMA_VERSION).is_equal(2)
+	# Assert: schema 3 on both sides (story 054 Part A; the respawn and grid tables are unchanged since 2); the tables equal CourseData's, poses split into origin and basis columns.
+	assert_int(CourseData.NATIVE_SCHEMA_VERSION).is_equal(3)
 	assert_int(CourseRuntime.COURSE_SCHEMA_VERSION).is_equal(CourseData.NATIVE_SCHEMA_VERSION)
 	assert_int(CourseRuntime.GRID_SLOTS).is_equal(CourseData.GRID_SLOTS)
 	assert_array(packed["gate_respawn"]).is_equal(c.gate_respawn)
@@ -209,6 +209,28 @@ func test_validation_refuses_bad_respawn_and_grid_tables() -> void:
 	p = laps_course().pack_native()
 	p["gate_respawn"][0] = 1  # the line gate using a respawn past the line
 	cases["not behind the line"] = p
+	# Schema 3 (story 054 Part A): the route and box tables, one defect per copy.
+	p = laps_course().pack_native()
+	p["route_kind"][1] = 0  # two mains
+	cases["routes of kind 0 (main), expected exactly 1"] = p
+	p = laps_course().pack_native()
+	p["route_sample_start"][0] = 1
+	cases["route_sample_start"] = p
+	p = laps_course().pack_native()
+	p["route_lane_offset"].remove_at(0)
+	cases["route_lane_start"] = p
+	p = laps_course().pack_native()
+	p["route_span_next"][0] = 9
+	cases["route_span_next"] = p
+	p = laps_course().pack_native()
+	p["route_fork_along"][1] = 99.0
+	cases["route_fork_along"] = p
+	p = laps_course().pack_native()
+	p["box_along"].remove_at(0)
+	cases["box_along"] = p
+	p = laps_course().pack_native()
+	p["box_route"][0] = 9
+	cases["box_route"] = p
 	# Act / Assert: every copy is refused with a message naming its key or reason; create refuses too.
 	for expected: String in cases:
 		var msg: String = CourseRuntime.validate_packed(cases[expected])
