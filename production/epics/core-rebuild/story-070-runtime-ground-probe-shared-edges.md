@@ -1,12 +1,12 @@
 # Story 070: Engine: run-time ground probe on shared deck edges (cast_ground measurement)
 
 > **Epic**: Core Rebuild (Phase A)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (no control manifest yet)
-> **Last Updated**: 2026-12-13
+> **Last Updated**: 2026-12-14
 
 ## Context
 
@@ -101,3 +101,19 @@ AC3 (ADR-0003 v7, 2026-12-13): `native/src/kart/kart_body.h` / `.cpp` (`retry_gr
 ## Scope change (owner, 2026-12-13)
 
 AC2 needs the exact origin of each ground probe ray every tick. The owner approved adding a read-only, debug-only native getter for it (for example on KartBody or RaceSim, debug DLL only, like the other `debug_*` seams). It must not change the simulation or any golden or pinned trace hash. The native files it touches are added to `## Files`.
+
+## Completion Notes
+**Completed**: 2026-12-14
+**Criteria**: 4/4 passing (AC1 sweep, AC2 driven exposure, AC3 fix under ADR-0003 v7, AC4 bench before and after)
+**Deviations**: None blocking. Owner answers at close: `ground_ray_retry_offset_m` bounded at 0.01 m in GDScript and native (6a81000b, evidence `bound/`); CONFIG_SCHEMA_VERSION stays 1, documented as changing only on a layout break; ADR-0003 v7.1 wording "a ray with a usable hit is never retried (SURFACE_NONE is not usable)" (10689606); the debug seam keys `retried` and `used` are inside the AC2 scope change; no airborne retry skip for now (airborne collision p95 107.4 us of 300 us). Evidence stamp: the `kart_body.cpp`/`.h` lines are stale because of the TD-021 refactor (f5e2d2d7, hashes byte-identical), not this story. Castle's 6 low hits through the floor plane remain content (TD-051). Advisory LP6: the retry cases skip on a release DLL, so CI needs the debug DLL to run them.
+**Test Evidence**: `tests/unit/collision/ground_probe_edge_miss_test.gd`, `tests/unit/kart/kart_body_ground_ray_retry_test.gd`, `tests/unit/race/race_sim_probe_rays_test.gd`, `tests/unit/kart/kart_types_and_pack_native_test.gd`; outputs in `production/qa/evidence/core-rebuild-story-070/`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW CONCERNS, advisory, round 2 closed), qa-lead (QL-TEST-COVERAGE GAPS, advisory, round 2 closed)
+
+## Calls beyond the design
+- Retry axes: right = pose column 0, forward = -column 2 (`native/src/kart/kart_body.cpp` cast_rays) · kept 2026-12-14
+- Height compare `point.dot(up)` in float32 with strict `>`: a tie keeps the earlier offset · kept 2026-12-14
+- A first ray on SURFACE_NONE is retried; a retry hit on SURFACE_NONE is not used · kept 2026-12-14
+- Retry casts are counted in the collision timer · kept 2026-12-14
+- `GROUND_RETRY_CASTS` (4) listed in `tools/core_greps_kart_consts.txt` as a design-rule count · kept 2026-12-14
+- The 13-triangle test_track fixture is built in the test, test-local · kept 2026-12-14
+- Debug record `retried` means "the first ray had no usable hit" · kept 2026-12-14
