@@ -11,11 +11,10 @@ extends Node
 ## (ownership, tick skew, event OR on replace) and are forwarded on the next send tick ([method send_host_snapshots]);
 ## client events are checked per kind and sent to the owner of a BUMP's victim, or to everyone.
 ##
-## Handshake (ADR-0006 section 1): before any RPC the client sends [method HandshakeCodec.encode] of
-## [member advertised_version] through SceneMultiplayer authentication. The host answers with its own version and
-## completes the handshake only on an exact match; on a mismatch it answers, logs the refusal, emits [signal peer_refused]
-## and drops the peer once the answer is delivered. A client whose host answers another version emits
-## [signal handshake_failed]. A peer that never sends a handshake is dropped by the engine after NetConfig.auth_timeout.
+## Handshake (ADR-0006 section 1): the client sends [member advertised_version] through SceneMultiplayer authentication;
+## the host accepts only an exact match, else it emits [signal peer_refused] and drops the peer; a client whose host
+## answers another version emits [signal handshake_failed]. The bookkeeping (answers, check start times, the live-peer
+## list) and its rules are in [NetLinkConnection] (tech debt TD-027); this node wires the engine's signals to it.
 ##
 ## Each NetLink installs its own SceneMultiplayer for its node path ([method SceneTree.set_multiplayer]), so two links
 ## (a host and a client) can run in one process, as the integration tests do; RPCs address the link as ".".
@@ -46,6 +45,7 @@ extends Node
 ## host checks race_epoch_lead against the largest round trip a ready client reported and emits
 ## [signal race_ready_complete]. A client whose held OK has waited NetConfig.race_ready_timeout for the clock sends
 ## CLOCK_NOT_SYNCED instead. Codes with no sender yet: LOAD_FAILED (the composition root loads the package, story 056).
+## The host's wait (pending set, deadline, exclusions, reply verdict, reasons) is [RaceReadyTracker] (TD-027).
 ##
 ## Not here: race_go and the results (story 056), the send ticks, the record fill from the sim and the receive-side
 ## decode on clients (the composition root, ADR-0006 Migration Plan step 4).
@@ -118,11 +118,11 @@ const M_RACE_EXCLUDED: StringName = &"rpc_race_excluded"
 const RACE_READY_PAYLOAD: int = 5
 ## Payload bytes counted for an exclusion notice before its reason text: the code (s32).
 const RACE_EXCLUDED_PAYLOAD: int = 4
-## Exclusion code of a client that sent no race_ready within NetConfig.race_ready_timeout (outside
-## [enum RaceConfig.ReadyCode], whose codes only clients send).
-const EXCLUDED_NO_REPLY: int = -1
-## Exclusion code of a client whose race_ready carried a code outside [enum RaceConfig.ReadyCode].
-const EXCLUDED_BAD_CODE: int = -2
+## Exclusion code of a client that sent no race_ready in time ([constant RaceReadyTracker.EXCLUDED_NO_REPLY]).
+const EXCLUDED_NO_REPLY: int = RaceReadyTracker.EXCLUDED_NO_REPLY
+## Exclusion code of a race_ready code outside [enum RaceConfig.ReadyCode]
+## ([constant RaceReadyTracker.EXCLUDED_BAD_CODE]).
+const EXCLUDED_BAD_CODE: int = RaceReadyTracker.EXCLUDED_BAD_CODE
 ## Longest bake_key text a race_ready may carry (twice the 64 hex characters); longer replies are dropped as
 ## [constant OVERSIZED_READY] before anything else reads them. A validation bound, not tuning.
 const BAKE_KEY_MAX: int = 128
@@ -130,10 +130,10 @@ const BAKE_KEY_MAX: int = 128
 const OVERSIZED_READY: StringName = &"oversized_race_ready"
 ## Anomaly kind: a record, event, ping or race_ready from an excluded client whose connection is still closing.
 const EXCLUDED_PEER_MESSAGE: StringName = &"excluded_peer_message"
-## Lowercase hex digits: the only characters an exclusion message shows of a bake_key.
-const HEX_DIGITS: String = "0123456789abcdef"
-## Hex characters of a bake_key shown in an exclusion message (display only).
-const BAKE_KEY_SHOWN: int = 12
+## Lowercase hex digits: the only characters an exclusion message shows of a bake_key ([RaceReadyTracker]).
+const HEX_DIGITS: String = RaceReadyTracker.HEX_DIGITS
+## Hex characters of a bake_key shown in an exclusion message (display only; [RaceReadyTracker]).
+const BAKE_KEY_SHOWN: int = RaceReadyTracker.BAKE_KEY_SHOWN
 ## Anomaly kind: a race_ready from a peer the host is not waiting for (none open, already answered, or not asked).
 const UNEXPECTED_READY: StringName = &"unexpected_race_ready"
 ## Milliseconds per second (log display).
@@ -181,28 +181,13 @@ var _mp: SceneMultiplayer = null
 var _config: NetConfig = null
 var _active: bool = false
 var _is_host: bool = false
-var _handshake_failed: bool = false
-## Host: peers that sent a handshake; true when accepted.
-var _answered: Dictionary[int, bool] = {}
 var _ping_timer: float = 0.0
 var _session_start_usec: int = 0
-## Peers that passed the handshake (on a client: the host), kept from the connect / disconnect signals so the send
-## paths need no get_peers() array.
-var _live_peers: PackedInt32Array = PackedInt32Array()
-## Host: when each connecting peer's version check began, microseconds (for the drop message).
-var _auth_started: Dictionary[int, int] = {}
-## Host: the race_ready wait is open (from [method start_race] until every client replied or the timeout passed).
-var _ready_open: bool = false
-## Host: clients whose race_ready the host still waits for.
-var _ready_pending: Dictionary[int, bool] = {}
-## Host: clients that replied OK with the host's bake_key, in reply order.
-var _ready_ok: PackedInt32Array = PackedInt32Array()
-## Host: when the race_ready wait ends, microseconds of [member now_usec].
-var _ready_deadline_usec: int = 0
-## Host: the largest round trip a ready client reported this race, seconds.
-var _ready_rtt_max: float = 0.0
-## Host: excluded clients whose connection is still closing; their records and events are dropped.
-var _excluded: Dictionary[int, bool] = {}
+## The handshake answers, check start times, live-peer list and failed-handshake flag.
+var _conn: NetLinkConnection = NetLinkConnection.new()
+## Host: the race_ready wait (from [method start_race] until every client replied or the timeout passed) and the
+## excluded clients whose connection is still closing.
+var _race_ready: RaceReadyTracker = RaceReadyTracker.new()
 ## Client: the race config last received; [method report_package] checks against it.
 var _race_config: RaceConfig = null
 ## Client: an OK race_ready waiting for NetConfig.clock_min_samples clock samples.
@@ -281,16 +266,11 @@ func join(address: String, config: NetConfig) -> Error:
 func close() -> void:
 	_active = false
 	fake_net.clear()
-	_answered.clear()
-	_live_peers.clear()
-	_auth_started.clear()
-	_ready_open = false
-	_ready_pending.clear()
-	_excluded.clear()
+	_conn.clear()
+	_race_ready.clear()
 	_race_config = null
 	_ready_held = false
 	_race_excluded = false
-	_handshake_failed = false
 	if _mp != null and _mp.multiplayer_peer != null:
 		_mp.multiplayer_peer.close()
 		_mp.multiplayer_peer = null
@@ -321,7 +301,7 @@ func my_id() -> int:
 
 ## Connected peers that passed the handshake (on a client: [1] once accepted).
 func peers() -> PackedInt32Array:
-	return _live_peers if _active else PackedInt32Array()
+	return _conn.live_peers() if _active else PackedInt32Array()
 
 
 ## True on a client once the host accepted its version.
@@ -352,15 +332,11 @@ func start_race(config: RaceConfig) -> bool:
 	_warn_epoch_lead(metrics.rtt_max)
 	metrics.reset()
 	aggregator.start_race(config)
-	_ready_pending.clear()
-	_ready_ok = PackedInt32Array()
-	_ready_rtt_max = 0.0
 	# Only the clients connected now are waited for; one that joins during the wait gets no config (story 056).
-	for p: int in peers():
-		_ready_pending[p] = true
+	var waited_for: PackedInt32Array = peers()
+	for p: int in waited_for:
 		_send(M_RACE_CONFIG, p, bytes, bytes.size(), CH_CONTROL, true, false)
-	_ready_deadline_usec = int(now_usec.call()) + int(_config.race_ready_timeout * USEC_PER_SEC)
-	_ready_open = true
+	_race_ready.open(waited_for, int(now_usec.call()), _config.race_ready_timeout)
 	return true
 
 
@@ -392,12 +368,12 @@ func report_package(found: bool, source_sha256: String, bake_key: String) -> int
 ## var rtt: float = link.race_rtt_max()
 ## [/codeblock]
 func race_rtt_max() -> float:
-	return _ready_rtt_max
+	return _race_ready.rtt_max()
 
 
 ## Host: true while it waits for race_ready replies ([method start_race] until [signal race_ready_complete]).
 func is_waiting_for_ready() -> bool:
-	return _ready_open
+	return _race_ready.is_open()
 
 
 ## Sends one snapshot packet to to_peer: channel 1, unreliable ordered; the fake loss applies.
@@ -455,8 +431,8 @@ func _process(delta: float) -> void:
 	if not _active:
 		return
 	if _is_host:
-		if _ready_open:
-			_poll_ready()
+		if _race_ready.is_open() and _race_ready.is_due(int(now_usec.call())):
+			_finish_ready_wait()
 		return
 	if not _connected():
 		return
@@ -490,9 +466,8 @@ func _check_config(config: NetConfig) -> Error:
 func _open(peer: MultiplayerPeer, config: NetConfig, as_host: bool) -> void:
 	_config = config
 	_is_host = as_host
-	_handshake_failed = false
+	_conn.reset_handshake()
 	_race_excluded = false
-	_answered.clear()
 	_ping_timer = 0.0
 	_session_start_usec = int(now_usec.call())
 	if metrics == null:
@@ -531,7 +506,7 @@ func _connected() -> bool:
 	if mp == null or mp.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
 		return false
 	# ENet reports CONNECTED while the handshake still runs; a client is connected once the host accepted it.
-	return _is_host or _live_peers.has(HostAggregator.HOST_PEER)
+	return _is_host or _conn.has_live(HostAggregator.HOST_PEER)
 
 
 # Every send goes through here, so the fake lag, jitter and loss apply to all of it.
@@ -547,10 +522,10 @@ func _send(method: StringName, to_peer: int, payload: Variant, size: int, channe
 	_rpc_now(method, to_peer, payload, size)
 
 
-# Sends now, counting the bytes; never towards a peer that is gone, excluded (removed from _live_peers by _exclude, so a
-# message the fake-network queue still holds for it is dropped here) or before the handshake.
+# Sends now, counting the bytes; never towards a peer that is gone, excluded (removed from the live list by _exclude, so
+# a message the fake-network queue still holds for it is dropped here) or before the handshake.
 func _rpc_now(method: StringName, to_peer: int, payload: Variant, size: int) -> void:
-	if not _active or not _connected() or not _live_peers.has(to_peer):
+	if not _active or not _connected() or not _conn.has_live(to_peer):
 		return
 	match method:
 		M_PONG:
@@ -593,73 +568,40 @@ func _warn_epoch_lead(rtt: float) -> void:
 func _send_race_ready(code: int) -> void:
 	var rtt: float = maxf(clock.rtt_max(), metrics.rtt_max)
 	_log("[net] race_ready %d sent (round trip %d ms, bake_key %s)" % [code, roundi(rtt * MSEC_PER_SEC),
-			_short_key(_ready_bake_key)])
+			RaceReadyTracker.short_key(_ready_bake_key)])
 	_send(M_RACE_READY, HostAggregator.HOST_PEER, [code, rtt, _ready_bake_key],
 			RACE_READY_PAYLOAD + _ready_bake_key.length(), CH_CONTROL, true, false)
 
 
-# Host: ends the wait once every client replied or the deadline passed; the silent ones are excluded.
-func _poll_ready() -> void:
-	if not _ready_pending.is_empty() and int(now_usec.call()) < _ready_deadline_usec:
-		return
-	for p: int in _ready_pending.keys():
-		_exclude(p, EXCLUDED_NO_REPLY, "no race_ready reply within %.1f s" % _config.race_ready_timeout)
-	_ready_pending.clear()
-	_ready_open = false
-	_warn_epoch_lead(maxf(metrics.rtt_max, _ready_rtt_max))
-	_log("[net] race ready: %d client(s) ready, largest round trip %d ms" % [_ready_ok.size(),
-			roundi(_ready_rtt_max * MSEC_PER_SEC)])
-	race_ready_complete.emit(_ready_ok.duplicate())
+# Host: the wait is due (every client replied or the deadline passed): excludes the silent ones and reports.
+func _finish_ready_wait() -> void:
+	for p: int in _race_ready.pending_peers():
+		_exclude(p, EXCLUDED_NO_REPLY, RaceReadyTracker.no_reply_reason(_config.race_ready_timeout))
+	_race_ready.finish()
+	_warn_epoch_lead(maxf(metrics.rtt_max, _race_ready.rtt_max()))
+	_log("[net] race ready: %d client(s) ready, largest round trip %d ms" % [_race_ready.ready_peers().size(),
+			roundi(_race_ready.rtt_max() * MSEC_PER_SEC)])
+	race_ready_complete.emit(_race_ready.ready_peers())
 
 
 # Host: logs reason, sends it to peer straight away (not through the fake queue, so it leaves before the disconnect),
 # stops routing to and from peer and drops the connection once the notice is delivered.
 func _exclude(peer: int, code: int, reason: String) -> void:
-	_ready_pending.erase(peer)
+	_race_ready.exclude(peer)
 	_log("[net] excluded peer %d from the race: %s" % [peer, reason])
 	_rpc_now(M_RACE_EXCLUDED, peer, [code, reason], RACE_EXCLUDED_PAYLOAD + reason.to_utf8_buffer().size())
-	var at: int = _live_peers.find(peer)
-	if at >= 0:
-		_live_peers.remove_at(at)
-	_excluded[peer] = true
+	_conn.remove_live(peer)
 	aggregator.drop_peer(peer)
 	peer_excluded.emit(peer, code, reason)
 	if refuse_peer.is_valid():
 		refuse_peer.call(peer)
 	else:
-		_refuse(peer)
-
-
-# Host: the message for a race_ready code (the host's own wording; the client's text is never shown).
-func _exclusion_reason(code: int, bake_key: String, rc: RaceConfig) -> String:
-	if code == RaceConfig.ReadyCode.TRACK_MISSING:
-		return "no track package %s" % rc.track_key
-	if code == RaceConfig.ReadyCode.SOURCE_MISMATCH:
-		return "a different track file for %s (source_sha256 differs)" % rc.track_key
-	if code == RaceConfig.ReadyCode.BAKE_MISMATCH:
-		return "track package %s baked differently (bake_key %s, the host's %s)" % [rc.track_key,
-				_short_key(bake_key), _short_key(rc.bake_key)]
-	if code == RaceConfig.ReadyCode.CLOCK_NOT_SYNCED:
-		return "clock not synced with the host"
-	if code == RaceConfig.ReadyCode.LOAD_FAILED:
-		return "track package %s failed to load" % rc.track_key
-	return "unknown race_ready code"
-
-
-# A bake_key as shown in a message: "none", "invalid" when it holds anything but lowercase hex (it came from a
-# client), else its first BAKE_KEY_SHOWN characters.
-static func _short_key(key: String) -> String:
-	if key.is_empty():
-		return "none"
-	for i: int in key.length():
-		if not HEX_DIGITS.contains(key[i]):
-			return "invalid"
-	return key.left(BAKE_KEY_SHOWN) + "..." if key.length() > BAKE_KEY_SHOWN else key
+		NetLinkConnection.refuse(_mp.multiplayer_peer, peer)
 
 
 # Host: true (and an anomaly noted) when from is an excluded client whose connection is still closing.
 func _from_excluded(from: int) -> bool:
-	if not _excluded.has(from):
+	if not _race_ready.is_excluded(from):
 		return false
 	metrics.note_anomaly(EXCLUDED_PEER_MESSAGE, _now_s())
 	return true
@@ -673,13 +615,13 @@ func _forget(peer: int, slots: PackedByteArray) -> void:
 	peer_left.emit(peer, slots)
 
 
-# --- Handshake (SceneMultiplayer authentication) ---------------------------------------------------------------------
+# --- Handshake (SceneMultiplayer authentication; bookkeeping in NetLinkConnection) -----------------------------------
 
 func _on_peer_authenticating(id: int) -> void:
 	if not _active:
 		return
 	if _is_host:
-		_auth_started[id] = int(now_usec.call())
+		_conn.begin_check(id, int(now_usec.call()))
 		_log("[net] peer %d connecting: checking its version" % id)
 	elif id == HostAggregator.HOST_PEER:
 		_mp.send_auth(HostAggregator.HOST_PEER, HandshakeCodec.encode(advertised_version))
@@ -690,54 +632,37 @@ func _on_auth_data(id: int, data: PackedByteArray) -> void:
 		return
 	var theirs: int = HandshakeCodec.decode(data)
 	if _is_host:
-		if _answered.has(id):
+		var answer: NetLinkConnection.Answer = _conn.answer(id, theirs, advertised_version)
+		if answer == NetLinkConnection.Answer.NONE:
 			return  # one answer per peer
 		_mp.send_auth(id, HandshakeCodec.encode(advertised_version))
-		if theirs == advertised_version:
-			_answered[id] = true
+		if answer == NetLinkConnection.Answer.ACCEPT:
 			_mp.complete_auth(id)
 			return
-		_answered[id] = false
 		_log("[net] refused peer %d: it runs version %d, this host %d" % [id, theirs, advertised_version])
 		peer_refused.emit(id, theirs)
-		_refuse(id)
-	elif id == HostAggregator.HOST_PEER and not _handshake_failed:
+		NetLinkConnection.refuse(_mp.multiplayer_peer, id)
+	elif id == HostAggregator.HOST_PEER and not _conn.handshake_failed():
 		if theirs == advertised_version:
 			_mp.complete_auth(HostAggregator.HOST_PEER)
 		else:
 			_fail_handshake(theirs)
 
 
-# Host: drops id once the answer sent just before has been delivered.
-func _refuse(id: int) -> void:
-	var ep: ENetMultiplayerPeer = _mp.multiplayer_peer as ENetMultiplayerPeer
-	var pp: ENetPacketPeer = ep.get_peer(id) if ep != null else null
-	if pp != null:
-		pp.peer_disconnect_later()
-	elif _mp.multiplayer_peer != null:
-		_mp.multiplayer_peer.disconnect_peer(id)
-
-
 func _on_peer_authentication_failed(id: int) -> void:
 	if not _active:
 		return
 	if _is_host:
-		if not _answered.has(id):
-			var waited: float = float(int(now_usec.call()) - int(_auth_started.get(id, int(now_usec.call())))) / USEC_PER_SEC
-			if waited >= _config.auth_timeout:
-				_log("[net] dropped peer %d: no version check within %.1f s" % [id, _config.auth_timeout])
-			else:
-				_log("[net] peer %d left during the version check, %.1f s in, before sending one" % [id, waited])
-		_answered.erase(id)
-		_auth_started.erase(id)
+		var line: String = _conn.auth_failed(id, int(now_usec.call()), _config.auth_timeout)
+		if not line.is_empty():
+			_log(line)
 	elif id == HostAggregator.HOST_PEER:
 		_fail_handshake(-1)
 
 
 func _fail_handshake(host_version: int) -> void:
-	if _handshake_failed:
+	if not _conn.fail():
 		return
-	_handshake_failed = true
 	_log("[net] version check failed: host %d, this build %d" % [host_version, advertised_version])
 	# Deferred: never tear the connection down from inside the engine's network poll.
 	_emit_handshake_failed.call_deferred(host_version)
@@ -753,22 +678,14 @@ func _emit_handshake_failed(host_version: int) -> void:
 func _on_peer_connected(id: int) -> void:
 	if not _active:
 		return
-	if not _live_peers.has(id):
-		_live_peers.append(id)
+	_conn.connected(id, _is_host)
 	if _is_host:
-		_auth_started.erase(id)
 		peer_joined.emit(id)
 
 
 func _on_peer_disconnected(id: int) -> void:
-	var was_accepted: bool = _answered.get(id, false)
-	_answered.erase(id)
-	_auth_started.erase(id)
-	_ready_pending.erase(id)
-	_excluded.erase(id)
-	var at: int = _live_peers.find(id)
-	if at >= 0:
-		_live_peers.remove_at(at)
+	var was_accepted: bool = _conn.disconnected(id)
+	_race_ready.forget(id)
 	if not _active or not _is_host or not was_accepted:
 		return
 	var slots: PackedByteArray = _slots_of(id)
@@ -791,7 +708,7 @@ func _on_connection_failed() -> void:
 
 
 func _on_server_disconnected() -> void:
-	if _active and not _handshake_failed and not _race_excluded:
+	if _active and not _conn.handshake_failed() and not _race_excluded:
 		host_lost.emit()
 
 
@@ -896,28 +813,18 @@ func rpc_race_ready(code: int, rtt_max: float, bake_key: String) -> void:
 	metrics.record_bytes_in(M_RACE_READY, RACE_READY_PAYLOAD + bake_key.length())
 	if _from_excluded(from):
 		return
-	if not _ready_open or not _ready_pending.has(from):
+	if not _race_ready.is_waiting_for(from):
 		metrics.note_anomaly(UNEXPECTED_READY, _now_s())
 		return
 	var rc: RaceConfig = aggregator.race_config
-	if code == RaceConfig.ReadyCode.OK and bake_key == rc.bake_key:
-		_ready_pending.erase(from)
-		_ready_ok.append(from)
+	# The host checks the key itself: a client that says OK with another bake_key is a bake mismatch.
+	var why: int = RaceReadyTracker.verdict(code, bake_key, rc.bake_key)
+	if why == RaceConfig.ReadyCode.OK:
 		# A non-finite or negative round trip counts as none.
-		var rtt: float = rtt_max if is_finite(rtt_max) and rtt_max >= 0.0 else 0.0
-		_ready_rtt_max = maxf(_ready_rtt_max, rtt)
+		var rtt: float = _race_ready.mark_ready(from, rtt_max)
 		_log("[net] peer %d ready (round trip %d ms)" % [from, roundi(rtt * MSEC_PER_SEC)])
 		return
-	# The host checks the key itself: a client that says OK with another bake_key is a bake mismatch.
-	var why: int = code
-	if code == RaceConfig.ReadyCode.OK:
-		why = RaceConfig.ReadyCode.BAKE_MISMATCH
-	elif code < RaceConfig.ReadyCode.OK or code > RaceConfig.ReadyCode.LOAD_FAILED:
-		why = EXCLUDED_BAD_CODE
-	var reason: String = _exclusion_reason(why, bake_key, rc)
-	if why == EXCLUDED_BAD_CODE:
-		reason += " %d" % code
-	_exclude(from, why, reason)
+	_exclude(from, why, RaceReadyTracker.reason(why, code, bake_key, rc))
 
 
 ## The host excluded this PC from the race (code, the host's reason). Host to client, channel 0, reliable; the host
