@@ -193,3 +193,17 @@ func test_config_pack_native_pins_keys_order_and_types() -> void:
 	var extra: Dictionary = packed.duplicate()
 	extra["bogus"] = 1
 	assert_str(KartDataCheck.validate_config(extra)).contains("bogus")
+
+
+func test_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native() -> void:
+	# Arrange: the defaults pass both checks.
+	var good := KartPhysicsConfig.new()
+	assert_str(good.layout_error()).is_empty()
+	assert_str(KartDataCheck.validate_config(good.pack_native())).is_empty()
+	for bad: float in [0.0, -0.001, NAN, INF, -INF]:
+		var config := KartPhysicsConfig.new()
+		# Act
+		config.ground_ray_retry_offset_m = bad
+		# Assert: KartPhysicsConfig.layout_error and the native parse_config (KartDataCheck.validate_config) both name the key.
+		assert_str(config.layout_error()).override_failure_message("GDScript layout_error accepts %s" % bad).contains("ground_ray_retry_offset_m")
+		assert_str(KartDataCheck.validate_config(config.pack_native())).override_failure_message("native validate_config accepts %s" % bad).contains("ground_ray_retry_offset_m")

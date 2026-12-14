@@ -8,8 +8,9 @@ extends "res://tests/unit/race/race_suite_base.gd"
 ## x = 0, z 22.5 to 28.33; the other 11 are the smallest set found, by removing triangles while the miss stayed, under
 ## which Jolt's single ray still misses there: 700 and 1431 alone do not reproduce it). The vertices are the package's
 ## float32 values, written out in code: no file I/O. The gap fixtures are a 0.4 mm gap between two quads, the plain
-## geometry the rule's order and pick can be read on. The ray record is the debug-DLL seam RaceSim.debug_probe_rays: every
-## case skips itself on a DLL without it.
+## geometry the rule's order and pick can be read on; the surface fixtures put SURFACE_NONE (-1) faces in or beside such a
+## gap (their query is built from the packed data directly, as the id check refuses -1). The ray record is the debug-DLL seam
+## RaceSim.debug_probe_rays: every case skips itself on a DLL without it.
 
 const _GUARD = preload("res://tests/unit/native/native_test_guard.gd")
 const Fixtures = preload("res://tests/unit/kart/kart_fixtures.gd")
@@ -34,6 +35,9 @@ const GAP_HALF_SIZE: float = 50.0
 const RAISED: float = 0.02
 ## war_bike's position for the cross-heading gap: its probe 0 (local z -0.7) lands on the gap at z = 0.
 const CROSS_GAP_POSITION: Vector3 = Vector3(0.0, 0.0, 0.7)
+## war_bike turned to head +X (body +right = +Z, +forward = +X): its probe 0 (local z -0.7) lands on the gap of
+## gap_ground(true, ...) at x = 0 and probe 1 (local z +0.75) on the x < 0 side.
+const TURNED_GAP_POSITION: Vector3 = Vector3(-0.7, 0.0, 0.0)
 ## Tolerance (m) on a retried hit point's offset coordinate (float32 at 1 mm and at the fixture heights).
 const POINT_TOL: float = 0.00001
 const SKIP_REASON: String = "this DLL binds no RaceSim.debug_probe_rays (the release DLL)"
@@ -107,6 +111,46 @@ static func gap_ground(across_x: bool, low_side_height: float) -> TrackCollision
 	return data
 
 
+## A 0.4 mm strip of [param strip_id] faces along z at x = 0 between two flat quads of [param side_id], all at y = 0. Its
+## load probe stands 1 m away from the strip.
+static func strip_ground(strip_id: int, side_id: int) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	for quad: Array in [[-GAP_HALF_SIZE, -HALF_GAP, side_id], [-HALF_GAP, HALF_GAP, strip_id], [HALF_GAP, GAP_HALF_SIZE, side_id]]:
+		Fixtures._append_quad(faces, ids, quad[0], quad[1], -GAP_HALF_SIZE, GAP_HALF_SIZE, 0.0, 0.0, 0.0)
+		ids[ids.size() - 1] = quad[2]
+		ids[ids.size() - 2] = quad[2]
+	var data: TrackCollisionData = Fixtures._data(faces, ids)
+	data.probe_point = Vector3(1.0, Fixtures.PROBE_HEIGHT, 1.0)
+	data.probe_surface_id = side_id
+	return data
+
+
+## gap_ground(true, ...) with a height and a surface id per side: the x < 0 side is [param minus_height] high and carries
+## [param minus_id], the x > 0 side [param plus_height] and [param plus_id]. Its load probe stands over the x < 0 side.
+static func gap_ground_ids(minus_height: float, minus_id: int, plus_height: float, plus_id: int) -> TrackCollisionData:
+	var faces: PackedVector3Array = PackedVector3Array()
+	var ids: PackedInt32Array = PackedInt32Array()
+	Fixtures._append_quad(faces, ids, -GAP_HALF_SIZE, -HALF_GAP, -GAP_HALF_SIZE, GAP_HALF_SIZE, 0.0, 0.0, minus_height)
+	ids[0] = minus_id
+	ids[1] = minus_id
+	Fixtures._append_quad(faces, ids, HALF_GAP, GAP_HALF_SIZE, -GAP_HALF_SIZE, GAP_HALF_SIZE, 0.0, 0.0, plus_height)
+	ids[2] = plus_id
+	ids[3] = plus_id
+	var data: TrackCollisionData = Fixtures._data(faces, ids)
+	data.probe_point = Vector3(-1.0, Fixtures.PROBE_HEIGHT, 1.0)
+	data.probe_surface_id = minus_id
+	return data
+
+
+## The native query of [param data] built from its packed data without the id check (which refuses SURFACE_NONE faces).
+func _raw_query(data: TrackCollisionData) -> CollisionQuery:
+	var query: CollisionQuery = CollisionQuery.create(data.pack_native())
+	assert_object(query).is_not_null()
+	_queries.append(query)
+	return query
+
+
 func _query(data: TrackCollisionData) -> CollisionQuery:
 	var checked: CollisionBootCheck.CheckedQuery = CollisionBootCheck.checked_query(data, SurfaceSet.load_checked(SurfaceSet.CORE_PATH),
 			WallAttrSet.load_checked(WallAttrSet.CORE_PATH), Fixtures.PROBE_MAX_DROP)
@@ -115,8 +159,9 @@ func _query(data: TrackCollisionData) -> CollisionQuery:
 	return checked.query
 
 
-## One local war_bike slot on [param query], placed at [param position] heading -Z (body +right = +X, +forward = -Z).
-func _bike(query: CollisionQuery, position: Vector3) -> RaceSim:
+## One local war_bike slot on [param query], placed at [param position] heading [param heading] (default -Z: body
+## +right = +X, +forward = -Z).
+func _bike(query: CollisionQuery, position: Vector3, heading: Vector3 = Vector3.FORWARD) -> RaceSim:
 	var packed: Dictionary = DriveFixtures.packed(KartDataLoader.BIKE_PATH)
 	var setup: Dictionary = setup_for(PackedInt32Array([0]))
 	setup["slot_vehicles"] = [packed["vehicle"]]
@@ -127,7 +172,7 @@ func _bike(query: CollisionQuery, position: Vector3) -> RaceSim:
 	var sim: RaceSim = RaceSim.create(setup)
 	assert_object(sim).is_not_null()
 	_sims.append(sim)
-	var b: Basis = Fixtures.pose_basis(Vector3.UP, Vector3.FORWARD)
+	var b: Basis = Fixtures.pose_basis(Vector3.UP, heading)
 	sim.place(0, PackedFloat32Array([position.x, position.y, position.z, b.x.x, b.x.y, b.x.z, b.y.x, b.y.y, b.y.z, b.z.x, b.z.y, b.z.z]))
 	return sim
 
@@ -237,11 +282,13 @@ func test_retry_keeps_the_highest_hit_minus_right_above_plus_right(do_skip := _a
 			assert_float((used as Vector3).y).is_equal_approx(RAISED, POINT_TOL)
 
 
-func test_retry_tie_along_the_heading_goes_to_plus_forward(do_skip := _absent(), skip_reason := SKIP_REASON) -> void:
+func test_retry_along_the_heading_on_a_level_gap_across_it_uses_the_minus_z_hit(do_skip := _absent(), skip_reason := SKIP_REASON) -> void:
 	# Arrange: probe 0 over a gap across the heading, both sides level: the right retries stay in the gap, +forward (-Z)
-	# and -forward (+Z) hit at the same height.
+	# and -forward (+Z) hit the two sides. Their float32 hit heights are NOT bit-equal here (story 070 round 2: this case
+	# survives both the tie mutant and the forward-sign mutant), so it is not a tie: it pins that a forward retry is used
+	# and that the pick is the -Z hit. The genuine tie is test_retry_tie_along_the_heading_goes_to_plus_forward.
 	var rays: Dictionary = _first_step_rays(gap_ground(false, 0.0), CROSS_GAP_POSITION)
-	# Assert: the tie goes to +forward, the earlier of the two.
+	# Assert
 	assert_int(rays["hit"][0]).is_equal(0)
 	assert_int(rays["valid"][0]).is_equal(1)
 	var used: Variant = _used(rays, 0)
@@ -260,3 +307,66 @@ func test_retry_keeps_the_highest_hit_minus_forward_above_plus_forward(do_skip :
 	if used != null:
 		assert_float((used as Vector3).z - (rays["origins"][0] as Vector3).z).is_equal_approx(RETRY_OFFSET, POINT_TOL)
 		assert_float((used as Vector3).y).is_equal_approx(RAISED, POINT_TOL)
+
+
+func test_retry_tie_along_the_heading_goes_to_plus_forward(do_skip := _absent(), skip_reason := SKIP_REASON) -> void:
+	# Arrange: war_bike turned to head +X on the level gap along z: probe 0 sits in the gap, its right retries (+-Z) stay
+	# in it, +forward (+X) and -forward (-X) hit the two sides.
+	var query: CollisionQuery = _query(gap_ground(true, 0.0))
+	var sim: RaceSim = _bike(query, TURNED_GAP_POSITION, Vector3.RIGHT)
+	# Act
+	_tick(sim, 0, driver_rows(1), remote_rows(0))
+	var rays: Dictionary = sim.debug_probe_rays(0)
+	# Assert, precondition: the two forward retries' cast_ground heights are bit-equal, so this is a genuine tie.
+	var origin: Vector3 = rays["origins"][0]
+	var cursor := QueryCursor.new()
+	var plus := GroundHit.new()
+	var minus := GroundHit.new()
+	assert_bool(query.cast_ground(cursor, origin + Vector3(RETRY_OFFSET, 0, 0), Vector3.DOWN, RAY_LENGTH, 0.0, plus)).is_true()
+	assert_bool(query.cast_ground(cursor, origin - Vector3(RETRY_OFFSET, 0, 0), Vector3.DOWN, RAY_LENGTH, 0.0, minus)).is_true()
+	assert_bool(plus.point.y == minus.point.y).override_failure_message("not a tie: +X hit y %.9f, -X hit y %.9f" % [plus.point.y, minus.point.y]).is_true()
+	# Assert: the tie goes to +forward (+X), the earlier of the two.
+	assert_int(rays["hit"][0]).is_equal(0)
+	assert_int(rays["valid"][0]).is_equal(1)
+	var used: Variant = _used(rays, 0)
+	assert_object(used).override_failure_message("the ray record has no 'used' hit points").is_not_null()
+	if used != null:
+		assert_float((used as Vector3).x - origin.x).is_equal_approx(RETRY_OFFSET, POINT_TOL)
+		assert_float((used as Vector3).z - origin.z).is_equal_approx(0.0, POINT_TOL)
+
+
+func test_a_first_ray_on_a_surface_none_face_is_retried_onto_the_road(do_skip := _absent(), skip_reason := SKIP_REASON) -> void:
+	# Arrange: both probes over a 0.4 mm SURFACE_NONE strip between two road quads, all level: the first rays hit the strip,
+	# the right retries (+-X) hit the road, the forward ones the strip again.
+	var sim: RaceSim = _bike(_raw_query(strip_ground(CollisionQuery.SURFACE_NONE, Fixtures.ROAD_ID)), Vector3.ZERO)
+	# Act
+	_tick(sim, 0, driver_rows(1), remote_rows(0))
+	var rays: Dictionary = sim.debug_probe_rays(0)
+	# Assert: the first ray hit but is not usable, so it is retried, and the kart uses a road hit 1 mm to a side.
+	for p in 2:
+		assert_int(rays["hit"][p]).override_failure_message("probe %d's first ray missed the strip" % p).is_equal(1)
+		assert_int(rays["retried"][p]).override_failure_message("probe %d's SURFACE_NONE hit was not retried" % p).is_equal(1)
+		assert_int(rays["valid"][p]).is_equal(1)
+		var used: Vector3 = rays["used"][p]
+		assert_float(absf(used.x - (rays["origins"][p] as Vector3).x)).is_equal_approx(RETRY_OFFSET, POINT_TOL)
+		assert_float(used.y).is_equal_approx(0.0, POINT_TOL)
+	var body: KartBody = sim.debug_body(0)
+	assert_int(body.get_ray_hit_count()).is_equal(2)
+	assert_int(body.get_surface_id()).is_equal(Fixtures.ROAD_ID)
+
+
+func test_a_retry_hit_on_a_surface_none_face_is_not_used(do_skip := _absent(), skip_reason := SKIP_REASON) -> void:
+	# Arrange: both probes over the 0.4 mm gap; the +right (x > 0) side is SURFACE_NONE and 2 cm higher, the -right side road
+	# at y = 0. Usable, the +right hit would win by height and by order.
+	var sim: RaceSim = _bike(_raw_query(gap_ground_ids(0.0, Fixtures.ROAD_ID, RAISED, CollisionQuery.SURFACE_NONE)), Vector3.ZERO)
+	# Act
+	_tick(sim, 0, driver_rows(1), remote_rows(0))
+	var rays: Dictionary = sim.debug_probe_rays(0)
+	# Assert: the kart uses the lower -right road hit.
+	for p in 2:
+		assert_int(rays["hit"][p]).is_equal(0)
+		assert_int(rays["valid"][p]).is_equal(1)
+		var used: Vector3 = rays["used"][p]
+		assert_float(used.x - (rays["origins"][p] as Vector3).x).is_equal_approx(-RETRY_OFFSET, POINT_TOL)
+		assert_float(used.y).is_equal_approx(0.0, POINT_TOL)
+	assert_int(sim.debug_body(0).get_surface_id()).is_equal(Fixtures.ROAD_ID)
