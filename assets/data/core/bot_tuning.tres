@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ai/bot_tuning.gd" id="1_bt"]
+
+[resource]
+script = ExtResource("1_bt")
+look_ahead_m = 10.0
+steer_gain = 2.5
+slow_angle = 0.45
+slow_speed = 14.0
+brake_look_m = 15.0
+turn_angle = 0.9
+locate_window_m = 40.0
+branch_factor = {}
