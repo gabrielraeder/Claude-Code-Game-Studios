@@ -253,10 +253,14 @@ const MISS_PRINT_CAP: int = 3000
 ## other and from the round's pairs, taken every PARK_STRIDE points (deterministic).
 const PARK_SPACING: float = 15.0
 const PARK_STRIDE: int = 101
-## Review QL G3 (2026-12-13): pinned for the Castle package sha256 27ddd9de6121fb8e (story 042 build): 12 miss sites, 9 placed,
-## 3 with no pair 0.3 m inside reach. A rebuilt package that changes these counts must re-pin them.
+## Review QL G3 (2026-12-13): pinned for the Castle package PACKAGE_SHA256 (story 042 build): MISS_SITES miss sites, 9
+## placed, 3 with no pair 0.3 m inside reach. A rebuilt package that changes these counts must re-pin them.
 const PLACED_MIN: int = 9
 const UNPLACEABLE_MAX: int = 3
+## TD-047: the counts above hold for this package only; the corner test asserts the sha256 first (and stops on a
+## mismatch, before the sweep) and the miss-site count, so a rebuilt package fails loudly instead of drifting.
+const PACKAGE_SHA256: String = "27ddd9de6121fb8ee95beb6cfccbd6977f61f39f9804626426519d93a7ccd983"
+const MISS_SITES: int = 12
 
 static var _sweep: Dictionary = {}
 
@@ -420,6 +424,11 @@ func _site_line(sw: Dictionary, rank: int, i: int) -> String:
 
 
 func test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_touch(timeout := 900000, do_skip := not (FileAccess.file_exists(PACKAGE) and ClassDB.class_has_method("RaceSim", "debug_contact_window")), skip_reason := CASTLE_DEBUG_SKIP) -> void:
+	# TD-047: the pinned counts belong to one package build.
+	var sha: String = FileAccess.get_sha256(PACKAGE)
+	assert_str(sha).override_failure_message("Castle package sha256 %s, the counts are pinned for %s: re-pin PLACED_MIN, UNPLACEABLE_MAX and MISS_SITES" % [sha, PACKAGE_SHA256]).is_equal(PACKAGE_SHA256)
+	if sha != PACKAGE_SHA256:
+		return
 	# Arrange: the sweep (an observation of the old window cull: its misses are the pairs the shipped stage must not lose).
 	var race: RaceMain = _race(false, GRID)
 	race.input_source = _idle_inputs
@@ -443,6 +452,7 @@ func test_castle_corner_sweep_pairs_outside_the_old_window_are_candidates_and_to
 	assert_int(pts.size()).is_greater(0)
 	assert_int(sw.pairs).is_greater(0)
 	assert_int(sw.miss_sites.size()).is_greater(0)
+	assert_int(sw.miss_sites.size()).override_failure_message("%d miss sites (pinned %d for the package sha)" % [sw.miss_sites.size(), MISS_SITES]).is_equal(MISS_SITES)
 	var tick: int = 0
 	while tick <= race.go_tick:
 		race.run_tick(tick)

@@ -1,0 +1,387 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/integration/race/td055_probe_test.gd
+  res://tests/integration/race/td055_probe_test.gd > test_td055_probe_secret_passage_gates STARTED
+TD055 gates=253 main_chain=203 off_main=[203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252]
+TD055 off_main gate 203 s 522.881 next [204]
+TD055 off_main gate 204 s 528.145 next [205]
+TD055 off_main gate 205 s 533.523 next [206]
+TD055 off_main gate 206 s 538.740 next [207]
+TD055 off_main gate 207 s 543.749 next [208]
+TD055 off_main gate 208 s 548.737 next [209]
+TD055 off_main gate 209 s 554.347 next [210]
+TD055 off_main gate 210 s 559.957 next [211]
+TD055 off_main gate 211 s 564.944 next [212]
+TD055 off_main gate 212 s 569.932 next [213]
+TD055 off_main gate 213 s 572.987 next [214]
+TD055 off_main gate 214 s 575.542 next [215]
+TD055 off_main gate 215 s 581.152 next [216]
+TD055 off_main gate 216 s 586.763 next [217]
+TD055 off_main gate 217 s 592.373 next [218]
+TD055 off_main gate 218 s 597.360 next [219]
+TD055 off_main gate 219 s 602.369 next [220]
+TD055 off_main gate 220 s 607.573 next [221]
+TD055 off_main gate 221 s 612.914 next [117]
+TD055 off_main gate 222 s 162.169 next [223]
+TD055 off_main gate 223 s 169.070 next [224]
+TD055 off_main gate 224 s 175.976 next [225]
+TD055 off_main gate 225 s 182.872 next [226]
+TD055 off_main gate 226 s 190.101 next [227]
+TD055 off_main gate 227 s 197.328 next [228]
+TD055 off_main gate 228 s 204.230 next [229]
+TD055 off_main gate 229 s 211.132 next [230]
+TD055 off_main gate 230 s 218.035 next [231]
+TD055 off_main gate 231 s 224.937 next [232]
+TD055 off_main gate 232 s 229.105 next [233]
+TD055 off_main gate 233 s 231.838 next [234]
+TD055 off_main gate 234 s 238.741 next [235]
+TD055 off_main gate 235 s 245.643 next [236]
+TD055 off_main gate 236 s 252.544 next [237]
+TD055 off_main gate 237 s 259.446 next [238]
+TD055 off_main gate 238 s 266.347 next [239]
+TD055 off_main gate 239 s 273.249 next [240]
+TD055 off_main gate 240 s 280.152 next [241]
+TD055 off_main gate 241 s 287.049 next [242]
+TD055 off_main gate 242 s 293.943 next [243]
+TD055 off_main gate 243 s 300.843 next [244]
+TD055 off_main gate 244 s 307.747 next [61]
+TD055 off_main gate 245 s 707.733 next [246]
+TD055 off_main gate 246 s 716.992 next [247]
+TD055 off_main gate 247 s 726.253 next [248]
+TD055 off_main gate 248 s 736.380 next [249]
+TD055 off_main gate 249 s 755.260 next [250]
+TD055 off_main gate 250 s 764.495 next [251]
+TD055 off_main gate 251 s 774.321 next [252]
+TD055 off_main gate 252 s 783.607 next [147]
+TD055 route=2 fork_along=698.475 merge_along=793.799217894344 pos=53
+TD055 tick 1 gate=202 link=0 lap=0 dist=-5.997 pos=(3.000001, 0.120324, 2.5) to_passage_mid=202.15
+TD055 tick 30 gate=202 link=0 lap=0 dist=-5.997 pos=(3.000001, 0.120324, 2.5) to_passage_mid=202.15
+TD055 tick 60 gate=202 link=0 lap=0 dist=-5.997 pos=(3.000001, 0.120324, 2.5) to_passage_mid=202.15
+TD055 tick 90 gate=202 link=0 lap=0 dist=-5.997 pos=(3.000001, 0.120324, 2.5) to_passage_mid=202.15
+TD055 tick 120 gate=202 link=0 lap=0 dist=-5.997 pos=(3.000001, 0.120324, 2.5) to_passage_mid=202.15
+TD055 tick 150 gate=202 link=0 lap=0 dist=-5.997 pos=(3.000001, 0.120324, 2.5) to_passage_mid=202.15
+TD055 tick 180 gate=202 link=0 lap=0 dist=-5.997 pos=(3.000001, 0.120311, 2.5) to_passage_mid=202.15
+TD055 tick 210 gate=202 link=0 lap=0 dist=-5.997 pos=(2.999892, 0.120577, 2.5) to_passage_mid=202.15
+TD055 tick 240 gate=202 link=0 lap=0 dist=-5.997 pos=(3.00032, 0.120583, 2.499999) to_passage_mid=202.15
+TD055 tick 270 gate=202 link=0 lap=0 dist=-4.671 pos=(4.326806, 0.138069, 2.202083) to_passage_mid=203.02
+TD055 tick 300 gate=202 link=0 lap=0 dist=-0.261 pos=(8.73891, 0.218393, 0.433595) to_passage_mid=206.64
+TD055 tick 302 gate=0 link=0 lap=1 dist=0.158 pos=(9.158054, 0.225894, 0.297055) to_passage_mid=206.96
+TD055 tick 321 gate=1 link=0 lap=1 dist=5.027 pos=(14.02515, 0.305121, -0.568025) to_passage_mid=210.05
+TD055 tick 330 gate=1 link=0 lap=1 dist=7.861 pos=(16.86002, 0.359178, -0.620133) to_passage_mid=211.50
+TD055 tick 337 gate=2 link=0 lap=1 dist=10.283 pos=(19.28258, 0.412445, -0.522247) to_passage_mid=212.63
+TD055 tick 350 gate=3 link=0 lap=1 dist=15.280 pos=(24.27958, 0.539477, -0.16207) to_passage_mid=214.91
+TD055 tick 360 gate=3 link=0 lap=1 dist=19.495 pos=(28.49128, 0.624231, 0.11677) to_passage_mid=216.91
+TD055 tick 362 gate=4 link=0 lap=1 dist=20.355 pos=(29.34888, 0.64317, 0.162316) to_passage_mid=217.34
+TD055 tick 373 gate=5 link=0 lap=1 dist=25.118 pos=(34.09266, 0.758018, 0.373618) to_passage_mid=219.78
+TD055 tick 385 gate=6 link=0 lap=1 dist=30.282 pos=(39.26946, 0.937254, 0.760364) to_passage_mid=222.39
+TD055 tick 390 gate=6 link=0 lap=1 dist=32.406 pos=(41.40839, 1.026496, 1.072054) to_passage_mid=223.37
+TD055 tick 397 gate=7 link=0 lap=1 dist=35.361 pos=(44.35728, 1.150216, 1.733463) to_passage_mid=224.57
+TD055 tick 409 gate=8 link=0 lap=1 dist=40.400 pos=(49.18567, 1.323719, 3.577091) to_passage_mid=226.00
+TD055 tick 420 gate=8 link=0 lap=1 dist=45.010 pos=(53.23577, 1.433995, 6.036846) to_passage_mid=226.57
+TD055 tick 421 gate=9 link=0 lap=1 dist=45.431 pos=(53.58356, 1.441376, 6.292222) to_passage_mid=226.59
+TD055 tick 432 gate=10 link=0 lap=1 dist=50.058 pos=(57.18183, 1.499472, 9.38693) to_passage_mid=226.49
+TD055 tick 444 gate=11 link=0 lap=1 dist=55.140 pos=(60.66074, 1.532631, 13.23159) to_passage_mid=225.85
+TD055 tick 450 gate=11 link=0 lap=1 dist=57.693 pos=(62.23995, 1.544859, 15.29129) to_passage_mid=225.37
+TD055 tick 456 gate=12 link=0 lap=1 dist=60.253 pos=(63.71531, 1.555499, 17.42737) to_passage_mid=224.79
+TD055 tick 468 gate=13 link=0 lap=1 dist=65.375 pos=(66.33459, 1.570767, 21.90868) to_passage_mid=223.33
+TD055 tick 480 gate=14 link=0 lap=1 dist=70.485 pos=(68.43901, 1.576007, 26.65119) to_passage_mid=221.43
+TD055 tick 491 gate=15 link=0 lap=1 dist=75.153 pos=(69.82234, 1.583558, 31.1992) to_passage_mid=219.26
+TD055 tick 503 gate=16 link=0 lap=1 dist=80.237 pos=(70.66415, 1.589067, 36.31369) to_passage_mid=216.38
+TD055 tick 510 gate=16 link=0 lap=1 dist=83.199 pos=(70.82394, 1.596337, 39.33455) to_passage_mid=214.47
+TD055 tick 515 gate=17 link=0 lap=1 dist=85.317 pos=(70.79064, 1.603451, 41.49546) to_passage_mid=213.01
+TD055 tick 527 gate=18 link=0 lap=1 dist=90.404 pos=(70.22639, 1.617723, 46.64919) to_passage_mid=209.21
+TD055 tick 539 gate=19 link=0 lap=1 dist=95.499 pos=(69.01762, 1.620239, 51.69237) to_passage_mid=205.04
+TD055 tick 540 gate=19 link=0 lap=1 dist=95.924 pos=(68.88909, 1.619874, 52.10531) to_passage_mid=204.67
+TD055 tick 550 gate=20 link=0 lap=1 dist=100.172 pos=(67.37461, 1.614056, 56.15438) to_passage_mid=200.94
+TD055 tick 562 gate=21 link=0 lap=1 dist=105.271 pos=(65.0242, 1.583901, 60.77766) to_passage_mid=196.22
+TD055 tick 570 gate=21 link=0 lap=1 dist=108.671 pos=(63.14587, 1.558364, 63.68185) to_passage_mid=192.95
+TD055 tick 574 gate=22 link=0 lap=1 dist=110.376 pos=(62.11868, 1.542317, 65.07355) to_passage_mid=191.29
+TD055 tick 584 gate=23 link=0 lap=1 dist=114.664 pos=(59.32896, 1.49514, 68.37761) to_passage_mid=187.06
+TD055 tick 600 gate=24 link=0 lap=1 dist=121.576 pos=(54.48389, 1.393138, 73.32831) to_passage_mid=180.22
+TD055 tick 612 gate=25 link=0 lap=1 dist=126.776 pos=(50.84911, 1.269334, 77.04344) to_passage_mid=175.08
+TD055 tick 626 gate=26 link=0 lap=1 dist=132.840 pos=(46.82956, 1.008085, 81.57672) to_passage_mid=169.16
+TD055 tick 630 gate=26 link=0 lap=1 dist=134.576 pos=(45.72383, 0.934966, 82.9091) to_passage_mid=167.49
+TD055 tick 640 gate=27 link=0 lap=1 dist=138.909 pos=(42.98781, 0.75216, 86.26408) to_passage_mid=163.31
+TD055 tick 655 gate=28 link=0 lap=1 dist=145.391 pos=(38.7556, 0.49792, 91.18852) to_passage_mid=157.01
+TD055 tick 660 gate=28 link=0 lap=1 dist=147.549 pos=(37.26683, 0.416041, 92.75918) to_passage_mid=154.89
+TD055 tick 669 gate=29 link=0 lap=1 dist=151.434 pos=(34.46892, 0.272306, 95.46825) to_passage_mid=151.05
+TD055 tick 684 gate=30 link=0 lap=1 dist=157.908 pos=(29.51027, 0.042452, 99.65674) to_passage_mid=144.61
+TD055 tick 690 gate=30 link=0 lap=1 dist=160.499 pos=(27.45563, 0.005984, 101.2486) to_passage_mid=142.02
+TD055 tick 698 gate=31 link=0 lap=1 dist=163.954 pos=(24.69252, 0.002922, 103.3416) to_passage_mid=138.56
+TD055 tick 710 gate=32 link=0 lap=1 dist=169.144 pos=(20.5882, 0.000181, 106.533) to_passage_mid=133.38
+TD055 tick 720 gate=32 link=0 lap=1 dist=173.407 pos=(17.35936, 0.000016, 109.4146) to_passage_mid=129.09
+TD055 tick 721 gate=33 link=0 lap=1 dist=173.831 pos=(17.05429, 0.000012, 109.7212) to_passage_mid=128.67
+TD055 tick 733 gate=34 link=0 lap=1 dist=178.847 pos=(13.77696, -0.000001, 113.7259) to_passage_mid=123.72
+TD055 tick 745 gate=35 link=0 lap=1 dist=183.808 pos=(11.41837, -0.000002, 118.315) to_passage_mid=119.24
+TD055 tick 750 gate=35 link=0 lap=1 dist=185.871 pos=(10.7462, -0.000002, 120.3598) to_passage_mid=117.58
+TD055 tick 758 gate=36 link=0 lap=1 dist=189.174 pos=(10.04627, -0.000002, 123.732) to_passage_mid=115.24
+TD055 tick 770 gate=37 link=0 lap=1 dist=194.154 pos=(9.782901, -0.000002, 128.8951) to_passage_mid=112.47
+TD055 tick 780 gate=37 link=0 lap=1 dist=198.335 pos=(10.18578, -0.000002, 133.1925) to_passage_mid=110.84
+TD055 tick 782 gate=38 link=0 lap=1 dist=199.178 pos=(10.32695, -0.000002, 134.0451) to_passage_mid=110.59
+TD055 tick 793 gate=39 link=0 lap=1 dist=203.810 pos=(11.44121, -0.000002, 138.6643) to_passage_mid=109.67
+TD055 tick 805 gate=40 link=0 lap=1 dist=208.869 pos=(13.30214, -0.000002, 143.5015) to_passage_mid=109.56
+TD055 tick 810 gate=40 link=0 lap=1 dist=210.973 pos=(14.28135, -0.000002, 145.4272) to_passage_mid=109.81
+TD055 tick 817 gate=41 link=0 lap=1 dist=213.913 pos=(15.85718, -0.000002, 148.0071) to_passage_mid=110.46
+TD055 tick 829 gate=42 link=0 lap=1 dist=218.939 pos=(19.10845, -0.000002, 152.0343) to_passage_mid=112.39
+TD055 tick 840 gate=42 link=0 lap=1 dist=223.534 pos=(22.65016, -0.000002, 155.1902) to_passage_mid=115.01
+TD055 tick 841 gate=43 link=0 lap=1 dist=223.953 pos=(22.99592, -0.000002, 155.4487) to_passage_mid=115.28
+TD055 tick 854 gate=44 link=0 lap=1 dist=229.386 pos=(27.79369, -0.000002, 158.3454) to_passage_mid=119.32
+TD055 tick 865 gate=45 link=0 lap=1 dist=233.988 pos=(32.20367, -0.000002, 160.098) to_passage_mid=123.30
+TD055 tick 870 gate=45 link=0 lap=1 dist=236.082 pos=(34.28346, -0.000002, 160.6774) to_passage_mid=125.24
+TD055 tick 877 gate=46 link=0 lap=1 dist=239.017 pos=(37.24965, -0.000002, 161.2574) to_passage_mid=128.06
+TD055 tick 889 gate=47 link=0 lap=1 dist=244.050 pos=(42.41529, -0.000002, 161.6184) to_passage_mid=133.09
+TD055 tick 900 gate=47 link=0 lap=1 dist=248.664 pos=(47.1474, -0.000002, 161.2388) to_passage_mid=137.82
+TD055 tick 901 gate=48 link=0 lap=1 dist=249.086 pos=(47.57389, -0.000002, 161.1704) to_passage_mid=138.25
+TD055 tick 913 gate=49 link=0 lap=1 dist=254.156 pos=(52.60447, -0.000002, 159.9366) to_passage_mid=143.40
+TD055 tick 924 gate=50 link=0 lap=1 dist=258.897 pos=(57.06533, -0.000002, 158.2858) to_passage_mid=148.06
+TD055 tick 930 gate=50 link=0 lap=1 dist=261.481 pos=(59.46264, -0.000002, 157.2844) to_passage_mid=150.59
+TD055 tick 936 gate=51 link=0 lap=1 dist=264.065 pos=(61.85911, -0.000002, 156.278) to_passage_mid=153.12
+TD055 tick 948 gate=52 link=0 lap=1 dist=269.247 pos=(66.70914, -0.000002, 154.4086) to_passage_mid=158.21
+TD055 tick 959 gate=53 link=0 lap=1 dist=274.009 pos=(71.24921, -0.000002, 152.9666) to_passage_mid=162.93
+TD055 tick 960 gate=53 link=0 lap=1 dist=274.442 pos=(71.66584, -0.000002, 152.8482) to_passage_mid=163.36
+TD055 tick 971 gate=54 link=0 lap=1 dist=279.205 pos=(76.27637, -0.000002, 151.6456) to_passage_mid=168.11
+TD055 tick 982 gate=55 link=0 lap=1 dist=283.965 pos=(80.9074, -0.000002, 150.5186) to_passage_mid=172.86
+TD055 tick 990 gate=55 link=0 lap=1 dist=287.436 pos=(84.27188, -0.000002, 149.6835) to_passage_mid=176.32
+TD055 tick 994 gate=56 link=0 lap=1 dist=289.180 pos=(85.95647, -0.000002, 149.2758) to_passage_mid=178.05
+TD055 tick 1009 gate=57 link=0 lap=1 dist=295.465 pos=(92.35926, -0.000002, 148.306) to_passage_mid=184.52
+TD055 tick 1020 gate=57 link=0 lap=1 dist=299.480 pos=(96.8346, -0.000002, 148.7687) to_passage_mid=188.83
+TD055 tick 1026 gate=58 link=0 lap=1 dist=301.326 pos=(98.84137, -0.000002, 149.4368) to_passage_mid=190.68
+TD055 tick 1050 gate=58 link=0 lap=1 dist=306.887 pos=(103.4218, -0.000002, 153.8048) to_passage_mid=194.50
+TD055 tick 1053 gate=59 link=0 lap=1 dist=307.625 pos=(103.7542, -0.000002, 154.5774) to_passage_mid=194.72
+TD055 tick 1074 gate=60 link=0 lap=1 dist=313.855 pos=(105.2335, -0.000002, 161.2526) to_passage_mid=195.35
+TD055 tick 1080 gate=60 link=0 lap=1 dist=316.087 pos=(105.4541, -0.000002, 163.5184) to_passage_mid=195.33
+TD055 tick 1090 gate=61 link=0 lap=1 dist=320.138 pos=(105.6999, 0.000032, 167.6052) to_passage_mid=195.22
+TD055 tick 1102 gate=62 link=0 lap=1 dist=325.274 pos=(105.942, 0.010294, 172.7464) to_passage_mid=195.14
+TD055 tick 1110 gate=62 link=0 lap=1 dist=328.725 pos=(106.167, 0.052862, 176.1987) to_passage_mid=195.22
+TD055 tick 1113 gate=63 link=0 lap=1 dist=330.021 pos=(106.274, 0.076115, 177.493) to_passage_mid=195.29
+TD055 tick 1125 gate=64 link=0 lap=1 dist=335.214 pos=(106.8269, 0.210518, 182.6592) to_passage_mid=195.78
+TD055 tick 1137 gate=65 link=0 lap=1 dist=340.392 pos=(107.5616, 0.409854, 187.8015) to_passage_mid=196.58
+TD055 tick 1140 gate=65 link=0 lap=1 dist=341.677 pos=(107.7936, 0.46915, 189.0785) to_passage_mid=196.85
+TD055 tick 1145 gate=66 link=0 lap=1 dist=343.797 pos=(108.262, 0.57615, 191.1883) to_passage_mid=197.39
+TD055 tick 1151 gate=67 link=0 lap=1 dist=346.255 pos=(109.0217, 0.714996, 193.6616) to_passage_mid=198.27
+TD055 tick 1168 gate=68 link=0 lap=1 dist=352.527 pos=(112.6142, 1.131914, 199.5596) to_passage_mid=202.25
+TD055 tick 1170 gate=68 link=0 lap=1 dist=353.153 pos=(113.1168, 1.178394, 200.0522) to_passage_mid=202.79
+TD055 tick 1194 gate=69 link=0 lap=1 dist=358.866 pos=(119.0277, 1.652601, 202.6038) to_passage_mid=208.90
+TD055 tick 1200 gate=69 link=0 lap=1 dist=360.333 pos=(120.6906, 1.791977, 202.5671) to_passage_mid=210.54
+TD055 tick 1217 gate=70 link=0 lap=1 dist=365.328 pos=(126.0283, 2.313647, 201.557) to_passage_mid=215.75
+TD055 tick 1230 gate=70 link=0 lap=1 dist=370.072 pos=(130.6623, 2.723171, 199.9327) to_passage_mid=220.22
+TD055 tick 1233 gate=71 link=0 lap=1 dist=371.273 pos=(131.7709, 2.849402, 199.4165) to_passage_mid=221.28
+TD055 tick 1249 gate=72 link=0 lap=1 dist=377.648 pos=(137.2754, 3.623457, 195.5555) to_passage_mid=226.49
+TD055 tick 1260 gate=72 link=0 lap=1 dist=381.818 pos=(140.02, 4.126259, 191.853) to_passage_mid=229.04
+TD055 tick 1266 gate=73 link=0 lap=1 dist=383.879 pos=(140.9447, 4.353867, 189.7469) to_passage_mid=229.89
+TD055 tick 1286 gate=74 link=0 lap=1 dist=390.281 pos=(141.1665, 4.841669, 182.6239) to_passage_mid=229.98
+TD055 tick 1290 gate=74 link=0 lap=1 dist=391.701 pos=(140.7224, 4.918818, 181.1173) to_passage_mid=229.54
+TD055 tick 1303 gate=75 link=0 lap=1 dist=396.664 pos=(138.3006, 5.221372, 176.2782) to_passage_mid=227.20
+TD055 tick 1318 gate=76 link=0 lap=1 dist=402.659 pos=(134.0317, 5.719998, 171.5106) to_passage_mid=223.11
+TD055 tick 1320 gate=76 link=0 lap=1 dist=403.471 pos=(133.3603, 5.792129, 170.9776) to_passage_mid=222.46
+TD055 tick 1334 gate=77 link=0 lap=1 dist=408.995 pos=(128.0973, 6.264821, 168.1573) to_passage_mid=217.37
+TD055 tick 1350 gate=78 link=0 lap=1 dist=415.190 pos=(121.3506, 6.636132, 167.3412) to_passage_mid=210.69
+TD055 tick 1366 gate=79 link=0 lap=1 dist=421.728 pos=(114.7788, 6.835587, 169.1813) to_passage_mid=204.01
+TD055 tick 1378 gate=80 link=0 lap=1 dist=426.808 pos=(110.1923, 6.908722, 171.5816) to_passage_mid=199.29
+TD055 tick 1380 gate=80 link=0 lap=1 dist=427.653 pos=(109.4375, 6.926506, 172.0046) to_passage_mid=198.51
+TD055 tick 1392 gate=81 link=0 lap=1 dist=432.760 pos=(104.8269, 7.042679, 174.3929) to_passage_mid=193.79
+TD055 tick 1404 gate=82 link=0 lap=1 dist=437.943 pos=(99.98092, 7.069435, 176.2421) to_passage_mid=188.88
+TD055 tick 1410 gate=82 link=0 lap=1 dist=440.542 pos=(97.48145, 7.062353, 176.9388) to_passage_mid=186.36
+TD055 tick 1415 gate=83 link=0 lap=1 dist=442.704 pos=(95.37456, 7.038303, 177.4299) to_passage_mid=184.24
+TD055 tick 1430 gate=84 link=0 lap=1 dist=449.176 pos=(89.00243, 6.927746, 178.69) to_passage_mid=177.84
+TD055 tick 1440 gate=84 link=0 lap=1 dist=453.498 pos=(84.76807, 6.835342, 179.6014) to_passage_mid=173.59
+TD055 tick 1444 gate=85 link=0 lap=1 dist=455.230 pos=(83.08635, 6.796623, 180.0171) to_passage_mid=171.90
+TD055 tick 1452 gate=86 link=0 lap=1 dist=458.696 pos=(79.74906, 6.709805, 180.9457) to_passage_mid=168.56
+TD055 tick 1459 gate=87 link=0 lap=1 dist=461.731 pos=(76.85741, 6.617682, 181.8535) to_passage_mid=165.66
+TD055 tick 1470 gate=87 link=0 lap=1 dist=466.444 pos=(72.38587, 6.464726, 183.4878) to_passage_mid=161.19
+TD055 tick 1473 gate=88 link=0 lap=1 dist=467.727 pos=(71.19351, 6.435549, 184.0015) to_passage_mid=160.00
+TD055 tick 1488 gate=89 link=0 lap=1 dist=473.954 pos=(65.63289, 6.320868, 187.2927) to_passage_mid=154.51
+TD055 tick 1500 gate=89 link=0 lap=1 dist=478.768 pos=(62.06044, 6.172614, 190.9908) to_passage_mid=151.11
+TD055 tick 1504 gate=90 link=0 lap=1 dist=480.372 pos=(61.12104, 6.102032, 192.4249) to_passage_mid=150.26
+TD055 tick 1519 gate=91 link=0 lap=1 dist=486.496 pos=(58.82838, 5.806431, 198.4084) to_passage_mid=148.50
+TD055 tick 1530 gate=91 link=0 lap=1 dist=491.151 pos=(58.09688, 5.549247, 203.0864) to_passage_mid=148.36
+TD055 tick 1531 gate=92 link=0 lap=1 dist=491.578 pos=(58.05015, 5.526567, 203.5157) to_passage_mid=148.37
+TD055 tick 1546 gate=93 link=0 lap=1 dist=497.929 pos=(57.16338, 5.234907, 209.9358) to_passage_mid=148.55
+TD055 tick 1560 gate=93 link=0 lap=1 dist=503.549 pos=(55.02383, 5.03311, 215.5345) to_passage_mid=147.61
+TD055 tick 1561 gate=94 link=0 lap=1 dist=503.947 pos=(54.80164, 5.022267, 215.8994) to_passage_mid=147.47
+TD055 tick 1577 gate=95 link=0 lap=1 dist=510.198 pos=(50.08839, 4.838098, 220.745) to_passage_mid=144.11
+TD055 tick 1590 gate=95 link=0 lap=1 dist=515.304 pos=(45.0606, 4.714808, 223.0862) to_passage_mid=139.93
+TD055 tick 1593 gate=96 link=0 lap=1 dist=516.504 pos=(43.81862, 4.690095, 223.4288) to_passage_mid=138.84
+TD055 tick 1606 gate=97 link=0 lap=1 dist=521.722 pos=(38.28101, 4.600684, 224.1661) to_passage_mid=133.80
+TD055 tick 1618 gate=98 link=0 lap=1 dist=526.717 pos=(33.11188, 4.54311, 223.9266) to_passage_mid=128.82
+TD055 tick 1620 gate=98 link=0 lap=1 dist=527.576 pos=(32.2545, 4.53601, 223.818) to_passage_mid=127.97
+TD055 tick 1631 gate=99 link=0 lap=1 dist=532.302 pos=(27.56755, 4.508373, 222.9993) to_passage_mid=123.28
+TD055 tick 1643 gate=100 link=0 lap=1 dist=537.460 pos=(22.456, 4.500623, 222.0644) to_passage_mid=118.15
+TD055 tick 1650 gate=100 link=0 lap=1 dist=540.373 pos=(19.44322, 4.500197, 221.785) to_passage_mid=115.22
+TD055 tick 1655 gate=101 link=0 lap=1 dist=542.415 pos=(17.28747, 4.50006, 221.8107) to_passage_mid=113.21
+TD055 tick 1670 gate=102 link=0 lap=1 dist=548.779 pos=(11.00896, 4.5, 223.1986) to_passage_mid=107.86
+TD055 tick 1680 gate=102 link=0 lap=1 dist=553.056 pos=(7.071192, 4.499999, 224.9546) to_passage_mid=104.93
+TD055 tick 1682 gate=103 link=0 lap=1 dist=553.906 pos=(6.299774, 4.499999, 225.3452) to_passage_mid=104.39
+TD055 tick 1693 gate=104 link=0 lap=1 dist=558.587 pos=(2.060188, 4.499999, 227.5132) to_passage_mid=101.48
+TD055 tick 1708 gate=105 link=0 lap=1 dist=565.039 pos=(-3.9282, 4.499999, 230.0114) to_passage_mid=97.36
+TD055 tick 1710 gate=105 link=0 lap=1 dist=565.904 pos=(-4.750388, 4.499999, 230.2813) to_passage_mid=96.77
+TD055 tick 1720 gate=106 link=0 lap=1 dist=570.229 pos=(-8.922947, 4.499999, 231.4247) to_passage_mid=93.76
+TD055 tick 1727 gate=107 link=0 lap=1 dist=573.253 pos=(-11.88218, 4.499999, 232.0799) to_passage_mid=91.61
+TD055 tick 1731 gate=108 link=0 lap=1 dist=574.979 pos=(-13.57898, 4.499999, 232.4307) to_passage_mid=90.38
+TD055 tick 1740 gate=108 link=0 lap=1 dist=578.865 pos=(-17.39737, 4.499999, 233.2202) to_passage_mid=87.69
+TD055 tick 1746 gate=109 link=0 lap=1 dist=581.457 pos=(-19.93795, 4.499999, 233.7697) to_passage_mid=85.96
+TD055 tick 1760 gate=110 link=0 lap=1 dist=587.512 pos=(-25.82577, 4.499999, 235.2119) to_passage_mid=82.24
+TD055 tick 1770 gate=110 link=0 lap=1 dist=591.839 pos=(-29.98067, 4.499999, 236.4197) to_passage_mid=79.91
+TD055 tick 1775 gate=111 link=0 lap=1 dist=594.002 pos=(-32.04099, 4.499999, 237.0782) to_passage_mid=78.86
+TD055 tick 1786 gate=112 link=0 lap=1 dist=598.751 pos=(-36.53926, 4.499999, 238.6317) to_passage_mid=76.82
+TD055 tick 1798 gate=113 link=0 lap=1 dist=603.871 pos=(-41.33139, 4.499999, 240.6231) to_passage_mid=75.17
+TD055 tick 1800 gate=113 link=0 lap=1 dist=604.723 pos=(-42.10599, 4.499999, 241.0083) to_passage_mid=74.98
+TD055 tick 1810 gate=114 link=0 lap=1 dist=608.950 pos=(-45.82637, 4.512058, 243.2049) to_passage_mid=74.51
+TD055 tick 1823 gate=115 link=0 lap=1 dist=614.575 pos=(-50.22959, 4.580129, 246.6887) to_passage_mid=75.02
+TD055 tick 1830 gate=115 link=0 lap=1 dist=617.640 pos=(-52.47295, 4.641939, 248.7245) to_passage_mid=75.66
+TD055 tick 1835 gate=116 link=0 lap=1 dist=619.786 pos=(-54.09396, 4.697374, 250.1589) to_passage_mid=76.17
+TD055 tick 1847 gate=117 link=0 lap=1 dist=624.684 pos=(-58.32583, 4.862547, 253.126) to_passage_mid=77.04
+TD055 tick 1860 gate=117 link=0 lap=1 dist=629.261 pos=(-63.11056, 5.065628, 254.7974) to_passage_mid=76.84
+TD055 tick 1866 gate=118 link=0 lap=1 dist=630.983 pos=(-65.01978, 5.152511, 254.9489) to_passage_mid=76.36
+TD055 tick 1889 gate=119 link=0 lap=1 dist=637.179 pos=(-71.4473, 5.718318, 252.6391) to_passage_mid=72.35
+TD055 tick 1890 gate=119 link=0 lap=1 dist=637.490 pos=(-71.72784, 5.733633, 252.4516) to_passage_mid=72.10
+TD055 tick 1907 gate=120 link=0 lap=1 dist=643.463 pos=(-76.59579, 6.051814, 248.4192) to_passage_mid=67.13
+TD055 tick 1920 gate=120 link=0 lap=1 dist=648.785 pos=(-80.27605, 6.448232, 244.3851) to_passage_mid=62.55
+TD055 tick 1922 gate=121 link=0 lap=1 dist=649.626 pos=(-80.79963, 6.514299, 243.7071) to_passage_mid=61.81
+TD055 tick 1937 gate=122 link=0 lap=1 dist=655.994 pos=(-84.14764, 6.95342, 238.203) to_passage_mid=55.97
+TD055 tick 1949 gate=123 link=0 lap=1 dist=661.190 pos=(-86.14095, 7.230783, 233.4243) to_passage_mid=51.06
+TD055 tick 1950 gate=123 link=0 lap=1 dist=661.620 pos=(-86.28999, 7.254571, 233.0187) to_passage_mid=50.65
+TD055 tick 1960 gate=124 link=0 lap=1 dist=665.925 pos=(-87.74842, 7.476495, 228.9472) to_passage_mid=46.52
+TD055 tick 1972 gate=125 link=0 lap=1 dist=671.087 pos=(-89.62785, 7.692188, 224.1275) to_passage_mid=41.70
+TD055 tick 1980 gate=125 link=0 lap=1 dist=674.467 pos=(-91.02576, 7.802176, 221.0539) to_passage_mid=38.68
+TD055 tick 1987 gate=126 link=0 lap=1 dist=677.358 pos=(-92.33154, 7.877185, 218.479) to_passage_mid=36.21
+TD055 tick 1999 gate=127 link=0 lap=1 dist=682.154 pos=(-94.6509, 7.963347, 214.2826) to_passage_mid=32.38
+TD055 tick 2010 gate=127 link=0 lap=1 dist=686.375 pos=(-96.73253, 7.998184, 210.6106) to_passage_mid=29.27
+TD055 tick 2014 gate=128 link=0 lap=1 dist=687.868 pos=(-97.45684, 8.000097, 209.3049) to_passage_mid=28.23
+TD055 tick 2030 gate=129 link=0 lap=1 dist=693.617 pos=(-100.127, 8.000002, 204.2129) to_passage_mid=24.55
+TD055 tick 2040 gate=129 link=0 lap=1 dist=697.005 pos=(-101.554, 8.0, 201.1382) to_passage_mid=22.64
+TD055 tick 2045 gate=130 link=0 lap=1 dist=698.515 pos=(-102.0322, 8.0, 199.6892) to_passage_mid=21.74
+TD055 tick 2070 gate=130 link=0 lap=1 dist=703.256 pos=(-101.5121, 8.0, 194.132) to_passage_mid=17.28
+TD055 tick 2071 gate=131 link=0 lap=1 dist=703.364 pos=(-101.4082, 8.0, 193.9599) to_passage_mid=17.08
+TD055 tick 2100 gate=131 link=0 lap=1 dist=703.980 pos=(-96.68886, 8.0, 190.9181) to_passage_mid=11.59
+TD055 tick 2122 gate=130 link=0 lap=1 dist=703.324 pos=(-92.49458, 8.0, 189.5596) to_passage_mid=8.03
+TD055 tick 2124 gate=246 link=0 lap=1 dist=703.740 pos=(-92.13438, 8.0, 189.3854) to_passage_mid=7.71
+TD055 tick 2128 gate=247 link=0 lap=1 dist=705.420 pos=(-91.43664, 8.0, 188.9936) to_passage_mid=7.07
+TD055 tick 2130 gate=247 link=0 lap=1 dist=706.260 pos=(-91.10219, 8.0, 188.7744) to_passage_mid=6.74
+TD055 tick 2156 gate=248 link=0 lap=1 dist=717.089 pos=(-88.32649, 8.0, 184.5941) to_passage_mid=2.21
+TD055 tick 2160 gate=248 link=0 lap=1 dist=718.752 pos=(-88.21977, 8.0, 183.8106) to_passage_mid=1.49
+TD055 tick 2190 gate=248 link=0 lap=1 dist=731.340 pos=(-88.84597, 8.0, 177.8625) to_passage_mid=4.58
+TD055 tick 2191 gate=249 link=0 lap=1 dist=731.761 pos=(-88.8517, 8.0, 177.662) to_passage_mid=4.78
+TD055 tick 2216 gate=250 link=0 lap=1 dist=742.220 pos=(-87.50861, 8.0, 172.9554) to_passage_mid=9.57
+TD055 tick 2220 gate=250 link=0 lap=1 dist=743.886 pos=(-87.01825, 8.0, 172.333) to_passage_mid=10.26
+TD055 tick 2245 gate=251 link=0 lap=1 dist=754.312 pos=(-82.76943, 8.000002, 169.9429) to_passage_mid=13.87
+TD055 tick 2250 gate=251 link=0 lap=1 dist=756.402 pos=(-81.78487, 8.000001, 169.8058) to_passage_mid=14.45
+TD055 tick 2272 gate=252 link=0 lap=1 dist=765.614 pos=(-77.48583, 8.0, 170.4695) to_passage_mid=16.47
+TD055 tick 2280 gate=252 link=0 lap=1 dist=768.974 pos=(-76.02332, 8.0, 171.116) to_passage_mid=17.07
+TD055 tick 2310 gate=147 link=0 lap=1 dist=781.690 pos=(-70.80566, 8.0, 174.1946) to_passage_mid=19.79
+TD055 tick 2330 gate=148 link=0 lap=1 dist=791.932 pos=(-66.48105, 8.0, 176.5922) to_passage_mid=23.07
+TD055 tick 2335 gate=149 link=0 lap=1 dist=794.949 pos=(-65.19929, 8.0, 177.3115) to_passage_mid=24.15
+TD055 tick 2340 gate=149 link=0 lap=1 dist=798.153 pos=(-63.85146, 8.0, 178.1091) to_passage_mid=25.32
+TD055 tick 2346 gate=150 link=0 lap=1 dist=802.245 pos=(-62.16894, 8.0, 179.202) to_passage_mid=26.82
+TD055 tick 2360 gate=151 link=0 lap=1 dist=811.077 pos=(-58.17123, 7.969223, 182.5431) to_passage_mid=30.62
+TD055 tick 2370 gate=151 link=0 lap=1 dist=815.183 pos=(-55.47639, 7.913576, 185.6964) to_passage_mid=33.48
+TD055 tick 2372 gate=152 link=0 lap=1 dist=816.030 pos=(-54.97461, 7.903308, 186.3855) to_passage_mid=34.05
+TD055 tick 2384 gate=153 link=0 lap=1 dist=821.228 pos=(-52.20047, 7.895656, 190.739) to_passage_mid=37.53
+TD055 tick 2398 gate=154 link=0 lap=1 dist=827.129 pos=(-48.79612, 8.133101, 195.7298) to_passage_mid=42.15
+TD055 tick 2400 gate=154 link=0 lap=1 dist=827.926 pos=(-48.22426, 8.191085, 196.3658) to_passage_mid=42.90
+TD055 tick 2417 gate=155 link=0 lap=1 dist=833.397 pos=(-43.12556, 8.632077, 199.9451) to_passage_mid=48.92
+TD055 tick 2430 gate=155 link=0 lap=1 dist=836.285 pos=(-39.82177, 8.689301, 200.545) to_passage_mid=52.22
+TD055 tick 2446 gate=156 link=0 lap=1 dist=839.742 pos=(-35.96218, 8.420075, 199.4022) to_passage_mid=55.49
+TD055 tick 2460 gate=156 link=0 lap=1 dist=843.553 pos=(-32.37572, 8.102702, 197.0458) to_passage_mid=58.28
+TD055 tick 2467 gate=157 link=0 lap=1 dist=845.875 pos=(-30.4789, 7.997722, 195.5043) to_passage_mid=59.76
+TD055 tick 2483 gate=158 link=0 lap=1 dist=852.114 pos=(-25.82839, 7.87624, 191.2428) to_passage_mid=63.58
+TD055 tick 2490 gate=158 link=0 lap=1 dist=855.092 pos=(-23.69356, 7.827558, 189.1594) to_passage_mid=65.45
+TD055 tick 2498 gate=159 link=0 lap=1 dist=858.535 pos=(-21.27225, 7.795471, 186.7032) to_passage_mid=67.66
+TD055 tick 2513 gate=160 link=0 lap=1 dist=864.971 pos=(-17.00879, 7.765504, 181.8139) to_passage_mid=71.79
+TD055 tick 2520 gate=160 link=0 lap=1 dist=867.947 pos=(-15.25791, 7.763272, 179.3444) to_passage_mid=73.60
+TD055 tick 2527 gate=161 link=0 lap=1 dist=870.912 pos=(-13.72536, 7.752444, 176.7367) to_passage_mid=75.29
+TD055 tick 2542 gate=162 link=0 lap=1 dist=877.242 pos=(-11.31318, 7.705712, 170.736) to_passage_mid=78.36
+TD055 tick 2550 gate=162 link=0 lap=1 dist=880.616 pos=(-10.52436, 7.669176, 167.3731) to_passage_mid=79.71
+TD055 tick 2557 gate=163 link=0 lap=1 dist=883.577 pos=(-10.09696, 7.631988, 164.3793) to_passage_mid=80.74
+TD055 tick 2572 gate=164 link=0 lap=1 dist=889.946 pos=(-9.907259, 7.537174, 157.9015) to_passage_mid=82.62
+TD055 tick 2580 gate=164 link=0 lap=1 dist=893.353 pos=(-10.16757, 7.482474, 154.4511) to_passage_mid=83.46
+TD055 tick 2586 gate=165 link=0 lap=1 dist=895.914 pos=(-10.51986, 7.443169, 151.8795) to_passage_mid=84.03
+TD055 tick 2601 gate=166 link=0 lap=1 dist=902.360 pos=(-11.94208, 7.311882, 145.55) to_passage_mid=85.25
+TD055 tick 2610 gate=166 link=0 lap=1 dist=906.252 pos=(-13.05627, 7.250834, 141.8156) to_passage_mid=85.95
+TD055 tick 2615 gate=167 link=0 lap=1 dist=908.413 pos=(-13.70575, 7.295108, 139.7489) to_passage_mid=86.38
+TD055 tick 2630 gate=168 link=0 lap=1 dist=914.837 pos=(-15.55992, 8.25414, 133.5879) to_passage_mid=88.03
+TD055 tick 2635 gate=169 link=0 lap=1 dist=916.976 pos=(-16.11242, 8.583581, 131.5199) to_passage_mid=88.75
+TD055 tick 2640 gate=169 link=0 lap=1 dist=919.114 pos=(-16.64081, 8.862807, 129.4465) to_passage_mid=89.53
+TD055 tick 2644 gate=170 link=0 lap=1 dist=920.824 pos=(-17.0635, 8.986658, 127.7878) to_passage_mid=90.18
+TD055 tick 2659 gate=171 link=0 lap=1 dist=927.216 pos=(-18.64859, 8.659431, 121.5678) to_passage_mid=92.88
+TD055 tick 2670 gate=171 link=0 lap=1 dist=931.884 pos=(-19.811, 7.625021, 117.0065) to_passage_mid=95.08
+TD055 tick 2674 gate=172 link=0 lap=1 dist=933.575 pos=(-20.23369, 7.082205, 115.3478) to_passage_mid=95.93
+TD055 tick 2689 gate=173 link=0 lap=1 dist=939.908 pos=(-20.9098, 6.629093, 109.0084) to_passage_mid=100.01
+TD055 tick 2700 gate=173 link=0 lap=1 dist=944.575 pos=(-20.59239, 6.524824, 104.2745) to_passage_mid=103.75
+TD055 tick 2703 gate=174 link=0 lap=1 dist=945.856 pos=(-20.48819, 6.494989, 102.9808) to_passage_mid=104.79
+TD055 tick 2718 gate=175 link=0 lap=1 dist=952.327 pos=(-20.18928, 6.353403, 96.4947) to_passage_mid=109.98
+TD055 tick 2730 gate=175 link=0 lap=1 dist=957.537 pos=(-20.3095, 6.220311, 91.30089) to_passage_mid=114.01
+TD055 tick 2732 gate=176 link=0 lap=1 dist=958.404 pos=(-20.35041, 6.194126, 90.43581) to_passage_mid=114.68
+TD055 tick 2746 gate=177 link=0 lap=1 dist=964.461 pos=(-20.62813, 5.994341, 84.37955) to_passage_mid=119.44
+TD055 tick 2760 gate=177 link=0 lap=1 dist=970.506 pos=(-20.59581, 5.795254, 78.31978) to_passage_mid=124.49
+TD055 tick 2761 gate=178 link=0 lap=1 dist=970.938 pos=(-20.57449, 5.782817, 77.88741) to_passage_mid=124.86
+TD055 tick 2775 gate=179 link=0 lap=1 dist=976.986 pos=(-20.00159, 5.608431, 71.8558) to_passage_mid=130.26
+TD055 tick 2790 gate=180 link=0 lap=1 dist=983.476 pos=(-18.9903, 5.429593, 65.4398) to_passage_mid=136.26
+TD055 tick 2801 gate=181 link=0 lap=1 dist=988.237 pos=(-18.20036, 5.289075, 60.74136) to_passage_mid=140.72
+TD055 tick 2813 gate=182 link=0 lap=1 dist=993.437 pos=(-17.44566, 5.144296, 55.5989) to_passage_mid=145.56
+TD055 tick 2820 gate=182 link=0 lap=1 dist=996.462 pos=(-17.088, 5.057962, 52.58847) to_passage_mid=148.36
+TD055 tick 2824 gate=183 link=0 lap=1 dist=998.189 pos=(-16.92741, 5.008873, 50.86386) to_passage_mid=149.95
+TD055 tick 2839 gate=184 link=0 lap=1 dist=1004.491 pos=(-16.94999, 4.894985, 44.38779) to_passage_mid=155.66
+TD055 tick 2850 gate=184 link=0 lap=1 dist=1008.889 pos=(-18.0946, 4.888749, 39.8084) to_passage_mid=159.22
+TD055 tick 2852 gate=185 link=0 lap=1 dist=1009.681 pos=(-18.43431, 4.890738, 39.02047) to_passage_mid=159.78
+TD055 tick 2865 gate=186 link=0 lap=1 dist=1014.691 pos=(-21.55266, 4.73136, 34.47719) to_passage_mid=162.56
+TD055 tick 2878 gate=187 link=0 lap=1 dist=1019.653 pos=(-26.02733, 4.370958, 31.27401) to_passage_mid=163.72
+TD055 tick 2880 gate=187 link=0 lap=1 dist=1020.432 pos=(-26.8052, 4.311304, 30.92374) to_passage_mid=163.75
+TD055 tick 2894 gate=188 link=0 lap=1 dist=1025.909 pos=(-32.60803, 3.957588, 29.52168) to_passage_mid=162.96
+TD055 tick 2907 gate=189 link=0 lap=1 dist=1031.394 pos=(-38.20263, 3.664557, 29.3999) to_passage_mid=161.24
+TD055 tick 2910 gate=189 link=0 lap=1 dist=1032.668 pos=(-39.49866, 3.602294, 29.43495) to_passage_mid=160.81
+TD055 tick 2918 gate=190 link=0 lap=1 dist=1036.070 pos=(-42.96037, 3.490105, 29.49298) to_passage_mid=159.73
+TD055 tick 2929 gate=191 link=0 lap=1 dist=1040.793 pos=(-47.71376, 3.411272, 29.25646) to_passage_mid=158.66
+TD055 tick 2940 gate=191 link=0 lap=1 dist=1045.516 pos=(-52.40881, 3.317418, 28.50606) to_passage_mid=158.24
+TD055 tick 2941 gate=192 link=0 lap=1 dist=1045.942 pos=(-52.83002, 3.310633, 28.40862) to_passage_mid=158.24
+TD055 tick 2953 gate=193 link=0 lap=1 dist=1050.860 pos=(-57.72446, 3.289187, 26.73664) to_passage_mid=158.84
+TD055 tick 2970 gate=194 link=0 lap=1 dist=1057.210 pos=(-63.32302, 3.431654, 22.48428) to_passage_mid=162.03
+TD055 tick 2989 gate=195 link=0 lap=1 dist=1062.185 pos=(-65.79939, 3.270109, 17.33897) to_passage_mid=166.76
+TD055 tick 3000 gate=195 link=0 lap=1 dist=1064.735 pos=(-65.7067, 2.948712, 14.37551) to_passage_mid=169.72
+TD055 tick 3009 gate=196 link=0 lap=1 dist=1067.139 pos=(-64.99377, 2.615264, 11.7424) to_passage_mid=172.43
+TD055 tick 3025 gate=197 link=0 lap=1 dist=1072.412 pos=(-62.49882, 2.045249, 6.682907) to_passage_mid=177.81
+TD055 tick 3030 gate=197 link=0 lap=1 dist=1074.299 pos=(-61.39721, 1.847832, 5.047679) to_passage_mid=179.60
+TD055 tick 3038 gate=198 link=0 lap=1 dist=1077.454 pos=(-59.26861, 1.536151, 2.499511) to_passage_mid=182.46
+TD055 tick 3051 gate=199 link=0 lap=1 dist=1082.425 pos=(-54.94007, 1.160874, -0.820392) to_passage_mid=186.48
+TD055 tick 3060 gate=199 link=0 lap=1 dist=1085.413 pos=(-51.84892, 0.962229, -2.058424) to_passage_mid=188.29
+TD055 tick 3071 gate=200 link=0 lap=1 dist=1088.556 pos=(-48.38755, 0.758429, -2.382046) to_passage_mid=189.32
+TD055 tick 3086 gate=201 link=0 lap=1 dist=1093.505 pos=(-43.39497, 0.474893, -1.328285) to_passage_mid=189.44
+TD055 tick 3090 gate=201 link=0 lap=1 dist=1094.946 pos=(-41.95319, 0.399405, -0.894417) to_passage_mid=189.37
+TD055 tick 3099 gate=202 link=0 lap=1 dist=1098.427 pos=(-38.47089, 0.241588, 0.074882) to_passage_mid=189.34
+TD055 tick 3120 gate=202 link=0 lap=1 dist=1107.283 pos=(-29.61107, 0.005986, 0.915588) to_passage_mid=191.09
+TD055 tick 3150 gate=202 link=0 lap=1 dist=1120.025 pos=(-16.86259, 0.000038, -0.371741) to_passage_mid=196.62
+TD055 tick 3180 gate=202 link=0 lap=1 dist=1133.000 pos=(-3.881278, 0.045968, -0.086268) to_passage_mid=201.47
+TD055 tick 3210 gate=0 link=0 lap=2 dist=1145.985 pos=(9.110592, 0.22599, 0.172946) to_passage_mid=207.04
+TD055 RESULT ticks=3211 off_main_gates_used=[246, 247, 248, 249, 250, 251, 252]
+  res://tests/integration/race/td055_probe_test.gd > test_td055_probe_secret_passage_gates PASSED 614ms
+
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 627ms
+
+
+Overall Summary: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (1/1)
+Total execution time: 627ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2317/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2317/index.html
+Exit code: 0
+Run dispose test resources

@@ -1,0 +1,367 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/kart/kart_contact_local_test.gd
+  res://tests/unit/kart/kart_contact_local_test.gd > test_head_on_carts_at_20_m_s_take_knock_16_and_speed_x_0_90 STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_head_on_carts_at_20_m_s_take_knock_16_and_speed_x_0_90 PASSED 31ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_snapshot_after_contact_carries_knock_speed_and_bumped STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_snapshot_after_contact_carries_knock_speed_and_bumped PASSED 31ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_cart_vs_bike_side_contact_speed_shares_and_own_restitution STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_cart_vs_bike_side_contact_speed_shares_and_own_restitution PASSED 34ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_vertical_gate_uses_the_smaller_max_height_diff STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_vertical_gate_uses_the_smaller_max_height_diff PASSED 45ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_human_cart_vs_bot_cart_human_takes_0_259 STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_human_cart_vs_bot_cart_human_takes_0_259 PASSED 100ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bot_cart_in_the_lower_slot_still_gives_the_human_0_259 STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bot_cart_in_the_lower_slot_still_gives_the_human_0_259 PASSED 69ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bot_vs_bot_take_half_each STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bot_vs_bot_take_half_each PASSED 44ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_karts_1_19_m_apart_along_up_touch STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_karts_1_19_m_apart_along_up_touch PASSED 68ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_karts_1_21_m_apart_along_up_never_touch STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_karts_1_21_m_apart_along_up_never_touch PASSED 40ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_window_is_4_7_with_a_cart_and_4_5_bikes_only STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_window_is_4_7_with_a_cart_and_4_5_bikes_only PASSED 29ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_finds_the_same_pairs_as_brute_force_over_12_karts STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_finds_the_same_pairs_as_brute_force_over_12_karts PASSED 73ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_wraps_at_the_lap_end STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_wraps_at_the_lap_end PASSED 21ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_kart_with_invalid_progress_tests_against_all STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_kart_with_invalid_progress_tests_against_all PASSED 18ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_shipped_contact_tests_every_pair_across_the_lap_end STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_shipped_contact_tests_every_pair_across_the_lap_end PASSED 17ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_shipped_contact_hits_a_touching_pair_with_invalid_progress STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_shipped_contact_hits_a_touching_pair_with_invalid_progress PASSED 15ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_pending_push_moves_the_kart_on_the_next_tick_only STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_pending_push_moves_the_kart_on_the_next_tick_only PASSED 15ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss PASSED 17ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_closing_speed_adds_support_velocity STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_closing_speed_adds_support_velocity PASSED 14ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_knock_into_a_wall_is_removed STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_knock_into_a_wall_is_removed PASSED 13ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_wall_response_uses_world_velocity_while_carried STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_wall_response_uses_world_velocity_while_carried PASSED 7ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_contact_seams_refuse_outside_their_phase STARTED
+ERROR: RaceSim.debug_set_contact_state: allowed only between set_remote and step_contact
+   at: godot::RaceSim::debug_set_contact_state (src\race\race_sim.cpp:1857)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:631)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_contact_seams_refuse_outside_their_phase (res://tests/unit/kart/kart_contact_local_test.gd:631)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.debug_set_contact_state: the slot has no body
+   at: godot::RaceSim::debug_set_contact_state (src\race\race_sim.cpp:1859)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:633)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_contact_seams_refuse_outside_their_phase (res://tests/unit/kart/kart_contact_local_test.gd:633)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.debug_set_broadphase: the object is not built
+   at: godot::RaceSim::debug_set_broadphase (src\race\race_sim.cpp:1885)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:637)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_contact_seams_refuse_outside_their_phase (res://tests/unit/kart/kart_contact_local_test.gd:637)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.debug_set_lap_length: the object is not built
+   at: godot::RaceSim::debug_set_lap_length (src\race\race_sim.cpp:1890)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:638)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_contact_seams_refuse_outside_their_phase (res://tests/unit/kart/kart_contact_local_test.gd:638)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.debug_contact_window: the object is not built
+   at: godot::RaceSim::debug_contact_window (src\race\race_sim.cpp:1895)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:639)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_contact_seams_refuse_outside_their_phase (res://tests/unit/kart/kart_contact_local_test.gd:639)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.debug_contact_candidates: the object is not built
+   at: godot::RaceSim::debug_contact_candidates (src\race\race_sim.cpp:1900)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:640)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_contact_seams_refuse_outside_their_phase (res://tests/unit/kart/kart_contact_local_test.gd:640)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: RaceSim.debug_contact_hits: the object is not built
+   at: godot::RaceSim::debug_contact_hits (src\race\race_sim.cpp:1905)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:641)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_contact_seams_refuse_outside_their_phase (res://tests/unit/kart/kart_contact_local_test.gd:641)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/kart/kart_contact_local_test.gd > test_contact_seams_refuse_outside_their_phase PASSED 24ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_unbuilt_body_refuses_the_contact_accessors STARTED
+ERROR: KartBody.pending_push: the object is not built (use KartBody.create)
+   at: godot::KartBody::get_pending_push (src\kart\kart_body.cpp:1329)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:646)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_unbuilt_body_refuses_the_contact_accessors (res://tests/unit/kart/kart_contact_local_test.gd:646)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+ERROR: KartBody.bump_cooldown: the object is not built (use KartBody.create)
+   at: godot::KartBody::get_bump_cooldown (src\kart\kart_body.cpp:1330)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/unit/kart/kart_contact_local_test.gd:647)
+       [1] refuses (res://tests/unit/race/race_suite_base.gd:27)
+       [2] test_unbuilt_body_refuses_the_contact_accessors (res://tests/unit/kart/kart_contact_local_test.gd:647)
+       [3] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [4] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [5] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [6] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [7] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [8] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [9] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:24)
+       [10] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [11] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:38)
+       [12] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [13] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:31)
+       [14] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [15] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [16] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [17] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [18] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [19] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+  res://tests/unit/kart/kart_contact_local_test.gd > test_unbuilt_body_refuses_the_contact_accessors PASSED 8ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_three_kart_chain_knocks_follow_the_pre_contact_formula STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_three_kart_chain_knocks_follow_the_pre_contact_formula PASSED 20ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_permuted_slots_give_the_same_physical_outcome STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_permuted_slots_give_the_same_physical_outcome PASSED 30ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_cooldown_blocks_at_tick_17_and_clears_at_tick_18 STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_cooldown_blocks_at_tick_17_and_clears_at_tick_18 PASSED 19ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_pending_push_cannot_pass_a_wall STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_pending_push_cannot_pass_a_wall PASSED 16ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_oblique_knock_into_a_wall_keeps_its_along_wall_part STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_oblique_knock_into_a_wall_keeps_its_along_wall_part PASSED 16ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_outward_knock_at_a_wall_is_untouched STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_outward_knock_at_a_wall_is_untouched PASSED 14ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_vertical_gate_mirror_tall_gate_on_the_higher_slot STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_vertical_gate_mirror_tall_gate_on_the_higher_slot PASSED 15ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bike_head_on_knock_caps_at_22 STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bike_head_on_knock_caps_at_22 PASSED 14ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_two_bumps_exceed_the_cap_only_together STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_two_bumps_exceed_the_cap_only_together PASSED 25ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_windowed_candidate_count_is_exact STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_windowed_candidate_count_is_exact PASSED 36ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_permuted_pack_finds_the_same_contacts STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_debug_cull_permuted_pack_finds_the_same_contacts PASSED 111ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_knock_counts_in_the_closing_speed STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_knock_counts_in_the_closing_speed PASSED 20ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_airborne_kart_ignores_its_stale_support_velocity STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_airborne_kart_ignores_its_stale_support_velocity PASSED 16ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_held_kart_is_skipped STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_held_kart_is_skipped PASSED 14ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_separating_pair_is_pushed_but_not_bumped STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_separating_pair_is_pushed_but_not_bumped PASSED 15ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_each_kart_uses_its_own_full_impact_speed STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_each_kart_uses_its_own_full_impact_speed PASSED 11ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_crossing_segments_fall_back_to_the_centres_offset STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_crossing_segments_fall_back_to_the_centres_offset PASSED 16ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_coincident_centres_fall_back_to_the_right_axis STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_coincident_centres_fall_back_to_the_right_axis PASSED 13ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bump_ranges_are_refused_with_the_key_name STARTED
+  res://tests/unit/kart/kart_contact_local_test.gd > test_bump_ranges_are_refused_with_the_key_name PASSED 27ms
+
+  res://tests/unit/kart/kart_contact_local_test.gd > test_contact_stage_p95_for_12_karts_is_within_budget STARTED
+CONTACT_STAGE_USEC p50=2.90 p95=2.90 max=4.50 ticks=300 karts=12
+  res://tests/unit/kart/kart_contact_local_test.gd > test_contact_stage_p95_for_12_karts_is_within_budget PASSED 45ms
+
+Statistics: 42 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 3s 164ms
+
+
+Overall Summary: 42 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (42/42)
+Total execution time: 3s 164ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2314/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2314/index.html
+Exit code: 0
+Run dispose test resources

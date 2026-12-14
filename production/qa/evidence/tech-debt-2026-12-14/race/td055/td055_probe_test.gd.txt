@@ -1,0 +1,65 @@
+extends GdUnitTestSuite
+## TD-055 probe (temporary, not committed): slot 0's CourseProgress gate/link per tick along the secret_passage scripted lap.
+const Suite = preload("res://tests/integration/race/castle_laps_respawn_test.gd")
+const _Autopilot = preload("res://tests/integration/race/race_autopilot.gd")
+
+func test_td055_probe_secret_passage_gates(timeout := 600000) -> void:
+	var race := RaceMain.new()
+	var roles := PackedInt32Array()
+	for i in 12:
+		roles.append(RaceLayout.ROLE_LOCAL if i < 1 else RaceLayout.ROLE_BOT)
+	assert_str(race.setup_race(&"castle_circuit", false, roles, 50)).is_empty()
+	var course: CourseData = race.loaded.course
+	var b: int = -1
+	for i in course.route_count():
+		if course.route_at(i).id == &"secret_passage":
+			b = i
+	var main_chain := {}
+	var g := 0
+	while not main_chain.has(g):
+		main_chain[g] = true
+		g = course.gate_next[course.gate_next_start[g]]
+	var off_main := PackedInt32Array()
+	for k in course.gate_s.size():
+		if not main_chain.has(k):
+			off_main.append(k)
+	print("TD055 gates=%d main_chain=%d off_main=%s" % [course.gate_s.size(), main_chain.size(), off_main])
+	for k in off_main:
+		print("TD055 off_main gate %d s %.3f next %s" % [k, course.gate_s[k], course.gate_next.slice(course.gate_next_start[k], course.gate_next_start[k + 1] if k + 1 < course.gate_next_start.size() else course.gate_next.size())])
+	var cfg: Dictionary = Suite.BRANCH_LINES[&"secret_passage"]
+	var line: PackedVector3Array = _Autopilot.line_through(course, PackedInt32Array([b]))
+	var p: Dictionary = _Autopilot.profile(&"castle_circuit").duplicate()
+	p.merge({"look_ahead": cfg["look_ahead"]}, true)
+	var pilot = _Autopilot.new(course, race.registry.slots_with_role(RaceLayout.ROLE_LOCAL), p, line, true)
+	race.input_source = pilot.fill.bind(race)
+	var main: CourseRoute = course.main_route()
+	var rt: CourseRoute = course.route_at(b)
+	var fork: int = roundi(rt.fork_along / main.spacing)
+	pilot.speed_cap.resize(line.size())
+	pilot.speed_cap.fill(0.0)
+	for i in range(maxi(0, fork - Suite.CAP_LEAD), fork + 1 + rt.pos.size()):
+		pilot.speed_cap[i] = cfg["cap"]
+	print("TD055 route=%d fork_along=%.3f merge_along=%s pos=%d" % [b, rt.fork_along, rt.get("merge_along"), rt.pos.size()])
+	race.run_tick(0)
+	var tick := 1
+	var used := {}
+	var last := ""
+	while tick < 9000 and race.sim.progress_lap(0) < 2:
+		race.run_tick(tick)
+		var cp: CourseProgress = race.sim.debug_course_progress(0)
+		var row := "gate=%d link=%d" % [cp.get_gate(), cp.get_link()]
+		used[cp.get_gate()] = true
+		var pos: Vector3 = race.sim.snapshot_position(0)
+		var near_mid: float = pos.distance_to(rt.pos[rt.pos.size() / 2])
+		if row != last or tick % 30 == 0:
+			print("TD055 tick %d %s lap=%d dist=%.3f pos=%s to_passage_mid=%.2f" % [tick, row, race.sim.progress_lap(0), race.sim.progress_distance(0), pos, near_mid])
+		last = row
+		tick += 1
+	var hit := PackedInt32Array()
+	for k in off_main:
+		if used.has(k):
+			hit.append(k)
+	print("TD055 RESULT ticks=%d off_main_gates_used=%s" % [tick, hit])
+	race.input_source = Callable()
+	race.dispose_race()
+	race.free()

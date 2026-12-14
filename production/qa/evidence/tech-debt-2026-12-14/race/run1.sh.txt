@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# TD race batch 1 (one godot.lock hold): parse check, TD-038 pass + '>=' mutant, TD-046 suite, TD-047 planted sha, TD-055 probe.
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad; L=$S/godot.lock; O=$S/td/race/out; mkdir -p $O
+GODOT=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+BAKE=src/pipeline/track_checks_bake.gd; TICK=tests/integration/race/castle_race_tick_order_test.gd; PROBE=tests/integration/race/td055_probe_test.gd
+suite() { timeout 2400 "$GODOT" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://$1 --continue --ignoreHeadlessMode > $O/$2.txt 2>&1; echo "$2 exit=$? $(date +%T)" >> $O/exits.txt; }
+until mkdir $L 2>/dev/null; do sleep 5; done
+cp $BAKE $O/bake.orig; cp $TICK $O/tick.orig
+trap 'cp $O/bake.orig $BAKE; cp $O/tick.orig $TICK; rm -f $PROBE $PROBE.uid; rmdir $L 2>/dev/null' EXIT
+: > $O/exits.txt
+cp $S/td/race/td055_probe_test.gd $PROBE
+"$GODOT" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tests/unit/pipeline/import_check_i18_test.gd res://tests/unit/kart/kart_contact_local_test.gd res://$TICK res://$PROBE > $O/parse_check.txt 2>&1; echo "parse_check exit=$?" >> $O/exits.txt
+suite tests/unit/pipeline/import_check_i18_test.gd i18_pass
+suite tests/unit/kart/kart_contact_local_test.gd kart_contact_pass
+python - <<'PY'
+f='c:/writechoice/Claude-Code-Game-Studios/src/pipeline/track_checks_bake.gd'; s=open(f,'rb').read().decode('utf-8')
+a='if i18_vertex_turn_deg(main_line, i) > turn_deg:'; assert s.count(a)==1; open(f,'wb').write(s.replace(a,a.replace(' > ',' >= ')).encode('utf-8')); print('applied ge mutant')
+PY
+suite tests/unit/pipeline/import_check_i18_test.gd i18_mut_ge
+cp $O/bake.orig $BAKE; cmp -s $O/bake.orig $BAKE && echo "bake restored cmp OK" >> $O/exits.txt
+python - <<'PY'
+f='c:/writechoice/Claude-Code-Game-Studios/tests/integration/race/castle_race_tick_order_test.gd'; s=open(f,'rb').read().decode('utf-8')
+a='const PACKAGE_SHA256: String = "27ddd9de'; assert s.count(a)==1; open(f,'wb').write(s.replace(a,a.replace('"27ddd9de','"37ddd9de')).encode('utf-8')); print('planted sha')
+PY
+suite $TICK tick_planted_sha
+cp $O/tick.orig $TICK; cmp -s $O/tick.orig $TICK && echo "tick restored cmp OK" >> $O/exits.txt
+suite $PROBE td055_probe
+suite $TICK tick_pass
+echo "end $(date +%T)" >> $O/exits.txt

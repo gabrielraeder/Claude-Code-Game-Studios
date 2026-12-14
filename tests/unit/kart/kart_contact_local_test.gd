@@ -15,7 +15,7 @@ extends "res://tests/unit/race/race_suite_base.gd"
 ##   Broadphase (AC-25): test_window_is_4_7_with_a_cart_and_4_5_bikes_only,
 ##       test_debug_cull_finds_the_same_pairs_as_brute_force_over_12_karts, test_debug_cull_wraps_at_the_lap_end,
 ##       test_debug_cull_kart_with_invalid_progress_tests_against_all
-##   Shipped all pairs (story 050 review 2026-12-13, no broadphase call): test_shipped_contact_tests_all_6_pairs_across_the_lap_end,
+##   Shipped all pairs (story 050 review 2026-12-13, no broadphase call): test_shipped_contact_tests_every_pair_across_the_lap_end,
 ##       test_shipped_contact_hits_a_touching_pair_with_invalid_progress
 ##   Pending push is swept next tick, not written: test_pending_push_moves_the_kart_on_the_next_tick_only
 ##   Bump cooldown gates the speed loss, max-merge on local contacts (story 023): test_second_bump_inside_cooldown_adds_knock_but_no_speed_loss
@@ -453,7 +453,7 @@ func test_debug_cull_kart_with_invalid_progress_tests_against_all(do_skip := not
 
 ## Story 050 review (LP F2 / QL G1, 2026-12-13): the shipped default, no broadphase call. Course distances 99, 1 (across the
 ## line of a 100 m lap), NaN and 50; slots 0 and 1 touch, the others are far in the world.
-func test_shipped_contact_tests_all_6_pairs_across_the_lap_end(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_lap_length"), skip_reason := NO_SEAMS) -> void:
+func test_shipped_contact_tests_every_pair_across_the_lap_end(do_skip := not ClassDB.class_has_method(&"RaceSim", &"debug_set_lap_length"), skip_reason := NO_SEAMS) -> void:
 	# Arrange
 	var sim: RaceSim = _make(PackedInt32Array([0, 0, 0, 0]), [KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH, KartDataLoader.CART_PATH])
 	sim.debug_set_lap_length(LAP_LENGTH)

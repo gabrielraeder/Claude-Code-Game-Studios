@@ -592,3 +592,72 @@ func test_edge_sample_on_the_road_outside_its_sector_still_fails() -> void:
 	assert_str(Checks.verdict(r)).is_equal(Checks.FAIL)
 	assert_int(_count(r, Checks.FAIL, "route main line right")).is_equal(_count(before, Checks.FAIL, "route main line right"))
 	assert_str(String(r[Checks.FAIL][0])).contains("[I18 total: 0 edge samples off the road not tested for (a); 0 main steps skipped")
+
+# --- TD-038 (story 069 reviewer suggestions) -------------------------------------------------------------------
+
+## Polygon sides whose every vertex turns more than the shipped 45 deg but whose metric still FAILs with the corner window
+## (51.4 and 60 deg; ADR-0005 note 0099dd13, story 069 deviation): a characterization, so a change that makes them pass
+## (or stop being windowed) is seen.
+const STILL_FAILING_SIDES: Array[int] = [7, 6]
+## How far (deg) the measured turn of the hand-built 45 deg vertex may sit from 45 (float32 points; measured 1.3e-6).
+const TURN_EPS: float = 1e-4
+
+
+## The rule is "turn MORE than sector_corner_turn_deg": a vertex turning exactly the threshold gets no window (a `>=`
+## mutant windows it), and a threshold a hair under it does. The vertex at (100, 0) turns from +x to the +x+z diagonal;
+## its measured turn is used as the threshold, so the boundary is exact whatever the float rounding of 45 (it measures
+## 45.0000013 deg: the float32 points put an authored "45" a hair over the shipped value, so such a vertex IS windowed).
+func test_vertex_turning_exactly_the_threshold_gets_no_corner_window() -> void:
+	# Arrange
+	var y: float = BF.ROAD_Y
+	var pts := PackedVector3Array([Vector3(0.0, y, 0.0), Vector3(100.0, y, 0.0), Vector3(200.0, y, 100.0), Vector3(0.0, y, 100.0)])
+	var turn: float = Bake.i18_vertex_turn_deg(pts, 1)
+	var at_vertex := func(ws: PackedVector3Array) -> int:
+		return Array(ws).filter(func(w: Vector3) -> bool: return w.x == 100.0 and w.y == 0.0).size()
+	# Act
+	var at: PackedVector3Array = Bake.i18_corner_windows(pts, null, turn)
+	var under: PackedVector3Array = Bake.i18_corner_windows(pts, null, turn - 1e-6)
+	var shipped: float = (_ctx()[Checks.CTX_LIMITS] as Limits).sector_corner_turn_deg
+	print("I18 TD038 exact turn %.17f shipped %s windows at=%d under=%d" % [turn, shipped, at_vertex.call(at), at_vertex.call(under)])
+	# Assert
+	assert_float(turn).is_equal_approx(shipped, TURN_EPS)
+	assert_int(at_vertex.call(at)).override_failure_message("a vertex turning exactly %.17f deg got a window" % turn).is_equal(0)
+	assert_int(at_vertex.call(under)).is_equal(1)
+
+
+## Characterization: 51.4 and 60 deg regular polygons in their best measured layout (10 m legs + bisector gates) are
+## windowed at every vertex under the shipped threshold and still FAIL the metric; each metric FAIL line names its
+## Blender position, and that position lies within CORNER_FAIL_NEAR m of a polygon corner (the FAIL is the corner's:
+## measured 9.5..10.0 m, the 10 m leg gates either side of each windowed vertex, 2026-12-14).
+const CORNER_FAIL_NEAR: float = 10.5
+
+
+func test_turns_of_51_and_60_deg_still_fail_the_metric_with_the_corner_window() -> void:
+	var shipped: float = (_ctx()[Checks.CTX_LIMITS] as Limits).sector_corner_turn_deg
+	for sides: int in STILL_FAILING_SIDES:
+		# Arrange
+		var rad: float = SQUARE_HALF / sin(PI / sides)
+		var corners := PackedVector3Array()
+		for k in sides:
+			var ang: float = PI / sides + TAU * k / sides
+			corners.append(Vector3(rad * cos(ang), BF.ROAD_Y, rad * sin(ang)))
+		# Act
+		var on: Dictionary = _check_road(_polygon(sides, 10.0, true), shipped)
+		_show("td038 sides %d window on" % sides, on)
+		# Assert
+		assert_float(360.0 / sides).is_greater(shipped)
+		var metric: Array = (on[Checks.FAIL] as Array).filter(func(m: String) -> bool: return m.contains("outside [0.9, 1.1]"))
+		assert_int(metric.size()).override_failure_message("%d sides: no metric FAIL with the window" % sides).is_greater(0)
+		var text: String = String(on[Checks.FAIL][0]) if not (on[Checks.FAIL] as Array).is_empty() else String(on[Checks.PASS])
+		assert_str(text).contains("in %d sharp-corner windows (turn over %s deg)" % [sides, shipped])
+		for m: String in metric:
+			assert_str(m).contains("route main line centre at (")
+			var xyz: PackedStringArray = m.get_slice(" at (", 1).get_slice(") (Blender)", 0).split(", ")
+			assert_int(xyz.size()).is_equal(3)
+			# Blender (x, y, z) is Godot (x, -z, y).
+			var p := Vector3(float(xyz[0]), float(xyz[2]), -float(xyz[1]))
+			var near: float = INF
+			for c: Vector3 in corners:
+				near = minf(near, Vector2(p.x - c.x, p.z - c.z).length())
+			print("I18 TD038 sides %d metric FAIL %.3f m from the nearest corner: %s" % [sides, near, m])
+			assert_float(near).override_failure_message("%d sides: metric FAIL %.3f m from every corner: %s" % [sides, near, m]).is_less_equal(CORNER_FAIL_NEAR)
