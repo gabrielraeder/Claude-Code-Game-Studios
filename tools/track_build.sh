@@ -28,11 +28,12 @@
 #      package in a separate headless Godot through TrackLoader.load_track, unmirrored and mirrored. The build
 #      passes only when its one anchored "TRACK_LOAD RESULT PASS" line is there and it exits 0; otherwise
 #      "package does not load (<the loader's reason>)". Its output, and its exit code, go to <track_id>.load.log.
-#   Time limit (TD-049): steps 3 (--import) and 5 (load) share one limit, TRACK_BUILD_TIMEOUT seconds from the start
-#      of the --import (no GNU timeout: Git Bash on Windows may not have it; run_limited polls the child and stops it,
+#   Time limit (TD-049, TD-058): the export (Blender), preset, --import and load steps share one limit,
+#      TRACK_BUILD_TIMEOUT seconds from the start of the first of them that runs (the export, or the preset with
+#      --skip-export) (no GNU timeout: Git Bash on Windows may not have it; run_limited polls the child and stops it,
 #      its whole Windows process tree through taskkill where there is one). A step still running at the limit fails
-#      the build: "the <--import|load> step hit the time limit of N s (TRACK_BUILD_TIMEOUT; log ...)", and its log
-#      ends with "TRACK_BUILD <step> stopped at the time limit of N s".
+#      the build: "the <export|preset|--import|load> step hit the time limit of N s (TRACK_BUILD_TIMEOUT; log ...)",
+#      and its log ends with "TRACK_BUILD <step> stopped at the time limit of N s".
 # Output: exactly one line on stdout, "TRACK_BUILD RESULT PASS <track_id>: <the TRACK_IMPORT RESULT line>; loads
 # unmirrored and mirrored" or "TRACK_BUILD RESULT FAIL <track_id>: <reason>" (it names the log). Full logs go to
 # <log dir>/<track_id>.*.log.
@@ -40,7 +41,7 @@
 # Environment (defaults in brackets): GODOT [C:/Godot/Godot_v4.8-beta3_win64_console.exe], BLENDER
 # [C:/Program Files/Blender Foundation/Blender 5.3/blender.exe], TRACK_PROJECT [this repository], TRACK_BLEND_DIR
 # [<project>/art_src/tracks], TRACK_BUILD_LOGS [<project>/.godot/track_build], TRACK_BUILD_TIMEOUT [1200] (seconds
-# for --import and load together; a whole number above 0, else exit 2).
+# for export, preset, --import and load together; a whole number above 0, else exit 2).
 # The mesh track_check (ADR-0005 section 7, story 023) is not run yet: it does not exist.
 set -u
 
@@ -65,14 +66,15 @@ if ! [[ "$ID" =~ ^[a-z0-9_]+$ ]]; then echo "TRACK_BUILD RESULT FAIL $ID: a trac
 
 fail() { echo "TRACK_BUILD RESULT FAIL $ID: $1"; exit 1; }
 
-# The --import and load steps' shared time limit in seconds (TD-049): a tool default, not game tuning. Castle's whole
-# build (Blender aside) takes minutes; the limit only has to end a hang.
+# The export, preset, --import and load steps' shared time limit in seconds (TD-049, TD-058): a tool default, not
+# game tuning. Castle's whole build, Blender export included, takes about a minute (story 042 run of record,
+# 2026-12-14); the limit only has to end a hang.
 DEFAULT_TIMEOUT_S=1200
 LIMIT_S=${TRACK_BUILD_TIMEOUT:-$DEFAULT_TIMEOUT_S}
 if ! [[ "$LIMIT_S" =~ ^[0-9]+$ ]] || [ "$LIMIT_S" -eq 0 ]; then
 	echo "TRACK_BUILD RESULT FAIL $ID: TRACK_BUILD_TIMEOUT is '$LIMIT_S', need a whole number of seconds above 0"; exit 2
 fi
-DEADLINE=""  # SECONDS value after which a step is stopped; set when the --import starts
+DEADLINE=""  # SECONDS value after which a step is stopped; set by the first run_limited
 # Poll interval of run_limited, seconds.
 POLL_S=0.25
 # kill_tree <pid>: stops a child this script started, with its Windows process tree when it has one (the console
@@ -85,9 +87,11 @@ kill_tree() {
 	wait "$1" 2> /dev/null
 }
 # run_limited <step> <log> <command...>: runs the command with stdout and stderr to <log> until it exits (STEP_RC is
-# its exit code) or SECONDS passes DEADLINE, which stops it and fails the build naming <step>.
+# its exit code) or SECONDS passes DEADLINE, which stops it and fails the build naming <step>. The first call sets
+# DEADLINE (LIMIT_S from now); later calls share it.
 run_limited() {
 	local step=$1 log=$2; shift 2
+	[ -n "$DEADLINE" ] || DEADLINE=$((SECONDS + LIMIT_S))
 	"$@" > "$log" 2>&1 &
 	local pid=$!
 	while kill -0 "$pid" 2> /dev/null; do
@@ -114,8 +118,8 @@ if [ "$SKIP_EXPORT" -eq 0 ]; then
 	[ -f "$BLEND" ] || fail "no $BLEND (export step)"
 	[ -f "$BLENDER" ] || fail "Blender not found at $BLENDER (set BLENDER)"
 	mkdir -p "$(dirname "$GLB")" || fail "cannot create $(dirname "$GLB")"
-	"$BLENDER" --background --factory-startup --python-exit-code 1 "$BLEND" --python "$PROJECT/tools/blender/export_track.py" -- --out "$GLB" > "$L.export.log" 2>&1
-	rc=$?
+	run_limited export "$L.export.log" "$BLENDER" --background --factory-startup --python-exit-code 1 "$BLEND" --python "$PROJECT/tools/blender/export_track.py" -- --out "$GLB"
+	rc=$STEP_RC
 	last=$(tr -d '\r' < "$L.export.log" | grep -E '^(EXPORT_TRACK|EXPORTED) ' | tail -n 1)  # the exporter's own last line: Blender's stderr interleaves
 	[ $rc -eq 0 ] || fail "export exited $rc: $(tr -d '\r' < "$L.export.log" | grep -E '^EXPORT_TRACK RESULT' | tail -n 1) (log $L.export.log)"
 	case "$last" in EXPORTED\ *) ;; *) fail "export wrote no EXPORTED line (log $L.export.log)" ;; esac
@@ -124,7 +128,7 @@ fi
 [ -f "$GODOT" ] || fail "Godot not found at $GODOT (set GODOT)"
 
 # 2. preset
-"$GODOT" --headless --path "$PROJECT" -s res://tools/track_import_preset.gd -- --track="$ID" > "$L.preset.log" 2>&1
+run_limited preset "$L.preset.log" "$GODOT" --headless --path "$PROJECT" -s res://tools/track_import_preset.gd -- --track="$ID"
 grep -q '^TRACK_PRESET WRITTEN' <(tr -d '\r' < "$L.preset.log") || fail "preset not written: $(tr -d '\r' < "$L.preset.log" | grep -E '^TRACK_PRESET' | tail -n 1) (log $L.preset.log)"
 
 # 3. forced reimport
@@ -145,7 +149,6 @@ for c in "$PROJECT"/.godot/editor/filesystem_cache*; do
 	force_rm "$c" >> "$L.force.log" 2>&1 || fail "could not delete $c (log $L.force.log)"
 done
 [ "$caches" -gt 0 ] || echo "absent $PROJECT/.godot/editor/filesystem_cache*" >> "$L.force.log"
-DEADLINE=$((SECONDS + LIMIT_S))
 run_limited --import "$L.import.log" "$GODOT" --headless --path "$PROJECT" --import
 rc=$STEP_RC
 echo "TRACK_BUILD --import exit code $rc" >> "$L.import.log"

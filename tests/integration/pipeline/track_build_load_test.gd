@@ -15,6 +15,8 @@ extends GdUnitTestSuite
 ##   TD-049 time limit     test_td049_a_hung_import_hits_the_time_limit_and_names_the_step,
 ##                         test_td049_a_hung_load_hits_the_time_limit_and_names_the_step,
 ##                         test_td049_a_bad_time_limit_is_bad_usage (stand-in Godot that sleeps)
+##   TD-058 time limit     test_td058_a_hung_export_hits_the_time_limit_and_names_the_step (stand-in Blender that sleeps),
+##                         test_td058_a_hung_preset_hits_the_time_limit_and_names_the_step (stand-in Godot that sleeps)
 ##   TD-050 mirror sample  test_td050_the_check_refuses_a_mirrored_flag_over_unmirrored_geometry (in process; the
 ##                         good-package AC1 test checks the sampled vertex on the mirrored OK line)
 ##   AC3 Real tracks       test_ac3_retained_real_runs_match_the_current_script_and_the_real_packages_load_both_ways:
@@ -50,7 +52,7 @@ const LOADS_SUFFIX: String = "; loads unmirrored and mirrored"
 ## Environment the stand-in Godot reads (beside the script's own: GODOT, TRACK_PROJECT, TRACK_BUILD_LOGS).
 const ENVS: PackedStringArray = ["GODOT", "TRACK_PROJECT", "TRACK_BLEND_DIR", "TRACK_BUILD_LOGS", "FAKE_IMPORT_OUT",
 		"FAKE_LOAD_OUT", "FAKE_LOAD_RC", "FAKE_LOAD_ROOT", "REAL_GODOT", "REAL_PROJECT", "FAKE_HANG", "FAKE_HANG_S",
-		"TRACK_BUILD_TIMEOUT"]
+		"TRACK_BUILD_TIMEOUT", "BLENDER"]
 ## TD-049: the stand-in's hang (s) and the build's time limit (s) in the hang tests; the build must return well
 ## before the hang would have ended.
 const HANG_S: int = 60
@@ -58,7 +60,8 @@ const LIMIT_S: int = 2
 const REAL_DIR: String = "res://production/qa/evidence/core-rebuild-story-071/real"
 ## The stand-in Godot. --import: the canned import output. A run of tools/track_load_check.gd: the canned load
 ## output and code when FAKE_LOAD_OUT is set, else this Godot on this project with --root=FAKE_LOAD_ROOT. Any
-## other run is the preset step. FAKE_HANG=import|load: that run first sleeps FAKE_HANG_S seconds (TD-049).
+## other run is the preset step. FAKE_HANG=import|load|preset: that run first sleeps FAKE_HANG_S seconds (TD-049,
+## TD-058).
 const FAKE_GODOT: String = """#!/usr/bin/env bash
 t=""; load=0
 for a in "$@"; do
@@ -68,11 +71,23 @@ for a in "$@"; do
 		res://tools/track_load_check.gd) load=1 ;;
 	esac
 done
-if [ "$load" -eq 0 ]; then echo "TRACK_PRESET WRITTEN stand-in"; exit 0; fi
+if [ "$load" -eq 0 ]; then
+	if [ "${FAKE_HANG:-}" = preset ]; then sleep "$FAKE_HANG_S"; fi
+	echo "TRACK_PRESET WRITTEN stand-in"; exit 0
+fi
 if [ "${FAKE_HANG:-}" = load ]; then sleep "$FAKE_HANG_S"; fi
 if [ -n "${FAKE_LOAD_OUT:-}" ]; then cat "$FAKE_LOAD_OUT"; exit "${FAKE_LOAD_RC:-0}"; fi
 exec "$REAL_GODOT" --headless --path "$REAL_PROJECT" -s res://tools/track_load_check.gd -- --track="$t" --root="$FAKE_LOAD_ROOT"
 """
+## TD-058: the stand-in Blender of the export hang test. FAKE_HANG=export: it first sleeps FAKE_HANG_S seconds; it
+## never prints an EXPORTED line, so an export that is not stopped at the limit fails with another reason.
+const FAKE_BLENDER: String = """#!/usr/bin/env bash
+if [ "${FAKE_HANG:-}" = export ]; then sleep "$FAKE_HANG_S"; fi
+echo "EXPORT_TRACK RESULT FAIL 1 fail(s)"; exit 1
+"""
+## TD-049, TD-058: FAKE_HANG value -> [the step name in the FAIL line, the log file suffix].
+const HANG_STEPS: Dictionary = {"export": ["export", ".export.log"], "preset": ["preset", ".preset.log"],
+		"import": ["--import", ".import.log"], "load": ["load", ".load.log"]}
 
 var _scratch: String = "user://story071_%d" % OS.get_process_id()
 var _case: int = 0
@@ -171,15 +186,19 @@ func _build_project(root: String, load_out: String = "", load_rc: int = 0) -> St
 	return project
 
 
-## Runs track_build.sh test_track --skip-export on the scratch project; returns {code, lines, log (the load log)}.
-func _run_build(project: String) -> Dictionary:
+## Runs track_build.sh test_track on the scratch project, with --skip-export unless [param skip_export] is false;
+## returns {code, lines, log (the load log)}.
+func _run_build(project: String, skip_export: bool = true) -> Dictionary:
 	if OS.get_environment("TRACK_PROJECT") != project:
 		fail("TRACK_PROJECT is not the scratch project: the script would run on the repository")
 		return {"code": -1, "lines": PackedStringArray(), "log": ""}
 	assert_str(Tools.console_godot()).is_not_empty()
 	if Tools.console_godot().is_empty():
 		return {"code": -1, "lines": PackedStringArray(), "log": "", "log_path": ""}  # the assert above failed the test
-	var r: Dictionary = Tools.run(Tools.git_bash(), [ProjectSettings.globalize_path(TRACK_BUILD), TF.TRACK_ID, "--skip-export"], SCRIPT_TIMEOUT_MS)
+	var args: PackedStringArray = [ProjectSettings.globalize_path(TRACK_BUILD), TF.TRACK_ID]
+	if skip_export:
+		args.append("--skip-export")
+	var r: Dictionary = Tools.run(Tools.git_bash(), args, SCRIPT_TIMEOUT_MS)
 	assert_bool(r["timed_out"]).override_failure_message(str(r["error"])).is_false()
 	var log_path: String = project.path_join("logs").path_join(TF.TRACK_ID + ".load.log")
 	# CR stripped: Godot's own output in the log is CRLF on Windows.
@@ -309,12 +328,22 @@ func test_ac2_the_check_exits_2_on_bad_usage() -> void:
 ## TD-049: a hung --import is stopped at TRACK_BUILD_TIMEOUT; the FAIL line names the step and the build returns
 ## long before the stand-in's hang ends.
 func test_td049_a_hung_import_hits_the_time_limit_and_names_the_step() -> void:
-	_assert_hang_stopped("import", "--import")
+	_assert_hang_stopped("import")
 
 
 ## TD-049: the load step shares the limit and is stopped the same way.
 func test_td049_a_hung_load_hits_the_time_limit_and_names_the_step() -> void:
-	_assert_hang_stopped("load", "load")
+	_assert_hang_stopped("load")
+
+
+## TD-058: a hung Blender export is stopped the same way (the limit starts with the export).
+func test_td058_a_hung_export_hits_the_time_limit_and_names_the_step() -> void:
+	_assert_hang_stopped("export")
+
+
+## TD-058: a hung preset run is stopped the same way (with --skip-export the limit starts with the preset).
+func test_td058_a_hung_preset_hits_the_time_limit_and_names_the_step() -> void:
+	_assert_hang_stopped("preset")
 
 
 ## TD-049: a time limit that is not a whole number of seconds above 0 is bad usage (exit 2), before any step runs.
@@ -326,19 +355,31 @@ func test_td049_a_bad_time_limit_is_bad_usage() -> void:
 		assert_str(line).is_equal("TRACK_BUILD RESULT FAIL %s: TRACK_BUILD_TIMEOUT is '%s', need a whole number of seconds above 0" % [TF.TRACK_ID, bad])
 
 
-## A build whose [param hang] run (import or load) sleeps HANG_S under a LIMIT_S limit fails naming [param step].
-func _assert_hang_stopped(hang: String, step: String) -> void:
+## A build whose [param hang] run (a HANG_STEPS key) sleeps HANG_S under a LIMIT_S limit fails naming its step.
+## The export hang runs the export step (a stand-in Blender and an empty placeholder <id>.blend in the scratch
+## project); the others use --skip-export.
+func _assert_hang_stopped(hang: String) -> void:
 	# Arrange: a canned load PASS (the hang, not the load, must decide), the stand-in hanging in one step
+	var step: String = str(HANG_STEPS[hang][0])
 	var project: String = _build_project(_scratch, "TRACK_LOAD RESULT PASS %s: loads unmirrored and mirrored\n" % TF.TRACK_ID)
+	var with_export: bool = hang == "export"
+	if with_export:
+		var blends: String = project.path_join("blends")
+		DirAccess.make_dir_recursive_absolute(blends)
+		_write(blends.path_join(TF.TRACK_ID + ".blend"), PackedByteArray())
+		var blender: String = project.path_join("fake_blender.sh")
+		_write(blender, FAKE_BLENDER.to_utf8_buffer())
+		OS.set_environment("BLENDER", blender)
+		OS.set_environment("TRACK_BLEND_DIR", blends)
 	OS.set_environment("FAKE_HANG", hang)
 	OS.set_environment("FAKE_HANG_S", str(HANG_S))
 	OS.set_environment("TRACK_BUILD_TIMEOUT", str(LIMIT_S))
 	# Act
 	var started_ms: int = Time.get_ticks_msec()
-	var r: Dictionary = _run_build(project)
+	var r: Dictionary = _run_build(project, not with_export)
 	var elapsed_ms: int = Time.get_ticks_msec() - started_ms
 	# Assert
-	var log_path: String = project.path_join("logs").path_join(TF.TRACK_ID + (".import.log" if hang == "import" else ".load.log"))
+	var log_path: String = project.path_join("logs").path_join(TF.TRACK_ID + str(HANG_STEPS[hang][1]))
 	var line: String = _one_line(r, 1)
 	assert_str(line).is_equal("TRACK_BUILD RESULT FAIL %s: the %s step hit the time limit of %d s (TRACK_BUILD_TIMEOUT; log %s)" % [TF.TRACK_ID, step, LIMIT_S, log_path])
 	assert_int(elapsed_ms).override_failure_message("the build took %d ms: the hung step was not stopped at the limit" % elapsed_ms).is_less(HANG_S * 500)
