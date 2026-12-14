@@ -196,14 +196,23 @@ func test_config_pack_native_pins_keys_order_and_types() -> void:
 
 
 func test_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native() -> void:
-	# Arrange: the defaults pass both checks.
+	# Arrange: the defaults pass both checks, and so does the upper bound itself (owner, story 070 close, 2026-12-14:
+	# finite, > 0 and <= 0.01 m). 0.01 is the boundary under test, written out so a changed constant fails here.
 	var good := KartPhysicsConfig.new()
 	assert_str(good.layout_error()).is_empty()
 	assert_str(KartDataCheck.validate_config(good.pack_native())).is_empty()
-	for bad: float in [0.0, -0.001, NAN, INF, -INF]:
+	assert_float(KartPhysicsConfig.MAX_GROUND_RAY_RETRY_OFFSET_M).is_equal(0.01)
+	var at_bound := KartPhysicsConfig.new()
+	at_bound.ground_ray_retry_offset_m = 0.01
+	assert_str(at_bound.layout_error()).override_failure_message("GDScript layout_error refuses the bound 0.01").is_empty()
+	assert_str(KartDataCheck.validate_config(at_bound.pack_native())).override_failure_message("native validate_config refuses the bound 0.01").is_empty()
+	for bad: float in [0.0, -0.001, NAN, INF, -INF, 0.0100001, 0.011]:
 		var config := KartPhysicsConfig.new()
 		# Act
 		config.ground_ray_retry_offset_m = bad
 		# Assert: KartPhysicsConfig.layout_error and the native parse_config (KartDataCheck.validate_config) both name the key.
 		assert_str(config.layout_error()).override_failure_message("GDScript layout_error accepts %s" % bad).contains("ground_ray_retry_offset_m")
 		assert_str(KartDataCheck.validate_config(config.pack_native())).override_failure_message("native validate_config accepts %s" % bad).contains("ground_ray_retry_offset_m")
+		# Both messages state the full rule.
+		assert_str(config.layout_error()).contains("(must be finite, > 0 and <= 0.01)")
+		assert_str(KartDataCheck.validate_config(config.pack_native())).contains("(must be finite, > 0 and <= 0.01)")

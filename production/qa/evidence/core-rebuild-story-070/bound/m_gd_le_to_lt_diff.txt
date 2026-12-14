@@ -1,0 +1,10 @@
+--- /c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s070/bound/bak/kart_physics_config.gd	2026-12-14 11:48:22.015648600 -0300
++++ src/core/kart/kart_physics_config.gd	2026-12-14 11:49:37.341629400 -0300
+@@ -66,6 +66,6 @@
+ 	if not (bot_push_mult >= 0.0 and bot_push_mult <= 1.0):
+ 		return "bot_push_mult is %s (must be in [0, 1])" % bot_push_mult
+ 	if not (is_finite(ground_ray_retry_offset_m) and ground_ray_retry_offset_m > 0.0
+-			and ground_ray_retry_offset_m <= MAX_GROUND_RAY_RETRY_OFFSET_M):
++			and ground_ray_retry_offset_m < MAX_GROUND_RAY_RETRY_OFFSET_M):
+ 		return "ground_ray_retry_offset_m is %s (must be finite, > 0 and <= %s)" % [ground_ray_retry_offset_m, MAX_GROUND_RAY_RETRY_OFFSET_M]
+ 	return ""

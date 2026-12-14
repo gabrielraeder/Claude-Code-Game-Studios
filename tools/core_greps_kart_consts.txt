@@ -51,6 +51,7 @@ HIT_PROFILE_COUNT              # light, medium, heavy; vehicle_params.h
 DRIFT_TIER_COUNT               # Driving and Drift GDD 7 tier count; vehicle_params.h
 START_BOOST_COUNT              # start boost entries; vehicle_params.h
 MAX_SLIDE_SWEEPS               # ADR-0002 sweep cap (asserted at load); vehicle_params.h
+MAX_GROUND_RAY_RETRY_OFFSET_M  # retry offset format limit, 0.01 m (owner, story 070 close 2026-12-14); vehicle_params.h
 
 # --- event bits (bit flags of KartBody events) ---
 EV_TOOK_OFF                    # event bit; kart_body.h

@@ -1,0 +1,21 @@
+# Story 070 follow-up (owner answer 2026-12-14): ground_ray_retry_offset_m <= 0.01 m. Four mutants, applied one at a time inside one
+# godot.lock hold by run.sh.txt, each restored from a pre-mutant backup before the next (native: rebuilt after each apply and after
+# the restore). Suite: res://tests/unit/kart/kart_types_and_pack_native_test.gd. Test that kills each one:
+# test_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native (name kept: the story 070 README cites it).
+
+M-GD-1  bound removed (GDScript)   src/core/kart/kart_physics_config.gd   "and ground_ray_retry_offset_m <= MAX_GROUND_RAY_RETRY_OFFSET_M" dropped
+        KILLED: 4 failures, "GDScript layout_error accepts 0.0100001" / "... accepts 0.011" (line 214) and the rule text (line 217)
+        diff m_gd_bound_removed_diff.txt, run m_gd_bound_removed_run.txt (exit 100)
+M-GD-2  <= turned to < (GDScript)  same line, "<=" -> "<"
+        KILLED: 1 failure, "GDScript layout_error refuses the bound 0.01" (line 207)
+        diff m_gd_le_to_lt_diff.txt, run m_gd_le_to_lt_run.txt (exit 100)
+M-N-1   bound removed (native)     native/src/kart/vehicle_params.cpp parse_config "&& out.ground_ray_retry_offset_m <= MAX_GROUND_RAY_RETRY_OFFSET_M" dropped
+        KILLED: 4 failures, "native validate_config accepts 0.0100001" / "... accepts 0.011" (line 215) and the rule text (line 218)
+        diff m_native_bound_removed_diff.txt, build m_native_bound_removed_build.txt (exit 0), run m_native_bound_removed_run.txt (exit 100)
+M-N-2   <= turned to < (native)    same condition, "<=" -> "<"
+        KILLED: 1 failure, "native validate_config refuses the bound 0.01" (line 208)
+        diff m_native_le_to_lt_diff.txt, build m_native_le_to_lt_build.txt (exit 0), run m_native_le_to_lt_run.txt (exit 100)
+
+Restore: restore_check.txt (both sources byte-identical to the pre-mutant backups), build_native_restored.txt (exit 0),
+build_native_check_after.txt (exit 0), suite_restored_after.txt (exit 0, 11/11). The suite also passed before the mutants
+(suite_restored_before.txt).

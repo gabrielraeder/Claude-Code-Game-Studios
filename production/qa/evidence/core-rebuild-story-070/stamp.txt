@@ -39,12 +39,12 @@ Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/mutation/m2
 Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/gates/unit.txt 4abd25e01ef99e30182830706c7318f33dd32ab8
 Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/gates/regression.txt 2a0ddff6cf1d981357dfff0eb8b73593012e1bbd
 Reviewed-Content-Hash: tests/unit/kart/kart_body_ground_ray_retry_test.gd f9278a4aa2a5638c04e4f73987b60a65ed3df848
-Reviewed-Content-Hash: tests/unit/kart/kart_types_and_pack_native_test.gd 29689c7e42a2ffea8556230b72a038e7981d5e14
-Reviewed-Content-Hash: src/core/kart/kart_physics_config.gd 1810471fc683c76ec62bf884aa15c7e4b4d7719d
+Reviewed-Content-Hash: tests/unit/kart/kart_types_and_pack_native_test.gd fe243c4ee600ee416e335e654f68fc2c17a39643
+Reviewed-Content-Hash: src/core/kart/kart_physics_config.gd efdf52441b6ba1491d1b289a65a5c4c705aae2de
 Reviewed-Content-Hash: assets/data/core/kart_physics.tres 5d116629e20f9558d67cc66b5dc88118e37b3930
-Reviewed-Content-Hash: native/src/kart/vehicle_params.h f23909b7a4563a7376cd2427c24db945f04f93fa
-Reviewed-Content-Hash: native/src/kart/vehicle_params.cpp 22361347effa20f6649965052ffa63d0e7ede094
-Reviewed-Content-Hash: tools/core_greps_kart_consts.txt 1a23c0da9307eab690b5dffac54abe23d90a0119
+Reviewed-Content-Hash: native/src/kart/vehicle_params.h 515192c36612b6cedf346b120dd8c5b738412e3e
+Reviewed-Content-Hash: native/src/kart/vehicle_params.cpp 19467646daf82d25e5955142b95304ef9e7d4f2b
+Reviewed-Content-Hash: tools/core_greps_kart_consts.txt 6b7f583149d7cb5a14e3d1c114089f89edb8bd85
 Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/ac3/fail_before_run.txt 1e9e2ac7b844aedbb353fe3cd5e90267fc985445
 Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/ac3/pass_after_run.txt 829af929c0364d5b70063782decec5f3202571d2
 Reviewed-Content-Hash: production/qa/evidence/core-rebuild-story-070/ac3/ddmin_result.txt 4de366fe3d716754edf4d4fd5425b62f20761d8f

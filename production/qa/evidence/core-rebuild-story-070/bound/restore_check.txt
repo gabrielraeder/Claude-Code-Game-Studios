@@ -1,0 +1,4 @@
+sources identical to pre-mutant backups
+ native/src/kart/vehicle_params.cpp   |  4 ++--
+ src/core/kart/kart_physics_config.gd | 17 +++++++++++++----
+ 2 files changed, 15 insertions(+), 6 deletions(-)

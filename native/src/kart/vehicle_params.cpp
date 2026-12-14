@@ -334,8 +334,8 @@ String parse_config(const Dictionary &p_packed, KartConfigParams *r_out) {
 	if (!(out.bot_push_mult >= 0.0 && out.bot_push_mult <= 1.0)) {
 		return where + String(" key 'bot_push_mult' is ") + num(out.bot_push_mult) + String(" (must be in [0, 1])");
 	}
-	if (!(out.ground_ray_retry_offset_m > 0.0) || !std::isfinite(out.ground_ray_retry_offset_m)) {
-		return where + String(" key 'ground_ray_retry_offset_m' is ") + num(out.ground_ray_retry_offset_m) + String(" (must be finite and > 0)");
+	if (!(out.ground_ray_retry_offset_m > 0.0 && out.ground_ray_retry_offset_m <= MAX_GROUND_RAY_RETRY_OFFSET_M) || !std::isfinite(out.ground_ray_retry_offset_m)) {
+		return where + String(" key 'ground_ray_retry_offset_m' is ") + num(out.ground_ray_retry_offset_m) + String(" (must be finite, > 0 and <= ") + num(MAX_GROUND_RAY_RETRY_OFFSET_M) + String(")");
 	}
 	if (r_out != nullptr) {
 		*r_out = out;

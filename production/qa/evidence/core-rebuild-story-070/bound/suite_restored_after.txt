@@ -1,0 +1,67 @@
+ERROR: Remote Debugger: Unable to connect. Status: 1.
+   at: _try_connect (core/debugger/remote_debugger_peer.cpp:190)
+ERROR: Condition "_try_connect(stream)" is true. Returning: nullptr
+   at: create_tcp (core/debugger/remote_debugger_peer.cpp:248)
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/unit/kart/kart_types_and_pack_native_test.gd
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_kart_intent_is_a_native_struct_with_the_adr_fields STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_kart_intent_is_a_native_struct_with_the_adr_fields PASSED 4ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_snapshot_layout_constants_are_the_story_068_row_plus_the_amended_fields STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_snapshot_layout_constants_are_the_story_068_row_plus_the_amended_fields PASSED 4ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_kart_intent_header_documents_every_field_and_holds_no_engine_type STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_kart_intent_header_documents_every_field_and_holds_no_engine_type PASSED 5ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_null_hit_profile_packs_to_nan_and_native_names_the_key STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_null_hit_profile_packs_to_nan_and_native_names_the_key PASSED 7ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_native_refuses_a_string_name_key STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_native_refuses_a_string_name_key PASSED 5ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_vehicle_pack_native_pins_keys_order_and_types STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_vehicle_pack_native_pins_keys_order_and_types PASSED 7ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_native_float_key_list_covers_every_float_property_and_matches_native STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_native_float_key_list_covers_every_float_property_and_matches_native PASSED 5ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_schema_constants_match_native STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_schema_constants_match_native PASSED 4ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_native_validation_names_every_missing_wrong_typed_and_unknown_key STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_native_validation_names_every_missing_wrong_typed_and_unknown_key PASSED 41ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_config_pack_native_pins_keys_order_and_types STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_config_pack_native_pins_keys_order_and_types PASSED 5ms
+
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native STARTED
+  res://tests/unit/kart/kart_types_and_pack_native_test.gd > test_retry_offset_zero_negative_nan_and_infinite_are_refused_by_gdscript_and_native PASSED 5ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 176ms
+
+
+Overall Summary: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (1/1)
+Executed test cases : (11/11)
+Total execution time: 176ms
+ Open XML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2399/results.xml
+Open HTML Report at: file:///C:/writechoice/Claude-Code-Game-Studios/reports/report_2399/index.html
+Exit code: 0
+Run dispose test resources
+exit 0

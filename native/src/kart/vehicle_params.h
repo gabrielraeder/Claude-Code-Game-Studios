@@ -18,7 +18,10 @@ namespace kart {
 
 /// Schema version of VehicleStats.pack_native() (VehicleStats.NATIVE_SCHEMA_VERSION).
 constexpr int64_t VEHICLE_SCHEMA_VERSION = 1;
-/// Schema version of KartPhysicsConfig.pack_native() (KartPhysicsConfig.NATIVE_SCHEMA_VERSION).
+/// Schema version of KartPhysicsConfig.pack_native() (KartPhysicsConfig.NATIVE_SCHEMA_VERSION). It changes only when the
+/// packed layout breaks (a key renamed, removed or retyped, or a value's meaning changed). An added key does not bump it:
+/// parse_config refuses a packed config with a missing or an unknown key, so a reader/data mismatch already fails at
+/// load, naming the key (owner, story 070 close, 2026-12-14).
 constexpr int64_t CONFIG_SCHEMA_VERSION = 1;
 /// Fewest and most ground probe points (ADR-0002: at most 4 rays per kart; GDD: 2 to 4).
 constexpr int64_t MIN_PROBE_POINTS = 2;
@@ -33,6 +36,10 @@ constexpr int64_t DRIFT_TIER_COUNT = 3;
 constexpr int64_t START_BOOST_COUNT = 4;
 /// Most wall slide sweeps per tick (ADR-0002 budget, asserted at load).
 constexpr int64_t MAX_SLIDE_SWEEPS = 3;
+/// Largest ground_ray_retry_offset_m (m) parse_config accepts (owner, story 070 close, 2026-12-14). A format limit, not
+/// tuning: the retry offset is a numeric guard and stays far below a real step. Same value as
+/// KartPhysicsConfig.MAX_GROUND_RAY_RETRY_OFFSET_M.
+constexpr double MAX_GROUND_RAY_RETRY_OFFSET_M = 0.01;
 /// Largest wall incidence angle in degrees (GDD 4.4: 0 is parallel to the wall, 90 head-on). Pure geometry, not tuning:
 /// the load check keeps wall_impact_max_angle and wall_scrape_max_angle at or below it (Kart Physics GDD section 7).
 constexpr double WALL_ANGLE_MAX_DEG = 90.0;
@@ -86,7 +93,8 @@ struct KartConfigParams {
 	double max_depenetration_per_tick = 0.0;
 	double broadphase_margin = 0.0;
 	double bot_push_mult = 0.0;
-	/// Offset (m) of the four retry casts after a ground-ray miss (ADR-0003 v7 sections 5 and 10). Finite and > 0.
+	/// Offset (m) of the four retry casts after a ground-ray miss (ADR-0003 v7 sections 5 and 10). Finite, > 0 and
+	/// <= MAX_GROUND_RAY_RETRY_OFFSET_M.
 	double ground_ray_retry_offset_m = 0.0;
 };
 
@@ -100,7 +108,7 @@ struct KartConfigParams {
 godot::String parse_vehicle(const godot::Dictionary &p_packed, VehicleParams *r_out);
 
 /// Checks a packed KartPhysicsConfig the same way (slide_max_sweeps 1 to MAX_SLIDE_SWEEPS, wall_skin > 0,
-/// max_depenetration_per_tick > 0, broadphase_margin >= 0, bot_push_mult in [0, 1], ground_ray_retry_offset_m finite and > 0). Load-time only.
+/// max_depenetration_per_tick > 0, broadphase_margin >= 0, bot_push_mult in [0, 1], ground_ray_retry_offset_m finite, > 0 and <= MAX_GROUND_RAY_RETRY_OFFSET_M). Load-time only.
 godot::String parse_config(const godot::Dictionary &p_packed, KartConfigParams *r_out);
 
 } // namespace kart

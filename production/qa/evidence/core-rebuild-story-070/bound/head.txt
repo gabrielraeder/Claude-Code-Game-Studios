@@ -1,0 +1,9 @@
+c75d3ef36f2b08b7eca5d6957aa9188f1e6bd777
+ M .godot/global_script_class_cache.cfg
+ M docs/architecture/adr-0003-kart-physics-model.md
+ M native/src/kart/vehicle_params.cpp
+ M native/src/kart/vehicle_params.h
+ M src/core/kart/kart_physics_config.gd
+ M tests/unit/kart/kart_types_and_pack_native_test.gd
+ M tools/core_greps_kart_consts.txt
+ M tools/parity/parity_config.json

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Story 070 bound follow-up: build, parse, mutants, gates. One godot.lock hold.
+cd /c/writechoice/Claude-Code-Game-Studios
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/s070/bound
+O=$S/out; mkdir -p $O
+B=$S/bak
+G=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+L=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad/godot.lock
+GDF=src/core/kart/kart_physics_config.gd
+CPP=native/src/kart/vehicle_params.cpp
+SUITE=res://tests/unit/kart/kart_types_and_pack_native_test.gd
+strip() { sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$1" > "$1.tmp" && mv "$1.tmp" "$1"; }
+gd() { "$G" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a "$1" --ignoreHeadlessMode --continue > "$2" 2>&1; echo "exit $?" >> "$2"; strip "$2"; }
+build() { bash tools/build_native.sh > "$1" 2>&1; echo "exit $?" >> "$1"; strip "$1"; }
+# mutate FILE OLD NEW : exactly one replacement, else abort
+mutate() { python - "$1" "$2" "$3" <<'PY'
+import sys
+p, old, new = sys.argv[1], sys.argv[2].replace('\\n', '\n').replace('\\t', '\t'), sys.argv[3]
+s = open(p, encoding='utf-8', newline='').read()
+n = s.count(old)
+if n != 1:
+    sys.exit('mutant pattern count %d in %s' % (n, p))
+open(p, 'w', encoding='utf-8', newline='').write(s.replace(old, new))
+PY
+}
+HELD=0
+cleanup() {
+  if ! cmp -s $B/kart_physics_config.gd $GDF; then cp $B/kart_physics_config.gd $GDF; echo "trap restored $GDF" >> $O/trap.txt; fi
+  if ! cmp -s $B/vehicle_params.cpp $CPP; then cp $B/vehicle_params.cpp $CPP; echo "trap restored $CPP" >> $O/trap.txt; bash tools/build_native.sh >> $O/trap.txt 2>&1; fi
+  if [ $HELD = 1 ]; then rmdir $L; HELD=0; fi
+}
+trap cleanup EXIT
+cp $GDF $B/kart_physics_config.gd; cp $CPP $B/vehicle_params.cpp
+until mkdir $L 2>/dev/null; do sleep 5; done
+HELD=1
+git rev-parse HEAD > $O/head.txt; git status --short >> $O/head.txt
+build $O/build_native.txt
+bash tools/build_native.sh --check > $O/build_native_check.txt 2>&1; echo "exit $?" >> $O/build_native_check.txt
+"$G" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://$GDF res://tests/unit/kart/kart_types_and_pack_native_test.gd > $O/parse.txt 2>&1; echo "exit $?" >> $O/parse.txt; strip $O/parse.txt
+gd $SUITE $O/suite_restored_before.txt
+# GD mutants
+mutate $GDF '\n\t\t\tand ground_ray_retry_offset_m <= MAX_GROUND_RAY_RETRY_OFFSET_M):' '):' && { diff -u $B/kart_physics_config.gd $GDF > $O/m_gd_bound_removed_diff.txt; gd $SUITE $O/m_gd_bound_removed_run.txt; }
+cp $B/kart_physics_config.gd $GDF
+mutate $GDF 'ground_ray_retry_offset_m <= MAX_GROUND_RAY_RETRY_OFFSET_M):' 'ground_ray_retry_offset_m < MAX_GROUND_RAY_RETRY_OFFSET_M):' && { diff -u $B/kart_physics_config.gd $GDF > $O/m_gd_le_to_lt_diff.txt; gd $SUITE $O/m_gd_le_to_lt_run.txt; }
+cp $B/kart_physics_config.gd $GDF
+# native mutants
+mutate $CPP ' && out.ground_ray_retry_offset_m <= MAX_GROUND_RAY_RETRY_OFFSET_M)' ')' && { diff -u $B/vehicle_params.cpp $CPP > $O/m_native_bound_removed_diff.txt; build $O/m_native_bound_removed_build.txt; gd $SUITE $O/m_native_bound_removed_run.txt; }
+cp $B/vehicle_params.cpp $CPP
+mutate $CPP 'out.ground_ray_retry_offset_m <= MAX_GROUND_RAY_RETRY_OFFSET_M)' 'out.ground_ray_retry_offset_m < MAX_GROUND_RAY_RETRY_OFFSET_M)' && { diff -u $B/vehicle_params.cpp $CPP > $O/m_native_le_to_lt_diff.txt; build $O/m_native_le_to_lt_build.txt; gd $SUITE $O/m_native_le_to_lt_run.txt; }
+cp $B/vehicle_params.cpp $CPP
+build $O/build_native_restored.txt
+{ cmp $B/kart_physics_config.gd $GDF && cmp $B/vehicle_params.cpp $CPP && echo "sources identical to pre-mutant backups"; git diff --stat -- $GDF $CPP; } > $O/restore_check.txt 2>&1
+bash tools/build_native.sh --check > $O/build_native_check_after.txt 2>&1; echo "exit $?" >> $O/build_native_check_after.txt
+gd $SUITE $O/suite_restored_after.txt
+# gates
+gd res://tests/unit $O/unit.txt
+gd res://tests/integration/kart $O/integration_kart.txt
+gd res://tests/integration/race $O/integration_race.txt
+bash tools/core_greps.sh > $O/core_greps.txt 2>&1; echo "exit $?" >> $O/core_greps.txt
+bash tools/native_exit_safety.sh > $O/native_exit_safety.txt 2>&1; echo "exit $?" >> $O/native_exit_safety.txt
+bash tools/regression.sh > $O/regression.txt 2>&1; echo "exit $?" >> $O/regression.txt; strip $O/regression.txt
+git status --short > $O/status_after.txt
+cleanup
+echo done > $S/run.done
