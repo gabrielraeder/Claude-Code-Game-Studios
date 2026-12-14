@@ -43,8 +43,8 @@ const FINISH_SLOT: int = 3
 ## An f64 value that f32 cannot hold exactly; f64 on the wire keeps it.
 const FINISH_TIME: float = 123.456789012345
 const FINISH_TIME_LARGE: float = 1.0e9
-## Kinds that are not kinds: 0, the first reserved (story 053), the last byte value.
-const UNKNOWN_KINDS: Array[int] = [0, 5, 255]
+## Kinds that are not kinds: 0, the first past the item kinds (story 053), the last byte value.
+const UNKNOWN_KINDS: Array[int] = [0, 8, 255]
 ## f16 +inf and NaN bit patterns.
 const HALF_INF_BITS: int = 0x7C00
 const HALF_NAN_BITS: int = 0x7E00

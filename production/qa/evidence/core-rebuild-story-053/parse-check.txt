@@ -1,0 +1,8 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+ok: res://src/networking/net_event_codec.gd
+ok: res://src/networking/net_event.gd
+ok: res://src/gameplay/items/item_pickup_roll.gd
+ok: res://tests/unit/items/item_events_test.gd
+ok: res://tests/unit/items/item_pickup_roll_test.gd
+ok: res://tests/unit/networking/net_event_codec_test.gd

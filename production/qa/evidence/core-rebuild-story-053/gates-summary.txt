@@ -1,0 +1,6 @@
+core_greps rc=0
+native_exit_safety rc=0
+build_native --check rc=0
+unit all rc=0
+regression rc=1
+done

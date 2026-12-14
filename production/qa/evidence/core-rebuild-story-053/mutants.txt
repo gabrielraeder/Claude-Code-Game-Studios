@@ -1,0 +1,10 @@
+M1_use_owner_is_target: KILLED (rc=100) by test_owner_slot_is_owner_for_item_use_slot_for_box_take_and_host_only_for_box_taken
+M2_box_taken_owner_is_slot: KILLED (rc=100) by test_owner_slot_is_owner_for_item_use_slot_for_box_take_and_host_only_for_box_taken
+M3_box_take_wants_unchecked: KILLED (rc=100) by test_decode_refuses_bad_bytes_and_leaves_out_untouched
+M4_use_target_unchecked_on_encode: KILLED (rc=100) by test_encode_refuses_out_of_range_fields_and_writes_nothing
+M5_use_size_29: KILLED (rc=100) by test_decode_refuses_bad_bytes_and_leaves_out_untouched,test_encode_refuses_out_of_range_fields_and_writes_nothing,test_item_kinds_encode_to_the_golden_bytes,test_item_kinds_have_their_sizes_and_the_next_byte_is_not_a_kind,test_item_use_direction_clamps_f,test_item_use_round_trips_every_field_with_edges,test_owner_slot_is_owner_for_item_use_slot_for_box_take_and_host_only_for_box_taken,test_short_or_long_item_events_are_refused
+M6_roll_seed_ignores_take: KILLED (rc=100) by test_roll_seed_depends_on_race_seed_box_and_take_count,test_rolls_of_one_box_vary_through_the_race
+M7_roll_does_not_count: KILLED (rc=100) by test_each_roll_counts_one_take,test_rolls_of_one_box_vary_through_the_race
+M8_roll_ignores_place: KILLED (rc=100) by test_place_picks_its_odds_row_and_a_place_past_the_rows_uses_the_last
+ src/networking/net_event_codec.gd | 203 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 194 insertions(+), 9 deletions(-)

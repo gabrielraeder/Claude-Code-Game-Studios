@@ -31,7 +31,7 @@
 *Each criterion cites its source (GDD AC id, ADR Validation Criteria, or `architecture.md`).*
 
 - [ ] **Boxes and routes.** Items run in `src/gameplay/items/` on `CourseData` item-box poses and item routes, with no `src/legacy` reference (ADR-0004 Migration Plan step 3).
-- [ ] **Events.** Item event kinds 5 and up are defined with their `owner_slot` rule and round-trip in `NetEventCodec` (ADR-0006 follow-up).
+- [x] **Events.** Item event kinds 5 and up are defined with their `owner_slot` rule and round-trip in `NetEventCodec` (ADR-0006 follow-up).
 - [ ] **Behaviour kept.** A new-core equivalent of `item_net_test.sh` passes on Castle Circuit, and an item hit calls `DriveState.hit()` (Driving & Drift AC-14).
 - [ ] **Budget.** Items <= 0.15 ms p95 per tick, 12 karts (`architecture.md` Performance Budgets).
 
@@ -54,11 +54,18 @@
 
 ## Files
 
-*Planned; `/dev-story` replaces this list with the files it changed.*
+*Pass 1 (2026-12-14): the GDScript half of Items (ADR-0007 section 1, "Items, the split"). The native item stage is
+pending a coordinator decision; see `production/qa/evidence/core-rebuild-story-053/README.md`.*
 
-- `src/gameplay/items/item_manager.gd` (new)
-- `src/networking/net_event_codec.gd` (item kinds)
-- `tests/integration/items/castle_items_test.gd`, `tests/unit/items/item_events_test.gd` (new)
+- `src/networking/net_event_codec.gd` (kinds 5 ITEM_USE, 6 BOX_TAKE, 7 BOX_TAKEN; owner_slot rule; OWNER_HOST)
+- `src/networking/net_event.gd` (item fields)
+- `src/gameplay/items/item_pickup_roll.gd` (new: the odds roll at pickup, seeded from the race seed)
+- `tests/unit/items/item_events_test.gd`, `tests/unit/items/item_pickup_roll_test.gd` (new)
+- `tests/unit/networking/net_event_codec_test.gd` (unknown kind fixture 5 -> 8)
+
+Still planned (native stage): `native/src/items/`, RaceSim item hooks, `CourseBuilder` box_route/box_along baking,
+`tests/integration/items/castle_items_test.gd`. The planned `src/gameplay/items/item_manager.gd` is stale against
+ADR-0007 section 1 (items per tick are native).
 
 ---
 
@@ -72,7 +79,7 @@
 
 **Story Type**: Integration
 **Required evidence**: `tests/integration/items/castle_items_test.gd`, `tests/unit/items/item_events_test.gd` — must exist and pass; run outputs and reports retained in `production/qa/evidence/core-rebuild-story-053/`
-**Status**: [ ] Not yet created
+**Status**: [ ] Partial: `tests/unit/items/item_events_test.gd` passes (AC Events); `tests/integration/items/castle_items_test.gd` not yet created (needs the native item stage)
 
 ---
 
