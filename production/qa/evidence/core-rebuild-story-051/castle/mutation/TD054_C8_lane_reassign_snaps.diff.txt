@@ -1,0 +1,12 @@
+diff --git a/native/src/course/course_tables.cpp b/native/src/course/course_tables.cpp
+index 8b46fa15..f1c3f7ee 100644
+--- a/native/src/course/course_tables.cpp
++++ b/native/src/course/course_tables.cpp
+@@ -1087,6 +1087,7 @@ void step_progress(const CourseTables &p_c, const ProgressTuning &p_tuning, Prog
+ 		// Step 2b after the walk; off course (step 3) is then judged on the re-assigned sector's outside.
+ 		if (lane_reassign(p_c, r_st, point, e)) {
+ 			held = !(e.outside <= p_tuning.lost_distance);
++			snap = true;
+ 		}
+ 		r_st.off_course = held;
+ 	}

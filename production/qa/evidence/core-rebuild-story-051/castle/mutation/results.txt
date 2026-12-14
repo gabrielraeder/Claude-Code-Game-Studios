@@ -44,3 +44,24 @@ restore_check exit=0
 cmp OK native/src/course/course_tables.cpp
 cmp OK src/core/course/course_data.gd
 native diff before/after identical: yes
+# TD-054 (2026-12-14, tech-debt pass; scratchpad run.sh retained as production/qa/evidence/tech-debt-2026-12-14/race/td054/run.sh.txt,
+# mutants in mutate_td054.py, logs TD054_*.txt, diffs TD054_*.diff.txt). One godot.lock hold 05:19:39-05:23:25, HEAD c8e7ffe9:
+# apply, build_native.sh, castle_laps_respawn_test.gd --continue, restore, then rebuild, --check, cmp.
+pre_check exit=0
+C7_branch_sector_s_minus_5m (native sector_s reads 5 m lower in every sector whose start gate is off the main chain)
+C7_branch_sector_s_minus_5m failed: (none; 32 cases, 0 failures, 2 skipped) -- SURVIVES
+C7 branch max_jump: drawbridge 0.874542, secret_passage 0.767944, village_lane 0.874878 (mirrored identical to 1e-4); laps [0, 1, 2] each
+cmp OK native/src/course/course_tables.cpp
+C8_lane_reassign_snaps (step 2b lane re-assignment snaps distance to raw; ADR-0004 v3.5 step 2b says "not a snap")
+C8_lane_reassign_snaps failed: test_each_shortcut_driven_by_a_scripted_line_counts_the_lap test_mirrored_shortcut_counts_the_lap -- KILLED
+C8 failure messages (all at _assert_branch_lap :1116, the DIST_JUMP assert; laps stay [0, 1, 2], so the jump check alone kills it):
+  drawbridge distance jumped 7.900528 m; secret_passage distance jumped 21.777039 m; village_lane distance jumped 2.837219 m (mirrored the same)
+cmp OK native/src/course/course_tables.cpp
+restore_build exit=0
+restore_check exit=0
+final cmp OK native/src/course/course_tables.cpp
+native diff before/after identical: yes (both empty)
+# Why C7 survives (and why C6 left secret_passage unchanged): PROG_DISTANCE is the step-5 smoothed distance; on every non-snap
+# tick |delta| <= progress_rate_cap x moved + progress_slack (1.95 x moved + 0.03, < 0.9 m at 26 m/s), so no offset in raw s
+# can ever exceed DIST_JUMP (2 m) unless the tick snaps. The jump check guards snaps (C8), not s offsets. A raw-s offset needs
+# a raw-s check (CourseProgress.get_s() against CourseData.gate_s at gate crossings), not the one-tick distance bound.

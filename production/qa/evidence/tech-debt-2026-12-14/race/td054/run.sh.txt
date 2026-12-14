@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# TD race 2. Hold 1: TD-055 probe 2, TD-054 native mutants C7 and C8 (apply, build, castle suite, restore), rebuild, --check, cmp.
+# Hold 2: gates.
+cd /c/writechoice/Claude-Code-Game-Studios || exit 2
+S=/c/Users/gabri/AppData/Local/Temp/claude/s/859668000659/scratchpad; L=$S/godot.lock; R=$S/td/race2; O=$R/out; G=$R/gates
+mkdir -p $O $G
+GODOT=C:/Godot/Godot_v4.8-beta3_win64_console.exe
+F=native/src/course/course_tables.cpp; PROBE=tests/integration/race/td055b_probe_test.gd
+suite() { timeout 3000 "$GODOT" --headless -s -d --remote-debug tcp://127.0.0.1:24690 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://$1 --continue --ignoreHeadlessMode > $2 2>&1; echo "$(basename $2) exit=$? $(date +%T)" >> $X; }
+failed() { sed 's/\x1b\[[0-9;]*m//g' $1 | grep -E "> test_.* FAILED" | sed 's/.*> \(test_[a-z0-9_]*\).*/\1/' | sort -u | tr '\n' ' '; }
+X=$O/results.txt; : > $X
+until mkdir $L 2>/dev/null; do sleep 5; done
+cp $F $O/course_tables.cpp.orig
+trap 'cp $O/course_tables.cpp.orig $F; rm -f $PROBE $PROBE.uid; rmdir $L 2>/dev/null' EXIT
+echo "hold1 start $(date +%T) head $(git rev-parse --short HEAD)" >> $X
+git diff --stat -- native/ > $O/native_diff_before.txt
+bash tools/build_native.sh --check > $O/pre_check.txt 2>&1; echo "pre_check exit=$?" >> $X
+cp $R/td055b_probe_test.gd $PROBE
+suite $PROBE $O/td055b_probe.txt
+rm -f $PROBE $PROBE.uid
+for id in C7_branch_sector_s_minus_5m C8_lane_reassign_snaps; do
+  echo "$id start $(date +%T)" >> $X
+  python $R/mutate_td054.py $id > $O/$id.apply.txt 2>&1 || { echo "$id APPLY_FAILED" >> $X; cp $O/course_tables.cpp.orig $F; continue; }
+  git diff -- $F > $O/$id.diff
+  bash tools/build_native.sh > $O/$id.build.txt 2>&1 || { echo "$id BUILD_FAILED" >> $X; cp $O/course_tables.cpp.orig $F; continue; }
+  suite tests/integration/race/castle_laps_respawn_test.gd $O/$id.txt
+  echo "$id failed: $(failed $O/$id.txt)" >> $X
+  echo "$id jump lines: $(sed 's/\x1b\[[0-9;]*m//g' $O/$id.txt | grep -o 'RACE051_BRANCH[^\r]*\|[a-z_]* distance jumped [0-9.]* m' | tr '\n' '|')" >> $X
+  cp $O/course_tables.cpp.orig $F
+  cmp -s $O/course_tables.cpp.orig $F && echo "cmp OK $F" >> $X || echo "cmp DIFF $F" >> $X
+done
+cp $O/course_tables.cpp.orig $F
+bash tools/build_native.sh > $O/restore_build.txt 2>&1; echo "restore_build exit=$? $(date +%T)" >> $X
+bash tools/build_native.sh --check > $O/restore_check.txt 2>&1; echo "restore_check exit=$?" >> $X
+cmp -s $O/course_tables.cpp.orig $F && echo "final cmp OK $F" >> $X || echo "final cmp DIFF $F" >> $X
+git diff --stat -- native/ > $O/native_diff_after.txt; echo "native diff before/after identical: $(cmp -s $O/native_diff_before.txt $O/native_diff_after.txt && echo yes || echo NO); size $(wc -c < $O/native_diff_after.txt)" >> $X
+trap - EXIT
+rmdir $L
+echo "hold1 end $(date +%T)" >> $X
+# Hold 2: gates.
+X=$G/exits.txt; : > $X
+until mkdir $L 2>/dev/null; do sleep 5; done
+trap 'rmdir $L 2>/dev/null' EXIT
+echo "head $(git rev-parse --short HEAD) start $(date +%T)" >> $X
+"$GODOT" --headless --path . -s res://.claude/scripts/godot-parse-check.gd -- res://tests/integration/race/castle_race_tick_order_test.gd res://tests/unit/kart/kart_contact_local_test.gd res://tests/unit/pipeline/import_check_i18_test.gd > $G/parse_check.txt 2>&1; echo "parse_check exit=$?" >> $X
+bash tools/build_native.sh --check > $G/build_native_check.txt 2>&1; echo "build_native_check exit=$?" >> $X
+bash tools/core_greps.sh > $G/core_greps.txt 2>&1; echo "core_greps exit=$?" >> $X
+bash tools/native_exit_safety.sh > $G/native_exit_safety.txt 2>&1; echo "native_exit_safety exit=$?" >> $X
+suite tests/unit $G/unit.txt
+suite tests/integration/race $G/integration_race.txt
+suite tests/integration/course $G/integration_course.txt
+PORT=24690 bash tools/regression.sh $R/regression_out > $G/regression.txt 2>&1; echo "regression exit=$? $(date +%T)" >> $X
+git diff --stat -- native/ > $G/native_diff.txt
+echo "end $(date +%T)" >> $X

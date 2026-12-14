@@ -1,0 +1,10 @@
+head cf18e9a1 start 05:23:26
+parse_check exit=0
+build_native_check exit=0
+core_greps exit=0
+native_exit_safety exit=0
+unit.txt exit=0 05:25:15
+integration_race.txt exit=0 05:25:44
+integration_course.txt exit=0 05:30:49
+regression exit=1 06:00:57
+end 06:00:58

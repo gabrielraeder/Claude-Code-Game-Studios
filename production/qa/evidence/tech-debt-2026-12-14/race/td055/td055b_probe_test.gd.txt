@@ -1,0 +1,84 @@
+extends GdUnitTestSuite
+## TD-055 probe 2 (temporary, not committed): along the secret_passage scripted lap, slot 0's cursor, raw s vs smoothed
+## distance, and the outside/fraction of the main and branch sectors around the fork, from a CourseRuntime built on the
+## same packed course.
+const Suite = preload("res://tests/integration/race/castle_laps_respawn_test.gd")
+const _Autopilot = preload("res://tests/integration/race/race_autopilot.gd")
+
+func _links(course: CourseData, g: int) -> PackedInt32Array:
+	var end: int = course.gate_next_start[g + 1] if g + 1 < course.gate_next_start.size() else course.gate_next.size()
+	return course.gate_next.slice(course.gate_next_start[g], end)
+
+func test_td055b_probe(timeout := 600000) -> void:
+	var race := RaceMain.new()
+	var roles := PackedInt32Array()
+	for i in 12:
+		roles.append(RaceLayout.ROLE_LOCAL if i < 1 else RaceLayout.ROLE_BOT)
+	assert_str(race.setup_race(&"castle_circuit", false, roles, 50)).is_empty()
+	var course: CourseData = race.loaded.course
+	var rtm: CourseRuntime = CourseRuntime.create(course.pack_native())
+	var tun: CourseTuning = load("res://assets/data/core/course_tuning.tres")
+	var b: int = -1
+	for i in course.route_count():
+		if course.route_at(i).id == &"secret_passage":
+			b = i
+	var fork := -1
+	var fork_link := -1
+	for g in course.gate_s.size():
+		var l := _links(course, g)
+		for k in l.size():
+			if l[k] == 245:
+				fork = g
+				fork_link = k
+	print("TD055B lap_length=%.3f fork_gate=%d fork_link=%d" % [course.lap_length, fork, fork_link])
+	for g in [125, 126, 127, 128, 129, 130, 131, 132, 133, 144, 145, 146, 147, 148, 149, 150, 245, 246, 247, 252]:
+		var x: Transform3D = course.gate_xform[g]
+		print("TD055B gate %d s %.3f group %d key %d next %s half %s origin %s fwd %s" % [g, course.gate_s[g], course.gate_group[g], course.gate_key[g], _links(course, g), course.gate_half[g], x.origin, -x.basis.z.normalized()])
+	for f in rtm.fork_lanes():
+		var d: Dictionary = f
+		if int(d["fork"]) == fork or int(d["merge"]) == 147:
+			print("TD055B fork_lanes fork %d merge %d lanes %s" % [d["fork"], d["merge"], d["lanes"]])
+	var cfg: Dictionary = Suite.BRANCH_LINES[&"secret_passage"]
+	var line: PackedVector3Array = _Autopilot.line_through(course, PackedInt32Array([b]))
+	var p: Dictionary = _Autopilot.profile(&"castle_circuit").duplicate()
+	p.merge({"look_ahead": cfg["look_ahead"]}, true)
+	var pilot = _Autopilot.new(course, race.registry.slots_with_role(RaceLayout.ROLE_LOCAL), p, line, true)
+	race.input_source = pilot.fill.bind(race)
+	var main: CourseRoute = course.main_route()
+	var rt: CourseRoute = course.route_at(b)
+	var fk: int = roundi(rt.fork_along / main.spacing)
+	pilot.speed_cap.resize(line.size())
+	pilot.speed_cap.fill(0.0)
+	for i in range(maxi(0, fk - Suite.CAP_LEAD), fk + 1 + rt.pos.size()):
+		pilot.speed_cap[i] = cfg["cap"]
+	race.run_tick(0)
+	var tick := 1
+	var prev_pos: Vector3 = race.sim.snapshot_position(0)
+	var prev_d: float = race.sim.progress_distance(0)
+	var max_lag := 0.0
+	var max_dd := 0.0
+	while tick < 9000 and race.sim.progress_lap(0) < 2:
+		race.run_tick(tick)
+		var cp: CourseProgress = race.sim.debug_course_progress(0)
+		var pos: Vector3 = race.sim.snapshot_position(0)
+		var moved: float = pos.distance_to(prev_pos)
+		var raw: float = (cp.get_lap() - 1) * course.lap_length + cp.get_s()
+		var dist: float = race.sim.progress_distance(0)
+		var lag: float = raw - dist
+		if cp.get_lap() == 1:
+			max_lag = maxf(max_lag, absf(lag)) if tick > 400 else max_lag
+		max_dd = maxf(max_dd, absf(dist - prev_d))
+		if (tick >= 2030 and tick <= 2330) or (tick > 2330 and tick % 20 == 0) or (tick > 1500 and tick < 2030 and tick % 50 == 0):
+			var row := "TD055B t %d cur %d/%d off %s s %.3f raw %.3f dist %.3f lag %.3f dd %.3f moved %.3f allow %.3f" % [tick, cp.get_gate(), cp.get_link(), cp.is_off_course(), cp.get_s(), raw, dist, lag, dist - prev_d, moved, tun.progress_rate_cap * moved + tun.progress_slack]
+			row += " cur_out %.3f" % rtm.sector_outside(cp.get_gate(), cp.get_link(), pos)
+			for sec in [Vector2i(fork, 0), Vector2i(fork, fork_link), Vector2i(131, 0), Vector2i(245, 0), Vector2i(246, 0)]:
+				row += " (%d,%d) t %.3f out %.3f" % [sec.x, sec.y, rtm.sector_fraction(sec.x, sec.y, pos), rtm.sector_outside(sec.x, sec.y, pos)]
+			print(row)
+		prev_pos = pos
+		prev_d = dist
+		tick += 1
+	print("TD055B RESULT ticks=%d max_abs_lag_lap1_after_t400=%.3f max_one_tick_dd=%.3f" % [tick, max_lag, max_dd])
+	rtm.dispose()
+	race.input_source = Callable()
+	race.dispose_race()
+	race.free()

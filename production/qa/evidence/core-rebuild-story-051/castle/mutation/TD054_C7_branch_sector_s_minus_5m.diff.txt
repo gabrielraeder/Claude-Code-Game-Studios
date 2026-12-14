@@ -1,0 +1,25 @@
+diff --git a/native/src/course/course_tables.cpp b/native/src/course/course_tables.cpp
+index 8b46fa15..53b50371 100644
+--- a/native/src/course/course_tables.cpp
++++ b/native/src/course/course_tables.cpp
+@@ -673,7 +673,19 @@ inline double sector_s(const CourseTables &p_c, int64_t p_gate, int64_t p_link,
+ 	const int64_t b = sector_end(p_c, p_gate, p_link);
+ 	const double s_a = p_c.s[(size_t)p_gate];
+ 	const double s_b = p_c.group[(size_t)b] == LAP_GROUP ? p_c.lap_length : p_c.s[(size_t)b];
+-	return s_a + (s_b - s_a) * p_t;
++	bool mut_main = false;
++	int64_t mut_g = 0;
++	for (int64_t mut_n = 0; mut_n <= p_c.gate_count; ++mut_n) {
++		if (mut_g == p_gate) {
++			mut_main = true;
++			break;
++		}
++		mut_g = p_c.next[(size_t)p_c.next_start[(size_t)mut_g]];
++		if (mut_g == 0) {
++			break;
++		}
++	}
++	return s_a + (s_b - s_a) * p_t - (mut_main ? 0.0 : 5.0);
+ }
+ 
+ /// raw = (lap - 1) x lap_length + s (ADR-0004 section 4 step 5). The group-0 wrap allowance (ADR-0004 section 9, v3.3): in a

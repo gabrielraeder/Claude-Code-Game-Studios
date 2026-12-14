@@ -1,0 +1,18 @@
+hold1 start 05:19:39 head c8e7ffe9
+pre_check exit=0
+td055b_probe.txt exit=0 05:19:59
+C7_branch_sector_s_minus_5m start 05:19:59
+C7_branch_sector_s_minus_5m.txt exit=0 05:21:29
+C7_branch_sector_s_minus_5m failed: 
+C7_branch_sector_s_minus_5m jump lines: RACE051_BRANCH |RACE051_BRANCH |RACE051_BRANCH |RACE051_BRANCH |RACE051_BRANCH |RACE051_BRANCH |
+cmp OK native/src/course/course_tables.cpp
+C8_lane_reassign_snaps start 05:21:29
+C8_lane_reassign_snaps.txt exit=0 05:22:26
+C8_lane_reassign_snaps failed: test_each_shortcut_driven_by_a_scripted_line_counts_the_lap test_mirrored_shortcut_counts_the_lap 
+C8_lane_reassign_snaps jump lines: RACE051_BRANCH |RACE051_BRANCH |RACE051_BRANCH |drawbridge distance jumped 7.900528 m|secret_passage distance jumped 21.777039 m|village_lane distance jumped 2.837219 m|RACE051_BRANCH |RACE051_BRANCH |RACE051_BRANCH |drawbridge distance jumped 7.900513 m|secret_passage distance jumped 21.777100 m|village_lane distance jumped 2.837219 m|
+cmp OK native/src/course/course_tables.cpp
+restore_build exit=0 05:23:19
+restore_check exit=0
+final cmp OK native/src/course/course_tables.cpp
+native diff before/after identical: yes; size 0
+hold1 end 05:23:25
